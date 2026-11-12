@@ -18,6 +18,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from parser.platform import unsupported_platform
+from audit.models import AuditReport, export_audit_report
+from audit.diagnostics import evaluate_configuration_diagnostics
 from schemas.router_contract_v1 import RouterContractV1
 from web_analysis_limits import MAX_CONFIG_BYTES, MAX_REQUEST_BYTES, TIMEOUT_SECONDS
 from cis_operation import (
@@ -29,6 +31,16 @@ ROOT = Path(__file__).resolve().parent
 INDEX = ROOT / "web" / "index.html"
 CLI = ROOT / "cli.py"
 MAX_ANALYSIS_RESPONSE_BYTES = MAX_REQUEST_BYTES
+
+
+def _analysis_payload(response) -> dict:
+    """Build the dashboard DTO with a separate user-facing JSON export."""
+    payload = response.model_dump(mode='json')
+    # Keep the detailed report for dashboard proofs and existing CSV/HTML
+    # exports, while exposing the deliberately reduced JSON download payload.
+    payload['audit_export'] = export_audit_report(response.audit)
+    payload['audit_export']['diagnostics'] = payload.get('diagnostics', [])
+    return payload
 
 
 def _validate_legacy_profile_parameters(profile_level: int, include_lower: bool) -> None:
@@ -66,7 +78,7 @@ def analyze(configuration: str, *, os_family='ios', profile_level=2, include_low
         raise RuntimeError('Analysis worker failed')
     response = AnalysisResponse.model_validate_json(process.stdout)
     validate_public_response(response)
-    return response.model_dump(mode='json')
+    return _analysis_payload(response)
 
 
 def normalize(configuration: str, *, os_family: str = 'ios') -> dict:
@@ -461,7 +473,10 @@ class Handler(BaseHTTPRequestHandler):
                                include_lower=CUMULATIVE_INCLUDE_LOWER,
                                evidence=evidence, input_completeness=input_completeness,
                                platform_family=platform_family)
-            self.send_json(200, report)
+            exported = export_audit_report(AuditReport.model_validate(report))
+            exported['diagnostics'] = [item.model_dump(mode='json') for item in
+                                       evaluate_configuration_diagnostics(normalized)]
+            self.send_json(200, exported)
         except subprocess.TimeoutExpired:
             self.send_json(504, {"error": "L'audit a dépassé 120 secondes."})
         except Exception:

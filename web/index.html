@@ -55,6 +55,7 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 .findings-table tr:hover{background:#fbfdfb}
 .findings-table td.status{font-weight:600;white-space:nowrap}
 .status-PASS{color:var(--green)}.status-FAIL{color:var(--red)}.status-NEEDS_REVIEW{color:var(--amber)}.status-NOT_APPLICABLE{color:var(--muted)}.status-UNKNOWN{color:#8a4a8a}
+.diagnostics{margin-top:10px;padding:10px 12px;border:1px solid var(--border);border-radius:7px;background:#fff}.diagnostic+.diagnostic{margin-top:8px;padding-top:8px;border-top:1px solid var(--border)}.diagnostic strong{font-size:11px}.diagnostic p{margin:3px 0 0;font-size:10px;color:var(--muted)}.diagnostic-INCONSISTENT strong{color:var(--red)}.diagnostic-NEEDS_REVIEW strong{color:var(--amber)}.diagnostic-CONSISTENT strong{color:var(--green)}
 .badge-sm{display:inline-block;font-size:9px;padding:2px 6px;border-radius:4px;font-weight:600}
 .badge-l1{background:#e8f0fa;color:var(--blue)}.badge-l2{background:#f3e8fa;color:#7b3fa3}
 .badge-auto{background:var(--green-light);color:var(--green)}.badge-manual{background:#fff2d8;color:var(--amber)}
@@ -146,6 +147,7 @@ interface GigabitEthernet0/0
 <strong>Conformité déterminable : </strong><span id="compliance-rate">0%</span> (PASS / (PASS + FAIL)) — Les contrôles NEEDS_REVIEW et Non implémentés sont exclus du calcul.
 </div>
 <div id="coverage-summary" style="font-size:10px;color:var(--muted);margin-top:4px"></div>
+<div id="diagnostics-summary" class="diagnostics" aria-label="Diagnostics de cohérence non-CIS" hidden><div style="font-size:10px;color:var(--muted);margin-bottom:7px">Diagnostics complémentaires — hors catalogue CIS et hors calcul de conformité</div><div id="diagnostics-list"></div></div>
 </div>
 
 <!-- Filters -->
@@ -195,7 +197,7 @@ interface GigabitEthernet0/0
 'use strict';
 const $ = id => document.getElementById(id);
 const source = $('source');
-let normalized = null, report = null, manifest = null, catalogMeta = null;
+let normalized = null, report = null, auditExport = null, diagnostics = [], manifest = null, catalogMeta = null;
 let busy = false, view = 'code', version = 0, fileRead = 0, auditRun = 0;
 let provenance = null, activeController = null, reading = false, originalFileText = null;
 let metadataPromise = null, expandedCheckId = null, originalFileName = null;
@@ -246,7 +248,7 @@ function updateNormalizeButton() {
 }
 
 function resetNormalized() {
-  normalized = null; report = null; provenance = null;
+  normalized = null; report = null; auditExport = null; diagnostics = []; provenance = null;
   $('code').replaceChildren(); $('tree').replaceChildren(); $('code').hidden = $('tree').hidden = true;
   $('norm-empty').hidden = false; $('norm-empty-title').textContent = 'Votre JSON apparaîtra ici';
   $('norm-empty-desc').textContent = 'Lancez la normalisation pour afficher le résultat de cette configuration.';
@@ -255,6 +257,7 @@ function resetNormalized() {
   const panels = document.querySelectorAll('[aria-labelledby="audit-title"], [aria-labelledby="export-title"], [aria-labelledby="norm-title"], #analysis-summary');
   panels.forEach(p => p.hidden = true);
   expandedCheckId = null; $('findings-body').replaceChildren();
+  $('diagnostics-list').replaceChildren(); $('diagnostics-summary').hidden = true;
   for (const id of ['analysis-family','analysis-profile','analysis-duration','analysis-controls']) $(id).replaceChildren();
   renderKPIs();
   for (const id of ['export-report','export-findings','export-normalized','export-html']) $(id).disabled = true;
@@ -389,6 +392,10 @@ async function runNormalize() {
     if (currentVersion !== version || run !== auditRun) return;
     if (!payload.normalized || !Array.isArray(payload.audit?.findings) || !payload.audit.counts) throw new UserMessage('Réponse d’analyse invalide. Relancez l’analyse.');
     normalized = payload.normalized; report = payload.audit;
+    auditExport = acceptAuditExport(payload.audit_export, report);
+    if (!auditExport) throw new UserMessage('Export JSON d\u2019audit invalide. Relancez l\u2019analyse.');
+    diagnostics = acceptDiagnostics(payload.diagnostics);
+    if (!diagnostics) throw new UserMessage('Diagnostics de cohérence invalides. Relancez l\u2019analyse.');
     provenance = acceptProvenance(payload.provenance);
     renderCode(JSON.stringify(normalized, null, 2) + '\n');
     $('tree').replaceChildren(treeNode('configuration', normalized));
@@ -406,7 +413,7 @@ async function runNormalize() {
     document.querySelector('[aria-labelledby="export-title"]').hidden = false;
     document.querySelector('[aria-labelledby="norm-title"]').hidden = false;
     $('analysis-summary').hidden = false;
-    renderFindings(); renderKPIs();
+    renderFindings(); renderKPIs(); renderDiagnostics();
   } catch (error) {
     if (currentVersion !== version || run !== auditRun) return;
     resetNormalized(); $('norm-status').textContent = 'Échec de la normalisation';
@@ -438,6 +445,41 @@ const qualityLabels = Object.freeze({EXACT:'Origine exacte du paramètre',CONTEX
 const statuses = new Set(['PASS','FAIL','NEEDS_REVIEW','NOT_APPLICABLE']);
 function statusClass(status) { return statuses.has(status) ? status : 'UNKNOWN'; }
 function qualityLabel(quality) { return Object.hasOwn(qualityLabels,quality) ? qualityLabels[quality] : qualityLabels.UNAVAILABLE; }
+
+function acceptAuditExport(candidate, detailed) {
+  const fields = ['check_id','title','status','applicability'];
+  if (!candidate || !Array.isArray(candidate.findings) || candidate.findings.length !== detailed.findings.length) return null;
+  for (let i=0; i<candidate.findings.length; i++) {
+    const exported = candidate.findings[i], sourceFinding = detailed.findings[i];
+    if (!exported || Object.keys(exported).join('|') !== fields.join('|')) return null;
+    if (fields.some(field => exported[field] !== sourceFinding[field])) return null;
+  }
+  return candidate;
+}
+
+function acceptDiagnostics(candidate) {
+  const accepted = new Set(['CONSISTENT','INCONSISTENT','NEEDS_REVIEW','NOT_APPLICABLE']);
+  if (!Array.isArray(candidate)) return null;
+  const ids = new Set();
+  for (const item of candidate) {
+    if (!item || typeof item.diagnostic_id !== 'string' || ids.has(item.diagnostic_id) ||
+        typeof item.title !== 'string' || !accepted.has(item.status) || typeof item.summary !== 'string' ||
+        !Array.isArray(item.evidence)) return null;
+    ids.add(item.diagnostic_id);
+  }
+  return candidate;
+}
+
+function renderDiagnostics() {
+  const box = $('diagnostics-summary'), list = $('diagnostics-list'); list.replaceChildren();
+  box.hidden = !diagnostics.length;
+  for (const item of diagnostics) {
+    const row = document.createElement('div'); row.className = 'diagnostic diagnostic-' + item.status;
+    const title = document.createElement('strong'); title.textContent = `${item.diagnostic_id} · ${item.status} · ${item.title}`;
+    const summary = document.createElement('p'); summary.textContent = item.summary;
+    row.append(title,summary); list.append(row);
+  }
+}
 
 function acceptProvenance(p) {
   // The worker authenticates the association. The browser only checks the DTO
@@ -631,6 +673,7 @@ function artifactBaseName() {
 }
 
 function artifactName(extension) { return `${artifactBaseName()}.${extension}`; }
+function normalizedArtifactName() { return `${artifactBaseName()}-norm.json`; }
 
 function renderKPIs() {
   const findings = report?.findings || [], counts = report?.counts || {};
@@ -650,8 +693,8 @@ function renderKPIs() {
 }
 
 // Exports
-$('export-report').onclick = () => downloadJSON(report, 'audit-cis-level1-level2.json');
-$('export-normalized').onclick = () => downloadJSON(normalized, artifactName('json'));
+$('export-report').onclick = () => downloadJSON(auditExport, artifactName('json'));
+$('export-normalized').onclick = () => downloadJSON(normalized, normalizedArtifactName());
 $('export-findings').onclick = () => {
   if (!report) return;
   const headers = ['Audit Profile','Control ID','Title','Family','Level','Assessment','Execution','Applicability','Status','Reason','Recommendation'];
@@ -691,6 +734,8 @@ function generateHTMLReport() {
   const pass = counts.PASS || 0, fail = counts.FAIL || 0, review = counts.NEEDS_REVIEW || 0, na = counts.NOT_APPLICABLE || 0;
   const compliance = (pass + fail) > 0 ? `${Math.round((pass / (pass + fail)) * 100)}% (${pass}/${pass + fail})` : 'Non déterminable (0/0)';
   const manifestLookup = {}; manifest.rules.forEach(r => { manifestLookup[r.control_id] = r; });
+  const diagnosticRows = diagnostics.map(item => `<tr><td>${escapeHtml(item.diagnostic_id)}</td><td>${escapeHtml(item.title)}</td><td>${escapeHtml(item.status)}</td><td>${escapeHtml(item.summary)}</td></tr>`).join('');
+  const diagnosticMarkup = diagnosticRows ? `<h2>Diagnostics complémentaires non-CIS</h2><p>Ces diagnostics ne modifient ni les verdicts ni le calcul de conformité CIS.</p><table><thead><tr><th>ID</th><th>Titre</th><th>Statut</th><th>Résumé</th></tr></thead><tbody>${diagnosticRows}</tbody></table>` : '';
   let rows = '';
   report.findings.forEach(f => {
     const cid = f.check_id.replace('CIS-', '');
@@ -699,7 +744,7 @@ function generateHTMLReport() {
     rows += `<tr><td>${escapeHtml(cid)}</td><td>${escapeHtml(f.title)}</td><td>${escapeHtml(man.family||'')}</td><td>${escapeHtml(man.profile_level||'')}</td><td>${escapeHtml(f.execution_status||'')}</td><td>${escapeHtml(f.applicability||'')}</td><td class="${cssClass}">${escapeHtml(status)}</td><td>${escapeHtml(f.reason||'')}</td></tr>`;
   });
   const scopeMarkup = report.scope ? '<p>' + escapeHtml(`${report.scope.eligible_controls}/${report.scope.catalog_controls} controles eligibles en configuration seule ; exclus : ${report.scope.excluded_controls.map(c => c.control_id + ' ' + c.status).join(', ')}`) + '</p>' : '';
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Rapport CIS Level 1 + Level 2 - ${escapeHtml(hostname)}</title><style>body{font:13px/1.5 Arial,sans-serif;margin:20px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px;font-size:11px}th{background:#f0f0f0}.status-PASS{color:#136d57;font-weight:bold}.status-FAIL{color:#b33a3a;font-weight:bold}.status-NEEDS_REVIEW{color:#b37400;font-weight:bold}.status-NOT_APPLICABLE{color:#647577}.status-UNKNOWN{color:#8a4a8a}</style></head><body><h1>Rapport d'audit CIS Level 1 + Level 2</h1><p><strong>Équipement:</strong> ${escapeHtml(hostname)}<br><strong>Date:</strong> ${escapeHtml(now)}<br><strong>Profil:</strong> CIS Level 1 + Level 2 (cumulatif)<br><strong>Conformité déterminable:</strong> ${compliance}</p>${scopeMarkup}<h2>Résumé</h2><p>PASS: ${pass} | FAIL: ${fail} | NEEDS_REVIEW: ${review} | NOT_APPLICABLE: ${na}</p><h2>Détails</h2><table><thead><tr><th>Control ID</th><th>Titre</th><th>Famille</th><th>Niveau</th><th>Exécution</th><th>Applicabilité</th><th>Statut</th><th>Justification</th></tr></thead><tbody>${rows}</tbody></table></body></html>`;
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Rapport CIS Level 1 + Level 2 - ${escapeHtml(hostname)}</title><style>body{font:13px/1.5 Arial,sans-serif;margin:20px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px;font-size:11px}th{background:#f0f0f0}.status-PASS{color:#136d57;font-weight:bold}.status-FAIL{color:#b33a3a;font-weight:bold}.status-NEEDS_REVIEW{color:#b37400;font-weight:bold}.status-NOT_APPLICABLE{color:#647577}.status-UNKNOWN{color:#8a4a8a}</style></head><body><h1>Rapport d'audit CIS Level 1 + Level 2</h1><p><strong>Équipement:</strong> ${escapeHtml(hostname)}<br><strong>Date:</strong> ${escapeHtml(now)}<br><strong>Profil:</strong> CIS Level 1 + Level 2 (cumulatif)<br><strong>Conformité déterminable:</strong> ${compliance}</p>${scopeMarkup}<h2>Résumé</h2><p>PASS: ${pass} | FAIL: ${fail} | NEEDS_REVIEW: ${review} | NOT_APPLICABLE: ${na}</p>${diagnosticMarkup}<h2>Détails</h2><table><thead><tr><th>Control ID</th><th>Titre</th><th>Famille</th><th>Niveau</th><th>Exécution</th><th>Applicabilité</th><th>Statut</th><th>Justification</th></tr></thead><tbody>${rows}</tbody></table></body></html>`;
 }
 
 async function checkServer() {
@@ -729,7 +774,7 @@ $('copy').addEventListener('click', async () => {
 $('download').addEventListener('click', () => {
   if (normalized === null) return;
   const url = URL.createObjectURL(new Blob([JSON.stringify(normalized, null, 2)], {type:'application/json;charset=utf-8'}));
-  const link = document.createElement('a'); link.href = url; link.download = artifactName('json'); document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  const link = document.createElement('a'); link.href = url; link.download = normalizedArtifactName(); document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 </script>
 </body></html>

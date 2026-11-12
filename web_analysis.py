@@ -11,6 +11,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
 from audit.models import AuditReport
+from audit.diagnostics import ConfigurationDiagnostic, evaluate_configuration_diagnostics
+from audit.resolvers.effective_configuration import EffectiveConfiguration
 from audit.provenance import PublicProvenance, enrich_findings
 from web_analysis_limits import MAX_REQUEST_BYTES, MAX_CONFIG_BYTES, MAX_RESPONSE_BYTES
 from audit.resolvers.routing_common import RoutingResolution
@@ -44,6 +46,7 @@ class AnalysisResponse(BaseModel):
     normalized: dict
     audit: AuditReport
     provenance: PublicProvenance
+    diagnostics: tuple[ConfigurationDiagnostic, ...] = ()
     routing_resolution: RoutingResolution | None = None
 
 
@@ -98,6 +101,15 @@ def validate_public_response(response):
             raise ValueError('Inconsistent routing resolution')
     if RouterContractV1.model_validate(response.normalized).model_dump(mode='json') != response.normalized:
         raise ValueError('Noncanonical analysis response')
+    diagnostic_ids = [item.diagnostic_id for item in response.diagnostics]
+    if len(diagnostic_ids) != len(set(diagnostic_ids)):
+        raise ValueError('Duplicate configuration diagnostic')
+    for diagnostic in response.diagnostics:
+        for evidence in diagnostic.evidence:
+            if any(token in evidence.json_pointer.lower() for token in ('secret', 'credential', 'password')):
+                raise ValueError('Sensitive diagnostic evidence pointer')
+            if at(response.normalized, evidence.json_pointer) != evidence.observed_value:
+                raise ValueError('Invalid diagnostic evidence pointer')
     scope = response.audit.scope
     if response.audit.profile.get('cis_enabled'):
         from cis_operation import CUMULATIVE_PROFILE_NAME
@@ -165,12 +177,19 @@ def analyze_request(payload, *, official=True, provenance_limits=None, provenanc
                                        limits=provenance_limits, on_provenance_error='unavailable',
                                        _evidence_sink=facts)
     document_id = result.document_id
-    report, _ = _audit_live_result(result, facts, os_family=request.os_family,
-                                  profile_level=request.profile_level, include_lower=request.include_lower,
-                                  input_completeness=request.input_completeness)
+    report, context = _audit_live_result(result, facts, os_family=request.os_family,
+                                         profile_level=request.profile_level, include_lower=request.include_lower,
+                                         input_completeness=request.input_completeness)
     kwargs = {} if provenance_max_bytes is None else {'max_bytes': provenance_max_bytes}
     proof = enrich_findings(result, report, document_id=document_id, **kwargs)
+    diagnostics = evaluate_configuration_diagnostics(
+        result.normalized,
+        context=EffectiveConfiguration.build(
+            result.normalized, input_completeness=request.input_completeness,
+            platform_family=request.os_family, evidence=context, operation_id=context.operation_id),
+    )
     return AnalysisResponse(normalized=result.normalized, audit=report, provenance=proof,
+                            diagnostics=diagnostics,
                             routing_resolution=resolve_routing(
                                 result.normalized, input_completeness=request.input_completeness,
                                 platform_family=request.os_family))

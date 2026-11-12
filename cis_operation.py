@@ -8,6 +8,7 @@ from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict
 from audit.models import AuditReport
+from audit.diagnostics import ConfigurationDiagnostic, evaluate_configuration_diagnostics
 from audit.configuration_facts import ConfigurationEvidence, ConfigurationFacts
 from audit.resolvers.routing_common import RoutingResolution
 
@@ -24,6 +25,7 @@ class ConfigurationAnalysis(BaseModel):
     provenance: dict
     configuration_evidence: ConfigurationEvidence
     proof_basis: dict[str, Literal['PROVEN_BY_CONFIG', 'NOT_DEMONSTRATED']]
+    diagnostics: tuple[ConfigurationDiagnostic, ...] = ()
     routing_resolution: RoutingResolution | None = None
 
 
@@ -58,6 +60,7 @@ def analyze(text, *, os_family='ios', official=True, profile_level=2, include_lo
     from audit.cis import audit_cis_normalized
     from audit.provenance import enrich_findings
     from audit.resolvers.routing import resolve_routing
+    from audit.resolvers.effective_configuration import EffectiveConfiguration
 
     try:
         # Match the trusted worker's policy: library diagnostics never publish CLI.
@@ -79,6 +82,11 @@ def analyze(text, *, os_family='ios', official=True, profile_level=2, include_lo
                 normalized=result.normalized, audit=report,
                 provenance=enriched.model_dump(mode='json'),
                 configuration_evidence=context, proof_basis=basis,
+                diagnostics=evaluate_configuration_diagnostics(
+                    result.normalized, EffectiveConfiguration.build(
+                        result.normalized, input_completeness=input_completeness,
+                        platform_family=os_family, evidence=context,
+                        operation_id=context.operation_id)),
                 routing_resolution=resolve_routing(result.normalized, input_completeness=input_completeness,
                                                    platform_family=os_family))
     except Exception:

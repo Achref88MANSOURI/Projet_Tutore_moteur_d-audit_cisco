@@ -76,3 +76,25 @@ class AuditReport(AuditModel):
     compliance_notice: str = 'Technical checks only; references do not establish global or certified compliance.'
     # Additive CIS-only metadata; historical four-rule reports keep their shape.
     scope: CISAuditScope | None = Field(default=None, exclude_if=lambda value: value is None)
+
+
+AUDIT_EXPORT_FINDING_FIELDS = ('check_id', 'title', 'status', 'applicability')
+
+
+def export_audit_report(report: AuditReport) -> dict:
+    """Project a detailed report to the user-facing audit JSON contract.
+
+    The detailed ``Finding`` instances remain untouched for evidence display,
+    statistics, and the CSV/HTML exports. Dict insertion order is intentional:
+    it defines the serialized order of every exported finding.
+    """
+    if not isinstance(report, AuditReport):
+        raise TypeError('report must be an AuditReport')
+
+    exported = report.model_dump(mode='json')
+    exported['findings'] = [
+        {field: getattr(finding, field).value if field == 'status' else getattr(finding, field)
+         for field in AUDIT_EXPORT_FINDING_FIELDS}
+        for finding in report.findings
+    ]
+    return exported
