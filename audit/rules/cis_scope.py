@@ -60,14 +60,17 @@ def applicability(control_id, raw, context, status):
         # The configuration exposes per-interface uRPF mode, not the business
         # classification "external or high risk" used by this control.
         return 'APPLICABILITY_UNKNOWN'
+    if control_id in ('1.5.2','1.5.3','1.5.4') and status in (S.PASS, S.FAIL):
+        # These prohibitions can be satisfied by a qualified empty inventory.
+        return 'APPLICABLE'
     if control_id.startswith('1.5.'):
         snmp=((raw.get('system') or {}).get('snmp') or {})
         observed=any(snmp.get(field) for field in
                      ('communities','groups','users','hosts','views','trap_config'))
-        if observed:
+        if observed or snmp.get('enabled') is True:
             return 'APPLICABLE'
         effective=context if hasattr(context,'qualifies') else None
-        if control_id in ('1.5.2','1.5.3','1.5.4','1.5.5','1.5.6') and effective and effective.qualifies(family='snmp_communities'):
+        if control_id in ('1.5.5','1.5.6') and effective and effective.qualifies(family='snmp_communities'):
             return 'NOT_APPLICABLE'
         return 'APPLICABILITY_UNKNOWN'
     return ('APPLICABLE' if getattr(context,'platform_family',None) in ('ios','iosxe')
@@ -81,6 +84,14 @@ def before(control_id, raw):
         target = LINE_TARGETS[control_id]
         observed = target_lines(raw,target)
         if not observed:
+            if target == 'tty':
+                lines = (system.get('management') or {}).get('lines') or []
+                absolute = [(i, item) for i, item in enumerate(lines) if re.fullmatch(r'[0-9]+(?: [0-9]+)?', item['name'])]
+                if absolute:
+                    prop = 'idle_timeout_seconds' if control_id == '1.2.8' else 'authentication'
+                    paths = [parts + [str(i), key] for i, item in absolute for key in ('name', prop)
+                             if item.get(key) is not None]
+                    return S.NEEDS_REVIEW,paths,'Absolute line numbers are configured; show line or hardware inventory is needed to identify TTY targets'
             return S.NEEDS_REVIEW, parts, 'No observed target line; absence and inapplicability are not established'
         for index, line in observed:
             # Keep collective VTY evidence contextual; no unique responsibility
@@ -116,7 +127,7 @@ def before(control_id, raw):
 def after(control_id, result, *, raw=None, evidence=None):
     status, parts, detail = result
     family={'1.1.2':'aaa_login','1.1.3':'aaa_enable','1.2.1':'local_users','1.4.3':'local_users',
-            '1.5.4':'snmp_communities','1.5.8':'snmp_notifications','2.2.7':'logging_source'}.get(control_id)
+            '1.5.4':'snmp_communities','1.5.8':'snmp_notifications','2.2.4':'logging_destinations','2.2.7':'logging_source'}.get(control_id)
     if control_id in LINE_TARGETS:
         # Coverage is property-specific: unrelated ACL syntax must not revoke
         # an explicit AUX no-exec/input-none fact. EXEC has no coverage family.

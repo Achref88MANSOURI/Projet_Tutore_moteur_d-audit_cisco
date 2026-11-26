@@ -6,6 +6,9 @@ origin/completeness of a file; no source text leaves this module.
 """
 
 
+from parser.logging_commands import possible_destination
+
+
 def summary(engine):
     counts={}
     for line,node in engine.nodes.items():
@@ -72,6 +75,14 @@ def summary(engine):
                 elif words[:1]==['access-class'] or words[:2]==['ipv6','access-class']:families=[f'line_{kind}_acl']
         if header[:1]==['interface'] and words[:5]==['ip','verify','unicast','source','reachable-via']:
             families=['interface_urpf']
+        if node.parent is None and possible_destination(words):
+            families.append('logging_destinations')
+        acl_command = (node.family in ('acl_standard', 'acl_extended') or words[:1] == ['access-list']
+                       or words[:2] in (['ip','access-list'], ['ipv6','access-list']))
+        if acl_command and words != ['ip', 'access-list', 'helper', 'egress', 'check']:
+            families.append('acl_definitions')
+        if header[:2] == ['ip', 'ssh'] and node.parent is not None and families == ['local_users']:
+            continue  # SSH public-key usernames are a separate namespace.
         if not families:continue
         record=engine.records.get(line);validation=engine.validation.get(line,{})
         known=bool(record and validation.get('valid') and line not in engine.failed
@@ -82,7 +93,16 @@ def summary(engine):
         if known and 'local_users' in families:
             known=record['rule'] in {'services_user','services_user_simple','services_user_no_format',
                 'services_user_privilege_no_format','services_user_privilege','services_user_remove',
-                'services_user_algorithm','services_user_nopassword'}
+                'services_user_algorithm','services_user_nopassword', 'services_user_privilege_nopassword'}
+        if families and families[0] == 'aaa_enable' and words[:2] == ['aaa','authentication']:
+            known = bool(known and (record['rule'].startswith('admin_authentication_enable')
+                                    or record['rule'] == 'services_aaa_authentication_enable_remove'))
+        if 'logging_destinations' in families:
+            known = bool(known and record['rule'] in ('services_logging_update', 'services_logging_remove',
+                'services_logging_legacy', 'services_logging_legacy_remove') and record['values'].get('supported'))
+        if 'acl_definitions' in families:
+            known = known and (engine.is_complete(line) or line in engine.completed_history
+                               or line in engine.structural or line in engine.retired)
         for family in families:
             value=counts.setdefault(family,[0,0]);value[0]+=1;value[1]+=int(known)
     return [dict(family=f,relevant=n,recognized=k) for f,(n,k) in sorted(counts.items())]

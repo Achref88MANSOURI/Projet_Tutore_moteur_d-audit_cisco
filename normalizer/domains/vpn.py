@@ -1,7 +1,7 @@
 """Tunnel endpoints and explicit interface references within the same VRF."""
 from ipaddress import ip_address
-from normalizer.common.collections import collection
-from schemas.router_contract_v1 import VPNTunnel
+from normalizer.common.collections import collection, owned_entries, publish_entries
+from schemas.router_contract_v1 import Crypto, CryptoProposal, IPsecProfile, VPNTunnel
 
 
 def ensure_tunnel(state, interface, line):
@@ -19,6 +19,8 @@ def ensure_tunnel(state, interface, line):
 
 
 def handle(state, record):
+    if record['rule'].startswith('crypto_'):
+        return crypto(state, record)
     if len(record['context_lines']) != 1:
         return
     entry = state.entity(record['source_line'])
@@ -38,21 +40,120 @@ def handle(state, record):
     elif rule == 'if_tunnel_mode_off':
         obj.mode = None
         state.unbind(path + '/mode')
-    elif rule == 'if_tunnel_protection':
+    elif rule in ('if_tunnel_protection', 'if_tunnel_protection_shared'):
         state.assign(obj, 'ipsec_profile_reference', record['values']['profile'], path, record['source_line'])
-        # Set technology to ipsec when protection is configured
-        if obj.technology == 'unknown':
-            obj.technology = 'ipsec'
-            state.bind(path + '/technology', record['source_line'])
-    elif rule == 'if_tunnel_protection_off':
+
+    elif rule in ('if_tunnel_protection_off', 'if_tunnel_protection_named_off'):
+        if record['values'].get('profile', obj.ipsec_profile_reference) != obj.ipsec_profile_reference:
+            return
         obj.ipsec_profile_reference = None
         state.unbind(path + '/ipsec_profile_reference')
-    elif rule == 'if_tunnel_path_mtu':
-        # path-mtu-discovery enable|disable
-        # Not directly modeled in VPNTunnel, could add if needed
-        pass
-    elif rule == 'if_tunnel_path_mtu_off':
-        pass
+    else:
+        return
+    if rule != 'if_tunnel_destination':
+        technology = 'unknown'
+        source = state.nodes[record['source_line']].root
+        for field, candidate in [('mode', (obj.mode or '').split(' ')[0]),
+                                 ('ipsec_profile_reference', 'ipsec' if obj.ipsec_profile_reference else '')]:
+            if candidate in ('ipsec', 'gre'):
+                technology = candidate
+                source = next(b.record for b in state.bindings if b.path == '/' + path + '/' + field)
+        state.assign(obj, 'technology', technology, path, source)
+
+
+def replace_crypto_field(state, item, field, value, path, line):
+    state.unbind(path + '/' + field)
+    if value is None:
+        setattr(item, field, None)
+    else:
+        state.assign(item, field, value, path, line)
+        # Repeated/shortened algorithm lists retain ownership even when an
+        # individual element is unchanged at its index.
+        if isinstance(value, list):
+            for index in range(len(value)):
+                state.bind(f'{path}/{field}/{index}', line)
+
+
+def transform_algorithms(native):
+    """Return the two native algorithm lists only for fully understood suites."""
+    encryption, integrity = [], []
+    words = native.split()
+    while words:
+        token = words.pop(0)
+        if token in ('esp-aes', 'esp-gcm'):
+            if words and words[0] in ('128', '192', '256'):
+                token += ' ' + words.pop(0)
+            encryption.append(token)
+        elif token in ('esp-des','esp-3des','esp-null'):
+            encryption.append(token)
+        elif token in ('esp-md5-hmac','esp-sha-hmac','esp-sha256-hmac','esp-sha384-hmac',
+                       'esp-sha512-hmac','ah-md5-hmac','ah-sha-hmac'):
+            integrity.append(token)
+        else:
+            return None
+    return encryption, integrity
+
+
+def crypto(state, record):
+    rules = {'crypto_ike_proposal': ('proposals', 'ikev2_proposal'),
+             'crypto_transform': ('proposals', 'ipsec_transform_set'),
+             'crypto_ipsec_profile': ('ipsec_profiles', None)}
+    line, values = record['source_line'], record['values']
+    root = state.records.get(record['root_line'], {})
+    root_rule = root.get('rule', '')
+    if root_rule.endswith('_remove') and root_rule.removesuffix('_remove') in rules:
+        if record['context_lines'] or state.c.vpn.crypto is None:
+            return
+        field, kind = rules[root_rule.removesuffix('_remove')]
+        path = 'vpn/crypto/' + field
+        owner = state.c.vpn.crypto
+        entries = owned_entries(state, owner, field, path)
+        publish_entries(state, owner, field, path, [(item, sources) for item, sources in entries
+                        if (item.name, getattr(item, 'kind', None)) != (values['name'], kind)])
+        return
+    if root_rule not in rules or len(record['context_lines']) > 1:
+        return
+    field, kind = rules[root['rule']]
+    if state.c.vpn.crypto is None:
+        state.c.vpn.crypto = Crypto()
+    items = collection(state.c.vpn.crypto, field)
+    name = root['values']['name']
+    item = next((i for i in items if i.name == name and getattr(i, 'kind', None) == kind), None)
+    if item is None:
+        item = CryptoProposal(name=name, kind=kind) if kind else IPsecProfile(name=name)
+        items.append(item)
+    path = f'vpn/crypto/{field}/{items.index(item)}'
+    if line == root['source_line']:
+        state.bind(path + '/name', line, ['name'])
+        if kind:
+            state.bind(path + '/kind', line, ['name'])
+        if kind == 'ipsec_transform_set':
+            suites = transform_algorithms(values['transforms'])
+            for field, algorithms in zip(('encryption_algorithms','integrity_algorithms'), suites or (None,None)):
+                replace_crypto_field(state, item, field, algorithms or None, path, line)
+            if suites is None:
+                state.uncertain.add(line)
+        return
+    rule = record['rule']
+    if kind == 'ikev2_proposal':
+        fields = {'crypto_encryption': 'encryption_algorithms', 'crypto_integrity': 'integrity_algorithms',
+                  'crypto_groups': 'dh_groups'}
+        if rule in fields:
+            tokens = values['operands'].split()
+            if rule == 'crypto_groups':
+                if not all(t.isdecimal() and 0 < int(t) <= 65535 for t in tokens):
+                    return
+                tokens = list(map(int, tokens))
+            replace_crypto_field(state, item, fields[rule], tokens, path, line)
+    elif field == 'ipsec_profiles':
+        if rule == 'crypto_profile_transforms':
+            replace_crypto_field(state, item, 'proposal_references', values['names'].split(), path, line)
+        elif rule in ('crypto_profile_ike','crypto_profile_isakmp'):
+            state.assign(item, 'ike_profile_reference', values['name'], path, line)
+        elif rule in ('crypto_profile_transforms_remove','crypto_profile_ike_remove','crypto_profile_isakmp_remove'):
+            key = 'proposal_references' if rule == 'crypto_profile_transforms_remove' else 'ike_profile_reference'
+            setattr(item, key, None)
+            state.unbind(path + '/' + key)
 
 
 def resolve(state, record):

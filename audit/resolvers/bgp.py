@@ -60,8 +60,9 @@ def resolve(c):
                 if auth is None:
                     auth, ap = base.get('authentication'), base_path + '/authentication'
                 group_name = neighbor.get('inherited_group') or base.get('inherited_group')
-                target = local_groups.get(group_name) or (groups.get(group_name) if vrf is None else None)
-                duplicate_group = group_name is not None and (local_counts[group_name] > 1 if group_name in local_counts else vrf is None and group_counts[group_name] > 1)
+                global_group = groups.get(group_name) if vrf is None else None
+                target = local_groups.get(group_name) or global_group
+                duplicate_group = group_name is not None and (local_counts[group_name] > 1 or vrf is None and group_counts[group_name] > 1)
                 group_prop = prop(group_name, (np if neighbor.get('inherited_group') else base_path) + '/inherited_group') if group_name else Property()
                 status, pointers = 'RESOLVED', [np]
                 session_name = neighbor.get('session_template') or base.get('session_template')
@@ -77,7 +78,7 @@ def resolve(c):
                 if group_name and target is None:
                     status = 'AMBIGUOUS' if duplicate_group else 'UNRESOLVED_REFERENCE'
                     group_prop = group_prop.model_copy(update={'status': status, 'rule': 'BGP_GROUP_TARGET_MISSING_IN_SCOPE'})
-                effective_remote_as = neighbor.get('remote_as') or base.get('remote_as') or (target[0].get('remote_as') if target else None)
+                effective_remote_as = neighbor.get('remote_as') or base.get('remote_as') or (target[0].get('remote_as') if target else None) or (global_group[0].get('remote_as') if global_group else None)
                 if effective_remote_as is None and status == 'RESOLVED':
                     status = 'UNKNOWN'
                 secret, mode = Property(), Property()
@@ -96,6 +97,8 @@ def resolve(c):
                         mode = Property(status='RESOLVED', origin='removed', pointers=[ap + '/local_setting'], rule='BGP_LOCAL_PASSWORD_REMOVED')
                 elif target:
                     group, gp = target
+                    if not group.get('authentication') and global_group:
+                        group, gp = global_group
                     ga = group.get('authentication') or {}
                     pointers += [gp]
                     if ga.get('local_setting') == 'configured':

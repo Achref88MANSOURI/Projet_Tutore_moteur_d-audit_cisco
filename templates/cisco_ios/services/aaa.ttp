@@ -249,3 +249,7 @@
 <group name="admin_accounting_system_remove*" method="table" functions="set(True, removed)">
 {{ source_line | DIGIT | to_int }} no aaa accounting system {{ name }}
 </group>
+
+<group name="services_user_privilege_nopassword*" method="table" functions="set(True, nopassword)">
+{{ source_line | DIGIT | to_int }} username {{ username }} privilege {{ privilege | DIGIT | to_int }} nopassword
+</group>

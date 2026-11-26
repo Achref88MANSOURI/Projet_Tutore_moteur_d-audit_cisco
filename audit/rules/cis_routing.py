@@ -7,6 +7,7 @@ parses CLI or claims an operational adjacency.
 from dataclasses import dataclass, field
 from audit.models import AuditStatus as S
 from audit.resolvers.routing import resolve_routing
+from audit.resolvers.routing_common import relevant_gap
 from normalizer.common.contexts import at
 
 CONTROL_IDS = tuple([f'3.3.1.{i}' for i in range(1, 10)] +
@@ -139,7 +140,7 @@ def _chain(raw, decisions, auth, requirement, context_pointers=()):
 def _absence_qualified(graph, protocol):
     if graph.input_completeness != 'complete' or graph.platform_family not in ('ios', 'iosxe'):
         return False
-    return not any(issue.protocol in (protocol, 'interface', 'key_chain') for issue in graph.integrity_issues)
+    return not any(relevant_gap(issue, protocol) for issue in graph.integrity_issues)
 
 
 def _protocol_inventory_qualified(graph, protocol):
@@ -397,7 +398,7 @@ def evaluate(raw, control, context=None):
         if orphan.protocol == protocol:
             d.add(S.NEEDS_REVIEW, orphan.pointers, 'Orphan routing reference prevents positive claim')
     for i, issue in enumerate(graph.integrity_issues):
-        if issue.protocol in (protocol, 'interface', 'key_chain'):
+        if relevant_gap(issue, protocol):
             d.add(S.NEEDS_REVIEW, [f'/routing/integrity_issues/{i}'], 'Relevant routing syntax or semantic coverage gap')
     return d.finish()
 

@@ -1,5 +1,31 @@
 """Classify routing inventory gaps at the parser boundary, without raw output."""
 
+import re
+
+# Full commands only. Unknown suffixes and unknown BGP submodes stay relevant.
+# A listen limit caps the number of dynamic peers; listen range creates peers.
+_BGP_POLICY = re.compile(
+    r'(?:no )?(?:bgp (?:fast-external-fallover|route-map-cache|asnotation dot|consistency-checker|'
+    r'client-to-client reflection(?: intra-cluster cluster-id any)?|transport path-mtu-discovery|'
+    r'dynamic-med-interval [0-9]+|listen limit [0-9]+|update-delay [0-9]+|refresh (?:stalepath-time|max-eor-time) [0-9]+|'
+    r'regexp deterministic|default (?:ipv6-nexthop|local-preference [0-9]+|route-target filter)|'
+    r'aggregate-timer [0-9]+|update-group split as-override|nexthop trigger (?:enable|delay [0-9]+)|scan-time [0-9]+)|'
+    r'timers bgp [0-9]+ [0-9]+(?: [0-9]+)?|distance bgp [0-9]+ [0-9]+ [0-9]+)'
+)
+
+
+def bgp_password_independent(node, nodes, protocol):
+    # Native TCP-MD5 on an addressed BGP neighbor resolves from the process,
+    # address family, peer-group and peer-session chain. Interface posture and
+    # standalone key contents cannot create such an association.
+    if protocol == 'key_chain' or protocol == 'interface' and node.family == 'interfaces':
+        return True
+    if protocol != 'bgp' or node.parent is None:
+        return False
+    parent = nodes[node.parent]
+    return (parent.line == node.root or parent.parent == node.root and parent.text.startswith('address-family ')) and bool(
+        _BGP_POLICY.fullmatch(node.text))
+
 
 def domain(node, nodes):
     root = nodes[node.root]
@@ -52,5 +78,6 @@ def issues(engine):
               and line not in engine.structural and line not in engine.lifecycle_events):
             reason = 'UNMAPPED'
         if reason:
-            result.append(RoutingIntegrityIssue(protocol=protocol, source_line=line, reason=reason))
+            result.append(RoutingIntegrityIssue(protocol=protocol, source_line=line, reason=reason,
+                bgp_password_independent=bgp_password_independent(node, engine.nodes, protocol) or None))
     return result or None

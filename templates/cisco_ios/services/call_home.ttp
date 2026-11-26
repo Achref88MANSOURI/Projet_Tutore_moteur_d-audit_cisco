@@ -22,3 +22,11 @@
 {{ source_line | DIGIT | to_int }} destination transport-method {{ transport }}
 </group>
 
+
+<group name="catalogue_call_home_off*" method="table" functions="set(False, enabled)">
+{{ source_line | DIGIT | to_int }} no service call-home
+</group>
+
+<group name="catalogue_call_home_inactive*" method="table" functions="set(False, enabled)">
+{{ source_line | DIGIT | to_int }} no active
+</group>

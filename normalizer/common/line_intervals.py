@@ -24,10 +24,10 @@ class Interval:
 
 def identity(name):
     """Validate a captured identity without expanding its physical line count."""
-    match = re.fullmatch(r'(vty|tty|aux|con|console)[ \t]+([0-9]{1,10})(?:[ \t]+([0-9]{1,10}))?', name)
+    match = re.fullmatch(r'(?:(vty|tty|aux|con|console)[ \t]+)?([0-9]{1,10})(?:[ \t]+([0-9]{1,10}))?', name)
     if match is None:
         raise ValueError('Unsupported management-line identity')
-    kind = 'con' if match[1] == 'console' else match[1]
+    kind = 'con' if match[1] == 'console' else match[1] or 'absolute'
     first, last = int(match[2]), int(match[3] or match[2])
     if first > last or last > MAX_ORDINAL or kind in ('con', 'aux') and match[3] is not None:
         raise ValueError('Invalid management-line bounds')
@@ -53,7 +53,8 @@ class LineIntervals:
             # Canonicalize decimal spelling and spacing, without guessing an
             # absolute/relative line table or changing console/con aliases.
             tokens = record['values']['name'].split()
-            native = tokens[0] + ' ' + ' '.join(str(int(token)) for token in tokens[1:])
+            prefix = '' if span.kind == 'absolute' else tokens.pop(0) + ' '
+            native = prefix + ' '.join(str(int(token)) for token in tokens)
             grouped[span.kind].append((line, span, native))
         links = 0
         for kind, headers in grouped.items():
@@ -83,6 +84,6 @@ class LineIntervals:
                     # derived segment is a native range expression, not a claim
                     # that this exact header appeared in the source document.
                     self.names.setdefault(span, native if span == original else
-                                          f'{kind} {span.first}' + (f' {span.last}' if span.last != span.first else ''))
+                                          ('' if kind == 'absolute' else kind + ' ') + str(span.first) + (f' {span.last}' if span.last != span.first else ''))
         self.paths = {}
 

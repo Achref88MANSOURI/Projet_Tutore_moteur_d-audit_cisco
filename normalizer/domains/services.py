@@ -38,7 +38,7 @@ def handle(state, r):
         'services_ssh_source_remove', 'services_ssh_pubkey_chain',
         'services_ssh_pubkey_chain_remove',
         'services_user', 'services_user_simple', 'services_user_no_format', 'services_user_privilege_no_format',
-        'services_user_privilege', 'services_user_remove', 'services_user_algorithm', 'services_user_nopassword'):
+        'services_user_privilege', 'services_user_remove', 'services_user_algorithm', 'services_user_nopassword', 'services_user_privilege_nopassword'):
         return aaa_administration.handle(state, r)
 
     if rule.startswith('services_transport') or rule.startswith('services_login') or rule.startswith('services_access_class') or rule.startswith('services_line_password') or rule in ('services_exec_on', 'services_exec_off', 'services_exec_default', 'services_line_preferred', 'services_line_synchronous', 'services_line_privilege', 'services_line_stopbits', 'services_line_length'):
@@ -99,6 +99,16 @@ def handle(state, r):
         return
 
     system = state.c.system
+    if rule.startswith('services_domain_list') and not r['context_lines']:
+        owner = system.management.ssh
+        path = 'system/management/ssh/domain_list'
+        entries = owned_entries(state, owner, 'domain_list', path)
+        domain = v['domain']
+        entries = [(item, origins) for item, origins in entries if item != domain]
+        if not rule.endswith('_remove'):
+            entries.append((domain, {'': line}))
+        publish_entries(state, owner, 'domain_list', path, entries)
+        return
     resets = {
         'services_aaa_default': (system.aaa, 'enabled', 'system/aaa'),
         'services_password_encryption_default': (system.ip_services, 'password_encryption_service', 'system/ip_services'),

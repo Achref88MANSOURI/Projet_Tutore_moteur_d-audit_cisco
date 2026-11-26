@@ -70,3 +70,31 @@
 {{ source_line | DIGIT | to_int }} ip msdp cache-sa-state
 </group>
 
+
+<group name="services_nat_pat*" method="table">
+{{ source_line | DIGIT | to_int }} ip nat inside source list {{ acl }} interface {{ interface }} overload
+</group>
+
+<group name="services_nat_pat_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no ip nat inside source list {{ acl }} interface {{ interface }} overload
+</group>
+
+<group name="services_nat_pat_pool*" method="table">
+{{ source_line | DIGIT | to_int }} ip nat inside source list {{ acl }} pool {{ pool }} overload
+</group>
+
+<group name="services_nat_dynamic_pool*" method="table">
+{{ source_line | DIGIT | to_int }} ip nat inside source list {{ acl }} pool {{ pool }}
+</group>
+
+<group name="services_nat_pat_pool_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no ip nat inside source list {{ acl }} pool {{ pool }} overload
+</group>
+
+<group name="services_nat_dynamic_pool_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no ip nat inside source list {{ acl }} pool {{ pool }}
+</group>
+
+<group name="services_nat_static_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no ip nat inside source static {{ inside | IP }} {{ outside | IP }}
+</group>

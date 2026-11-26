@@ -1478,6 +1478,7 @@ class NAT(Contract):
 
 
 class CryptoProposal(Contract):
+    kind: Literal['ikev2_proposal', 'ipsec_transform_set'] | None = Field(default=None, exclude_if=lambda v: v is None)
     name: Name
     encryption_algorithms: list[Name] | None = None
     integrity_algorithms: list[Name] | None = None
@@ -1785,6 +1786,8 @@ class EIGRPProcess(EIGRPInstanceSettings):
 
 
 class RoutingIntegrityIssue(Contract):
+    bgp_password_independent: Literal[True] | None = Field(default=None, exclude_if=lambda v: v is None,
+        description='Parser established that this gap cannot affect configured BGP peer/password resolution.')
     protocol: Literal['eigrp', 'ospf', 'rip', 'bgp', 'key_chain', 'interface']
     source_line: Annotated[StrictInt, Field(ge=1)]
     reason: Literal['UNRECOGNIZED', 'INVALID', 'UNMAPPED', 'UNSUPPORTED_OPERATION']

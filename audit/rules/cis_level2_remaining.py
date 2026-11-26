@@ -265,6 +265,12 @@ def no_tunnel_interfaces(raw, context=None):
     return S.NEEDS_REVIEW, base, 'Absence of configured Tunnel interfaces is not qualified'
 
 
+def outside_roles(raw):
+    roles = (dict.get(dict.get(raw,'nat') or {},'interface_roles') or [])
+    return [['nat','interface_roles',str(i),field] for i, role in enumerate(roles)
+            if role['role'] == 'outside' for field in ('interface_name','role')]
+
+
 def strict_urpf(raw, context=None):
     """CIS 3.1.4 partial predicate without guessing external interfaces."""
     base = ['interfaces']
@@ -287,7 +293,7 @@ def strict_urpf(raw, context=None):
                 'Strict uRPF is configured on every declared non-Loopback IPv4 L3 interface, '
                 'which covers any external/high-risk interface within that configured superset')
         return S.NEEDS_REVIEW, paths, 'Strict uRPF is observed, but interface-command coverage is not qualified'
-    return S.NEEDS_REVIEW, paths, (
-        'Strict uRPF is not configured on every declared IPv4 L3 interface, while the running-config '
+    return S.NEEDS_REVIEW, paths + outside_roles(raw), (
+        'A configured NAT outside role is a topology clue where present. Strict uRPF is not configured on every declared IPv4 L3 interface, while the running-config '
         'does not identify which interfaces are external or high-risk; loose mode is not treated as strict mode')
 

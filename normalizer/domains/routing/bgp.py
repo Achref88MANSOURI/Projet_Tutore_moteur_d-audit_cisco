@@ -102,8 +102,10 @@ def handle(state, r):
     options = family(proc, af) if af else proc
     option_path = path + f'/address_families/{(proc.address_families or []).index(options)}' if af else path
     flags = {'bgp_log_changes': 'log_neighbor_changes', 'bgp_compare_med': 'compare_med', 'bgp_deterministic_med': 'deterministic_med',
-        'bgp_no_default_ipv4': 'default_ipv4_unicast', 'bgp_no_sync': 'synchronization', 'bgp_no_auto_summary': 'auto_summary', 'bgp_no_enforce_first_as': 'enforce_first_as'}
+        'bgp_default_ipv4': 'default_ipv4_unicast', 'bgp_enforce_first_as': 'enforce_first_as', 'bgp_no_default_ipv4': 'default_ipv4_unicast', 'bgp_no_sync': 'synchronization', 'bgp_no_auto_summary': 'auto_summary', 'bgp_no_enforce_first_as': 'enforce_first_as'}
     if rule in flags:
+        if not af and len(r['context_lines']) != 1:
+            return
         if af and rule not in ('bgp_no_sync', 'bgp_no_auto_summary'):
             return
         if af and (len(r['context_lines']) != 2 or not state.nodes[r['context_lines'][-1]].text.startswith('address-family ')):

@@ -1,5 +1,5 @@
 """Public routing foundation entry point, consuming the normalized contract."""
-from .routing_common import RoutingResolution, Property, document
+from .routing_common import RoutingResolution, Property, document, relevant_gap
 from . import eigrp, ospf, rip, bgp
 
 
@@ -23,7 +23,7 @@ def resolve_routing(contract, *, input_completeness='unknown', platform_family='
                            pointers=[scope.pointer + '/network_instance'] + [f'/network_instances/{n}/name' for n in targets],
                            rule='VRF_DECLARATION_REFERENCE')
         state = scope.status
-        if state == 'RESOLVED' and any(issue['protocol'] in (scope.protocol, 'interface', 'key_chain') for issue in c['routing'].get('integrity_issues') or []):
+        if state == 'RESOLVED' and any(relevant_gap(issue, scope.protocol) for issue in c['routing'].get('integrity_issues') or []):
             state = 'NOT_SUPPORTED'
         if state == 'RESOLVED' and vrf.status != 'RESOLVED':
             state = vrf.status

@@ -87,3 +87,6 @@ Thumbs.db
 # Phase-specific reporting and campaign scripts remain local development aids.
 /tools/*
 !/tools/build_router_contract_v1_schema.py
+
+# Local audit evidence and unpublished source captures.
+/test/

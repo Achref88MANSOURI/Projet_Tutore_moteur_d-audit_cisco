@@ -199,7 +199,7 @@
 </group>
 
 <group name="if_tunnel_mode*" method="table">
-{{ source_line | DIGIT | to_int }} tunnel mode {{ mode }}
+{{ source_line | DIGIT | to_int }} tunnel mode {{ mode | ORPHRASE }}
 </group>
 
 <group name="if_tunnel_mode_off*" method="table" functions="set(None, mode)">
@@ -444,4 +444,48 @@
 
 <group name="rip_if_receive_version_remove*" method="table" functions="set(True, removed)">
 {{ source_line | DIGIT | to_int }} no ip rip receive version
+</group>
+
+<group name="if_redirects_on*" method="table" functions="set(True, enabled)">
+{{ source_line | DIGIT | to_int }} ip redirects
+</group>
+
+<group name="if_nat_role_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no ip nat {{ role }}
+</group>
+
+<group name="if_ip_mtu*" method="table">
+{{ source_line | DIGIT | to_int }} ip mtu {{ mtu | DIGIT | to_int }}
+</group>
+
+<group name="if_ip_mtu_reset*" method="table" functions="set(True, removed)">
+{{ source_line | DIGIT | to_int }} no ip mtu
+</group>
+
+<group name="if_keepalive_on*" method="table" functions="set(True, enabled)">
+{{ source_line | DIGIT | to_int }} keepalive
+</group>
+
+<group name="if_keepalive_period*" method="table" functions="set(True, enabled)">
+{{ source_line | DIGIT | to_int }} keepalive {{ period | DIGIT | to_int }}
+</group>
+
+<group name="if_ipv6_enable_off*" method="table" functions="set(False, enabled)">
+{{ source_line | DIGIT | to_int }} no ipv6 enable
+</group>
+
+<group name="if_mpls_off*" method="table" functions="set(False, enabled)">
+{{ source_line | DIGIT | to_int }} no mpls ip
+</group>
+
+<group name="if_mop_on*" method="table" functions="set(True, enabled)">
+{{ source_line | DIGIT | to_int }} mop {{ feature }}
+</group>
+
+<group name="if_tunnel_protection_shared*" method="table">
+{{ source_line | DIGIT | to_int }} tunnel protection ipsec profile {{ profile }} shared
+</group>
+
+<group name="if_tunnel_protection_named_off*" method="table">
+{{ source_line | DIGIT | to_int }} no tunnel protection ipsec profile {{ profile }}
 </group>

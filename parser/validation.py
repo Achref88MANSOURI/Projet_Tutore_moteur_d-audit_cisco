@@ -40,6 +40,10 @@ def validate_record(record):
             if key == 'specification' and rule.startswith('auth_key_'):
                 from .key_lifetimes import validate as validate_lifetime
                 validate_lifetime(value)
+            if rule == 'if_keepalive_period' and key == 'period' and not 1 <= value <= 32767:
+                raise ValueError('Unsupported keepalive period')
+            if rule.startswith('services_user') and key == 'privilege' and not 0 <= value <= 15:
+                raise ValueError('Invalid privilege level')
             if rule == 'services_hostname' and key == 'hostname' and len(value) > 63:raise ValueError('Hostname length domain')
             if rule == 'services_logging_buffered':
                 if key == 'size' and not 4096 <= value <= 2147483647:raise ValueError('Buffer size domain')

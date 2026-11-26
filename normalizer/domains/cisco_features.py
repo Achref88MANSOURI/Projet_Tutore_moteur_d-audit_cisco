@@ -31,9 +31,9 @@ def _configured_feature(state,r):
         if contexts == ['call-home'] and re.fullmatch(r'[^\s@]+@[^\s@]+', v['email']):
             put(state.c.system.call_home, 'contact_email', v['email'], 'system/call_home')
         return True
-    if rule in ('catalogue_call_home', 'catalogue_call_home_on', 'catalogue_call_home_profile', 'catalogue_call_home_active', 'catalogue_call_home_destination'):
+    if rule in ('catalogue_call_home', 'catalogue_call_home_on', 'catalogue_call_home_off', 'catalogue_call_home_profile', 'catalogue_call_home_active', 'catalogue_call_home_inactive', 'catalogue_call_home_destination'):
         obj = state.c.system.call_home
-        if rule in ('catalogue_call_home', 'catalogue_call_home_on') and (not contexts):
+        if rule in ('catalogue_call_home', 'catalogue_call_home_on', 'catalogue_call_home_off') and (not contexts):
             put(obj, 'declared' if rule == 'catalogue_call_home' else 'enabled', v.get('declared', v.get('enabled')), 'system/call_home')
         else:
             parent = r if rule == 'catalogue_call_home_profile' else next((state.records[n] for n in r['context_lines'] if state.records.get(n, {}).get('rule') == 'catalogue_call_home_profile'), None)
@@ -57,7 +57,7 @@ def _configured_feature(state,r):
                 bind(path + '/name')
             elif contexts[-1] != state.nodes[parent['source_line']].text:
                 return True
-            elif rule == 'catalogue_call_home_active':
+            elif rule in ('catalogue_call_home_active','catalogue_call_home_inactive'):
                 put(profile, 'active', v['enabled'], path)
             else:
                 if v['transport'] != 'http':
@@ -120,13 +120,13 @@ def _configured_feature(state,r):
         # Retain the explicit platform PID; never bind the serial number.
         state.assign(state.c.device, 'platform', v['pid'], 'device', line, ['pid'])
         return True
-    if rule == 'catalogue_boot_system':
+    if rule in ('catalogue_boot_system', 'catalogue_boot_device') and not contexts:
         location = v['image']
         # This mapping covers local images, not remote URLs carrying credentials.
         if '://' in location or '@' in location:
             return True
         device = location.split(':', 1)[0] if re.match(r'^[A-Za-z][\w-]*:', location) else None
-        collection(state.c.system.boot, 'images').append(s.BootImage(location=location, source_device=device))
+        collection(state.c.system.boot, 'images').append(s.BootImage(location=location, source_device=v.get('device', device)))
         bind('system/boot/images')
         return True
     if rule == 'catalogue_ifindex':

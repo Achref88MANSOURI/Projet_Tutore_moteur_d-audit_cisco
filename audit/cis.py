@@ -319,15 +319,33 @@ def audit_cis_normalized(
 
         if evaluator is None:
             # No evaluator implemented - distinguish from evaluated-but-indeterminate
+            manual_evidence = []
+            detail = ''
+            if control_id == '3.1.2':
+                paths = [['interfaces',str(i),key] for i, item in enumerate(raw.get('interfaces') or [])
+                         if item.get('proxy_arp') is not None for key in ('name','proxy_arp')]
+                detail = ' Interface settings are static evidence; verify operational Proxy ARP on the device.'
+            elif control_id in ('3.2.1', '3.2.2'):
+                paths = cis_level2_remaining.outside_roles(raw)
+                paths.extend(['security','acls',str(i),'name'] for i, acl in enumerate((raw['security'].get('acls') or [])))
+                paths.extend(['interfaces',str(i),key] for i, item in enumerate(raw.get('interfaces') or [])
+                             for key in ('name','acl_ingress') if item.get('acl_ingress'))
+                detail = ' Verify the border topology and authorized source policy; NAT outside is a role clue where present.'
+            else:
+                paths = []
+            for parts in paths:
+                exists, value = _lookup(raw, parts)
+                if exists:
+                    manual_evidence.append(Evidence(json_pointer='/'+ '/'.join(parts), observed_value=_scalarize_safe(value)))
             finding = Finding(
                 check_id=f"CIS-{control_id}",
                 title=control["title"],
                 status=AuditStatus.NEEDS_REVIEW,
                 severity="high",
-                reason=(f"Manual assessment required for control {control_id}; configuration alone does not establish applicability or the required interface/security policy."
+                reason=(f"Manual assessment required for control {control_id}; configuration alone does not establish applicability or the required interface/security policy.{detail}"
                         if control.get('assessment')=='Manual' else
                         f"No evaluator implemented for control {control_id}. Catalog status: {control.get('catalogue_integration_status', 'UNKNOWN')}."),
-                evidence=[],
+                evidence=manual_evidence,
                 recommendation=("Review the documented applicability and interface policy manually; no automatic certification is asserted."
                                 if control.get('assessment')=='Manual' else "Implement CIS evaluator for this control."),
                 references=[],
@@ -588,10 +606,13 @@ def _eval_2_2_4(raw: dict, control: dict, evidence: dict | None) -> tuple[AuditS
         except (ValueError, TypeError):
             if unresolved is None: unresolved = parts + [str(index), 'address']
             continue
-        if destination.get('transport') != 'unknown' and cis_relations.literal_remote(raw, address):
+        if dict.get(destination, 'transport') != 'unknown' and cis_relations.literal_remote(raw, address):
             return AuditStatus.PASS, parts + [str(index), 'address'], 'Remote Syslog IP target is declared; delivery, VRF reachability and logging enablement are separate evidence'
     if unresolved is not None:
         return AuditStatus.NEEDS_REVIEW, unresolved, 'Syslog target has no demonstrated literal IP; DNS resolution or operational evidence is required'
+    effective = _effective_context(evidence)
+    if effective and effective.qualifies(family='logging_destinations') and not destinations:
+        return AuditStatus.FAIL, parts, 'Qualified complete logging destination inventory contains no remote target'
     return AuditStatus.NEEDS_REVIEW, parts, 'No remote Syslog IP target is demonstrated; the collection does not prove exhaustive absence'
 
 
@@ -980,7 +1001,7 @@ def _eval_1_1_3(raw: dict, control: dict, evidence: dict | None) -> tuple[AuditS
     Only the 'default' list satisfies this control (named lists don't apply to enable).
     Normalizer places this in authentication_method_lists (not authentication_enable field).
     """
-    return cis_relations.authentication_lists(raw, 'enable')
+    return cis_relations.authentication_lists(raw, 'enable', evidence)
 
 
 def _eval_1_1_4(raw: dict, control: dict, evidence: dict | None) -> tuple[AuditStatus, list[str], str]:

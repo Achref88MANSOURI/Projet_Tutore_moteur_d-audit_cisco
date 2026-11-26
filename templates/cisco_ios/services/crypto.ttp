@@ -1,0 +1,60 @@
+
+<group name="crypto_ike_proposal*" method="table">
+{{ source_line | DIGIT | to_int }} crypto ikev2 proposal {{ name }}
+</group>
+
+<group name="crypto_ipsec_profile*" method="table">
+{{ source_line | DIGIT | to_int }} crypto ipsec profile {{ name }}
+</group>
+
+<group name="crypto_transform*" method="table">
+{{ source_line | DIGIT | to_int }} crypto ipsec transform-set {{ name }} {{ transforms | ORPHRASE }}
+</group>
+
+<group name="crypto_encryption*" method="table">
+{{ source_line | DIGIT | to_int }} encryption {{ operands | ORPHRASE }}
+</group>
+
+<group name="crypto_integrity*" method="table">
+{{ source_line | DIGIT | to_int }} integrity {{ operands | ORPHRASE }}
+</group>
+
+<group name="crypto_groups*" method="table">
+{{ source_line | DIGIT | to_int }} group {{ operands | ORPHRASE }}
+</group>
+
+<group name="crypto_profile_transforms*" method="table">
+{{ source_line | DIGIT | to_int }} set transform-set {{ names | ORPHRASE }}
+</group>
+
+<group name="crypto_profile_ike*" method="table">
+{{ source_line | DIGIT | to_int }} set ikev2-profile {{ name }}
+</group>
+
+<group name="crypto_ike_proposal_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no crypto ikev2 proposal {{ name }}
+</group>
+
+<group name="crypto_transform_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no crypto ipsec transform-set {{ name }}
+</group>
+
+<group name="crypto_ipsec_profile_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no crypto ipsec profile {{ name }}
+</group>
+
+<group name="crypto_profile_transforms_remove*" method="table" functions="set(True, removed)">
+{{ source_line | DIGIT | to_int }} no set transform-set
+</group>
+
+<group name="crypto_profile_ike_remove*" method="table" functions="set(True, removed)">
+{{ source_line | DIGIT | to_int }} no set ikev2-profile
+</group>
+
+<group name="crypto_profile_isakmp*" method="table">
+{{ source_line | DIGIT | to_int }} set isakmp-profile {{ name }}
+</group>
+
+<group name="crypto_profile_isakmp_remove*" method="table" functions="set(True, removed)">
+{{ source_line | DIGIT | to_int }} no set isakmp-profile
+</group>

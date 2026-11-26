@@ -1902,5 +1902,100 @@
   },
   "bgp_session_exit": {
     "scope": "root:router bgp"
+  },
+  "services_user": {
+    "scope": "global",
+    "choices": {
+      "credential_type": [
+        "password",
+        "secret"
+      ]
+    }
+  },
+  "services_user_simple": {
+    "scope": "global",
+    "choices": {
+      "credential_type": [
+        "password",
+        "secret"
+      ]
+    }
+  },
+  "services_user_privilege_nopassword": {
+    "scope": "global"
+  },
+  "crypto_ike_proposal": {
+    "scope": "global"
+  },
+  "crypto_transform": {
+    "scope": "global"
+  },
+  "crypto_ipsec_profile": {
+    "scope": "global"
+  },
+  "catalogue_boot_device": {
+    "scope": "global"
+  },
+  "catalogue_call_home_off": {
+    "scope": "global"
+  },
+  "services_nat_pat": {
+    "scope": "global"
+  },
+  "services_nat_pat_remove": {
+    "scope": "global"
+  },
+  "services_domain_list_alt": {
+    "scope": "global"
+  },
+  "services_domain_list_alt_remove": {
+    "scope": "global"
+  },
+  "crypto_encryption": {
+    "scope": "root:crypto ikev2 proposal"
+  },
+  "crypto_integrity": {
+    "scope": "root:crypto ikev2 proposal"
+  },
+  "crypto_groups": {
+    "scope": "root:crypto ikev2 proposal"
+  },
+  "crypto_profile_transforms": {
+    "scope": "root:crypto ipsec profile"
+  },
+  "crypto_profile_ike": {
+    "scope": "root:crypto ipsec profile"
+  },
+  "catalogue_call_home_inactive": {
+    "scope": "root:call-home"
+  },
+  "if_mop_on": {
+    "choices": {
+      "feature": [
+        "enabled",
+        "sysid"
+      ]
+    }
+  },
+  "crypto_ike_proposal_remove": {
+    "scope": "global"
+  },
+  "crypto_transform_remove": {
+    "scope": "global"
+  },
+  "crypto_ipsec_profile_remove": {
+    "scope": "global"
+  },
+  "crypto_profile_transforms_remove": {
+    "scope": "root:crypto ipsec profile"
+  },
+  "crypto_profile_ike_remove": {
+    "scope": "root:crypto ipsec profile"
+  },
+  "crypto_profile_isakmp": {
+    "scope": "root:crypto ipsec profile"
+  },
+  "crypto_profile_isakmp_remove": {
+    "scope": "root:crypto ipsec profile"
   }
 }

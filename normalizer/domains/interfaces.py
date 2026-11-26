@@ -22,6 +22,10 @@ def handle(state,r):
         return
     item, path = entry
     rule, v, line = (r['rule'], r['values'], r['source_line'])
+    if rule in ('if_ip_mtu', 'if_ip_mtu_reset'):
+        # V1 models the link MTU only. Keep the IPv4 capture as an unmapped
+        # diagnostic instead of presenting a protocol limit as a link setting.
+        return
     fields = {'if_description': ('description', 'value'), 'if_mtu': ('mtu', 'mtu'), 'if_vrf': ('vrf', 'vrf'), 'if_legacy_vrf': ('vrf', 'vrf')}
     if rule in fields:
         field, key = fields[rule]
@@ -142,7 +146,7 @@ def handle(state,r):
     else:
         pass
     obj = item
-    direct = {'if_duplex': ('ethernet.duplex', 'duplex'), 'if_negotiation': ('ethernet.negotiation', 'negotiation'), 'if_media': ('ethernet.media', 'media'), 'if_proxyarp': ('proxy_arp', 'enabled'), 'if_proxyarp_on': ('proxy_arp', 'enabled'), 'if_redirects': ('redirects', 'enabled'), 'if_keepalive_off': ('keepalive_enabled', 'enabled'), 'if_ipv6_enable': ('ipv6.enabled', 'enabled'), 'if_unnumbered': ('ipv4.unnumbered_interface', 'interface'), 'if_mss': ('tcp_mss', 'mss'), 'if_mpls': ('mpls_enabled', 'enabled'), 'if_pim': ('pim_mode', 'mode'), 'if_isis': ('isis_process', 'process'), 'if_isis_network': ('isis_network_type', 'network_type'), 'if_ospf_network': ('ospf_network_type', 'network_type'), 'if_cdp_off': ('cdp_enabled', 'enabled'), 'if_urpf_rx': ('urpf.mode', 'mode'), 'if_urpf_any': ('urpf.mode', 'mode'), 'if_urpf_legacy': ('urpf.mode', 'mode'), 'if_ipv6_urpf_rx': ('ipv6_urpf.mode', 'mode'), 'if_ipv6_urpf_any': ('ipv6_urpf.mode', 'mode')}
+    direct = {'if_duplex': ('ethernet.duplex', 'duplex'), 'if_negotiation': ('ethernet.negotiation', 'negotiation'), 'if_media': ('ethernet.media', 'media'), 'if_proxyarp': ('proxy_arp', 'enabled'), 'if_proxyarp_on': ('proxy_arp', 'enabled'), 'if_redirects_on': ('redirects', 'enabled'), 'if_redirects': ('redirects', 'enabled'), 'if_keepalive_on': ('keepalive_enabled', 'enabled'), 'if_keepalive_period': ('keepalive_enabled', 'enabled'), 'if_keepalive_off': ('keepalive_enabled', 'enabled'), 'if_ipv6_enable_off': ('ipv6.enabled', 'enabled'), 'if_ipv6_enable': ('ipv6.enabled', 'enabled'), 'if_unnumbered': ('ipv4.unnumbered_interface', 'interface'), 'if_mss': ('tcp_mss', 'mss'), 'if_mpls': ('mpls_enabled', 'enabled'), 'if_pim': ('pim_mode', 'mode'), 'if_isis': ('isis_process', 'process'), 'if_isis_network': ('isis_network_type', 'network_type'), 'if_ospf_network': ('ospf_network_type', 'network_type'), 'if_cdp_on': ('cdp_enabled', 'enabled'), 'if_mpls_off': ('mpls_enabled', 'enabled'), 'if_cdp_off': ('cdp_enabled', 'enabled'), 'if_urpf_rx': ('urpf.mode', 'mode'), 'if_urpf_any': ('urpf.mode', 'mode'), 'if_urpf_legacy': ('urpf.mode', 'mode'), 'if_ipv6_urpf_rx': ('ipv6_urpf.mode', 'mode'), 'if_ipv6_urpf_any': ('ipv6_urpf.mode', 'mode')}
     if rule == 'if_proxyarp_reset':
         item.proxy_arp = None
         state.unbind(path + '/proxy_arp')
@@ -172,11 +176,11 @@ def handle(state,r):
     elif rule == 'if_ospf3':
         collection(obj, 'ospf_bindings').append(s.OSPFBinding(version=3, process=v['process'], area=area_id(v['area'])))
         state.bind(path + '/ospf_bindings', line, list(v))
-    elif rule == 'if_mop_off':
+    elif rule in ('if_mop_on','if_mop_off'):
         field = {'enabled': 'mop_enabled', 'sysid': 'mop_sysid'}.get(v['feature'])
         if field is None:
             raise ValueError('MOP option')
-        state.assign(obj, field, False, path, line, list(v))
+        state.assign(obj, field, v['enabled'], path, line, list(v))
     elif rule in ('if_urpf_allow_default', 'if_urpf_allow_self_ping', 'if_urpf_acl', 'if_urpf_l2_src', 'if_urpf_allow_default_acl'):
         # uRPF parameters are captured as part of the main uRPF rule
         pass

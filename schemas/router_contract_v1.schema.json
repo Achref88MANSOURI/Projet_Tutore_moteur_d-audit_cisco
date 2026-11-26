@@ -3518,6 +3518,22 @@
     "CryptoProposal": {
       "additionalProperties": false,
       "properties": {
+        "kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "ikev2_proposal",
+                "ipsec_transform_set"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kind"
+        },
         "name": {
           "minLength": 1,
           "title": "Name",
@@ -11397,6 +11413,20 @@
     "RoutingIntegrityIssue": {
       "additionalProperties": false,
       "properties": {
+        "bgp_password_independent": {
+          "anyOf": [
+            {
+              "const": true,
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Parser established that this gap cannot affect configured BGP peer/password resolution.",
+          "title": "Bgp Password Independent"
+        },
         "protocol": {
           "enum": [
             "eigrp",

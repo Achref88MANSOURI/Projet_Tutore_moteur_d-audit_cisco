@@ -169,3 +169,11 @@
 <group name="auth_bgp_password_remove*" method="table" functions="set(True, removed)">
 {{ source_line | DIGIT | to_int }} no neighbor {{ peer }} password
 </group>
+
+<group name="bgp_default_ipv4*" method="table" functions="set(True, enabled)">
+{{ source_line | DIGIT | to_int }} bgp default ipv4-unicast
+</group>
+
+<group name="bgp_enforce_first_as*" method="table" functions="set(True, enabled)">
+{{ source_line | DIGIT | to_int }} bgp enforce-first-as
+</group>

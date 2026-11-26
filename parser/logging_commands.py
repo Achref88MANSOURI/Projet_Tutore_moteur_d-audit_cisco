@@ -44,3 +44,16 @@ def target(values):
         else:
             result[key] = value
     return result
+
+
+# Global IOS logging commands which cannot declare a remote destination.
+# An unclassified keyword may be a legacy hostname or a new target syntax.
+_LOCAL_OPTIONS = frozenset("""
+    buffered buginf cns-events console count delimiter discriminator esm exception
+    facility history message-counter monitor on origin-id persistent policy-firewall
+    queue-limit rate-limit reload server-arp snmp-authfail source-interface trap userinfo
+""".split())
+
+
+def possible_destination(words):
+    return words[:1] == ['logging'] and (len(words) == 1 or words[1] not in _LOCAL_OPTIONS)

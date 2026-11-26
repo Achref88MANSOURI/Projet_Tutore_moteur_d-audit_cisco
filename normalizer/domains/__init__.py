@@ -7,11 +7,11 @@ FEATURE_RULES = {
     'catalogue_icmp_no_limit', 'catalogue_synwait', 'catalogue_domain_source', 'catalogue_tftp_source',
     'catalogue_config_register', 'catalogue_dns_view', 'catalogue_forward_protocol', 'catalogue_virtual_service',
     'catalogue_archive', 'catalogue_archive_log', 'catalogue_archive_hide', 'catalogue_cache_export',
-    'catalogue_call_home', 'catalogue_call_home_on', 'catalogue_call_home_profile', 'catalogue_call_home_active',
+    'catalogue_call_home', 'catalogue_call_home_on', 'catalogue_call_home_off', 'catalogue_call_home_profile', 'catalogue_call_home_active', 'catalogue_call_home_inactive',
     'catalogue_call_home_destination', 'catalogue_pim_autorp', 'catalogue_pim_bsr', 'catalogue_pim_discovery',
     'catalogue_pim_rp_candidate', 'catalogue_pim_ssm', 'catalogue_msdp_peer',
     'catalogue_cache_entries', 'catalogue_cache_timeout', 'catalogue_cache_enable',
-    'catalogue_flow_aggregation', 'catalogue_boot_system', 'catalogue_license',
+    'catalogue_flow_aggregation', 'catalogue_boot_system', 'catalogue_boot_device', 'catalogue_license',
     'catalogue_ifindex', 'catalogue_scheduler', 'catalogue_scheduler_none',
     'catalogue_no_cdp_log', 'catalogue_upgrade', 'catalogue_ioam',
     'catalogue_bgp_community_format', 'catalogue_call_home_contact',
@@ -42,9 +42,9 @@ def handler_for(record):
         return rip
     if rule.startswith(('auth_if_rip_', 'rip_if_')):
         return rip
-    if rule in ('if_tunnel_source', 'if_tunnel_destination'):
+    if rule.startswith(('if_tunnel_', 'crypto_')):
         return vpn
-    if rule.startswith('services_nat_static'):
+    if rule.startswith(('services_nat_', 'if_nat_role')):
         return nat
     if rule.startswith('advanced_qos') or rule == 'if_service_policy':
         return qos

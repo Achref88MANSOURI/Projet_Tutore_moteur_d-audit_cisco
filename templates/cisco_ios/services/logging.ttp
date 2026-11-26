@@ -31,11 +31,11 @@
 </group>
 
 <group name="services_logging_legacy_remove*" method="table">
-{{ source_line | DIGIT | to_int }} no logging {{ address | IP }}
+{{ source_line | DIGIT | to_int }} no logging {{ target | re("(?=[0-9A-Fa-f:.]*[.:])[0-9A-Fa-f:.]+(?: .+)?") }}
 </group>
 
 <group name="services_logging_legacy*" method="table">
-{{ source_line | DIGIT | to_int }} logging {{ address | IP }}
+{{ source_line | DIGIT | to_int }} logging {{ target | re("(?=[0-9A-Fa-f:.]*[.:])[0-9A-Fa-f:.]+(?: .+)?") }}
 </group>
 
 <group name="services_logging_trap*" method="table">

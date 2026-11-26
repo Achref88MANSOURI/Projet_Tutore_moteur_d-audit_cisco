@@ -7,7 +7,7 @@ from schemas.router_contract_v1 import AAA
 from ..models import AuditStatus as S
 from .aaa_central import resolve_group
 from collections import Counter
-from ipaddress import ip_address, ip_interface
+from ipaddress import ip_address, ip_interface, ip_network
 
 
 def section(raw,*path):
@@ -148,7 +148,7 @@ def assess_method_list(aaa,item,service,index):
     return S.PASS,paths,'Declared authentication methods and references are established; effective authentication, credentials and reachability are not certified'
 
 
-def authentication_lists(raw,service):
+def authentication_lists(raw,service,context=None):
     aaa=AAA.model_validate(section(raw,'system','aaa') or {})
     active=['system','aaa','enabled'];base=['system','aaa','authentication_method_lists']
     if aaa.enabled is False:return S.FAIL,active,'AAA new-model is explicitly disabled; dependent authentication is not enabled'
@@ -164,6 +164,11 @@ def authentication_lists(raw,service):
         if status==S.FAIL and (item.name=='default' or item.name in referenced):return status,paths,reason
         if status==S.PASS:positives.append((paths,reason))
         else:unknown.append((paths,reason))
+    if service == 'enable' and (not candidates or all(item.local_setting == 'removed' for _, item in candidates)):
+        from ..resolvers.effective_configuration import effective_context
+        effective = effective_context(context)
+        if effective and effective.qualifies(family='aaa_enable'):
+            return S.FAIL,base,'No default enable method list in the qualified complete AAA configuration'
     if aaa.enabled is not True:return S.NEEDS_REVIEW,active,'AAA activation is unknown; a list declaration alone cannot establish dependent authentication'
     if positives:
         paths,reason=positives[0];return S.PASS,paths+[active],reason
@@ -249,6 +254,15 @@ def line_property(raw,kind,field,context=None):
     return S.NEEDS_REVIEW,base,'The target property or its inventory is unknown'
 
 
+def restricted_source(entry):
+    source = dict.get(entry, 'source') or {}
+    if source.get('kind') == 'prefix':
+        return ip_network(source['prefix']).prefixlen > 0
+    if source.get('kind') == 'wildcard':
+        return source['wildcard_mask'] != '255.255.255.255'
+    return source.get('kind') == 'host'
+
+
 def line_acls(raw,same_acl=False,context=None):
     from .cis_scope import target_lines
     base=['system','management','lines'];lines=target_lines(raw,'vty')
@@ -278,10 +292,28 @@ def line_acls(raw,same_acl=False,context=None):
     from ..resolvers.effective_configuration import effective_context
     effective=effective_context(context)
     qualified=bool(effective and effective.qualifies(family='line_vty_acl'))
+    if same_acl and not (qualified and effective.qualifies(family='acl_definitions')):
+        return S.NEEDS_REVIEW,['security','acls'],'VTY references and ACL definitions need complete qualified coverage'
+    if same_acl:
+        if proof and not unresolved and all(str(name).isdigit() for _, name in refs):
+            for acl in acls:
+                if (acl['family'], acl['name']) not in refs:
+                    continue
+                permits = [entry for entry in acl['entries'] if entry['action'] == 'permit']
+                if not permits or not all(restricted_source(entry) for entry in permits):
+                    return S.NEEDS_REVIEW,proof,'The referenced ACL requires policy review; its permits do not demonstrate a restricted management source set'
+            return S.PASS,proof,'A numbered inbound VTY reference identifies a populated ACL with source-specific permits; approved management networks require policy verification'
+        nat_refs = {dict.get(rule,'acl_reference') for rule in section(raw,'nat','rules') or []}
+        candidates = [acl for acl in acls if dict.get(acl,'entries')]
+        if all(acl['family'] == 'ipv4' and acl['name'] in nat_refs and ('ipv4',acl['name']) not in refs for acl in candidates):
+            paths = [['security','acls'], base]
+            paths.extend(['nat','rules',str(i),'acl_reference'] for i, rule in enumerate(section(raw,'nat','rules') or [])
+                         if dict.get(rule, 'acl_reference'))
+            return S.FAIL,paths,'The qualified inventory contains no populated ACL identified for VTY management; any populated ACLs have a NAT reference and no inbound VTY reference'
     if missing:
         if not same_acl and qualified:
             return S.FAIL,missing[0],'An observed VTY target has no configured inbound access-class in the qualified complete configuration'
-        return S.NEEDS_REVIEW,missing[0],('No inbound VTY association is observed; control 1.2.4 wording about creating an ACL versus using it remains normatively ambiguous'
+        return S.NEEDS_REVIEW,missing[0],('An unattached ACL needs independent evidence of management purpose, or the definition inventory is incomplete'
                                          if same_acl else 'Inbound access-class absence is not proven for a complete qualified VTY scope')
     if unresolved:
         return S.NEEDS_REVIEW,unresolved[0],'The referenced inbound VTY ACL is absent, empty, duplicated or has the wrong address family'
@@ -380,6 +412,13 @@ def snmp_hosts(raw):
 
 def traps(raw,context=None):
     base=['system','snmp','trap_config'];config=section(raw,*base) or {}
+    snmp = section(raw,'system','snmp') or {}
+    in_use = dict.get(snmp,'enabled') is True or any(dict.get(snmp,key) for key in
+        ('communities','hosts','users','groups','views','trap_config'))
+    if not in_use:
+        if dict.get(snmp,'enabled') is False:
+            return S.NOT_APPLICABLE,['system','snmp','enabled'],'SNMP is explicitly disabled'
+        return S.NEEDS_REVIEW,base,'SNMP use is unknown; a running-config may omit persistent SNMPv3 users'
     enabled=dict.get(config,'enabled')
     if enabled is False:return S.FAIL,base+['enabled'],'SNMP notifications are explicitly disabled globally'
     negative=dict.get(config,'disabled_notification_types') or []

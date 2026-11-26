@@ -351,7 +351,7 @@ def handle(state, record):
     if rule.startswith('services_enable_password'):
         return enable_password(state, record)
     if rule in ('services_user', 'services_user_simple', 'services_user_no_format', 'services_user_privilege_no_format',
-                'services_user_privilege', 'services_user_remove', 'services_user_algorithm', 'services_user_nopassword'):
+                'services_user_privilege', 'services_user_remove', 'services_user_algorithm', 'services_user_nopassword', 'services_user_privilege_nopassword'):
         return user(state,record)
 
 
@@ -375,7 +375,7 @@ def user(state,record):
     assign('username',v['username'])
     if 'privilege' in v:assign('privilege_level',v['privilege'])
     if rule=='services_user_privilege':return
-    if rule=='services_user_nopassword':
+    if v.get('nopassword') is True:
         assign('credential_configured',False);assign('nopassword',True)
         assign('credential_type',None);assign('algorithm_type',None)
         return

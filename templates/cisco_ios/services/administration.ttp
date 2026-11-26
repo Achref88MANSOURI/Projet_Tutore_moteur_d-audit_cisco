@@ -500,3 +500,11 @@
 <group name="services_access_class_ipv6_default*" method="table" functions="set(True, reset)">
 {{ source_line | DIGIT | to_int }} default ipv6 access-class
 </group>
+
+<group name="services_domain_list_alt*" method="table">
+{{ source_line | DIGIT | to_int }} ip domain list {{ domain }}
+</group>
+
+<group name="services_domain_list_alt_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no ip domain list {{ domain }}
+</group>

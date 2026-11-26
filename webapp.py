@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+import socket
 import subprocess
 import sys
 import threading
@@ -204,6 +205,17 @@ def get_manifest() -> dict:
 
 
 class LocalServer(ThreadingHTTPServer):
+    # Windows permits two listeners on the same address with SO_REUSEADDR.
+    # An older HTTP process can then validate a new worker's output against
+    # the schema it imported at startup.
+    allow_reuse_address = os.name != 'nt'
+    allow_reuse_port = False
+
+    def server_bind(self):
+        if os.name == 'nt':
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
     def __init__(self, *args, **kwargs):
         # Complete the shared validation/audit import graph before HTTP threads
         # can race the first /api/catalog and /api/analyze requests. This does

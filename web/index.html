@@ -85,8 +85,10 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 <input type="file" id="file" accept=".cfg,.conf,.config,.txt,text/plain" hidden>
 <div class="drop" id="drop" role="button" tabindex="0" aria-label="Importer une configuration"><span style="font-size:22px;line-height:1;display:block;color:var(--green);margin-bottom:8px">↥</span><strong id="filename">Glissez votre fichier ici ou parcourez les fichiers</strong><small>.cfg, .conf, .config, .txt · UTF-8 · 2 Mio maximum</small></div>
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-<label for="family" style="font-size:11px;font-weight:600">Système d'exploitation</label>
+<label for="family" style="font-size:11px;font-weight:600">Famille IOS déclarée</label>
 <select id="family"><option value="ios">Cisco IOS</option><option value="iosxe">Cisco IOS-XE</option></select>
+<label for="input-scope" style="font-size:11px;font-weight:600">Configuration fournie</label>
+<select id="input-scope"><option value="unknown">Complétude inconnue</option><option value="complete">Running-config complet</option><option value="partial">Extrait partiel</option></select>
 <span style="font-size:11px;font-weight:600">Profil CIS</span>
 <span class="tag">CIS Level 1 + Level 2</span>
 </div>
@@ -105,14 +107,14 @@ interface GigabitEthernet0/0
 </div>
 <button class="primary" id="normalize" disabled style="width:100%;border:0;border-radius:8px;padding:12px 16px;color:white;background:var(--green);font-weight:600">Analyser la configuration →</button>
 <button class="secondary" id="example" type="button">Charger l’exemple de laboratoire</button>
-<div style="text-align:center;font-size:10px;color:#647577">Chaque fichier importé est traité comme un running-config complet · Ctrl + Entrée pour analyser · Un nouvel import invalide l’analyse en cours.</div>
+<div style="text-align:center;font-size:10px;color:#647577">Ctrl + Entrée pour analyser · Un nouvel import invalide l’analyse en cours.</div>
 </div></section>
 
 <!-- Section 2: Normalized Config -->
 <section class="panel" id="analysis-summary" aria-labelledby="summary-title" style="margin-bottom:20px" hidden>
 <div class="panel-head"><h2 id="summary-title">Résumé de l’analyse</h2><span class="tag" id="analysis-duration"></span></div>
 <div class="analysis-meta"><strong id="analysis-family"></strong><span id="analysis-profile"></span><span id="analysis-controls"></span></div>
-<p class="proof-note" style="padding:0 18px">Les statuts proviennent du moteur CIS. Le fichier est déclaré complet, mais une syntaxe non couverte ou une information non observable peut encore imposer un résultat indéterminé.</p>
+<p class="proof-note" style="padding:0 18px">Une preuve d’absence exige une configuration déclarée complète et une couverture suffisante des commandes du contrôle.</p>
 </section>
 <section class="panel" aria-labelledby="norm-title" style="margin-bottom:20px" hidden>
 <div class="panel-head"><h2 id="norm-title"><span class="step">02</span>RouterContractV1 normalisé</h2><span class="tag">JSON</span></div>
@@ -272,6 +274,7 @@ function changed() {
 
 source.addEventListener('input', () => { fileRead++; reading = false; originalFileText = null; changed(); });
 $('family').addEventListener('change', changed);
+$('input-scope').addEventListener('change', changed);
 
 $('example').addEventListener('click', () => {
   fileRead++; reading = false; originalFileText = null; originalFileName = 'exemple-laboratoire.cfg'; source.value = example;
@@ -309,7 +312,7 @@ window.addEventListener('drop', event => event.preventDefault());
 
 function setBusy(value) {
   busy = value;
-  for (const id of ['family','example','normalize']) $(id).disabled = value;
+  for (const id of ['family','input-scope','example','normalize']) $(id).disabled = value;
   for (const id of ['export-report','export-findings','export-normalized','export-html','copy','download']) $(id).disabled = value || normalized === null;
   $('normalize').textContent = value ? 'Analyse en cours…' : 'Analyser la configuration →';
   $('normalize').setAttribute('aria-busy', String(value));
@@ -379,7 +382,7 @@ async function runNormalize() {
   const configuration = originalFileText ?? source.value;
   if (new TextEncoder().encode(configuration).length > maxBytes) { resetNormalized(); message('La configuration dépasse 2 Mio.', 'error'); return; }
   const currentVersion = version, run = ++auditRun;
-  const family = $('family').value, inputCompleteness = 'complete';
+  const family = $('family').value, inputCompleteness = $('input-scope').value;
   const controller = new AbortController(); activeController = controller;
   let expired = false;
   const timeout = setTimeout(() => { expired = true; controller.abort(); }, 135000);
@@ -403,7 +406,7 @@ async function runNormalize() {
     $('norm-status').textContent = 'V1 · Terminé · ' + (payload.duration_ms / 1000).toLocaleString('fr-FR', {maximumFractionDigits:2}) + ' s';
     $('norm-size').textContent = new TextEncoder().encode(JSON.stringify(normalized, null, 2)).length.toLocaleString('fr-FR') + ' octets';
     $('analysis-family').textContent = family === 'iosxe' ? 'Cisco IOS-XE' : 'Cisco IOS';
-    $('analysis-profile').textContent = 'CIS Level 1 + Level 2 · Running-config complet';
+    $('analysis-profile').textContent = 'CIS Level 1 + Level 2 · ' + $('input-scope').selectedOptions[0].textContent;
     $('analysis-controls').textContent = report.scope ? `${report.findings.length} contrôles du périmètre / ${report.scope.catalog_controls} au catalogue · ${report.scope.excluded_controls.length} exclus` : report.findings.length + ' contrôles du profil';
     $('analysis-duration').textContent = (payload.duration_ms / 1000).toLocaleString('fr-FR', {maximumFractionDigits:2}) + ' s';
     $('audit-profile-tag').textContent = 'Cumulatif';
@@ -743,7 +746,7 @@ function generateHTMLReport() {
     const status = f.status; const cssClass = 'status-' + statusClass(status);
     rows += `<tr><td>${escapeHtml(cid)}</td><td>${escapeHtml(f.title)}</td><td>${escapeHtml(man.family||'')}</td><td>${escapeHtml(man.profile_level||'')}</td><td>${escapeHtml(f.execution_status||'')}</td><td>${escapeHtml(f.applicability||'')}</td><td class="${cssClass}">${escapeHtml(status)}</td><td>${escapeHtml(f.reason||'')}</td></tr>`;
   });
-  const scopeMarkup = report.scope ? '<p>' + escapeHtml(`${report.scope.eligible_controls}/${report.scope.catalog_controls} controles eligibles en configuration seule ; exclus : ${report.scope.excluded_controls.map(c => c.control_id + ' ' + c.status).join(', ')}`) + '</p>' : '';
+  const scopeMarkup = report.scope ? '<p>' + escapeHtml(`Famille déclarée ${report.scope.platform_family} · Complétude déclarée ${report.scope.input_completeness} · ${report.scope.eligible_controls}/${report.scope.catalog_controls} contrôles éligibles en configuration seule ; exclus : ${report.scope.excluded_controls.map(c => c.control_id + ' ' + c.status).join(', ')}`) + '</p>' : '';
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Rapport CIS Level 1 + Level 2 - ${escapeHtml(hostname)}</title><style>body{font:13px/1.5 Arial,sans-serif;margin:20px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px;font-size:11px}th{background:#f0f0f0}.status-PASS{color:#136d57;font-weight:bold}.status-FAIL{color:#b33a3a;font-weight:bold}.status-NEEDS_REVIEW{color:#b37400;font-weight:bold}.status-NOT_APPLICABLE{color:#647577}.status-UNKNOWN{color:#8a4a8a}</style></head><body><h1>Rapport d'audit CIS Level 1 + Level 2</h1><p><strong>Équipement:</strong> ${escapeHtml(hostname)}<br><strong>Date:</strong> ${escapeHtml(now)}<br><strong>Profil:</strong> CIS Level 1 + Level 2 (cumulatif)<br><strong>Conformité déterminable:</strong> ${compliance}</p>${scopeMarkup}<h2>Résumé</h2><p>PASS: ${pass} | FAIL: ${fail} | NEEDS_REVIEW: ${review} | NOT_APPLICABLE: ${na}</p>${diagnosticMarkup}<h2>Détails</h2><table><thead><tr><th>Control ID</th><th>Titre</th><th>Famille</th><th>Niveau</th><th>Exécution</th><th>Applicabilité</th><th>Statut</th><th>Justification</th></tr></thead><tbody>${rows}</tbody></table></body></html>`;
 }
 

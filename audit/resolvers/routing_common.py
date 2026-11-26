@@ -203,8 +203,17 @@ def interface_auth(c, protocol, interface, vrf, owner, owner_path):
     return (*matches[0], False) if matches else (None, None, False)
 
 
+def relevant_gap(issue, protocol):
+    # Old V1 documents lack the optional classifier and remain conservative.
+    if isinstance(issue, dict):
+        domain, independent = issue['protocol'], issue.get('bgp_password_independent')
+    else:
+        domain, independent = issue.protocol, issue.bgp_password_independent
+    return domain in (protocol, 'interface', 'key_chain') and not (protocol == 'bgp' and independent)
+
+
 def guarded(c, relation):
-    relevant = [i for i in c['routing'].get('integrity_issues') or [] if i['protocol'] in (relation.protocol, 'interface', 'key_chain')]
+    relevant = [i for i in c['routing'].get('integrity_issues') or [] if relevant_gap(i, relation.protocol)]
     if relevant and relation.status == 'RESOLVED':
         return relation.model_copy(update={'status': 'NOT_SUPPORTED', 'rule': relation.rule + '; ROUTING_INTEGRITY_GAP'})
     return relation
