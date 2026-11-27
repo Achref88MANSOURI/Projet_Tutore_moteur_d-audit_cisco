@@ -161,7 +161,8 @@ def validate_public_response(response):
                     raise ValueError('Invalid public exact evidence')
                 for command in link.commands:
                     if (not 1 <= command.source_line <= len(proof.source_lines)
-                            or proof.source_lines[command.source_line - 1].masked
+                            or proof.source_lines[command.source_line - 1].masked != (command.redacted is True)
+                            or command.redacted is True and link.quality != Quality.PARTIAL
                             or any(not 1 <= n < command.source_line for n in command.context_lines)):
                         raise ValueError('Invalid public command origin')
 

@@ -109,8 +109,14 @@ def issues(engine):
               and line not in engine.structural and line not in engine.lifecycle_events):
             reason = 'UNMAPPED'
         if reason:
+            interface_independent = routing_auth_independent(node, engine.nodes, protocol, reason)
+            bgp_independent = bgp_password_independent(node, engine.nodes, protocol)
+            outside_scope = interface_independent or (
+                reason == 'UNRECOGNIZED' and protocol == 'bgp' and bgp_independent
+                and node.text in ('bgp fast-external-fallover', 'no bgp fast-external-fallover'))
             result.append(RoutingIntegrityIssue(protocol=protocol, source_line=line, reason=reason,
-                bgp_password_independent=bgp_password_independent(node, engine.nodes, protocol) or None,
-                routing_auth_independent=routing_auth_independent(node, engine.nodes, protocol, reason) or None,
+                bgp_password_independent=bgp_independent or None,
+                routing_auth_independent=interface_independent or None,
+                classification='OUTSIDE_NORMALIZED_SCOPE' if outside_scope else None,
                 key_chain_owner=key_chain_owner(node, engine, protocol)))
     return result or None

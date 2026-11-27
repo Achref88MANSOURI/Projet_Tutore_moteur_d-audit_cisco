@@ -273,6 +273,11 @@ def extract(text, *, official=True, community_categories=None):
                             continue  # canonical update retains malformed suffixes for invalidation
                         if rule in ('services_logging_update', 'services_logging_remove', 'services_logging_legacy', 'services_logging_legacy_remove'):
                             record.update(logging_target(record))
+                        if rule in ('services_ntp_association_options', 'services_ntp_association_options_remove'):
+                            if nodes[line].parent is not None or record.get('association') not in ('server', 'peer'):
+                                continue
+                            from .ntp_association import decode
+                            record.update(decode(record))
                         global_rules={'services_login_logging','services_timestamp','services_timestamp_plain','services_console_off','services_source_route_off',
                             'services_lookup_off','services_password_encryption_off','services_ipv6_routing','services_http_auth','services_community_expanded',
                             'services_flow_source','services_flow_version','services_flow_timeout',

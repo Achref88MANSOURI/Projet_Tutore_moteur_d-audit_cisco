@@ -166,17 +166,29 @@ def handle(state, r):
         field = 'hostname' if rule == 'services_hostname_remove' else 'domain_name'
         setattr(system.identity, field, None)
         state.unbind('system/identity/' + field)
+        if field == 'domain_name':
+            state.assign(system.identity, 'domain_name_setting', 'removed', 'system/identity', line)
+    elif rule in ('services_domain_default', 'services_domain_alt_default'):
+        system.identity.domain_name = None
+        state.unbind('system/identity/domain_name')
+        state.assign(system.identity, 'domain_name_setting', 'default', 'system/identity', line)
     elif rule == 'services_version':
         state.assign(state.c.device, 'software_version', v['version'], 'device', line)
     elif rule in ('services_timestamp', 'services_timestamp_plain', 'services_timestamp_remove', 'services_timestamp_remove_all', 'services_timestamp_bare'):
         timestamp(state, r)
     elif rule in ('services_domain', 'services_domain_alt'):
         state.assign(system.identity, 'domain_name', v['domain'], 'system/identity', line)
+        state.assign(system.identity, 'domain_name_setting', 'configured', 'system/identity', line)
     elif rule == 'services_dns':
         values = [str(ip_address(value)) for value in v['addresses'].split()]
         for value in values:
             collection(system.dns, 'servers').append(value)
             state.bind(f'system/dns/servers/{len((system.dns.servers or [])) - 1}', line)
+    elif rule in ('services_ntp_association_options', 'services_ntp_association_options_remove'):
+        if not v.get('supported'):
+            state.uncertain.add(line)
+            return
+        ntp_association(state, r)
     elif rule.startswith('services_ntp') and 'address' in v:
         ntp_association(state, r)
     elif rule in ('services_logging', 'services_logging_legacy', 'services_logging_update', 'services_logging_remove', 'services_logging_legacy_remove',
@@ -192,6 +204,7 @@ def handle(state, r):
     elif rule == 'services_logging_buffered_size':
         if 4096 <= v['size'] <= 2147483647:
             state.assign(system.logging, 'buffered_size', v['size'], 'system/logging', line)
+            state.assign(system.logging, 'buffered_setting', 'configured', 'system/logging', line)
     elif rule in ('services_logging_buffered', 'services_logging_buffered_severity', 'services_logging_buffered_discriminator'):
         logging = system.logging
         if rule == 'services_logging_buffered':
@@ -205,7 +218,10 @@ def handle(state, r):
         state.bind('system/logging/buffered_size', line, list(v))
         state.bind('system/logging/buffered_severity', line, list(v))
         state.bind('system/logging/buffered_discriminator', line, list(v))
-    elif rule == 'services_logging_buffered_remove':
+        state.assign(logging, 'buffered_setting', 'configured', 'system/logging', line)
+    elif rule == 'services_logging_buffered_bare':
+        state.assign(system.logging, 'buffered_setting', 'configured', 'system/logging', line)
+    elif rule in ('services_logging_buffered_remove', 'services_logging_buffered_default'):
         logging = system.logging
         logging.buffered_size = None
         logging.buffered_severity = None
@@ -213,6 +229,7 @@ def handle(state, r):
         state.unbind('system/logging/buffered_size')
         state.unbind('system/logging/buffered_severity')
         state.unbind('system/logging/buffered_discriminator')
+        state.assign(logging, 'buffered_setting', 'removed' if rule.endswith('_remove') else 'default', 'system/logging', line)
     elif rule in ('services_logging_console',):
         system.logging.console_severity = v['severity']
         system.logging.console_logging = True
@@ -536,13 +553,19 @@ def resolve(state, r):
         existing.credential_format = credential_format
         state.bind(f'system/ntp/authentication_keys/{idx}/identifier', line)
         state.bind(f'system/ntp/authentication_keys/{idx}/algorithm', line)
-        state.bind(f'system/ntp/authentication_keys/{idx}/credential_format', line)
+        state.bind(f'system/ntp/authentication_keys/{idx}/secret_configured', line)
+        format_path = f'system/ntp/authentication_keys/{idx}/credential_format'
+        if credential_format is None:
+            state.unbind(format_path)
+        else:
+            state.bind(format_path, line)
     elif rule == 'services_ntp_auth_key_remove':
         ntp = system.ntp
         identifier = v['identifier']
         path='system/ntp/authentication_keys'
         publish_entries(state,ntp,'authentication_keys',path,
             [(item,owners) for item,owners in owned_entries(state,ntp,'authentication_keys',path) if item.identifier!=identifier])
+        state.consumed[line].update(v)
     elif rule in ('services_ntp_master', 'services_ntp_master_no_stratum', 'services_ntp_master_remove'):
         state.assign(system.ntp, 'master', v.get('enabled', True), 'system/ntp', line)
     elif rule in ('services_login_block', 'services_login_block_remove'):
@@ -1056,11 +1079,13 @@ def snmp_community(state, record):
 
 def ntp_association(state,record):
     v=record['values'];rule=record['rule'];owner=state.c.system.ntp
-    association='peer' if 'peer' in rule else 'server'
+    association=v.get('association') or ('peer' if 'peer' in rule else 'server')
     identity=(v['address'],v.get('vrf'),association)
     match=lambda item:(item.address,item.network_instance,item.association_type)==identity
     item=None if v.get('removed') else s.NTPServer(address=v['address'],network_instance=v.get('vrf'),association_type=association,prefer=True if v.get('prefer') else None,source_interface=v.get('source'),key_id=v.get('key_id'),version=v.get('version'))
     replace_owned(state,owner,'servers','system/ntp/servers',match,item,record['source_line'])
+    if v.get('removed'):
+        state.consumed[record['source_line']].update(v)
 
 
 def snmp_traps(state,record):

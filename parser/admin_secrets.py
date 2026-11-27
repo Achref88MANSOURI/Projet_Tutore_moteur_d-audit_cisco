@@ -114,7 +114,7 @@ def redact_admin_secrets(text, *, identities=None, community_categories=None):
             if match:
                 prefix = match.end()
                 break
-        if prefix is None and re.match(r'^aaa group server (?:radius|tacacs\+) ', root, re.I):
+        if prefix is None and re.match(r'^aaa group server (?:radius|tacacs\+?) ', root, re.I):
             private = re.match(r'^(?:no\s+)?(?:server-private|server)\s+.+?\s+key\s+', value, re.I)
             if private:
                 prefix = private.end()  # Redact unsupported legacy/private endpoints too.
@@ -131,13 +131,15 @@ def redact_admin_secrets(text, *, identities=None, community_categories=None):
             result.append(raw)
             continue
         payload = value[prefix:].strip()
-        if not payload or payload == MARKER or re.fullmatch(r'\d+ ' + MARKER, payload):
+        if not payload or payload in (MARKER, '__ADMIN_SECRET_UNCERTAIN__') or re.fullmatch(r'\d+ ' + MARKER, payload):
             result.append(raw)
             continue
-        # A lone IOS type token is not a credential. Leave the malformed line
-        # recognizable to coverage, but never manufacture a presence marker.
+        # A lone number may be either a malformed type token or a numeric
+        # secret. Hide it without asserting that a credential exists.
         if payload.isdigit():
-            result.append(raw)
+            indent = raw[:len(raw)-len(raw.lstrip())]
+            ending = '\r\n' if raw.endswith('\r\n') else '\n' if raw.endswith('\n') else ''
+            result.append(indent + value[:prefix] + '__ADMIN_SECRET_UNCERTAIN__' + ending)
             continue
         tokens = payload.split(maxsplit=1)
         format_prefix = tokens[0] + ' ' if len(tokens) == 2 and tokens[0].isdigit() else ''

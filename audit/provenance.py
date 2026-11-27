@@ -22,6 +22,7 @@ class CommandOrigin(PublicModel):
     source_line: int = Field(ge=1)
     context_lines: tuple[int, ...] = ()
     role: Role
+    redacted: Literal[True] | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class ContextOrigin(PublicModel):
@@ -108,12 +109,16 @@ def enrich_findings(result, report, *, document_id, max_bytes=MAX_PROVENANCE_BYT
             for cid in entry.contribution_ids:
                 contribution = contributions[cid]
                 capture = captures[contribution.capture_id]
-                if (contribution.state != State.ACTIVE or contribution.quality != Quality.EXACT
-                        or sidecar.source.lines[capture.source_line - 1].masked):
+                masked = sidecar.source.lines[capture.source_line - 1].masked
+                if contribution.state != State.ACTIVE or capture.ambiguous or contribution.quality == Quality.CONTEXTUAL:
                     notes.append('REDACTED_OR_INCOMPLETE_SOURCE')
                     continue
+                if masked:
+                    if contribution.quality != Quality.PARTIAL:
+                        continue
+                    notes.append('REDACTED_OR_INCOMPLETE_SOURCE')
                 command = CommandOrigin(source_line=capture.source_line, context_lines=capture.context_lines,
-                                        role=contribution.role)
+                                        role=contribution.role, redacted=True if masked else None)
                 if command not in commands:
                     commands.append(command)
             commands.sort(key=lambda c: (c.source_line, c.role.value))
@@ -152,6 +157,13 @@ def enrich_findings(result, report, *, document_id, max_bytes=MAX_PROVENANCE_BYT
                         child_commands, child_notes, child_quality = origins(child)
                         related.append(ContextOrigin(json_pointer=pointer, quality=child_quality,
                                                      commands=child_commands, limitations=child_notes))
+                for ref in entry.references:
+                    if ref.target_pointer in entries:
+                        target = entries[ref.target_pointer]
+                        linked, target_notes, target_quality = origins(target)
+                        if linked:
+                            related.append(ContextOrigin(json_pointer=ref.target_pointer, quality=target_quality,
+                                                         commands=linked, limitations=target_notes))
                 claim = {Quality.EXACT: 'VALUE_ORIGIN', Quality.CONTEXTUAL: 'CONTEXT_ONLY',
                          Quality.PARTIAL: 'INCOMPLETE_ORIGIN', Quality.UNAVAILABLE: 'NO_SOURCE'}[quality]
                 evidence.append(EvidenceOrigin(evidence_index=index, json_pointer=item.json_pointer, quality=quality,

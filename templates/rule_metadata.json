@@ -118,6 +118,18 @@
   "services_domain_alt_remove": {
     "scope": "global"
   },
+  "services_domain_default": {
+    "scope": "global"
+  },
+  "services_domain_alt_default": {
+    "scope": "global"
+  },
+  "services_logging_buffered_default": {
+    "scope": "global"
+  },
+  "services_logging_buffered_bare": {
+    "scope": "global"
+  },
   "services_logging_trap_remove": {
     "scope": "global"
   },
@@ -752,7 +764,8 @@
     "choices": {
       "protocol": [
         "radius",
-        "tacacs+"
+        "tacacs+",
+        "tacacs"
       ]
     }
   },
@@ -1505,7 +1518,8 @@
     "choices": {
       "protocol": [
         "radius",
-        "tacacs+"
+        "tacacs+",
+        "tacacs"
       ]
     }
   },

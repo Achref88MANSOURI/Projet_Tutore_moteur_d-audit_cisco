@@ -308,6 +308,14 @@
 {{ source_line | DIGIT | to_int }} no ip domain name
 </group>
 
+<group name="services_domain_default*" method="table" functions="set(True, reset)">
+{{ source_line | DIGIT | to_int }} default ip domain-name
+</group>
+
+<group name="services_domain_alt_default*" method="table" functions="set(True, reset)">
+{{ source_line | DIGIT | to_int }} default ip domain name
+</group>
+
 
 
 <group name="services_domain_list*" method="table">

@@ -14,6 +14,38 @@ from .validation import validate_record
 
 MASK = '[MASKED]'
 
+# Exact captures with public operands only. Opaque names containing punctuation
+# outside this vocabulary are kept masked even when the mapping succeeded.
+_PUBLIC_RULES = (
+    'admin_aaa_group', 'admin_aaa_group_member', 'admin_aaa_group_member_address',
+    'admin_aaa_group_tacacs_source', 'admin_aaa_group_radius_source',
+    'admin_authentication_enable', 'admin_accounting_commands', 'admin_accounting_exec',
+    'admin_accounting_connection', 'admin_accounting_network', 'admin_accounting_system',
+    'services_radius', 'services_tacacs', 'services_tacacs_legacy_host', 'services_auth_address',
+    'services_tacacs_source', 'services_radius_source', 'services_logging_source', 'services_logging_source_vrf',
+    'services_ntp_global_source', 'services_ntp_authenticate', 'services_ntp_authenticate_remove',
+    'services_snmp_group_v3_plain', 'services_snmp_enable_traps_remove_all',
+    'services_snmp_trap_source', 'services_hostname', 'catalogue_tftp_source',
+    'if_ipv4', 'if_ipv4_secondary', 'if_acl4', 'if_acl6',
+    'services_access_class', 'services_access_class_vrf', 'services_access_class_out', 'services_access_class_ipv6',
+    'acl_header_std', 'acl_header_ext', 'acl_header_ipv6', 'services_nat_pat',
+    'services_timestamp', 'services_timestamp_plain', 'services_source_route_on', 'services_source_route_off',
+    'services_bootp_server', 'services_bootp_server_off', 'services_dhcp', 'services_dhcp_off',
+    'services_ident', 'services_ident_off', 'services_pad', 'services_pad_off',
+    'services_tcp_keepalives_in', 'services_tcp_keepalives_in_off',
+    'services_tcp_keepalives_out', 'services_tcp_keepalives_out_off',
+    'eigrp_header', 'eigrp_header6', 'eigrp_af_interface', 'eigrp_network', 'eigrp_network_wildcard',
+    'eigrp_authentication_md5', 'eigrp_authentication_key_chain',
+    'eigrp_if_authentication_md54', 'eigrp_if_authentication_key_chain4',
+    'ospf_header', 'ospf_header_vrf', 'ospf_network', 'auth_ospf_area_digest', 'auth_ospf_area_plain',
+    'catalogue_rip', 'catalogue_rip_version', 'catalogue_rip_network',
+    'auth_key_chain', 'auth_key_id',
+)
+_PUBLIC_CONTEXTS = {'services_line', 'if_header', 'admin_aaa_group', 'services_tacacs',
+                    'services_radius', 'acl_header_std', 'acl_header_ext', 'acl_header_ipv6',
+                    'eigrp_header', 'eigrp_header6', 'ospf_header', 'ospf_header_vrf',
+                    'catalogue_rip', 'auth_key_chain'}
+
 
 class SourceLine(BaseModel):
     model_config = ConfigDict(extra='forbid', frozen=True)
@@ -70,8 +102,12 @@ def displayable(record):
                 'admin_ssh_timeout_remove', 'services_ssh_timeout_remove',
                 'admin_ssh_retries', 'admin_ssh_retries_remove',
                 'services_password_encryption_on', 'services_password_encryption_off',
-                'services_logging_on', 'services_logging_off', 'services_logging_buffered_size'}:
+                'services_logging_on', 'services_logging_off', 'services_logging_buffered_size',
+                'services_logging_buffered_remove', 'services_logging_buffered_default', 'services_logging_buffered_bare',
+                'services_domain_remove', 'services_domain_alt_remove', 'services_domain_default', 'services_domain_alt_default'}:
         return not record['context_lines']
+    if rule in {'services_domain', 'services_domain_alt'}:
+        return not record['context_lines'] and bool(re.fullmatch(r'[A-Za-z0-9_.-]{1,253}', v['domain']))
     if rule in {'services_logging_buffered', 'services_logging_console', 'services_logging_trap'}:
         severities = {'emergencies', 'alerts', 'critical', 'errors', 'warnings',
                       'notifications', 'informational', 'debugging', *map(str, range(8))}
@@ -90,6 +126,22 @@ def displayable(record):
         # its greedy target capture merely because an address was recovered.
         return (not record['context_lines'] and v.get('supported') is True
                 and ('vrf' not in v or bool(re.fullmatch(r'[A-Za-z0-9_.-]{1,64}', v['vrf']))))
+    if rule.startswith('services_ntp_association_options'):
+        return v.get('supported') is True and not record['context_lines']
+    if rule in ('admin_authentication_enable', 'admin_accounting_commands', 'admin_accounting_exec',
+                'admin_accounting_connection', 'admin_accounting_network', 'admin_accounting_system'):
+        method = r'(?:group [A-Za-z0-9_.+-]{1,64}|enable|line|none)'
+        return (not record['context_lines'] and bool(re.fullmatch(r'[A-Za-z0-9_.-]{1,64}', v.get('name', '')))
+                and bool(re.fullmatch(method + r'(?: ' + method + r'){0,3}', v.get('methods', '')))
+                and v.get('accounting_mode') in (None, 'start-stop', 'stop-only', 'wait-start'))
+    if rule in ('services_snmp_enable_traps', 'services_snmp_enable_traps_remove'):
+        return (not record['context_lines'] and
+                bool(re.fullmatch(r'snmp(?: +(?:authentication|linkup|linkdown|coldstart|warmstart))*', v.get('types', ''))))
+    if rule in _PUBLIC_RULES or re.fullmatch(
+            r'acl_(?:standard|extended)_(?:[01]_){4}[01]|services_ntp_(?:peer_)?(?:vrf_)?(?:key|prefer|source)|services_ntp_trusted_key(?:_single)?|eigrp_af_[01]{3}',
+            rule) or rule in ('services_ntp', 'services_ntp_peer', 'services_ntp_vrf', 'services_ntp_peer_vrf'):
+        return all(type(value) in (bool, int) or isinstance(value, str)
+                   and re.fullmatch(r'[A-Za-z0-9_.:/+ -]{1,256}', value) for value in v.values())
     return False
 
 
@@ -109,7 +161,7 @@ def build_safe_view(text, extracted):
                        and node.text == body.strip() and displayable(record))
         if visible and record['context_lines']:
             root = extracted['records'].get(record['root_line'])
-            visible = bool(root and root['rule'] in ('services_line', 'if_header') and displayable(root))
+            visible = bool(root and root['rule'] in _PUBLIC_CONTEXTS and displayable(root))
         blank = not body.strip(' \t') and len(body) <= 512
         lines.append(SourceLine(number=number, text=body if visible or blank else MASK,
                                 ending=ending, masked=not (visible or blank)))

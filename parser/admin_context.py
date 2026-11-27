@@ -11,11 +11,12 @@ def allowed(rule, node, nodes, values):
     direct = node.parent == root.line
     if rule in ('services_aaa_on', 'services_aaa_off'):
         return node.parent is None  # 'aaa new-model' only exists in global configuration.
-    if rule in ('admin_aaa_group_member','admin_aaa_group_member_remove'):
-        return direct and re.fullmatch(r'aaa group server (?:radius|tacacs\+) \S+', root.text) is not None
+    if rule in ('admin_aaa_group_member','admin_aaa_group_member_remove',
+                'admin_aaa_group_member_address','admin_aaa_group_member_address_remove'):
+        return direct and re.fullmatch(r'aaa group server (?:radius|tacacs\+?) \S+', root.text) is not None
     if rule in ('admin_aaa_group_radius_source', 'admin_aaa_group_radius_source_remove',
                 'admin_aaa_group_tacacs_source', 'admin_aaa_group_tacacs_source_remove'):
-        return direct and re.fullmatch(r'aaa group server (?:radius|tacacs\+) \S+', root.text) is not None
+        return direct and re.fullmatch(r'aaa group server (?:radius|tacacs\+?) \S+', root.text) is not None
     if rule.startswith('admin_server_key') or rule in ('services_auth_address', 'services_auth_ports'):
         if not direct or re.fullmatch(r'(?:radius|tacacs) server \S+', root.text) is None:
             return False

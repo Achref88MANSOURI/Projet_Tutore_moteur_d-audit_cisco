@@ -21,6 +21,9 @@ def summary(engine):
         words=tokens[1:] if action else tokens
         families=[]
         if words[:1]==['username']:families=['local_users']
+        elif words[:2]==['ip','domain-name'] or words[:3]==['ip','domain','name']:
+            families=['domain_name']
+        elif words[:2]==['logging','buffered']:families=['logging_buffered']
         elif words[:2]==['enable','secret']:families=['enable_secret']
         elif words[:2]==['enable','password']:families=['enable_password']
         elif words[:2]==['service','password-encryption']:families=['password_encryption']
@@ -54,11 +57,17 @@ def summary(engine):
         elif words[:2]==['ntp','source']:families=['ntp_source']
         elif words[:3] in (['ip','radius','source-interface'],['ip','tacacs','source-interface']):
             families=['aaa_source_interface']
+        elif 'source-interface' in words and ('tacacs' in words or 'radius' in words):
+            families=['aaa_source_interface']
+        elif words[:2]==['tacacs-server','key']:
+            families=['tacacs_global_key']
         elif words[:3]==['ip','tftp','source-interface']:families=['tftp_source']
         elif words[:2] in (['tacacs-server','host'],['tacacs','server'],['radius-server','host'],['radius','server']):
             families=['aaa_servers']
         elif words[:3] in (['aaa','authentication','login'],['aaa','authentication','enable']):
             families=['aaa_'+words[2]]
+        elif words[:3]==['aaa','group','server']:
+            families=['aaa_members']
         elif words[:2]==['aaa','accounting'] and len(words)>2:
             families=['aaa_accounting_'+words[2]]
         elif words[:2]==['aaa','new-model']:families=['aaa_login','aaa_enable','aaa_enabled']
@@ -69,6 +78,10 @@ def summary(engine):
             families=['snmp_notifications']
         root=engine.nodes.get(node.root)
         header=(root.text.lower().split() if root else [])
+        if header[:3] == ['aaa','group','server'] and words[:1] in (['server'], ['server-private']):
+            families.append('aaa_members')
+        if header[:3] == ['aaa','group','server'] and (words[:1] == ['vrf'] or words[:3] == ['ip','vrf','forwarding']):
+            families.append('aaa_source_interface')
         if header[:1]==['line'] and len(header)>1:
             kind='con' if header[1]=='console' else header[1]
             if kind in ('con','aux','tty','vty'):
@@ -80,8 +93,12 @@ def summary(engine):
                 elif words[:1]==['access-class'] or words[:2]==['ipv6','access-class']:families=[f'line_{kind}_acl']
         if header[:1]==['interface'] and words[:5]==['ip','verify','unicast','source','reachable-via']:
             families=['interface_urpf']
+        if header[:1] == ['interface'] and words[:2] == ['ip', 'address']:
+            families.append('interface_addresses')
         if node.parent is None and possible_destination(words):
             families.append('logging_destinations')
+        if node.parent is None and words[:1] == ['snmp-server']:
+            families.append('snmp_activity')
         acl_command = (node.family in ('acl_standard', 'acl_extended') or words[:1] == ['access-list']
                        or words[:2] in (['ip','access-list'], ['ipv6','access-list']))
         if acl_command and words != ['ip', 'access-list', 'helper', 'egress', 'check']:
@@ -105,6 +122,17 @@ def summary(engine):
         if 'logging_destinations' in families:
             known = bool(known and record['rule'] in ('services_logging_update', 'services_logging_remove',
                 'services_logging_legacy', 'services_logging_legacy_remove') and record['values'].get('supported'))
+        if 'ntp_servers' in families and known and record['rule'] in ('services_ntp_association_options', 'services_ntp_association_options_remove'):
+            known = bool(record['values'].get('supported'))
+        if 'domain_name' in families:
+            known = bool(known and node.parent is None and record['rule'] in (
+                'services_domain', 'services_domain_alt', 'services_domain_remove',
+                'services_domain_alt_remove', 'services_domain_default', 'services_domain_alt_default'))
+        if 'logging_buffered' in families:
+            known = bool(known and node.parent is None and record['rule'] in (
+                'services_logging_buffered', 'services_logging_buffered_size', 'services_logging_buffered_severity',
+                'services_logging_buffered_discriminator', 'services_logging_buffered_bare',
+                'services_logging_buffered_remove', 'services_logging_buffered_default'))
         if 'acl_definitions' in families:
             known = known and (engine.is_complete(line) or line in engine.completed_history
                                or line in engine.structural or line in engine.retired)
@@ -118,8 +146,16 @@ def summary(engine):
                 'logging_enabled', 'logging_console', 'logging_trap',
                 'ntp_authenticate', 'dhcp_service', 'identd',
                 'classic_pad', 'tcp_keepalives_in', 'tcp_keepalives_out',
+                'domain_name', 'logging_buffered',
             } and node.parent is None:
-                effective[(family, None)] = (line, bool(known and (engine.is_complete(line) or line in engine.completed_history)))
+                observed = bool(known and (engine.is_complete(line) or line in engine.completed_history))
+                # A severity-only/bare logging command need not replace an
+                # earlier uncertain size. Explicit size, no and default do.
+                prior = effective.get((family, None))
+                partial_buffer_update = (family == 'logging_buffered' and known and record['rule'] in (
+                    'services_logging_buffered_severity', 'services_logging_buffered_discriminator', 'services_logging_buffered_bare'))
+                if not (partial_buffer_update and prior is not None and not prior[1]):
+                    effective[(family, None)] = (line, observed)
             if family.startswith('line_') and family.endswith(('_auth', '_transport', '_timeout', '_exec')):
                 if line == node.root:
                     if not known:

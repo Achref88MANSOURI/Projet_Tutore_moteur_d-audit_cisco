@@ -154,6 +154,26 @@
 {{ source_line | DIGIT | to_int }} no server name {{ name }}
 </group>
 
+<group name="admin_aaa_group_member_address*" method="table">
+{{ source_line | DIGIT | to_int }} server {{ address }}
+</group>
+
+<group name="admin_aaa_group_member_address_remove*" method="table" functions="set(True, removed)">
+{{ source_line | DIGIT | to_int }} no server {{ address }}
+</group>
+
+<group name="admin_tacacs_global_key*" method="table" functions="set(True, configured)">
+{{ source_line | DIGIT | to_int }} tacacs-server key __ADMIN_SECRET_PRESENT__
+</group>
+
+<group name="admin_tacacs_global_key_format*" method="table" functions="set(True, configured)">
+{{ source_line | DIGIT | to_int }} tacacs-server key {{ credential_format }} __ADMIN_SECRET_PRESENT__
+</group>
+
+<group name="admin_tacacs_global_key_remove*" method="table" functions="set(True, removed)">
+{{ source_line | DIGIT | to_int }} no tacacs-server key
+</group>
+
 <group name="admin_aaa_group_remove*" method="table" functions="set(True, removed)">
 {{ source_line | DIGIT | to_int }} no aaa group server {{ protocol }} {{ name }}
 </group>
@@ -180,6 +200,10 @@
 
 <group name="admin_server_key_remove_format*" method="table" functions="set(True, removed)">
 {{ source_line | DIGIT | to_int }} no key {{ credential_format }} __ADMIN_SECRET_PRESENT__
+</group>
+
+<group name="admin_server_key_remove_bare*" method="table" functions="set(True, removed)">
+{{ source_line | DIGIT | to_int }} no key
 </group>
 
 <group name="services_radius_source*" method="table">

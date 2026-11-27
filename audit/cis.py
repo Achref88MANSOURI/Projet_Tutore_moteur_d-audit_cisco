@@ -480,29 +480,26 @@ def _eval_1_2_2(raw: dict, control: dict, evidence: dict | None) -> tuple[AuditS
     parts = ["system", "management", "lines"]
     if not lines:
         return AuditStatus.NEEDS_REVIEW, parts, 'VTY coverage is unknown; no exhaustive inventory is supplied'
-    vty_lines = [line for line in lines if line.get("name", "").startswith("vty")]
+    vty_lines = cis_scope.target_lines(raw, 'vty')
 
     if not vty_lines:
         return AuditStatus.NEEDS_REVIEW, parts, 'No observed VTY group; absence or inapplicability is not established'
 
-    unknown = None
-    for line in vty_lines:
+    pending, violations, successes = [], [], []
+    for index, line in vty_lines:
+        path = parts + [str(index), 'allowed_transports']
         transports = line.get("allowed_transports")
-        if transports is None:
-            if unknown is None:
-                unknown = parts + [str(lines.index(line)), "allowed_transports"]
-            continue
-        if transports == ['all']:
-            return AuditStatus.FAIL, parts, f"VTY line '{line.get('name')}' allows all transports, not SSH only"
-        if "ssh" not in transports:
-            return AuditStatus.FAIL, ["system", "management", "lines"], f"VTY line '{line.get('name')}' does not allow SSH transport"
-        # Check that ONLY ssh is allowed (no telnet, rlogin, or other protocols)
-        if len(transports) != 1 or transports[0] != "ssh":
-            return AuditStatus.FAIL, ["system", "management", "lines"], f"VTY line '{line.get('name')}' allows non-SSH transports: {transports} (must be SSH only)"
-
-    if unknown is not None:
-        return AuditStatus.NEEDS_REVIEW, unknown, 'Observed VTY transport is unknown; no platform default is assumed'
-    return AuditStatus.PASS, parts, "All configured VTY groups allow only SSH; parser coverage and input completeness are qualified separately"
+        if transports is None or cis_scope.line_gap(raw, evidence, 'vty', 'transport', line['name']):
+            pending.append(path)
+        elif transports != ['ssh']:
+            violations.append(path)
+        else:
+            successes.append(path)
+    if violations:
+        return AuditStatus.FAIL, violations, 'Observed VTY groups do not permit SSH exclusively'
+    if pending:
+        return AuditStatus.NEEDS_REVIEW, pending, 'Observed VTY transport is unknown'
+    return AuditStatus.PASS, successes, 'All configured VTY groups allow only SSH'
 
 
 def _eval_1_2_6(raw: dict, control: dict, evidence: dict | None) -> tuple[AuditStatus, list[str], str]:
@@ -564,7 +561,8 @@ def _eval_1_5_4(raw: dict, control: dict, evidence: dict | None) -> tuple[AuditS
         return AuditStatus.NEEDS_REVIEW, ["system", "snmp", "communities"], "A declared community has unresolved access; implicit RO is not applied without a qualified complete inventory"
     detail = ("No RW community exists in the qualified complete inventory; communities without an access keyword resolve to implicit RO (C12)"
               if qualified else "No RW communities found")
-    return AuditStatus.PASS, ["system", "snmp", "communities"], detail
+    paths = [['system', 'snmp', 'communities', str(i), 'access'] for i, _ in enumerate(communities)]
+    return AuditStatus.PASS, paths or ["system", "snmp", "communities"], detail
 
 
 def _eval_1_5_9(raw: dict, control: dict, evidence: dict | None) -> tuple[AuditStatus, list[str], str]:
@@ -653,14 +651,15 @@ def _banner_presence(raw: dict, kind: str, context=None) -> tuple[AuditStatus, l
     parts = ["system", "identity", "banners"]
     _, banners = _lookup(raw, parts)
     banners = banners or []
-    for item in banners:
+    for index, item in enumerate(banners):
         if item.get("type") == kind:
             present = item.get("text_present")
+            pointer = parts + [str(index), 'text_present']
             if present is True:
-                return AuditStatus.PASS, parts, f"{kind.upper()} banner has explicitly configured text; legal approval and effective display are not established"
+                return AuditStatus.PASS, pointer, f"{kind.upper()} banner has explicitly configured text; legal approval and effective display are not established"
             if present is False:
-                return AuditStatus.FAIL, parts, f"{kind.upper()} banner is explicitly empty"
-            return AuditStatus.NEEDS_REVIEW, parts, "Banner text presence is unknown"
+                return AuditStatus.FAIL, pointer, f"{kind.upper()} banner is explicitly empty"
+            return AuditStatus.NEEDS_REVIEW, pointer, "Banner text presence is unknown"
     if _proven_absent(
             context, rule=f'{kind.upper()}_BANNER_PROVEN_ABSENT',
             reference_id='C19', qualification='IOS_IOSXE_BANNER_DEFINITION',
@@ -708,7 +707,8 @@ def _eval_1_2_1(raw: dict, control: dict, evidence: dict | None) -> tuple[AuditS
         priv = user.get("privilege_level")
         if priv is None or priv != 1:
             return AuditStatus.FAIL, ["system", "aaa", "local_users"], f"User '{user.get('username')}' has privilege level {priv}, expected 1"
-    return AuditStatus.PASS, ["system", "aaa", "local_users"], "All local users have privilege level 1"
+    return AuditStatus.PASS, [['system', 'aaa', 'local_users', str(i), 'privilege_level']
+                              for i, _ in enumerate(local_users)], "All local users have privilege level 1"
 
 
 def _eval_1_4_3(raw: dict, control: dict, evidence: dict | None) -> tuple[AuditStatus, list[str], str]:
@@ -727,7 +727,9 @@ def _eval_1_4_3(raw: dict, control: dict, evidence: dict | None) -> tuple[AuditS
             return AuditStatus.FAIL, ["system", "aaa", "local_users"], f"User '{user.get('username')}' has no credential configured"
         if cred_type.partition(':')[0] not in ("secret", "8", "9", "5"):
             return AuditStatus.FAIL, ["system", "aaa", "local_users"], f"User '{user.get('username')}' uses credential type '{cred_type}', expected secret (type 5/8/9)"
-    return AuditStatus.PASS, ["system", "aaa", "local_users"], "All local users have secret credentials configured"
+    return AuditStatus.PASS, [['system', 'aaa', 'local_users', str(i), field]
+                              for i, _ in enumerate(local_users)
+                              for field in ('credential_type', 'credential_configured')], "All local users have secret credentials configured"
 
 
 # --- Groupe 3: Services globaux F07 ---
@@ -850,11 +852,29 @@ def _eval_2_2_2(raw: dict, control: dict, evidence: dict | None) -> tuple[AuditS
 
     Verifies that logging buffered is configured with a size.
     """
-    logging = raw.get("system", {}).get("logging", {})
-    buffered_size = logging.get("buffered_size")
+    system = dict.get(raw, 'system') or {}
+    logging = dict.get(system, 'logging') or {}
+    parts = ['system', 'logging', 'buffered_size']
+    if configuration_facts.relevant_coverage_gap(raw, _configuration_evidence(evidence), 'logging_buffered_effective'):
+        return AuditStatus.NEEDS_REVIEW, parts, 'The last relevant buffered logging setting or size is unresolved'
+    setting = dict.get(logging, 'buffered_setting')
+    if setting in ('removed', 'default') and any(dict.get(logging, name) is not None for name in
+            ('buffered_size', 'buffered_severity', 'buffered_discriminator')):
+        return AuditStatus.NEEDS_REVIEW, ['system', 'logging', 'buffered_setting'], 'Conflicting buffered logging settings cannot establish a verdict'
+    if setting == 'removed':
+        return AuditStatus.FAIL, ['system', 'logging', 'buffered_setting'], 'Buffered logging is explicitly disabled'
+    if setting == 'default':
+        return AuditStatus.NEEDS_REVIEW, ['system', 'logging', 'buffered_setting'], 'Buffered logging was reset; the platform-dependent default size is not established'
+    buffered_size = dict.get(logging, 'buffered_size')
     if buffered_size is not None and buffered_size > 0:
         return AuditStatus.PASS, ["system", "logging", "buffered_size"], f"Logging buffered size set to {buffered_size}"
-    return AuditStatus.FAIL, ["system", "logging", "buffered_size"], "Logging buffered size not configured"
+    if setting == 'configured':
+        return AuditStatus.PASS, ['system', 'logging', 'buffered_setting'], ('Buffered logging is explicitly configured, satisfying the benchmark presence check; '
+            'the platform-dependent buffer size is not asserted')
+    effective = _effective_context(evidence)
+    if effective and effective.qualifies(family='logging_buffered_effective'):
+        return AuditStatus.FAIL, parts, 'No buffered logging declaration is present in the qualified complete configuration'
+    return AuditStatus.NEEDS_REVIEW, parts, 'Buffered logging configuration and size are unknown'
 
 
 def _eval_2_2_3(raw: dict, control: dict, evidence: dict | None) -> tuple[AuditStatus, list[str], str]:
@@ -944,7 +964,11 @@ def _eval_2_3_1_2(raw: dict, control: dict, evidence: dict | None) -> tuple[Audi
     parts = ["system", "ntp", "authentication_keys"]
     _, auth_keys = _lookup(raw, parts)
     if auth_keys:
-        return AuditStatus.PASS, parts, f"NTP authentication key(s) configured ({len(auth_keys)} key(s))"
+        paths = [parts + [str(i), field] for i, key in enumerate(auth_keys)
+                 for field in ('identifier', 'algorithm', 'credential_format') if key.get(field) is not None]
+        if configuration_facts.relevant_coverage_gap(raw, _configuration_evidence(evidence), 'ntp_authentication_keys'):
+            return AuditStatus.NEEDS_REVIEW, paths, 'A relevant NTP authentication-key command is unresolved'
+        return AuditStatus.PASS, paths, f"NTP authentication key(s) configured ({len(auth_keys)} key(s))"
     context = _effective_context(evidence)
     if context and context.qualifies(family='ntp_authentication_keys'):
         return AuditStatus.FAIL, parts, (
@@ -1121,10 +1145,22 @@ def _eval_2_1_1_1_1(raw: dict, control: dict, evidence: dict | None) -> tuple[Au
 
 def _eval_2_1_1_1_2(raw: dict, control: dict, evidence: dict | None) -> tuple[AuditStatus, list[str], str]:
     """2.1.1.1.2 Set 'ip domain-name' for SSH key generation"""
-    domain = raw.get("system", {}).get("identity", {}).get("domain_name")
+    identity = dict.get(dict.get(raw, 'system') or {}, 'identity') or {}
+    parts = ['system', 'identity', 'domain_name']
+    if configuration_facts.relevant_coverage_gap(raw, _configuration_evidence(evidence), 'domain_name_effective'):
+        return AuditStatus.NEEDS_REVIEW, parts, 'The last primary domain-name command is unresolved'
+    setting = dict.get(identity, 'domain_name_setting')
+    domain = dict.get(identity, 'domain_name')
+    if setting in ('removed', 'default') and domain is not None:
+        return AuditStatus.NEEDS_REVIEW, parts, 'Conflicting primary domain-name settings cannot establish a verdict'
+    if setting == 'removed':
+        return AuditStatus.FAIL, ['system', 'identity', 'domain_name_setting'], 'The primary domain name was explicitly removed'
     if domain and domain.strip():
         return AuditStatus.PASS, ["system", "identity", "domain_name"], ""
-    return AuditStatus.FAIL, ["system", "identity", "domain_name"], "No domain-name configured"
+    effective = _effective_context(evidence)
+    if effective and effective.qualifies(family='domain_name_effective'):
+        return AuditStatus.FAIL, parts, 'No primary domain name is present in the qualified complete configuration; a domain search list is distinct'
+    return AuditStatus.NEEDS_REVIEW, parts, 'Primary domain name absence is not established for this input'
 
 
 def _eval_2_1_1_1_3(raw: dict, control: dict, evidence: dict | None) -> tuple[AuditStatus, list[str], str]:
@@ -1227,7 +1263,7 @@ def _eval_1_5_6(raw: dict, control: dict, evidence: dict | None) -> tuple[AuditS
     Verifies resolved community-to-ACL associations while preserving the catalogue's
     title-versus-rationale ambiguity for partial or unrelated ACL coverage.
     """
-    return cis_relations.snmp_acl(raw, existential=True, context=evidence)
+    return cis_relations.snmp_acl_definition(raw, context=evidence)
 
 
 def _eval_1_5_7(raw: dict, control: dict, evidence: dict | None) -> tuple[AuditStatus, list[str], str]:
@@ -1235,7 +1271,7 @@ def _eval_1_5_7(raw: dict, control: dict, evidence: dict | None) -> tuple[AuditS
 
     Verifies that SNMP trap destinations are configured when SNMP is used.
     """
-    return cis_relations.snmp_hosts(raw)
+    return cis_relations.snmp_hosts(raw, evidence)
 
 
 def _eval_1_5_8(raw: dict, control: dict, evidence: dict | None) -> tuple[AuditStatus, list[str], str]:

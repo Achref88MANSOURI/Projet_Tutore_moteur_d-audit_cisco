@@ -63,6 +63,9 @@ def applicability(control_id, raw, context, status):
     if control_id in ('1.5.2','1.5.3','1.5.4') and status in (S.PASS, S.FAIL):
         # These prohibitions can be satisfied by a qualified empty inventory.
         return 'APPLICABLE'
+    if control_id in ('1.5.6', '1.5.7', '1.5.8'):
+        from .cis_relations import snmp_usage
+        return 'APPLICABLE' if snmp_usage(raw, context) == 'in_use' else 'APPLICABILITY_UNKNOWN'
     if control_id.startswith('1.5.'):
         snmp=((raw.get('system') or {}).get('snmp') or {})
         observed=any(snmp.get(field) for field in
@@ -70,7 +73,7 @@ def applicability(control_id, raw, context, status):
         if observed or snmp.get('enabled') is True:
             return 'APPLICABLE'
         effective=context if hasattr(context,'qualifies') else None
-        if control_id in ('1.5.5','1.5.6') and effective and effective.qualifies(family='snmp_communities'):
+        if control_id == '1.5.5' and effective and effective.qualifies(family='snmp_communities'):
             return 'NOT_APPLICABLE'
         return 'APPLICABILITY_UNKNOWN'
     return ('APPLICABLE' if getattr(context,'platform_family',None) in ('ios','iosxe')
@@ -101,6 +104,7 @@ def before(control_id, raw, evidence=None):
                              if item.get(key) is not None]
                     return S.NEEDS_REVIEW,paths,'Absolute line numbers are configured; show line or hardware inventory is needed to identify TTY targets'
             return S.NEEDS_REVIEW, parts, 'No observed target line; absence and inapplicability are not established'
+        violations = []
         for index, line in observed:
             # Keep collective VTY evidence contextual; no unique responsibility
             # is inferred from a collection's JSON Pointer.
@@ -108,29 +112,40 @@ def before(control_id, raw, evidence=None):
                 method = (line.get('authentication') or {}).get('method')
                 if method is not None and method != 'aaa':
                     if not line_gap(raw, evidence, target, 'auth', line['name']):
-                        return S.FAIL, parts + [str(index), 'authentication', 'method'], 'An observed management line explicitly uses non-AAA authentication'
+                        violations.append(parts + [str(index), 'authentication', 'method'])
             if control_id in ('1.2.6', '1.2.7', '1.2.8', '1.2.9', '1.2.10'):
                 timeout = line.get('idle_timeout_seconds')
                 if timeout is not None and (timeout == 0 or timeout > 600):
                     if not line_gap(raw, evidence, target, 'timeout', line['name']):
-                        return S.FAIL, parts + [str(index), 'idle_timeout_seconds'], 'An observed management line explicitly disables the idle timeout or exceeds 600 seconds'
+                        violations.append(parts + [str(index), 'idle_timeout_seconds'])
+        if violations:
+            detail = ('Observed management lines explicitly use non-AAA authentication' if control_id.startswith('1.1.')
+                      else 'Observed management lines explicitly disable the idle timeout or exceed 600 seconds')
+            return S.FAIL, violations, detail
     if control_id in ('1.2.1', '1.4.3'):
         users = (system.get('aaa') or {}).get('local_users') or []
+        violations = []
         for index, user in enumerate(users):
             path = ['system', 'aaa', 'local_users', str(index)]
             if control_id == '1.2.1':
                 privilege = user.get('privilege_level')
                 if privilege is not None and privilege != 1:
-                    return S.FAIL, path + ['privilege_level'], 'An observed local user has explicit privilege different from 1'
+                    violations.append(path + ['privilege_level'])
             else:
                 category = (user.get('credential_type') or '').partition(':')[0]
                 if category == 'password' or user.get('nopassword') is True or user.get('credential_configured') is False:
                     key = 'credential_type' if category == 'password' else 'nopassword' if user.get('nopassword') is True else 'credential_configured'
-                    return S.FAIL, path + [key], 'An observed local user explicitly lacks a secret credential'
+                    violations.append(path + [key])
+        if violations:
+            detail = ('Observed local users have explicit privilege different from 1' if control_id == '1.2.1'
+                      else 'Observed local users explicitly lack a secret credential')
+            return S.FAIL, violations, detail
     if control_id == '1.5.4':
-        for index, community in enumerate((system.get('snmp') or {}).get('communities') or []):
-            if community.get('access') == 'rw':
-                return S.FAIL, ['system', 'snmp', 'communities', str(index), 'access'], 'RW community found (community string redacted)'
+        paths = [['system', 'snmp', 'communities', str(index), 'access']
+                 for index, community in enumerate((system.get('snmp') or {}).get('communities') or [])
+                 if community.get('access') == 'rw']
+        if paths:
+            return S.FAIL, paths, 'RW communities found (community strings redacted)'
     return None
 
 
@@ -153,7 +168,13 @@ def after(control_id, result, *, raw=None, evidence=None):
             return S.NEEDS_REVIEW, parts, (
                 'The last relevant configuration command is unresolved; the previous value cannot establish this verdict. ' + detail)
     family={'1.1.2':'aaa_login','1.1.3':'aaa_enable','1.2.1':'local_users','1.4.3':'local_users',
-            '1.5.4':'snmp_communities','1.5.8':'snmp_notifications','2.2.4':'logging_destinations','2.2.7':'logging_source'}.get(control_id)
+            '1.5.4':'snmp_communities','1.5.7':'snmp_hosts','1.5.8':'snmp_notifications','2.2.4':'logging_destinations','2.2.7':'logging_source',
+            '2.3.2':'ntp_servers'}.get(control_id)
+    if status == S.PASS and control_id in ('1.1.2','1.1.3','1.1.4','1.1.6','1.1.7','1.1.8','1.1.9','1.1.10','1.1.11') and raw is not None:
+        from ..configuration_facts import relevant_coverage_gap
+        from ..resolvers.effective_configuration import configuration_evidence
+        if any(relevant_coverage_gap(raw, configuration_evidence(evidence), item) for item in ('aaa_members', 'aaa_servers')):
+            return S.NEEDS_REVIEW, parts, 'AAA server or group membership coverage is incomplete; the declared dependency chain is not fully established. ' + detail
     if control_id in LINE_TARGETS:
         # Coverage is property-specific: unrelated ACL syntax must not revoke
         # an explicit AUX no-exec/input-none fact. EXEC has no coverage family.

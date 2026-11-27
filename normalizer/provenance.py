@@ -15,6 +15,7 @@ from uuid import uuid4
 from pydantic import BaseModel, ConfigDict, PrivateAttr
 from parser.safe_view import SafeView, build_safe_view
 from .common.contexts import at
+from .common.configured import leaves
 
 
 class ProvenanceError(ValueError):
@@ -213,12 +214,13 @@ def _facts(model):
     """Coordinates/identities only, read from canonical objects, never CLI."""
     result = {}
     for path in ('system/management/ssh/version', 'system/management/ssh/version_setting',
+                 'system/identity/domain_name', 'system/identity/domain_name_setting',
                  'system/management/ssh/timeout_seconds', 'system/management/ssh/timeout_setting',
                  'system/management/ssh/authentication_retries',
                  'system/ip_services/cdp_enabled', 'system/aaa/enabled',
                  'system/ip_services/password_encryption_service',
                  'system/logging/source_interface_setting', 'system/logging/enabled',
-                 'system/logging/buffered_size', 'system/logging/console_severity',
+                 'system/logging/buffered_size', 'system/logging/buffered_setting', 'system/logging/console_severity',
                  'system/logging/trap_severity'):
         result[('scalar', path)] = Fact('/' + path, at(model, path))
     for index, item in enumerate(model.system.management.lines or []):
@@ -255,6 +257,9 @@ def _facts(model):
 def _supports(rule, key):
     if key[0] == 'scalar':
         return rule in {
+            'system/identity/domain_name': {'services_domain', 'services_domain_alt'},
+            'system/identity/domain_name_setting': {'services_domain', 'services_domain_alt', 'services_domain_remove',
+                                                    'services_domain_alt_remove', 'services_domain_default', 'services_domain_alt_default'},
             'system/management/ssh/version': {'services_ssh_version', 'services_ssh_version_remove', 'admin_ssh_version_remove'},
             'system/management/ssh/version_setting': {'services_ssh_version', 'services_ssh_version_remove', 'admin_ssh_version_remove'},
             'system/management/ssh/timeout_seconds': {'admin_ssh_timeout', 'services_ssh_timeout'},
@@ -268,6 +273,9 @@ def _supports(rule, key):
                                                         'services_logging_source', 'services_logging_source_vrf'},
             'system/logging/enabled': {'services_logging_on', 'services_logging_off'},
             'system/logging/buffered_size': {'services_logging_buffered', 'services_logging_buffered_size'},
+            'system/logging/buffered_setting': {'services_logging_buffered', 'services_logging_buffered_size',
+                'services_logging_buffered_severity', 'services_logging_buffered_discriminator', 'services_logging_buffered_bare',
+                'services_logging_buffered_remove', 'services_logging_buffered_default'},
             'system/logging/console_severity': {'services_logging_console'},
             'system/logging/trap_severity': {'services_logging_trap'},
         }[key[1]]
@@ -441,6 +449,39 @@ class Collector:
                     references.append(ReferenceLink(status='UNRESOLVED'))
             entries.append(Entry(fact_id=fact_id, json_pointer=pointer, quality=quality,
                                  contribution_ids=ids, references=tuple(references)))
+        # The normalized projection already retains each surviving leaf and
+        # the binding journal already retains its command owner. Do not infer
+        # an origin from parent bindings or by matching values across objects.
+        occupied = {entry.json_pointer for entry in entries if entry.json_pointer is not None}
+        final_leaves = dict(leaves(document))
+        for binding in state.bindings:
+            line = binding.record
+            final = projection.get(binding.path)
+            if final is None or final in occupied or final not in final_leaves:
+                continue
+            if not state.eligible(line) or line in state.uncertain or line in state.retired:
+                continue
+            capture = self.captures.get(line)
+            if capture is None or capture.ambiguous:
+                continue
+            visible = not self.source.lines[line - 1].masked
+            if not visible and not capture.rule_id.startswith((
+                    'services_ntp_auth_key', 'services_snmp_community', 'services_snmp_host',
+                    'services_snmp_user', 'services_user', 'services_enable_', 'services_banner',
+                    'auth_key_string', 'auth_if_ospf_md5', 'auth_bgp_', 'admin_server_key')):
+                continue
+            if not (state.is_complete(line) or line in state.completed_history
+                    or capture.rule_id in ('services_banner', 'services_banner_incoming')):
+                continue
+            pointer = final
+            key = ('owned_leaf', pointer)
+            quality = Quality.EXACT if visible else Quality.PARTIAL
+            role = Role.REFERENCE if final.rsplit('/', 1)[-1] in (
+                'source_interface', 'acl_reference', 'access_list', 'access_list_v6', 'group_reference') else Role.ASSIGNMENT
+            self._event(key, line, role, State.ACTIVE, quality)
+            entries.append(Entry(fact_id=self.fact_ids[key], json_pointer=pointer, quality=quality,
+                                 contribution_ids=tuple(self.events[i].contribution_id for i in self.active[key])))
+            occupied.add(pointer)
         # Parent containers summarize scope, not a unique command responsible
         # for a collective Finding. No direct contribution/highlight is emitted.
         known = {e.json_pointer for e in entries if e.json_pointer is not None}

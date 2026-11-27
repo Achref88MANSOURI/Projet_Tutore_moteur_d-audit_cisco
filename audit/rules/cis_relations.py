@@ -106,14 +106,18 @@ def ntp_server_keys(raw,context=None):
                 'evaluates the requirement to configure an NTP server')
         return S.NEEDS_REVIEW,base+['servers'],'No established server association inventory; peer is a different association type'
     proof=[]
+    missing=[]
     for i,server in servers:
         pointer=base+['servers',str(i),'key_id'];identifier=server.get('key_id')
         if identifier is None:
-            return (S.FAIL if qualified else S.NEEDS_REVIEW),pointer,(
-                'An NTP server in the qualified complete server-command inventory has no key association'
-                if qualified else
-                'Server key association is not established and complete server-command coverage is unavailable')
-        proof.append(pointer)
+            missing.append(pointer)
+        else:
+            proof.append(pointer)
+    if missing:
+        return (S.FAIL if qualified else S.NEEDS_REVIEW),missing,(
+            'Observed NTP servers lack key associations in the qualified complete server-command inventory'
+            if qualified else
+            'Server key association is not established and complete server-command coverage is unavailable')
     if qualified:
         return S.PASS,proof,(
             'Every declared NTP server in the qualified complete server-command inventory '
@@ -219,7 +223,7 @@ def authentication_lines(raw,kind,context=None):
 def line_property(raw,kind,field,context=None):
     from .cis_scope import line_gap, target_lines
     base=['system','management','lines'];observed=target_lines(raw,kind)
-    unresolved=[];resolved=[]
+    unresolved=[];resolved=[];violations=[]
     for i,line in observed:
         value=dict.get(line,field);path=base+[str(i),field]
         prop = {'idle_timeout_seconds': 'timeout', 'exec_disabled': 'exec',
@@ -254,12 +258,15 @@ def line_property(raw,kind,field,context=None):
         if not good:
             detail=('The documented Cisco default violates the predicate'
                     if origin=='documented_default' else 'An observed target explicitly violates the configured predicate')
-            return S.FAIL,path,detail
-        resolved.append((path,origin))
-    if unresolved:return S.NEEDS_REVIEW,unresolved[0],'The target property remains unknown; a reset, parser gap, or unqualified scope prevents use of a default'
+            violations.append((path, detail))
+        else:
+            resolved.append((path, origin))
+    if violations:
+        return S.FAIL, [path for path, _ in violations], ' '.join(dict.fromkeys(detail for _, detail in violations))
+    if unresolved:return S.NEEDS_REVIEW,unresolved,'The target property remains unknown; a reset, parser gap, or unqualified scope prevents use of a default'
     if resolved:
         defaults=any(origin=='documented_default' for _,origin in resolved)
-        return S.PASS,resolved[0][0],('Every observed target resolves to 600 seconds or less, including documented default values (C02)'
+        return S.PASS,[path for path, _ in resolved],('Every observed target resolves to 600 seconds or less, including documented default values (C02)'
                                      if defaults else 'Every observed target satisfies the configured predicate')
     return S.NEEDS_REVIEW,base,'The target property or its inventory is unknown'
 
@@ -375,6 +382,79 @@ def snmp_acl(raw,existential=False,context=None):
     return S.NEEDS_REVIEW,resolved or base,'Community-to-ACL relations resolve, but complete qualified community inventory is not established'
 
 
+def snmp_usage(raw, context):
+    """Use the same qualified applicability boundary for SNMP controls."""
+    snmp = section(raw, 'system', 'snmp') or {}
+    traps = dict.get(snmp, 'trap_config') or {}
+    in_use = (dict.get(snmp, 'enabled') is True or dict.get(traps, 'enabled') is True
+              or bool(dict.get(traps, 'notification_types')) or any(dict.get(snmp, key) for key in
+                  ('communities', 'hosts', 'users', 'groups', 'views')))
+    if in_use:
+        return 'in_use'
+    from ..resolvers.effective_configuration import effective_context
+    effective = effective_context(context)
+    if dict.get(snmp, 'enabled') is False and effective and effective.qualifies(family='snmp_activity'):
+        return 'disabled'
+    return 'unknown'
+
+
+def snmp_acl_definition(raw, context=None):
+    """CIS 1.5.6 establishes a suitable definition, not universal attachment.
+
+    An ACL linked to a community or group demonstrates its intended use. An
+    unattached ACL may be intended for SNMP, so its purpose needs review; an
+    ACL referenced exclusively by NAT is not accepted as SNMP protection.
+    """
+    base = ['security', 'acls']
+    usage = snmp_usage(raw, context)
+    if usage == 'disabled':
+        return S.NOT_APPLICABLE, ['system', 'snmp', 'enabled'], 'SNMP is explicitly disabled in the qualified configuration'
+    if usage != 'in_use':
+        return S.NEEDS_REVIEW, base, 'SNMP use is unknown; persistent SNMPv3 users may not appear in running-config'
+    acls = section(raw, 'security', 'acls') or []
+    from ..resolvers.acl_references import matching_definitions, references
+    all_refs = list(references(raw))
+    refs = [ref for ref in all_refs if ref.use == 'SNMP']
+    from ..resolvers.effective_configuration import effective_context
+    effective = effective_context(context)
+    qualified = bool(effective and all(effective.qualifies(family=family) for family in
+                     ('snmp_communities', 'snmp_groups', 'acl_definitions')))
+    proof = []
+    nonfunctional = []
+    for ref in refs:
+        path = list(ref.path)
+        matches = matching_definitions(acls, ref)
+        if len(matches) == 1 and any(dict.get(entry, 'action') in ('permit', 'deny')
+                                     for entry in dict.get(matches[0][1], 'entries') or []):
+            proof.extend([path, base + [str(matches[0][0]), 'name']])
+        else:
+            nonfunctional.append(path)
+    if proof:
+        if qualified:
+            return S.PASS, proof, 'A populated ACL is identified for SNMP use; attachment of every community is evaluated separately'
+        return S.NEEDS_REVIEW, proof, 'An SNMP ACL association is observed, but relevant configuration coverage is incomplete'
+    if refs:
+        return S.NEEDS_REVIEW, nonfunctional, 'The SNMP ACL references have no uniquely resolved populated definition'
+    other = {}
+    for ref in all_refs:
+        for index, _ in matching_definitions(acls, ref):
+            other.setdefault(index, []).append(ref)
+    populated = [i for i, acl in enumerate(acls) if acl.get('entries') and acl['family'] in ('ipv4', 'ipv6')]
+    if populated:
+        paths = [base + [str(i), 'name'] for i in populated]
+        paths.extend(list(ref.path) for index in populated for ref in other.get(index, []))
+        used = ', '.join(sorted({ref.use for index in populated for ref in other.get(index, [])}))
+        parts = []
+        if used:
+            parts.append(f'ACL references for other uses are observed ({used})')
+        if any(index not in other for index in populated):
+            parts.append('at least one ACL has no observed reference')
+        return S.NEEDS_REVIEW, paths, '. '.join(parts + ['SNMP use of an appropriate ACL remains unproven'])
+    if qualified:
+        return S.FAIL, base, 'No populated IP ACL definition is present in the qualified complete inventory for the observed SNMP configuration'
+    return S.NEEDS_REVIEW, base, 'No suitable SNMP ACL is established and the relevant inventory is incomplete'
+
+
 def literal_remote(raw,address):
     """Configured literal witness, excluding known local interface addresses."""
     from .logging import _remote_address
@@ -390,8 +470,10 @@ def literal_remote(raw,address):
     return True
 
 
-def snmp_hosts(raw):
+def snmp_hosts(raw,context=None):
     base=['system','snmp','hosts'];snmp=section(raw,'system','snmp') or {}
+    if snmp_usage(raw, context) == 'disabled':
+        return S.NOT_APPLICABLE, ['system', 'snmp', 'enabled'], 'SNMP is explicitly disabled in the qualified configuration'
     literal=[];dependencies=[]
     for i,host in enumerate(dict.get(snmp,'hosts') or []):
         if not literal_remote(raw,dict.get(host,'destination')):continue
@@ -422,12 +504,10 @@ def snmp_hosts(raw):
 
 def traps(raw,context=None):
     base=['system','snmp','trap_config'];config=section(raw,*base) or {}
-    snmp = section(raw,'system','snmp') or {}
-    in_use = dict.get(snmp,'enabled') is True or any(dict.get(snmp,key) for key in
-        ('communities','hosts','users','groups','views','trap_config'))
-    if not in_use:
-        if dict.get(snmp,'enabled') is False:
-            return S.NOT_APPLICABLE,['system','snmp','enabled'],'SNMP is explicitly disabled'
+    usage = snmp_usage(raw, context)
+    if usage != 'in_use':
+        if usage == 'disabled':
+            return S.NOT_APPLICABLE,['system','snmp','enabled'],'SNMP is explicitly disabled in the qualified configuration'
         return S.NEEDS_REVIEW,base,'SNMP use is unknown; a running-config may omit persistent SNMPv3 users'
     enabled=dict.get(config,'enabled')
     if enabled is False:return S.FAIL,base+['enabled'],'SNMP notifications are explicitly disabled globally'

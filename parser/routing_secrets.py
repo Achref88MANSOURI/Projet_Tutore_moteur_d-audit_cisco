@@ -17,8 +17,31 @@ PREFIXES = (
     (re.compile(r'^(?:no\s+)?ip\s+ospf\s+message-digest-key\s+\S+\s+md5\s+', re.IGNORECASE), {'0', '7'}),
     (re.compile(r'^(?:no\s+)?(?:area-password|domain-password)\s+', re.IGNORECASE), set()),
     (re.compile(r'^(?:no\s+)?key-string\s+', re.IGNORECASE), {'0', '6', '7'}),
-    (re.compile(r'^(?:no\s+)?ntp\s+authentication-key\s+\d+\s+md5\s+', re.IGNORECASE), {'0', '7'}),
 )
+_NTP_KEY = re.compile(r'^((?:no\s+)?ntp\s+authentication-key(?:\s+[0-9]+)?)(?:\s+(.*))?$', re.I)
+
+
+def _redact_ntp(value):
+    match = _NTP_KEY.fullmatch(value.rstrip())
+    if not match or not match[2]:
+        return value
+    operands = match[2].split()
+    if operands[0].lower() != 'md5':
+        return match[1] + ' ' + UNSUPPORTED
+    words = operands[1:]
+    base = match[1] + ' md5'
+    if words == [MARKER] or words == [UNSUPPORTED] or (
+            len(words) == 2 and words[0] in ('0', '7') and words[1] == MARKER):
+        return value
+    if len(words) == 1:
+        return base + ' ' + MARKER
+    if len(words) == 2 and words[1] in ('0', '7'):
+        # IOS documents the format after the key. Canonicalize it before TTP.
+        return base + ' ' + words[1] + ' ' + MARKER
+    if len(words) == 2 and words[0] in ('0', '7') and not words[1].isdigit():
+        # Retain prior support for an unambiguous prefix spelling.
+        return base + ' ' + words[0] + ' ' + MARKER
+    return base + ' ' + UNSUPPORTED
 
 
 def redact_routing_secrets(text):
@@ -28,6 +51,9 @@ def redact_routing_secrets(text):
         indent = raw[:len(raw)-len(line)]
         ending = '\r\n' if raw.endswith('\r\n') else '\n' if raw.endswith('\n') else ''
         value = line.rstrip('\r\n')
+        if _NTP_KEY.fullmatch(value.rstrip()):
+            safe.append(indent + _redact_ntp(value) + ending)
+            continue
         for pattern, formats in PREFIXES:
             match = pattern.match(value)
             if match is None:

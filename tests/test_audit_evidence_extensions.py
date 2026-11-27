@@ -107,7 +107,7 @@ def test_html_export_contains_escaped_manual_evidence():
     node = shutil.which('node')
     if not node:
         pytest.skip('Node.js unavailable')
-    result = analyze('interface Ethernet0\n ip proxy-arp')
+    result = analyze('interface Ethernet0\n ip proxy-arp\nntp authentication-key 19 md5 HTML_TEST_SECRET 7')
     script = r'''
 const fs = require('fs'), vm = require('vm');
 const page = fs.readFileSync('web/index.html', 'utf8');
@@ -133,6 +133,9 @@ process.stdout.write(context.generateHTMLReport());
     assert '<h4 class="evidence-heading">Preuves</h4>' in html
     assert 'ip proxy-arp' in html
     assert 'Interface Ethernet0' in html
+    assert '/system/ntp/authentication_keys/0/credential_format' in html
+    assert '[Ligne masquée]' in html
+    assert 'HTML_TEST_SECRET' not in html
     assert html.count('<section class="finding">') == 88
     assert '&lt;img src=x onerror=alert(1)&gt;' in html
     assert '<img src=x' not in html

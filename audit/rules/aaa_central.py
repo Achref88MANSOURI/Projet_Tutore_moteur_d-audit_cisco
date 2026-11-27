@@ -34,10 +34,11 @@ def _groups(groups, name):
     return [position for position, group in enumerate(groups or []) if group.name == name]
 
 
-def _server_hits(servers, name, protocol):
+def _server_hits(servers, name, protocol, reference_type=None):
     """Members are resolved by declared name *and* the group's own protocol."""
     return [position for position, server in enumerate(servers or [])
-            if server.name == name and server.protocol == protocol]
+            if server.protocol == protocol and (server.name is None and server.address == name
+                if reference_type == 'address' else server.name == name)]
 
 
 def resolve_group(aaa, method, *, allow_generic=False):
@@ -59,11 +60,33 @@ def resolve_group(aaa, method, *, allow_generic=False):
     if not group.servers:return None,f'server group {group.name!r} declares no member server'
     pairs=[]
     for mi,member in enumerate(group.servers or []):
-        hits=_server_hits(aaa.servers,member.name,group.protocol)
-        if len(hits)==1:pairs.append((mi,hits[0]))
-        if len(hits)==1 and aaa.servers[hits[0]].address is not None and _declared_address(aaa.servers[hits[0]].address):return (gi,mi,hits[0]),None
+        hits=_server_hits(aaa.servers,member.name,group.protocol,member.reference_type)
+        if len(hits) != 1:
+            return None, f'a member of server group {group.name!r} is missing or ambiguous'
+        server = aaa.servers[hits[0]]
+        if server.address is None or not _declared_address(server.address):
+            return None, f'a member of server group {group.name!r} has no interpretable server address'
+        pairs.append((mi,hits[0]))
+    if pairs:
+        return (gi, pairs[0][0], pairs[0][1]), None
     if not pairs:return None,f'no member of server group {group.name!r} is declared as a {group.protocol} server'
     return None,f'members of server group {group.name!r} declare no interpretable server address'
+
+
+def effective_tacacs_key(aaa, server, *, coverage_complete=False):
+    """Configuration evidence for a legacy TACACS host; never key contents."""
+    if not coverage_complete:
+        return None, 'coverage_unknown'
+    if server.protocol != 'tacacs':
+        return None, 'unqualified_protocol'
+    if server.key_setting == 'configured' and server.key_configured is True:
+        return True, 'server'
+    if server.name is None and server.key_setting in (None, 'removed'):
+        if aaa.tacacs_global_key_setting == 'configured' and aaa.tacacs_global_key_configured is True:
+            return True, 'global'
+        if server.key_setting == 'removed' and aaa.tacacs_global_key_setting == 'removed':
+            return False, 'global_removed'
+    return None, 'unknown'
 
 
 def _chain(position, line, aaa):

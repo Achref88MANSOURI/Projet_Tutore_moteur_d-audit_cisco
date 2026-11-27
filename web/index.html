@@ -508,8 +508,8 @@ function acceptProvenance(p) {
   // received from this operation and never imports or reconstructs a sidecar.
   if (p?.version !== '0.1.0' || p.state !== 'AVAILABLE' || !/^[a-f0-9]{32}$/.test(p.document_id || '') || !Array.isArray(p.source_lines) || p.source_lines.length > 20000 || !Array.isArray(p.findings) || p.findings.length !== report.findings.length) return null;
   if (p.source_lines.some((line,i) => !line || line.number !== i+1 || typeof line.masked !== 'boolean' || typeof line.text !== 'string' || line.text.length > 512 || !['','\n','\r\n'].includes(line.ending))) return null;
-  const validCommand = c => c && Number.isInteger(c.source_line) && c.source_line > 0 && p.source_lines[c.source_line-1] && !p.source_lines[c.source_line-1].masked && Array.isArray(c.context_lines) && c.context_lines.every(n => Number.isInteger(n) && n > 0 && n < c.source_line);
-  const validLink = e => e && Object.hasOwn(qualityLabels,e.quality) && Array.isArray(e.commands) && e.commands.every(validCommand) && (e.quality !== 'EXACT' || e.commands.length > 0);
+  const validCommand = c => c && Number.isInteger(c.source_line) && c.source_line > 0 && p.source_lines[c.source_line-1]?.masked === (c.redacted === true) && Array.isArray(c.context_lines) && c.context_lines.every(n => Number.isInteger(n) && n > 0 && n < c.source_line);
+  const validLink = e => e && Object.hasOwn(qualityLabels,e.quality) && Array.isArray(e.commands) && e.commands.every(c => validCommand(c) && (c.redacted !== true || e.quality === 'PARTIAL')) && (e.quality !== 'EXACT' || e.commands.length > 0);
   const ids = new Set();
   for (let n=0; n<report.findings.length; n++) {
     const f = report.findings[n], t = p.findings[n];
@@ -528,7 +528,7 @@ function findingOrigin(finding) {
 function safeCommand(command) {
   if (!provenance || !command || !Number.isInteger(command.source_line)) return null;
   const line = provenance.source_lines[command.source_line-1];
-  return line && line.number === command.source_line && !line.masked ? line : null;
+  return line && line.number === command.source_line && line.masked === (command.redacted === true) ? line : null;
 }
 
 function limitationsText(codes) {
@@ -543,6 +543,19 @@ const evidenceFieldLabels = Object.freeze({
   authentication:'Authentification', method:'Méthode', method_list:'Liste AAA',
   source_interface_setting:'Source Syslog', source_interface:'Interface source',
   role:'Rôle', address:'Adresse', mode:'Mode', enabled:'Activé', active:'Actif'
+});
+
+const evidenceCollections = Object.freeze({
+  '/system/aaa/authentication_method_lists':'Liste d’authentification AAA',
+  '/system/aaa/accounting_method_lists':'Liste de journalisation AAA',
+  '/system/aaa/server_groups':'Groupe de serveurs AAA',
+  '/system/aaa/servers':'Serveur AAA',
+  '/system/aaa/local_users':'Compte local',
+  '/system/ntp/servers':'Association NTP',
+  '/system/ntp/authentication_keys':'Clé NTP',
+  '/system/snmp/communities':'Communauté SNMP',
+  '/system/snmp/hosts':'Destination SNMP',
+  '/security/acls':'ACL'
 });
 
 function evidenceValue(value) {
@@ -570,6 +583,16 @@ function evidenceGroups(finding, trace) {
     } else if (parts[1] === 'nat' && parts[2] === 'interface_roles' && /^\d+$/.test(parts[3] || '')) {
       key = '/nat/interface_roles/' + parts[3];
       title = 'NAT · ' + (normalized?.nat?.interface_roles?.[Number(parts[3])]?.interface_name || parts[3]);
+    } else {
+      const collection = Object.keys(evidenceCollections).find(path =>
+        item.json_pointer.startsWith(path + '/') && /^\d+(?:\/|$)/.test(item.json_pointer.slice(path.length + 1)));
+      if (collection) {
+        const index = item.json_pointer.slice(collection.length + 1).split('/')[0];
+        key = collection + '/' + index;
+        const element = collection.split('/').slice(1).reduce((value, part) => value?.[part], normalized)?.[Number(index)];
+        const identity = element?.name ?? element?.address ?? element?.identifier ?? element?.destination;
+        title = evidenceCollections[collection] + (identity == null ? '' : ' · ' + identity);
+      }
     }
     if (!groups.has(key)) groups.set(key, {title, items:[]});
     groups.get(key).items.push({item, origin:trace?.evidence?.[index] || null});
@@ -639,7 +662,9 @@ function renderInlineProof(finding) {
       if (lines.some(line => line.kind === 'related')) card.append(span('Les lignes associées donnent du contexte.', 'evidence-context-label'));
     } else {
       const empty = document.createElement('p'); empty.className = 'evidence-no-source';
-      empty.textContent = 'Ligne source non disponible pour cet élément.'; card.append(empty);
+      empty.textContent = group.items.every(({item}) => item.observed_value == null)
+        ? 'Aucune valeur configurée observée. Voir la justification du verdict.'
+        : 'Aucune ligne source vérifiée pour cet élément.'; card.append(empty);
     }
     grid.append(card);
   }
@@ -809,7 +834,9 @@ function generateHTMLReport() {
       const lines = evidenceLines(group);
       const source = lines.length
         ? `<div class="source">${lines.map(({line, kind}) => `<div class="source-line ${kind}"><span>${line.number}</span><code>${escapeHtml(line.masked ? '[Ligne masquée]' : line.text)}</code></div>`).join('')}</div>`
-        : '<p class="muted">Ligne source non disponible pour cet élément.</p>';
+        : group.items.every(({item}) => item.observed_value == null)
+          ? '<p class="muted">Aucune valeur configurée observée. Voir la justification du verdict.</p>'
+          : '<p class="muted">Aucune ligne source vérifiée pour cet élément.</p>';
       const context = lines.some(line => line.kind === 'related') ? '<p class="muted">Les lignes associées donnent du contexte.</p>' : '';
       return `<div class="evidence"><h4>${escapeHtml(group.title)}</h4>${values}${source}${context}</div>`;
     }).join('');

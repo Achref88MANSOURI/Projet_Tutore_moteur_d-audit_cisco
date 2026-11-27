@@ -3,7 +3,8 @@ from normalizer.common.collections import collection
 from normalizer.common.configured import leaves
 from schemas import router_contract_v1 as s
 
-PROTOCOL = {'radius': 'radius', 'tacacs+': 'tacacs'}
+PROTOCOL = {'radius': 'radius', 'tacacs+': 'tacacs', 'tacacs': 'tacacs'}
+METHOD_PROTOCOL = {'radius': 'radius', 'tacacs+': 'tacacs'}
 SIMPLE = {
     ('authentication','login'): {'local','local-case','enable','line','none','krb5','krb5-telnet'},
     ('authentication','enable'): {'enable','line','none'},
@@ -25,8 +26,8 @@ def methods(text, category, service):
             if index == len(tokens) or tokens[index] in SIMPLE[(category, service)] | {'group','ldap','cache'}:
                 raise ValueError('Incomplete or unsupported AAA group method')
             group = tokens[index]
-            result.append(s.AAAMethod(method='group', group_protocol=PROTOCOL.get(group),
-                                      group_reference=None if group in PROTOCOL else group))
+            result.append(s.AAAMethod(method='group', group_protocol=METHOD_PROTOCOL.get(group),
+                                      group_reference=None if group in METHOD_PROTOCOL else group))
         elif token in SIMPLE[(category, service)]:
             result.append(s.AAAMethod(method=token))
         else:
@@ -285,6 +286,18 @@ def enable_password(state, record):
 
 def handle(state, record):
     rule = record['rule']
+    if rule in ('admin_tacacs_global_key', 'admin_tacacs_global_key_format', 'admin_tacacs_global_key_remove'):
+        values = record['values']
+        aaa = state.c.system.aaa
+        removed = values.get('removed') is True
+        state.assign(aaa, 'tacacs_global_key_configured', not removed, 'system/aaa', record['source_line'])
+        state.assign(aaa, 'tacacs_global_key_setting', 'removed' if removed else 'configured', 'system/aaa', record['source_line'])
+        if removed or values.get('credential_format') is None:
+            aaa.tacacs_global_key_format = None
+            state.unbind('system/aaa/tacacs_global_key_format')
+        else:
+            state.assign(aaa, 'tacacs_global_key_format', values['credential_format'], 'system/aaa', record['source_line'])
+        return
     if rule in ('services_radius','services_tacacs') or rule.startswith('services_tacacs_legacy_host'):
         if rule == 'services_tacacs_legacy_host_remove':
             from normalizer.common.collections import owned_entries, publish_entries
@@ -310,6 +323,7 @@ def handle(state, record):
         protocol=PROTOCOL[v['protocol']] if field=='server_groups' else 'radius' if rule=='admin_radius_remove' else 'tacacs'
         path='system/aaa/'+field
         publish_entries(state,aaa,field,path,[(item,owners) for item,owners in owned_entries(state,aaa,field,path) if not (item.name==v['name'] and item.protocol==protocol)])
+        state.consumed[record['source_line']].update(v)
         return
     if rule.startswith(('admin_authentication_','admin_authorization_','admin_accounting_')):
         return method_list(state, record)
@@ -317,17 +331,22 @@ def handle(state, record):
         return ssh(state, record)
     if rule in ('services_accounting_commands', 'services_accounting_connection', 'services_accounting_exec', 'services_accounting_network', 'services_accounting_system'):
         return method_list(state, record)
-    if rule in ('admin_aaa_group_member', 'services_aaa_group_member','admin_aaa_group_member_remove'):
+    if rule in ('admin_aaa_group_member', 'services_aaa_group_member','admin_aaa_group_member_remove',
+                'admin_aaa_group_member_address', 'admin_aaa_group_member_address_remove'):
         entry = state.entity(record['source_line'])
         if entry is None or not isinstance(entry[0], s.AAAServerGroup):return
         group, path = entry
+        address_ref = rule in ('admin_aaa_group_member_address', 'admin_aaa_group_member_address_remove')
+        name = record['values']['address' if address_ref else 'name']
+        reference_type = 'address' if address_ref else None
         if record['values'].get('removed'):
             from normalizer.common.collections import owned_entries,publish_entries
-            publish_entries(state,group,'servers',path+'/servers',[(item,owners) for item,owners in owned_entries(state,group,'servers',path+'/servers') if item.name!=record['values']['name']])
+            publish_entries(state,group,'servers',path+'/servers',[(item,owners) for item,owners in owned_entries(state,group,'servers',path+'/servers') if not (item.name == name and item.reference_type == reference_type)])
+            state.consumed[record['source_line']].update(record['values'])
             return
         refs = collection(group, 'servers')
-        if not any(ref.name == record['values']['name'] for ref in refs):
-            refs.append(s.AAAServerReference(name=record['values']['name']))
+        if not any(ref.name == name and ref.reference_type == reference_type for ref in refs):
+            refs.append(s.AAAServerReference(name=name, reference_type=reference_type))
         _publish(state, path, record)
     if rule in ('services_aaa_group_server_private',):
         entry = state.entity(record['source_line'])
@@ -346,7 +365,7 @@ def handle(state, record):
         return method_list(state,record)
     if rule in ('services_auth_address', 'services_auth_ports'):
         return server_update(state, record)
-    if rule in ('admin_server_key_format', 'admin_server_key', 'admin_server_key_remove', 'admin_server_key_remove_format'):
+    if rule in ('admin_server_key_format', 'admin_server_key', 'admin_server_key_remove', 'admin_server_key_remove_format', 'admin_server_key_remove_bare'):
         return server_update(state, record)
     if rule.startswith('services_enable_password'):
         return enable_password(state, record)

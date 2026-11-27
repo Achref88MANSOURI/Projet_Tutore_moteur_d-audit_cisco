@@ -51,6 +51,28 @@ def _loopback_reference(raw, source, source_path):
         'Configured source-interface resolves to a declared Loopback with an IPv4 address')
 
 
+def _aaa_loopback_reference(raw, source, source_path, context):
+    """Qualify absence and require an explicit usable IPv4 primary address."""
+    from ipaddress import IPv4Address
+    status, pointers, detail = _loopback_reference(raw, source, source_path)
+    matches = [i for i in _interfaces(raw) if _identity(i.get('name')) == _identity(source)]
+    if len(matches) > 1:
+        return S.NEEDS_REVIEW, pointers, 'Source-interface identity is ambiguous'
+    if status != S.PASS:
+        if (not _qualified(context) or not _qualified(context, 'interface_addresses')) and (not matches or not _has_ipv4_address(matches[0])):
+            return S.NEEDS_REVIEW, pointers, 'Source interface or address inventory is incomplete'
+        return status, pointers, detail
+    addresses = section(matches[0], 'ipv4', 'addresses') or []
+    primary = [item for item in addresses if item.get('secondary') is False]
+    if any(not (IPv4Address(item['address']).is_unspecified or IPv4Address(item['address']).is_multicast
+                    or IPv4Address(item['address']).is_loopback or item['address'] == '255.255.255.255')
+           for item in primary):
+        return status, pointers, detail
+    if any(item.get('secondary') is None for item in addresses) or not _qualified(context, 'interface_addresses'):
+        return S.NEEDS_REVIEW, pointers, 'A usable primary IPv4 source address is not established'
+    return S.FAIL, pointers, 'The configured Loopback has no usable primary IPv4 source address'
+
+
 def snmpv3_user_aes(raw, context=None):
     """CIS 1.5.10 partial negative predicate over visible user declarations.
 
@@ -152,6 +174,31 @@ def _aaa_remote_contexts(raw):
             contexts.append((group.get('source_interface') or global_source,
                 ['system', 'aaa', 'server_groups', str(index), 'source_interface']
                 if group.get('source_interface') else ['system', 'aaa', global_field]))
+            if not group.get('servers'):
+                unresolved.append(['system', 'aaa', 'server_groups', str(index), 'servers'])
+            for mi, ref in enumerate(group.get('servers') or []):
+                matches = [(si, server) for si, server in servers if server.get('protocol') == protocol and
+                           ((server.get('name') is None and server.get('address') == ref.get('name'))
+                            if ref.get('reference_type') == 'address' else server.get('name') == ref.get('name'))]
+                if len(matches) != 1:
+                    unresolved.append(['system', 'aaa', 'server_groups', str(index), 'servers', str(mi)])
+                elif not matches[0][1].get('address'):
+                    unresolved.append(['system', 'aaa', 'servers', str(matches[0][0]), 'address'])
+                else:
+                    from ipaddress import ip_address
+                    try:
+                        address_family = ip_address(matches[0][1]['address']).version
+                    except ValueError:
+                        address_family = None
+                    if address_family != 4:
+                        # This resolver currently models ip tacacs/radius
+                        # sources; an IPv6 or hostname target needs its own
+                        # qualified source and address-family resolution.
+                        unresolved.append(['system', 'aaa', 'servers', str(matches[0][0]), 'address'])
+                if len(matches) == 1 and matches[0][1].get('source_interface') is not None:
+                    # Per-server source syntax/priority varies by train and is
+                    # not established by the group/global Cisco rules here.
+                    unresolved.append(['system', 'aaa', 'servers', str(matches[0][0]), 'source_interface'])
         for index, server in servers:
             if server.get('protocol') != protocol:
                 continue
@@ -178,13 +225,14 @@ def aaa_source_interfaces(raw, context=None):
     failures = []
     passes = []
     unknowns = list(unresolved)
-    qualified = _qualified(context, 'aaa_source_interface')
+    qualified = (_qualified(context, 'aaa_source_interface') and _qualified(context, 'aaa_members')
+                 and _qualified(context, 'aaa_servers') and _qualified(context, 'interface_addresses'))
     for source, path in contexts:
         if source is None:
             (failures if qualified else unknowns).append(path)
             continue
-        status, pointers, _ = _loopback_reference(raw, source, path)
-        (passes if status == S.PASS else failures).extend(pointers)
+        status, pointers, _ = _aaa_loopback_reference(raw, source, path, context)
+        (passes if status == S.PASS else failures if status == S.FAIL else unknowns).extend(pointers)
     if failures:
         return S.FAIL, failures, (
             'At least one configured remote AAA scope lacks a valid addressed Loopback source-interface')

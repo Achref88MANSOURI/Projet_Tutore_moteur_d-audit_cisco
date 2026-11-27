@@ -82,6 +82,14 @@
 {{ source_line | DIGIT | to_int }} no logging buffered
 </group>
 
+<group name="services_logging_buffered_default*" method="table" functions="set(True, reset)">
+{{ source_line | DIGIT | to_int }} default logging buffered
+</group>
+
+<group name="services_logging_buffered_bare*" method="table" functions="set(True, configured)">
+{{ source_line | DIGIT | to_int }} logging buffered
+</group>
+
 <group name="services_logging_console*" method="table">
 {{ source_line | DIGIT | to_int }} logging console {{ severity }}
 </group>

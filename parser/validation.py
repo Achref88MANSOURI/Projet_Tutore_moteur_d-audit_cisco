@@ -30,6 +30,11 @@ def validate_record(record):
                     raise ValueError('OSPF process identifier')
             if key == 'credential_format' and rule == 'bgp_session_password_format' and value not in ('0', '7'):
                 raise ValueError('Unsupported peer-session credential format')
+            if rule.startswith('services_ntp_auth_key'):
+                if key == 'identifier' and not 1 <= value <= 65535:
+                    raise ValueError('NTP key identifier outside the supported contract')
+                if key == 'credential_format' and value not in ('0', '7'):
+                    raise ValueError('Unsupported NTP credential format')
             if rule == 'catalogue_rip_version' and key == 'version' and value not in (1, 2):
                 raise ValueError('RIP version')
             if rule in ('rip_if_send_version', 'rip_if_receive_version') and key == 'versions':
@@ -45,9 +50,15 @@ def validate_record(record):
             if rule.startswith('services_user') and key == 'privilege' and not 0 <= value <= 15:
                 raise ValueError('Invalid privilege level')
             if rule == 'services_hostname' and key == 'hostname' and len(value) > 63:raise ValueError('Hostname length domain')
-            if rule == 'services_logging_buffered':
+            if rule in ('services_logging_buffered', 'services_logging_buffered_severity', 'services_logging_buffered_discriminator'):
                 if key == 'size' and not 4096 <= value <= 2147483647:raise ValueError('Buffer size domain')
                 if key == 'severity' and value not in ('emergencies','alerts','critical','errors','warnings','notifications','informational','debugging','0','1','2','3','4','5','6','7'):raise ValueError('Buffer severity domain')
+            if rule in ('services_snmp_group_v3', 'services_snmp_group_v1_v2c') and key == 'params':
+                words = value.split()
+                names = words[::2]
+                if (len(words) % 2 or len(names) != len(set(names)) or
+                        any(name not in ('read', 'write', 'notify', 'access') for name in names)):
+                    raise ValueError('Unsupported SNMP group options')
             if rule == 'catalogue_synwait' and key == 'seconds' and not 5 <= value <= 300:raise ValueError('SYN wait range')
             if rule == 'catalogue_pim_bsr' and key == 'hash_mask' and not 0 <= value <= 32:raise ValueError('BSR mask range')
             if rule == 'catalogue_pim_ssm' and key == 'range' and value != 'default':raise ValueError('Unsupported SSM selector')

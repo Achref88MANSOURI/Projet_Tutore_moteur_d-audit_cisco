@@ -859,6 +859,9 @@ class AAA(Contract):
     accounting_method_lists: list[AAAMethodList] | None = None
     radius_source_interface: Name | None = None
     tacacs_source_interface: Name | None = None
+    tacacs_global_key_configured: StrictBool | None = Field(default=None, exclude_if=lambda v: v is None)
+    tacacs_global_key_format: Literal['0', '6', '7'] | None = Field(default=None, exclude_if=lambda v: v is None)
+    tacacs_global_key_setting: Literal['configured', 'removed'] | None = Field(default=None, exclude_if=lambda v: v is None)
     enable_secrets: list[EnableSecret] | None = None
     enable_passwords: list[EnablePassword] | None = None
     authentication_enable: AAAMethodList | None = None
@@ -1089,6 +1092,7 @@ class Device(Contract):
 class Identity(Contract):
     hostname: Name | None = None
     domain_name: Name | None = None
+    domain_name_setting: Literal['configured', 'removed', 'default'] | None = Field(default=None, exclude_if=lambda v: v is None)
     banners: list[Banner] | None = None
 
 
@@ -1183,6 +1187,7 @@ class AuthServer(Contract):
 
 class AAAServerReference(Contract):
     name: Name
+    reference_type: Literal['name', 'address'] | None = Field(default=None, exclude_if=lambda v: v is None)
 
 
 class AAAServerGroup(Contract):
@@ -1253,6 +1258,7 @@ class Logging(Contract):
     login_success_logging: StrictBool | None = None
     enabled: StrictBool | None = None
     buffered_size: StrictInt | None = None
+    buffered_setting: Literal['configured', 'removed', 'default'] | None = Field(default=None, exclude_if=lambda v: v is None)
     buffered_severity: StrictStr | None = None
     buffered_discriminator: Name | None = None
 
@@ -1809,6 +1815,8 @@ class EIGRPProcess(EIGRPInstanceSettings):
 
 
 class RoutingIntegrityIssue(Contract):
+    classification: Literal['OUTSIDE_NORMALIZED_SCOPE'] | None = Field(default=None, exclude_if=lambda v: v is None,
+        description='Known exact syntax intentionally outside the modeled inventory. The original coverage diagnostic remains available.')
     bgp_password_independent: Literal[True] | None = Field(default=None, exclude_if=lambda v: v is None,
         description='Parser established that this gap cannot affect configured BGP peer/password resolution.')
     routing_auth_independent: Literal[True] | None = Field(default=None, exclude_if=lambda v: v is None,

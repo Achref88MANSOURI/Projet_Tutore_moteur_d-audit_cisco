@@ -134,6 +134,51 @@
           "default": null,
           "title": "Tacacs Source Interface"
         },
+        "tacacs_global_key_configured": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tacacs Global Key Configured"
+        },
+        "tacacs_global_key_format": {
+          "anyOf": [
+            {
+              "enum": [
+                "0",
+                "6",
+                "7"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tacacs Global Key Format"
+        },
+        "tacacs_global_key_setting": {
+          "anyOf": [
+            {
+              "enum": [
+                "configured",
+                "removed"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tacacs Global Key Setting"
+        },
         "enable_secrets": {
           "anyOf": [
             {
@@ -445,6 +490,22 @@
           "minLength": 1,
           "title": "Name",
           "type": "string"
+        },
+        "reference_type": {
+          "anyOf": [
+            {
+              "enum": [
+                "name",
+                "address"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Type"
         }
       },
       "required": [
@@ -7062,6 +7123,23 @@
           "default": null,
           "title": "Domain Name"
         },
+        "domain_name_setting": {
+          "anyOf": [
+            {
+              "enum": [
+                "configured",
+                "removed",
+                "default"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain Name Setting"
+        },
         "banners": {
           "anyOf": [
             {
@@ -8382,6 +8460,23 @@
           ],
           "default": null,
           "title": "Buffered Size"
+        },
+        "buffered_setting": {
+          "anyOf": [
+            {
+              "enum": [
+                "configured",
+                "removed",
+                "default"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Buffered Setting"
         },
         "buffered_severity": {
           "anyOf": [
@@ -11696,6 +11791,20 @@
     "RoutingIntegrityIssue": {
       "additionalProperties": false,
       "properties": {
+        "classification": {
+          "anyOf": [
+            {
+              "const": "OUTSIDE_NORMALIZED_SCOPE",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Known exact syntax intentionally outside the modeled inventory. The original coverage diagnostic remains available.",
+          "title": "Classification"
+        },
         "bgp_password_independent": {
           "anyOf": [
             {

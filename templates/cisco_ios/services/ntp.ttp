@@ -2,6 +2,14 @@
 {{ source_line | DIGIT | to_int }} ntp server {{ address }} prefer
 </group>
 
+<group name="services_ntp_association_options*" method="table">
+{{ source_line | DIGIT | to_int }} ntp {{ association }} {{ arguments | ORPHRASE }}
+</group>
+
+<group name="services_ntp_association_options_remove*" method="table" functions="set(True, removed)">
+{{ source_line | DIGIT | to_int }} no ntp {{ association }} {{ arguments | ORPHRASE }}
+</group>
+
 <group name="services_ntp*" method="table">
 {{ source_line | DIGIT | to_int }} ntp server {{ address }}
 </group>
