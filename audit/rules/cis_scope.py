@@ -77,7 +77,15 @@ def applicability(control_id, raw, context, status):
             else 'APPLICABILITY_UNKNOWN')
 
 
-def before(control_id, raw):
+def line_gap(raw, evidence, kind, prop, name):
+    """A rejected last rewrite for this segment cannot prove its property."""
+    from ..configuration_facts import relevant_coverage_gap
+    from ..resolvers.effective_configuration import configuration_evidence
+    family = f'line_{kind}_{prop}_subject:{name}'
+    return relevant_coverage_gap(raw, configuration_evidence(evidence), family)
+
+
+def before(control_id, raw, evidence=None):
     system = raw.get('system') or {}
     parts = ['system', 'management', 'lines']
     if control_id in LINE_TARGETS:
@@ -99,11 +107,13 @@ def before(control_id, raw):
             if control_id in ('1.1.4', '1.1.5', '1.1.6'):
                 method = (line.get('authentication') or {}).get('method')
                 if method is not None and method != 'aaa':
-                    return S.FAIL, parts, 'An observed management line explicitly uses non-AAA authentication'
+                    if not line_gap(raw, evidence, target, 'auth', line['name']):
+                        return S.FAIL, parts + [str(index), 'authentication', 'method'], 'An observed management line explicitly uses non-AAA authentication'
             if control_id in ('1.2.6', '1.2.7', '1.2.8', '1.2.9', '1.2.10'):
                 timeout = line.get('idle_timeout_seconds')
                 if timeout is not None and (timeout == 0 or timeout > 600):
-                    return S.FAIL, parts, 'An observed management line explicitly disables the idle timeout or exceeds 600 seconds'
+                    if not line_gap(raw, evidence, target, 'timeout', line['name']):
+                        return S.FAIL, parts + [str(index), 'idle_timeout_seconds'], 'An observed management line explicitly disables the idle timeout or exceeds 600 seconds'
     if control_id in ('1.2.1', '1.4.3'):
         users = (system.get('aaa') or {}).get('local_users') or []
         for index, user in enumerate(users):
@@ -126,6 +136,22 @@ def before(control_id, raw):
 
 def after(control_id, result, *, raw=None, evidence=None):
     status, parts, detail = result
+    scalar_family = {
+        '1.1.1': 'aaa_enabled', '1.4.2': 'password_encryption',
+        '2.1.1.1.4': 'ssh_timeout', '2.1.1.1.5': 'ssh_authentication_retries',
+        '2.1.1.2': 'ssh_version', '2.1.2': 'cdp_global',
+        '2.1.4': 'dhcp_service', '2.1.5': 'identd',
+        '2.1.6': 'tcp_keepalives_in', '2.1.7': 'tcp_keepalives_out',
+        '2.1.8': 'classic_pad', '2.2.1': 'logging_enabled',
+        '2.2.3': 'logging_console', '2.2.5': 'logging_trap',
+        '2.3.1.1': 'ntp_authenticate',
+    }.get(control_id)
+    if status in (S.PASS, S.FAIL) and scalar_family and raw is not None:
+        from ..configuration_facts import relevant_coverage_gap
+        from ..resolvers.effective_configuration import configuration_evidence
+        if relevant_coverage_gap(raw, configuration_evidence(evidence), scalar_family + '_effective'):
+            return S.NEEDS_REVIEW, parts, (
+                'The last relevant configuration command is unresolved; the previous value cannot establish this verdict. ' + detail)
     family={'1.1.2':'aaa_login','1.1.3':'aaa_enable','1.2.1':'local_users','1.4.3':'local_users',
             '1.5.4':'snmp_communities','1.5.8':'snmp_notifications','2.2.4':'logging_destinations','2.2.7':'logging_source'}.get(control_id)
     if control_id in LINE_TARGETS:
@@ -135,7 +161,7 @@ def after(control_id, result, *, raw=None, evidence=None):
               'timeout' if control_id in ('1.2.6','1.2.7','1.2.8','1.2.9','1.2.10') else
               'transport' if control_id in ('1.2.2','1.2.11') else
               'acl' if control_id=='1.2.5' else None)
-        family=f'line_{LINE_TARGETS[control_id]}_{prop}' if prop else None
+        family=f'line_{LINE_TARGETS[control_id]}_{prop}_effective' if prop and prop != 'acl' else f'line_{LINE_TARGETS[control_id]}_{prop}' if prop else None
     if status == S.PASS and family is not None and raw is not None:
         from ..configuration_facts import relevant_coverage_gap
         from ..resolvers.effective_configuration import configuration_evidence

@@ -20,6 +20,31 @@ class RoutingContext:
     graph: object
 
 
+def _control_graph(raw, graph, control_id):
+    """Re-resolve only when a control has narrower semantic dependencies.
+
+    The full diagnostics remain in the normalized document and in the shared
+    graph. A narrowed graph also prevents unsupported gaps from authorizing
+    defaults or proven absences for a different control.
+    """
+    protocol = {'1': 'eigrp', '2': 'ospf', '3': 'rip', '4': 'bgp'}[control_id.split('.')[2]]
+    # A command inside a different, identified key-chain cannot change the
+    # contents of a chain referenced by this protocol's resolved relations.
+    # Unidentified roots remain global gaps. Membership/association gaps are
+    # guarded separately, so an unknown reference never becomes a PASS.
+    chains = {r.authentication.key_chain.value for s in graph.scopes if s.protocol == protocol
+              for r in s.relations if r.authentication.key_chain.value is not None}
+    ignored = [n for n, i in enumerate(graph.integrity_issues)
+               if i.protocol == 'key_chain' and i.key_chain_owner is not None
+               and i.key_chain_owner not in chains and relevant_gap(i, protocol, control_id)]
+    if ignored or any(relevant_gap(issue, protocol) and not relevant_gap(issue, protocol, control_id)
+                      for issue in graph.integrity_issues):
+        return resolve_routing(raw, input_completeness=graph.input_completeness,
+                               platform_family=graph.platform_family, control_id=control_id,
+                               ignored_issue_indices=ignored)
+    return graph
+
+
 @dataclass
 class Decisions:
     observations: list = field(default_factory=list)
@@ -137,10 +162,11 @@ def _chain(raw, decisions, auth, requirement, context_pointers=()):
                           'Declared key secret explicitly removed' if status == S.FAIL else 'Declared key secret presence unknown')
 
 
-def _absence_qualified(graph, protocol):
+def _absence_qualified(graph, protocol, control_id=None):
     if graph.input_completeness != 'complete' or graph.platform_family not in ('ios', 'iosxe'):
         return False
-    return not any(relevant_gap(issue, protocol) for issue in graph.integrity_issues)
+    return not any(index not in graph.ignored_issue_indices and relevant_gap(issue, protocol, control_id)
+                   for index, issue in enumerate(graph.integrity_issues))
 
 
 def _protocol_inventory_qualified(graph, protocol):
@@ -266,7 +292,7 @@ def _named_structure(raw, graph, decisions, default=False):
                        and (event.get('selector') or {}).get('afi') == 'ipv4'
                        and not any(e['kind'] == 'lifecycle_eigrp' and e.get('identity') == ['eigrp', process['name']]
                                    for e in changes[j+1:])]
-            proven = _absence_qualified(graph, 'eigrp')
+            proven = _absence_qualified(graph, 'eigrp', '3.3.1.5' if default else '3.3.1.4')
             decisions.add(S.FAIL if removed or proven else S.NEEDS_REVIEW, [pp+'/mode'] + removed,
                           'Last named IPv4 AF explicitly removed' if removed else
                           'Named IPv4 AF proven absent in complete qualified scope' if proven else 'No named IPv4 AF demonstrated')
@@ -288,13 +314,14 @@ def _named_structure(raw, graph, decisions, default=False):
                     expected = ['eigrp', process['name'], 'address_family', scope.afi, scope.safi or 'unicast',
                                 str(scope.network_instance), str(scope.autonomous_system)]
                     removed = _event(raw, 'eigrp_af_interface_remove', expected, selector)
-                    proven = _absence_qualified(graph, 'eigrp')
+                    proven = _absence_qualified(graph, 'eigrp', '3.3.1.5')
                     decisions.add(S.FAIL if removed or proven else S.NEEDS_REVIEW, [scope.pointer] + removed,
                                   'AF-interface default explicitly removed' if removed else
                                   'AF-interface default proven absent in complete qualified scope' if proven else 'AF-interface default not demonstrated')
 
 
 def _ospf_area(raw, graph, decisions):
+    absence_qualified = _absence_qualified(graph, 'ospf', '3.3.2.1')
     for scope in _scopes(raw, graph, 'ospf'):
         # This control's local catalogue audit is the literal area policy.
         # A separate interface override belongs to 3.3.2.2 and must not turn a
@@ -302,28 +329,33 @@ def _ospf_area(raw, graph, decisions):
         # still prevents proof of an absent policy through _absence_qualified.
         if scope.afi != 'ipv4':
             continue
+        # An unparsed OSPF rewrite may supersede even an explicit negative
+        # area policy; never promote that stale value to a confirmed FAIL.
+        if not _scope_guard(decisions, scope):
+            continue
         process = at(raw, scope.pointer)
         from audit.resolvers.routing_common import local_property
         areas = process.get('areas') or []
         if not areas:
-            decisions.add(S.FAIL if _absence_qualified(graph, 'ospf') else S.NEEDS_REVIEW, [scope.pointer],
-                          'OSPF area MD5 policy proven absent in complete qualified scope' if _absence_qualified(graph, 'ospf') else 'OSPF area policy unavailable')
+            decisions.add(S.FAIL if absence_qualified else S.NEEDS_REVIEW, [scope.pointer],
+                          'OSPF area MD5 policy proven absent in complete qualified scope' if absence_qualified else 'OSPF area policy unavailable')
         for i, area in enumerate(areas):
             path = f'{scope.pointer}/areas/{i}/authentication'
             value = local_property(area.get('authentication'), path, 'method', 'mode_setting')
-            if value.status == 'UNKNOWN' and _absence_qualified(graph, 'ospf'):
+            if value.status == 'UNKNOWN' and absence_qualified:
                 from audit.resolvers.effective_configuration import documented_default
                 value = documented_default('none', 'ospf', 'OSPF_AREA_DEFAULT_NULL')
             _property(decisions, value, {'message_digest'}, 'OSPF area MD5 policy', [scope.pointer])
         required = {n['area'] for n in process.get('network_statements') or []}
         required.update(r.area for r in scope.relations if r.area is not None)
         if required - {a['area_id'] for a in areas}:
-            decisions.add(S.FAIL if _absence_qualified(graph, 'ospf') else S.NEEDS_REVIEW, scope.network_pointers or [scope.pointer],
-                          'A declared or resolved OSPF area has no MD5 area policy in the complete qualified scope' if _absence_qualified(graph, 'ospf') else
+            decisions.add(S.FAIL if absence_qualified else S.NEEDS_REVIEW, scope.network_pointers or [scope.pointer],
+                          'A declared or resolved OSPF area has no MD5 area policy in the complete qualified scope' if absence_qualified else
                           'A declared or resolved OSPF area has no demonstrated area policy')
 
 
 def applicability(raw, graph, control_id):
+    graph = _control_graph(raw, graph, control_id)
     protocol = {'1':'eigrp', '2':'ospf', '3':'rip', '4':'bgp'}[control_id.split('.')[2]]
     number = int(control_id.split('.')[-1])
     if _not_applicable_reason(raw, graph, control_id):
@@ -356,6 +388,7 @@ def applicability(raw, graph, control_id):
 def evaluate(raw, control, context=None):
     cid = control['id']
     graph = context.graph if isinstance(context, RoutingContext) else resolve_routing(raw)
+    graph = _control_graph(raw, graph, cid)
     d = Decisions()
     protocol = {'1':'eigrp', '2':'ospf', '3':'rip', '4':'bgp'}[cid.split('.')[2]]
     number = int(cid.split('.')[-1])
@@ -386,8 +419,8 @@ def evaluate(raw, control, context=None):
                 elif keys and all(k.secret_configured is False for k in keys):
                     d.add(S.FAIL, [k.pointer+'/secret_configured' for k in keys], 'All interface MD5 keys explicitly removed')
                 else:
-                    d.add(S.FAIL if _absence_qualified(graph, 'ospf') else S.NEEDS_REVIEW, relation.pointers,
-                          'MD5 interface key proven absent in complete qualified OSPF scope' if _absence_qualified(graph, 'ospf') else
+                    d.add(S.FAIL if _absence_qualified(graph, 'ospf', cid) else S.NEEDS_REVIEW, relation.pointers,
+                          'MD5 interface key proven absent in complete qualified OSPF scope' if _absence_qualified(graph, 'ospf', cid) else
                           'No configured MD5 key demonstrated on participating interface')
             else:
                 _property(d, auth.secret, {True}, 'BGP effective password presence', relation.pointers)
@@ -398,9 +431,15 @@ def evaluate(raw, control, context=None):
         if orphan.protocol == protocol:
             d.add(S.NEEDS_REVIEW, orphan.pointers, 'Orphan routing reference prevents positive claim')
     for i, issue in enumerate(graph.integrity_issues):
-        if relevant_gap(issue, protocol):
+        if i not in graph.ignored_issue_indices and relevant_gap(issue, protocol, cid):
             d.add(S.NEEDS_REVIEW, [f'/routing/integrity_issues/{i}'], 'Relevant routing syntax or semantic coverage gap')
-    return d.finish()
+    result = d.finish()
+    if result[0] == S.PASS and (graph.input_completeness != 'complete'
+                                or graph.platform_family not in ('ios', 'iosxe')):
+        return S.NEEDS_REVIEW, result[1], (
+            'Observed routing targets satisfy the predicate, but their complete qualified inventory is not established. '
+            + result[2])
+    return result
 
 
 def _make(cid):

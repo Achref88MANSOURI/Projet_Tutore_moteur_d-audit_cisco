@@ -3481,6 +3481,47 @@
     "Crypto": {
       "additionalProperties": false,
       "properties": {
+        "global_lifetime_seconds": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Global Lifetime Seconds"
+        },
+        "global_lifetime_kilobytes": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Global Lifetime Kilobytes"
+        },
+        "ikev1_policies": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/IKEv1Policy"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ikev1 Policies"
+        },
         "proposals": {
           "anyOf": [
             {
@@ -3538,6 +3579,22 @@
           "minLength": 1,
           "title": "Name",
           "type": "string"
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "enum": [
+                "tunnel",
+                "transport"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mode"
         },
         "encryption_algorithms": {
           "anyOf": [
@@ -6175,6 +6232,87 @@
       "title": "HTTP",
       "type": "object"
     },
+    "IKEv1Policy": {
+      "additionalProperties": false,
+      "properties": {
+        "priority": {
+          "maximum": 10000,
+          "minimum": 1,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "encryption": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Encryption"
+        },
+        "hash_algorithm": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hash Algorithm"
+        },
+        "authentication": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Authentication"
+        },
+        "dh_group": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dh Group"
+        },
+        "lifetime_seconds": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lifetime Seconds"
+        }
+      },
+      "required": [
+        "priority"
+      ],
+      "title": "IKEv1Policy",
+      "type": "object"
+    },
     "IPServices": {
       "additionalProperties": false,
       "properties": {
@@ -6394,6 +6532,32 @@
     "IPsecProfile": {
       "additionalProperties": false,
       "properties": {
+        "lifetime_seconds": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lifetime Seconds"
+        },
+        "lifetime_kilobytes": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lifetime Kilobytes"
+        },
         "name": {
           "minLength": 1,
           "title": "Name",
@@ -7103,6 +7267,95 @@
           "default": null,
           "title": "Acl Egress"
         },
+        "switchport_mode": {
+          "anyOf": [
+            {
+              "enum": [
+                "access",
+                "trunk",
+                "dynamic auto",
+                "dynamic desirable",
+                "routed"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Switchport Mode"
+        },
+        "switchport_access_vlan": {
+          "anyOf": [
+            {
+              "maximum": 4094,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Switchport Access Vlan"
+        },
+        "switchport_trunk_native_vlan": {
+          "anyOf": [
+            {
+              "maximum": 4094,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Switchport Trunk Native Vlan"
+        },
+        "pim_dr_priority": {
+          "anyOf": [
+            {
+              "maximum": 4294967295,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pim Dr Priority"
+        },
+        "pim_query_interval_seconds": {
+          "anyOf": [
+            {
+              "maximum": 65535,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pim Query Interval Seconds"
+        },
+        "pim_join_prune_interval_seconds": {
+          "anyOf": [
+            {
+              "maximum": 65535,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pim Join Prune Interval Seconds"
+        },
         "pim_bsr_border": {
           "anyOf": [
             {
@@ -7360,6 +7613,20 @@
     "InterfaceIPv4": {
       "additionalProperties": false,
       "properties": {
+        "mtu": {
+          "anyOf": [
+            {
+              "maximum": 65535,
+              "minimum": 64,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mtu"
+        },
         "assignment_method": {
           "anyOf": [
             {
@@ -7952,6 +8219,22 @@
     "Logging": {
       "additionalProperties": false,
       "properties": {
+        "source_interface_setting": {
+          "anyOf": [
+            {
+              "enum": [
+                "configured",
+                "removed"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Interface Setting"
+        },
         "destinations": {
           "anyOf": [
             {
@@ -11426,6 +11709,33 @@
           "default": null,
           "description": "Parser established that this gap cannot affect configured BGP peer/password resolution.",
           "title": "Bgp Password Independent"
+        },
+        "routing_auth_independent": {
+          "anyOf": [
+            {
+              "const": true,
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Parser established that this exact interface command cannot affect EIGRP, OSPF or RIP authentication or membership.",
+          "title": "Routing Auth Independent"
+        },
+        "key_chain_owner": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Validated key-chain containing this gap; absent when its scope cannot be established.",
+          "title": "Key Chain Owner"
         },
         "protocol": {
           "enum": [

@@ -22,9 +22,44 @@ def handle(state,r):
         return
     item, path = entry
     rule, v, line = (r['rule'], r['values'], r['source_line'])
-    if rule in ('if_ip_mtu', 'if_ip_mtu_reset'):
-        # V1 models the link MTU only. Keep the IPv4 capture as an unmapped
-        # diagnostic instead of presenting a protocol limit as a link setting.
+    if rule in ('if_switchport', 'if_routed'):
+        if v['mode'] not in ('access', 'trunk', 'dynamic auto', 'dynamic desirable', 'routed'):
+            return
+        state.assign(item, 'switchport_mode', v['mode'], path, line)
+        return
+    if rule in ('if_access_vlan', 'if_native_vlan'):
+        field = 'switchport_access_vlan' if rule == 'if_access_vlan' else 'switchport_trunk_native_vlan'
+        state.assign(item, field, v['vlan'], path, line)
+        return
+    if rule in ('if_pim_option', 'if_pim_option_remove'):
+        options = {'dr-priority': ('pim_dr_priority', 0, 4294967295),
+                   'query-interval': ('pim_query_interval_seconds', 1, 65535),
+                   'join-prune-interval': ('pim_join_prune_interval_seconds', 1, 65535)}
+        option = options.get(v['option'])
+        if not option:
+            return
+        field, low, high = option
+        if rule == 'if_pim_option_remove':
+            setattr(item, field, None)
+            state.unbind(path + '/' + field)
+            state.consumed[line].update(v)
+            return
+        if not v['value'].isascii() or not v['value'].isdigit() or not low <= int(v['value']) <= high:
+            setattr(item, field, None)
+            state.unbind(path + '/' + field)
+            state.uncertain.add(line)
+            return
+        value = int(v['value'])
+        state.validation[line]['fields']['value'] = 'validated'
+        state.assign(item, field, value, path, line, list(v))
+        return
+    if rule == 'if_ip_mtu':
+        state.assign(item.ipv4, 'mtu', v['mtu'], path + '/ipv4', line)
+        return
+    if rule == 'if_ip_mtu_reset':
+        item.ipv4.mtu = None
+        state.unbind(path + '/ipv4/mtu')
+        state.consumed[line].update(v)
         return
     fields = {'if_description': ('description', 'value'), 'if_mtu': ('mtu', 'mtu'), 'if_vrf': ('vrf', 'vrf'), 'if_legacy_vrf': ('vrf', 'vrf')}
     if rule in fields:

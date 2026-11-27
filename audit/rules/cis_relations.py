@@ -177,7 +177,7 @@ def authentication_lists(raw,service,context=None):
 
 
 def authentication_lines(raw,kind,context=None):
-    from .cis_scope import target_lines
+    from .cis_scope import line_gap, target_lines
     lines=target_lines(raw,kind)
     base=['system','management','lines']
     if not lines:return S.NEEDS_REVIEW,base,'Target management-line inventory is unknown'
@@ -185,6 +185,9 @@ def authentication_lines(raw,kind,context=None):
     unknown=False;proof=[];inherited_default=False
     for i,line in lines:
         p=base+[str(i)];auth=line.get('authentication') or {}
+        if line_gap(raw, context, kind, 'auth', line['name']):
+            unknown=True
+            continue
         if line.get('login_disabled') is True:return S.FAIL,p+['login_disabled'],'An observed line explicitly disables login authentication'
         if auth.get('method') is not None and auth.get('method')!='aaa':return S.FAIL,p+['authentication','method'],'An observed line explicitly uses non-AAA login authentication'
         if aaa.enabled is False:return S.FAIL,['system','aaa','enabled'],'AAA is explicitly disabled for the observed line association'
@@ -204,7 +207,9 @@ def authentication_lines(raw,kind,context=None):
         if status!=S.PASS or aaa.enabled is not True:unknown=True
         proof.extend([p+['authentication','method_list']]+paths)
     if inherited_default:
-        return S.NEEDS_REVIEW,proof or base,('The AAA default login list is effectively inherited by an observed line, but the local catalogue may require a literal line command; normative arbitration is required')
+        return S.NEEDS_REVIEW,proof or base,(
+            'A default AAA login list is declared and may be inherited by the observed line; '
+            'the CIS procedure also asks for a literal line association, so the configuration alone leaves the benchmark result unresolved')
     if unknown:
         return S.NEEDS_REVIEW,proof or base,'An observed line association or dependency is unknown'
     return S.PASS,proof or base,('Every observed target line has an explicit AAA login association whose method-list dependencies resolve; '
@@ -212,11 +217,16 @@ def authentication_lines(raw,kind,context=None):
 
 
 def line_property(raw,kind,field,context=None):
-    from .cis_scope import target_lines
+    from .cis_scope import line_gap, target_lines
     base=['system','management','lines'];observed=target_lines(raw,kind)
     unresolved=[];resolved=[]
     for i,line in observed:
         value=dict.get(line,field);path=base+[str(i),field]
+        prop = {'idle_timeout_seconds': 'timeout', 'exec_disabled': 'exec',
+                'allowed_transports': 'transport'}.get(field)
+        if prop and line_gap(raw, context, kind, prop, line['name']):
+            unresolved.append(path)
+            continue
         origin='explicit'
         if value is None and field=='idle_timeout_seconds':
             from ..resolvers.effective_configuration import effective_context
@@ -466,6 +476,13 @@ def debug_timestamps(raw,context=None):
 
 def logging_source(raw,context=None):
     base=['system','logging'];name=section(raw,*base,'source_interface');vrf=section(raw,*base,'source_vrf')
+    setting = section(raw,*base,'source_interface_setting')
+    if name is None and setting == 'removed':
+        from ..configuration_facts import relevant_coverage_gap
+        from ..resolvers.effective_configuration import configuration_evidence
+        if not relevant_coverage_gap(raw, configuration_evidence(context), 'logging_source'):
+            return S.FAIL,base+['source_interface_setting'],'The logging source-interface was explicitly removed'
+        return S.NEEDS_REVIEW,base+['source_interface_setting'],'A subsequent or unresolved logging source-interface command prevents establishing the effective setting'
     matches=[(i,item) for i,item in enumerate(section(raw,'interfaces') or []) if dict.get(item,'name')==name]
     if len(matches)!=1:
         from ..resolvers.effective_configuration import effective_context

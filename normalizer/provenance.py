@@ -213,26 +213,39 @@ def _facts(model):
     """Coordinates/identities only, read from canonical objects, never CLI."""
     result = {}
     for path in ('system/management/ssh/version', 'system/management/ssh/version_setting',
-                 'system/ip_services/cdp_enabled', 'system/aaa/enabled'):
+                 'system/management/ssh/timeout_seconds', 'system/management/ssh/timeout_setting',
+                 'system/management/ssh/authentication_retries',
+                 'system/ip_services/cdp_enabled', 'system/aaa/enabled',
+                 'system/ip_services/password_encryption_service',
+                 'system/logging/source_interface_setting', 'system/logging/enabled',
+                 'system/logging/buffered_size', 'system/logging/console_severity',
+                 'system/logging/trap_severity'):
         result[('scalar', path)] = Fact('/' + path, at(model, path))
     for index, item in enumerate(model.system.management.lines or []):
-        if not item.name.startswith('vty '):
-            continue
         path = f'/system/management/lines/{index}'
-        for field in ('name', 'allowed_transports', 'idle_timeout_seconds'):
+        for field in ('name', 'allowed_transports', 'idle_timeout_seconds', 'exec_disabled'):
             value = getattr(item, field)
-            result[('vty', item.name, field)] = Fact(path + '/' + field, tuple(value) if isinstance(value, list) else value)
+            result[('line', item.name, field)] = Fact(path + '/' + field, tuple(value) if isinstance(value, list) else value)
         for field in ('method', 'method_list'):
             value = getattr(item.authentication, field) if item.authentication is not None else None
-            result[('vty', item.name, 'authentication/' + field)] = Fact(path + '/authentication/' + field, value)
+            result[('line', item.name, 'authentication/' + field)] = Fact(path + '/authentication/' + field, value)
     for index, item in enumerate(model.system.logging.destinations or []):
         for field in ('address', 'vrf', 'transport', 'port'):
             result[('syslog', item.address, item.vrf, field)] = Fact(f'/system/logging/destinations/{index}/{field}', getattr(item, field))
     for index, item in enumerate(model.interfaces or []):
+        for field in ('name', 'proxy_arp', 'redirects'):
+            result[('interface', item.name, field)] = Fact(
+                f'/interfaces/{index}/{field}', getattr(item, field))
+        result[('interface', item.name, 'urpf/mode')] = Fact(
+            f'/interfaces/{index}/urpf/mode', item.urpf.mode)
         if item.encapsulation is not None and item.encapsulation.kind == 'ppp':
             result[('interface_encapsulation', item.name)] = Fact(
                 f'/interfaces/{index}/encapsulation',
                 item.encapsulation.model_dump(mode='json'))
+    for index, item in enumerate(model.nat.interface_roles or []):
+        for field in ('interface_name', 'role'):
+            result[('nat_role', item.interface_name, field)] = Fact(
+                f'/nat/interface_roles/{index}/{field}', getattr(item, field))
     for index, item in enumerate(model.system.aaa.authentication_method_lists or []):
         if item.service == 'login' and item.local_setting == 'configured':
             result[('aaa_list', item.name, item.service, item.privilege_level)] = Fact(f'/system/aaa/authentication_method_lists/{index}/name', item.name)
@@ -244,10 +257,21 @@ def _supports(rule, key):
         return rule in {
             'system/management/ssh/version': {'services_ssh_version', 'services_ssh_version_remove', 'admin_ssh_version_remove'},
             'system/management/ssh/version_setting': {'services_ssh_version', 'services_ssh_version_remove', 'admin_ssh_version_remove'},
+            'system/management/ssh/timeout_seconds': {'admin_ssh_timeout', 'services_ssh_timeout'},
+            'system/management/ssh/timeout_setting': {'admin_ssh_timeout', 'services_ssh_timeout',
+                                                       'admin_ssh_timeout_remove', 'services_ssh_timeout_remove'},
+            'system/management/ssh/authentication_retries': {'admin_ssh_retries'},
             'system/ip_services/cdp_enabled': {'services_cdp_run', 'services_cdp_run_off'},
             'system/aaa/enabled': {'services_aaa_on', 'services_aaa_off'},
+            'system/ip_services/password_encryption_service': {'services_password_encryption_on', 'services_password_encryption_off'},
+            'system/logging/source_interface_setting': {'services_logging_source_remove',
+                                                        'services_logging_source', 'services_logging_source_vrf'},
+            'system/logging/enabled': {'services_logging_on', 'services_logging_off'},
+            'system/logging/buffered_size': {'services_logging_buffered', 'services_logging_buffered_size'},
+            'system/logging/console_severity': {'services_logging_console'},
+            'system/logging/trap_severity': {'services_logging_trap'},
         }[key[1]]
-    if key[0] == 'vty':
+    if key[0] == 'line':
         field = key[-1]
         if field == 'name':
             return rule == 'services_line'
@@ -255,7 +279,18 @@ def _supports(rule, key):
             return rule.startswith('services_transport') and not rule.startswith('services_transport_output')
         if field == 'idle_timeout_seconds':
             return rule.startswith('services_timeout')
+        if field == 'exec_disabled':
+            return rule in {'services_exec_on', 'services_exec_off'}
         return rule in {'services_login', 'services_login_plain', 'services_login_authentication_remove', 'services_login_authentication_remove_args'}
+    if key[0] == 'interface':
+        return rule in {
+            'name': {'if_header'},
+            'proxy_arp': {'if_proxyarp', 'if_proxyarp_on'},
+            'redirects': {'if_redirects', 'if_redirects_on'},
+            'urpf/mode': {'if_urpf_rx', 'if_urpf_any', 'if_urpf_off'},
+        }[key[-1]]
+    if key[0] == 'nat_role':
+        return rule == 'if_nat_role'
     if key[0] == 'syslog':
         return rule in {'services_logging_update', 'services_logging_legacy', 'services_logging_remove', 'services_logging_legacy_remove'}
     if key[0] == 'interface_encapsulation':
@@ -346,13 +381,13 @@ class Collector:
                 existing = self.active.get(key, [])
                 if not changed and any(self.events[i].capture_id == capture.capture_id for i in existing):
                     continue  # Rebinding a surviving Syslog item is not a new fact.
-                declaration = key[0] == 'aaa_list' or key[0] == 'vty' and key[-1] == 'name'
-                reference = key[0] == 'vty' and key[-1] == 'authentication/method_list'
+                declaration = key[0] == 'aaa_list' or key[0] in ('interface', 'line') and key[-1] == 'name'
+                reference = key[0] == 'line' and key[-1] == 'authentication/method_list'
                 role = Role.DECLARATION if declaration else Role.REFERENCE if reference else Role.REPLACEMENT if existing else Role.ASSIGNMENT
                 if not declaration or changed:
                     self._cancel(key, State.REPLACED)
                 quality = Quality.EXACT if not capture.ambiguous and not self.source.lines[source - 1].masked else Quality.PARTIAL
-                if key[0] == 'vty' and key[-1] == 'name' and state.records[source]['values'].get('name') != current.value:
+                if key[0] == 'line' and key[-1] == 'name' and state.records[source]['values'].get('name') != current.value:
                     quality = Quality.CONTEXTUAL  # Derived interval, not a verbatim source header.
                 self._event(key, source, role, State.ACTIVE, quality)
 
@@ -393,7 +428,7 @@ class Collector:
             quality = (Quality.EXACT if qualities == {Quality.EXACT} else
                        Quality.CONTEXTUAL if qualities <= {Quality.EXACT, Quality.CONTEXTUAL} else Quality.PARTIAL)
             references = []
-            if key[0] == 'vty' and key[-1] == 'authentication/method_list':
+            if key[0] == 'line' and key[-1] == 'authentication/method_list':
                 targets = [(k, f) for k, f in current.items() if k[0] == 'aaa_list' and f.value == fact.value]
                 if len(targets) == 1:
                     target_key, target = targets[0]

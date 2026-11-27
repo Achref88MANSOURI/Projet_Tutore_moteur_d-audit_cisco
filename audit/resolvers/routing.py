@@ -3,12 +3,18 @@ from .routing_common import RoutingResolution, Property, document, relevant_gap
 from . import eigrp, ospf, rip, bgp
 
 
-def resolve_routing(contract, *, input_completeness='unknown', platform_family='unknown'):
+def resolve_routing(contract, *, input_completeness='unknown', platform_family='unknown', control_id=None,
+                    ignored_issue_indices=()):
     if input_completeness not in ('complete', 'partial', 'unknown'):
         raise ValueError('Invalid routing input completeness')
     if platform_family not in ('ios', 'iosxe', 'unknown'):
         raise ValueError('Invalid routing platform family')
     c = document(contract)
+    all_issues = c['routing'].get('integrity_issues') or []
+    if control_id is not None:
+        protocol = {'1': 'eigrp', '2': 'ospf', '3': 'rip', '4': 'bgp'}[control_id.split('.')[2]]
+        c['routing']['integrity_issues'] = [issue for index, issue in enumerate(all_issues)
+            if index not in ignored_issue_indices and relevant_gap(issue, protocol, control_id)]
     scopes, orphans = [], []
     for resolver in (eigrp.resolve, ospf.resolve, rip.resolve, bgp.resolve):
         resolved, unresolved = resolver(c)
@@ -34,4 +40,4 @@ def resolve_routing(contract, *, input_completeness='unknown', platform_family='
     scopes = [apply_scope(scope, input_completeness, platform_family) for scope in scopes]
     return RoutingResolution(input_completeness=input_completeness, platform_family=platform_family,
                              scopes=scopes, orphans=orphans,
-                             integrity_issues=c['routing'].get('integrity_issues') or [])
+                             integrity_issues=all_issues, ignored_issue_indices=list(ignored_issue_indices))

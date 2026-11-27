@@ -489,3 +489,7 @@
 <group name="if_tunnel_protection_named_off*" method="table">
 {{ source_line | DIGIT | to_int }} no tunnel protection ipsec profile {{ profile }}
 </group>
+
+<group name="if_pim_option_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no ip pim {{ option }}
+</group>

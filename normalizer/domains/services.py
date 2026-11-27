@@ -228,8 +228,10 @@ def handle(state, r):
         system.logging.source_vrf = None
         state.unbind('system/logging/source_interface')
         state.unbind('system/logging/source_vrf')
+        state.assign(system.logging, 'source_interface_setting', 'removed', 'system/logging', line)
     elif rule in ('services_logging_source', 'services_logging_source_vrf'):
         state.assign(system.logging, 'source_interface', v['interface'], 'system/logging', line)
+        state.assign(system.logging, 'source_interface_setting', 'configured', 'system/logging', line)
         if 'vrf' in v:
             state.assign(system.logging, 'source_vrf', v['vrf'], 'system/logging', line)
         else:

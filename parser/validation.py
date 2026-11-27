@@ -95,6 +95,8 @@ def validate_record(record):
             if key == 'versions' and rule in ('rip_if_send_version', 'rip_if_receive_version'):state='validated'
             if key=='value' and (not isinstance(value,str) or rule=='if_description' or rule in ('services_snmp_location','services_snmp_contact')):state='validated'
             if key=='options' and rule.startswith('acl_') and value=='log':state='validated'
+            if key == 'method' and rule == 'crypto_isakmp_auth' and value in ('pre-share', 'rsa-sig', 'rsa-encr', 'ecdsa-sig'):
+                state = 'validated'
             if key=='method' and rule=='services_login' and (value in ('local','authentication default') or value.startswith('authentication ')):state='validated'
             if key=='method' and rule=='services_http_auth' and value in ('local','aaa','enable'):state='validated'
             if key=='method' and rule=='advanced_pki_enrollment' and value in ('selfsigned','terminal','pkcs12'):state='validated'

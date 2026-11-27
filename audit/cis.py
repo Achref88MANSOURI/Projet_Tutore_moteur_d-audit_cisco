@@ -65,7 +65,7 @@ def _guard_unknown(evaluator):
     control_id = evaluator.__name__.removeprefix('_eval_').replace('_', '.')
     @wraps(evaluator)
     def evaluate(raw, control, evidence):
-        decisive = cis_scope.before(control_id, raw)
+        decisive = cis_scope.before(control_id, raw, evidence)
         if decisive is not None:
             return decisive
         try:
@@ -307,8 +307,13 @@ def audit_cis_normalized(
     routing_context = None
     if any(c['id'] in cis_routing.EVALUATORS for c in controls):
         from .resolvers.routing import resolve_routing
+        # A declaration of completeness on an imported contract does not
+        # attest that its routing commands were actually parsed. Only the live,
+        # sealed producer can qualify negative routing inventories/defaults.
+        routing_completeness = (input_completeness
+                                if effective_configuration.parser_coverage_trusted else 'unknown')
         routing_context = cis_routing.RoutingContext(resolve_routing(
-            model, input_completeness=input_completeness, platform_family=platform_family))
+            model, input_completeness=routing_completeness, platform_family=platform_family))
 
     findings: list[Finding] = []
     skipped = 0
@@ -1130,13 +1135,17 @@ def _eval_2_1_1_1_3(raw: dict, control: dict, evidence: dict | None) -> tuple[Au
 
 
 def _eval_2_1_1_1_4(raw: dict, control: dict, evidence: dict | None) -> tuple[AuditStatus, list[str], str]:
-    """Keep the catalogue's 60/120-second normative conflict visible."""
+    """Treat the remediation example and the CLI maximum as distinct evidence."""
     parts = ["system", "management", "ssh", "timeout_seconds"]
+    if configuration_facts.relevant_coverage_gap(
+            raw, _configuration_evidence(evidence), 'ssh_timeout_effective'):
+        return AuditStatus.NEEDS_REVIEW, parts, (
+            "The last SSH timeout command is not resolved; an earlier value cannot establish compliance")
     _, timeout = _lookup(raw, parts)
     if timeout is not None and 0 < timeout <= 60:
         return AuditStatus.PASS, parts, "Explicit SSH timeout is at or below the 60-second remediation example"
     if timeout is not None and 60 < timeout <= 120:
-        return AuditStatus.NEEDS_REVIEW, parts, "The catalogue remediation shows 60 seconds while its additional information only establishes a 120-second CLI maximum; the compliance threshold is not normatively stabilized"
+        return AuditStatus.NEEDS_REVIEW, parts, "The benchmark gives 60 seconds as a remediation example and 120 seconds as a maximum; it does not specify a compliance threshold for this interval"
     if timeout == 0:
         return AuditStatus.NEEDS_REVIEW, parts, "Explicit SSH timeout 0 is in the documented CLI domain; its compliance and operational meaning are not established by the available benchmark text"
     if timeout is None:
@@ -1145,7 +1154,7 @@ def _eval_2_1_1_1_4(raw: dict, control: dict, evidence: dict | None) -> tuple[Au
             return AuditStatus.NEEDS_REVIEW, parts, (
                 "A relevant SSH timeout command was encountered but was not accepted as a valid 0-120 second fact; "
                 "the Cisco default must not replace an explicit out-of-domain or unsupported command")
-        return AuditStatus.NEEDS_REVIEW, parts, "SSH timeout is not explicitly observed; the Cisco default does not resolve the catalogue's 60/120-second normative conflict"
+        return AuditStatus.NEEDS_REVIEW, parts, "SSH timeout is not explicitly observed; the benchmark does not specify an acceptance threshold for the documented maximum"
     return AuditStatus.FAIL, parts, "SSH timeout exceeds the documented 120-second maximum"
 
 
@@ -1183,7 +1192,7 @@ def _eval_1_2_11(raw: dict, control: dict, evidence: dict | None) -> tuple[Audit
 
     Verifies that transport input is disabled on AUX line.
     """
-    return cis_relations.line_property(raw, 'aux', 'allowed_transports')
+    return cis_relations.line_property(raw, 'aux', 'allowed_transports', context=evidence)
 
 
 def _eval_1_5_1(raw: dict, control: dict, evidence: dict | None) -> tuple[AuditStatus, list[str], str]:

@@ -104,8 +104,7 @@ call-home
     assert (user['privilege_level'],user['credential_type'],user['credential_configured'],user['nopassword']) == (9,None,False,True)
     interface = next(i for i in full['interfaces'] if i['name']=='Ethernet1')
     assert (interface['mtu'],interface['redirects'],interface['mpls_enabled']) == (1600,True,False)
-    assert any(issue['reason'] == 'UNMAPPED' and issue['source_line'] == base.splitlines().index(' ip mtu 1480') + 1
-               for issue in full['routing']['integrity_issues'])
+    assert interface['ipv4']['mtu'] == 1480
     assert next(i for i in standard['interfaces'] if i['name']=='Ethernet1')['redirects'] is None
     assert full['system']['call_home']['enabled'] is False
     assert full['system']['call_home']['profiles'][0]['active'] is False

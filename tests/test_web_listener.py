@@ -26,8 +26,7 @@ def test_only_one_listener_serves_analysis_with_current_schema():
             assert response.status == 200
             payload = json.loads(response.read())
             assert len(payload['audit']['findings']) == 88
-            assert any(issue.get('bgp_password_independent') is True
-                       for issue in payload['normalized']['routing']['integrity_issues'])
+            assert payload['normalized']['interfaces'][0]['ipv4']['mtu'] == 1400
         finally:
             connection.close()
             thread.join(timeout=5)

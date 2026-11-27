@@ -11,6 +11,8 @@ from parser.logging_commands import possible_destination
 
 def summary(engine):
     counts={}
+    effective = {}
+    line_header_gaps = set()
     for line,node in engine.nodes.items():
         if node.kind!='command':continue
         tokens=node.text.lower().split()
@@ -23,6 +25,7 @@ def summary(engine):
         elif words[:2]==['enable','password']:families=['enable_password']
         elif words[:2]==['service','password-encryption']:families=['password_encryption']
         elif words[:3] in (['ip','ssh','time-out'],['ip','ssh','timeout']):families=['ssh_timeout']
+        elif words[:3]==['ip','ssh','version']:families=['ssh_version']
         elif words[:3]==['ip','ssh','authentication-retries']:families=['ssh_authentication_retries']
         elif words[:2]==['service','dhcp']:families=['dhcp_service']
         elif words[:2]==['ip','identd']:families=['identd']
@@ -58,7 +61,9 @@ def summary(engine):
             families=['aaa_'+words[2]]
         elif words[:2]==['aaa','accounting'] and len(words)>2:
             families=['aaa_accounting_'+words[2]]
-        elif words[:2]==['aaa','new-model']:families=['aaa_login','aaa_enable']
+        elif words[:2]==['aaa','new-model']:families=['aaa_login','aaa_enable','aaa_enabled']
+        elif words[:2]==['cdp','run']:families=['cdp_global']
+        elif words[:2]==['logging','on']:families=['logging_enabled']
         elif words[:2]==['logging','source-interface']:families=['logging_source']
         elif words[:3]==['snmp-server','enable','traps'] and (len(words)==3 or words[3]=='snmp'):
             families=['snmp_notifications']
@@ -104,5 +109,34 @@ def summary(engine):
             known = known and (engine.is_complete(line) or line in engine.completed_history
                                or line in engine.structural or line in engine.retired)
         for family in families:
+            # Property rewrites are evaluated in source order. A later fully
+            # mapped command supersedes an earlier uncertain command only for
+            # the same effective line segment.
+            if family in {
+                'ssh_timeout', 'ssh_version', 'ssh_authentication_retries',
+                'password_encryption', 'aaa_enabled', 'cdp_global',
+                'logging_enabled', 'logging_console', 'logging_trap',
+                'ntp_authenticate', 'dhcp_service', 'identd',
+                'classic_pad', 'tcp_keepalives_in', 'tcp_keepalives_out',
+            } and node.parent is None:
+                effective[(family, None)] = (line, bool(known and (engine.is_complete(line) or line in engine.completed_history)))
+            if family.startswith('line_') and family.endswith(('_auth', '_transport', '_timeout', '_exec')):
+                if line == node.root:
+                    if not known:
+                        line_header_gaps.add(family)
+                elif node.root in engine.line_intervals.targets:
+                    for span in engine.line_intervals.targets[node.root]:
+                        name = engine.line_intervals.names[span]
+                        effective[(family, name)] = (line, bool(known and (engine.is_complete(line) or line in engine.completed_history)))
             value=counts.setdefault(family,[0,0]);value[0]+=1;value[1]+=int(known)
+    for (family, name), (_, known) in effective.items():
+        aggregate = family + '_effective'
+        value = counts.setdefault(aggregate, [0, 0])
+        value[0] += 1
+        value[1] += int(known)
+        if name is not None:
+            counts[family + '_subject:' + name] = [1, int(known)]
+    for family in line_header_gaps:
+        value = counts.setdefault(family + '_effective', [0, 0])
+        value[0] += 1
     return [dict(family=f,relevant=n,recognized=k) for f,(n,k) in sorted(counts.items())]

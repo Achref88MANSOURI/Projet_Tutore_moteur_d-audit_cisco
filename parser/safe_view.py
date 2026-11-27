@@ -40,15 +40,17 @@ def displayable(record):
                 'services_cdp_run', 'services_cdp_run_off', 'services_aaa_on', 'services_aaa_off'}:
         return not record['context_lines'] and (rule != 'services_ssh_version' or str(v['version']) in ('1', '2'))
     if rule == 'services_line':
-        return not record['context_lines'] and bool(re.fullmatch(r'vty [0-9]{1,5}(?: [0-9]{1,5})?', v['name']))
+        return not record['context_lines'] and bool(re.fullmatch(
+            r'(?:(?:vty|tty|aux|con|console) )?[0-9]{1,10}(?: [0-9]{1,10})?', v['name']))
     if rule == 'if_header':
         return (not record['context_lines']
-                and bool(re.fullmatch(r'Serial[0-9]+(?:/[0-9]+){1,3}(?:\.[0-9]+)?', v['name'])))
+                and bool(re.fullmatch(r'[A-Za-z][A-Za-z0-9_.:/-]{0,127}', v['name'])))
     if rule == 'if_ppp':
         return len(record['context_lines']) == 1
     if rule in {'services_transport', 'services_transport_remove', 'services_transport_default',
                 'services_timeout', 'services_timeout_minutes', 'services_timeout_remove', 'services_timeout_default',
-                'services_login', 'services_login_plain', 'services_login_authentication_remove'}:
+                'services_login', 'services_login_plain', 'services_login_authentication_remove',
+                'services_exec_on', 'services_exec_off', 'services_exec_default'}:
         if len(record['context_lines']) != 1:
             return False
         if rule == 'services_transport':
@@ -59,6 +61,29 @@ def displayable(record):
         if 'method_list' in v:
             return bool(re.fullmatch(r'[A-Za-z0-9_.-]{1,64}', v['method_list']))
         return True
+    if rule in {'if_proxyarp', 'if_proxyarp_on', 'if_redirects', 'if_redirects_on',
+                'if_urpf_rx', 'if_urpf_any', 'if_urpf_off'}:
+        return len(record['context_lines']) == 1
+    if rule == 'if_nat_role':
+        return len(record['context_lines']) == 1 and v.get('role') in ('inside', 'outside')
+    if rule in {'admin_ssh_timeout', 'services_ssh_timeout',
+                'admin_ssh_timeout_remove', 'services_ssh_timeout_remove',
+                'admin_ssh_retries', 'admin_ssh_retries_remove',
+                'services_password_encryption_on', 'services_password_encryption_off',
+                'services_logging_on', 'services_logging_off', 'services_logging_buffered_size'}:
+        return not record['context_lines']
+    if rule in {'services_logging_buffered', 'services_logging_console', 'services_logging_trap'}:
+        severities = {'emergencies', 'alerts', 'critical', 'errors', 'warnings',
+                      'notifications', 'informational', 'debugging', *map(str, range(8))}
+        return not record['context_lines'] and v.get('severity') in severities
+    if rule == 'admin_authentication_login':
+        name = v.get('name', '')
+        methods = v.get('methods', '')
+        method = r'(?:local|local-case|enable|line|none|krb5|krb5-telnet|group [A-Za-z0-9_.+-]{1,64})'
+        return (not record['context_lines'] and bool(re.fullmatch(r'[A-Za-z0-9_.-]{1,64}', name))
+                and bool(re.fullmatch(method + r'(?: ' + method + r'){0,3}', methods)))
+    if rule == 'services_logging_source_remove':
+        return not record['context_lines']
     if rule in {'services_logging_update', 'services_logging_remove',
                 'services_logging_legacy', 'services_logging_legacy_remove'}:
         # The existing argument decoder rejects unknown suffixes. Do not expose

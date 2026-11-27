@@ -99,6 +99,7 @@ class RoutingResolution(ResolutionModel):
     scopes: list[Scope] = Field(default_factory=list)
     orphans: list[Relation] = Field(default_factory=list)
     integrity_issues: list[RoutingIntegrityIssue] = Field(default_factory=list)
+    ignored_issue_indices: list[int] = Field(default_factory=list)
 
 
 def document(contract):
@@ -203,13 +204,28 @@ def interface_auth(c, protocol, interface, vrf, owner, owner_path):
     return (*matches[0], False) if matches else (None, None, False)
 
 
-def relevant_gap(issue, protocol):
+def relevant_gap(issue, protocol, control_id=None):
     # Old V1 documents lack the optional classifier and remain conservative.
     if isinstance(issue, dict):
         domain, independent = issue['protocol'], issue.get('bgp_password_independent')
+        routing_independent = issue.get('routing_auth_independent')
     else:
         domain, independent = issue.protocol, issue.bgp_password_independent
-    return domain in (protocol, 'interface', 'key_chain') and not (protocol == 'bgp' and independent)
+        routing_independent = issue.routing_auth_independent
+    if domain not in (protocol, 'interface', 'key_chain'):
+        return False
+    if protocol == 'bgp' and independent:
+        return False
+    if protocol in ('eigrp', 'ospf', 'rip') and routing_independent and domain == 'interface':
+        return False
+    # These checks concern the named process structure or authentication mode;
+    # standalone key-chain contents cannot change the corresponding predicate.
+    if domain == 'key_chain' and control_id in ('3.3.1.4', '3.3.1.5', '3.3.1.7', '3.3.1.9',
+                                                '3.3.2.1', '3.3.2.2', '3.3.3.5'):
+        return False
+    if domain == 'interface' and control_id in ('3.3.1.4', '3.3.1.5'):
+        return False
+    return True
 
 
 def guarded(c, relation):

@@ -7,6 +7,7 @@ normalization transaction, because a caller-supplied normalized JSON cannot
 prove parser coverage.  Derived absences never receive a synthetic pointer.
 """
 from dataclasses import dataclass
+import re
 from typing import Any
 
 from .routing_common import Authentication, Key, Property, Relation, Scope
@@ -39,6 +40,7 @@ class EffectiveConfiguration:
     configuration_evidence: tuple[Any, str] | None = None
     parser_coverage_trusted: bool = False
     incomplete_families: frozenset[str] = frozenset()
+    software_version: str | None = None
 
     @classmethod
     def build(cls, document, *, input_completeness, platform_family,
@@ -58,6 +60,7 @@ class EffectiveConfiguration:
             configuration_evidence=pair,
             parser_coverage_trusted=trusted,
             incomplete_families=incomplete,
+            software_version=(document.get('device') or {}).get('software_version'),
         )
 
     def qualifies(self, *, family=None, platforms=('ios', 'iosxe')):
@@ -77,6 +80,11 @@ class EffectiveConfiguration:
 
     def default(self, value, *, rule, reference_id, qualification,
                 family=None, platforms=('ios', 'iosxe'), blocked=False):
+        if qualification == 'IOS_15_MT_SYSLOG':
+            release = self.software_version or ''
+            if self.platform_family != 'ios' or not re.fullmatch(
+                    r'15\.\d+\(\d+[a-z]?\)[MT]\d*[a-z]?', release, re.I):
+                blocked = True
         if blocked or not self.qualifies(family=family, platforms=platforms):
             return EffectiveValue(
                 rule='DEFAULT_NOT_QUALIFIED', reference_id=reference_id,

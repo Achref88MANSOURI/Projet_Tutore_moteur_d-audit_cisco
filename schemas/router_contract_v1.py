@@ -818,6 +818,12 @@ class Interface(Contract):
     lag: StrictStr | None = None
     acl_ingress: list[StrictStr] | None = None
     acl_egress: list[StrictStr] | None = None
+    switchport_mode: Literal['access', 'trunk', 'dynamic auto', 'dynamic desirable', 'routed'] | None = Field(default=None, exclude_if=lambda v: v is None)
+    switchport_access_vlan: Annotated[StrictInt, Field(ge=1, le=4094)] | None = Field(default=None, exclude_if=lambda v: v is None)
+    switchport_trunk_native_vlan: Annotated[StrictInt, Field(ge=1, le=4094)] | None = Field(default=None, exclude_if=lambda v: v is None)
+    pim_dr_priority: Annotated[StrictInt, Field(ge=0, le=4294967295)] | None = Field(default=None, exclude_if=lambda v: v is None)
+    pim_query_interval_seconds: Annotated[StrictInt, Field(ge=1, le=65535)] | None = Field(default=None, exclude_if=lambda v: v is None)
+    pim_join_prune_interval_seconds: Annotated[StrictInt, Field(ge=1, le=65535)] | None = Field(default=None, exclude_if=lambda v: v is None)
     pim_bsr_border: StrictBool | None = None
     sap_listen_enabled: StrictBool | None = None
     ethernet: Ethernet = Field(default_factory=Ethernet)
@@ -1232,6 +1238,7 @@ class NTPTrustedKey(Contract):
 
 
 class Logging(Contract):
+    source_interface_setting: Literal['configured', 'removed'] | None = Field(default=None, exclude_if=lambda v: v is None)
     destinations: list[SyslogDestination] | None = None
     source_interface: Name | None = None
     source_vrf: Name | None = None
@@ -1287,6 +1294,7 @@ class System(Contract):
 
 
 class InterfaceIPv4(Contract):
+    mtu: StrictInt | None = Field(default=None, ge=64, le=65535, exclude_if=lambda v: v is None)
     assignment_method: Literal['dhcp', 'static', 'unnumbered', 'other'] | None = None
     addresses: list[IPv4InterfaceAddress] | None = None
     unnumbered_interface: Name | None = None
@@ -1480,18 +1488,33 @@ class NAT(Contract):
 class CryptoProposal(Contract):
     kind: Literal['ikev2_proposal', 'ipsec_transform_set'] | None = Field(default=None, exclude_if=lambda v: v is None)
     name: Name
+    mode: Literal['tunnel', 'transport'] | None = Field(default=None, exclude_if=lambda v: v is None)
     encryption_algorithms: list[Name] | None = None
     integrity_algorithms: list[Name] | None = None
     dh_groups: list[Annotated[StrictInt, Field(ge=1)]] | None = None
 
 
+class IKEv1Policy(Contract):
+    priority: Annotated[StrictInt, Field(ge=1, le=10000)]
+    encryption: Name | None = None
+    hash_algorithm: Name | None = None
+    authentication: Name | None = None
+    dh_group: Annotated[StrictInt, Field(ge=1)] | None = None
+    lifetime_seconds: Annotated[StrictInt, Field(ge=1)] | None = None
+
+
 class IPsecProfile(Contract):
+    lifetime_seconds: Annotated[StrictInt, Field(ge=1)] | None = Field(default=None, exclude_if=lambda v: v is None)
+    lifetime_kilobytes: Annotated[StrictInt, Field(ge=1)] | None = Field(default=None, exclude_if=lambda v: v is None)
     name: Name
     proposal_references: list[Name] | None = None
     ike_profile_reference: Name | None = None
 
 
 class Crypto(Contract):
+    global_lifetime_seconds: Annotated[StrictInt, Field(ge=1)] | None = Field(default=None, exclude_if=lambda v: v is None)
+    global_lifetime_kilobytes: Annotated[StrictInt, Field(ge=1)] | None = Field(default=None, exclude_if=lambda v: v is None)
+    ikev1_policies: list[IKEv1Policy] | None = Field(default=None, exclude_if=lambda v: v is None)
     proposals: list[CryptoProposal] | None = None
     ipsec_profiles: list[IPsecProfile] | None = None
 
@@ -1788,9 +1811,21 @@ class EIGRPProcess(EIGRPInstanceSettings):
 class RoutingIntegrityIssue(Contract):
     bgp_password_independent: Literal[True] | None = Field(default=None, exclude_if=lambda v: v is None,
         description='Parser established that this gap cannot affect configured BGP peer/password resolution.')
+    routing_auth_independent: Literal[True] | None = Field(default=None, exclude_if=lambda v: v is None,
+        description='Parser established that this exact interface command cannot affect EIGRP, OSPF or RIP authentication or membership.')
+    key_chain_owner: StrictStr | None = Field(default=None, exclude_if=lambda v: v is None,
+        description='Validated key-chain containing this gap; absent when its scope cannot be established.')
     protocol: Literal['eigrp', 'ospf', 'rip', 'bgp', 'key_chain', 'interface']
     source_line: Annotated[StrictInt, Field(ge=1)]
     reason: Literal['UNRECOGNIZED', 'INVALID', 'UNMAPPED', 'UNSUPPORTED_OPERATION']
+
+    @model_validator(mode='after')
+    def validate_routing_qualification(self):
+        if self.routing_auth_independent and (self.protocol != 'interface' or self.reason != 'UNRECOGNIZED'):
+            raise ValueError('Independent interface classification requires an unrecognized interface command')
+        if self.key_chain_owner is not None and self.protocol != 'key_chain':
+            raise ValueError('Key-chain scope requires a key-chain diagnostic')
+        return self
 
 
 class Routing(Contract):

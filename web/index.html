@@ -65,6 +65,27 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 .drop{border:1px dashed #8aa99b;border-radius:8px;padding:20px;text-align:center;background:#f8faf7;cursor:pointer}.drop small{display:block;color:var(--muted);margin-top:6px}.drop.drag{background:var(--green-light)}
 .analysis-meta{display:flex;flex-wrap:wrap;gap:12px;padding:12px 18px;background:#f8faf7;border-bottom:1px solid var(--border);font-size:12px}.analysis-meta strong{color:var(--green)}
 .findings-pane{min-width:0}.findings-table{min-width:620px}.finding-row{cursor:pointer}.finding-row[aria-selected=true]{background:#edf5ef}.finding-title{font-weight:600;color:var(--ink)}.finding-copy{display:-webkit-box;color:var(--muted);max-width:760px;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:10px;line-height:1.45;margin-top:3px}.proof-toggle{white-space:nowrap}.proof-note{font:11px/1.6 'Segoe UI',sans-serif;color:var(--muted);margin:6px 0}.proof-badge{font-size:10px;display:inline-block;padding:3px 6px;border-radius:4px;background:#eef2f6;color:#334f65}.inline-proof-row td{padding:0!important;background:#f8faf7}.inline-proof{padding:14px 18px 16px;border-bottom:1px solid var(--border);box-shadow:inset 3px 0 var(--green)}.inline-proof-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}.inline-proof-head strong{font-size:12px}.origin-chip{font:10px Consolas,monospace;color:#334f65;background:#e8eef2;border-radius:4px;padding:3px 7px}.proof-lines{border:1px solid var(--border);border-radius:7px;background:#fff;overflow:hidden;margin:8px 0;font:12px/1.65 Consolas,"Courier New",monospace}.proof-line{display:grid;grid-template-columns:54px minmax(0,1fr);padding:2px 10px}.proof-line+.proof-line{border-top:1px solid #edf0ed}.proof-number{color:#526962;text-align:right;padding-right:14px;user-select:none}.proof-text{white-space:pre-wrap;overflow-wrap:anywhere}.proof-context{background:#f3f0e6}.proof-command{background:#e4f3ee;box-shadow:inset 3px 0 var(--green);font-weight:600}.proof-masked{color:#53675f;background:#f0f3f0}.proof-empty{border:1px dashed var(--border);border-radius:7px;padding:12px;color:var(--muted);background:#fff}.proof-values{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.proof-value{font:10px Consolas,monospace;background:#eef2f6;color:#334f65;border-radius:4px;padding:4px 7px;overflow-wrap:anywhere}.proof-limit{font-size:10px;color:var(--muted);margin:8px 0 0}.findings-table button:focus-visible,.drop:focus-visible{outline:3px solid #136d57}
+.scope-indicator{font-size:11px;color:#385b50;background:#eef5ef;border:1px solid #d8e8dd;padding:5px 10px;border-radius:20px}
+.panel{box-shadow:0 8px 24px rgba(26,53,44,.04);border-color:#d5e2db}
+.panel-head h2{font-size:15px;letter-spacing:-.2px}
+.drop{border-radius:10px;padding:25px 20px;background:#f7faf8}
+.findings-scroll{max-height:700px;overflow:auto}
+.findings-table th,.findings-table td{padding:12px 14px}
+.finding-copy{font-size:11px;line-height:1.55}
+.proof-toggle{font-size:11px;padding:6px 10px}
+.inline-proof{padding:20px;background:#f3f8f5}
+.proof-note{font-size:12px;line-height:1.6;max-width:1000px}
+.evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:10px;margin-top:14px}
+.evidence-card{background:#fff;border:1px solid #d9e5df;border-radius:9px;padding:12px;min-width:0}
+.evidence-card h4{margin:0 0 8px;color:#224e40;font-size:12px}
+.evidence-value{padding:7px 0;border-top:1px solid #edf2ef}
+.evidence-value strong{font-size:11px;color:#48645a}
+.evidence-value pre{padding:3px 0;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;color:#172f28}
+.evidence-value code{display:block;font-size:10px;color:#71877e;overflow-wrap:anywhere}
+.evidence-context-label,.evidence-no-source{display:block;color:#647a70;font-size:10px;margin:6px 0 0}
+.proof-related{background:#f2f5fa;box-shadow:inset 3px 0 #7f98ae}
+.proof-lines{font-size:11px}
+.empty-results{text-align:center!important;padding:28px!important;color:#647a70}
 @media(max-width:900px){main{padding:20px 16px}header{padding:0 16px}.workspace{grid-template-columns:1fr}.filters{flex-direction:column;align-items:stretch}.filters select,.filters input{width:100%}.kpi-grid{grid-template-columns:repeat(2,1fr)}.inline-proof{padding:12px}.proof-line{grid-template-columns:44px minmax(0,1fr);padding:2px 6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -72,23 +93,22 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 <body>
 <header><div class="brand"><span class="logo" aria-hidden="true">{ }</span>Config Studio</div><span class="badge" id="server-badge"><span class="dot" id="server-dot"></span><span id="server-status">Vérification du serveur…</span></span></header>
 <main>
-<div class="eyebrow">Cisco IOS/IOS-XE → Audit CIS Level 1 + Level 2</div>
-<h1>Dashboard de normalisation et conformité</h1>
-<p class="intro">Importez une configuration Cisco, consultez l’audit CIS et explorez l’origine sécurisée des paramètres évalués.</p>
+<div class="eyebrow">Cisco IOS / IOS-XE · CIS Level 1 + Level 2</div>
+<h1>Analyse de configuration</h1>
+<p class="intro">Importez votre running-config complet pour consulter les résultats CIS et leurs preuves.</p>
 
 <div id="message" class="message" hidden></div>
 
 <!-- Section 1: Upload & Normalize -->
 <section class="panel" aria-labelledby="upload-title" style="margin-bottom:20px">
-<div class="panel-head"><h2 id="upload-title"><span class="step">01</span>Configuration source</h2><span class="tag">Cisco IOS / IOS-XE</span></div>
+<div class="panel-head"><h2 id="upload-title">Configuration source</h2><span class="tag">Cisco IOS / IOS-XE</span></div>
 <div style="padding:18px;display:flex;flex-direction:column;gap:14px">
 <input type="file" id="file" accept=".cfg,.conf,.config,.txt,text/plain" hidden>
 <div class="drop" id="drop" role="button" tabindex="0" aria-label="Importer une configuration"><span style="font-size:22px;line-height:1;display:block;color:var(--green);margin-bottom:8px">↥</span><strong id="filename">Glissez votre fichier ici ou parcourez les fichiers</strong><small>.cfg, .conf, .config, .txt · UTF-8 · 2 Mio maximum</small></div>
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
 <label for="family" style="font-size:11px;font-weight:600">Famille IOS déclarée</label>
 <select id="family"><option value="ios">Cisco IOS</option><option value="iosxe">Cisco IOS-XE</option></select>
-<label for="input-scope" style="font-size:11px;font-weight:600">Configuration fournie</label>
-<select id="input-scope"><option value="unknown">Complétude inconnue</option><option value="complete">Running-config complet</option><option value="partial">Extrait partiel</option></select>
+<span class="scope-indicator">Running-config complet</span>
 <span style="font-size:11px;font-weight:600">Profil CIS</span>
 <span class="tag">CIS Level 1 + Level 2</span>
 </div>
@@ -117,7 +137,7 @@ interface GigabitEthernet0/0
 <p class="proof-note" style="padding:0 18px">Une preuve d’absence exige une configuration déclarée complète et une couverture suffisante des commandes du contrôle.</p>
 </section>
 <section class="panel" aria-labelledby="norm-title" style="margin-bottom:20px" hidden>
-<div class="panel-head"><h2 id="norm-title"><span class="step">02</span>RouterContractV1 normalisé</h2><span class="tag">JSON</span></div>
+<div class="panel-head"><h2 id="norm-title">Configuration normalisée</h2><span class="tag">JSON</span></div>
 <div class="toolbar">
 <div class="tabs" role="tablist" aria-label="Vue du résultat"><button class="tab" id="code-tab" role="tab" aria-selected="true" aria-controls="code">Code</button><button class="tab" id="tree-tab" role="tab" aria-selected="false" aria-controls="tree">Arborescence</button></div>
 <div class="actions"><button class="secondary" id="copy" disabled>Copier</button><button class="secondary" id="download" disabled>Télécharger ↓</button></div>
@@ -132,7 +152,7 @@ interface GigabitEthernet0/0
 
 <!-- Section 3: CIS Audit -->
 <section class="panel" aria-labelledby="audit-title" style="margin-bottom:20px" hidden>
-<div class="panel-head"><h2 id="audit-title"><span class="step">03</span>Audit CIS Level 1 + Level 2</h2><span class="tag" id="audit-profile-tag">Cumulatif</span></div>
+<div class="panel-head"><h2 id="audit-title">Résultats de l’audit CIS</h2><span class="tag" id="audit-profile-tag">Cumulatif</span></div>
 
 <!-- KPI Summary -->
 <div style="padding:16px 18px;border-bottom:1px solid var(--border)">
@@ -143,7 +163,7 @@ interface GigabitEthernet0/0
 <div class="kpi"><div class="kpi-value kpi-review" id="kpi-review">0</div><div class="kpi-label">NEEDS_REVIEW</div></div>
 <div class="kpi"><div class="kpi-value kpi-na" id="kpi-na">0</div><div class="kpi-label">NOT_APPLICABLE</div></div>
 <div class="kpi"><div class="kpi-value kpi-unimpl" id="kpi-unimpl">0</div><div class="kpi-label">Sans évaluateur</div></div>
-<div class="kpi"><div class="kpi-value kpi-unimpl" id="kpi-manual">0</div><div class="kpi-label">Manuels</div></div>
+<div class="kpi"><div class="kpi-value kpi-unimpl" id="kpi-manual">0</div><div class="kpi-label">Manuels inclus</div></div>
 </div>
 <div style="font-size:10px;color:var(--muted);margin-top:8px">
 <strong>Conformité déterminable : </strong><span id="compliance-rate">0%</span> (PASS / (PASS + FAIL)) — Les contrôles NEEDS_REVIEW et Non implémentés sont exclus du calcul.
@@ -165,7 +185,7 @@ interface GigabitEthernet0/0
 </div>
 
 <!-- Findings Table -->
-<div class="output-area" style="min-height:350px;max-height:500px;overflow:auto">
+<div class="findings-scroll">
 <table class="findings-table" id="findings-table" aria-label="Résultats des contrôles CIS">
 <thead>
 <tr>
@@ -183,7 +203,7 @@ interface GigabitEthernet0/0
 
 <!-- Section 4: Exports -->
 <section class="panel" aria-labelledby="export-title" style="margin-bottom:20px" hidden>
-<div class="panel-head"><h2 id="export-title"><span class="step">04</span>Exports</h2></div>
+<div class="panel-head"><h2 id="export-title">Exports</h2></div>
 <div style="padding:18px;display:flex;flex-wrap:wrap;gap:10px">
 <button class="secondary" id="export-report" style="flex:1;min-width:180px">Exporter AuditReport JSON</button>
 <button class="secondary" id="export-findings" style="flex:1;min-width:180px">Exporter Findings CSV</button>
@@ -274,7 +294,6 @@ function changed() {
 
 source.addEventListener('input', () => { fileRead++; reading = false; originalFileText = null; changed(); });
 $('family').addEventListener('change', changed);
-$('input-scope').addEventListener('change', changed);
 
 $('example').addEventListener('click', () => {
   fileRead++; reading = false; originalFileText = null; originalFileName = 'exemple-laboratoire.cfg'; source.value = example;
@@ -312,7 +331,7 @@ window.addEventListener('drop', event => event.preventDefault());
 
 function setBusy(value) {
   busy = value;
-  for (const id of ['family','input-scope','example','normalize']) $(id).disabled = value;
+  for (const id of ['family','example','normalize']) $(id).disabled = value;
   for (const id of ['export-report','export-findings','export-normalized','export-html','copy','download']) $(id).disabled = value || normalized === null;
   $('normalize').textContent = value ? 'Analyse en cours…' : 'Analyser la configuration →';
   $('normalize').setAttribute('aria-busy', String(value));
@@ -382,7 +401,7 @@ async function runNormalize() {
   const configuration = originalFileText ?? source.value;
   if (new TextEncoder().encode(configuration).length > maxBytes) { resetNormalized(); message('La configuration dépasse 2 Mio.', 'error'); return; }
   const currentVersion = version, run = ++auditRun;
-  const family = $('family').value, inputCompleteness = $('input-scope').value;
+  const family = $('family').value, inputCompleteness = 'complete';
   const controller = new AbortController(); activeController = controller;
   let expired = false;
   const timeout = setTimeout(() => { expired = true; controller.abort(); }, 135000);
@@ -406,7 +425,7 @@ async function runNormalize() {
     $('norm-status').textContent = 'V1 · Terminé · ' + (payload.duration_ms / 1000).toLocaleString('fr-FR', {maximumFractionDigits:2}) + ' s';
     $('norm-size').textContent = new TextEncoder().encode(JSON.stringify(normalized, null, 2)).length.toLocaleString('fr-FR') + ' octets';
     $('analysis-family').textContent = family === 'iosxe' ? 'Cisco IOS-XE' : 'Cisco IOS';
-    $('analysis-profile').textContent = 'CIS Level 1 + Level 2 · ' + $('input-scope').selectedOptions[0].textContent;
+    $('analysis-profile').textContent = 'CIS Level 1 + Level 2 · Running-config complet';
     $('analysis-controls').textContent = report.scope ? `${report.findings.length} contrôles du périmètre / ${report.scope.catalog_controls} au catalogue · ${report.scope.excluded_controls.length} exclus` : report.findings.length + ' contrôles du profil';
     $('analysis-duration').textContent = (payload.duration_ms / 1000).toLocaleString('fr-FR', {maximumFractionDigits:2}) + ' s';
     $('audit-profile-tag').textContent = 'Cumulatif';
@@ -517,89 +536,120 @@ function limitationsText(codes) {
   return (codes || []).map(code => labels[code] || String(code)).join(' ');
 }
 
-const effectiveOriginLabels = Object.freeze({
-  configured:'configurée', inherited:'héritée', documented_default:'valeur par défaut Cisco documentée',
-  proven_absent:'absence prouvée', unknown:'inconnue'
+const evidenceFieldLabels = Object.freeze({
+  name:'Nom', proxy_arp:'Proxy ARP', redirects:'Redirections IP',
+  idle_timeout_seconds:'Délai d’inactivité (s)', timeout_seconds:'Délai SSH (s)',
+  allowed_transports:'Transports entrants', exec_disabled:'EXEC désactivé',
+  authentication:'Authentification', method:'Méthode', method_list:'Liste AAA',
+  source_interface_setting:'Source Syslog', source_interface:'Interface source',
+  role:'Rôle', address:'Adresse', mode:'Mode', enabled:'Activé', active:'Actif'
 });
 
-function proofCommands(trace) {
-  const commands = [];
-  for (const evidence of trace?.evidence || []) {
-    for (const command of evidence.commands || []) commands.push(command);
-    for (const related of evidence.related || []) for (const command of related.commands || []) commands.push(command);
+function evidenceValue(value) {
+  if (value === null || value === undefined) return 'Non observé';
+  if (value === true) return 'Oui';
+  if (value === false) return 'Non';
+  if (typeof value === 'string' && /^[\[{]/.test(value.trim())) {
+    try { return JSON.stringify(JSON.parse(value), null, 2); } catch { /* Keep the literal value. */ }
   }
-  return commands;
+  return typeof value === 'object' ? JSON.stringify(value, null, 2) : String(value);
 }
 
-function effectiveOrigin(finding, trace) {
-  const reason = String(finding.reason || '').toLowerCase();
-  if (reason.includes('documented cisco default') || reason.includes('documented default') || reason.includes('défaut documenté')) return 'documented_default';
-  if (reason.includes('proven absence') || reason.includes('absence prouvée')) return 'proven_absent';
-  const commands = proofCommands(trace);
-  if (commands.length && commands.every(command => command.role === 'REFERENCE')) return 'inherited';
-  if (commands.length) return 'configured';
-  return 'unknown';
+function evidenceGroups(finding, trace) {
+  const groups = new Map();
+  (finding.evidence || []).forEach((item, index) => {
+    const parts = item.json_pointer.split('/');
+    let key = item.json_pointer;
+    let title = 'Élément de configuration';
+    if (parts[1] === 'interfaces' && /^\d+$/.test(parts[2] || '')) {
+      key = '/interfaces/' + parts[2];
+      title = 'Interface ' + (normalized?.interfaces?.[Number(parts[2])]?.name || parts[2]);
+    } else if (parts.slice(1, 4).join('/') === 'system/management/lines' && /^\d+$/.test(parts[4] || '')) {
+      key = '/system/management/lines/' + parts[4];
+      title = 'Ligne ' + (normalized?.system?.management?.lines?.[Number(parts[4])]?.name || parts[4]);
+    } else if (parts[1] === 'nat' && parts[2] === 'interface_roles' && /^\d+$/.test(parts[3] || '')) {
+      key = '/nat/interface_roles/' + parts[3];
+      title = 'NAT · ' + (normalized?.nat?.interface_roles?.[Number(parts[3])]?.interface_name || parts[3]);
+    }
+    if (!groups.has(key)) groups.set(key, {title, items:[]});
+    groups.get(key).items.push({item, origin:trace?.evidence?.[index] || null});
+  });
+  return [...groups.values()];
 }
 
-function collectProofLines(trace) {
-  const selected = new Map();
+function evidenceLines(group) {
+  const lines = new Map();
   const add = (number, kind) => {
-    if (!Number.isInteger(number) || number < 1 || !provenance?.source_lines[number-1]) return;
-    const previous = selected.get(number);
-    selected.set(number, previous === 'command' || kind === 'command' ? 'command' : 'context');
+    const line = provenance?.source_lines[number - 1];
+    if (!line || line.number !== number) return;
+    const priorities = {context:0, related:1, command:2};
+    if (!lines.has(number) || priorities[kind] > priorities[lines.get(number).kind]) lines.set(number, {line, kind});
   };
-  for (const command of proofCommands(trace)) {
-    if (!safeCommand(command)) continue;
+  const addCommand = (command, kind) => {
+    if (!safeCommand(command)) return;
     for (const number of command.context_lines || []) if (number < command.source_line) add(number, 'context');
-    add(command.source_line, 'command');
+    add(command.source_line, kind);
+  };
+  for (const {origin} of group.items) {
+    for (const command of origin?.commands || []) addCommand(command, 'command');
+    for (const related of origin?.related || []) for (const command of related.commands || []) addCommand(command, 'related');
   }
-  return [...selected].sort((a,b) => a[0]-b[0]).map(([number,kind]) => ({line:provenance.source_lines[number-1],kind}));
+  return [...lines.values()].sort((a, b) => a.line.number - b.line.number);
 }
 
 function renderInlineProof(finding) {
-  const trace = findingOrigin(finding), origin = effectiveOrigin(finding,trace), lines = collectProofLines(trace);
-  const panel = document.createElement('div'); panel.className = 'inline-proof'; panel.id = 'proof-' + finding.check_id.replace(/[^A-Za-z0-9_-]/g,'-'); panel.setAttribute('role','region');
+  const trace = findingOrigin(finding);
+  const panel = document.createElement('div');
+  panel.className = 'inline-proof'; panel.id = 'proof-' + finding.check_id.replace(/[^A-Za-z0-9_-]/g, '-');
+  panel.setAttribute('role', 'region');
   const head = document.createElement('div'); head.className = 'inline-proof-head';
-  const title = document.createElement('strong'); title.textContent = 'Lignes de configuration correspondantes';
-  const chip = span('Origine effective : ' + effectiveOriginLabels[origin], 'origin-chip'); head.append(title,chip); panel.append(head);
-  const reason = document.createElement('p'); reason.className = 'proof-note'; reason.textContent = 'Justification : ' + (finding.reason || 'Aucune justification disponible.'); panel.append(reason);
-
-  if (lines.length) {
-    const block = document.createElement('div'); block.className = 'proof-lines';
-    for (const item of lines) {
-      const row = document.createElement('div');
-      row.className = 'proof-line ' + (item.kind === 'command' ? 'proof-command' : 'proof-context') + (item.line.masked ? ' proof-masked' : '');
-      row.append(span(String(item.line.number),'proof-number'), span(item.line.masked ? '[Ligne masquée]' : item.line.text,'proof-text')); block.append(row);
-    }
-    panel.append(block);
-  } else {
+  const title = document.createElement('strong'); title.textContent = 'Éléments du contrôle';
+  head.append(title, span(qualityLabel(trace?.quality), 'proof-badge')); panel.append(head);
+  const reason = document.createElement('p'); reason.className = 'proof-note';
+  reason.textContent = finding.reason || 'Aucune justification disponible.'; panel.append(reason);
+  const groups = evidenceGroups(finding, trace);
+  if (!groups.length) {
     const empty = document.createElement('div'); empty.className = 'proof-empty';
-    empty.textContent = origin === 'documented_default'
-      ? 'Aucune ligne source directement démontrée. La valeur effective provient d’un défaut Cisco documenté ; aucune commande CLI n’est fabriquée.'
-      : origin === 'proven_absent'
-        ? 'Aucune ligne source directement démontrée. L’absence est qualifiée par le moteur, sans numéro de ligne artificiel.'
-        : 'Aucune ligne source directement démontrée. Consultez la justification du verdict.';
-    panel.append(empty);
+    empty.textContent = 'Aucune valeur observée disponible pour ce contrôle.'; panel.append(empty);
   }
-
-  const values = [...new Set((finding.evidence || []).map(item => JSON.stringify(item.observed_value)))];
-  if (values.length) {
-    const group = document.createElement('div'); group.className = 'proof-values';
-    for (const value of values) group.append(span('Valeur observée : ' + value,'proof-value'));
-    panel.append(group);
-  } else if (origin === 'documented_default' || origin === 'proven_absent') {
-    panel.append(span('Valeur effective : indiquée dans la justification du moteur.','proof-value'));
+  const grid = document.createElement('div'); grid.className = 'evidence-grid';
+  for (const group of groups) {
+    const card = document.createElement('section'); card.className = 'evidence-card';
+    const heading = document.createElement('h4'); heading.textContent = group.title; card.append(heading);
+    for (const {item, origin} of group.items) {
+      const row = document.createElement('div'); row.className = 'evidence-value';
+      const label = document.createElement('strong');
+      const field = item.json_pointer.split('/').pop();
+      label.textContent = evidenceFieldLabels[field] || field || 'Valeur';
+      const value = document.createElement('pre'); value.textContent = evidenceValue(item.observed_value);
+      const pointer = document.createElement('code'); pointer.textContent = item.json_pointer;
+      row.append(label, value, pointer);
+      if (origin?.quality === 'CONTEXTUAL') row.append(span('Contexte collectif', 'evidence-context-label'));
+      card.append(row);
+    }
+    const lines = evidenceLines(group);
+    if (lines.length) {
+      const block = document.createElement('div'); block.className = 'proof-lines';
+      for (const {line, kind} of lines) {
+        const row = document.createElement('div'); row.className = 'proof-line proof-' + kind + (line.masked ? ' proof-masked' : '');
+        row.append(span(String(line.number), 'proof-number'), span(line.masked ? '[Ligne masquée]' : line.text, 'proof-text'));
+        block.append(row);
+      }
+      card.append(block);
+      if (lines.some(line => line.kind === 'related')) card.append(span('Les lignes associées donnent du contexte.', 'evidence-context-label'));
+    } else {
+      const empty = document.createElement('p'); empty.className = 'evidence-no-source';
+      empty.textContent = 'Ligne source non disponible pour cet élément.'; card.append(empty);
+    }
+    grid.append(card);
   }
-
-  const limitationCodes = [];
-  for (const evidence of trace?.evidence || []) {
-    limitationCodes.push(...(evidence.limitations || []));
-    for (const related of evidence.related || []) limitationCodes.push(...(related.limitations || []));
+  panel.append(grid);
+  const limitations = limitationsText([...new Set([...(trace?.limitations || []),
+    ...(trace?.evidence || []).flatMap(e => [...(e.limitations || []), ...(e.related || []).flatMap(r => r.limitations || [])])])]);
+  if (limitations) {
+    const note = document.createElement('p'); note.className = 'proof-limit';
+    note.textContent = limitations; panel.append(note);
   }
-  const limitations = limitationsText([...new Set([...(trace?.limitations || []),...limitationCodes])]);
-  const reserve = document.createElement('p'); reserve.className = 'proof-limit';
-  reserve.textContent = `${qualityLabel(trace?.quality)}. ${limitations || 'Seules les associations SourceMap démontrées sont affichées ; aucune responsabilité unique dans un FAIL n’est déduite.'}`;
-  panel.append(reserve);
   return panel;
 }
 
@@ -622,6 +672,7 @@ function renderFindings() {
   const manifestLookup = {};
   manifest.rules.forEach(r => { manifestLookup[r.control_id] = r; });
 
+  let matching = 0;
   report.findings.forEach(f => {
     const cid = f.check_id.replace('CIS-', '');
     const man = manifestLookup[cid] || {};
@@ -638,6 +689,7 @@ function renderFindings() {
     if (levelFilter && level !== levelFilter) return;
     const searchText = `${cid} ${f.title} ${family}`.toLowerCase();
     if (searchFilter && !searchText.includes(searchFilter)) return;
+    matching++;
 
     const tr = document.createElement('tr');
     tr.className = 'finding-row'; tr.dataset.checkId = f.check_id;
@@ -657,6 +709,12 @@ function renderFindings() {
       const proofCell = document.createElement('td'); proofCell.colSpan = 4; proofCell.append(renderInlineProof(f)); proofRow.append(proofCell); body.append(proofRow);
     }
   });
+  if (!matching) {
+    const row = document.createElement('tr');
+    const cell = document.createElement('td'); cell.colSpan = 4;
+    cell.className = 'empty-results'; cell.textContent = 'Aucun contrôle ne correspond aux filtres.';
+    row.append(cell); body.append(row);
+  }
   const rerenderCollapsed = () => { expandedCheckId = null; renderFindings(); };
   $('filter-reset').onclick = () => { $('filter-status').value = ''; $('filter-family').value = ''; $('filter-level').value = ''; $('filter-search').value = ''; rerenderCollapsed(); };
   $('filter-status').onchange = rerenderCollapsed;
@@ -686,7 +744,7 @@ function renderKPIs() {
   const denominator = pass + fail;
   $('kpi-total').textContent = findings.length;
   $('kpi-pass').textContent = pass; $('kpi-fail').textContent = fail;
-  $('kpi-review').textContent = executed.filter(f => f.status === 'NEEDS_REVIEW').length; $('kpi-na').textContent = executed.filter(f => f.status === 'NOT_APPLICABLE').length;
+  $('kpi-review').textContent = counts.NEEDS_REVIEW || 0; $('kpi-na').textContent = counts.NOT_APPLICABLE || 0;
   $('kpi-unimpl').textContent = findings.filter(f => f.execution_status === 'NO_EVALUATOR').length;
   $('kpi-manual').textContent = findings.filter(f => f.execution_status === 'MANUAL').length;
   $('compliance-rate').textContent = denominator ? `${Math.round(pass / denominator * 100)}% (${pass}/${denominator})` : 'Non déterminable (0/0)';
@@ -731,23 +789,40 @@ function downloadCSV(headers, rows, filename) {
 }
 
 function generateHTMLReport() {
-  const now = new Date().toLocaleString('fr-FR');
-  const hostname = (normalized?.system?.identity?.hostname) || 'Unknown';
+  const hostname = normalized?.system?.identity?.hostname || 'Unknown';
   const counts = report.counts || {};
-  const pass = counts.PASS || 0, fail = counts.FAIL || 0, review = counts.NEEDS_REVIEW || 0, na = counts.NOT_APPLICABLE || 0;
-  const compliance = (pass + fail) > 0 ? `${Math.round((pass / (pass + fail)) * 100)}% (${pass}/${pass + fail})` : 'Non déterminable (0/0)';
-  const manifestLookup = {}; manifest.rules.forEach(r => { manifestLookup[r.control_id] = r; });
-  const diagnosticRows = diagnostics.map(item => `<tr><td>${escapeHtml(item.diagnostic_id)}</td><td>${escapeHtml(item.title)}</td><td>${escapeHtml(item.status)}</td><td>${escapeHtml(item.summary)}</td></tr>`).join('');
-  const diagnosticMarkup = diagnosticRows ? `<h2>Diagnostics complémentaires non-CIS</h2><p>Ces diagnostics ne modifient ni les verdicts ni le calcul de conformité CIS.</p><table><thead><tr><th>ID</th><th>Titre</th><th>Statut</th><th>Résumé</th></tr></thead><tbody>${diagnosticRows}</tbody></table>` : '';
-  let rows = '';
-  report.findings.forEach(f => {
-    const cid = f.check_id.replace('CIS-', '');
-    const man = manifestLookup[cid] || {};
-    const status = f.status; const cssClass = 'status-' + statusClass(status);
-    rows += `<tr><td>${escapeHtml(cid)}</td><td>${escapeHtml(f.title)}</td><td>${escapeHtml(man.family||'')}</td><td>${escapeHtml(man.profile_level||'')}</td><td>${escapeHtml(f.execution_status||'')}</td><td>${escapeHtml(f.applicability||'')}</td><td class="${cssClass}">${escapeHtml(status)}</td><td>${escapeHtml(f.reason||'')}</td></tr>`;
-  });
-  const scopeMarkup = report.scope ? '<p>' + escapeHtml(`Famille déclarée ${report.scope.platform_family} · Complétude déclarée ${report.scope.input_completeness} · ${report.scope.eligible_controls}/${report.scope.catalog_controls} contrôles éligibles en configuration seule ; exclus : ${report.scope.excluded_controls.map(c => c.control_id + ' ' + c.status).join(', ')}`) + '</p>' : '';
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Rapport CIS Level 1 + Level 2 - ${escapeHtml(hostname)}</title><style>body{font:13px/1.5 Arial,sans-serif;margin:20px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px;font-size:11px}th{background:#f0f0f0}.status-PASS{color:#136d57;font-weight:bold}.status-FAIL{color:#b33a3a;font-weight:bold}.status-NEEDS_REVIEW{color:#b37400;font-weight:bold}.status-NOT_APPLICABLE{color:#647577}.status-UNKNOWN{color:#8a4a8a}</style></head><body><h1>Rapport d'audit CIS Level 1 + Level 2</h1><p><strong>Équipement:</strong> ${escapeHtml(hostname)}<br><strong>Date:</strong> ${escapeHtml(now)}<br><strong>Profil:</strong> CIS Level 1 + Level 2 (cumulatif)<br><strong>Conformité déterminable:</strong> ${compliance}</p>${scopeMarkup}<h2>Résumé</h2><p>PASS: ${pass} | FAIL: ${fail} | NEEDS_REVIEW: ${review} | NOT_APPLICABLE: ${na}</p>${diagnosticMarkup}<h2>Détails</h2><table><thead><tr><th>Control ID</th><th>Titre</th><th>Famille</th><th>Niveau</th><th>Exécution</th><th>Applicabilité</th><th>Statut</th><th>Justification</th></tr></thead><tbody>${rows}</tbody></table></body></html>`;
+  const pass = counts.PASS || 0, fail = counts.FAIL || 0;
+  const compliance = pass + fail ? `${Math.round(pass / (pass + fail) * 100)}% (${pass}/${pass + fail})` : 'Non déterminable (0/0)';
+  const manifestLookup = {}; manifest.rules.forEach(rule => { manifestLookup[rule.control_id] = rule; });
+  const diagnosticRows = diagnostics.map(item => `<article class="diagnostic"><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.status)}</span><p>${escapeHtml(item.summary)}</p></article>`).join('');
+  const controls = report.findings.map(finding => {
+    const cid = finding.check_id.replace('CIS-', '');
+    const metadata = manifestLookup[cid] || {};
+    const trace = findingOrigin(finding);
+    const cards = evidenceGroups(finding, trace).map(group => {
+      const values = group.items.map(({item, origin}) => {
+        const field = item.json_pointer.split('/').pop();
+        const label = evidenceFieldLabels[field] || field || 'Valeur';
+        const qualifier = origin?.quality === 'CONTEXTUAL' ? '<small>Contexte collectif</small>' : '';
+        return `<div class="value"><strong>${escapeHtml(label)}</strong><pre>${escapeHtml(evidenceValue(item.observed_value))}</pre><code>${escapeHtml(item.json_pointer)}</code>${qualifier}</div>`;
+      }).join('');
+      const lines = evidenceLines(group);
+      const source = lines.length
+        ? `<div class="source">${lines.map(({line, kind}) => `<div class="source-line ${kind}"><span>${line.number}</span><code>${escapeHtml(line.masked ? '[Ligne masquée]' : line.text)}</code></div>`).join('')}</div>`
+        : '<p class="muted">Ligne source non disponible pour cet élément.</p>';
+      const context = lines.some(line => line.kind === 'related') ? '<p class="muted">Les lignes associées donnent du contexte.</p>' : '';
+      return `<div class="evidence"><h4>${escapeHtml(group.title)}</h4>${values}${source}${context}</div>`;
+    }).join('');
+    const proof = cards ? `<div class="evidence-grid">${cards}</div>` : '<p class="muted">Aucune valeur observée disponible pour ce contrôle.</p>';
+    return `<section class="finding"><div class="finding-head"><div><span class="control-id">${escapeHtml(cid)}</span><h3>${escapeHtml(finding.title)}</h3></div><span class="status status-${statusClass(finding.status)}">${escapeHtml(finding.status)}</span></div><p class="meta">${escapeHtml(metadata.profile_level || '')} · ${escapeHtml(finding.execution_status || '')} · ${escapeHtml(finding.applicability || '')}</p><p class="reason">${escapeHtml(finding.reason || 'Aucune justification disponible.')}</p><h4 class="evidence-heading">Preuves</h4>${proof}</section>`;
+  }).join('');
+  const scope = report.scope || {};
+  const excluded = (scope.excluded_controls || []).map(c => c.control_id + ' ' + c.status).join(', ');
+  const summary = [['PASS',pass],['FAIL',fail],['NEEDS_REVIEW',counts.NEEDS_REVIEW || 0],['NOT_APPLICABLE',counts.NOT_APPLICABLE || 0]]
+    .map(([label,value]) => `<div class="metric"><span>${escapeHtml(label)}</span><strong>${value}</strong></div>`).join('');
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rapport CIS — ${escapeHtml(hostname)}</title><style>
+body{margin:0;background:#f3f7f4;color:#1c322b;font:14px/1.55 Arial,sans-serif}main{max-width:1080px;margin:auto;padding:32px 24px}h1{font-size:30px;margin:4px 0}h2{font-size:20px;margin:34px 0 14px}h3,h4,p{margin:0}.eyebrow,.meta,.muted{color:#607a6e;font-size:12px}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}.metric,.finding,.diagnostic{background:white;border:1px solid #dbe7df;border-radius:10px}.metric{padding:12px}.metric span,.metric strong{display:block}.metric span{font-size:10px;color:#5b766a}.metric strong{font-size:24px}.finding{padding:18px;margin:12px 0;break-inside:avoid}.finding-head{display:flex;justify-content:space-between;gap:15px;align-items:start}.finding-head h3{font-size:15px}.control-id{font:12px Consolas,monospace;color:#26745c}.status{white-space:nowrap;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:bold;background:#edf3ef}.status-PASS{color:#136d57}.status-FAIL{color:#a92e2e}.status-NEEDS_REVIEW{color:#925c00}.status-NOT_APPLICABLE{color:#607a6e}.meta{margin:6px 0}.reason{margin:12px 0}.evidence-heading{font-size:12px;margin:14px 0 7px}.evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px}.evidence{border:1px solid #e0eae3;border-radius:8px;background:#f9fbf9;padding:10px;min-width:0}.evidence h4{font-size:12px;color:#285344}.value{padding:6px 0;border-bottom:1px solid #e8efea}.value strong{font-size:11px}.value pre{font:12px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:2px 0}.value code{font-size:10px;color:#778b81;overflow-wrap:anywhere}.value small{display:block;color:#667b71}.source{border:1px solid #dce9e0;border-radius:5px;overflow:hidden;margin-top:8px}.source-line{display:grid;grid-template-columns:45px 1fr;padding:2px 6px;font:11px/1.5 Consolas,monospace}.source-line span{text-align:right;padding-right:10px;color:#657b70}.source-line code{white-space:pre-wrap;overflow-wrap:anywhere}.source-line.command{background:#e3f3ea}.source-line.related{background:#eef3f8}.source-line.context{background:#f2f4ee}.diagnostic{padding:12px;margin:8px 0}.diagnostic span{float:right}.diagnostic p{margin-top:5px}@media(max-width:600px){main{padding:18px 12px}.summary{grid-template-columns:repeat(2,1fr)}.finding-head{flex-direction:column;gap:6px}}@media print{body{background:#fff}main{padding:0}.finding{break-inside:avoid}}
+</style></head><body><main><p class="eyebrow">CONFIG STUDIO · AUDIT CIS</p><h1>Rapport d’audit</h1><p>${escapeHtml(hostname)} · ${escapeHtml(new Date().toLocaleString('fr-FR'))}</p><p class="meta">CIS Level 1 + Level 2 · Famille déclarée ${escapeHtml(scope.platform_family || 'inconnue')} · Complétude déclarée ${escapeHtml(scope.input_completeness || 'inconnue')}</p><h2>Vue d’ensemble</h2><p>Conformité déterminable <strong>${escapeHtml(compliance)}</strong></p><div class="summary">${summary}</div><p class="meta">${escapeHtml(scope.eligible_controls ?? report.findings.length)} contrôles éligibles · Exclus ${escapeHtml(excluded || 'aucun')}</p>${diagnosticRows ? `<h2>Diagnostics complémentaires</h2>${diagnosticRows}` : ''}<h2>Résultats détaillés</h2>${controls}</main></body></html>`;
 }
 
 async function checkServer() {

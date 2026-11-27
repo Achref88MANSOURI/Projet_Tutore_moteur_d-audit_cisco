@@ -1997,5 +1997,71 @@
   },
   "crypto_profile_isakmp_remove": {
     "scope": "root:crypto ipsec profile"
+  },
+  "crypto_isakmp_policy": {
+    "scope": "global"
+  },
+  "crypto_isakmp_policy_remove": {
+    "scope": "global"
+  },
+  "crypto_isakmp_encryption": {
+    "scope": "root:crypto isakmp policy"
+  },
+  "crypto_isakmp_hash": {
+    "scope": "root:crypto isakmp policy"
+  },
+  "crypto_isakmp_auth": {
+    "scope": "root:crypto isakmp policy"
+  },
+  "crypto_isakmp_group": {
+    "scope": "root:crypto isakmp policy"
+  },
+  "crypto_isakmp_lifetime": {
+    "scope": "root:crypto isakmp policy"
+  },
+  "crypto_transform_mode": {
+    "scope": "root:crypto ipsec transform-set",
+    "choices": {
+      "mode": [
+        "tunnel",
+        "transport"
+      ]
+    }
+  },
+  "crypto_profile_lifetime": {
+    "scope": "root:crypto ipsec profile",
+    "choices": {
+      "unit": [
+        "seconds",
+        "kilobytes"
+      ]
+    }
+  },
+  "crypto_profile_lifetime_remove": {
+    "scope": "root:crypto ipsec profile",
+    "choices": {
+      "unit": [
+        "seconds",
+        "kilobytes"
+      ]
+    }
+  },
+  "crypto_global_lifetime": {
+    "scope": "global",
+    "choices": {
+      "unit": [
+        "seconds",
+        "kilobytes"
+      ]
+    }
+  },
+  "crypto_global_lifetime_remove": {
+    "scope": "global",
+    "choices": {
+      "unit": [
+        "seconds",
+        "kilobytes"
+      ]
+    }
   }
 }

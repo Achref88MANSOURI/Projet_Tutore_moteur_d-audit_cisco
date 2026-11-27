@@ -219,7 +219,6 @@ class NormalizationEngine:
             rule = item['rule']
             if rule.startswith(('advanced_l2_', 'advanced_vlan')) or rule in {
                 'if_service_instance', 'if_bridge_domain', 'if_encap_untagged',
-                'if_switchport', 'if_access_vlan', 'if_native_vlan',
                 'if_trunk_vlans', 'if_trunk_modify',
             }:
                 return False

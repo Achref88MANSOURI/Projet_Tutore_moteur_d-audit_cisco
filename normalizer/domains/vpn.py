@@ -1,7 +1,7 @@
 """Tunnel endpoints and explicit interface references within the same VRF."""
 from ipaddress import ip_address
 from normalizer.common.collections import collection, owned_entries, publish_entries
-from schemas.router_contract_v1 import Crypto, CryptoProposal, IPsecProfile, VPNTunnel
+from schemas.router_contract_v1 import Crypto, CryptoProposal, IKEv1Policy, IPsecProfile, VPNTunnel
 
 
 def ensure_tunnel(state, interface, line):
@@ -100,6 +100,20 @@ def crypto(state, record):
              'crypto_ipsec_profile': ('ipsec_profiles', None)}
     line, values = record['source_line'], record['values']
     root = state.records.get(record['root_line'], {})
+    if record['rule'] in ('crypto_global_lifetime', 'crypto_global_lifetime_remove') and not record['context_lines']:
+        if state.c.vpn.crypto is None:
+            state.c.vpn.crypto = Crypto()
+        key = 'global_lifetime_' + values['unit']
+        if record['rule'].endswith('_remove'):
+            setattr(state.c.vpn.crypto, key, None)
+            state.unbind('vpn/crypto/' + key)
+            state.consumed[line].update(values)
+        elif values['lifetime'] > 0:
+            state.assign(state.c.vpn.crypto, key, values['lifetime'], 'vpn/crypto', line)
+        return
+    if root.get('rule') in ('crypto_isakmp_policy', 'crypto_isakmp_policy_remove'):
+        return isakmp_policy(state, record, root)
+
     root_rule = root.get('rule', '')
     if root_rule.endswith('_remove') and root_rule.removesuffix('_remove') in rules:
         if record['context_lines'] or state.c.vpn.crypto is None:
@@ -145,7 +159,18 @@ def crypto(state, record):
                     return
                 tokens = list(map(int, tokens))
             replace_crypto_field(state, item, fields[rule], tokens, path, line)
+    elif kind == 'ipsec_transform_set' and rule == 'crypto_transform_mode':
+        state.assign(item, 'mode', values['mode'], path, line)
     elif field == 'ipsec_profiles':
+        if rule in ('crypto_profile_lifetime', 'crypto_profile_lifetime_remove'):
+            key = 'lifetime_' + values['unit']
+            if rule.endswith('_remove'):
+                setattr(item, key, None)
+                state.unbind(path + '/' + key)
+                state.consumed[line].update(values)
+            elif values['lifetime'] > 0:
+                state.assign(item, key, values['lifetime'], path, line)
+            return
         if rule == 'crypto_profile_transforms':
             replace_crypto_field(state, item, 'proposal_references', values['names'].split(), path, line)
         elif rule in ('crypto_profile_ike','crypto_profile_isakmp'):
@@ -154,6 +179,43 @@ def crypto(state, record):
             key = 'proposal_references' if rule == 'crypto_profile_transforms_remove' else 'ike_profile_reference'
             setattr(item, key, None)
             state.unbind(path + '/' + key)
+
+
+def isakmp_policy(state, record, root):
+    line, values = record['source_line'], record['values']
+    priority = root['values']['priority']
+    if not 1 <= priority <= 10000 or len(record['context_lines']) > 1:
+        return
+    if state.c.vpn.crypto is None:
+        state.c.vpn.crypto = Crypto()
+    owner = state.c.vpn.crypto
+    path = 'vpn/crypto/ikev1_policies'
+    entries = owned_entries(state, owner, 'ikev1_policies', path)
+    if root['rule'].endswith('_remove'):
+        publish_entries(state, owner, 'ikev1_policies', path,
+                        [(p, b) for p, b in entries if p.priority != priority])
+        return
+    items = collection(owner, 'ikev1_policies')
+    item = next((p for p in items if p.priority == priority), None)
+    if item is None:
+        item = IKEv1Policy(priority=priority)
+        items.append(item)
+    path += '/' + str(items.index(item))
+    if line == root['source_line']:
+        state.bind(path + '/priority', line)
+        return
+    mapping = {
+        'crypto_isakmp_encryption': ('encryption', 'algorithm'),
+        'crypto_isakmp_hash': ('hash_algorithm', 'algorithm'),
+        'crypto_isakmp_auth': ('authentication', 'method'),
+        'crypto_isakmp_group': ('dh_group', 'group'),
+        'crypto_isakmp_lifetime': ('lifetime_seconds', 'seconds'),
+    }
+    if record['rule'] in mapping:
+        field, key = mapping[record['rule']]
+        if key in ('group', 'seconds') and values[key] < 1:
+            return
+        state.assign(item, field, values[key], path, line)
 
 
 def resolve(state, record):

@@ -27,6 +27,37 @@ def bgp_password_independent(node, nodes, protocol):
         _BGP_POLICY.fullmatch(node.text))
 
 
+def routing_auth_independent(node, nodes, protocol, reason):
+    """Classify only exact, direct interface commands with independent effects.
+
+    An unknown suffix, nested mode, failed mapping or old contract must not
+    inherit this qualification. The diagnostic itself is retained.
+    """
+    if (protocol != 'interface' or reason != 'UNRECOGNIZED' or
+            node.family != 'interfaces' or node.parent != node.root):
+        return False
+    text = node.text.lower()
+    if text in ('ip unreachables', 'no ip unreachables', 'default ip unreachables'):
+        return True
+    match = re.fullmatch(r'load-interval ([0-9]+)', text)
+    if match:
+        seconds = int(match.group(1))
+        return 30 <= seconds <= 600 and seconds % 30 == 0
+    match = re.fullmatch(r'carrier-delay ([0-9]+)', text)
+    return bool(match and int(match.group(1)) <= 60)
+
+
+def key_chain_owner(node, engine, protocol):
+    """Identify a nested chain only from a recognized and valid root header."""
+    if protocol != 'key_chain' or node.line == node.root:
+        return None
+    root = engine.nodes[node.root]
+    match = re.fullmatch(r'key chain ([A-Za-z0-9_.-]{1,64})', root.text)
+    if not match or node.root not in engine.records or not engine.validation[node.root]['valid']:
+        return None
+    return match.group(1)
+
+
 def domain(node, nodes):
     root = nodes[node.root]
     text = node.text.lower()
@@ -79,5 +110,7 @@ def issues(engine):
             reason = 'UNMAPPED'
         if reason:
             result.append(RoutingIntegrityIssue(protocol=protocol, source_line=line, reason=reason,
-                bgp_password_independent=bgp_password_independent(node, engine.nodes, protocol) or None))
+                bgp_password_independent=bgp_password_independent(node, engine.nodes, protocol) or None,
+                routing_auth_independent=routing_auth_independent(node, engine.nodes, protocol, reason) or None,
+                key_chain_owner=key_chain_owner(node, engine, protocol)))
     return result or None

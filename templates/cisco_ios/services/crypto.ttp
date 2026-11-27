@@ -58,3 +58,51 @@
 <group name="crypto_profile_isakmp_remove*" method="table" functions="set(True, removed)">
 {{ source_line | DIGIT | to_int }} no set isakmp-profile
 </group>
+
+<group name="crypto_isakmp_policy*" method="table">
+{{ source_line | DIGIT | to_int }} crypto isakmp policy {{ priority | DIGIT | to_int }}
+</group>
+
+<group name="crypto_isakmp_policy_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no crypto isakmp policy {{ priority | DIGIT | to_int }}
+</group>
+
+<group name="crypto_isakmp_encryption*" method="table">
+{{ source_line | DIGIT | to_int }} encr {{ algorithm }}
+</group>
+
+<group name="crypto_isakmp_hash*" method="table">
+{{ source_line | DIGIT | to_int }} hash {{ algorithm }}
+</group>
+
+<group name="crypto_isakmp_auth*" method="table">
+{{ source_line | DIGIT | to_int }} authentication {{ method }}
+</group>
+
+<group name="crypto_isakmp_group*" method="table">
+{{ source_line | DIGIT | to_int }} group {{ group | DIGIT | to_int }}
+</group>
+
+<group name="crypto_isakmp_lifetime*" method="table">
+{{ source_line | DIGIT | to_int }} lifetime {{ seconds | DIGIT | to_int }}
+</group>
+
+<group name="crypto_transform_mode*" method="table">
+{{ source_line | DIGIT | to_int }} mode {{ mode }}
+</group>
+
+<group name="crypto_profile_lifetime*" method="table">
+{{ source_line | DIGIT | to_int }} set security-association lifetime {{ unit }} {{ lifetime | DIGIT | to_int }}
+</group>
+
+<group name="crypto_profile_lifetime_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no set security-association lifetime {{ unit }}
+</group>
+
+<group name="crypto_global_lifetime*" method="table">
+{{ source_line | DIGIT | to_int }} crypto ipsec security-association lifetime {{ unit }} {{ lifetime | DIGIT | to_int }}
+</group>
+
+<group name="crypto_global_lifetime_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no crypto ipsec security-association lifetime {{ unit }}
+</group>
