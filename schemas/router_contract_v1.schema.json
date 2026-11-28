@@ -3583,6 +3583,21 @@
           "default": null,
           "title": "Ikev1 Policies"
         },
+        "ikev1_pre_shared_keys": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/IKEv1PreSharedKey"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ikev1 Pre Shared Keys"
+        },
         "proposals": {
           "anyOf": [
             {
@@ -6315,6 +6330,23 @@
           "default": null,
           "title": "Encryption"
         },
+        "encryption_key_bits": {
+          "anyOf": [
+            {
+              "enum": [
+                128,
+                192,
+                256
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Encryption Key Bits"
+        },
         "hash_algorithm": {
           "anyOf": [
             {
@@ -6372,6 +6404,79 @@
         "priority"
       ],
       "title": "IKEv1Policy",
+      "type": "object"
+    },
+    "IKEv1PreSharedKey": {
+      "additionalProperties": false,
+      "properties": {
+        "peer_type": {
+          "enum": [
+            "ipv4",
+            "ipv6",
+            "hostname"
+          ],
+          "title": "Peer Type",
+          "type": "string"
+        },
+        "peer": {
+          "minLength": 1,
+          "title": "Peer",
+          "type": "string"
+        },
+        "peer_mask": {
+          "anyOf": [
+            {
+              "format": "ipv4",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Peer Mask"
+        },
+        "credential_configured": {
+          "const": true,
+          "title": "Credential Configured",
+          "type": "boolean"
+        },
+        "credential_format": {
+          "anyOf": [
+            {
+              "enum": [
+                "0",
+                "6"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Credential Format"
+        },
+        "no_xauth": {
+          "anyOf": [
+            {
+              "const": true,
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "No Xauth"
+        }
+      },
+      "required": [
+        "peer_type",
+        "peer",
+        "credential_configured"
+      ],
+      "title": "IKEv1PreSharedKey",
       "type": "object"
     },
     "IPServices": {
@@ -6652,6 +6757,33 @@
           ],
           "default": null,
           "title": "Ike Profile Reference"
+        },
+        "pfs_enabled": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Whether this profile is explicitly configured to request PFS.",
+          "title": "Pfs Enabled"
+        },
+        "pfs_dh_group": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Explicit IPsec PFS group. An omitted group follows the platform default.",
+          "title": "Pfs Dh Group"
         }
       },
       "required": [
@@ -13810,6 +13942,33 @@
           ],
           "default": null,
           "title": "Crypto Proposal References"
+        },
+        "transport_network_instance": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Transport Network Instance"
+        },
+        "ikev1_pre_shared_key_peer": {
+          "anyOf": [
+            {
+              "format": "ipvanyaddress",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Static match to a unique global IKEv1 key selector at this tunnel destination.",
+          "title": "Ikev1 Pre Shared Key Peer"
         }
       },
       "required": [

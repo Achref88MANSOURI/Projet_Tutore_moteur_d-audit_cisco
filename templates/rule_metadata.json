@@ -1099,6 +1099,12 @@
   "if_tunnel_destination": {
     "scope": "root:interface"
   },
+  "if_tunnel_transport_vrf": {
+    "scope": "root:interface"
+  },
+  "if_tunnel_transport_vrf_remove": {
+    "scope": "root:interface"
+  },
   "if_tunnel_mode": {
     "scope": "root:interface"
   },
@@ -1313,22 +1319,19 @@
   "services_snmp_contact": {
     "scope": "global"
   },
-  "services_snmp_community_view": {
-    "scope": "global"
-  },
-  "services_snmp_community_view_simple": {
-    "scope": "global"
-  },
-  "services_snmp_community_acl6": {
-    "scope": "global"
-  },
-  "services_snmp_community_acl6_simple": {
-    "scope": "global"
-  },
   "services_snmp_group_v3": {
     "scope": "global"
   },
   "services_snmp_group_v3_plain": {
+    "scope": "global"
+  },
+  "services_snmp_community_remove_options": {
+    "scope": "global"
+  },
+  "services_snmp_community_default": {
+    "scope": "global"
+  },
+  "services_snmp_community_default_options": {
     "scope": "global"
   },
   "services_snmp_community_remove": {
@@ -1452,18 +1455,6 @@
     "scope": "global"
   },
   "services_snmp_source_interface_remove": {
-    "scope": "global"
-  },
-  "services_snmp_community_no_acl": {
-    "scope": "global"
-  },
-  "services_snmp_community_acl": {
-    "scope": "global"
-  },
-  "services_snmp_community_view_acl": {
-    "scope": "global"
-  },
-  "services_snmp_community_view_acl_simple": {
     "scope": "global"
   },
   "services_snmp_trap_source": {
@@ -2020,6 +2011,24 @@
   },
   "crypto_isakmp_encryption": {
     "scope": "root:crypto isakmp policy"
+  },
+  "crypto_isakmp_encryption_full": {
+    "scope": "root:crypto isakmp policy"
+  },
+  "crypto_isakmp_key": {
+    "scope": "global"
+  },
+  "crypto_isakmp_key_remove": {
+    "scope": "global"
+  },
+  "crypto_profile_pfs_group": {
+    "scope": "root:crypto ipsec profile"
+  },
+  "crypto_profile_pfs": {
+    "scope": "root:crypto ipsec profile"
+  },
+  "crypto_profile_pfs_remove": {
+    "scope": "root:crypto ipsec profile"
   },
   "crypto_isakmp_hash": {
     "scope": "root:crypto isakmp policy"

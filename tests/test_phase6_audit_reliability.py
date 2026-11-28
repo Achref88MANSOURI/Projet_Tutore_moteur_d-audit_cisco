@@ -136,11 +136,13 @@ router ospf 5
 
     assert ospf_status(positive)[0] == 'PASS'
     null_status, _, _, null_graph = ospf_status(null_override)
-    assert null_status == 'FAIL'
+    # The interface key and operational selection are independently modeled.
+    # CIS 3.3.2.2 checks the configured key.
+    assert null_status == 'PASS'
     relation = next(scope for scope in null_graph.scopes if scope.protocol == 'ospf').relations[0]
     assert relation.authentication.mode.value == 'none'
     assert [key.identifier for key in relation.authentication.keys] == [5]
-    assert ospf_status(key_without_activation)[0] == 'FAIL'
+    assert ospf_status(key_without_activation)[0] == 'PASS'
     assert ospf_status(active_without_key)[0] == 'FAIL'
 
 
@@ -162,8 +164,8 @@ interface GigabitEthernet0/1
  ip ospf message-digest-key 5 md5 OSPF_SECRET_E
 {OSPF_PROCESS}'''
     status, _, reason, _ = ospf_status(mixed)
-    assert status == 'FAIL'
-    assert 'effective MD5 mode' in reason
+    assert status == 'PASS'
+    assert 'interface declares an MD5 key' in reason
 
     missing_key = f'''interface GigabitEthernet0/0
  ip address 192.0.2.1 255.255.255.0

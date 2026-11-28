@@ -133,12 +133,13 @@ def ntp_key_consistency(raw: dict, context: EffectiveConfiguration | None = None
             evidence=evidence,
         )
 
-    complete_servers = _qualified(context, 'ntp_servers')
-    if unresolved or not complete_servers:
+    complete_dependencies = all(_qualified(context, family) for family in
+                                ('ntp_servers', 'ntp_authentication_keys', 'ntp_trusted_keys'))
+    if unresolved or not complete_dependencies:
         reason = (
             f'{unresolved} observed server association(s) cannot be fully checked because key-definition '
             'or trusted-key absence is not qualified.' if unresolved else
-            'Observed server associations are coherent, but complete server-command coverage is not qualified.'
+            'Observed server associations appear coherent, but coverage of server, key or trust commands is not qualified.'
         )
         return ConfigurationDiagnostic(
             diagnostic_id='NTP-REL-01',

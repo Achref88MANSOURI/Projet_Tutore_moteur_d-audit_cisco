@@ -198,6 +198,14 @@
 {{ source_line | DIGIT | to_int }} tunnel destination {{ destination }}
 </group>
 
+<group name="if_tunnel_transport_vrf*" method="table">
+{{ source_line | DIGIT | to_int }} tunnel vrf {{ vrf }}
+</group>
+
+<group name="if_tunnel_transport_vrf_remove*" method="table" functions="set(True, removed)">
+{{ source_line | DIGIT | to_int }} no tunnel vrf
+</group>
+
 <group name="if_tunnel_mode*" method="table">
 {{ source_line | DIGIT | to_int }} tunnel mode {{ mode | ORPHRASE }}
 </group>

@@ -127,6 +127,10 @@ DEFAULTS = {
     'ospf': {'reference_id': 'C5', 'qualification': 'IOS_IOSXE_OSPFV2'},
     'rip': {'reference_id': 'C7/C8', 'qualification': 'IOS_IOSXE_RIPV2'},
     'bgp': {'reference_id': 'C9', 'qualification': 'IOS_IOSXE_BGP_TCP_MD5'},
+    'bgp_activation': {
+        'reference_id': 'https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irg-basic-net-0.html',
+        'qualification': 'IOS_IOSXE_BGP_ADDRESS_FAMILY_ACTIVATION',
+    },
     'key_chain': {'reference_id': 'C2', 'qualification': 'IOS_IOSXE_KEY_CHAIN'},
 }
 
@@ -239,6 +243,13 @@ def apply_scope(scope: Scope, completeness, platform_family):
     relations = []
     for relation in scope.relations:
         relation_applicability = 'APPLICABLE' if relation.status == 'RESOLVED' else 'APPLICABILITY_UNKNOWN'
+        if scope.protocol == 'bgp':
+            if relation.enabled.status != 'RESOLVED':
+                relation_applicability = 'APPLICABILITY_UNKNOWN'
+            elif relation.enabled.value is False and (
+                relation.status == 'RESOLVED' or relation.enabled.origin in ('configured', 'inherited')
+            ):
+                relation_applicability = 'NOT_APPLICABLE'
         auth = relation.authentication
         rsend, rreceive = relation.send_versions, relation.receive_versions
         if relation.status == 'RESOLVED':
@@ -256,6 +267,10 @@ def apply_scope(scope: Scope, completeness, platform_family):
             'send_versions': rsend,
             'receive_versions': rreceive,
         }))
+    if scope.protocol == 'bgp' and relations:
+        applicability = {relation.applicability for relation in relations}
+        applicable = ('APPLICABLE' if 'APPLICABLE' in applicability else
+                      'APPLICABILITY_UNKNOWN' if 'APPLICABILITY_UNKNOWN' in applicability else 'NOT_APPLICABLE')
     return scope.model_copy(update={
         'applicability': applicable,
         'send_versions': send,

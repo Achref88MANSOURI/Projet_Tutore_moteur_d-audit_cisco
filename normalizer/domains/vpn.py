@@ -1,7 +1,7 @@
 """Tunnel endpoints and explicit interface references within the same VRF."""
-from ipaddress import ip_address
+from ipaddress import ip_address, ip_network
 from normalizer.common.collections import collection, owned_entries, publish_entries
-from schemas.router_contract_v1 import Crypto, CryptoProposal, IKEv1Policy, IPsecProfile, VPNTunnel
+from schemas.router_contract_v1 import Crypto, CryptoProposal, IKEv1Policy, IKEv1PreSharedKey, IPsecProfile, VPNTunnel
 
 
 def ensure_tunnel(state, interface, line):
@@ -35,6 +35,13 @@ def handle(state, record):
     path = f'vpn/tunnels/{(state.c.vpn.tunnels or []).index(obj)}'
     if rule == 'if_tunnel_destination':
         state.assign(obj, 'remote_endpoint', str(ip_address(record['values']['destination'])), path, record['source_line'])
+        return
+    elif rule == 'if_tunnel_transport_vrf':
+        state.assign(obj, 'transport_network_instance', record['values']['vrf'], path, record['source_line'])
+        return
+    elif rule == 'if_tunnel_transport_vrf_remove':
+        replace_crypto_field(state, obj, 'transport_network_instance', None, path, record['source_line'])
+        return
     elif rule == 'if_tunnel_mode':
         state.assign(obj, 'mode', record['values']['mode'], path, record['source_line'])
     elif rule == 'if_tunnel_mode_off':
@@ -50,15 +57,14 @@ def handle(state, record):
         state.unbind(path + '/ipsec_profile_reference')
     else:
         return
-    if rule != 'if_tunnel_destination':
-        technology = 'unknown'
-        source = state.nodes[record['source_line']].root
-        for field, candidate in [('mode', (obj.mode or '').split(' ')[0]),
-                                 ('ipsec_profile_reference', 'ipsec' if obj.ipsec_profile_reference else '')]:
-            if candidate in ('ipsec', 'gre'):
-                technology = candidate
-                source = next(b.record for b in state.bindings if b.path == '/' + path + '/' + field)
-        state.assign(obj, 'technology', technology, path, source)
+    technology = 'unknown'
+    source = state.nodes[record['source_line']].root
+    for field, candidate in [('mode', (obj.mode or '').split(' ')[0]),
+                             ('ipsec_profile_reference', 'ipsec' if obj.ipsec_profile_reference else '')]:
+        if candidate in ('ipsec', 'gre'):
+            technology = candidate
+            source = next(b.record for b in state.bindings if b.path == '/' + path + '/' + field)
+    state.assign(obj, 'technology', technology, path, source)
 
 
 def replace_crypto_field(state, item, field, value, path, line):
@@ -100,6 +106,8 @@ def crypto(state, record):
              'crypto_ipsec_profile': ('ipsec_profiles', None)}
     line, values = record['source_line'], record['values']
     root = state.records.get(record['root_line'], {})
+    if record['rule'] in ('crypto_isakmp_key', 'crypto_isakmp_key_remove'):
+        return isakmp_key(state, record)
     if record['rule'] in ('crypto_global_lifetime', 'crypto_global_lifetime_remove') and not record['context_lines']:
         if state.c.vpn.crypto is None:
             state.c.vpn.crypto = Crypto()
@@ -162,6 +170,10 @@ def crypto(state, record):
     elif kind == 'ipsec_transform_set' and rule == 'crypto_transform_mode':
         state.assign(item, 'mode', values['mode'], path, line)
     elif field == 'ipsec_profiles':
+        if rule.startswith('crypto_profile_pfs'):
+            replace_crypto_field(state, item, 'pfs_enabled', values.get('enabled'), path, line)
+            replace_crypto_field(state, item, 'pfs_dh_group', values.get('dh_group'), path, line)
+            return
         if rule in ('crypto_profile_lifetime', 'crypto_profile_lifetime_remove'):
             key = 'lifetime_' + values['unit']
             if rule.endswith('_remove'):
@@ -204,8 +216,11 @@ def isakmp_policy(state, record, root):
     if line == root['source_line']:
         state.bind(path + '/priority', line)
         return
+    if record['rule'] in ('crypto_isakmp_encryption', 'crypto_isakmp_encryption_full'):
+        replace_crypto_field(state, item, 'encryption', values.get('algorithm'), path, line)
+        replace_crypto_field(state, item, 'encryption_key_bits', values.get('key_bits'), path, line)
+        return
     mapping = {
-        'crypto_isakmp_encryption': ('encryption', 'algorithm'),
         'crypto_isakmp_hash': ('hash_algorithm', 'algorithm'),
         'crypto_isakmp_auth': ('authentication', 'method'),
         'crypto_isakmp_group': ('dh_group', 'group'),
@@ -216,6 +231,62 @@ def isakmp_policy(state, record, root):
         if key in ('group', 'seconds') and values[key] < 1:
             return
         state.assign(item, field, values[key], path, line)
+
+
+def key_selector(key):
+    if key.peer_type == 'hostname':
+        return key.peer
+    return ip_network((key.peer, str(key.peer_mask)), strict=False) if key.peer_mask else ip_network(key.peer, strict=False)
+
+
+def isakmp_key(state, record):
+    line, values = record['source_line'], record['values']
+    if values.get('supported') is False:
+        state.uncertain.add(line)
+        return
+    if state.c.vpn.crypto is None:
+        state.c.vpn.crypto = Crypto()
+    owner = state.c.vpn.crypto
+    field = 'ikev1_pre_shared_keys'
+    path = 'vpn/crypto/' + field
+    key = IKEv1PreSharedKey(credential_configured=True, **values)
+    selector = key_selector(key)
+    entries = owned_entries(state, owner, field, path)
+    publish_entries(state, owner, field, path,
+                    [(item, sources) for item, sources in entries if key_selector(item) != selector])
+    if record['rule'].endswith('_remove'):
+        state.consumed[line].update(values)
+    else:
+        items = collection(owner, field)
+        items.append(key)
+        state.bind(f'{path}/{len(items) - 1}', line)
+
+
+def link_ikev1_peers(state):
+    """Record a static address match only when the configured selector is unique."""
+    vpn = state.c.vpn
+    if not (vpn.crypto and vpn.crypto.ikev1_pre_shared_keys and vpn.tunnels):
+        return
+    if any(state.records.get(line, {}).get('rule', '').startswith('crypto_isakmp_key')
+           for line in state.uncertain):
+        return
+    profiles = {item.name: item for item in (vpn.crypto.ipsec_profiles or [])}
+    interface_vrfs = {interface.name: interface.vrf for interface in (state.c.interfaces or [])}
+    selectors = [key_selector(key) for key in vpn.crypto.ikev1_pre_shared_keys if key.peer_type != 'hostname']
+    sources = {binding.path: binding.record for binding in state.bindings}
+    for index, tunnel in enumerate(vpn.tunnels):
+        peer = tunnel.remote_endpoint
+        profile = profiles.get(tunnel.ipsec_profile_reference)
+        if (peer is None or tunnel.mode != f'ipsec ipv{peer.version}' or not profile
+                or profile.ike_profile_reference or interface_vrfs.get(tunnel.identifier)
+                or tunnel.transport_network_instance):
+            continue
+        matches = [selector for selector in selectors if peer in selector]
+        if len(matches) == 1 and matches[0].prefixlen == peer.max_prefixlen:
+            path = f'vpn/tunnels/{index}'
+            line = sources.get('/' + path + '/remote_endpoint')
+            if line is not None and state.eligible(line):
+                state.assign(tunnel, 'ikev1_pre_shared_key_peer', peer, path, line, fields=[])
 
 
 def resolve(state, record):

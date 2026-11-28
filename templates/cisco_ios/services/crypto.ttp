@@ -68,7 +68,31 @@
 </group>
 
 <group name="crypto_isakmp_encryption*" method="table">
-{{ source_line | DIGIT | to_int }} encr {{ algorithm }}
+{{ source_line | DIGIT | to_int }} encr {{ operands | ORPHRASE }}
+</group>
+
+<group name="crypto_isakmp_encryption_full*" method="table">
+{{ source_line | DIGIT | to_int }} encryption {{ operands | ORPHRASE }}
+</group>
+
+<group name="crypto_isakmp_key*" method="table">
+{{ source_line | DIGIT | to_int }} crypto isakmp key {{ operands | ORPHRASE }}
+</group>
+
+<group name="crypto_isakmp_key_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no crypto isakmp key {{ operands | ORPHRASE }}
+</group>
+
+<group name="crypto_profile_pfs_group*" method="table">
+{{ source_line | DIGIT | to_int }} set pfs {{ group | ORPHRASE }}
+</group>
+
+<group name="crypto_profile_pfs*" method="table" functions="set(True, enabled)">
+{{ source_line | DIGIT | to_int }} set pfs
+</group>
+
+<group name="crypto_profile_pfs_remove*" method="table" functions="set(False, enabled)">
+{{ source_line | DIGIT | to_int }} no set pfs
 </group>
 
 <group name="crypto_isakmp_hash*" method="table">

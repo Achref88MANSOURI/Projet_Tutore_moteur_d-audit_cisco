@@ -42,8 +42,11 @@ def test_ntp_format_and_secret_are_distinct_and_provenance_is_masked(platform):
 
 @pytest.mark.parametrize('operand', ['md5', 'md5 SYNTHETIC_UNKNOWN_FORMAT 8', 'sha1 SYNTHETIC_OTHER_ALGORITHM'])
 def test_invalid_ntp_key_cannot_confirm_a_previous_key(operand):
-    result = analyze('ntp authentication-key 42 md5 VALID_SECRET 7\nntp authentication-key 42 ' + operand)
+    result = analyze('ntp authentication-key 42 md5 VALID_SECRET 7\n'
+                     'ntp trusted-key 42\nntp server 192.0.2.8 key 42\n'
+                     'ntp authentication-key 42 ' + operand)
     assert check(result, '2.3.1.2').status.value == 'NEEDS_REVIEW'
+    assert next(d.status for d in result.diagnostics if d.diagnostic_id == 'NTP-REL-01') == 'NEEDS_REVIEW'
     assert 'SYNTHETIC_' not in result.model_dump_json()
 
 
@@ -104,6 +107,13 @@ def test_shared_acl_is_attributed_to_each_consumer():
     shared = analyze(cfg.replace('SYNTHETIC_SNMP RO', 'SYNTHETIC_SNMP RO 18'))
     assert check(shared, '1.5.6').status.value == 'PASS'
     assert 'SYNTHETIC_SNMP' not in shared.model_dump_json()
+
+
+@pytest.mark.parametrize('definition', ['', '\nip access-list standard EMPTY'])
+def test_snmp_reference_cannot_replace_an_absent_or_empty_definition(definition):
+    config = 'snmp-server community SYNTHETIC_SNMP RO EMPTY' + definition
+    assert check(analyze(config), '1.5.6').status.value == 'FAIL'
+    assert check(analyze(config, completeness='partial'), '1.5.6').status.value == 'NEEDS_REVIEW'
 
 
 def test_only_negative_trap_setting_does_not_establish_snmp_usage():

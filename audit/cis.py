@@ -557,10 +557,9 @@ def _eval_1_5_4(raw: dict, control: dict, evidence: dict | None) -> tuple[AuditS
             unresolved = True
     context = _effective_context(evidence)
     qualified = bool(context and context.qualifies(family='snmp_communities'))
-    if unresolved and not qualified:
-        return AuditStatus.NEEDS_REVIEW, ["system", "snmp", "communities"], "A declared community has unresolved access; implicit RO is not applied without a qualified complete inventory"
-    detail = ("No RW community exists in the qualified complete inventory; communities without an access keyword resolve to implicit RO (C12)"
-              if qualified else "No RW communities found")
+    if unresolved or not qualified:
+        return AuditStatus.NEEDS_REVIEW, ["system", "snmp", "communities"], "Complete community inventory with resolved access modes is required to establish the absence of RW communities"
+    detail = "No RW community exists in the qualified complete inventory"
     paths = [['system', 'snmp', 'communities', str(i), 'access'] for i, _ in enumerate(communities)]
     return AuditStatus.PASS, paths or ["system", "snmp", "communities"], detail
 

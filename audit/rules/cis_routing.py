@@ -193,9 +193,9 @@ def _eigrp_variant(control_id):
 def _not_applicable_reason(raw, graph, control_id):
     """Return a qualified control-specific non-applicability reason.
 
-    This deliberately handles only an absent routing protocol and the unused
-    EIGRP syntax. Missing children of an applicable process remain obligations
-    evaluated by the normal predicates below.
+    A qualified inventory can establish that a protocol or EIGRP syntax is
+    unused, or that all configured BGP neighbors are inactive. Missing children
+    of an applicable process remain obligations of the normal predicates.
     """
     protocol = {'1':'eigrp', '2':'ospf', '3':'rip', '4':'bgp'}[control_id.split('.')[2]]
     processes = ((raw.get('routing') or {}).get(protocol) or [])
@@ -211,6 +211,12 @@ def _not_applicable_reason(raw, graph, control_id):
             return (
                 f'EIGRP is configured, but no {variant} process exists in the qualified '
                 'complete inventory; this syntax-specific control has no target')
+    if protocol == 'bgp' and _absence_qualified(graph, 'bgp', control_id):
+        scopes = _scopes(raw, graph, 'bgp')
+        relations = [relation for scope in scopes for relation in scope.relations]
+        if (relations and all(scope.status == 'RESOLVED' for scope in scopes)
+                and all(r.applicability == 'NOT_APPLICABLE' for r in relations)):
+            return 'No configured BGP neighbor is active in the qualified address-family inventory'
     return None
 
 
@@ -260,12 +266,19 @@ def _relations(raw, graph, decisions, protocol, variant=None):
             owner = at(raw, scope.pointer)
             if protocol == 'rip' and scope.pointer == scope.process_pointer and owner.get('address_families') and not scope.network_pointers and not owner.get('interface_settings'):
                 continue
-            if protocol == 'bgp' and scope.pointer == scope.process_pointer and owner.get('address_families'):
+            if protocol == 'bgp':
+                # An empty but qualified AF has no password obligation. If
+                # every scope is empty, Decisions still refuses a vacuous PASS.
                 continue
             decisions.add(S.NEEDS_REVIEW, [scope.pointer], 'No participating target demonstrated for configured scope')
         for relation in scope.relations:
+            if protocol == 'bgp' and relation.applicability == 'NOT_APPLICABLE':
+                continue
             if relation.status != 'RESOLVED':
                 decisions.add(S.NEEDS_REVIEW, relation.pointers, 'Routing relation unresolved: ' + relation.status)
+                continue
+            if protocol == 'bgp' and relation.applicability != 'APPLICABLE':
+                decisions.add(S.NEEDS_REVIEW, relation.pointers, 'Configured BGP address-family activation is unresolved')
                 continue
             if protocol == 'rip':
                 versions = (relation.send_versions, relation.receive_versions)
@@ -324,8 +337,8 @@ def _ospf_area(raw, graph, decisions):
     absence_qualified = _absence_qualified(graph, 'ospf', '3.3.2.1')
     for scope in _scopes(raw, graph, 'ospf'):
         # This control's local catalogue audit is the literal area policy.
-        # A separate interface override belongs to 3.3.2.2 and must not turn a
-        # demonstrated area declaration into a failure here.  A routing gap
+        # A local interface override must not turn a demonstrated area
+        # declaration into a failure here. A routing gap
         # still prevents proof of an absent policy through _absence_qualified.
         if scope.afi != 'ipv4':
             continue
@@ -373,6 +386,8 @@ def applicability(raw, graph, control_id):
     if protocol == 'ospf' and number == 1:
         return 'APPLICABLE'
     relations = [relation for scope in resolved for relation in scope.relations]
+    if protocol == 'bgp':
+        return 'APPLICABLE' if any(r.applicability == 'APPLICABLE' for r in relations) else 'APPLICABILITY_UNKNOWN'
     if protocol == 'rip':
         if any(relation.applicability == 'APPLICABLE' and relation.send_versions.status == 'RESOLVED' and
                relation.receive_versions.status == 'RESOLVED' and
@@ -409,8 +424,8 @@ def evaluate(raw, control, context=None):
                 else:
                     _chain(raw, d, auth, {1:'chain', 2:'key', 3:'secret'}.get(number, 'chain'), relation.pointers)
             elif protocol == 'ospf':
-                _property(d, auth.mode, {'message_digest'}, 'OSPF member effective MD5 mode', relation.pointers)
-                # OSPF R2 keys can include plaintext. Only native MD5 keys count.
+                # CIS 3.3.2.2 audits the interface key declaration. Area-wide
+                # activation belongs to 3.3.2.1; runtime use is a separate fact.
                 keys = [k for k in auth.keys if (at(raw, k.pointer) or {}).get('kind') == 'message_digest' and
                         (at(raw, k.pointer) or {}).get('algorithm') == 'md5']
                 good = [k for k in keys if k.identifier is not None and k.secret_configured is True]
@@ -418,6 +433,9 @@ def evaluate(raw, control, context=None):
                     d.add(S.PASS, [p for k in good for p in (k.pointer+'/key_id', k.pointer+'/secret_configured')], 'OSPF participating interface declares an MD5 key and secret')
                 elif keys and all(k.secret_configured is False for k in keys):
                     d.add(S.FAIL, [k.pointer+'/secret_configured' for k in keys], 'All interface MD5 keys explicitly removed')
+                elif keys:
+                    d.add(S.NEEDS_REVIEW, [k.pointer for k in keys],
+                          'An interface MD5 key is recorded but its identifier or secret presence is unresolved')
                 else:
                     d.add(S.FAIL if _absence_qualified(graph, 'ospf', cid) else S.NEEDS_REVIEW, relation.pointers,
                           'MD5 interface key proven absent in complete qualified OSPF scope' if _absence_qualified(graph, 'ospf', cid) else

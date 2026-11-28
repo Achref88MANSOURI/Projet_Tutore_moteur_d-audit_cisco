@@ -1,12 +1,12 @@
 <group name="services_snmp_community*" method="table">
-{{ source_line | DIGIT | to_int }} snmp-server community {{ _ignore_ }} {{ access }} {{ acl }}
+{{ source_line | DIGIT | to_int }} snmp-server community {{ _ignore_ }} {{ operands | ORPHRASE }}
 </group>
 
 <group name="services_snmp_community_simple*" method="table">
 {{ source_line | DIGIT | to_int }} snmp-server community {{ _ignore_ }} {{ access }}
 </group>
 
-<group name="services_snmp_community_bare*" method="table" functions="set('ro', access)">
+<group name="services_snmp_community_bare*" method="table" functions="set(True, bare)">
 {{ source_line | DIGIT | to_int }} snmp-server community {{ _ignore_ }}
 </group>
 
@@ -24,28 +24,24 @@
 
 <!-- F05 SNMP Additional Rules -->
 
-<group name="services_snmp_community_view*" method="table">
-{{ source_line | DIGIT | to_int }} snmp-server community {{ _ignore_ }} view {{ view }} {{ access }} {{ acl }}
-</group>
-
-<group name="services_snmp_community_view_simple*" method="table">
-{{ source_line | DIGIT | to_int }} snmp-server community {{ _ignore_ }} view {{ view }} {{ access }}
-</group>
-
-<group name="services_snmp_community_acl6*" method="table">
-{{ source_line | DIGIT | to_int }} snmp-server community {{ _ignore_ }} {{ access }} ipv6 {{ acl }}
-</group>
-
-<group name="services_snmp_community_acl6_simple*" method="table">
-{{ source_line | DIGIT | to_int }} snmp-server community {{ _ignore_ }} {{ access }} ipv6 {{ acl }}
-</group>
-
 <group name="services_snmp_group_v3*" method="table">
 {{ source_line | DIGIT | to_int }} snmp-server group {{ name }} v3 {{ sec_level }} {{ params | ORPHRASE }}
 </group>
 
 <group name="services_snmp_group_v3_plain*" method="table">
 {{ source_line | DIGIT | to_int }} snmp-server group {{ name }} v3 {{ sec_level }}
+</group>
+
+<group name="services_snmp_community_remove_options*" method="table">
+{{ source_line | DIGIT | to_int }} no snmp-server community {{ _ignore_ }} {{ operands | ORPHRASE }}
+</group>
+
+<group name="services_snmp_community_default*" method="table" functions="set(True, reset)">
+{{ source_line | DIGIT | to_int }} default snmp-server community {{ _ignore_ }}
+</group>
+
+<group name="services_snmp_community_default_options*" method="table">
+{{ source_line | DIGIT | to_int }} default snmp-server community {{ _ignore_ }} {{ operands | ORPHRASE }}
 </group>
 
 <group name="services_snmp_community_remove*" method="table" functions="set(True, removed)">
@@ -234,23 +230,6 @@
 
 <group name="services_snmp_source_interface_remove*" method="table" functions="set(True, removed)">
 {{ source_line | DIGIT | to_int }} no snmp-server source-interface traps
-</group>
-
-<group name="services_snmp_community_no_acl*" method="table">
-{{ source_line | DIGIT | to_int }} snmp-server community {{ _ignore_ }} {{ access }}
-</group>
-
-<group name="services_snmp_community_acl*" method="table">
-{{ source_line | DIGIT | to_int }} snmp-server community {{ _ignore_ }} {{ access }} {{ acl }}
-</group>
-
-<!-- Community with view (access/acl before view) -->
-<group name="services_snmp_community_view_acl*" method="table">
-{{ source_line | DIGIT | to_int }} snmp-server community {{ _ignore_ }} {{ access }} {{ acl }} view {{ view }}
-</group>
-
-<group name="services_snmp_community_view_acl_simple*" method="table">
-{{ source_line | DIGIT | to_int }} snmp-server community {{ _ignore_ }} {{ access }} view {{ view }}
 </group>
 
 <group name="services_snmp_trap_source*" method="table">

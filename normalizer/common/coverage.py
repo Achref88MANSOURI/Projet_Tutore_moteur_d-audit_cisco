@@ -39,7 +39,7 @@ def summary(engine):
         elif words[:2]==['logging','trap']:families=['logging_trap']
         elif words[:3]==['service','timestamps','debug']:families=['timestamps_debug']
         elif words[:2] in (['banner','exec'],['banner','login'],['banner','motd']):families=['banner_'+words[1]]
-        elif words[:2]==['snmp-server','community']:
+        elif words[:2]==['snmp-server','community'] or words[:3]==['snmp','mib','community-map']:
             families=['snmp_communities','snmp_community_access','snmp_community_acl']
         elif words[:2]==['snmp-server','group']:families=['snmp_groups']
         elif words[:2]==['snmp-server','user']:families=['snmp_users']
@@ -116,6 +116,10 @@ def summary(engine):
             known=record['rule'] in {'services_user','services_user_simple','services_user_no_format',
                 'services_user_privilege_no_format','services_user_privilege','services_user_remove',
                 'services_user_algorithm','services_user_nopassword', 'services_user_privilege_nopassword'}
+        if 'snmp_communities' in families:
+            known = bool(known and record['rule'].startswith('services_snmp_community')
+                         and record['values'].get('supported') and record.get('identity_ref')
+                         and (engine.is_complete(line) or line in engine.completed_history))
         if families and families[0] == 'aaa_enable' and words[:2] == ['aaa','authentication']:
             known = bool(known and (record['rule'].startswith('admin_authentication_enable')
                                     or record['rule'] == 'services_aaa_authentication_enable_remove'))

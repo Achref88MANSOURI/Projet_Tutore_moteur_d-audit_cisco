@@ -4,6 +4,7 @@ Keep names, declared formats and irreversible presence markers. The routing
 redactor remains separate and unchanged. No secret-derived reference is made.
 """
 import re
+from .ikev1_commands import redact_key
 
 MARKER = '__ADMIN_SECRET_PRESENT__'
 CREDENTIALS = (
@@ -30,6 +31,18 @@ def redact_admin_secrets(text, *, identities=None, community_categories=None):
         value = raw.strip()
         if value and not value.startswith('!') and not raw[0].isspace():
             root = value
+        ike_key = redact_key(value, MARKER)
+        if ike_key is not None or re.match(r'^(?:(?:no|default)\s+)?pre-shared-key\b', value, re.I):
+            indent = raw[:len(raw)-len(raw.lstrip())]
+            ending = '\r\n' if raw.endswith('\r\n') else '\n' if raw.endswith('\n') else ''
+            result.append(indent + (ike_key if ike_key is not None else MARKER) + ending)
+            continue
+        community_map = re.match(r'^((?:(?:no|default)\s+)?snmp\s+mib\s+community-map)\s+', value, re.I)
+        if community_map:
+            indent = raw[:len(raw)-len(raw.lstrip())]
+            ending = '\r\n' if raw.endswith('\r\n') else '\n' if raw.endswith('\n') else ''
+            result.append(indent + community_map[1] + ' ' + MARKER + ending)
+            continue
         # Mask v1/v2c host credentials before inventory, templates or logs.
         # Keep v3 user references (non-secret identities) unchanged.
         if re.match(r'^(?:no\s+)?snmp-server\s+host\s+', value, re.I):
@@ -58,7 +71,7 @@ def redact_admin_secrets(text, *, identities=None, community_categories=None):
             ending = '\r\n' if raw.endswith('\r\n') else '\n' if raw.endswith('\n') else ''
             result.append(indent + ' '.join(tokens) + ending)
             continue
-        snmp = re.match(r'^((?:no\s+)?snmp-server\s+(community|user)\s+)(\S+)(.*)$', value, re.I)
+        snmp = re.match(r'^((?:no\s+|default\s+)?snmp-server\s+(community|user)\s+)(\S+)(.*)$', value, re.I)
         if snmp:
             # Community access/ACL syntax is supported and remains available.
             # User payloads: keep structure for parsing, redact secrets.

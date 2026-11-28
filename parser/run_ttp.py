@@ -12,9 +12,11 @@ from ttp_templates import get_template
 from .inventory import inventory, ancestors
 from .logging_commands import target as logging_target
 from .routing_secrets import redact_routing_secrets
-from .admin_secrets import redact_admin_secrets
+from .admin_secrets import MARKER, redact_admin_secrets
 from .admin_context import allowed as admin_context_allowed
 from .eigrp_context import allowed as eigrp_context_allowed
+from .snmp_community import decode as decode_snmp_community
+from .ikev1_commands import decode_encryption, decode_key
 
 ROOT = Path(__file__).resolve().parents[1]
 LOGGER = logging.getLogger(__name__)
@@ -261,6 +263,17 @@ def extract(text, *, official=True, community_categories=None):
                         if not routing_auth_context(rule,nodes[line],nodes):continue
                         if not admin_context_allowed(rule,nodes[line],nodes,record):continue
                         if not eigrp_context_allowed(rule,nodes[line],nodes,record):continue
+                        if rule.startswith('services_snmp_community'):
+                            record = {'source_line': line, **decode_snmp_community(rule, record)}
+                        if rule in ('crypto_isakmp_key', 'crypto_isakmp_key_remove'):
+                            key = decode_key(record['operands'], MARKER)
+                            record = {'source_line': line, **(key or {'supported': False})}
+                        if rule in ('crypto_isakmp_encryption', 'crypto_isakmp_encryption_full'):
+                            record = {'source_line': line, **decode_encryption(record['operands'])}
+                        if rule == 'crypto_profile_pfs_group':
+                            group = re.fullmatch(r'group(1|2|5|14|15|16|19|20|21|24)', record['group'], re.I)
+                            record = {'source_line': line, 'enabled': True, 'dh_group': int(group[1])} if group else {
+                                'source_line': line, 'supported': False}
                         if rule in ('services_login','services_login_plain','services_login_authentication_remove','services_login_authentication_remove_args'):
                             if not nodes[nodes[line].root].text.startswith('line '):
                                 continue

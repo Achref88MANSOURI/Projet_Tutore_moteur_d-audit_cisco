@@ -16,10 +16,14 @@ def resolve_routing(contract, *, input_completeness='unknown', platform_family='
         c['routing']['integrity_issues'] = [issue for index, issue in enumerate(all_issues)
             if index not in ignored_issue_indices and relevant_gap(issue, protocol, control_id)]
     scopes, orphans = [], []
-    for resolver in (eigrp.resolve, ospf.resolve, rip.resolve, bgp.resolve):
+    for resolver in (eigrp.resolve, ospf.resolve, rip.resolve):
         resolved, unresolved = resolver(c)
         scopes.extend(resolved)
         orphans.extend(unresolved)
+    bgp_scopes, bgp_orphans = bgp.resolve(c, input_completeness=input_completeness,
+                                         platform_family=platform_family)
+    scopes.extend(bgp_scopes)
+    orphans.extend(bgp_orphans)
     for i, scope in enumerate(scopes):
         if scope.network_instance is None:
             vrf = Property(status='RESOLVED', origin='derived', pointers=[scope.pointer], rule='GLOBAL_ROUTING_SCOPE')

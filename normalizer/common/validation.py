@@ -78,8 +78,8 @@ def validate_preserved_references(original, published):
     management = published['system'].get('management') or {}
     for line in management.get('lines') or []:
         check('ACL', [line.get('access_list')])
-    for community in (published['system'].get('snmp') or {}).get('communities') or []:
-        check('ACL', [community.get('access_list')])
+    # SNMP keeps literal ACL references. Incomplete definitions are withheld
+    # and the live ACL coverage prevents a positive CIS conclusion.
     for class_map in published['qos'].get('class_maps') or []:
         for match in class_map.get('matches') or []:
             if match['kind'] == 'acl':

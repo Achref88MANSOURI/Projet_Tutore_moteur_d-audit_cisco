@@ -77,7 +77,6 @@ def handle(state, r):
         'services_snmp_source_interface', 'services_snmp_source_interface_remove',
         'services_snmp_trap_source', 'services_snmp_trap_source_vrf', 'services_snmp_trap_source_remove',
         'services_snmp_server_enable', 'services_snmp_server_disable',
-        'services_snmp_community_view_acl', 'services_snmp_community_view_acl_simple',
         'services_login', 'services_login_plain',
         'services_login_authentication_remove', 'services_login_authentication_remove_args',
         'services_banner', 'services_banner_remove',
@@ -341,12 +340,6 @@ def handle(state, r):
         else:
             system.management.ssh.login_block_for = None
             state.unbind('system/management/ssh/login_block_for')
-    elif rule.startswith('services_snmp_community') and v['access'].lower() in ('ro', 'rw'):
-        community = s.SNMPCommunity(identifier_redacted=True, access=v['access'].lower(), access_list=v.get('acl'))
-        if 'view' in v:
-            community.view = v['view']
-        collection(system.snmp, 'communities').append(community)
-        state.bind(f'system/snmp/communities/{len((system.snmp.communities or [])) - 1}', line)
     elif rule in ('services_snmp_location', 'services_snmp_contact'):
         state.assign(system.snmp, 'location' if rule.endswith('location') else 'contact', v['value'], 'system/snmp', line)
     elif rule in ('services_snmp_group_v3', 'services_snmp_group_v3_plain', 'services_snmp_group_v1_v2c'):
@@ -616,19 +609,6 @@ def resolve(state, r):
                       lambda u: u.username == v['username'] and u.group_reference == v['group']
                       and (str(u.remote_ip) if u.remote_ip is not None else None) == v.get('remote_ip')
                       and (v.get('version') is None or u.version == v['version'].removeprefix('v')), None, line)
-    elif rule in ('services_snmp_community_view_acl', 'services_snmp_community_view_acl_simple'):
-        community = s.SNMPCommunity(identifier_redacted=True, access=v['access'].lower(), view=v['view'], access_list=v.get('acl'))
-        collection(system.snmp, 'communities').append(community)
-        state.bind(f'system/snmp/communities/{len((system.snmp.communities or [])) - 1}', line)
-    elif rule in ('services_snmp_community_view', 'services_snmp_community_view_simple'):
-        community = s.SNMPCommunity(identifier_redacted=True, access=v['access'].lower(), view=v['view'], access_list=v.get('acl'))
-        collection(system.snmp, 'communities').append(community)
-        state.bind(f'system/snmp/communities/{len((system.snmp.communities or [])) - 1}', line)
-    elif rule in ('services_snmp_community_acl', 'services_snmp_community_acl6', 'services_snmp_community_no_acl'):
-        access = v['access'].lower() if 'access' in v else ('ro' if rule.endswith('no_acl') else 'ro')
-        community = s.SNMPCommunity(identifier_redacted=True, access=access, access_list=v.get('acl'))
-        collection(system.snmp, 'communities').append(community)
-        state.bind(f'system/snmp/communities/{len((system.snmp.communities or [])) - 1}', line)
     elif rule in ('services_snmp_group_v3', 'services_snmp_group_v3_plain', 'services_snmp_group_v1_v2c'):
         group = s.SNMPGroup(name=v['name'])
         if 'params' in v:
@@ -1053,28 +1033,39 @@ def snmp_v3_host(state, record):
 
 def snmp_community(state, record):
     """Reconcile identities retained only as per-operation redaction ordinals."""
-    v=record['values'];identity=record.get('identity_ref')
-    if not identity:return  # Imported captures without private identity cannot assert replacement.
-    owner=state.c.system.snmp;path='system/snmp/communities'
+    values = record['values']
+    identity = record.get('identity_ref')
+    if not identity or record['context_lines']:
+        return
+    line = record['source_line']
+    owner = state.c.system.snmp
+    path = 'system/snmp/communities'
     # Store positions, not model object references: the engine can roll back
     # an unrelated malformed capture by replacing its model with a deep copy.
-    identities=dict(getattr(state,'_community_positions',{}))
-    previous=identities.pop(identity,None)
-    entries=[entry for i,entry in enumerate(owned_entries(state,owner,'communities',path)) if i!=previous]
-    publish_entries(state,owner,'communities',path,entries)
-    if previous is not None:identities={key:position-(position>previous) for key,position in identities.items()}
-    if not v.get('removed'):
-        access=v.get('access','').lower()
-        if access not in ('ro','rw'):return
-        ipv6 = 'acl6' in record['rule']
-        obj=s.SNMPCommunity(identifier_redacted=True,access=access,access_list=None if ipv6 else v.get('acl'),
-                             access_list_v6=v.get('acl') if ipv6 else None,view=v.get('view'),
-                             acl_restriction='present' if v.get('acl') else 'absent')
-        collection(owner,'communities').append(obj)
-        identities[identity]=len(owner.communities)-1
-        state.bind(f'{path}/{len(owner.communities)-1}',record['source_line'])
-    else:identities.pop(identity,None)
-    state._community_positions=identities
+    positions = dict(getattr(state, '_community_positions', {}))
+    previous = positions.pop(identity, None)
+    if previous is not None:
+        entries = owned_entries(state, owner, 'communities', path)
+        entries.pop(previous)
+        publish_entries(state, owner, 'communities', path, entries)
+        positions = {key: position - (position > previous) for key, position in positions.items()}
+    if not values.get('supported'):
+        state.uncertain.add(line)
+    elif values.get('removed'):
+        state.consumed[line].update(values)
+    else:
+        ipv4 = values.get('access_list')
+        ipv6 = values.get('access_list_v6')
+        community = s.SNMPCommunity(
+            identifier_redacted=True, access=values['access'], access_list=ipv4,
+            access_list_v6=ipv6, view=values.get('view'),
+            acl_restriction='present' if ipv4 or ipv6 else 'absent',
+        )
+        items = collection(owner, 'communities')
+        positions[identity] = len(items)
+        items.append(community)
+        state.bind(f'{path}/{positions[identity]}', line)
+    state._community_positions = positions
 
 
 def ntp_association(state,record):

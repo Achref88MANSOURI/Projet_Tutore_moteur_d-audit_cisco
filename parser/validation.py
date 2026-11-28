@@ -100,7 +100,8 @@ def validate_record(record):
                 if not re.fullmatch('[0-9a-fA-F]+',compact) or len(compact)%2 or not 16<=len(compact)<=40:raise ValueError('IS-IS NET')
             if key=='protocol' and rule=='advanced_qos_match_protocol' and value not in ('dns','vofr','icmp','ftp','http','sip','rtp','tcp','udp'):state='unvalidated'
             if key=='prefix' and rule.startswith('prefix_'):ip_network(value,strict=False)
-            if key=='peer' and ':' in str(value):ip_address(value)
+            if key=='peer' and ':' in str(value) and rule not in ('crypto_isakmp_key', 'crypto_isakmp_key_remove'):
+                ip_address(value)  # IKEv1 selectors may also be IPv6 prefixes, validated by their decoder.
             if key=='key_id' and rule.startswith('auth_if_ospf_md5') and not 1 <= value <= 255:raise ValueError('OSPF key ID range')
             if key in OPAQUE_FIELDS:state='unvalidated'
             if key == 'versions' and rule in ('rip_if_send_version', 'rip_if_receive_version'):state='validated'

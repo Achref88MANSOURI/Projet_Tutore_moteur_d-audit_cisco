@@ -341,45 +341,45 @@ def line_acls(raw,same_acl=False,context=None):
     return S.NEEDS_REVIEW,proof or base,'Resolved VTY ACL relations are observed, but complete qualified VTY command coverage is not established'
 
 
-def snmp_acl(raw,existential=False,context=None):
-    base=['system','snmp','communities'];communities=section(raw,*base) or [];acls=section(raw,'security','acls') or []
+def snmp_acl(raw, context=None):
+    from ..resolvers.acl_references import matching_definitions, references
     from ..resolvers.effective_configuration import effective_context
-    effective=effective_context(context)
-    qualified=bool(effective and effective.qualifies(family='snmp_communities'))
+
+    base = ['system', 'snmp', 'communities']
+    communities = section(raw, *base) or []
+    effective = effective_context(context)
+    qualified = bool(effective and effective.qualifies(family='snmp_communities'))
     if not communities:
         if qualified:
-            return S.NOT_APPLICABLE,base,'No v1/v2c community exists in the qualified complete inventory; SNMPv3 group ACLs are a distinct scope'
-        return S.NEEDS_REVIEW,base,'No community is observed, but exhaustive v1/v2c community absence is not established'
-    if not existential:
-        for i,comm in enumerate(communities):
-            if dict.get(comm,'acl_restriction')=='absent':
-                return S.FAIL,base+[str(i),'acl_restriction'],'A complete recognized community declaration explicitly has no source ACL restriction; community value withheld'
-    resolved=[];unresolved=[];missing=[]
-    for i,comm in enumerate(communities):
-        matched=False
-        for field,family in (('access_list','ipv4'),('access_list_v6','ipv6')):
-            ref=dict.get(comm,field)
-            hits=[(j,a) for j,a in enumerate(acls) if dict.get(a,'name')==ref and dict.get(a,'family')==family]
-            if ref and len(hits)==1 and any(dict.get(e,'action') in ('permit','deny') for e in dict.get(hits[0][1],'entries') or []):
-                matched=True
-                resolved.extend([base+[str(i),field],['security','acls',str(hits[0][0]),'name'],['security','acls',str(hits[0][0]),'family']])
-        if not matched:
-            target=base+[str(i),'acl_restriction']
-            if dict.get(comm,'acl_restriction')=='absent':missing.append(target)
-            else:unresolved.append(target)
-    if existential and missing:
-        if resolved:
-            return S.NEEDS_REVIEW,missing[0],(
-                'A populated ACL is associated with only part of the community inventory; '
-                'the CIS audit title checks ACL creation while its rationale expects application to every community')
-        return S.NEEDS_REVIEW,missing[0],(
-            'No declared community is associated with a populated ACL; an unrelated ACL definition is not SNMP protection, '
-            'but the CIS audit title and universal rationale require normative arbitration')
+            return S.NOT_APPLICABLE, base, 'No v1/v2c community exists in the qualified complete inventory; SNMPv3 group ACLs are a distinct scope'
+        return S.NEEDS_REVIEW, base, 'No community is observed, but exhaustive v1/v2c community absence is not established'
+    for index, community in enumerate(communities):
+        if community.get('acl_restriction') == 'absent':
+            return S.FAIL, base + [str(index), 'acl_restriction'], (
+                'A recognized community declaration explicitly has no source ACL restriction; community value withheld')
+
+    acls = section(raw, 'security', 'acls') or []
+    resolved = []
+    unresolved = []
+    referenced = set()
+    for ref in references(raw):
+        if ref.path[:len(base)] != tuple(base):
+            continue
+        referenced.add(ref.path[len(base)])
+        hits = matching_definitions(acls, ref)
+        if len(hits) == 1 and any(entry.get('action') in ('permit', 'deny')
+                                  for entry in hits[0][1].get('entries') or []):
+            acl_path = ['security', 'acls', str(hits[0][0])]
+            resolved.extend([list(ref.path), acl_path + ['name'], acl_path + ['family']])
+        else:
+            unresolved.append(list(ref.path))
+    unresolved.extend(base + [str(index), 'acl_restriction'] for index in range(len(communities))
+                      if str(index) not in referenced)
     if unresolved:
-        return S.NEEDS_REVIEW,unresolved[0],'A community ACL reference or matching populated definition is unresolved'
-    if resolved and qualified:
-        return S.PASS,resolved,'Every declared community references a unique populated ACL of the matching address family'
-    return S.NEEDS_REVIEW,resolved or base,'Community-to-ACL relations resolve, but complete qualified community inventory is not established'
+        return S.NEEDS_REVIEW, unresolved, 'A community ACL reference or corresponding populated definition is unresolved'
+    if qualified and effective.qualifies(family='acl_definitions'):
+        return S.PASS, resolved, 'Every declared source ACL reference resolves to a unique populated definition of the matching address family'
+    return S.NEEDS_REVIEW, resolved or base, 'Community-to-ACL relations resolve, but complete qualified inventory is not established'
 
 
 def snmp_usage(raw, context):
@@ -433,13 +433,15 @@ def snmp_acl_definition(raw, context=None):
         if qualified:
             return S.PASS, proof, 'A populated ACL is identified for SNMP use; attachment of every community is evaluated separately'
         return S.NEEDS_REVIEW, proof, 'An SNMP ACL association is observed, but relevant configuration coverage is incomplete'
+    populated = [i for i, acl in enumerate(acls) if acl.get('entries') and acl['family'] in ('ipv4', 'ipv6')]
+    if qualified and not populated:
+        return S.FAIL, [base, *nonfunctional], 'No populated IP ACL definition is present in the qualified complete inventory for the observed SNMP configuration'
     if refs:
         return S.NEEDS_REVIEW, nonfunctional, 'The SNMP ACL references have no uniquely resolved populated definition'
     other = {}
     for ref in all_refs:
         for index, _ in matching_definitions(acls, ref):
             other.setdefault(index, []).append(ref)
-    populated = [i for i, acl in enumerate(acls) if acl.get('entries') and acl['family'] in ('ipv4', 'ipv6')]
     if populated:
         paths = [base + [str(i), 'name'] for i in populated]
         paths.extend(list(ref.path) for index in populated for ref in other.get(index, []))
@@ -450,8 +452,6 @@ def snmp_acl_definition(raw, context=None):
         if any(index not in other for index in populated):
             parts.append('at least one ACL has no observed reference')
         return S.NEEDS_REVIEW, paths, '. '.join(parts + ['SNMP use of an appropriate ACL remains unproven'])
-    if qualified:
-        return S.FAIL, base, 'No populated IP ACL definition is present in the qualified complete inventory for the observed SNMP configuration'
     return S.NEEDS_REVIEW, base, 'No suitable SNMP ACL is established and the relevant inventory is incomplete'
 
 

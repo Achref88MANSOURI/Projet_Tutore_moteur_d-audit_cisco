@@ -16,7 +16,7 @@ from .common.configured import Binding, leaves, select_configured, validate_targ
 from .common.line_intervals import LineIntervals
 from .common.validation import validate, validate_preserved_references
 from .domains import handler_for, DECLARATIONS
-from .domains import policies
+from .domains import policies, vpn
 from . import lifecycle
 
 
@@ -247,6 +247,7 @@ class NormalizationEngine:
         for line, record in sorted(self.pending.items()):
             domain = handler_for(record)
             self._apply(record, domain.resolve)
+        vpn.link_ikev1_peers(self)
         validate_targets(self.c, self.bindings)
         projection = {} if self.provenance is not None else None
         configured = select_configured(self, policies.blocked_objects(self), projection=projection)

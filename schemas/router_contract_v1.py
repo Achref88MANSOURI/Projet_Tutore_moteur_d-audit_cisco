@@ -237,6 +237,9 @@ class VPNTunnel(Contract):
     mode: StrictStr | None = None
     ipsec_profile_reference: Name | None = None
     crypto_proposal_references: list[Name] | None = None
+    transport_network_instance: Name | None = Field(default=None, exclude_if=lambda v: v is None)
+    ikev1_pre_shared_key_peer: IPvAnyAddress | None = Field(default=None, exclude_if=lambda v: v is None,
+        description='Static match to a unique global IKEv1 key selector at this tunnel destination.')
 
 
 class QoSAttachment(Contract):
@@ -1503,6 +1506,7 @@ class CryptoProposal(Contract):
 class IKEv1Policy(Contract):
     priority: Annotated[StrictInt, Field(ge=1, le=10000)]
     encryption: Name | None = None
+    encryption_key_bits: Literal[128, 192, 256] | None = Field(default=None, exclude_if=lambda v: v is None)
     hash_algorithm: Name | None = None
     authentication: Name | None = None
     dh_group: Annotated[StrictInt, Field(ge=1)] | None = None
@@ -1515,12 +1519,26 @@ class IPsecProfile(Contract):
     name: Name
     proposal_references: list[Name] | None = None
     ike_profile_reference: Name | None = None
+    pfs_enabled: StrictBool | None = Field(default=None, exclude_if=lambda v: v is None,
+        description='Whether this profile is explicitly configured to request PFS.')
+    pfs_dh_group: Annotated[StrictInt, Field(ge=1)] | None = Field(default=None, exclude_if=lambda v: v is None,
+        description='Explicit IPsec PFS group. An omitted group follows the platform default.')
+
+
+class IKEv1PreSharedKey(Contract):
+    peer_type: Literal['ipv4', 'ipv6', 'hostname']
+    peer: Name
+    peer_mask: IPv4Address | None = Field(default=None, exclude_if=lambda v: v is None)
+    credential_configured: Literal[True]
+    credential_format: Literal['0', '6'] | None = Field(default=None, exclude_if=lambda v: v is None)
+    no_xauth: Literal[True] | None = Field(default=None, exclude_if=lambda v: v is None)
 
 
 class Crypto(Contract):
     global_lifetime_seconds: Annotated[StrictInt, Field(ge=1)] | None = Field(default=None, exclude_if=lambda v: v is None)
     global_lifetime_kilobytes: Annotated[StrictInt, Field(ge=1)] | None = Field(default=None, exclude_if=lambda v: v is None)
     ikev1_policies: list[IKEv1Policy] | None = Field(default=None, exclude_if=lambda v: v is None)
+    ikev1_pre_shared_keys: list[IKEv1PreSharedKey] | None = Field(default=None, exclude_if=lambda v: v is None)
     proposals: list[CryptoProposal] | None = None
     ipsec_profiles: list[IPsecProfile] | None = None
 
