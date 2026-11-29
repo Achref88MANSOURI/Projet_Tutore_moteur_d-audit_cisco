@@ -1,13 +1,13 @@
 """Safe conclusions from active normalizer owners, never raw community values."""
 
 
-def community_facts(engine, categories):
+def community_facts(engine, categories, *, terminal_inventory=False):
     active={b.record for b in engine.bindings if b.path.startswith('/system/snmp/communities/')}
     disabled=max((line for line,r in engine.records.items() if r['rule']=='services_snmp_server_disable'
                   and not r['context_lines'] and engine.validation[line]['valid']),default=0)
     facts={}
     from .coverage import summary
-    facts['coverage']=summary(engine)
+    facts['coverage']=summary(engine, terminal_inventory=terminal_inventory)
     for suffix,category in [('152','FORBIDDEN_152'),('153','FORBIDDEN_153')]:
         matching={line for line,value in categories.items() if value==category}
         witnesses=[line for line in matching & active if line>disabled]

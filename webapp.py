@@ -57,7 +57,7 @@ def _validate_legacy_profile_parameters(profile_level: int, include_lower: bool)
 
 
 def analyze(configuration: str, *, os_family='ios', profile_level=2, include_lower=True,
-            input_completeness='unknown') -> dict:
+            input_completeness='unknown', audit_mode='configuration_only', show_outputs=(), security_context=None) -> dict:
     """One isolated producer verifies seals before emitting public evidence.
 
     The pipe carries a trusted worker's public response, never an imported
@@ -70,7 +70,8 @@ def analyze(configuration: str, *, os_family='ios', profile_level=2, include_low
         input=json.dumps(dict(configuration=configuration, os_family=os_family,
                               profile_level=CUMULATIVE_PROFILE_LEVEL,
                               include_lower=CUMULATIVE_INCLUDE_LOWER,
-                              input_completeness=input_completeness), ensure_ascii=False).encode('utf-8'),
+                              input_completeness=input_completeness, audit_mode=audit_mode,
+                              show_outputs=show_outputs, security_context=security_context), ensure_ascii=False).encode('utf-8'),
         cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=TIMEOUT_SECONDS,
     )
     if process.returncode == OUTPUT_LIMIT_EXIT or len(process.stdout) > MAX_ANALYSIS_RESPONSE_BYTES:
@@ -78,7 +79,7 @@ def analyze(configuration: str, *, os_family='ios', profile_level=2, include_low
     if process.returncode != 0:
         raise RuntimeError('Analysis worker failed')
     response = AnalysisResponse.model_validate_json(process.stdout)
-    validate_public_response(response)
+    validate_public_response(response, audit_mode=audit_mode)
     return _analysis_payload(response)
 
 
@@ -137,6 +138,8 @@ def get_catalog_metadata() -> dict:
     from audit.catalog.loader import CISIOS15Catalog
     from audit.cis import _build_evaluator_registry
     from audit.catalog.execution_scope import automatic_controls, exclusions
+    from show_parsers.registry import REGISTRY
+    from schemas.operational_evidence_v1 import MAX_CAPTURES, MAX_CAPTURE_BYTES, MAX_TOTAL_BYTES
 
     catalog = CISIOS15Catalog()
     controls = catalog.controls_for_profile(2)
@@ -179,6 +182,12 @@ def get_catalog_metadata() -> dict:
             "eligible_controls": len(eligible),
         },
         "total_controls": len(controls),
+        "operational_input": {
+            "supported_commands": [command for command, adapter in REGISTRY.items() if adapter is not None],
+            "max_captures": MAX_CAPTURES,
+            "max_capture_bytes": MAX_CAPTURE_BYTES,
+            "max_total_bytes": MAX_TOTAL_BYTES,
+        },
         "families": families,
         "catalog_metadata": catalog.metadata,
         "controls": [{**{key: item.get(key) for key in (
@@ -330,7 +339,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(408, {'error': 'Lecture de la requête expirée.'})
             return
         except AnalysisInputTooLarge:
-            self.send_json(413, {'error': 'La configuration dépasse 2 Mio.'})
+            self.send_json(413, {'error': 'Les données dépassent la limite autorisée.'})
             return
         except (UnicodeError, AnalysisInputError):
             self.send_json(400, {'error': 'Paramètres d’analyse invalides.'})
@@ -353,9 +362,7 @@ class Handler(BaseHTTPRequestHandler):
             acquired.append(lock)
         started = time.perf_counter()
         try:
-            response = analyze(request.configuration, os_family=request.os_family,
-                               profile_level=request.profile_level, include_lower=request.include_lower,
-                               input_completeness=request.input_completeness)
+            response = analyze(**request.model_dump(mode='json'))
             response['duration_ms'] = round((time.perf_counter() - started) * 1000)
             self.send_json(200, response, escape_html=True)
         except subprocess.TimeoutExpired:

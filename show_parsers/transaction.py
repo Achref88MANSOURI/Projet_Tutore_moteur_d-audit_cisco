@@ -1,0 +1,56 @@
+"""Private operation-bound projection, constructed exclusively from raw inputs."""
+from dataclasses import dataclass, field
+import hmac
+import secrets
+
+from audit.configuration_facts import ConfigurationEvidence
+from schemas.operational_evidence_v1 import OperationalEvidenceV1, OperationalPointer, SecurityContext
+from .inputs import SupplementInput
+from .needs import evidence_needs
+from .preflight import normalize_captures
+
+
+@dataclass(frozen=True, repr=False)
+class OperationalTransaction:
+    _configuration: ConfigurationEvidence
+    _observations: OperationalEvidenceV1
+    _key: bytes = field(repr=False)
+    _mac: bytes = field(repr=False)
+
+    @classmethod
+    def from_raw(cls, document, configuration, request: SupplementInput, report=None, reason_codes=None):
+        if not isinstance(configuration, ConfigurationEvidence) or not configuration.valid_for(
+                document, operation_id=configuration.operation_id):
+            raise ValueError('Invalid configuration transaction')
+        request.check_size()
+        context = request.security_context or SecurityContext()
+        hostname = document.get('system', {}).get('identity', {}).get('hostname')
+        bundle = OperationalEvidenceV1(
+            operation_id=configuration.operation_id, security_context=context,
+            captures=normalize_captures(request.show_outputs, hostname),
+            needs=evidence_needs(report, context, reason_codes) if report is not None else ())
+        key = secrets.token_bytes(32)
+        return cls(configuration, bundle, key, hmac.digest(key, bundle.model_dump_json().encode(), 'sha256'))
+
+    def project(self, document, operation_id):
+        if (self._observations.operation_id != operation_id
+                or not self._configuration.valid_for(document, operation_id=operation_id)
+                or not hmac.compare_digest(self._mac, hmac.digest(
+                    self._key, self._observations.model_dump_json().encode(), 'sha256'))):
+            raise ValueError('Invalid operational transaction')
+        return self._observations
+
+    def validates_pointer(self, document, operation_id, pointer: OperationalPointer):
+        bundle = self.project(document, operation_id)
+        if pointer.operation_id != operation_id:
+            return False
+        for capture in bundle.captures:
+            if capture.capture_id != pointer.capture_id:
+                continue
+            index = int(pointer.json_pointer.split('/')[3])
+            if index < len(capture.result.fields) and not capture.diagnostics:
+                fact = capture.result.fields[index]
+                return (fact.coverage in ('OBSERVED', 'EXPLICIT_ABSENCE')
+                        and type(fact.value) is type(pointer.observed_value)
+                        and fact.value == pointer.observed_value)
+        return False

@@ -201,6 +201,14 @@ interface GigabitEthernet0/0
 </div>
 </section>
 
+<section class="panel" id="supplement-panel" aria-labelledby="supplement-title" style="margin-bottom:20px" hidden>
+<div class="panel-head"><h2 id="supplement-title">Compléter l’audit</h2><button class="secondary" id="reaudit" type="button">Relancer l’audit enrichi</button></div>
+<div style="padding:16px 18px">
+<p class="proof-note">Importez une sortie TXT par commande. Déclarez sa complétude : une sortie partielle ou inconnue ne prouve pas un inventaire complet. Les captures restent en mémoire jusqu’au changement de configuration.</p>
+<p id="supplement-status" class="proof-note" role="status"></p>
+<div id="supplement-list" class="evidence-grid"></div>
+</div></section>
+
 <!-- Section 4: Exports -->
 <section class="panel" aria-labelledby="export-title" style="margin-bottom:20px" hidden>
 <div class="panel-head"><h2 id="export-title">Exports</h2></div>
@@ -223,6 +231,8 @@ let normalized = null, report = null, auditExport = null, diagnostics = [], mani
 let busy = false, view = 'code', version = 0, fileRead = 0, auditRun = 0;
 let provenance = null, activeController = null, reading = false, originalFileText = null;
 let metadataPromise = null, expandedCheckId = null, originalFileName = null;
+let operationalEvidence = null;
+const showCaptures = new Map(), pendingShowReads = new Map();
 const maxBytes = 2 * 1024 * 1024;
 
 // Example configuration
@@ -287,6 +297,8 @@ function resetNormalized() {
 
 function changed() {
   version++; auditRun++; activeController?.abort(); activeController = null;
+  showCaptures.clear(); pendingShowReads.clear(); operationalEvidence = null;
+  $('supplement-list').replaceChildren(); $('supplement-panel').hidden = true;
   resetNormalized(); setBusy(false); message(''); updateNormalizeButton();
   const lines = source.value ? source.value.split('\n').length : 0;
   $('lines').textContent = lines + (lines > 1 ? ' lignes' : ' ligne');
@@ -336,6 +348,7 @@ function setBusy(value) {
   $('normalize').textContent = value ? 'Analyse en cours…' : 'Analyser la configuration →';
   $('normalize').setAttribute('aria-busy', String(value));
   updateNormalizeButton();
+  updateSupplementButtons();
 }
 
 function span(text, className = '') { const el = document.createElement('span'); el.className = className; el.textContent = text; return el; }
@@ -395,8 +408,91 @@ for (const name of ['code','tree']) $(name + '-tab').addEventListener('keydown',
   }
 });
 
+function updateSupplementButtons() {
+  $('reaudit').disabled = busy || reading || pendingShowReads.size > 0 || !report;
+  $('supplement-list').querySelectorAll('input, select, button').forEach(el => { el.disabled = busy; });
+}
+
+function renderSupplement() {
+  $('supplement-panel').hidden = !operationalEvidence;
+  const list = $('supplement-list'); list.replaceChildren();
+  if (!operationalEvidence) return;
+  const capabilities = catalogMeta?.operational_input;
+  const supported = new Set(capabilities?.supported_commands || []);
+  const requests = new Map();
+  for (const need of operationalEvidence.needs) {
+    const command = need.target ? [need.target.command, ...need.target.arguments].join(' ') : null;
+    const key = command || need.reason_code;
+    if (!requests.has(key)) requests.set(key, {command, target:need.target, controls:new Set(), reason:need.reason_code});
+    need.controls.forEach(cid => requests.get(key).controls.add(cid));
+  }
+  // Keep imports visible when their needs disappear, so they can be replaced or removed.
+  for (const [command, capture] of showCaptures) {
+    if (!requests.has(command)) requests.set(command, {command, target:capture.target, controls:new Set(), reason:'CAPTURE_REQUIRED'});
+  }
+  $('supplement-status').textContent = `${showCaptures.size} capture(s) conservée(s). Les résultats et exports correspondent à la dernière analyse réussie.`;
+  const reasons = {CONTEXT_REQUIRED:'Contexte complémentaire requis', MANUAL_CONTROL:'Contrôle manuel requis',
+    NORMATIVE_AMBIGUITY:'Ambiguïté normative', INTERNAL_ERROR:'Vérification requise'};
+  for (const item of requests.values()) {
+    const card = document.createElement('div'); card.className = 'evidence-card';
+    const title = document.createElement('h4'); title.textContent = item.command || reasons[item.reason] || item.reason; card.append(title);
+    if (item.controls.size) card.append(span('Contrôles CIS : ' + [...item.controls].join(', '), 'proof-note'));
+    if (!item.command) { list.append(card); continue; }
+    const saved = showCaptures.get(item.command);
+    const observed = operationalEvidence.captures.find(c => [c.target.command, ...c.target.arguments].join(' ') === item.command);
+    const state = document.createElement('p'); state.className = 'proof-note';
+    state.textContent = saved ? 'Fichier chargé en mémoire.' : 'Aucune capture importée.';
+    if (observed) state.textContent += ` Dernière analyse : ${observed.result.status} · complétude qualifiée : ${observed.qualified_completeness}${observed.diagnostics.length ? ' · ' + observed.diagnostics.join(', ') : ''}.`;
+    card.append(state);
+    if (supported.has(item.target.command)) {
+      const label = document.createElement('label'); label.className = 'proof-note'; label.textContent = 'Complétude déclarée ';
+      const completeness = document.createElement('select'); completeness.setAttribute('aria-label', 'Complétude ' + item.command);
+      for (const [value, text] of [['unknown','Inconnue'],['partial','Partielle'],['complete','Complète']]) completeness.append(new Option(text, value));
+      completeness.value = saved?.declared_completeness || 'unknown';
+      completeness.onchange = () => { const c = showCaptures.get(item.command); if (c) c.declared_completeness = completeness.value; };
+      label.append(completeness); card.append(label);
+      const input = document.createElement('input'); input.type = 'file'; input.accept = '.txt,text/plain';
+      input.setAttribute('aria-label', 'Importer ' + item.command); input.style.cssText = 'display:block;width:100%;margin-top:10px';
+      input.onchange = () => importShowFile(item.command, item.target, input.files[0], completeness.value);
+      card.append(input);
+      if (saved) {
+        const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'secondary'; remove.textContent = 'Retirer la capture';
+        remove.onclick = () => { pendingShowReads.delete(item.command); showCaptures.delete(item.command); renderSupplement(); };
+        card.append(remove);
+      }
+    } else card.append(span(capabilities ? 'Parser indisponible : import non proposé.' : 'Disponibilité des parsers inconnue. Relancez l’analyse.', 'proof-note'));
+    list.append(card);
+  }
+  updateSupplementButtons();
+}
+
+async function importShowFile(command, target, file, completeness) {
+  if (!file || busy) return;
+  const limits = catalogMeta?.operational_input, currentVersion = version, ticket = Symbol();
+  pendingShowReads.set(command, ticket); updateSupplementButtons();
+  try {
+    if (!limits || file.size > limits.max_capture_bytes) throw new UserMessage('La capture dépasse la limite autorisée.');
+    const output = new TextDecoder('utf-8', {fatal:true}).decode(await file.arrayBuffer());
+    if (currentVersion !== version || pendingShowReads.get(command) !== ticket) return;
+    const candidates = new Map(showCaptures); candidates.set(command, {command, target, output, declared_completeness:completeness});
+    const bytes = [...candidates.values()].map(c => new TextEncoder().encode(c.output).length);
+    if (candidates.size > limits.max_captures || bytes.some(n => n > limits.max_capture_bytes) || bytes.reduce((a,b) => a+b, 0) > limits.max_total_bytes)
+      throw new UserMessage('Limite de nombre ou de taille cumulée des captures dépassée.');
+    showCaptures.set(command, candidates.get(command));
+    message('Capture chargée. Relancez l’audit enrichi pour actualiser les résultats.');
+  } catch (error) {
+    if (currentVersion === version && pendingShowReads.get(command) === ticket)
+      message(error instanceof UserMessage ? error.message : 'Import impossible : utilisez un fichier TXT UTF-8.', 'error');
+  } finally {
+    if (currentVersion === version && pendingShowReads.get(command) === ticket) {
+      pendingShowReads.delete(command); renderSupplement();
+    }
+  }
+}
+$('reaudit').addEventListener('click', () => runNormalize());
+
 async function runNormalize() {
-  if (busy || reading || !source.value.trim()) return;
+  if (busy || reading || pendingShowReads.size || !source.value.trim()) return;
   fileRead++;
   const configuration = originalFileText ?? source.value;
   if (new TextEncoder().encode(configuration).length > maxBytes) { resetNormalized(); message('La configuration dépasse 2 Mio.', 'error'); return; }
@@ -405,19 +501,23 @@ async function runNormalize() {
   const controller = new AbortController(); activeController = controller;
   let expired = false;
   const timeout = setTimeout(() => { expired = true; controller.abort(); }, 135000);
-  resetNormalized(); message(''); setBusy(true);
+  const hadResult = report !== null;
+  message(''); setBusy(true);
   $('norm-empty-title').textContent = 'Normalisation en cours…';
   $('norm-empty-desc').textContent = 'Lecture des commandes et construction du modèle JSON.';
   $('norm-status').textContent = 'Traitement en cours…';
   try {
-    const [payload] = await Promise.all([fetchJson('/api/analyze', {method:'POST', signal:controller.signal, headers:{'Content-Type':'application/json'}, body:JSON.stringify({configuration, os_family:family, profile_level:2, include_lower:true, input_completeness:inputCompleteness})}), loadManifestAndCatalog()]);
+    const show_outputs = [...showCaptures.values()].map(({command, output, declared_completeness}) => ({command, output, declared_completeness}));
+    const [payload] = await Promise.all([fetchJson('/api/analyze', {method:'POST', signal:controller.signal, headers:{'Content-Type':'application/json'}, body:JSON.stringify({configuration, os_family:family, profile_level:2, include_lower:true, input_completeness:inputCompleteness, audit_mode:'enriched', show_outputs})}), loadManifestAndCatalog()]);
     if (currentVersion !== version || run !== auditRun) return;
     if (!payload.normalized || !Array.isArray(payload.audit?.findings) || !payload.audit.counts) throw new UserMessage('Réponse d’analyse invalide. Relancez l’analyse.');
-    normalized = payload.normalized; report = payload.audit;
-    auditExport = acceptAuditExport(payload.audit_export, report);
-    if (!auditExport) throw new UserMessage('Export JSON d\u2019audit invalide. Relancez l\u2019analyse.');
-    diagnostics = acceptDiagnostics(payload.diagnostics);
-    if (!diagnostics) throw new UserMessage('Diagnostics de cohérence invalides. Relancez l\u2019analyse.');
+    const nextExport = acceptAuditExport(payload.audit_export, payload.audit);
+    if (!nextExport) throw new UserMessage('Export JSON d\u2019audit invalide. Relancez l\u2019analyse.');
+    const nextDiagnostics = acceptDiagnostics(payload.diagnostics);
+    if (!nextDiagnostics) throw new UserMessage('Diagnostics de cohérence invalides. Relancez l\u2019analyse.');
+    if (!Array.isArray(payload.operational_evidence?.needs) || !Array.isArray(payload.operational_evidence?.captures)) throw new UserMessage('Besoins complémentaires indisponibles. Relancez l’analyse.');
+    normalized = payload.normalized; report = payload.audit; auditExport = nextExport; diagnostics = nextDiagnostics;
+    operationalEvidence = payload.operational_evidence;
     provenance = acceptProvenance(payload.provenance);
     renderCode(JSON.stringify(normalized, null, 2) + '\n');
     $('tree').replaceChildren(treeNode('configuration', normalized));
@@ -435,10 +535,11 @@ async function runNormalize() {
     document.querySelector('[aria-labelledby="export-title"]').hidden = false;
     document.querySelector('[aria-labelledby="norm-title"]').hidden = false;
     $('analysis-summary').hidden = false;
-    renderFindings(); renderKPIs(); renderDiagnostics();
+    renderFindings(); renderKPIs(); renderDiagnostics(); renderSupplement();
   } catch (error) {
     if (currentVersion !== version || run !== auditRun) return;
-    resetNormalized(); $('norm-status').textContent = 'Échec de la normalisation';
+    if (!hadResult) resetNormalized();
+    $('norm-status').textContent = hadResult ? 'Échec du réaudit · dernier résultat conservé' : 'Échec de la normalisation';
     message(expired ? 'Analyse expirée. Réessayez dans quelques instants.' : error.name === 'AbortError' ? 'Analyse annulée.' : error instanceof UserMessage ? error.message : 'Affichage impossible. Relancez l’analyse.', 'error');
   } finally { clearTimeout(timeout); if (run === auditRun) { activeController = null; setBusy(false); } }
 }

@@ -1,0 +1,107 @@
+// Focused UI harness: real page script and HTTP worker; minimal DOM, no browser dependency.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+
+class Element {
+  constructor(tag = 'div') { this.tagName = tag; this.children = []; this.value = ''; this.textContent = ''; this.style = {}; this.hidden = false; this.classList = {add(){}, remove(){}}; this.handlers = {}; }
+  append(...nodes) { this.children.push(...nodes); }
+  replaceChildren(...nodes) { this.children = nodes; }
+  setAttribute(name, value) { this[name] = value; }
+  addEventListener(name, handler) { this.handlers[name] = handler; }
+  querySelectorAll(selector) { return this.children.flatMap(c => c instanceof Element ? [...(selector.split(', ').includes(c.tagName) ? [c] : []), ...c.querySelectorAll(selector)] : []); }
+  click() { return this.onclick?.() || this.handlers.click?.({}); }
+  remove() {}
+}
+const elements = new Map();
+const get = id => { if (!elements.has(id)) elements.set(id, new Element()); return elements.get(id); };
+get('family').value = 'ios';
+const document = {
+  getElementById:get, createElement:tag => new Element(tag), body:new Element(),
+  querySelector:selector => get(selector), querySelectorAll:() => [], addEventListener(){},
+};
+let failNext = false;
+const requests = [];
+const context = vm.createContext({
+  document, window:{addEventListener(){}}, navigator:{}, console, TextEncoder, TextDecoder,
+  AbortController, Blob, URL, setTimeout, clearTimeout,
+  Option:function(text, value) { const el = new Element('option'); el.textContent = text; el.value = value; return el; },
+  fetch:async (path, options) => {
+    if (path === '/api/analyze') {
+      requests.push(JSON.parse(options.body));
+      if (failNext) { failNext = false; return {ok:false, status:500}; }
+    }
+    return fetch(process.env.UI_TEST_URL + path, options);
+  },
+});
+const html = fs.readFileSync('web/index.html', 'utf8');
+vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1], context, {filename:'web/index.html'});
+// Historical display helpers are outside this focused DOM harness.
+vm.runInContext(`renderFindings = () => {}; renderKPIs = () => {}; renderCode = () => {};
+  treeNode = () => document.createElement('div');`, context);
+const evaluate = code => vm.runInContext(code, context);
+const file = text => ({name:'synthetic.txt', size:Buffer.byteLength(text), arrayBuffer:async () => new TextEncoder().encode(text).buffer});
+context.configFile = file('version 15.4\nhostname R1\naaa new-model\naaa authentication login M local\nend\n');
+const status = () => evaluate(`report.findings.find(f => f.check_id === 'CIS-1.2.8').status`);
+async function importCapture(command, text, completeness = 'complete') {
+  context.captureFile = file(text);
+  context.command = command;
+  context.completeness = completeness;
+  await evaluate(`importShowFile(command, {command:'show line', arguments:command === 'show line' ? [] : ['1']}, captureFile, completeness)`);
+}
+
+(async () => {
+  await evaluate('loadFile(configFile)');
+  await evaluate('runNormalize()');
+  assert.equal(evaluate('report.findings.length'), 88);
+  assert.equal(requests[0].audit_mode, 'enriched');
+  assert.equal(requests[0].show_outputs.length, 0);
+  assert.equal(requests[0].input_completeness, 'complete');
+  assert.equal(get('supplement-panel').hidden, false);
+  const inputs = () => get('supplement-list').querySelectorAll('input');
+  assert(inputs().some(el => el['aria-label'] === 'Importer show line'));
+  assert(!inputs().some(el => el['aria-label'].includes('show snmp')));
+  assert.equal(get('supplement-list').querySelectorAll('select')[0].value, 'unknown');
+  const inventory = 'R1#show line\nTty Typ Tx/Rx A Modem Roty AccO AccI Uses\n0 CTY - - - - - 0\n1 TTY - - - - - 0\n2 VTY - - - - - 0\nR1#';
+  await importCapture('show line', inventory, 'unknown');
+  await evaluate('runNormalize()');
+  assert.equal(requests.at(-1).show_outputs[0].declared_completeness, 'unknown');
+  assert.notEqual(status(), 'PASS');
+  await importCapture('show line', inventory);
+  await evaluate('runNormalize()');
+  assert(inputs().some(el => el['aria-label'] === 'Importer show line 1'));
+  const detail = timeout => `R1#show line 1\nLine 1, Location: "", Type: ""\nTimeouts: Idle Session   Idle EXEC   Modem Answer\n          never  ${timeout}  none\nR1#`;
+  await importCapture('show line 1', detail('00:10:00'));
+  await evaluate('runNormalize()');
+  assert.equal(requests.at(-1).show_outputs.length, 2);
+  assert.equal(status(), 'PASS');
+  assert.equal(evaluate(`auditExport.findings.find(f => f.check_id === 'CIS-1.2.8').status`), 'PASS');
+  assert.equal(inputs().length, 2); // Fulfilled captures remain replaceable.
+  const before = evaluate('JSON.stringify(auditExport)');
+  failNext = true;
+  await evaluate('runNormalize()');
+  assert.equal(evaluate('JSON.stringify(auditExport)'), before);
+  assert.equal(get('export-report').disabled, false);
+  assert.equal(evaluate('showCaptures.size'), 2);
+  assert(get('norm-status').textContent.includes('dernier résultat conservé'));
+  // Failed replacement must retain the previous capture, without exposing file contents.
+  context.captureFile = {size:999999, arrayBuffer:async () => { throw Error('must not read'); }};
+  await evaluate(`importShowFile('show line', {command:'show line', arguments:[]}, captureFile, 'complete')`);
+  assert.equal(evaluate(`showCaptures.get('show line').output`), inventory);
+  await importCapture('show line 1', detail('00:10:01'));
+  await evaluate('runNormalize()');
+  assert.equal(status(), 'FAIL');
+  assert.equal(evaluate('report.findings.length'), 88);
+  // Exercise the existing export handlers using updated results.
+  evaluate(`downloadJSON = (data) => { globalThis.exportedJSON = JSON.stringify(data); };
+    downloadCSV = (headers, rows) => { globalThis.exportedCSV = rows.join('\\n'); };`);
+  get('export-report').onclick(); get('export-findings').onclick();
+  assert(evaluate('exportedJSON').includes('CIS-1.2.8'));
+  assert(evaluate('exportedCSV').split('\n').some(row => row.includes('"1.2.8"') && row.includes('"FAIL"')));
+  assert(evaluate('generateHTMLReport()').includes('FAIL'));
+  assert(!evaluate('exportedJSON').includes('R1#show line'));
+  await evaluate('loadFile(configFile)');
+  assert.equal(evaluate('showCaptures.size'), 0);
+  assert.equal(get('supplement-panel').hidden, true);
+  console.log('UI flow OK: initial, unknown completeness, dynamic detail, retained captures, PASS/FAIL, HTTP failure, size rejection, exports, reset (88 controls).');
+})().catch(error => { console.error(error); process.exitCode = 1; });

@@ -18,6 +18,7 @@ from .catalog.loader import CISIOS15Catalog
 from .catalog.execution_scope import automatic_controls, exclusions
 from .rules import management, logging, aaa_central, cis_scope, cis_relations, cis_level2_remaining
 from . import configuration_facts
+from .rules.terminal_lines import TerminalAssessment, evaluate_tty
 from .resolvers.effective_configuration import (
     EffectiveConfiguration, configuration_evidence as _configuration_evidence,
     effective_context as _effective_context,
@@ -28,6 +29,10 @@ from .resolvers.effective_configuration import (
 Evaluator = Callable[[dict, dict, dict | None], tuple[AuditStatus, list[str], str]]
 # Returns (status, evidence_parts, detail)
 # evaluator(raw_document, control_metadata, configuration_fact_context)
+
+
+class _NormativeAmbiguity(str):
+    """Evaluator explanation whose cause can also be reported structurally."""
 
 
 class _UnknownFact(Exception):
@@ -65,6 +70,8 @@ def _guard_unknown(evaluator):
     control_id = evaluator.__name__.removeprefix('_eval_').replace('_', '.')
     @wraps(evaluator)
     def evaluate(raw, control, evidence):
+        if control_id in ('1.1.5', '1.2.8') and getattr(evidence, 'tty', None) is not None:
+            return evaluate_tty(raw, control_id, evidence)
         decisive = cis_scope.before(control_id, raw, evidence)
         if decisive is not None:
             return decisive
@@ -251,6 +258,9 @@ def audit_cis_normalized(
     evidence_operation_id: str | None = None,
     input_completeness: str = 'unknown',
     platform_family: str = 'unknown',
+    _reason_codes: dict[str, str] | None = None,
+    _operational_transaction=None,
+    _tty_detail_requests=None,
 ) -> AuditReport:
     """Evaluate CIS Cisco IOS 15 benchmark controls against a normalized document.
 
@@ -299,7 +309,7 @@ def audit_cis_normalized(
     effective_configuration = EffectiveConfiguration.build(
         raw, input_completeness=input_completeness,
         platform_family=platform_family, evidence=evidence,
-        operation_id=evidence_operation_id)
+        operation_id=evidence_operation_id, operational_transaction=_operational_transaction)
 
     # R3 predicates perform their own multi-object three-valued aggregation.
     # The historical first-missing-fact barrier must not mask a later violation.
@@ -362,11 +372,22 @@ def audit_cis_normalized(
             continue
 
         # Private configuration facts stay separate from the business document.
+        operational_sources = ()
         try:
-            status, evidence_parts, detail = evaluator(
+            evaluation = evaluator(
                 raw, control, routing_context if control_id in cis_routing.EVALUATORS else effective_configuration)
+            if isinstance(evaluation, TerminalAssessment):
+                operational_sources = evaluation.sources
+                if _tty_detail_requests is not None:
+                    _tty_detail_requests.update(evaluation.missing)
+                evaluation = evaluation.result
+            status, evidence_parts, detail = evaluation
+            if _reason_codes is not None and isinstance(detail, _NormativeAmbiguity):
+                _reason_codes[control_id] = 'NORMATIVE_AMBIGUITY'
         except Exception as e:
             # Log error internally but don't expose raw exception in findings
+            if _reason_codes is not None:
+                _reason_codes[control_id] = 'INTERNAL_ERROR'
             detail = "Evaluator error - internal error during evaluation"
             status = AuditStatus.NEEDS_REVIEW
             evidence_parts = []
@@ -405,6 +426,7 @@ def audit_cis_normalized(
             severity="high",
             reason=reason,
             evidence=evidence_list,
+            operational_sources=operational_sources,
             recommendation="Review CIS benchmark for remediation steps.",
             references=[Reference.model_validate(r) for r in references],
             applicability=(cis_routing.applicability(raw, routing_context.graph, control_id)
@@ -1180,9 +1202,9 @@ def _eval_2_1_1_1_4(raw: dict, control: dict, evidence: dict | None) -> tuple[Au
     if timeout is not None and 0 < timeout <= 60:
         return AuditStatus.PASS, parts, "Explicit SSH timeout is at or below the 60-second remediation example"
     if timeout is not None and 60 < timeout <= 120:
-        return AuditStatus.NEEDS_REVIEW, parts, "The benchmark gives 60 seconds as a remediation example and 120 seconds as a maximum; it does not specify a compliance threshold for this interval"
+        return AuditStatus.NEEDS_REVIEW, parts, _NormativeAmbiguity("The benchmark gives 60 seconds as a remediation example and 120 seconds as a maximum; it does not specify a compliance threshold for this interval")
     if timeout == 0:
-        return AuditStatus.NEEDS_REVIEW, parts, "Explicit SSH timeout 0 is in the documented CLI domain; its compliance and operational meaning are not established by the available benchmark text"
+        return AuditStatus.NEEDS_REVIEW, parts, _NormativeAmbiguity("Explicit SSH timeout 0 is in the documented CLI domain; its compliance and operational meaning are not established by the available benchmark text")
     if timeout is None:
         effective = _effective_context(evidence)
         if effective is not None and 'ssh_timeout' in effective.incomplete_families:

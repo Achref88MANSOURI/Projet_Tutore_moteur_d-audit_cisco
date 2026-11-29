@@ -47,6 +47,11 @@ def applicability(control_id, raw, context, status):
     """
     if status == S.NOT_APPLICABLE:
         return 'NOT_APPLICABLE'
+    if control_id in ('1.1.5', '1.2.8') and getattr(context, 'tty', None) is not None:
+        if context.tty.conflict:
+            return 'APPLICABILITY_UNKNOWN'
+        if context.tty.terminals:
+            return 'APPLICABLE'
     if control_id in LINE_TARGETS:
         return ('APPLICABLE' if target_lines(raw, LINE_TARGETS[control_id])
                 else 'APPLICABILITY_UNKNOWN')

@@ -180,16 +180,16 @@ def authentication_lists(raw,service,context=None):
     return S.NEEDS_REVIEW,base,'No usable declared authentication list is established; absence is not exhaustive'
 
 
-def authentication_lines(raw,kind,context=None):
+def authentication_lines(raw,kind,context=None, *, selected=None):
     from .cis_scope import line_gap, target_lines
-    lines=target_lines(raw,kind)
+    lines=target_lines(raw,kind) if selected is None else selected
     base=['system','management','lines']
     if not lines:return S.NEEDS_REVIEW,base,'Target management-line inventory is unknown'
     aaa=AAA.model_validate(section(raw,'system','aaa') or {})
     unknown=False;proof=[];inherited_default=False
     for i,line in lines:
         p=base+[str(i)];auth=line.get('authentication') or {}
-        if line_gap(raw, context, kind, 'auth', line['name']):
+        if selected is None and line_gap(raw, context, kind, 'auth', line['name']):
             unknown=True
             continue
         if line.get('login_disabled') is True:return S.FAIL,p+['login_disabled'],'An observed line explicitly disables login authentication'
@@ -335,6 +335,11 @@ def line_acls(raw,same_acl=False,context=None):
     if unresolved:
         return S.NEEDS_REVIEW,unresolved[0],'The referenced inbound VTY ACL is absent, empty, duplicated or has the wrong address family'
     if any(not str(name).isdigit() for _,name in refs):
+        platform = getattr(context, 'observed_platform', None)
+        if platform and platform.version and not platform.conflict:
+            return S.NEEDS_REVIEW,proof or base,(
+                f'Inbound named ACL relations resolve. Observed release {platform.version} alone '
+                'does not establish named VTY access-class support on this platform.')
         return S.NEEDS_REVIEW,proof or base,'Inbound named ACL relations resolve, but named VTY access-class support depends on the unqualified IOS train'
     if proof and qualified:
         return S.PASS,proof,'Every observed VTY target references a unique populated inbound numbered ACL of the matching address family'

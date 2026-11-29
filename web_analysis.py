@@ -9,7 +9,9 @@ import os
 import sys
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
+from schemas.operational_evidence_v1 import OperationalEvidenceV1
+from show_parsers.inputs import CaptureLimitExceeded, SupplementInput
 from audit.models import AuditReport
 from audit.diagnostics import ConfigurationDiagnostic, evaluate_configuration_diagnostics
 from audit.resolvers.effective_configuration import EffectiveConfiguration
@@ -32,7 +34,7 @@ class AnalysisOutputTooLarge(ValueError):
     pass
 
 
-class AnalysisRequest(BaseModel):
+class AnalysisRequest(SupplementInput):
     model_config = ConfigDict(extra='forbid', frozen=True)
     configuration: StrictStr
     os_family: Literal['ios', 'iosxe'] = 'ios'
@@ -48,6 +50,7 @@ class AnalysisResponse(BaseModel):
     provenance: PublicProvenance
     diagnostics: tuple[ConfigurationDiagnostic, ...] = ()
     routing_resolution: RoutingResolution | None = None
+    operational_evidence: OperationalEvidenceV1 | None = Field(default=None, exclude_if=lambda v: v is None)
 
 
 def decode_request(data):
@@ -69,12 +72,15 @@ def decode_request(data):
 def validate_request(payload):
     try:
         request = AnalysisRequest.model_validate(payload)
+        request.check_size()
         if request.profile_level not in (1, 2) or not request.configuration.strip() or '\x00' in request.configuration:
             raise AnalysisInputError('Invalid analysis request')
         configuration = request.configuration.removeprefix('\ufeff')
         if not configuration.strip():
             raise AnalysisInputError('Invalid analysis request')
         size = len(configuration.encode('utf-8'))
+    except CaptureLimitExceeded:
+        raise AnalysisInputTooLarge('Analysis input limit exceeded') from None
     except Exception:
         raise AnalysisInputError('Invalid analysis request') from None
     if size > MAX_CONFIG_BYTES:
@@ -87,11 +93,26 @@ def validate_request(payload):
     })
 
 
-def validate_public_response(response):
+def validate_public_response(response, *, audit_mode=None):
     """Structural checks on the authorized child's DTO, not MAC rehydration."""
     from schemas.router_contract_v1 import RouterContractV1
     from normalizer.common.contexts import at
     from normalizer.provenance import Quality
+    bundle = response.operational_evidence
+    capture_ids = {c.capture_id for c in bundle.captures} if bundle else set()
+    for finding in response.audit.findings:
+        if not set(finding.operational_sources) <= capture_ids:
+            raise ValueError('Invalid operational finding source')
+    if audit_mode is not None and (bundle is not None) != (audit_mode == 'enriched'):
+        raise ValueError('Inconsistent operational response')
+    if bundle is not None:
+        from show_parsers.registry import REGISTRY
+        if response.provenance.document_id and bundle.operation_id != response.provenance.document_id:
+            raise ValueError('Inconsistent operational identity')
+        for capture in bundle.captures:
+            adapter = REGISTRY[capture.target.command]
+            if capture.parser != 'common-preflight-v1' and (adapter is None or capture.parser != adapter.version):
+                raise ValueError('Unknown operational parser')
     if response.routing_resolution is not None:
         from audit.resolvers.routing import resolve_routing
         if response.routing_resolution != resolve_routing(
@@ -170,17 +191,17 @@ def validate_public_response(response):
 def analyze_request(payload, *, official=True, provenance_limits=None, provenance_max_bytes=None):
     """Internal worker function; test quota overrides are never HTTP options."""
     from cli import normalize_with_provenance
-    from cis_operation import _audit_live_result
+    from cis_operation import analyze_transaction
     from audit.resolvers.routing import resolve_routing
     request = validate_request(payload)
     facts = {}
     result = normalize_with_provenance(request.configuration, os_family=request.os_family, official=official,
                                        limits=provenance_limits, on_provenance_error='unavailable',
-                                       _evidence_sink=facts)
+                                       _evidence_sink=facts, _terminal_inventory=request.audit_mode == 'enriched')
     document_id = result.document_id
-    report, context = _audit_live_result(result, facts, os_family=request.os_family,
-                                         profile_level=request.profile_level, include_lower=request.include_lower,
-                                         input_completeness=request.input_completeness)
+    report, context, observation = analyze_transaction(
+        result, facts, os_family=request.os_family, input_completeness=request.input_completeness,
+        supplement=request)
     kwargs = {} if provenance_max_bytes is None else {'max_bytes': provenance_max_bytes}
     proof = enrich_findings(result, report, document_id=document_id, **kwargs)
     diagnostics = evaluate_configuration_diagnostics(
@@ -190,7 +211,7 @@ def analyze_request(payload, *, official=True, provenance_limits=None, provenanc
             platform_family=request.os_family, evidence=context, operation_id=context.operation_id),
     )
     return AnalysisResponse(normalized=result.normalized, audit=report, provenance=proof,
-                            diagnostics=diagnostics,
+                            diagnostics=diagnostics, operational_evidence=observation,
                             routing_resolution=resolve_routing(
                                 result.normalized, input_completeness=request.input_completeness,
                                 platform_family=request.os_family))

@@ -9,7 +9,7 @@ origin/completeness of a file; no source text leaves this module.
 from parser.logging_commands import possible_destination
 
 
-def summary(engine):
+def summary(engine, *, terminal_inventory=False):
     counts={}
     effective = {}
     line_header_gaps = set()
@@ -84,7 +84,9 @@ def summary(engine):
             families.append('aaa_source_interface')
         if header[:1]==['line'] and len(header)>1:
             kind='con' if header[1]=='console' else header[1]
-            if kind in ('con','aux','tty','vty'):
+            if terminal_inventory and header[1][0].isdigit():
+                kind='absolute'
+            if kind in ('con','aux','tty','vty','absolute'):
                 if line==node.root:families=[f'line_{kind}_{p}' for p in ('auth','transport','timeout','acl','exec')]
                 elif words[:1]==['login']:families=[f'line_{kind}_auth']
                 elif words[:2]==['transport','input']:families=[f'line_{kind}_transport']
@@ -110,6 +112,8 @@ def summary(engine):
         known=bool(record and validation.get('valid') and line not in engine.failed
                    and line not in engine.ambiguous and line not in getattr(engine,'uncertain',set())
                    and all(v=='validated' for v in validation.get('fields',{}).values()))
+        if line == node.root and families[0].startswith('line_absolute_') and line not in engine.line_intervals.targets:
+            known = False
         if known and node.parent is not None and families[0] in ('local_users','snmp_communities','aaa_login','aaa_enable','aaa_servers','logging_source','snmp_notifications','ntp_servers'):
             known=False
         if known and 'local_users' in families:
@@ -177,6 +181,8 @@ def summary(engine):
         if name is not None:
             counts[family + '_subject:' + name] = [1, int(known)]
     for family in line_header_gaps:
+        if terminal_inventory and family.startswith(('line_absolute_', 'line_tty_')):
+            counts[family + '_header'] = [1, 0]
         value = counts.setdefault(family + '_effective', [0, 0])
         value[0] += 1
     return [dict(family=f,relevant=n,recognized=k) for f,(n,k) in sorted(counts.items())]

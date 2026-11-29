@@ -39,6 +39,7 @@ class Finding(AuditModel):
     severity: Literal['critical','high']
     reason: str
     evidence: list[Evidence] = Field(default_factory=list)
+    operational_sources: tuple[StrictStr, ...] = Field(default=(), max_length=16, exclude_if=lambda v: not v)
     references: list[Reference] = Field(default_factory=list)
     recommendation: str
     applicability: Literal['APPLICABLE', 'NOT_APPLICABLE', 'APPLICABILITY_UNKNOWN'] = 'APPLICABILITY_UNKNOWN'

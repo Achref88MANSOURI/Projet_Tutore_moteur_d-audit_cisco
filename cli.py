@@ -24,7 +24,8 @@ def normalize(text, *, os_family='ios', official=True):
     return to_dict(_normalize_model(text,os_family=os_family,official=official))
 
 
-def normalize_with_provenance(text, *, os_family='ios', official=True, limits=None, on_provenance_error='raise', _evidence_sink=None):
+def normalize_with_provenance(text, *, os_family='ios', official=True, limits=None, on_provenance_error='raise',
+                              _evidence_sink=None, _terminal_inventory=False):
     """Opt-in Python result: unchanged normalized dict and a sealed SourceMap.
 
     No sidecar is written, no HTTP/CLI response format is changed. Credentials
@@ -63,7 +64,7 @@ def normalize_with_provenance(text, *, os_family='ios', official=True, limits=No
         normalized = to_dict(engine.run())
         if _evidence_sink is not None:
             from normalizer.common.sensitive import community_facts
-            _evidence_sink.update(community_facts(engine, categories))
+            _evidence_sink.update(community_facts(engine, categories, terminal_inventory=_terminal_inventory))
         if unavailable or engine.provenance_error or collector is None or collector.sidecar is None:
             return NormalizationResult(normalized=normalized, source_map=None,
                                        provenance_error='PROVENANCE_UNAVAILABLE')

@@ -11,6 +11,7 @@ import re
 from typing import Any
 
 from .routing_common import Authentication, Key, Property, Relation, Scope
+from .terminal_lines import ObservedPlatform, TerminalInventory, resolve_platform, resolve_terminals
 
 
 @dataclass(frozen=True)
@@ -41,10 +42,12 @@ class EffectiveConfiguration:
     parser_coverage_trusted: bool = False
     incomplete_families: frozenset[str] = frozenset()
     software_version: str | None = None
+    tty: TerminalInventory | None = None
+    observed_platform: ObservedPlatform | None = None
 
     @classmethod
     def build(cls, document, *, input_completeness, platform_family,
-              evidence=None, operation_id=None):
+              evidence=None, operation_id=None, operational_transaction=None):
         from ..configuration_facts import ConfigurationEvidence
 
         pair = ((evidence, operation_id)
@@ -54,6 +57,14 @@ class EffectiveConfiguration:
             item.family for item in (evidence.facts.coverage if trusted else ())
             if not item.covered
         )
+        tty = None
+        observed_platform = None
+        if trusted and operational_transaction is not None:
+            from show_parsers.transaction import OperationalTransaction
+            if type(operational_transaction) is OperationalTransaction:
+                bundle = operational_transaction.project(document, operation_id)
+                observed_platform = resolve_platform(document, bundle.captures, platform_family)
+                tty = resolve_terminals(document, bundle.captures, platform_family, observed_platform)
         return cls(
             input_completeness=input_completeness,
             platform_family=platform_family,
@@ -61,6 +72,8 @@ class EffectiveConfiguration:
             parser_coverage_trusted=trusted,
             incomplete_families=incomplete,
             software_version=(document.get('device') or {}).get('software_version'),
+            tty=tty,
+            observed_platform=observed_platform,
         )
 
     def qualifies(self, *, family=None, platforms=('ios', 'iosxe')):
