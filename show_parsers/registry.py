@@ -8,6 +8,7 @@ from typing import get_args
 from schemas.operational_evidence_v1 import Command, CommandTarget, ParserResult
 from .platform import parse_version
 from .terminal import parse_line
+from .snmp import parse_snmp
 
 
 @dataclass(frozen=True)
@@ -21,6 +22,9 @@ REGISTRY: Mapping[str, Adapter | None] = MappingProxyType({
     **dict.fromkeys(get_args(Command)),
     'show version': Adapter(parse_version, 'ios-version-v1'),
     'show line': Adapter(parse_line, 'ios-lines-v1'),
+    **{command: Adapter(parse_snmp, 'ios-snmp-v1') for command in (
+        'show snmp user', 'show snmp engineid', 'show snmp community',
+        'show snmp group', 'show snmp host', 'show snmp')},
 })
 
 

@@ -2,7 +2,7 @@
 from schemas.operational_evidence_v1 import CommandTarget, EvidenceNeed
 
 
-def evidence_needs(report, context, reason_codes, detail_requests=(), *, captures=()):
+def evidence_needs(report, context, reason_codes, detail_requests=(), *, captures=(), document=None):
     manual = []
     review = set()
     for finding in report.findings:
@@ -28,13 +28,38 @@ def evidence_needs(report, context, reason_codes, detail_requests=(), *, capture
         needs.append(EvidenceNeed(reason_code='CAPTURE_REQUIRED', controls=('1.2.8',),
                                   target=CommandTarget(command='show line', arguments=(str(number),)),
                                   required_fields=('idle_exec_seconds',), condition='identified_target_missing_field'))
-    capture('show snmp user', review & {'1.5.10'}, ('users', 'engine_id', 'privacy_protocol'))
+    def usable(command, field, *, complete=False):
+        matches = [c for c in captures if c.target.command == command]
+        return (len(matches) == 1 and not matches[0].diagnostics
+                and matches[0].result.value(field) is not None
+                and (not complete or matches[0].qualified_completeness == 'complete'))
+
+    for command, controls, field in (
+        ('show snmp user', {'1.5.10'}, 'users'),
+        ('show snmp community', {'1.5.2', '1.5.3', '1.5.5'}, 'communities'),
+        ('show snmp group', {'1.5.6', '1.5.9'}, 'groups'),
+    ):
+        if not usable(command, field, complete=True):
+            capture(command, review & controls, (field,))
+    users = [u for c in captures if c.target.command == 'show snmp user' and not c.diagnostics
+             for u in c.result.value('users') or ()]
+    configured_users = (((document or {}).get('system') or {}).get('snmp') or {}).get('users') or ()
+    remote_users = any(u.get('version') == '3' and u.get('remote_ip') for u in configured_users)
+    if ('1.5.10' in review and users and (remote_users or len({u.user_id for u in users}) < len(users))
+            and not usable('show snmp engineid', 'local_engine')):
+        capture('show snmp engineid', {'1.5.10'}, ('local_engine', 'remote_engines'))
+    if context.snmp_notifications_required is True and not usable('show snmp host', 'hosts', complete=True):
+        capture('show snmp host', review & {'1.5.7'}, ('hosts',))
     capture('show crypto key mypubkey rsa', excluded & {'2.1.1.1.3'}, ('key_identity', 'public_key_size'))
-    if '1.5.1' in excluded and context.snmp_required is not True:
-        capture('show snmp', {'1.5.1'}, ('snmp_agent_enabled',))
+    if '1.5.1' in review or '1.5.1' in excluded:
+        if context.snmp_required is False and not usable('show snmp', 'snmp_agent_enabled'):
+            capture('show snmp', {'1.5.1'}, ('snmp_agent_enabled',))
         if context.snmp_required is None:
             needs.append(EvidenceNeed(reason_code='CONTEXT_REQUIRED', controls=('1.5.1',),
                                       required_fields=('snmp_required',)))
+    if '1.5.7' in review and context.snmp_notifications_required is None:
+        needs.append(EvidenceNeed(reason_code='CONTEXT_REQUIRED', controls=('1.5.7',),
+                                  required_fields=('snmp_notifications_required',)))
     if '3.1.4' in review and context.high_risk_interfaces is None:
         needs.append(EvidenceNeed(reason_code='CONTEXT_REQUIRED', controls=('3.1.4',),
                                   required_fields=('high_risk_interfaces',)))

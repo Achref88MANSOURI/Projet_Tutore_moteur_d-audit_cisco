@@ -47,20 +47,20 @@ async function importCapture(command, text, completeness = 'complete') {
   context.captureFile = file(text);
   context.command = command;
   context.completeness = completeness;
-  await evaluate(`importShowFile(command, {command:'show line', arguments:command === 'show line' ? [] : ['1']}, captureFile, completeness)`);
+  await evaluate(`importShowFile(command, command.startsWith('show line') ? {command:'show line', arguments:command === 'show line' ? [] : ['1']} : {command, arguments:[]}, captureFile, completeness)`);
 }
 
 (async () => {
   await evaluate('loadFile(configFile)');
   await evaluate('runNormalize()');
-  assert.equal(evaluate('report.findings.length'), 88);
+  assert.equal(evaluate('report.findings.length'), 89);
   assert.equal(requests[0].audit_mode, 'enriched');
   assert.equal(requests[0].show_outputs.length, 0);
   assert.equal(requests[0].input_completeness, 'complete');
   assert.equal(get('supplement-panel').hidden, false);
   const inputs = () => get('supplement-list').querySelectorAll('input');
   assert(inputs().some(el => el['aria-label'] === 'Importer show line'));
-  assert(!inputs().some(el => el['aria-label'].includes('show snmp')));
+  assert(inputs().some(el => el['aria-label'] === 'Importer show snmp user'));
   assert.equal(get('supplement-list').querySelectorAll('select')[0].value, 'unknown');
   const inventory = 'R1#show line\nTty Typ Tx/Rx A Modem Roty AccO AccI Uses\n0 CTY - - - - - 0\n1 TTY - - - - - 0\n2 VTY - - - - - 0\nR1#';
   await importCapture('show line', inventory, 'unknown');
@@ -76,7 +76,7 @@ async function importCapture(command, text, completeness = 'complete') {
   assert.equal(requests.at(-1).show_outputs.length, 2);
   assert.equal(status(), 'PASS');
   assert.equal(evaluate(`auditExport.findings.find(f => f.check_id === 'CIS-1.2.8').status`), 'PASS');
-  assert.equal(inputs().length, 2); // Fulfilled captures remain replaceable.
+  assert.equal(inputs().filter(el => el['aria-label'].startsWith('Importer show line')).length, 2); // Fulfilled captures remain replaceable.
   const before = evaluate('JSON.stringify(auditExport)');
   failNext = true;
   await evaluate('runNormalize()');
@@ -91,7 +91,7 @@ async function importCapture(command, text, completeness = 'complete') {
   await importCapture('show line 1', detail('00:10:01'));
   await evaluate('runNormalize()');
   assert.equal(status(), 'FAIL');
-  assert.equal(evaluate('report.findings.length'), 88);
+  assert.equal(evaluate('report.findings.length'), 89);
   // Exercise the existing export handlers using updated results.
   evaluate(`downloadJSON = (data) => { globalThis.exportedJSON = JSON.stringify(data); };
     downloadCSV = (headers, rows) => { globalThis.exportedCSV = rows.join('\\n'); };`);
@@ -100,8 +100,25 @@ async function importCapture(command, text, completeness = 'complete') {
   assert(evaluate('exportedCSV').split('\n').some(row => row.includes('"1.2.8"') && row.includes('"FAIL"')));
   assert(evaluate('generateHTMLReport()').includes('FAIL'));
   assert(!evaluate('exportedJSON').includes('R1#show line'));
+  get('snmp-required').value = 'false';
+  get('snmp-notifications-required').value = 'false';
+  await evaluate('runNormalize()');
+  assert.equal(requests.at(-1).security_context.snmp_required, false);
+  assert.equal(requests.at(-1).security_context.snmp_notifications_required, false);
+  assert(inputs().some(el => el['aria-label'] === 'Importer show snmp'));
+  await importCapture('show snmp', '%SNMP agent not enabled');
+  await importCapture('show snmp user', 'User name: UI_USER_CANARY\nEngine ID: 80000009030000A38EB6F800\nstorage-type: nonvolatile active\nAuthentication Protocol: SHA\nPrivacy Protocol: AES256\nGroup-name: G');
+  await evaluate('runNormalize()');
+  assert.equal(requests.at(-1).show_outputs.length, 4);
+  assert.equal(evaluate(`report.findings.find(f => f.check_id === 'CIS-1.5.1').status`), 'PASS');
+  assert.equal(evaluate(`report.findings.find(f => f.check_id === 'CIS-1.5.10').status`), 'PASS');
+  assert(!evaluate('JSON.stringify(operationalEvidence)').includes('UI_USER_CANARY'));
+  get('export-report').onclick();
+  assert(evaluate('exportedJSON').includes('CIS-1.5.1'));
   await evaluate('loadFile(configFile)');
   assert.equal(evaluate('showCaptures.size'), 0);
+  assert.equal(get('snmp-required').value, '');
+  assert.equal(get('snmp-notifications-required').value, '');
   assert.equal(get('supplement-panel').hidden, true);
-  console.log('UI flow OK: initial, unknown completeness, dynamic detail, retained captures, PASS/FAIL, HTTP failure, size rejection, exports, reset (88 controls).');
+  console.log('UI flow OK: initial, dynamic imports, retained captures, TTY/SNMP, business context, PASS/FAIL, HTTP failure, exports, reset (89 controls).');
 })().catch(error => { console.error(error); process.exitCode = 1; });

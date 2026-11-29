@@ -114,6 +114,7 @@ def normalize_captures(raw_captures, hostname):
                 result = ParserResult.model_validate(adapter.parse(target, item.body))
                 if any(f.name not in RELEVANT_FIELDS[target.command] for f in result.fields):
                     raise ValueError('Unexpected adapter field')
+                item.issues.extend((code, 'INVALID') for code in result.diagnostics)
                 reported_host = result.value('hostname')
                 if reported_host:
                     expected_hosts = item.hosts | ({hostname.casefold()} if hostname else set())

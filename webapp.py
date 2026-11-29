@@ -180,6 +180,9 @@ def get_catalog_metadata() -> dict:
             "include_lower": CUMULATIVE_INCLUDE_LOWER,
             "catalog_controls": len(controls),
             "eligible_controls": len(eligible),
+            "enriched_eligible_controls": len(automatic_controls(controls, enriched=True)),
+            "enriched_automatic_controls": sum(c.get('assessment') != 'Manual'
+                                               for c in automatic_controls(controls, enriched=True)),
         },
         "total_controls": len(controls),
         "operational_input": {

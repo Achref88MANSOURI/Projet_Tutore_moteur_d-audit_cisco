@@ -61,7 +61,7 @@ def analyze_transaction(result, facts, *, os_family, input_completeness, supplem
         from show_parsers.needs import evidence_needs
         observation = transaction.project(result.normalized, context.operation_id)
         needs = evidence_needs(report, observation.security_context, reasons, detail_requests,
-                               captures=observation.captures)
+                               captures=observation.captures, document=result.normalized)
         observation = observation.model_copy(update={'needs': needs})
     return report, context, observation
 

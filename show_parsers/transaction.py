@@ -28,7 +28,7 @@ class OperationalTransaction:
         bundle = OperationalEvidenceV1(
             operation_id=configuration.operation_id, security_context=context,
             captures=normalize_captures(request.show_outputs, hostname),
-            needs=evidence_needs(report, context, reason_codes) if report is not None else ())
+            needs=evidence_needs(report, context, reason_codes, document=document) if report is not None else ())
         key = secrets.token_bytes(32)
         return cls(configuration, bundle, key, hmac.digest(key, bundle.model_dump_json().encode(), 'sha256'))
 

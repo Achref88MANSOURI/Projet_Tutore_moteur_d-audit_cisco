@@ -50,9 +50,11 @@ def evaluate_tty(raw, control_id, context):
                 unresolved = True
                 continue
             association = (line.get('authentication') or {}).get('method_list')
-            if context.qualifies() and ((association and association not in lists)
-                                       or (not association and 'default' not in lists)):
-                failures.append(f'TTY {ordinal}: the complete configuration lacks a resolved login association.')
+            if context.qualifies() and (not association or association not in lists):
+                reason = ('the explicit login authentication association required by CIS 1.1.5 is absent; '
+                          'this does not establish absence of effective authentication, since a default list may apply.'
+                          if not association else 'the explicit login association references a nonexistent login method list.')
+                failures.append(f'TTY {ordinal}: {reason}')
                 if association:
                     paths.append(prefix + ['authentication', 'method_list'])
                 continue
@@ -77,6 +79,8 @@ def evaluate_tty(raw, control_id, context):
             sources.append(detail.capture_id)
             if detail.diagnostics or detail.result.value('line_type') not in (None, 'TTY'):
                 conflicts.append(ordinal)
+                if detail.result.status == 'INVALID':
+                    missing.append(ordinal)
                 continue
             observed = detail.result.value('idle_exec_seconds')
         if configured is not None:

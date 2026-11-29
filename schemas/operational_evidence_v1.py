@@ -18,7 +18,8 @@ ControlId = Annotated[str, Field(pattern=r'^[1-3](\.[0-9]{1,2}){2,4}$')]
 Timestamp = Annotated[str, Field(max_length=35, pattern=r'^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d{1,6})?(Z|[+-]([01]\d|2[0-3]):[0-5]\d)$')]
 Diagnostic = Literal['NO_ADAPTER', 'EMPTY_OUTPUT', 'PAGINATED', 'FILTERED', 'TRUNCATED',
                      'CLI_ERROR', 'COMMAND_MISMATCH', 'DEVICE_MISMATCH', 'TERMINAL_CONTROL',
-                     'DUPLICATE', 'CONFLICTING_OUTPUTS', 'PARSER_ERROR', 'MULTIPLE_COMMANDS']
+                     'DUPLICATE', 'CONFLICTING_OUTPUTS', 'PARSER_ERROR', 'MULTIPLE_COMMANDS',
+                     'LINE_ID_MISMATCH', 'CONFLICTING_LINE_TYPE']
 MAX_CAPTURES = 16
 MAX_CAPTURE_BYTES = 256 * 1024
 MAX_TOTAL_BYTES = 1024 * 1024
@@ -77,11 +78,11 @@ RELEVANT_FIELDS = MappingProxyType({
     'show version': ('os_family', 'version', 'iosd_version', 'model', 'image', 'hostname'),
     'show line': ('tty_inventory', 'line_identity', 'line_type', 'idle_exec_seconds', 'timeout_state'),
     'show snmp': ('snmp_agent_enabled',),
-    'show snmp user': ('users', 'engine_id', 'group', 'privacy_protocol', 'auth_protocol', 'acl'),
+    'show snmp user': ('users',),
     'show snmp engineid': ('local_engine', 'remote_engines'),
-    'show snmp community': ('forbidden_categories', 'active', 'acl'),
-    'show snmp group': ('group', 'security_model', 'context', 'acl'),
-    'show snmp host': ('destination', 'version', 'notification_mode'),
+    'show snmp community': ('communities',),
+    'show snmp group': ('groups',),
+    'show snmp host': ('hosts',),
     'show crypto key mypubkey rsa': ('key_identity', 'public_key_size', 'usage'),
     'show ip ssh': ('ssh_version', 'enabled', 'timeout', 'retries'),
     'show ip interface': ('interface_identity', 'vrf', 'proxy_arp', 'local_proxy_arp', 'urpf', 'acl'),
@@ -99,7 +100,71 @@ class TerminalLine(StrictModel):
     line_type: Annotated[str, Field(pattern=r'^[A-Z][A-Z0-9_-]{0,15}$')]
 
 
-FactName = Literal['idle_exec_seconds', 'snmp_agent_enabled', 'tty_inventory', 'line_identity',
+Pseudonym = Annotated[str, Field(pattern=r'^snmp-[a-f0-9]{64}$')]
+EngineID = Annotated[str, Field(pattern=r'^(?:[0-9A-F]{2}){5,32}$')]
+PrivacyProtocol = Literal['AES128', 'AES192', 'AES256', 'DES', '3DES', 'NONE', 'UNKNOWN']
+RowState = Literal['active', 'inactive', 'unknown']
+
+
+class SNMPACL(StrictModel):
+    state: Literal['present', 'absent', 'unknown'] = 'unknown'
+    name: Identifier | None = None
+
+    @model_validator(mode='after')
+    def consistent(self) -> Self:
+        if (self.state == 'present') != (self.name is not None):
+            raise ValueError('Invalid SNMP ACL observation')
+        return self
+
+
+class SNMPUser(StrictModel):
+    user_id: Pseudonym
+    engine_id: EngineID | None = None
+    group_id: Pseudonym | None = None
+    auth_protocol: Literal['MD5', 'SHA', 'SHA224', 'SHA256', 'SHA384', 'SHA512', 'NONE', 'UNKNOWN'] = 'UNKNOWN'
+    privacy_protocol: PrivacyProtocol = 'UNKNOWN'
+    state: RowState = 'unknown'
+    acl: SNMPACL = Field(default_factory=SNMPACL)
+
+
+class SNMPCommunity(StrictModel):
+    # Never retain the string, index, or security name (not even a digest).
+    category: Literal['public', 'private', 'other']
+    state: RowState = 'unknown'
+    acl: SNMPACL = Field(default_factory=SNMPACL)
+
+
+class SNMPGroup(StrictModel):
+    group_id: Pseudonym
+    security_model: Literal['v1', 'v2c', 'v3', 'unknown'] = 'unknown'
+    security_level: Literal['priv', 'auth', 'noauth', 'unknown'] = 'unknown'
+    context_id: Pseudonym | None = None
+    context_known: bool = False
+    read_view: Pseudonym | None = None
+    write_view: Pseudonym | None = None
+    notify_view: Pseudonym | None = None
+    state: RowState = 'unknown'
+    acl: SNMPACL = Field(default_factory=SNMPACL)
+
+
+class SNMPHost(StrictModel):
+    destination: Annotated[str, Field(max_length=45, pattern=r'^[0-9a-fA-F:.]+$')]
+    port: Annotated[int, Field(ge=1, le=65535)]
+    version: Literal['1', '2c', '3', 'unknown'] = 'unknown'
+    notification_mode: Literal['traps', 'informs']
+    security_level: Literal['priv', 'auth', 'noauth', 'unknown'] = 'unknown'
+    user_id: Pseudonym | None = None
+    identity_present: bool = False
+
+
+class SNMPRemoteEngine(StrictModel):
+    engine_id: EngineID
+    address: Annotated[str, Field(max_length=45, pattern=r'^[0-9a-fA-F:.]+$')]
+    port: Annotated[int, Field(ge=1, le=65535)]
+
+
+FactName = Literal['users', 'communities', 'groups', 'hosts', 'local_engine', 'remote_engines',
+                   'idle_exec_seconds', 'snmp_agent_enabled', 'tty_inventory', 'line_identity',
                    'line_type', 'timeout_state', 'os_family', 'version', 'iosd_version', 'model',
                    'image', 'hostname']
 FactValue = bool | Annotated[int, Field(ge=0, le=2147483647)] | Annotated[str, Field(
@@ -109,15 +174,29 @@ FactValue = bool | Annotated[int, Field(ge=0, le=2147483647)] | Annotated[str, F
 class ObservedField(StrictModel):
     name: FactName
     coverage: Literal['OBSERVED', 'EXPLICIT_ABSENCE', 'UNKNOWN']
-    value: FactValue | Annotated[tuple[TerminalLine, ...], Field(max_length=2048)] | None = None
+    value: (FactValue | Annotated[tuple[TerminalLine, ...], Field(max_length=2048)]
+            | Annotated[tuple[SNMPUser, ...], Field(max_length=512)]
+            | Annotated[tuple[SNMPCommunity, ...], Field(max_length=512)]
+            | Annotated[tuple[SNMPGroup, ...], Field(max_length=512)]
+            | Annotated[tuple[SNMPHost, ...], Field(max_length=512)]
+            | Annotated[tuple[SNMPRemoteEngine, ...], Field(max_length=512)] | None) = None
 
     @model_validator(mode='after')
     def typed_value(self) -> Self:
         if self.coverage == 'OBSERVED':
             expected = {'snmp_agent_enabled': bool, 'idle_exec_seconds': int,
-                        'line_identity': int, 'tty_inventory': tuple}.get(self.name, str)
+                        'line_identity': int, 'tty_inventory': tuple, 'users': tuple,
+                        'communities': tuple, 'groups': tuple, 'hosts': tuple,
+                        'remote_engines': tuple}.get(self.name, str)
             if type(self.value) is not expected:
                 raise ValueError('Invalid observed value')
+            row_type = {'users': SNMPUser, 'communities': SNMPCommunity, 'groups': SNMPGroup,
+                        'hosts': SNMPHost, 'remote_engines': SNMPRemoteEngine,
+                        'tty_inventory': TerminalLine}.get(self.name)
+            if row_type and any(type(row) is not row_type for row in self.value):
+                raise ValueError('Invalid observed inventory type')
+            if self.name == 'local_engine' and not re.fullmatch(r'(?:[0-9A-F]{2}){5,32}', self.value):
+                raise ValueError('Invalid engine ID')
         elif self.value is not None:
             raise ValueError('Unobserved field has a value')
         return self
@@ -130,6 +209,7 @@ class FieldCoverage(StrictModel):
 
 class ParserResult(StrictModel):
     status: ParseStatus
+    diagnostics: tuple[Diagnostic, ...] = Field(default=(), max_length=12, exclude_if=lambda v: not v)
     # An adapter must explicitly establish exhaustive coverage of its target.
     exhaustive: bool = False
     fields: tuple[ObservedField, ...] = Field(default=(), max_length=64)
@@ -139,6 +219,8 @@ class ParserResult(StrictModel):
 
     @model_validator(mode='after')
     def consistent(self) -> Self:
+        if self.diagnostics and (self.status != 'INVALID' or self.fields or self.exhaustive):
+            raise ValueError('Rejected parser outcome must not contain usable facts')
         if len({f.name for f in self.fields}) != len(self.fields):
             raise ValueError('Duplicate observed field')
         if self.status in ('UNSUPPORTED', 'INVALID') and self.fields:
@@ -166,6 +248,8 @@ class Capture(StrictModel):
 
     @model_validator(mode='after')
     def consistent(self) -> Self:
+        if not set(self.result.diagnostics) <= set(self.diagnostics):
+            raise ValueError('Missing parser rejection diagnostic')
         known = {f.name: f.coverage for f in self.result.fields}
         expected = RELEVANT_FIELDS[self.target.command]
         if not known.keys() <= set(expected) or self.field_coverage != tuple(

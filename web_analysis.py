@@ -140,11 +140,14 @@ def validate_public_response(response, *, audit_mode=None):
                 or response.audit.profile.get('cumulative') is not True
                 or response.audit.profile.get('level_1_enabled') is not True
                 or response.audit.profile.get('level_2_enabled') is not True
-                or response.audit.profile.get('eligible_level_1_controls') != 51
+                or response.audit.profile.get('eligible_level_1_controls') != (52 if bundle is not None else 51)
                 or response.audit.profile.get('eligible_level_2_controls') != 37
-                or scope.catalog_controls != 90 or scope.eligible_controls != 88):
+                or scope.catalog_controls != 90 or scope.eligible_controls != (89 if bundle is not None else 88)):
             raise ValueError('Non-cumulative CIS audit profile')
         excluded_ids = {'CIS-' + c.control_id for c in scope.excluded_controls}
+        if (scope.scope_id != ('CIS_IOS15_V4_1_1_ENRICHED' if bundle else 'CIS_IOS15_V4_1_1_RUNNING_CONFIG')
+                or excluded_ids != ({'CIS-2.1.1.1.3'} if bundle else {'CIS-1.5.1', 'CIS-2.1.1.1.3'})):
+            raise ValueError('Inconsistent CIS eligibility policy')
         if (scope.catalog_controls != scope.eligible_controls + len(excluded_ids)
                 or scope.eligible_controls != len(response.audit.findings)
                 or not 0 <= scope.evaluator_controls <= scope.eligible_controls

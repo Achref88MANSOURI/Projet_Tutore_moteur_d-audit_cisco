@@ -11,7 +11,7 @@ def observed(name, value):
 _HEADER = re.compile(r'Tty\s+(Line\s+)?Typ\s+Tx/Rx\s+A\s+Modem\s+Roty\s+AccO\s+AccI\s+Uses'
                      r'(?:\s+Noise\s+Overruns(?:\s+Int)?)?', re.I)
 _FOOTER = 'line(s) not in async mode -or- with no hardware support:'
-_LABEL = re.compile(r'Idle EXEC|Idle Session|Modem Answer|Session|Dispatch', re.I)
+_LABEL = re.compile(r'Idle EXEC|Idle Session|Modem Answer|Session Dispatch|Session|Dispatch', re.I)
 _NUMBER = r'[0-9]{1,5}'
 
 
@@ -56,7 +56,7 @@ def _summary(lines):
         if match and not footer:
             header = match
         elif header is None:
-            return (), False
+            return (), False, ()
         elif text.lower() == _FOOTER and not footer:
             footer = True
         elif footer:
@@ -73,11 +73,16 @@ def _summary(lines):
             else:
                 rows.append(row)
                 if len(rows) > 2048:
-                    return (), False
+                    return (), False, ()
     ids = [row.absolute_id for row in rows]
+    types = {}
+    for row in rows:
+        if row.absolute_id in types and types[row.absolute_id] != row.line_type:
+            return (), False, ('CONFLICTING_LINE_TYPE',)
+        types[row.absolute_id] = row.line_type
     relatives = [(r.line_type, r.relative_id) for r in rows if r.relative_id is not None]
     if len(set(ids)) != len(ids) or len(set(relatives)) != len(relatives):
-        return (), False
+        return (), False, ()
     next_id = 0
     for first, last in sorted(ranges + [(n, n) for n in ids]):
         if first != next_id or last < first:
@@ -87,7 +92,7 @@ def _summary(lines):
                 and rows[0].absolute_id == 0 and rows[0].line_type == 'CTY'
                 and any(r.line_type == 'VTY' for r in rows)
                 and all(r.line_type in ('CTY', 'AUX', 'TTY', 'VTY', 'LPT') for r in rows))
-    return tuple(rows), complete
+    return tuple(rows), complete, ()
 
 
 def _exec_column(header, row):
@@ -113,15 +118,21 @@ def _detail(target, lines):
               if (m := re.match(r'^Line\s+([0-9]{1,5}),\s*Location:', line.strip(), re.I))]
     if not blocks:
         return ParserResult(status='UNSUPPORTED')
-    if len(blocks) != 1 or int(blocks[0][1][1]) != int(target.arguments[0]):
+    if len(blocks) != 1:
         return ParserResult(status='INVALID')
+    if int(blocks[0][1][1]) != int(target.arguments[0]):
+        return ParserResult(status='INVALID', diagnostics=('LINE_ID_MISMATCH',))
     start, _ = blocks[0]
     ordinal = int(target.arguments[0])
     facts = [observed('line_identity', ordinal)]
     if start:
-        summary, _ = _summary(lines[:start])
-        if len(summary) != 1 or summary[0].absolute_id != ordinal:
+        summary, _, diagnostics = _summary(lines[:start])
+        if diagnostics:
+            return ParserResult(status='INVALID', diagnostics=diagnostics)
+        if len(summary) != 1:
             return ParserResult(status='INVALID')
+        if summary[0].absolute_id != ordinal:
+            return ParserResult(status='INVALID', diagnostics=('LINE_ID_MISMATCH',))
         facts.append(observed('line_type', summary[0].line_type))
     heads = [i for i in range(start+1, len(lines)) if lines[i].lstrip().lower().startswith('timeouts:')]
     if len(heads) == 1 and heads[0]+1 < len(lines):
@@ -145,6 +156,8 @@ def parse_line(target, body):
         return ParserResult(status='UNSUPPORTED')
     if any(re.match(r'^Line\s+\d+,', s.strip(), re.I) for s in lines):
         return ParserResult(status='INVALID')
-    rows, complete = _summary(lines)
+    rows, complete, diagnostics = _summary(lines)
+    if diagnostics:
+        return ParserResult(status='INVALID', diagnostics=diagnostics)
     return ParserResult(status='SUCCESS' if complete else 'PARTIAL', exhaustive=complete,
                         fields=(observed('tty_inventory', rows),) if rows else ())

@@ -55,7 +55,7 @@ class ExcludedControl(AuditModel):
 
 class CISAuditScope(AuditModel):
     version: Literal['1.0.0'] = '1.0.0'
-    scope_id: Literal['CIS_IOS15_V4_1_1_RUNNING_CONFIG'] = 'CIS_IOS15_V4_1_1_RUNNING_CONFIG'
+    scope_id: Literal['CIS_IOS15_V4_1_1_RUNNING_CONFIG', 'CIS_IOS15_V4_1_1_ENRICHED'] = 'CIS_IOS15_V4_1_1_RUNNING_CONFIG'
     catalog_controls: int
     eligible_controls: int
     evaluator_controls: int

@@ -68,8 +68,7 @@ class _Facts(dict):
 
 def _guard_unknown(evaluator):
     control_id = evaluator.__name__.removeprefix('_eval_').replace('_', '.')
-    @wraps(evaluator)
-    def evaluate(raw, control, evidence):
+    def configured(raw, control, evidence):
         if control_id in ('1.1.5', '1.2.8') and getattr(evidence, 'tty', None) is not None:
             return evaluate_tty(raw, control_id, evidence)
         decisive = cis_scope.before(control_id, raw, evidence)
@@ -86,6 +85,13 @@ def _guard_unknown(evaluator):
                 return status, parts, detail + ' Local explicit-setting policy for observed AUX; effective platform default is not established.'
             return (AuditStatus.NEEDS_REVIEW, list(unknown.path),
                     'Unknown or omitted normalized fact; V1 does not prove exhaustive absence or platform defaults.')
+    @wraps(evaluator)
+    def evaluate(raw, control, evidence):
+        if control_id.startswith('1.5.') and getattr(evidence, 'snmp', None) is not None:
+            from .rules.snmp import evaluate as evaluate_snmp
+            return evaluate_snmp(raw, control_id, evidence, lambda: (
+                evaluator(raw, control, evidence) if control_id == '1.5.10' else configured(raw, control, evidence)))
+        return configured(raw, control, evidence)
     return evaluate
 
 
@@ -283,8 +289,7 @@ def audit_cis_normalized(
     # Load the catalog
     catalog = CISIOS15Catalog()
     catalog_controls = catalog.controls_for_profile(profile_level, include_lower=include_lower)
-    excluded = exclusions(catalog_controls)
-    controls = automatic_controls(catalog_controls)
+    # Only a validated, operation-bound transaction enables the extra control.
 
     # Load raw document (make a deep copy to avoid mutating input)
     if isinstance(normalized_document, (str, Path)):
@@ -310,6 +315,9 @@ def audit_cis_normalized(
         raw, input_completeness=input_completeness,
         platform_family=platform_family, evidence=evidence,
         operation_id=evidence_operation_id, operational_transaction=_operational_transaction)
+    enriched = effective_configuration.snmp is not None
+    excluded = exclusions(catalog_controls, enriched=enriched)
+    controls = automatic_controls(catalog_controls, enriched=enriched)
 
     # R3 predicates perform their own multi-object three-valued aggregation.
     # The historical first-missing-fact barrier must not mask a later violation.
@@ -376,9 +384,10 @@ def audit_cis_normalized(
         try:
             evaluation = evaluator(
                 raw, control, routing_context if control_id in cis_routing.EVALUATORS else effective_configuration)
-            if isinstance(evaluation, TerminalAssessment):
+            from .rules.snmp import SNMPAssessment
+            if isinstance(evaluation, (TerminalAssessment, SNMPAssessment)):
                 operational_sources = evaluation.sources
-                if _tty_detail_requests is not None:
+                if isinstance(evaluation, TerminalAssessment) and _tty_detail_requests is not None:
                     _tty_detail_requests.update(evaluation.missing)
                 evaluation = evaluation.result
             status, evidence_parts, detail = evaluation
@@ -461,11 +470,12 @@ def audit_cis_normalized(
         counts={s.value: sum(f.status == s for f in findings) for s in AuditStatus},
         execution_counts=execution_counts,
         compliance_notice=(
-            f'Running-config scope: {len(controls)} of {len(catalog_controls)} catalogue controls eligible; '
+            f'{"Enriched" if enriched else "Running-config"} scope: {len(controls)} of {len(catalog_controls)} catalogue controls eligible; '
             f'{len(excluded)} excluded as NOT_AUDITABLE_FROM_RUNNING_CONFIG. '
             'Eligibility and evaluator registration do not establish semantic certification, '
             'complete inventory or operational compliance.'),
-        scope=CISAuditScope(catalog_controls=len(catalog_controls), eligible_controls=len(controls),
+        scope=CISAuditScope(scope_id='CIS_IOS15_V4_1_1_ENRICHED' if enriched else 'CIS_IOS15_V4_1_1_RUNNING_CONFIG',
+                            catalog_controls=len(catalog_controls), eligible_controls=len(controls),
                             evaluator_controls=sum(registry.get(c['id']) is not None for c in controls),
                             excluded_controls=excluded,
                             executed_controls=execution_counts['EXECUTED'],

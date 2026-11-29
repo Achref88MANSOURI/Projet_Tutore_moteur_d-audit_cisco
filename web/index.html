@@ -206,6 +206,12 @@ interface GigabitEthernet0/0
 <div style="padding:16px 18px">
 <p class="proof-note">Importez une sortie TXT par commande. Déclarez sa complétude : une sortie partielle ou inconnue ne prouve pas un inventaire complet. Les captures restent en mémoire jusqu’au changement de configuration.</p>
 <p id="supplement-status" class="proof-note" role="status"></p>
+<div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px">
+<label class="proof-note">SNMP requis pour la supervision ou la gestion
+<select id="snmp-required"><option value="">Inconnu</option><option value="true">Oui</option><option value="false">Non</option></select></label>
+<label class="proof-note">Notifications SNMP requises
+<select id="snmp-notifications-required"><option value="">Inconnu</option><option value="true">Oui</option><option value="false">Non</option></select></label>
+</div>
 <div id="supplement-list" class="evidence-grid"></div>
 </div></section>
 
@@ -298,6 +304,7 @@ function resetNormalized() {
 function changed() {
   version++; auditRun++; activeController?.abort(); activeController = null;
   showCaptures.clear(); pendingShowReads.clear(); operationalEvidence = null;
+  $('snmp-required').value = $('snmp-notifications-required').value = '';
   $('supplement-list').replaceChildren(); $('supplement-panel').hidden = true;
   resetNormalized(); setBusy(false); message(''); updateNormalizeButton();
   const lines = source.value ? source.value.split('\n').length : 0;
@@ -343,7 +350,7 @@ window.addEventListener('drop', event => event.preventDefault());
 
 function setBusy(value) {
   busy = value;
-  for (const id of ['family','example','normalize']) $(id).disabled = value;
+  for (const id of ['family','example','normalize','snmp-required','snmp-notifications-required']) $(id).disabled = value;
   for (const id of ['export-report','export-findings','export-normalized','export-html','copy','download']) $(id).disabled = value || normalized === null;
   $('normalize').textContent = value ? 'Analyse en cours…' : 'Analyser la configuration →';
   $('normalize').setAttribute('aria-busy', String(value));
@@ -422,8 +429,8 @@ function renderSupplement() {
   const requests = new Map();
   for (const need of operationalEvidence.needs) {
     const command = need.target ? [need.target.command, ...need.target.arguments].join(' ') : null;
-    const key = command || need.reason_code;
-    if (!requests.has(key)) requests.set(key, {command, target:need.target, controls:new Set(), reason:need.reason_code});
+    const key = command || need.reason_code + ':' + need.required_fields.join(',');
+    if (!requests.has(key)) requests.set(key, {command, target:need.target, controls:new Set(), reason:need.reason_code, fields:need.required_fields});
     need.controls.forEach(cid => requests.get(key).controls.add(cid));
   }
   // Keep imports visible when their needs disappear, so they can be replaced or removed.
@@ -437,7 +444,13 @@ function renderSupplement() {
     const card = document.createElement('div'); card.className = 'evidence-card';
     const title = document.createElement('h4'); title.textContent = item.command || reasons[item.reason] || item.reason; card.append(title);
     if (item.controls.size) card.append(span('Contrôles CIS : ' + [...item.controls].join(', '), 'proof-note'));
-    if (!item.command) { list.append(card); continue; }
+    if (!item.command) {
+      if (item.reason === 'CONTEXT_REQUIRED') {
+        const labels = {snmp_required:'Déclarez le besoin de supervision ou gestion SNMP ci-dessus.', snmp_notifications_required:'Déclarez séparément le besoin de notifications SNMP ci-dessus.'};
+        for (const field of item.fields || []) if (labels[field]) card.append(span(labels[field], 'proof-note'));
+      }
+      list.append(card); continue;
+    }
     const saved = showCaptures.get(item.command);
     const observed = operationalEvidence.captures.find(c => [c.target.command, ...c.target.arguments].join(' ') === item.command);
     const state = document.createElement('p'); state.className = 'proof-note';
@@ -508,7 +521,9 @@ async function runNormalize() {
   $('norm-status').textContent = 'Traitement en cours…';
   try {
     const show_outputs = [...showCaptures.values()].map(({command, output, declared_completeness}) => ({command, output, declared_completeness}));
-    const [payload] = await Promise.all([fetchJson('/api/analyze', {method:'POST', signal:controller.signal, headers:{'Content-Type':'application/json'}, body:JSON.stringify({configuration, os_family:family, profile_level:2, include_lower:true, input_completeness:inputCompleteness, audit_mode:'enriched', show_outputs})}), loadManifestAndCatalog()]);
+    const contextValue = id => $(id).value === '' ? null : $(id).value === 'true';
+    const security_context = {snmp_required:contextValue('snmp-required'), snmp_notifications_required:contextValue('snmp-notifications-required')};
+    const [payload] = await Promise.all([fetchJson('/api/analyze', {method:'POST', signal:controller.signal, headers:{'Content-Type':'application/json'}, body:JSON.stringify({configuration, os_family:family, profile_level:2, include_lower:true, input_completeness:inputCompleteness, audit_mode:'enriched', show_outputs, security_context})}), loadManifestAndCatalog()]);
     if (currentVersion !== version || run !== auditRun) return;
     if (!payload.normalized || !Array.isArray(payload.audit?.findings) || !payload.audit.counts) throw new UserMessage('Réponse d’analyse invalide. Relancez l’analyse.');
     const nextExport = acceptAuditExport(payload.audit_export, payload.audit);
@@ -876,7 +891,7 @@ function renderKPIs() {
   $('compliance-rate').textContent = denominator ? `${Math.round(pass / denominator * 100)}% (${pass}/${denominator})` : 'Non déterminable (0/0)';
   const scope = report?.scope;
   const excluded = scope?.excluded_controls || [];
-  $('coverage-summary').textContent = scope ? `Configuration seule : ${scope.eligible_controls}/${scope.catalog_controls} contrôles éligibles ; ${scope.executed_controls} exécutés, ${scope.unevaluated_automatic_controls} automatiques sans évaluateur, ${scope.manual_controls} manuels. Entrée : ${scope.input_completeness}. ${excluded.length} exclus de l’exécution et de la conformité : ${excluded.map(x => x.control_id + ' · ' + x.status).join(', ')}. Éligibilité ne signifie pas certification.` : catalogMeta ? `Évaluateurs enregistrés : ${catalogMeta.evaluator_count} / ${catalogMeta.total_controls} contrôles au catalogue. Avec évaluateur dans ce profil : ${evaluated}/${findings.length}.` : 'Catalogue ou registre indisponible ; couverture non déterminable.';
+  $('coverage-summary').textContent = scope ? `${operationalEvidence ? "Audit enrichi" : "Configuration seule"} : ${scope.eligible_controls}/${scope.catalog_controls} contrôles éligibles ; ${scope.executed_controls} exécutés, ${scope.unevaluated_automatic_controls} automatiques sans évaluateur, ${scope.manual_controls} manuels. Entrée : ${scope.input_completeness}. ${excluded.length} exclus de l’exécution et de la conformité : ${excluded.map(x => x.control_id + ' · ' + x.status).join(', ')}. Éligibilité ne signifie pas certification.` : catalogMeta ? `Évaluateurs enregistrés : ${catalogMeta.evaluator_count} / ${catalogMeta.total_controls} contrôles au catalogue. Avec évaluateur dans ce profil : ${evaluated}/${findings.length}.` : 'Catalogue ou registre indisponible ; couverture non déterminable.';
 }
 
 // Exports

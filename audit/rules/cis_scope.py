@@ -56,8 +56,12 @@ def applicability(control_id, raw, context, status):
         return ('APPLICABLE' if target_lines(raw, LINE_TARGETS[control_id])
                 else 'APPLICABILITY_UNKNOWN')
     if control_id == '1.5.1':
+        if getattr(context, 'snmp', None) is not None and context.snmp.context.snmp_required is False:
+            return 'APPLICABLE'
         return 'APPLICABILITY_UNKNOWN'
     if control_id == '1.5.10':
+        if getattr(context, 'snmp', None) is not None and context.snmp.rows('show snmp user', 'users'):
+            return 'APPLICABLE'
         users=((raw.get('system') or {}).get('snmp') or {}).get('users') or []
         return ('APPLICABLE' if any(user.get('version') == '3' for user in users)
                 else 'APPLICABILITY_UNKNOWN')

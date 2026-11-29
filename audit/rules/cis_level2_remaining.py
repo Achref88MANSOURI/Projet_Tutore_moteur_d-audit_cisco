@@ -1,7 +1,8 @@
-"""Remaining configuration-only CIS Level 2 predicates.
+"""Remaining CIS Level 2 predicates and the resolved SNMP user extension.
 
-The evaluators consume RouterContractV1 facts only.  They neither parse CLI nor
-invent operational state.  A complete supplied configuration may prove a
+The evaluators consume RouterContractV1 facts and, for SNMP users, qualified
+resolved observations. They neither parse CLI nor invent operational state.
+A complete supplied configuration may prove a
 missing command; SNMPv3 user visibility and external-interface classification
 remain explicit source limitations.
 """
@@ -74,12 +75,16 @@ def _aaa_loopback_reference(raw, source, source_path, context):
 
 
 def snmpv3_user_aes(raw, context=None):
-    """CIS 1.5.10 partial negative predicate over visible user declarations.
+    """CIS 1.5.10 over resolved users, or the historical configuration predicate.
 
     Cisco does not fully expose persistent SNMPv3 users in running-config, so
-    compliant visible users can never establish the universal positive claim.
+    compliant visible users alone cannot establish the universal positive claim.
     An explicitly visible weak or absent privacy algorithm is still decisive.
     """
+    effective = effective_context(context)
+    if effective is not None and effective.snmp is not None:
+        from .snmp import users
+        return users(raw, effective)
     base = ['system', 'snmp', 'users']
     users = section(raw, *base) or []
     v3 = [(i, user) for i, user in enumerate(users) if user.get('version') == '3']
