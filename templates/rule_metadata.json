@@ -1,4 +1,7 @@
 {
+  "advanced_qos_match_dscp_ipv4": {
+    "scope": "root:class-map"
+  },
   "services_enable_password_type": {
     "scope": "global",
     "choices": {

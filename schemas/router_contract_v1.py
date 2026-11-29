@@ -992,6 +992,8 @@ class ACLEntry(Contract):
     destination: ACLAddressMatch | None = None
     source_port: PortMatch | None = None
     destination_port: PortMatch | None = None
+    icmp_type: StrictInt | None = Field(default=None, ge=0, le=255, exclude_if=lambda v: v is None)
+    icmp_code: StrictInt | None = Field(default=None, ge=0, le=255, exclude_if=lambda v: v is None)
     log: StrictBool | None = None
     description: StrictStr | None = None
     log_input: StrictBool | None = None
@@ -1004,6 +1006,11 @@ class ACLEntry(Contract):
     def established_requires_tcp(self):
         if self.tcp_established is not None and self.protocol not in ('tcp', '6'):
             raise ValueError('Established is a TCP flag criterion')
+        if self.icmp_type is not None or self.icmp_code is not None:
+            if self.protocol not in ('icmp', '1') or self.icmp_type is None:
+                raise ValueError('ICMPv4 type is required for ICMP type/code criteria')
+            if self.source_port is not None or self.destination_port is not None or self.fragments is True:
+                raise ValueError('ICMP type/code cannot be combined with ports or fragments')
         return self
 
 

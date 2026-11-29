@@ -710,6 +710,34 @@
           ],
           "default": null
         },
+        "icmp_type": {
+          "anyOf": [
+            {
+              "maximum": 255,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Icmp Type"
+        },
+        "icmp_code": {
+          "anyOf": [
+            {
+              "maximum": 255,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Icmp Code"
+        },
         "log": {
           "anyOf": [
             {

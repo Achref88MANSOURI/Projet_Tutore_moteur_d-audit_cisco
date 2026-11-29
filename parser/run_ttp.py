@@ -260,6 +260,8 @@ def extract(text, *, official=True, community_categories=None):
                                 continue
                         if any(record.get(k) not in allowed for k,allowed in definition.get('choices',{}).items()):continue
                         if not scope_allowed(definition,nodes[line],nodes) or not complete_line(definition['pattern'],nodes[line].text):continue
+                        if rule == 'advanced_qos_match_dscp_ipv4' and nodes[line].parent != nodes[line].root:
+                            continue  # A nested unknown mode cannot inherit class-map qualification.
                         if not routing_auth_context(rule,nodes[line],nodes):continue
                         if not admin_context_allowed(rule,nodes[line],nodes,record):continue
                         if not eigrp_context_allowed(rule,nodes[line],nodes,record):continue

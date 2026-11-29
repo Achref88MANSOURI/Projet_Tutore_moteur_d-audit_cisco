@@ -18,6 +18,10 @@
 {{ source_line | DIGIT | to_int }} match dscp {{ dscp }}
 </group>
 
+<group name="advanced_qos_match_dscp_ipv4*" method="table">
+{{ source_line | DIGIT | to_int }} match ip dscp {{ dscp }}
+</group>
+
 <group name="advanced_qos_match_precedence*" method="table">
 {{ source_line | DIGIT | to_int }} match ip precedence {{ precedence }}
 </group>

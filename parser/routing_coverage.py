@@ -1,6 +1,9 @@
 """Classify routing inventory gaps at the parser boundary, without raw output."""
 
 import re
+from ipaddress import ip_address
+
+from normalizer.common.addresses import asn
 
 # Full commands only. Unknown suffixes and unknown BGP submodes stay relevant.
 # A listen limit caps the number of dynamic peers; listen range creates peers.
@@ -13,6 +16,58 @@ _BGP_POLICY = re.compile(
     r'timers bgp [0-9]+ [0-9]+(?: [0-9]+)?|distance bgp [0-9]+ [0-9]+ [0-9]+)'
 )
 
+_NAME = r'[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}'
+_BGP_AF = re.compile(r'address-family (?:ipv4|ipv6|vpnv4|vpnv6)(?: '
+                     r'(?:unicast|multicast|labeled-unicast|vpn-unicast|mdt|flowspec)| vrf ' + _NAME + r')?')
+_BGP_NEIGHBOR_POLICY = re.compile(
+    r'neighbor (\S+) (?:prefix-list (' + _NAME + r') (in|out)|'
+    r'maximum-prefix ([0-9]{1,10}) ([0-9]{1,3}) restart ([0-9]{1,5}))')
+
+
+def _peer_identity(value):
+    try:
+        return str(ip_address(value)) if '%' not in value else None
+    except ValueError:
+        return value if re.fullmatch(r'[A-Za-z_][A-Za-z0-9_.-]{0,63}', value) else None
+
+
+def _neighbor_policy_independent(node, nodes):
+    """Exact policy suffixes on an already identified neighbor/group only."""
+    match = _BGP_NEIGHBOR_POLICY.fullmatch(node.text)
+    if not match:
+        return False
+    peer = _peer_identity(match[1])
+    if peer is None:
+        return False
+    if match[4] is not None and not (1 <= int(match[4]) <= 2147483647 and
+            1 <= int(match[5]) <= 100 and 1 <= int(match[6]) <= 65535):
+        return False
+    root = nodes[node.root]
+    header = re.fullmatch(r'router bgp ([0-9]+(?:\.[0-9]+)?)', root.text)
+    if root.parent is not None or not header:
+        return False
+    try:
+        asn(header[1])
+    except ValueError:
+        return False
+    parent = nodes[node.parent]
+    if parent.line != node.root and (parent.parent != node.root or not _BGP_AF.fullmatch(parent.text)):
+        return False
+    # A policy-only reference must not silently introduce an unnormalized peer.
+    for item in nodes.values():
+        if item.root != node.root or item.parent not in (node.root, node.parent):
+            continue
+        declaration = re.fullmatch(r'neighbor (\S+) (?:remote-as ([0-9]+(?:\.[0-9]+)?)|(peer-group))', item.text)
+        if declaration and _peer_identity(declaration[1]) == peer:
+            if declaration[3]:
+                return bool(re.fullmatch(_NAME, declaration[1]) and item.parent == node.root)
+            try:
+                asn(declaration[2])
+                return True
+            except ValueError:
+                continue
+    return False
+
 
 def bgp_password_independent(node, nodes, protocol):
     # Native TCP-MD5 on an addressed BGP neighbor resolves from the process,
@@ -24,7 +79,7 @@ def bgp_password_independent(node, nodes, protocol):
         return False
     parent = nodes[node.parent]
     return (parent.line == node.root or parent.parent == node.root and parent.text.startswith('address-family ')) and bool(
-        _BGP_POLICY.fullmatch(node.text))
+        _BGP_POLICY.fullmatch(node.text) or _neighbor_policy_independent(node, nodes))
 
 
 def routing_auth_independent(node, nodes, protocol, reason):
