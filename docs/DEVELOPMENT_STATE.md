@@ -1,12 +1,12 @@
 # DEVELOPMENT_STATE — Cisco Audit Engine
 
-> Checkpoint vivant, mis à jour le 2026-11-29 après la Phase 3B G/H/I/L. Corrections ciblées et vérifications techniques terminées ; validation indépendante réservée à l'équipe. Phase 4 non commencée.
+> Checkpoint vivant, mis à jour le 2026-11-29 après l’implémentation et les vérifications ciblées de la Phase 4 RSA/SSH. La validation indépendante de la Phase 4 relève de l’équipe.
 
 ## 1. Objectif et sources de vérité
 - Workspace : `C:\Users\achre\tutoré\network-config-normalizer-ttp`.
 - Objectif : audit déterministe Cisco IOS 15, enrichi par des sorties show importées manuellement ; CIS IOS 15 v4.1.1, niveaux 1+2.
 - Règles permanentes : `AGENTS.md`. Spécification : `MISSION_CODEX_AUDIT_SHOW.md` (racine). Lire uniquement la section utile.
-- HEAD actuel vérifié : `2a80593` — `Add operational evidence parsing and enhance CIS audit with`. Workspace propre au début de 3B : les livraisons précédentes sont committées. Changements 3B locaux uniquement, détail au §7 ; aucun commit/push automatique.
+- HEAD vérifié `bc95d1c275dce92f164671bb54365787d189dc96`. Le workspace était propre avant la Phase 4. Les corrections 3B sont intégrées au commit de référence et les changements Phase 4 sont locaux.
 
 ## 2. Carte technique (présence vérifiée ; relire les contrats si touchés)
 - Configuration brute → TTP → `RouterContractV1` + `ConfigurationEvidence`.
@@ -16,6 +16,7 @@
 - `show_parsers/{platform,terminal,registry,preflight,transaction,needs}.py` : parsing plateforme/TTY, validation, scellement et besoins.
 - `audit/resolvers/terminal_lines.py`, `audit/rules/{terminal_lines,cis_scope,cis_relations}.py` : résolution et contrôles concernés par Phase 2.
 - `show_parsers/snmp.py`, `audit/{resolvers,rules}/snmp.py` : adaptateurs, corrélation et prédicats opérationnels SNMP ; `docs/phase_show_evidence/PHASE_3_SNMP.md` : sources, formats, limites et procédure.
+- `show_parsers/{rsa,ssh}.py` et `audit/{resolvers,rules}/rsa_ssh.py` traitent les preuves et verdicts RSA/SSH. Le rapport `docs/phase_show_evidence/PHASE_4_RSA_SSH.md` documente les formats, les arbitrages et la vérification.
 - `tests/test_operational_tty.py`, `tests/test_operational_evidence.py`, `tests/test_ios_evidence.py` : tests ciblés. `docs/phase_show_evidence/compare_labs.py` : comparateur des LAB, selon rapport Phase 1.
 
 ## 3. État des phases
@@ -27,15 +28,15 @@
 | 2C HTTP C3/C7 | Incident local corrigé, vérifications minimales réussies | Ancien schéma chargé par le serveur, nouveaux diagnostics émis par le worker ; redémarrage local, puis HTTP 200 / REVIEW / diagnostics attendus. Aucun code applicatif modifié en 2C. |
 | 2D Besoin C3 | Correction livrée, validation indépendante à réaliser | Selon l'équipe : C7 entièrement validé, C3 HTTP/diagnostic/verdict corrects mais besoin absent. Ajout du détail rejeté aux besoins manquants : `show line 2` pour 1.2.8. |
 | 6A UI minimale (ancienne proposition 2.1) | Implémentée, validation ciblée réussie | Besoins structurés, imports TXT dynamiques, complétude, captures conservées, réaudit et exports actualisés ; voir §5. |
-| 3 SNMP | Implémentée, vérifications techniques ciblées réussies | Six adaptateurs, preuves typées/scellées, contrôles SNMP enrichis et contexte métier ; enrichi 89 contrôles, configuration seule 88. Validation indépendante non réalisée. |
-| 3B G/H/I/L | Corrections livrées, vérifications ciblées réussies | Ports BOOTP, type/code ICMPv4 et suppression exacte d'ACE, DSCP IPv4, qualification des politiques BGP indépendantes du mot de passe. Pas de campagne V2 complète. |
-| 4 RSA/SSH | À faire | Voir mission §6. |
+| 3 SNMP | Livrée | Six adaptateurs, preuves typées et scellées, contrôles SNMP enrichis et contexte métier. |
+| 3B G/H/I/L | Validation indépendante réussie selon l’équipe | V2 après correction. 24/24 scénarios, 42/42 requêtes HTTP et 3 927 assertions satisfaites. |
+| 4 RSA/SSH | Implémentée et vérifiée techniquement | Deux adaptateurs, réintégration de 2.1.1.1.3 et preuves pour trois contrôles SSH. Validation indépendante à réaliser. |
 | 5 Interfaces/ACL | À faire | Voir mission §7. |
-| 6 Intégration finale | Partielle : 6A livrée, adaptations SNMP livrées avec Phase 3 | Autres travaux de mission §8 différés ; RSA reste exclu. |
+| 6 Intégration finale | Partielle, 6A livrée | Adaptations SNMP et RSA/SSH disponibles dans l’interface dynamique. Autres travaux au §8 de la mission. |
 | 7 Validation finale | À faire | Équipe : oracles, cas limites et non-régression. |
 
 ## 4. Invariants et décisions déjà prises
-- `configuration_only` (défaut) : 88 contrôles (85 automatiques + 3 manuels), 1.5.1 et RSA 2.1.1.1.3 exclus. `enriched` : 89 (86 automatiques + 3 manuels), 1.5.1 réintégré uniquement via transaction opérationnelle valide ; RSA toujours exclu. Catalogue normatif inchangé.
+- `configuration_only` (défaut) compte 88 contrôles, dont 85 automatiques et 3 manuels, avec 1.5.1 et 2.1.1.1.3 exclus. `enriched` compte 90 contrôles, dont 87 automatiques et 3 manuels, avec 53 Level 1 et 37 Level 2. Une transaction opérationnelle valide définit le mode enrichi.
 - Ne pas fusionner les deux contrats par écrasement, ni parser la CLI dans les règles CIS. Reconstruire les preuves côté serveur à chaque requête ; ne pas faire confiance aux faits précalculés du client. Le HMAC interne n'authentifie pas un routeur.
 - `show line` : inventaire qualifié complet sans TTY → N/A pour 1.1.5/1.2.8 ; inventaire partiel ne prouve pas l'absence. Distinguer TTY, VTY et numéros absolus/relatifs. Idle EXEC de 1 à 600 s conforme ; 0/never ou >600 s non conforme si preuve qualifiée. Contradictions à examiner.
 - 2B / CIS 1.1.5 enrichi : l'absence qualifiée d'association explicite est FAIL même avec une liste `default`. Ce défaut CIS ne prouve pas l'absence d'authentification effective. Console, VTY et mode configuration seule inchangés.
@@ -57,16 +58,13 @@
 - Ensuite : captures tronquées et contradictoires, TTY présentes (AAA et timeout), limites 600/601 s, inventaire partiel. Campagne A–F au jalon, via comparateur déterministe, non via analyse LLM de 528 lignes.
 - Lancement rapporté : `.\.venv\Scripts\python.exe webapp.py` (exécutable présent, serveur non lancé pendant l'initialisation). API `POST http://127.0.0.1:8000/api/analyze`, champs `configuration`, `os_family`, `input_completeness`, `audit_mode`, `show_outputs` (command/output/declared_completeness) et `security_context` facultatif ; transport et contrat confirmés par lecture ciblée.
 
-## 7. Dernière tâche — Phase 3B G/H/I/L
-- Git : HEAD `2a80593`, workspace initial propre. Travaux précédents préservés ; aucun commit/push, sous-agent ni dépendance ajoutée. Historique Phase 3 dans `docs/phase_show_evidence/PHASE_3_SNMP.md` ; aucune validation indépendante complète revendiquée.
-- Corpus V2 : `C:\Users\achre\Downloads\PHASE3_VALIDATION_G_L_V2_AUTOMATISE\PHASE3_VALIDATION_G_L_V2`, seuls les running-config G/H/I/L sont lus pour les vérifications ciblées. Aucun oracle ou fichier du corpus modifié, aucune campagne V2 complète relancée.
-- Causes reproduites : G/H/L → IncompleteReferenceError ; ports BOOTP inconnus, option ICMP reconnue par TTP mais non représentée/qualifiée, DSCP IPv4 sans règle. I → lignes 90/91/93 UNRECOGNIZED sans indépendance, bloquant le prédicat BGP existant.
-- ACL : alias UDP bootpc/bootps 68/67, validations des ports conservées ; ACLEntry étendu de icmp_type/icmp_code StrictInt 0–255, omis si absents, schéma JSON régénéré. Décodeur ICMPv4 fermé, code absent non inventé, options qualifiées seulement après décodage complet. Suppression par prédicat complet, bindings survivants et historique des seules ACE complètes effectivement supprimées conservés.
-- QoS : règle source-numbered advanced_qos_match_dscp_ipv4, scope root:class-map et parent immédiat vérifié ; projection dscp/ef/ipv4 avec validation/dispatcher existants. match dscp historique et contrat QoS inchangés ; statistiques historiques des 20 configurations non recalculées.
-- BGP : seules les deux formes exactes de politique demandées sont qualifiées, sur voisin/groupe déjà identifié et contexte direct/AF reconnue ; opérandes validés, MAX qualifié conservativement jusqu'à 2147483647. UNRECOGNIZED reste visible ; suffixes, authentification, héritages et voisins dynamiques inconnus restent bloquants via relevant_gap/résolveur existants, inchangés.
-- Résultats : STUDENT-IN conserve ses cinq ACE, ports source eq 68 / destination eq 67 et association ; INTERNET-IN conserve quatre ACE dont type 0 sans code inventé ; VOICE/WAN-QOS, priority percent 20, fair-queue et service-policy output conservés. LAB-I : voisin 198.51.100.1 activé avec secret absent confirmé, CIS 3.3.4.1 FAIL / APPLICABLE.
-- Fichiers : `normalizer/domains/{acl,qos}.py`, `parser/{routing_coverage,run_ttp,validation}.py`, `schemas/router_contract_v1.{py,schema.json}`, `templates/cisco_ios/advanced/qos.ttp`, `templates/rule_metadata.json`, `tests/test_phase3b_targeted.py`, ce checkpoint et `docs/phase_show_evidence/PHASE_3B_GHIL.md`. PortMatch, TTP ACL, gates de publication/références, catalogue CIS et interface graphique inchangés.
-- Vérifications : sélection principale G/H/I/L + égalité schéma publié → 24 réussites (28,03 s) ; après préservation du domaine historique time-range → 8 tests ICMP réussis (15 désélectionnés, 2,48 s) ; deux témoins SNMP/TTY → réussis (6,57 s) ; confirmation explicite du voisin LAB-I → 1 réussite (4,93 s). HTTP/worker réel sur L, réponses strictes, objets/références et exports validés dans les deux modes 88/89. Compilation/imports et diff-check réussis ; commandes exactes dans le rapport 3B.
-- Limites / prochaine action : validation indépendante G/H/I/L par l'équipe ; aucun autre domaine ni Phase 4 commencé. Noms ICMPv4 uniquement, aucune extrapolation ICMPv6 ; variantes BGP non qualifiées restent prudentes. Redémarrer un éventuel ancien serveur après modification du contrat pour éviter l'incident de parent HTTP obsolète rencontré en 2C.
+## 7. Dernière tâche — Phase 4 RSA/SSH
+
+- Le PDF CIS local a été relu aux pages imprimées 94–101 et les formats ont été vérifiés dans les sources Cisco. Les exemples A/B du ZIP fourni ont été lus comme données synthétiques. L’historique G/H/I/L demeure dans `docs/phase_show_evidence/PHASE_3B_GHIL.md`.
+- L’inventaire RSA typé conserve les usages et les métadonnées reconnues. Le décodeur accepte le DER public canonique et compare sa taille avec l’annonce. L’évaluateur utilise la sélection explicite qualifiée. Une demande générique de clé dans une capture SSH qualifiée peut établir le prérequis manquant. Une taille annoncée seule, une clé implicite et les formats anciens non qualifiés restent à examiner.
+- Les propriétés `show ip ssh` alimentent timeout, retries et version sans écraser le running-config. Timeout 61–120 et zéro restent `NORMATIVE_AMBIGUITY`. Une désactivation ne qualifie aucun PASS de version. Les politiques de timeout et de retries explicitement configurées restent évaluables.
+- `requirements.lock` et `wheelhouse/` ajoutent cryptography 50.0.2, cffi 2.1.1 et pycparser 3.12. L’installation locale s’est faite hors ligne depuis les wheels du projet. Les paramètres de taille et de cardinalité restent à 16 captures, 256 Kio par capture et 1 Mio cumulé. Les captures globales consomment ce même budget, dont le solde est disponible pour les détails TTY.
+- La sélection pytest RSA/SSH, UI et témoins SNMP/TTY a donné 31 réussites en 59,76 s, suivies de 2 réussites en 20,54 s après le garde-fou de complétude pour l’absence RSA. Le parcours HTTP réel valide le JSON, les exports et les périmètres 88/90. Dans A/B, les rapports de configuration seule correspondent à l’évaluateur de HEAD avec les mêmes faits normalisés. Le rapport Phase 4 donne les fichiers, les commandes et les limites.
+- Reprise par l’équipe pour la validation indépendante de la Phase 4. Pour un essai manuel, installer le verrou avec `setup.ps1` et redémarrer le serveur avant d’importer les captures. La Phase 5 demeure à faire.
 
 Règle de maintenance : conserver ce fichier court (objectif 80–120 lignes maximum), remplacer les informations obsolètes plutôt qu'ajouter des journaux. Écrire un checkpoint après chaque sous-tâche fonctionnelle, avant une campagne longue et avant de terminer. Réconcilier avec Git et le code ciblé au démarrage. Archiver les rapports détaillés ailleurs et les référencer plutôt que les recopier. Ne pas consigner les secrets ni les sorties CLI brutes. Ne pas démarrer la phase suivante sans demande.

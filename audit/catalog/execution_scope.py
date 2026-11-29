@@ -14,7 +14,7 @@ def exclusions(controls, *, enriched=False):
     return [dict(control_id=item['control_id'], title=indexed[item['control_id']]['title'],
                  status=item['status'], reason=item['reason'])
             for item in policy()['excluded_controls'] if item['control_id'] in indexed
-            and not (enriched and item['control_id'] == '1.5.1')]
+            and not (enriched and item['control_id'] in ('1.5.1', '2.1.1.1.3'))]
 
 
 def automatic_controls(controls, *, enriched=False):

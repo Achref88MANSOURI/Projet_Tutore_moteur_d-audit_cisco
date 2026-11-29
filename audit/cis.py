@@ -87,6 +87,9 @@ def _guard_unknown(evaluator):
                     'Unknown or omitted normalized fact; V1 does not prove exhaustive absence or platform defaults.')
     @wraps(evaluator)
     def evaluate(raw, control, evidence):
+        from .rules.rsa_ssh import CONTROLS as RSA_SSH_CONTROLS, evaluate as evaluate_rsa_ssh
+        if control_id in RSA_SSH_CONTROLS and getattr(evidence, 'rsa_ssh', None) is not None:
+            return evaluate_rsa_ssh(control_id, evidence, lambda: configured(raw, control, evidence))
         if control_id.startswith('1.5.') and getattr(evidence, 'snmp', None) is not None:
             from .rules.snmp import evaluate as evaluate_snmp
             return evaluate_snmp(raw, control_id, evidence, lambda: (
@@ -315,7 +318,7 @@ def audit_cis_normalized(
         raw, input_completeness=input_completeness,
         platform_family=platform_family, evidence=evidence,
         operation_id=evidence_operation_id, operational_transaction=_operational_transaction)
-    enriched = effective_configuration.snmp is not None
+    enriched = effective_configuration.operational_qualified
     excluded = exclusions(catalog_controls, enriched=enriched)
     controls = automatic_controls(catalog_controls, enriched=enriched)
 
@@ -385,8 +388,11 @@ def audit_cis_normalized(
             evaluation = evaluator(
                 raw, control, routing_context if control_id in cis_routing.EVALUATORS else effective_configuration)
             from .rules.snmp import SNMPAssessment
-            if isinstance(evaluation, (TerminalAssessment, SNMPAssessment)):
+            from .rules.rsa_ssh import RSASSHAssessment
+            if isinstance(evaluation, (TerminalAssessment, SNMPAssessment, RSASSHAssessment)):
                 operational_sources = evaluation.sources
+                if isinstance(evaluation, RSASSHAssessment) and evaluation.reason_code and _reason_codes is not None:
+                    _reason_codes[control_id] = evaluation.reason_code
                 if isinstance(evaluation, TerminalAssessment) and _tty_detail_requests is not None:
                     _tty_detail_requests.update(evaluation.missing)
                 evaluation = evaluation.result

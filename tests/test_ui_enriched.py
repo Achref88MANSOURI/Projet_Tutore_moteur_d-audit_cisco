@@ -16,8 +16,8 @@ def test_capabilities_follow_live_parser_registry():
 
     metadata = get_catalog_metadata()
     assert metadata['audit_profile']['eligible_controls'] == 88
-    assert metadata['audit_profile']['enriched_eligible_controls'] == 89
-    assert metadata['audit_profile']['enriched_automatic_controls'] == 86
+    assert metadata['audit_profile']['enriched_eligible_controls'] == 90
+    assert metadata['audit_profile']['enriched_automatic_controls'] == 87
     assert metadata['operational_input'] == {
         'supported_commands': [name for name, adapter in REGISTRY.items() if adapter is not None],
         'max_captures': MAX_CAPTURES,

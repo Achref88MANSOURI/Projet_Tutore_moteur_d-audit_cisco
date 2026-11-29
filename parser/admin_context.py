@@ -3,6 +3,8 @@ import re
 
 
 def allowed(rule, node, nodes, values):
+    if rule.startswith('services_ssh_rsa_keypair'):
+        return node.parent is None
     if rule in ('services_ssh_timeout', 'services_ssh_timeout_remove'):
         return node.parent is None and (rule.endswith('_remove') or 0 <= values['seconds'] <= 120)
     if rule in ('services_ssh_version_remove', 'services_ssh_version_default'):

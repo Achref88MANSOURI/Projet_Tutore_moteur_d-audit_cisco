@@ -30,6 +30,7 @@ def summary(engine, *, terminal_inventory=False):
         elif words[:3] in (['ip','ssh','time-out'],['ip','ssh','timeout']):families=['ssh_timeout']
         elif words[:3]==['ip','ssh','version']:families=['ssh_version']
         elif words[:3]==['ip','ssh','authentication-retries']:families=['ssh_authentication_retries']
+        elif words[:4]==['ip','ssh','rsa','keypair-name']:families=['ssh_rsa_keypair_selection']
         elif words[:2]==['service','dhcp']:families=['dhcp_service']
         elif words[:2]==['ip','identd']:families=['identd']
         elif words[:2]==['service','tcp-keepalives-in']:families=['tcp_keepalives_in']
@@ -149,7 +150,7 @@ def summary(engine, *, terminal_inventory=False):
             # mapped command supersedes an earlier uncertain command only for
             # the same effective line segment.
             if family in {
-                'ssh_timeout', 'ssh_version', 'ssh_authentication_retries',
+                'ssh_timeout', 'ssh_version', 'ssh_authentication_retries', 'ssh_rsa_keypair_selection',
                 'password_encryption', 'aaa_enabled', 'cdp_global',
                 'logging_enabled', 'logging_console', 'logging_trap',
                 'ntp_authenticate', 'dhcp_service', 'identd',

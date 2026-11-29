@@ -224,13 +224,13 @@ def test_published_schema_is_generated_schema():
     assert json.loads(published.read_text(encoding='utf-8')) == router_contract_v1_schema()
 
 
-def test_http_corpus_qos_and_88_89_scope(labs):
+def test_http_corpus_qos_and_88_90_scope(labs):
     from webapp import Handler, LocalServer
     with LocalServer(('127.0.0.1', 0), Handler) as server:
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:
-            for mode, count in [('configuration_only', 88), ('enriched', 89)]:
+            for mode, count in [('configuration_only', 88), ('enriched', 90)]:
                 payload = dict(configuration=labs['L'], os_family='ios', input_completeness='complete', audit_mode=mode)
                 request = Request(f'http://127.0.0.1:{server.server_port}/api/analyze',
                                   data=json.dumps(payload).encode(), headers={'Content-Type': 'application/json'})

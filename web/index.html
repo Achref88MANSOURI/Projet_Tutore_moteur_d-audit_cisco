@@ -205,6 +205,7 @@ interface GigabitEthernet0/0
 <div class="panel-head"><h2 id="supplement-title">Compléter l’audit</h2><button class="secondary" id="reaudit" type="button">Relancer l’audit enrichi</button></div>
 <div style="padding:16px 18px">
 <p class="proof-note">Importez une sortie TXT par commande. Déclarez sa complétude : une sortie partielle ou inconnue ne prouve pas un inventaire complet. Les captures restent en mémoire jusqu’au changement de configuration.</p>
+<p class="proof-note">Limite : 16 captures par analyse, commandes globales et détails TTY compris. Au-delà, un inventaire TTY incomplet reste à examiner ; les résultats de plusieurs analyses ne sont jamais fusionnés en une preuve globale.</p>
 <p id="supplement-status" class="proof-note" role="status"></p>
 <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px">
 <label class="proof-note">SNMP requis pour la supervision ou la gestion

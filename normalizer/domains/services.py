@@ -35,6 +35,7 @@ def handle(state, r):
         'services_ssh_version_remove', 'services_ssh_rsa_keypair',
         'services_ssh_version_default',
         'services_ssh_rsa_keypair_remove', 'services_ssh_source',
+        'services_ssh_rsa_keypair_remove_name', 'services_ssh_rsa_keypair_default',
         'services_ssh_source_remove', 'services_ssh_pubkey_chain',
         'services_ssh_pubkey_chain_remove',
         'services_user', 'services_user_simple', 'services_user_no_format', 'services_user_privilege_no_format',

@@ -83,8 +83,8 @@ RELEVANT_FIELDS = MappingProxyType({
     'show snmp community': ('communities',),
     'show snmp group': ('groups',),
     'show snmp host': ('hosts',),
-    'show crypto key mypubkey rsa': ('key_identity', 'public_key_size', 'usage'),
-    'show ip ssh': ('ssh_version', 'enabled', 'timeout', 'retries'),
+    'show crypto key mypubkey rsa': ('rsa_keys',),
+    'show ip ssh': ('ssh_version', 'enabled', 'timeout', 'retries', 'rsa_keys_absent'),
     'show ip interface': ('interface_identity', 'vrf', 'proxy_arp', 'local_proxy_arp', 'urpf', 'acl'),
     'show ip access-lists': ('acl_identity', 'ordered_entries'),
 })
@@ -163,7 +163,37 @@ class SNMPRemoteEngine(StrictModel):
     port: Annotated[int, Field(ge=1, le=65535)]
 
 
-FactName = Literal['users', 'communities', 'groups', 'hosts', 'local_engine', 'remote_engines',
+RSAKeyName = Annotated[str, Field(max_length=128, pattern=r'^[A-Za-z0-9_][A-Za-z0-9_.:/@+-]*$')]
+RSABits = Annotated[int, Field(ge=1, le=65536)]
+
+
+class RSAKeyObservation(StrictModel):
+    key_name: RSAKeyName
+    usage: Literal['general_purpose', 'signature', 'encryption', 'unknown'] = 'unknown'
+    generated_at: Annotated[str, Field(max_length=80, pattern=r'^[A-Za-z0-9 :+/-]+$')] | None = None
+    announced_bits: RSABits | None = None
+    decoded_bits: RSABits | None = None
+    decode_state: Literal['VALID_DER', 'ABSENT', 'INVALID_DER', 'NON_RSA', 'UNSUPPORTED_FORMAT']
+    size_consistency: Literal['consistent', 'conflict', 'unknown']
+    fingerprint: Annotated[str, Field(pattern=r'^[a-f0-9]{64}$')] | None = None
+    storage: Literal['private-config', 'nvram', 'not specified', 'unknown'] = 'unknown'
+    protection: Literal['locked', 'unlocked', 'unknown'] = 'unknown'
+    exportable: bool | None = None
+
+    @model_validator(mode='after')
+    def consistent(self) -> Self:
+        if (self.decode_state == 'VALID_DER') != (self.decoded_bits is not None):
+            raise ValueError('Invalid RSA decoding projection')
+        expected = ('conflict' if self.announced_bits is not None and self.decoded_bits is not None
+                    and self.announced_bits != self.decoded_bits else
+                    'consistent' if self.decoded_bits is not None else 'unknown')
+        if self.size_consistency != expected or self.fingerprint is not None and self.decoded_bits is None:
+            raise ValueError('Invalid RSA consistency projection')
+        return self
+
+
+FactName = Literal['rsa_keys', 'enabled', 'ssh_version', 'timeout', 'retries', 'rsa_keys_absent',
+                   'users', 'communities', 'groups', 'hosts', 'local_engine', 'remote_engines',
                    'idle_exec_seconds', 'snmp_agent_enabled', 'tty_inventory', 'line_identity',
                    'line_type', 'timeout_state', 'os_family', 'version', 'iosd_version', 'model',
                    'image', 'hostname']
@@ -175,6 +205,7 @@ class ObservedField(StrictModel):
     name: FactName
     coverage: Literal['OBSERVED', 'EXPLICIT_ABSENCE', 'UNKNOWN']
     value: (FactValue | Annotated[tuple[TerminalLine, ...], Field(max_length=2048)]
+            | Annotated[tuple[RSAKeyObservation, ...], Field(max_length=64)]
             | Annotated[tuple[SNMPUser, ...], Field(max_length=512)]
             | Annotated[tuple[SNMPCommunity, ...], Field(max_length=512)]
             | Annotated[tuple[SNMPGroup, ...], Field(max_length=512)]
@@ -184,19 +215,24 @@ class ObservedField(StrictModel):
     @model_validator(mode='after')
     def typed_value(self) -> Self:
         if self.coverage == 'OBSERVED':
-            expected = {'snmp_agent_enabled': bool, 'idle_exec_seconds': int,
+            expected = {'enabled': bool, 'rsa_keys_absent': bool, 'timeout': int, 'retries': int,
+                        'rsa_keys': tuple, 'snmp_agent_enabled': bool, 'idle_exec_seconds': int,
                         'line_identity': int, 'tty_inventory': tuple, 'users': tuple,
                         'communities': tuple, 'groups': tuple, 'hosts': tuple,
                         'remote_engines': tuple}.get(self.name, str)
             if type(self.value) is not expected:
                 raise ValueError('Invalid observed value')
-            row_type = {'users': SNMPUser, 'communities': SNMPCommunity, 'groups': SNMPGroup,
+            row_type = {'rsa_keys': RSAKeyObservation, 'users': SNMPUser, 'communities': SNMPCommunity, 'groups': SNMPGroup,
                         'hosts': SNMPHost, 'remote_engines': SNMPRemoteEngine,
                         'tty_inventory': TerminalLine}.get(self.name)
             if row_type and any(type(row) is not row_type for row in self.value):
                 raise ValueError('Invalid observed inventory type')
             if self.name == 'local_engine' and not re.fullmatch(r'(?:[0-9A-F]{2}){5,32}', self.value):
                 raise ValueError('Invalid engine ID')
+            if self.name in ('timeout', 'retries') and not 0 <= self.value <= (120 if self.name == 'timeout' else 5):
+                raise ValueError('SSH observation outside qualified IOS domain')
+            if self.name == 'ssh_version' and not re.fullmatch(r'[0-9]+\.[0-9]+', self.value):
+                raise ValueError('Invalid exact SSH version')
         elif self.value is not None:
             raise ValueError('Unobserved field has a value')
         return self
@@ -309,5 +345,5 @@ class OperationalPointer(StrictModel):
     operation_id: Annotated[str, Field(pattern=r'^[a-f0-9]{32}$')]
     source: Literal['operational']
     capture_id: CaptureId
-    json_pointer: Annotated[str, Field(pattern=r'^/result/fields/(0|[1-9][0-9]?)/value$')]
+    json_pointer: Annotated[str, Field(pattern=r'^/result/fields/(0|[1-9][0-9]?)/value(?:/(0|[1-9][0-9]?)/(key_name|usage|announced_bits|decoded_bits|decode_state|size_consistency))?$')]
     observed_value: FactValue | None

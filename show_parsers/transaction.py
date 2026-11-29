@@ -4,7 +4,8 @@ import hmac
 import secrets
 
 from audit.configuration_facts import ConfigurationEvidence
-from schemas.operational_evidence_v1 import OperationalEvidenceV1, OperationalPointer, SecurityContext
+from pydantic import ValidationError
+from schemas.operational_evidence_v1 import OperationalEvidenceV1, OperationalPointer, SecurityContext, RSAKeyObservation
 from .inputs import SupplementInput
 from .needs import evidence_needs
 from .preflight import normalize_captures
@@ -42,6 +43,10 @@ class OperationalTransaction:
 
     def validates_pointer(self, document, operation_id, pointer: OperationalPointer):
         bundle = self.project(document, operation_id)
+        try:
+            pointer = OperationalPointer.model_validate(pointer)
+        except ValidationError:
+            return False
         if pointer.operation_id != operation_id:
             return False
         for capture in bundle.captures:
@@ -50,7 +55,17 @@ class OperationalTransaction:
             index = int(pointer.json_pointer.split('/')[3])
             if index < len(capture.result.fields) and not capture.diagnostics:
                 fact = capture.result.fields[index]
+                value = fact.value
+                tokens = pointer.json_pointer.split('/')
+                if len(tokens) == 7:
+                    row = int(tokens[5])
+                    if (fact.name != 'rsa_keys' or type(value) is not tuple or row >= len(value)
+                            or type(value[row]) is not RSAKeyObservation):
+                        return False
+                    value = getattr(value[row], tokens[6])
+                    if value is None:
+                        return False
                 return (fact.coverage in ('OBSERVED', 'EXPLICIT_ABSENCE')
-                        and type(fact.value) is type(pointer.observed_value)
-                        and fact.value == pointer.observed_value)
+                        and type(value) is type(pointer.observed_value)
+                        and value == pointer.observed_value)
         return False

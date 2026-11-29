@@ -358,6 +358,14 @@
 {{ source_line | DIGIT | to_int }} no ip ssh rsa keypair-name
 </group>
 
+<group name="services_ssh_rsa_keypair_remove_name*" method="table" functions="set(True, removed)">
+{{ source_line | DIGIT | to_int }} no ip ssh rsa keypair-name {{ name }}
+</group>
+
+<group name="services_ssh_rsa_keypair_default*" method="table" functions="set(True, reset)">
+{{ source_line | DIGIT | to_int }} default ip ssh rsa keypair-name
+</group>
+
 <group name="services_ssh_timeout*" method="table">
 {{ source_line | DIGIT | to_int }} ip ssh timeout {{ seconds | DIGIT | to_int }}
 </group>

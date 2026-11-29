@@ -180,7 +180,12 @@ def get_catalog_metadata() -> dict:
             "include_lower": CUMULATIVE_INCLUDE_LOWER,
             "catalog_controls": len(controls),
             "eligible_controls": len(eligible),
+            "audit_mode": "configuration_only",
             "enriched_eligible_controls": len(automatic_controls(controls, enriched=True)),
+            "enriched_level_1_controls": sum(c['profile_level'] == 'Level 1'
+                                              for c in automatic_controls(controls, enriched=True)),
+            "enriched_level_2_controls": sum(c['profile_level'] == 'Level 2'
+                                              for c in automatic_controls(controls, enriched=True)),
             "enriched_automatic_controls": sum(c.get('assessment') != 'Manual'
                                                for c in automatic_controls(controls, enriched=True)),
         },

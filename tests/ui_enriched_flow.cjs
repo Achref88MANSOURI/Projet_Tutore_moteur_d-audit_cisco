@@ -53,7 +53,7 @@ async function importCapture(command, text, completeness = 'complete') {
 (async () => {
   await evaluate('loadFile(configFile)');
   await evaluate('runNormalize()');
-  assert.equal(evaluate('report.findings.length'), 89);
+  assert.equal(evaluate('report.findings.length'), 90);
   assert.equal(requests[0].audit_mode, 'enriched');
   assert.equal(requests[0].show_outputs.length, 0);
   assert.equal(requests[0].input_completeness, 'complete');
@@ -61,6 +61,8 @@ async function importCapture(command, text, completeness = 'complete') {
   const inputs = () => get('supplement-list').querySelectorAll('input');
   assert(inputs().some(el => el['aria-label'] === 'Importer show line'));
   assert(inputs().some(el => el['aria-label'] === 'Importer show snmp user'));
+  assert(inputs().some(el => el['aria-label'] === 'Importer show crypto key mypubkey rsa'));
+  assert(inputs().some(el => el['aria-label'] === 'Importer show ip ssh'));
   assert.equal(get('supplement-list').querySelectorAll('select')[0].value, 'unknown');
   const inventory = 'R1#show line\nTty Typ Tx/Rx A Modem Roty AccO AccI Uses\n0 CTY - - - - - 0\n1 TTY - - - - - 0\n2 VTY - - - - - 0\nR1#';
   await importCapture('show line', inventory, 'unknown');
@@ -91,7 +93,7 @@ async function importCapture(command, text, completeness = 'complete') {
   await importCapture('show line 1', detail('00:10:01'));
   await evaluate('runNormalize()');
   assert.equal(status(), 'FAIL');
-  assert.equal(evaluate('report.findings.length'), 89);
+  assert.equal(evaluate('report.findings.length'), 90);
   // Exercise the existing export handlers using updated results.
   evaluate(`downloadJSON = (data) => { globalThis.exportedJSON = JSON.stringify(data); };
     downloadCSV = (headers, rows) => { globalThis.exportedCSV = rows.join('\\n'); };`);
@@ -120,5 +122,5 @@ async function importCapture(command, text, completeness = 'complete') {
   assert.equal(get('snmp-required').value, '');
   assert.equal(get('snmp-notifications-required').value, '');
   assert.equal(get('supplement-panel').hidden, true);
-  console.log('UI flow OK: initial, dynamic imports, retained captures, TTY/SNMP, business context, PASS/FAIL, HTTP failure, exports, reset (89 controls).');
+  console.log('UI flow OK: initial, dynamic imports, retained captures, TTY/SNMP, business context, PASS/FAIL, HTTP failure, exports, reset (90 controls).');
 })().catch(error => { console.error(error); process.exitCode = 1; });

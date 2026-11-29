@@ -234,7 +234,7 @@ def test_http_worker_initial_enrichment_exports_and_scope():
             assert len(config.audit.findings) == 88 and config.audit.execution_counts['EXECUTED'] == 85
             payload['audit_mode'] = 'enriched'
             initial = post(payload)
-            assert len(initial.audit.findings) == 89 and initial.audit.execution_counts['EXECUTED'] == 86
+            assert len(initial.audit.findings) == 90 and initial.audit.execution_counts['EXECUTED'] == 87
             assert initial.audit.execution_counts['MANUAL'] == 3
             assert any(n.target and n.target.command == 'show snmp user' for n in initial.operational_evidence.needs)
             payload.update(security_context={'snmp_required': False}, show_outputs=[
@@ -243,7 +243,7 @@ def test_http_worker_initial_enrichment_exports_and_scope():
             enriched = post(payload)
             assert finding(enriched, '1.5.1').status.value == 'PASS'
             assert finding(enriched, '1.5.10').status.value == 'PASS'
-            assert {c.control_id for c in enriched.audit.scope.excluded_controls} == {'2.1.1.1.3'}
+            assert not enriched.audit.scope.excluded_controls
             # Captures remain client-owned and must be sent again with each analysis.
             repeat = post(payload)
             assert finding(repeat, '1.5.10').status == finding(enriched, '1.5.10').status

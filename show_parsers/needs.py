@@ -50,7 +50,22 @@ def evidence_needs(report, context, reason_codes, detail_requests=(), *, capture
         capture('show snmp engineid', {'1.5.10'}, ('local_engine', 'remote_engines'))
     if context.snmp_notifications_required is True and not usable('show snmp host', 'hosts', complete=True):
         capture('show snmp host', review & {'1.5.7'}, ('hosts',))
-    capture('show crypto key mypubkey rsa', excluded & {'2.1.1.1.3'}, ('key_identity', 'public_key_size'))
+    capture('show crypto key mypubkey rsa', (review | excluded) & {'2.1.1.1.3'}, ('rsa_keys',))
+    ssh_controls = review & {'2.1.1.1.4', '2.1.1.1.5', '2.1.1.2'}
+    ssh = [c for c in captures if c.target.command == 'show ip ssh' and not c.diagnostics]
+    if len(ssh) == 1 and ssh[0].result.value('enabled') is False:
+        ssh_controls = set()  # The known service state explains the unavailable observations.
+    fields = []
+    missing_controls = set()
+    for cid, required in (('2.1.1.1.4', ('timeout',)), ('2.1.1.1.5', ('retries',)),
+                          ('2.1.1.2', ('enabled', 'ssh_version'))):
+        if cid in ssh_controls:
+            missing = [f for f in required if not usable('show ip ssh', f)]
+            if missing:
+                missing_controls.add(cid)
+                fields.extend(missing)
+    if fields:
+        capture('show ip ssh', missing_controls, tuple(dict.fromkeys(fields)))
     if '1.5.1' in review or '1.5.1' in excluded:
         if context.snmp_required is False and not usable('show snmp', 'snmp_agent_enabled'):
             capture('show snmp', {'1.5.1'}, ('snmp_agent_enabled',))

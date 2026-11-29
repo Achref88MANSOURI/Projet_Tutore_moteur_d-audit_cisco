@@ -1,4 +1,6 @@
 {
+  "services_ssh_rsa_keypair_remove_name": {"scope": "global"},
+  "services_ssh_rsa_keypair_default": {"scope": "global"},
   "advanced_qos_match_dscp_ipv4": {
     "scope": "root:class-map"
   },

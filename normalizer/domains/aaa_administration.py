@@ -227,8 +227,13 @@ def ssh(state, record):
         item.authentication_retries = None
     elif rule == 'services_ssh_rsa_keypair':
         item.rsa_keypair_name = values['name']
-    elif rule == 'services_ssh_rsa_keypair_remove':
+    elif rule in ('services_ssh_rsa_keypair_remove', 'services_ssh_rsa_keypair_remove_name', 'services_ssh_rsa_keypair_default'):
+        if rule == 'services_ssh_rsa_keypair_remove_name' and item.rsa_keypair_name not in (None, values['name']):
+            # IOS effect for a different label is not qualified here. Revoke
+            # the old certainty rather than guessing a no-op or implicit key.
+            state.uncertain.add(record['source_line'])
         item.rsa_keypair_name = None
+        state.unbind(path + '/rsa_keypair_name')
     elif rule == 'services_ssh_source':
         item.source_interface = values['interface']
     elif rule == 'services_ssh_source_remove':

@@ -13,6 +13,7 @@ from typing import Any
 from .routing_common import Authentication, Key, Property, Relation, Scope
 from .terminal_lines import ObservedPlatform, TerminalInventory, resolve_platform, resolve_terminals
 from .snmp import SNMPInventory, resolve_snmp
+from .rsa_ssh import RSASSHContext, resolve_rsa_ssh
 
 
 @dataclass(frozen=True)
@@ -46,6 +47,8 @@ class EffectiveConfiguration:
     tty: TerminalInventory | None = None
     observed_platform: ObservedPlatform | None = None
     snmp: SNMPInventory | None = None
+    operational_qualified: bool = False
+    rsa_ssh: RSASSHContext | None = None
 
     @classmethod
     def build(cls, document, *, input_completeness, platform_family,
@@ -62,13 +65,17 @@ class EffectiveConfiguration:
         tty = None
         observed_platform = None
         snmp = None
+        rsa_ssh = None
+        operational_qualified = False
         if trusted and operational_transaction is not None:
             from show_parsers.transaction import OperationalTransaction
             if type(operational_transaction) is OperationalTransaction:
                 bundle = operational_transaction.project(document, operation_id)
+                operational_qualified = True
                 observed_platform = resolve_platform(document, bundle.captures, platform_family)
                 tty = resolve_terminals(document, bundle.captures, platform_family, observed_platform)
                 snmp = resolve_snmp(document, bundle, platform_family, observed_platform)
+                rsa_ssh = resolve_rsa_ssh(document, bundle.captures, platform_family, observed_platform)
         return cls(
             input_completeness=input_completeness,
             platform_family=platform_family,
@@ -79,6 +86,8 @@ class EffectiveConfiguration:
             tty=tty,
             observed_platform=observed_platform,
             snmp=snmp,
+            rsa_ssh=rsa_ssh,
+            operational_qualified=operational_qualified,
         )
 
     def qualifies(self, *, family=None, platforms=('ios', 'iosxe')):
