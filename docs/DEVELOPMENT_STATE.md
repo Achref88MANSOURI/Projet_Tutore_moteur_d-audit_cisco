@@ -1,12 +1,12 @@
 # DEVELOPMENT_STATE — Cisco Audit Engine
 
-> Checkpoint vivant, mis à jour le 2026-11-30 après l’intégration du référentiel d’audit Cisco IOS XE 17.x.
+> Checkpoint vivant, mis à jour le 2026-11-30 après la simplification de l’interface IOS 15 / IOS XE 17.
 
 ## 1. Objectif et sources de vérité
 - Workspace : `C:\Users\achre\tutoré\network-config-normalizer-ttp`.
 - Audit déterministe des configurations selon CIS IOS 15 v4.1.1 et CIS IOS XE 17.x v2.2.2, niveaux 1 et 2. IOS 15 accepte les sorties show importées manuellement.
 - Règles permanentes : `AGENTS.md`. Spécification : `MISSION_CODEX_AUDIT_SHOW.md` (racine). Lire uniquement la section utile.
-- HEAD vérifié `4bea9a1cbfc81a84a4dbe40bfafd3e8567645de1` (ios 17). Le dossier local `iosxe17_audit/` est le package d’origine de cette intégration.
+- HEAD vérifié `7b12a4a036f4a1195742a9d0676e3d9c0423bf45` (ios 17 cis). Le workspace était propre au début de la simplification.
 
 ## 2. Carte technique (présence vérifiée ; relire les contrats si touchés)
 - Configuration brute → TTP → `RouterContractV1` + `ConfigurationEvidence`.
@@ -90,11 +90,19 @@
 - Le corpus synthétique couvre 17.6, 17.9 et 17.12. Tests ciblés du corpus et du schéma réussis. LAB-H et LAB-I en mode IOS 15 donnent chacun 88 couples verdict/applicabilité identiques à `ea91862` et le même document normalisé.
 - Suite complète sur `ea91862` puis après intégration. 432 puis 447 réussites, 4 ignorés et les mêmes 5 échecs préexistants. Compilation, export CLI et `git diff --check` réussis. La qualification par image sur matériel reste à faire. Sources, résultats détaillés et matrice dans [le rapport de parsing IOS XE 17](IOS_XE_17_PARSING_NORMALIZATION.md).
 
-## 11. Dernière tâche — Audit CIS IOS XE 17.x v2.2.2
+## 11. Audit CIS IOS XE 17.x v2.2.2
 
 - Catalogue vérifié contre le PDF local. Profil cumulatif de 84 contrôles, dont 51 automatiques et 33 manuels. Sept prédicats XE et 44 adaptateurs qualifiés raccordés dans `audit/cis_xe17.py` et `audit/rules/xe17.py`. Les arbitrages non établis restent en revue.
 - Sélection du référentiel dans le moteur, la CLI, l’API et l’interface. L’audit XE utilise la configuration seule et exige la provenance scellée pour conclure. Périmètres IOS 15 de 88 et 90 contrôles et flux de captures historiques conservés.
 - Cinq tests existants réussis. Compilation, imports, schéma, syntaxe JavaScript, registre, exports CLI et `git diff --check` vérifiés. Application réelle avec HTTP 200 pour les trois fixtures XE existantes, provenance disponible et compteurs 84/51/33. Version incompatible rejetée en HTTP 422.
 - Prochaine action pour l’équipe. Validation manuelle des verdicts et des téléchargements HTML/CSV sur les configurations cibles. Sources, fichiers et procédure dans [le rapport d’intégration CIS XE 17](IOS_XE_17_CIS_AUDIT_INTEGRATION.md).
+
+## 12. Dernière tâche — Simplification de l’interface
+
+- `web/index.html` propose les deux systèmes, l’import ou la saisie, puis l’analyse. Le profil cumulatif et le mode sont automatiques. La configuration est supposée complète. Seul IOS 15 affiche les preuves complémentaires après l’analyse initiale et demande la complétude des captures.
+- Un changement de système conserve la configuration et son nom, réinitialise résultats, filtres, statistiques, captures et exports, annule les requêtes côté navigateur et recharge immédiatement les métadonnées. Les réponses obsolètes sont ignorées. Le manifeste IOS 15 conserve son identifiant d’archive historique.
+- Compilation, imports, syntaxe JavaScript, cohérence des registres et `git diff --check` vérifiés. Application réelle sur localhost, interface, santé, catalogues et manifestes disponibles en HTTP 200. Périmètres métadonnées IOS 15 de 88/90 et XE de 84 (51 automatiques, 33 manuels).
+- Le contrôle interactif s’est arrêté avant l’ouverture de la page, l’outil n’ayant pas pu identifier l’URL d’Opera. Requêtes, annulation et exports relus statiquement. Aucun audit de configuration lancé pendant cette mission.
+- Reprise manuelle. Lancer `..venvScriptspython.exe webapp.py`, puis ouvrir `http://127.0.0.1:8000`. Vérifier le basculement en cours d’analyse, les exports et les verdicts sur les fichiers de l’équipe.
 
 Règle de maintenance : conserver ce fichier court (objectif 80–120 lignes maximum), remplacer les informations obsolètes plutôt qu'ajouter des journaux. Écrire un checkpoint après chaque sous-tâche fonctionnelle, avant une campagne longue et avant de terminer. Réconcilier avec Git et le code ciblé au démarrage. Archiver les rapports détaillés ailleurs et les référencer plutôt que les recopier. Ne pas consigner les secrets ni les sorties CLI brutes. Ne pas démarrer la phase suivante sans demande.
