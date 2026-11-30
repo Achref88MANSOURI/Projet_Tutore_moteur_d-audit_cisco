@@ -43,6 +43,8 @@ def context_allowed(rule, node, nodes):
 
 
 def validate(rule, values):
+    if rule.startswith('xe17_http_aaa_command_authz') and (type(values.get('level')) is not int or not 0 <= values['level'] <= 15):
+        raise ValueError('Invalid HTTP command authorization privilege')
     bounds = {
         'count': 16, 'idle_seconds': 600, 'life_seconds': 86400,
         'request_limit': 86400, 'frequency': 65535, 'remote_port': 65535,

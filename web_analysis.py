@@ -21,9 +21,11 @@ from audit.resolvers.routing_common import RoutingResolution
 
 from audit.catalog.xe17_loader import (BENCHMARK_ID, LEGACY_ID, BenchmarkMismatch, CISIOSXE17Catalog,
                                       XE17_PROFILE_NAME, XE17_SCOPE_ID)
+from parser.run_all_source import SourceError, prepare
 
 OUTPUT_LIMIT_EXIT = 3
 BENCHMARK_MISMATCH_EXIT = 4
+SOURCE_INPUT_EXIT = 5
 
 
 class AnalysisInputError(ValueError):
@@ -46,6 +48,7 @@ class AnalysisRequest(SupplementInput):
     profile_level: StrictInt = 2
     include_lower: StrictBool = True
     input_completeness: Literal['complete', 'partial', 'unknown'] = 'unknown'
+    configuration_source: Literal['unknown', 'running_config_all'] = 'unknown'
 
 
 class AnalysisResponse(BaseModel):
@@ -90,10 +93,16 @@ def validate_request(payload):
         raise AnalysisInputError('Invalid analysis request') from None
     if size > MAX_CONFIG_BYTES:
         raise AnalysisInputTooLarge('Analysis input limit exceeded')
-    from cis_operation import CUMULATIVE_INCLUDE_LOWER, CUMULATIVE_PROFILE_LEVEL, check_benchmark_request
+    from cis_operation import (CUMULATIVE_INCLUDE_LOWER, CUMULATIVE_PROFILE_LEVEL, check_benchmark_request,
+                               resolve_configuration_source)
     check_benchmark_request(request.benchmark, request.os_family, request.audit_mode)
+    try:
+        source = resolve_configuration_source(request.benchmark, request.configuration_source)
+    except SourceError:
+        raise AnalysisInputError('Invalid configuration source') from None
     return request.model_copy(update={
         'configuration': configuration,
+        'configuration_source': source,
         'profile_level': CUMULATIVE_PROFILE_LEVEL,
         'include_lower': CUMULATIVE_INCLUDE_LOWER,
     })
@@ -165,6 +174,13 @@ def validate_public_response(response, *, audit_mode=None, benchmark=None):
                 response.routing_resolution.platform_family != scope.platform_family or
                 response.routing_resolution.input_completeness != scope.input_completeness):
             raise ValueError('Inconsistent routing audit qualification')
+        profile = report.profile
+        if (profile.get('configuration_source') != 'running_config_all'
+                or profile.get('source_origin') not in ('command_echo', 'declared_only')
+                or profile.get('source_completeness') != scope.input_completeness
+                or profile.get('source_default_origin') != 'not_distinguished'
+                or (profile['source_origin'] == 'declared_only' and scope.input_completeness == 'complete')):
+            raise ValueError('Inconsistent run-all source qualification')
     elif response.audit.profile.get('cis_enabled'):
         from cis_operation import CUMULATIVE_PROFILE_NAME
         if scope is None:
@@ -232,6 +248,10 @@ def analyze_request(payload, *, official=True, provenance_limits=None, provenanc
     from cis_operation import analyze_transaction
     from audit.resolvers.routing import resolve_routing
     request = validate_request(payload)
+    source = None
+    if request.configuration_source == 'running_config_all':
+        source = prepare(request.configuration, os_family=request.os_family, requested=request.input_completeness)
+        request = request.model_copy(update={'configuration': source.text, 'input_completeness': source.completeness})
     facts = {}
     result = normalize_with_provenance(request.configuration, os_family=request.os_family, official=official,
                                        limits=provenance_limits, on_provenance_error='unavailable',
@@ -240,6 +260,8 @@ def analyze_request(payload, *, official=True, provenance_limits=None, provenanc
     report, context, observation = analyze_transaction(
         result, facts, os_family=request.os_family, input_completeness=request.input_completeness,
         supplement=request, benchmark=request.benchmark)
+    if source is not None:
+        report = report.model_copy(update={'profile': {**report.profile, **source.profile()}})
     kwargs = {} if provenance_max_bytes is None else {'max_bytes': provenance_max_bytes}
     proof = enrich_findings(result, report, document_id=document_id, **kwargs)
     diagnostics = evaluate_configuration_diagnostics(
@@ -273,6 +295,8 @@ def main():
         return 0
     except BenchmarkMismatch:
         return BENCHMARK_MISMATCH_EXIT
+    except SourceError:
+        return SOURCE_INPUT_EXIT
     except Exception:
         return 1
 

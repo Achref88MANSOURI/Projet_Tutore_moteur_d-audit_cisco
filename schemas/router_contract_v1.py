@@ -7,7 +7,7 @@ exclude_none/exclude_unset to retain the fixed topology. No operational or audit
 from __future__ import annotations
 from ipaddress import IPv4Address as _IPv4Address, IPv6Address as _IPv6Address, IPv4Network, IPv6Network, ip_network
 from typing import Annotated, Literal, get_args, get_origin
-from pydantic import BaseModel, ConfigDict, Field, IPvAnyAddress as _IPvAnyAddress, IPvAnyNetwork as _IPvAnyNetwork, StrictStr, StrictInt, StrictBool, BeforeValidator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, IPvAnyAddress as _IPvAnyAddress, IPvAnyNetwork as _IPvAnyNetwork, StrictStr, StrictInt, StrictBool, BeforeValidator, field_validator, model_validator
 
 
 def _ip_input(value):
@@ -1164,7 +1164,15 @@ class WebAuthParameterMap(Contract):
     banner_text_present: StrictBool | None = None
 
 
+class HTTPAuthorizationBinding(Contract):
+    privilege_level: StrictInt = Field(ge=0, le=15)
+    method_list: Name
+
+
 class HTTP(Contract):
+    authorization_exec_method_list: Name | None = Field(default=None, exclude_if=_absent)
+    authorization_command_method_lists: list[HTTPAuthorizationBinding] | None = Field(
+        default=None, max_length=16, exclude_if=_absent)
     authentication_method_list: Name | None = Field(default=None, exclude_if=_absent)
     authentication_setting: Literal['configured', 'reset'] | None = Field(default=None, exclude_if=_absent)
     max_connections: StrictInt | None = Field(default=None, exclude_if=_absent, ge=1, le=16)
@@ -1178,6 +1186,13 @@ class HTTP(Contract):
     webauth_parameter_maps: list[WebAuthParameterMap] | None = Field(default=None, exclude_if=_absent)
     enabled: StrictBool | None = None
     authentication: Literal['local', 'aaa', 'enable', 'other'] | None = None
+
+    @field_validator('authorization_command_method_lists')
+    @classmethod
+    def unique_authorization_levels(cls, bindings):
+        if bindings is not None and len({binding.privilege_level for binding in bindings}) != len(bindings):
+            raise ValueError('Duplicate HTTP command authorization level')
+        return bindings
 
 
 class Management(Contract):

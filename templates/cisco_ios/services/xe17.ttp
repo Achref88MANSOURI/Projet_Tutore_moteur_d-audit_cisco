@@ -137,3 +137,19 @@
 <group name="xe17_snmp_user_remote_port_remove*" method="table">
 {{ source_line | DIGIT | to_int }} no snmp-server user {{ username }} {{ group }} remote {{ remote_ip }} udp-port {{ remote_port | DIGIT | to_int }} v3
 </group>
+
+<group name="xe17_http_aaa_exec_authz*" method="table">
+{{ source_line | DIGIT | to_int }} ip http authentication aaa exec-authorization {{ list_name }}
+</group>
+
+<group name="xe17_http_aaa_exec_authz_no*" method="table">
+{{ source_line | DIGIT | to_int }} no ip http authentication aaa exec-authorization {{ list_name }}
+</group>
+
+<group name="xe17_http_aaa_command_authz*" method="table">
+{{ source_line | DIGIT | to_int }} ip http authentication aaa command-authorization {{ level | DIGIT | to_int }} {{ list_name }}
+</group>
+
+<group name="xe17_http_aaa_command_authz_no*" method="table">
+{{ source_line | DIGIT | to_int }} no ip http authentication aaa command-authorization {{ level | DIGIT | to_int }} {{ list_name }}
+</group>

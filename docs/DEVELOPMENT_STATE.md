@@ -1,12 +1,12 @@
 # DEVELOPMENT_STATE — Cisco Audit Engine
 
-> Checkpoint vivant, mis à jour le 2026-11-30 après la simplification de l’interface IOS 15 / IOS XE 17.
+> Checkpoint vivant, mis à jour le 2026-11-30 après l’intégration de l’audit local XE 17 sur running-config all.
 
 ## 1. Objectif et sources de vérité
 - Workspace : `C:\Users\achre\tutoré\network-config-normalizer-ttp`.
 - Audit déterministe des configurations selon CIS IOS 15 v4.1.1 et CIS IOS XE 17.x v2.2.2, niveaux 1 et 2. IOS 15 accepte les sorties show importées manuellement.
 - Règles permanentes : `AGENTS.md`. Spécification : `MISSION_CODEX_AUDIT_SHOW.md` (racine). Lire uniquement la section utile.
-- HEAD vérifié `7b12a4a036f4a1195742a9d0676e3d9c0423bf45` (ios 17 cis). Le workspace était propre au début de la simplification.
+- HEAD vérifié `9b6be0a820f6847fa78cb1343b198467e4e66247` (ios 17 cis interface). Seul le package local `xe17_runall_local_update/` était non suivi avant intervention.
 
 ## 2. Carte technique (présence vérifiée ; relire les contrats si touchés)
 - Configuration brute → TTP → `RouterContractV1` + `ConfigurationEvidence`.
@@ -97,12 +97,19 @@
 - Cinq tests existants réussis. Compilation, imports, schéma, syntaxe JavaScript, registre, exports CLI et `git diff --check` vérifiés. Application réelle avec HTTP 200 pour les trois fixtures XE existantes, provenance disponible et compteurs 84/51/33. Version incompatible rejetée en HTTP 422.
 - Prochaine action pour l’équipe. Validation manuelle des verdicts et des téléchargements HTML/CSV sur les configurations cibles. Sources, fichiers et procédure dans [le rapport d’intégration CIS XE 17](IOS_XE_17_CIS_AUDIT_INTEGRATION.md).
 
-## 12. Dernière tâche — Simplification de l’interface
+## 12. Simplification de l’interface
 
 - `web/index.html` propose les deux systèmes, l’import ou la saisie, puis l’analyse. Le profil cumulatif et le mode sont automatiques. La configuration est supposée complète. Seul IOS 15 affiche les preuves complémentaires après l’analyse initiale et demande la complétude des captures.
 - Un changement de système conserve la configuration et son nom, réinitialise résultats, filtres, statistiques, captures et exports, annule les requêtes côté navigateur et recharge immédiatement les métadonnées. Les réponses obsolètes sont ignorées. Le manifeste IOS 15 conserve son identifiant d’archive historique.
 - Compilation, imports, syntaxe JavaScript, cohérence des registres et `git diff --check` vérifiés. Application réelle sur localhost, interface, santé, catalogues et manifestes disponibles en HTTP 200. Périmètres métadonnées IOS 15 de 88/90 et XE de 84 (51 automatiques, 33 manuels).
 - Le contrôle interactif s’est arrêté avant l’ouverture de la page, l’outil n’ayant pas pu identifier l’URL d’Opera. Requêtes, annulation et exports relus statiquement. Aucun audit de configuration lancé pendant cette mission.
-- Reprise manuelle. Lancer `..venvScriptspython.exe webapp.py`, puis ouvrir `http://127.0.0.1:8000`. Vérifier le basculement en cours d’analyse, les exports et les verdicts sur les fichiers de l’équipe.
+- Reprise manuelle. Lancer `.\.venv\Scripts\python.exe webapp.py`, puis ouvrir `http://127.0.0.1:8000`. Vérifier le basculement en cours d’analyse, les exports et les verdicts sur les fichiers de l’équipe.
+
+## 13. Dernière tâche — Audit local XE 17 sur running-config all
+
+- Source Web/Python qualifiée sans choix supplémentaire. Les enveloppes laissent les numéros intacts. Sans `end`, la capture est partielle. Sans écho, son origine est déclarée et sa complétude au mieux inconnue. Autorisations HTTP AAA séparées du login et schéma RouterContractV1 régénéré.
+- Périmètre XE conservé à 84 contrôles (51 Automated, 33 Manual). La politique locale traite les exceptions métier et les trois contrôles topologiques comme des motifs de revue. Le registre Python facultatif totalise 19 commandes, dont 12 adaptateurs historiques. Le rapprochement conserve le rapport configuré et peut seulement ramener un verdict en revue.
+- 19 modules compilés, imports, quatre règles TTP chargées, modèles et schéma vérifiés. Métadonnées des 84 contrôles comparées au PDF local. Syntaxe JavaScript et `git diff --check` réussis. Interface, santé, catalogues et manifestes réels en HTTP 200, avec les périmètres IOS 15 de 88/90 et XE de 84.
+- Reprise par l’équipe sur les captures d’équipement. Aucune configuration ni capture complémentaire n’a été analysée pendant l’intégration. Procédure, fichiers et variantes non couvertes dans [le rapport d’audit local XE 17](IOS_XE17_RUN_ALL_LOCAL_AUDIT.md).
 
 Règle de maintenance : conserver ce fichier court (objectif 80–120 lignes maximum), remplacer les informations obsolètes plutôt qu'ajouter des journaux. Écrire un checkpoint après chaque sous-tâche fonctionnelle, avant une campagne longue et avant de terminer. Réconcilier avec Git et le code ciblé au démarrage. Archiver les rapports détaillés ailleurs et les référencer plutôt que les recopier. Ne pas consigner les secrets ni les sorties CLI brutes. Ne pas démarrer la phase suivante sans demande.

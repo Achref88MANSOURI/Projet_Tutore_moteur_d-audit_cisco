@@ -12,6 +12,7 @@ from show_parsers.inputs import SupplementInput
 from show_parsers.transaction import OperationalTransaction
 from audit.models import AuditReport
 from audit.catalog.xe17_loader import BENCHMARK_ID, LEGACY_ID, BenchmarkMismatch
+from parser.run_all_source import SourceError, prepare
 from audit.diagnostics import ConfigurationDiagnostic, evaluate_configuration_diagnostics
 from audit.configuration_facts import ConfigurationEvidence, ConfigurationFacts
 from audit.resolvers.routing_common import RoutingResolution
@@ -41,6 +42,16 @@ def check_benchmark_request(benchmark, os_family, audit_mode):
         raise BenchmarkMismatch('CIS IOS 15 exige la famille Cisco IOS.')
     if benchmark == BENCHMARK_ID and (os_family != 'iosxe' or audit_mode != 'configuration_only'):
         raise BenchmarkMismatch('CIS XE 17 exige la famille IOS XE et le mode configuration seule.')
+
+
+def resolve_configuration_source(benchmark, source):
+    if source not in ('unknown', 'running_config_all'):
+        raise SourceError('Unknown configuration source')
+    if benchmark == BENCHMARK_ID:
+        return 'running_config_all'
+    if source != 'unknown':
+        raise SourceError('Running-config all source requires the XE17 benchmark')
+    return source
 
 
 def analyze_transaction(result, facts, *, os_family, input_completeness, supplement, benchmark=None,
@@ -80,11 +91,12 @@ def analyze_transaction(result, facts, *, os_family, input_completeness, supplem
 
 def analyze(text, *, os_family='ios', official=True, profile_level=2, include_lower=True,
             input_completeness='unknown', audit_mode='configuration_only', show_outputs=(), security_context=None,
-            benchmark=None):
+            benchmark=None, configuration_source='unknown'):
     if (type(profile_level) is not int or profile_level not in (1, 2) or type(include_lower) is not bool
             or input_completeness not in ('complete', 'partial', 'unknown')):
         raise ValueError('Invalid audit profile')
     check_benchmark_request(benchmark, os_family, audit_mode)
+    configuration_source = resolve_configuration_source(benchmark, configuration_source)
     from cli import normalize_with_provenance
     from audit.provenance import enrich_findings
     from audit.resolvers.routing import resolve_routing
@@ -93,6 +105,10 @@ def analyze(text, *, os_family='ios', official=True, profile_level=2, include_lo
     try:
         supplement = SupplementInput(audit_mode=audit_mode, show_outputs=show_outputs, security_context=security_context)
         supplement.check_size()
+        source = None
+        if configuration_source == 'running_config_all':
+            source = prepare(text, os_family=os_family, requested=input_completeness)
+            text, input_completeness = source.text, source.completeness
         # Match the trusted worker's policy: library diagnostics never publish CLI.
         with _OPERATION_LOCK, contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             facts = {}
@@ -102,6 +118,8 @@ def analyze(text, *, os_family='ios', official=True, profile_level=2, include_lo
             report, context, observation = analyze_transaction(
                 result, facts, os_family=os_family, input_completeness=input_completeness, supplement=supplement,
                 benchmark=benchmark, profile_level=profile_level, include_lower=include_lower)
+            if source is not None:
+                report = report.model_copy(update={'profile': {**report.profile, **source.profile()}})
             enriched = enrich_findings(result, report, document_id=result.document_id)
             basis = {cid: 'NOT_DEMONSTRATED' for cid in ('1.5.2', '1.5.3')}
             for finding in report.findings:
@@ -119,7 +137,7 @@ def analyze(text, *, os_family='ios', official=True, profile_level=2, include_lo
                         operation_id=context.operation_id)),
                 routing_resolution=resolve_routing(result.normalized, input_completeness=input_completeness,
                                                    platform_family=os_family))
-    except BenchmarkMismatch:
+    except (BenchmarkMismatch, SourceError):
         raise
     except Exception:
         raise ValueError('Configuration analysis failed') from None

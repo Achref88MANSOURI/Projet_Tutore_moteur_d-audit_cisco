@@ -1,0 +1,2256 @@
+{
+  "benchmark": "CIS_IOS_XE_17_V2_2_2",
+  "policy": "single_device_no_external_context",
+  "controls": [
+    {
+      "id": "1.1.1",
+      "title": "Enable 'aaa new-model'",
+      "assessment": "Automated",
+      "page": "16",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "18",
+      "legacy_id": "1.1.1",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "1.1",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show running-config | inc aaa new-model"
+      ],
+      "dependencies": [
+        "configuration"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "1.1.2",
+      "title": "Enable 'aaa authentication login'",
+      "assessment": "Automated",
+      "page": "18",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "20",
+      "legacy_id": "1.1.2",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "1.1",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show running-config | incl aaa authentication login"
+      ],
+      "dependencies": [
+        "configuration"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "1.1.3",
+      "title": "Enable 'aaa authentication enable default'",
+      "assessment": "Automated",
+      "page": "20",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "22",
+      "legacy_id": "1.1.3",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "1.1",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show running-config | incl aaa authentication enable"
+      ],
+      "dependencies": [
+        "configuration"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "1.1.4",
+      "title": "Set 'login authentication for 'line vty'",
+      "assessment": "Automated",
+      "page": "22",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "24",
+      "legacy_id": "1.1.6",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "1.1",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show running-config | sec line | incl login authentication"
+      ],
+      "dependencies": [
+        "configuration"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "1.1.5",
+      "title": "Set 'login authentication for 'ip http'",
+      "assessment": "Automated",
+      "page": "24",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "26",
+      "legacy_id": "",
+      "strategy": "native",
+      "predicate": "http_auth",
+      "family": "1.1",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show running-config | inc ip http authentication"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation",
+        "normative_ambiguity"
+      ],
+      "optional_commands": [
+        "show ip http server status",
+        "show ip http server secure status"
+      ],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "1.1.6",
+      "title": "Set 'aaa accounting' to log all privileged use commands using 'commands 15'",
+      "assessment": "Automated",
+      "page": "26",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "28",
+      "legacy_id": "1.1.7",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "1.1",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show running-config | incl aaa accounting commands"
+      ],
+      "dependencies": [
+        "configuration"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "1.1.7",
+      "title": "Set 'aaa accounting connection'",
+      "assessment": "Automated",
+      "page": "28",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "30",
+      "legacy_id": "1.1.8",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "1.1",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show running-config | incl aaa accounting connection"
+      ],
+      "dependencies": [
+        "configuration"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "1.1.8",
+      "title": "Set 'aaa accounting exec'",
+      "assessment": "Automated",
+      "page": "30",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "32",
+      "legacy_id": "1.1.9",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "1.1",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show running-config | incl aaa accounting exec"
+      ],
+      "dependencies": [
+        "configuration"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "1.1.9",
+      "title": "Set 'aaa accounting network'",
+      "assessment": "Automated",
+      "page": "32",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "34",
+      "legacy_id": "1.1.10",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "1.1",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show running-config | incl aaa accounting network"
+      ],
+      "dependencies": [
+        "configuration"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "1.1.10",
+      "title": "Set 'aaa accounting system'",
+      "assessment": "Automated",
+      "page": "34",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "36",
+      "legacy_id": "1.1.11",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "1.1",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show running-config | incl aaa accounting system"
+      ],
+      "dependencies": [
+        "configuration"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "1.2.1",
+      "title": "Set 'privilege 1' for local users",
+      "assessment": "Manual",
+      "page": "37",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "39",
+      "legacy_id": "1.2.1",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "1.2",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show running-config | incl privilege"
+      ],
+      "dependencies": [
+        "configuration",
+        "business_context"
+      ],
+      "optional_commands": [],
+      "context_exception": true,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Privileged accounts may implement an approved administration role.",
+      "policy": "CONTEXTUAL_DEVIATION_REVIEW"
+    },
+    {
+      "id": "1.2.2",
+      "title": "Set 'transport input ssh' for 'line vty' connections",
+      "assessment": "Automated",
+      "page": "39",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "41",
+      "legacy_id": "1.2.2",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "1.2",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show running-config | sec vty"
+      ],
+      "dependencies": [
+        "configuration"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "1.2.3",
+      "title": "Set 'no exec' for 'line aux 0'",
+      "assessment": "Automated",
+      "page": "41",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "43",
+      "legacy_id": "1.2.3",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "1.2",
+      "cis_audit_source": "running_config_all",
+      "cis_audit_commands": [
+        "show running-config all | sec aux"
+      ],
+      "dependencies": [
+        "configuration",
+        "hardware"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "1.2.4",
+      "title": "Create 'access-list' for use with 'line vty'",
+      "assessment": "Manual",
+      "page": "43",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "45",
+      "legacy_id": "1.2.4",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "1.2",
+      "cis_audit_source": "specialized_show",
+      "cis_audit_commands": [
+        "sh ip access-list <vty_acl_number>"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation",
+        "business_context"
+      ],
+      "optional_commands": [
+        "show ip access-lists <acl>"
+      ],
+      "context_exception": true,
+      "topology_required": false,
+      "observation_needed_for_full_claim": true,
+      "reason": "Authorized administration sources are unknown.",
+      "policy": "CONTEXTUAL_DEVIATION_REVIEW"
+    },
+    {
+      "id": "1.2.5",
+      "title": "Set 'access-class' for 'line vty'",
+      "assessment": "Automated",
+      "page": "45",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "47",
+      "legacy_id": "1.2.5",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "1.2",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "sh run | sec vty <line-number> <ending-line-number>"
+      ],
+      "dependencies": [
+        "configuration",
+        "business_context"
+      ],
+      "optional_commands": [],
+      "context_exception": true,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Authorized administration sources and ACL policy are unknown.",
+      "policy": "CONTEXTUAL_DEVIATION_REVIEW"
+    },
+    {
+      "id": "1.2.6",
+      "title": "Set 'exec-timeout' to less than or equal to 10 minutes for 'line aux 0'",
+      "assessment": "Automated",
+      "page": "47",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "49",
+      "legacy_id": "1.2.6",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "1.2",
+      "cis_audit_source": "running_config_all",
+      "cis_audit_commands": [
+        "show running-config all | sec line aux 0"
+      ],
+      "dependencies": [
+        "configuration",
+        "hardware"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "1.2.7",
+      "title": "Set 'exec-timeout' to less than or equal to 10 minutes 'line console 0'",
+      "assessment": "Automated",
+      "page": "49",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "51",
+      "legacy_id": "1.2.7",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "1.2",
+      "cis_audit_source": "running_config_all",
+      "cis_audit_commands": [
+        "show running-config all | section line con 0"
+      ],
+      "dependencies": [
+        "configuration",
+        "hardware",
+        "normative_ambiguity"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "1.2.8",
+      "title": "Set 'exec-timeout' to less than or equal to 10 minutes 'line vty'",
+      "assessment": "Automated",
+      "page": "51",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "53",
+      "legacy_id": "1.2.9",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "1.2",
+      "cis_audit_source": "specialized_show",
+      "cis_audit_commands": [
+        "sh line vty <tty_line_number> | begin Timeout"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation",
+        "hardware"
+      ],
+      "optional_commands": [
+        "show line vty <relative-id>",
+        "show line",
+        "show line <absolute-id>"
+      ],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": true,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "1.2.9",
+      "title": "Set 'http Secure-server' limit",
+      "assessment": "Automated",
+      "page": "53",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "55",
+      "legacy_id": "",
+      "strategy": "native",
+      "predicate": "http_connections",
+      "family": "1.2",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show run | inc ip http secure-server"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation",
+        "normative_ambiguity"
+      ],
+      "optional_commands": [
+        "show ip http server status"
+      ],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "1.2.10",
+      "title": "Set 'exec-timeout' to less than or equal to 10 min on 'ip http'",
+      "assessment": "Automated",
+      "page": "55",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "57",
+      "legacy_id": "",
+      "strategy": "native",
+      "predicate": "http_idle",
+      "family": "1.2",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "sh run | beg ip http timeout-policy"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation"
+      ],
+      "optional_commands": [
+        "show ip http server status"
+      ],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "1.3.1",
+      "title": "Set the 'banner-text' for 'banner exec'",
+      "assessment": "Automated",
+      "page": "58",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "60",
+      "legacy_id": "1.3.1",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "1.3",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "sh running-config | beg banner exec"
+      ],
+      "dependencies": [
+        "configuration"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "1.3.2",
+      "title": "Set the 'banner-text' for 'banner login'",
+      "assessment": "Automated",
+      "page": "60",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "62",
+      "legacy_id": "1.3.2",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "1.3",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show running-config | beg banner login"
+      ],
+      "dependencies": [
+        "configuration"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "1.3.3",
+      "title": "Set the 'banner-text' for 'banner motd'",
+      "assessment": "Automated",
+      "page": "62",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "64",
+      "legacy_id": "1.3.3",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "1.3",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "sh running-config | beg banner motd"
+      ],
+      "dependencies": [
+        "configuration"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "1.3.4",
+      "title": "Set the 'banner-text' for 'webauth banner'",
+      "assessment": "Automated",
+      "page": "64",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "66",
+      "legacy_id": "",
+      "strategy": "native",
+      "predicate": "webauth",
+      "family": "1.3",
+      "cis_audit_source": "specialized_show",
+      "cis_audit_commands": [
+        "show ip admission auth-proxy-banner http"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation"
+      ],
+      "optional_commands": [
+        "show ip admission auth-proxy-banner http",
+        "show ip admission status banners"
+      ],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": true,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "1.4.1",
+      "title": "Set 'password' for 'enable secret'",
+      "assessment": "Automated",
+      "page": "67",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "69",
+      "legacy_id": "1.4.1",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "1.4",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "sh run | incl enable secret"
+      ],
+      "dependencies": [
+        "configuration"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "1.4.2",
+      "title": "Enable 'service password-encryption'",
+      "assessment": "Automated",
+      "page": "69",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "71",
+      "legacy_id": "1.4.2",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "1.4",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "sh run | incl service password-encryption"
+      ],
+      "dependencies": [
+        "configuration"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "1.4.3",
+      "title": "Set 'username secret' for all local users",
+      "assessment": "Automated",
+      "page": "71",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "73",
+      "legacy_id": "1.4.3",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "1.4",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show run | incl username"
+      ],
+      "dependencies": [
+        "configuration"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "1.5.1",
+      "title": "Set 'no snmp-server' to disable SNMP when unused",
+      "assessment": "Manual",
+      "page": "74",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "76",
+      "legacy_id": "1.5.1",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "1.5",
+      "cis_audit_source": "specialized_show",
+      "cis_audit_commands": [
+        "show snmp community"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation",
+        "business_context"
+      ],
+      "optional_commands": [
+        "show snmp community",
+        "show snmp"
+      ],
+      "context_exception": true,
+      "topology_required": false,
+      "observation_needed_for_full_claim": true,
+      "reason": "Need for SNMP is unknown.",
+      "policy": "CONTEXTUAL_DEVIATION_REVIEW"
+    },
+    {
+      "id": "1.5.2",
+      "title": "Unset 'private' for 'snmp-server community'",
+      "assessment": "Automated",
+      "page": "76",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "78",
+      "legacy_id": "1.5.2",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "1.5",
+      "cis_audit_source": "specialized_show",
+      "cis_audit_commands": [
+        "show snmp community"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation"
+      ],
+      "optional_commands": [
+        "show snmp community"
+      ],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": true,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "1.5.3",
+      "title": "Unset 'public' for 'snmp-server community'",
+      "assessment": "Automated",
+      "page": "78",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "80",
+      "legacy_id": "1.5.3",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "1.5",
+      "cis_audit_source": "specialized_show",
+      "cis_audit_commands": [
+        "show snmp community"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation"
+      ],
+      "optional_commands": [
+        "show snmp community"
+      ],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": true,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "1.5.4",
+      "title": "Do not set 'RW' for any 'snmp-server community'",
+      "assessment": "Manual",
+      "page": "80",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "82",
+      "legacy_id": "1.5.4",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "1.5",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show run | incl snmp-server community"
+      ],
+      "dependencies": [
+        "configuration"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CIS_MANUAL_REVIEW"
+    },
+    {
+      "id": "1.5.5",
+      "title": "Set the ACL for each 'snmp-server community'",
+      "assessment": "Manual",
+      "page": "82",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "84",
+      "legacy_id": "1.5.5",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "1.5",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show run | incl snmp-server community"
+      ],
+      "dependencies": [
+        "configuration",
+        "business_context"
+      ],
+      "optional_commands": [],
+      "context_exception": true,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Authorized SNMP managers and possible exceptions are unknown.",
+      "policy": "CONTEXTUAL_DEVIATION_REVIEW"
+    },
+    {
+      "id": "1.5.6",
+      "title": "Create an 'access-list' for use with SNMP",
+      "assessment": "Manual",
+      "page": "84",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "86",
+      "legacy_id": "1.5.6",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "1.5",
+      "cis_audit_source": "specialized_show",
+      "cis_audit_commands": [
+        "sh ip access-list <snmp_acl_number>"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation",
+        "business_context"
+      ],
+      "optional_commands": [
+        "show ip access-lists <acl>"
+      ],
+      "context_exception": true,
+      "topology_required": false,
+      "observation_needed_for_full_claim": true,
+      "reason": "Authorized SNMP managers and ACL policy are unknown.",
+      "policy": "CONTEXTUAL_DEVIATION_REVIEW"
+    },
+    {
+      "id": "1.5.7",
+      "title": "Set 'snmp-server host' when using SNMP",
+      "assessment": "Automated",
+      "page": "86",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "88",
+      "legacy_id": "1.5.7",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "1.5",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show run | incl snmp-server"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation",
+        "business_context"
+      ],
+      "optional_commands": [
+        "show snmp host"
+      ],
+      "context_exception": true,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Need for notifications and authorized receivers is unknown.",
+      "policy": "CONTEXTUAL_DEVIATION_REVIEW"
+    },
+    {
+      "id": "1.5.8",
+      "title": "Set 'snmp-server enable traps snmp'",
+      "assessment": "Automated",
+      "page": "88",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "90",
+      "legacy_id": "1.5.8",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "1.5",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show run | incl snmp-server"
+      ],
+      "dependencies": [
+        "configuration",
+        "business_context"
+      ],
+      "optional_commands": [],
+      "context_exception": true,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Required notification types are unknown.",
+      "policy": "CONTEXTUAL_DEVIATION_REVIEW"
+    },
+    {
+      "id": "1.5.9",
+      "title": "Set 'priv' for each 'snmp-server group' using SNMPv3",
+      "assessment": "Automated",
+      "page": "90",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "92",
+      "legacy_id": "1.5.9",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "1.5",
+      "cis_audit_source": "specialized_show",
+      "cis_audit_commands": [
+        "show snmp group"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation"
+      ],
+      "optional_commands": [
+        "show snmp group"
+      ],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": true,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "1.5.10",
+      "title": "Require 'aes 128' as minimum for 'snmp-server user' when using SNMPv3",
+      "assessment": "Manual",
+      "page": "92",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "94",
+      "legacy_id": "1.5.10",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "1.5",
+      "cis_audit_source": "specialized_show",
+      "cis_audit_commands": [
+        "show snmp user"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation"
+      ],
+      "optional_commands": [
+        "show snmp user",
+        "show snmp engineid"
+      ],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": true,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CIS_MANUAL_REVIEW"
+    },
+    {
+      "id": "2.1.1.1.1",
+      "title": "Set the 'hostname'",
+      "assessment": "Automated",
+      "page": "95",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "97",
+      "legacy_id": "2.1.1.1.1",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "2.1",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "sh run | incl hostname"
+      ],
+      "dependencies": [
+        "configuration"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "2.1.1.1.2",
+      "title": "Set the 'ip domain-name'",
+      "assessment": "Automated",
+      "page": "97",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "99",
+      "legacy_id": "2.1.1.1.2",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "2.1",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "sh run | incl domain-name"
+      ],
+      "dependencies": [
+        "configuration"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "2.1.1.1.3",
+      "title": "Set 'modulus' to greater than or equal to 2048 for 'crypto key generate rsa'",
+      "assessment": "Manual",
+      "page": "99",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "101",
+      "legacy_id": "2.1.1.1.3",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "2.1",
+      "cis_audit_source": "specialized_show",
+      "cis_audit_commands": [
+        "sh crypto key mypubkey rsa"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation"
+      ],
+      "optional_commands": [
+        "show crypto key mypubkey rsa",
+        "show ip ssh"
+      ],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": true,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CIS_MANUAL_REVIEW"
+    },
+    {
+      "id": "2.1.1.1.4",
+      "title": "Set 'seconds' for 'ip ssh timeout' for 60 seconds or less",
+      "assessment": "Automated",
+      "page": "101",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "103",
+      "legacy_id": "",
+      "strategy": "native",
+      "predicate": "ssh_timeout",
+      "family": "2.1",
+      "cis_audit_source": "specialized_show",
+      "cis_audit_commands": [
+        "sh ip ssh"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation",
+        "normative_ambiguity"
+      ],
+      "optional_commands": [
+        "show ip ssh"
+      ],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": true,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "2.1.1.1.5",
+      "title": "Set maximum value for 'ip ssh authentication-retries'",
+      "assessment": "Automated",
+      "page": "103",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "105",
+      "legacy_id": "2.1.1.1.5",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "2.1",
+      "cis_audit_source": "specialized_show",
+      "cis_audit_commands": [
+        "sh ip ssh"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation"
+      ],
+      "optional_commands": [
+        "show ip ssh"
+      ],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": true,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "2.1.1.2",
+      "title": "Set version 2 for 'ip ssh version'",
+      "assessment": "Manual",
+      "page": "105",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "107",
+      "legacy_id": "2.1.1.2",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "2.1",
+      "cis_audit_source": "specialized_show",
+      "cis_audit_commands": [
+        "sh ip ssh"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation"
+      ],
+      "optional_commands": [
+        "show ip ssh"
+      ],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": true,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CIS_MANUAL_REVIEW"
+    },
+    {
+      "id": "2.1.2",
+      "title": "Set 'no cdp run'",
+      "assessment": "Manual",
+      "page": "107",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "109",
+      "legacy_id": "2.1.2",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "2.1",
+      "cis_audit_source": "specialized_show",
+      "cis_audit_commands": [
+        "show cdp"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation",
+        "business_context"
+      ],
+      "optional_commands": [
+        "show cdp"
+      ],
+      "context_exception": true,
+      "topology_required": false,
+      "observation_needed_for_full_claim": true,
+      "reason": "CDP may be needed for discovery or troubleshooting.",
+      "policy": "CONTEXTUAL_DEVIATION_REVIEW"
+    },
+    {
+      "id": "2.1.3",
+      "title": "Set 'no ip bootp server'",
+      "assessment": "Manual",
+      "page": "109",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "111",
+      "legacy_id": "2.1.3",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "2.1",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show run | incl bootp"
+      ],
+      "dependencies": [
+        "configuration",
+        "business_context",
+        "normative_ambiguity"
+      ],
+      "optional_commands": [],
+      "context_exception": true,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "BOOTP may be required by the local service design.",
+      "policy": "CONTEXTUAL_DEVIATION_REVIEW"
+    },
+    {
+      "id": "2.1.4",
+      "title": "Set 'no service dhcp'",
+      "assessment": "Automated",
+      "page": "111",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "113",
+      "legacy_id": "2.1.4",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "2.1",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show run | incl dhcp"
+      ],
+      "dependencies": [
+        "configuration",
+        "business_context"
+      ],
+      "optional_commands": [],
+      "context_exception": true,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "DHCP server or relay may be required by the local service design.",
+      "policy": "CONTEXTUAL_DEVIATION_REVIEW"
+    },
+    {
+      "id": "2.1.5",
+      "title": "Set 'service tcp-keepalives-in'",
+      "assessment": "Automated",
+      "page": "113",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "115",
+      "legacy_id": "2.1.6",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "2.1",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show run | incl service tcp"
+      ],
+      "dependencies": [
+        "configuration"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "2.1.6",
+      "title": "Set 'service tcp-keepalives-out'",
+      "assessment": "Automated",
+      "page": "115",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "117",
+      "legacy_id": "2.1.7",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "2.1",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show run | incl service tcp"
+      ],
+      "dependencies": [
+        "configuration"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "2.1.7",
+      "title": "Set 'no service pad'",
+      "assessment": "Manual",
+      "page": "117",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "119",
+      "legacy_id": "2.1.8",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "2.1",
+      "cis_audit_source": "running_config_all",
+      "cis_audit_commands": [
+        "show run all| incl service pad"
+      ],
+      "dependencies": [
+        "configuration",
+        "hardware",
+        "business_context"
+      ],
+      "optional_commands": [],
+      "context_exception": true,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "PAD may be required on a supported platform.",
+      "policy": "CONTEXTUAL_DEVIATION_REVIEW"
+    },
+    {
+      "id": "2.2.1",
+      "title": "Set 'logging enable'",
+      "assessment": "Automated",
+      "page": "120",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "122",
+      "legacy_id": "",
+      "strategy": "native",
+      "predicate": "archive_logging",
+      "family": "2.2",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show run | i logging host"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation",
+        "normative_ambiguity"
+      ],
+      "optional_commands": [
+        "show archive log config"
+      ],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "2.2.2",
+      "title": "Set 'buffer size' for 'logging buffered'",
+      "assessment": "Automated",
+      "page": "122",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "124",
+      "legacy_id": "2.2.2",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "2.2",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show run | incl logging buffered"
+      ],
+      "dependencies": [
+        "configuration"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "2.2.3",
+      "title": "Set 'logging console critical'",
+      "assessment": "Automated",
+      "page": "124",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "126",
+      "legacy_id": "2.2.3",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "2.2",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show run | incl logging console"
+      ],
+      "dependencies": [
+        "configuration"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "2.2.4",
+      "title": "Set IP address for 'logging host'",
+      "assessment": "Automated",
+      "page": "126",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "128",
+      "legacy_id": "2.2.4",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "2.2",
+      "cis_audit_source": "specialized_show",
+      "cis_audit_commands": [
+        "sh log | incl logging host"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation"
+      ],
+      "optional_commands": [
+        "show logging"
+      ],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": true,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "2.2.5",
+      "title": "Set 'logging trap informational'",
+      "assessment": "Automated",
+      "page": "128",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "130",
+      "legacy_id": "2.2.5",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "2.2",
+      "cis_audit_source": "specialized_show",
+      "cis_audit_commands": [
+        "sh log | incl trap logging"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation",
+        "normative_ambiguity"
+      ],
+      "optional_commands": [
+        "show logging"
+      ],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": true,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "2.2.6",
+      "title": "Set 'service timestamps debug datetime'",
+      "assessment": "Automated",
+      "page": "130",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "132",
+      "legacy_id": "2.2.6",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "2.2",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "sh run | incl service timestamps"
+      ],
+      "dependencies": [
+        "configuration"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "2.2.7",
+      "title": "Set 'logging source interface'",
+      "assessment": "Automated",
+      "page": "132",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "134",
+      "legacy_id": "2.2.7",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "2.2",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "sh run | incl logging source"
+      ],
+      "dependencies": [
+        "configuration"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "2.2.8",
+      "title": "Set 'login success/failure logging'",
+      "assessment": "Automated",
+      "page": "134",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "136",
+      "legacy_id": "",
+      "strategy": "native",
+      "predicate": "login_logging",
+      "family": "2.2",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "sho running-config | inc login on-"
+      ],
+      "dependencies": [
+        "configuration"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "2.3.1.1",
+      "title": "Set 'ntp authenticate'",
+      "assessment": "Automated",
+      "page": "136",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "139",
+      "legacy_id": "2.3.1.1",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "2.3",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show run | include ntp"
+      ],
+      "dependencies": [
+        "configuration"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "2.3.1.2",
+      "title": "Set 'ntp authentication-key'",
+      "assessment": "Automated",
+      "page": "138",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "141",
+      "legacy_id": "2.3.1.2",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "2.3",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show run | include ntp authentication-key"
+      ],
+      "dependencies": [
+        "configuration",
+        "normative_ambiguity"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "2.3.1.3",
+      "title": "Set the 'ntp trusted-key'",
+      "assessment": "Automated",
+      "page": "140",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "143",
+      "legacy_id": "2.3.1.3",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "2.3",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show run | include ntp trusted-key"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation"
+      ],
+      "optional_commands": [
+        "show ntp associations"
+      ],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "2.3.1.4",
+      "title": "Set 'key' for each 'ntp server'",
+      "assessment": "Manual",
+      "page": "142",
+      "profile_level": "Level 2",
+      "page_v2_2_1": "145",
+      "legacy_id": "2.3.1.4",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "2.3",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "show run | include ntp server"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation"
+      ],
+      "optional_commands": [
+        "show ntp associations detail"
+      ],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CIS_MANUAL_REVIEW"
+    },
+    {
+      "id": "2.3.2",
+      "title": "Set 'ip address' for 'ntp server'",
+      "assessment": "Automated",
+      "page": "144",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "147",
+      "legacy_id": "2.3.2",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "2.3",
+      "cis_audit_source": "specialized_show",
+      "cis_audit_commands": [
+        "sh ntp associations"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation"
+      ],
+      "optional_commands": [
+        "show ntp associations"
+      ],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": true,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CONFIGURED_PREDICATE_WITH_EXISTING_EVIDENCE_GATES"
+    },
+    {
+      "id": "2.4.1",
+      "title": "Create a single 'interface loopback'",
+      "assessment": "Automated",
+      "page": "147",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "150",
+      "legacy_id": "2.4.1",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "2.4",
+      "cis_audit_source": "specialized_show",
+      "cis_audit_commands": [
+        "sh ip int brief | incl Loopback"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation",
+        "business_context"
+      ],
+      "optional_commands": [
+        "show ip interface brief"
+      ],
+      "context_exception": true,
+      "topology_required": false,
+      "observation_needed_for_full_claim": true,
+      "reason": "Additional loopbacks may be documented and approved.",
+      "policy": "CONTEXTUAL_DEVIATION_REVIEW"
+    },
+    {
+      "id": "2.4.2",
+      "title": "Set AAA 'source-interface'",
+      "assessment": "Manual",
+      "page": "149",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "152",
+      "legacy_id": "2.4.2",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "2.4",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "sh run | incl tacacs source | radius source"
+      ],
+      "dependencies": [
+        "configuration",
+        "business_context"
+      ],
+      "optional_commands": [],
+      "context_exception": true,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "AAA source and VRF policy may depend on network design.",
+      "policy": "CONTEXTUAL_DEVIATION_REVIEW"
+    },
+    {
+      "id": "2.4.3",
+      "title": "Set 'ntp source' to Loopback Interface",
+      "assessment": "Automated",
+      "page": "151",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "154",
+      "legacy_id": "2.4.3",
+      "strategy": "shared",
+      "predicate": "",
+      "family": "2.4",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "sh run | incl ntp source"
+      ],
+      "dependencies": [
+        "configuration",
+        "business_context"
+      ],
+      "optional_commands": [],
+      "context_exception": true,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "NTP source and VRF design may justify a different source.",
+      "policy": "CONTEXTUAL_DEVIATION_REVIEW"
+    },
+    {
+      "id": "2.4.4",
+      "title": "Set 'ip tftp source-interface' to the Loopback Interface",
+      "assessment": "Manual",
+      "page": "153",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "156",
+      "legacy_id": "2.4.4",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "2.4",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "sh run | incl tftp source-interface"
+      ],
+      "dependencies": [
+        "configuration",
+        "business_context"
+      ],
+      "optional_commands": [],
+      "context_exception": true,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "TFTP use and source policy are unknown.",
+      "policy": "CONTEXTUAL_DEVIATION_REVIEW"
+    },
+    {
+      "id": "3.1.1",
+      "title": "Set 'no ip source-route'",
+      "assessment": "Manual",
+      "page": "156",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "159",
+      "legacy_id": "3.1.1",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "3.1",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "sh run | incl ip source-route"
+      ],
+      "dependencies": [
+        "configuration"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CIS_MANUAL_REVIEW"
+    },
+    {
+      "id": "3.1.2",
+      "title": "Set 'no ip proxy-arp'",
+      "assessment": "Manual",
+      "page": "158",
+      "profile_level": "Level 2",
+      "page_v2_2_1": "161",
+      "legacy_id": "3.1.2",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "3.1",
+      "cis_audit_source": "specialized_show",
+      "cis_audit_commands": [
+        "sh ip int {interface} | incl proxy-arp"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation",
+        "hardware"
+      ],
+      "optional_commands": [
+        "show ip interface <interface>"
+      ],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": true,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CIS_MANUAL_REVIEW"
+    },
+    {
+      "id": "3.1.3",
+      "title": "Set 'no interface tunnel'",
+      "assessment": "Manual",
+      "page": "160",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "163",
+      "legacy_id": "3.1.3",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "3.1",
+      "cis_audit_source": "specialized_show",
+      "cis_audit_commands": [
+        "sh ip int brief | incl tunnel"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation",
+        "business_context"
+      ],
+      "optional_commands": [
+        "show ip interface brief"
+      ],
+      "context_exception": true,
+      "topology_required": false,
+      "observation_needed_for_full_claim": true,
+      "reason": "A legitimate tunnel may be required for VPN or routing.",
+      "policy": "CONTEXTUAL_DEVIATION_REVIEW"
+    },
+    {
+      "id": "3.1.4",
+      "title": "Set 'ip verify unicast source reachable-via'",
+      "assessment": "Manual",
+      "page": "162",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "165",
+      "legacy_id": "3.1.4",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "3.1",
+      "cis_audit_source": "specialized_show",
+      "cis_audit_commands": [
+        "sh ip int {interface} | incl verify source"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation",
+        "topology"
+      ],
+      "optional_commands": [
+        "show ip interface <interface>"
+      ],
+      "context_exception": false,
+      "topology_required": true,
+      "observation_needed_for_full_claim": true,
+      "reason": "External/high-risk interface roles and routing symmetry are unknown.",
+      "policy": "TOPOLOGY_REVIEW"
+    },
+    {
+      "id": "3.2.1",
+      "title": "Set 'ip access-list extended' to Forbid Private Source Addresses from External Networks",
+      "assessment": "Manual",
+      "page": "165",
+      "profile_level": "Level 2",
+      "page_v2_2_1": "168",
+      "legacy_id": "3.2.1",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "3.2",
+      "cis_audit_source": "specialized_show",
+      "cis_audit_commands": [
+        "sh ip access-list {name | number}"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation",
+        "topology"
+      ],
+      "optional_commands": [
+        "show ip access-lists <acl>"
+      ],
+      "context_exception": false,
+      "topology_required": true,
+      "observation_needed_for_full_claim": true,
+      "reason": "Internal/external prefixes and ordered ACL policy are unknown.",
+      "policy": "TOPOLOGY_REVIEW"
+    },
+    {
+      "id": "3.2.2",
+      "title": "Set inbound 'ip access-group' on the External Interface",
+      "assessment": "Manual",
+      "page": "167",
+      "profile_level": "Level 2",
+      "page_v2_2_1": "171",
+      "legacy_id": "3.2.2",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "3.2",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "sh run | sec interface {external_interface}"
+      ],
+      "dependencies": [
+        "configuration",
+        "topology"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": true,
+      "observation_needed_for_full_claim": false,
+      "reason": "External interfaces and intended ingress policy are unknown.",
+      "policy": "TOPOLOGY_REVIEW"
+    },
+    {
+      "id": "3.3.1.1",
+      "title": "Set 'key chain'",
+      "assessment": "Manual",
+      "page": "170",
+      "profile_level": "Level 2",
+      "page_v2_2_1": "174",
+      "legacy_id": "3.3.1.1",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "3.3",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "sh run | sec key chain"
+      ],
+      "dependencies": [
+        "configuration",
+        "protocol_applicability"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CIS_MANUAL_REVIEW"
+    },
+    {
+      "id": "3.3.1.2",
+      "title": "Set 'key'",
+      "assessment": "Manual",
+      "page": "172",
+      "profile_level": "Level 2",
+      "page_v2_2_1": "176",
+      "legacy_id": "3.3.1.2",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "3.3",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "sh run | sec key chain"
+      ],
+      "dependencies": [
+        "configuration",
+        "protocol_applicability"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CIS_MANUAL_REVIEW"
+    },
+    {
+      "id": "3.3.1.3",
+      "title": "Set 'key-string'",
+      "assessment": "Manual",
+      "page": "173",
+      "profile_level": "Level 2",
+      "page_v2_2_1": "178",
+      "legacy_id": "3.3.1.3",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "3.3",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "sh run | sec key chain"
+      ],
+      "dependencies": [
+        "configuration",
+        "protocol_applicability"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CIS_MANUAL_REVIEW"
+    },
+    {
+      "id": "3.3.1.4",
+      "title": "Set 'address-family ipv4 autonomous-system'",
+      "assessment": "Manual",
+      "page": "175",
+      "profile_level": "Level 2",
+      "page_v2_2_1": "180",
+      "legacy_id": "3.3.1.4",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "3.3",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "sh run | sec router eigrp"
+      ],
+      "dependencies": [
+        "configuration",
+        "protocol_applicability"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CIS_MANUAL_REVIEW"
+    },
+    {
+      "id": "3.3.1.5",
+      "title": "Set 'af-interface default'",
+      "assessment": "Manual",
+      "page": "177",
+      "profile_level": "Level 2",
+      "page_v2_2_1": "182",
+      "legacy_id": "3.3.1.5",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "3.3",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "sh run | sec router eigrp"
+      ],
+      "dependencies": [
+        "configuration",
+        "protocol_applicability"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CIS_MANUAL_REVIEW"
+    },
+    {
+      "id": "3.3.1.6",
+      "title": "Set 'authentication key-chain'",
+      "assessment": "Manual",
+      "page": "179",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "184",
+      "legacy_id": "3.3.1.6",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "3.3",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "sh run | sec router eigrp"
+      ],
+      "dependencies": [
+        "configuration",
+        "protocol_applicability"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CIS_MANUAL_REVIEW"
+    },
+    {
+      "id": "3.3.1.7",
+      "title": "Set 'authentication mode md5'",
+      "assessment": "Manual",
+      "page": "181",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "186",
+      "legacy_id": "3.3.1.7",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "3.3",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "sh run | sec router eigrp"
+      ],
+      "dependencies": [
+        "configuration",
+        "protocol_applicability"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CIS_MANUAL_REVIEW"
+    },
+    {
+      "id": "3.3.1.8",
+      "title": "Set 'ip authentication key-chain eigrp'",
+      "assessment": "Manual",
+      "page": "183",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "188",
+      "legacy_id": "3.3.1.8",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "3.3",
+      "cis_audit_source": "specialized_show",
+      "cis_audit_commands": [
+        "sh ip eigrp int",
+        "sh run int {interface_name} | incl key-chain"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation",
+        "protocol_applicability"
+      ],
+      "optional_commands": [
+        "show ip eigrp interfaces",
+        "show running-config interface <interface>"
+      ],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": true,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CIS_MANUAL_REVIEW"
+    },
+    {
+      "id": "3.3.1.9",
+      "title": "Set 'ip authentication mode eigrp'",
+      "assessment": "Manual",
+      "page": "185",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "190",
+      "legacy_id": "3.3.1.9",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "3.3",
+      "cis_audit_source": "specialized_show",
+      "cis_audit_commands": [
+        "sh ip eigrp int",
+        "sh run int {interface_name} | incl authentication mode"
+      ],
+      "dependencies": [
+        "configuration",
+        "local_observation",
+        "protocol_applicability"
+      ],
+      "optional_commands": [
+        "show ip eigrp interfaces",
+        "show running-config interface <interface>"
+      ],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": true,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CIS_MANUAL_REVIEW"
+    },
+    {
+      "id": "3.3.2.1",
+      "title": "Set 'authentication message-digest' for OSPF area",
+      "assessment": "Manual",
+      "page": "188",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "193",
+      "legacy_id": "3.3.2.1",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "3.3",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "sh run | sec router ospf"
+      ],
+      "dependencies": [
+        "configuration",
+        "protocol_applicability"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CIS_MANUAL_REVIEW"
+    },
+    {
+      "id": "3.3.2.2",
+      "title": "Set 'ip ospf message-digest-key md5'",
+      "assessment": "Manual",
+      "page": "190",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "195",
+      "legacy_id": "3.3.2.2",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "3.3",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "sh run int {interface}"
+      ],
+      "dependencies": [
+        "configuration",
+        "protocol_applicability"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CIS_MANUAL_REVIEW"
+    },
+    {
+      "id": "3.3.3.1",
+      "title": "Set 'neighbor password'",
+      "assessment": "Manual",
+      "page": "193",
+      "profile_level": "Level 1",
+      "page_v2_2_1": "198",
+      "legacy_id": "3.3.4.1",
+      "strategy": "manual",
+      "predicate": "",
+      "family": "3.3",
+      "cis_audit_source": "running_config",
+      "cis_audit_commands": [
+        "sh run | sec router bgp"
+      ],
+      "dependencies": [
+        "configuration",
+        "protocol_applicability"
+      ],
+      "optional_commands": [],
+      "context_exception": false,
+      "topology_required": false,
+      "observation_needed_for_full_claim": false,
+      "reason": "Local configured predicate; actual device state and peer behavior are not certified.",
+      "policy": "CIS_MANUAL_REVIEW"
+    }
+  ]
+}

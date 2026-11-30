@@ -19,16 +19,22 @@ class OperationalTransaction:
     _mac: bytes = field(repr=False)
 
     @classmethod
-    def from_raw(cls, document, configuration, request: SupplementInput, report=None, reason_codes=None):
+    def from_raw(cls, document, configuration, request: SupplementInput, report=None, reason_codes=None, *, registry=None):
         if not isinstance(configuration, ConfigurationEvidence) or not configuration.valid_for(
                 document, operation_id=configuration.operation_id):
             raise ValueError('Invalid configuration transaction')
+        if registry is not None:
+            from .registry import XE17_REGISTRY
+            from .xe17_inputs import XE17Supplement
+            if (registry is not XE17_REGISTRY or type(request) is not XE17Supplement
+                    or configuration.declared_os_family != 'iosxe' or report is not None or reason_codes is not None):
+                raise ValueError('Invalid XE17 observation registry')
         request.check_size()
         context = request.security_context or SecurityContext()
         hostname = document.get('system', {}).get('identity', {}).get('hostname')
         bundle = OperationalEvidenceV1(
             operation_id=configuration.operation_id, security_context=context,
-            captures=normalize_captures(request.show_outputs, hostname),
+            captures=normalize_captures(request.show_outputs, hostname, registry=registry),
             needs=evidence_needs(report, context, reason_codes, document=document) if report is not None else ())
         key = secrets.token_bytes(32)
         return cls(configuration, bundle, key, hmac.digest(key, bundle.model_dump_json().encode(), 'sha256'))

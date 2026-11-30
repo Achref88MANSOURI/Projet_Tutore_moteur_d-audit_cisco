@@ -2245,5 +2245,17 @@
   },
   "xe17_snmp_user_remote_port_remove": {
     "scope": "global"
+  },
+  "xe17_http_aaa_exec_authz": {
+    "scope": "global"
+  },
+  "xe17_http_aaa_exec_authz_no": {
+    "scope": "global"
+  },
+  "xe17_http_aaa_command_authz": {
+    "scope": "global"
+  },
+  "xe17_http_aaa_command_authz_no": {
+    "scope": "global"
   }
 }

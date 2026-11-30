@@ -5,12 +5,16 @@ from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from .xe17_show_rows import InterfaceBriefRow, NTPAssociationRow, WebAuthMapRow, ACLRow, InterfaceACLRow
+
 Completeness = Literal['complete', 'partial', 'unknown']
 ParseStatus = Literal['SUCCESS', 'EMPTY_CONFIRMED', 'PARTIAL', 'UNSUPPORTED', 'INVALID']
 Command = Literal['show version', 'show line', 'show snmp user', 'show snmp engineid',
                   'show snmp community', 'show snmp group', 'show snmp host', 'show snmp',
                   'show crypto key mypubkey rsa', 'show ip ssh', 'show ip interface',
-                  'show ip access-lists', 'show cdp', 'show logging']
+                  'show ip access-lists', 'show cdp', 'show logging', 'show ip http server status',
+                   'show ip http server secure status', 'show ntp associations', 'show ip interface brief',
+                   'show ip admission status banners']
 Identifier = Annotated[str, Field(pattern=r'^[A-Za-z0-9_][A-Za-z0-9_./:-]{0,79}$')]
 InterfaceName = Annotated[str, Field(pattern=r'^[A-Za-z][A-Za-z-]*[0-9][A-Za-z0-9./:-]{0,60}$')]
 CaptureId = Annotated[str, Field(pattern=r'^capture-[1-9][0-9]?$')]
@@ -90,6 +94,11 @@ RELEVANT_FIELDS = MappingProxyType({
     'show ip ssh': ('ssh_version', 'enabled', 'timeout', 'retries', 'rsa_keys_absent'),
     'show ip interface': ('interface_identity', 'vrf', 'proxy_arp', 'local_proxy_arp', 'urpf', 'acl'),
     'show ip access-lists': ('acl_identity', 'ordered_entries'),
+    'show ip http server status': ('http_enabled','https_enabled','http_auth_method','http_max_connections','http_idle_seconds','http_life_seconds','http_request_limit'),
+    'show ip http server secure status': ('https_enabled',),
+    'show ntp associations': ('ntp_associations',),
+    'show ip interface brief': ('interface_brief',),
+    'show ip admission status banners': ('webauth_maps',),
 })
 
 # Expand this closed vocabulary only with the adapter that validates the new field.
@@ -215,7 +224,9 @@ FactName = Literal['rsa_keys', 'enabled', 'ssh_version', 'timeout', 'retries', '
                    'idle_exec_seconds', 'snmp_agent_enabled', 'tty_inventory', 'line_identity',
                    'line_type', 'timeout_state', 'os_family', 'version', 'iosd_version', 'model',
                    'image', 'hostname', 'cdp_enabled', 'logging_enabled', 'console_enabled',
-                   'console_severity', 'trap_enabled', 'trap_severity', 'transport_input', 'transport_output']
+                   'console_severity', 'trap_enabled', 'trap_severity', 'transport_input', 'transport_output',
+                   'http_enabled','https_enabled','http_auth_method','http_max_connections','http_idle_seconds','http_life_seconds','http_request_limit',
+                   'ntp_associations','interface_brief','webauth_maps','interface_identity','proxy_arp','local_proxy_arp','urpf','acl','acl_identity','ordered_entries']
 FactValue = bool | Annotated[int, Field(ge=0, le=2147483647)] | Annotated[str, Field(
     min_length=1, max_length=180, pattern=r'^[A-Za-z0-9_./:()+-]+$')]
 
@@ -229,7 +240,12 @@ class ObservedField(StrictModel):
             | Annotated[tuple[SNMPCommunity, ...], Field(max_length=512)]
             | Annotated[tuple[SNMPGroup, ...], Field(max_length=512)]
             | Annotated[tuple[SNMPHost, ...], Field(max_length=512)]
-            | Annotated[tuple[SNMPRemoteEngine, ...], Field(max_length=512)] | None) = None
+            | Annotated[tuple[SNMPRemoteEngine, ...], Field(max_length=512)]
+            | Annotated[tuple[InterfaceBriefRow,...], Field(max_length=2048)]
+            | Annotated[tuple[NTPAssociationRow,...], Field(max_length=512)]
+            | Annotated[tuple[WebAuthMapRow,...], Field(max_length=512)]
+            | Annotated[tuple[ACLRow,...], Field(max_length=512)]
+            | Annotated[tuple[InterfaceACLRow,...], Field(max_length=2)] | None) = None
 
     @model_validator(mode='after')
     def typed_value(self) -> Self:
@@ -241,14 +257,17 @@ class ObservedField(StrictModel):
                         'remote_engines': tuple, 'cdp_enabled': bool, 'logging_enabled': bool,
                         'console_enabled': bool, 'trap_enabled': bool, 'console_severity': int,
                         'trap_severity': int, 'transport_input': TerminalTransports,
-                        'transport_output': TerminalTransports}.get(self.name, str)
+                        'transport_output': TerminalTransports, 'http_enabled':bool,'https_enabled':bool,'proxy_arp':bool,'local_proxy_arp':bool,
+                        'http_max_connections':int,'http_idle_seconds':int,'http_life_seconds':int,'http_request_limit':int,
+                        'ntp_associations':tuple,'interface_brief':tuple,'webauth_maps':tuple,'acl':tuple,'ordered_entries':tuple}.get(self.name, str)
             if type(self.value) is not expected:
                 raise ValueError('Invalid observed value')
             if self.name in ('console_severity', 'trap_severity') and not 0 <= self.value <= 7:
                 raise ValueError('Invalid syslog severity')
             row_type = {'rsa_keys': RSAKeyObservation, 'users': SNMPUser, 'communities': SNMPCommunity, 'groups': SNMPGroup,
                         'hosts': SNMPHost, 'remote_engines': SNMPRemoteEngine,
-                        'tty_inventory': TerminalLine}.get(self.name)
+                        'tty_inventory': TerminalLine, 'ntp_associations':NTPAssociationRow,'interface_brief':InterfaceBriefRow,
+                        'webauth_maps':WebAuthMapRow,'acl':InterfaceACLRow,'ordered_entries':ACLRow}.get(self.name)
             if row_type and any(type(row) is not row_type for row in self.value):
                 raise ValueError('Invalid observed inventory type')
             if self.name == 'local_engine' and not re.fullmatch(r'(?:[0-9A-F]{2}){5,32}', self.value):

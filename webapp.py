@@ -62,14 +62,14 @@ def _validate_legacy_profile_parameters(profile_level: int, include_lower: bool)
 
 def analyze(configuration: str, *, os_family='ios', profile_level=2, include_lower=True,
             input_completeness='unknown', audit_mode='configuration_only', show_outputs=(), security_context=None,
-            benchmark=None) -> dict:
+            benchmark=None, configuration_source='unknown') -> dict:
     """One isolated producer verifies seals before emitting public evidence.
 
     The pipe carries a trusted worker's public response, never an imported
     SourceMap. subprocess.run kills and reaps this worker on timeout.
     """
-    from web_analysis import (AnalysisResponse, AnalysisOutputTooLarge, validate_public_response,
-                              OUTPUT_LIMIT_EXIT, BENCHMARK_MISMATCH_EXIT)
+    from web_analysis import (AnalysisInputError, AnalysisResponse, AnalysisOutputTooLarge, validate_public_response,
+                              OUTPUT_LIMIT_EXIT, BENCHMARK_MISMATCH_EXIT, SOURCE_INPUT_EXIT)
     _validate_legacy_profile_parameters(profile_level, include_lower)
     process = subprocess.run(
         [sys.executable, '-m', 'web_analysis'],
@@ -78,13 +78,15 @@ def analyze(configuration: str, *, os_family='ios', profile_level=2, include_low
                               include_lower=CUMULATIVE_INCLUDE_LOWER,
                               input_completeness=input_completeness, audit_mode=audit_mode,
                               show_outputs=show_outputs, security_context=security_context,
-                              benchmark=benchmark), ensure_ascii=False).encode('utf-8'),
+                              benchmark=benchmark, configuration_source=configuration_source), ensure_ascii=False).encode('utf-8'),
         cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=TIMEOUT_SECONDS,
     )
     if process.returncode == OUTPUT_LIMIT_EXIT or len(process.stdout) > MAX_ANALYSIS_RESPONSE_BYTES:
         raise AnalysisOutputTooLarge('Analysis response limit exceeded')
     if process.returncode == BENCHMARK_MISMATCH_EXIT:
         raise BenchmarkMismatch('La version de la configuration ne correspond pas au référentiel sélectionné.')
+    if process.returncode == SOURCE_INPUT_EXIT:
+        raise AnalysisInputError('Importez la sortie texte non filtrée de show running-config all.')
     if process.returncode != 0:
         raise RuntimeError('Analysis worker failed')
     response = AnalysisResponse.model_validate_json(process.stdout)
@@ -440,6 +442,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(504, {'error': 'L’analyse a dépassé le délai autorisé.'})
         except BenchmarkMismatch as exc:
             self.send_json(422, {'error': str(exc)})
+        except AnalysisInputError as exc:
+            self.send_json(400, {'error': str(exc), 'code': 'INVALID_RUN_ALL_SOURCE'})
         except AnalysisOutputTooLarge:
             self.send_json(413, {'error': 'Résultat d’analyse trop volumineux.'})
         except Exception:

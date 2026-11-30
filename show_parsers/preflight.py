@@ -26,7 +26,7 @@ class Inspection:
     hosts: frozenset[str]
 
 
-def inspect(raw, target, filtered, hostname):
+def inspect(raw, target, filtered, hostname, *, registry=None):
     text = _COLOR.sub('', raw.output.removeprefix('\ufeff')).replace('\r\n', '\n')
     issues = []
     if filtered:
@@ -49,7 +49,7 @@ def inspect(raw, target, filtered, hostname):
             if index:
                 issues.append(('MULTIPLE_COMMANDS', 'INVALID'))
             try:
-                echoed, echo_filter = identify(content)
+                echoed, echo_filter = identify(content, registry=registry)
                 if echoed != target:
                     issues.append(('COMMAND_MISMATCH', 'INVALID'))
                 if echo_filter:
@@ -85,12 +85,13 @@ def inspect(raw, target, filtered, hostname):
     return Inspection(cleaned, identity, list(dict.fromkeys(issues)), frozenset(hosts))
 
 
-def normalize_captures(raw_captures, hostname):
+def normalize_captures(raw_captures, hostname, *, registry=None):
+    registry = REGISTRY if registry is None else registry
     prepared = []
     groups = defaultdict(list)
     for raw in raw_captures:
-        target, filtered = identify(raw.command)
-        item = inspect(raw, target, filtered, hostname)
+        target, filtered = identify(raw.command, registry=registry)
+        item = inspect(raw, target, filtered, hostname, registry=registry)
         prepared.append((raw, target, item))
         groups[target].append(item)
     observed_hosts = set().union(*(item.hosts for _, _, item in prepared))
@@ -112,7 +113,7 @@ def normalize_captures(raw_captures, hostname):
                 item.issues.append(('DUPLICATE' if same else 'CONFLICTING_OUTPUTS', 'PARTIAL'))
     captures = []
     for index, (raw, target, item) in enumerate(prepared, 1):
-        adapter = REGISTRY[target.command]
+        adapter = registry[target.command]
         parser = 'common-preflight-v1'
         if item.issues:
             status = 'INVALID' if any(s == 'INVALID' for _, s in item.issues) else 'PARTIAL'

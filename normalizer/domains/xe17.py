@@ -1,5 +1,5 @@
 """Project validated Cisco IOS XE captures onto the shared contract."""
-from schemas.router_contract_v1 import WebAuthParameterMap
+from schemas.router_contract_v1 import WebAuthParameterMap, HTTPAuthorizationBinding
 from normalizer.common.collections import collection, owned_entries, publish_entries
 
 
@@ -110,6 +110,29 @@ def handle(state, record):
             state.assign(owner, field + '_setting', 'configured', path, line)
             if 'frequency' in values:
                 state.assign(owner, field + '_every', values['frequency'], path, line)
+        return
+    if rule.startswith('xe17_http_aaa_exec_authz'):
+        field = 'authorization_exec_method_list'
+        if rule.endswith('_no'):
+            if getattr(http, field) == values['list_name']:
+                _clear(state, http, field, http_path)
+        else:
+            state.assign(http, field, values['list_name'], http_path, line)
+        state.consumed[line].update(values)
+        return
+    if rule.startswith('xe17_http_aaa_command_authz'):
+        field = 'authorization_command_method_lists'
+        path = http_path + '/' + field
+        entries = owned_entries(state, http, field, path)
+        if rule.endswith('_no'):
+            entries = [(item, owners) for item, owners in entries if not (
+                item.privilege_level == values['level'] and item.method_list == values['list_name'])]
+        else:
+            entries = [(item, owners) for item, owners in entries if item.privilege_level != values['level']]
+            entries.append((HTTPAuthorizationBinding(privilege_level=values['level'], method_list=values['list_name']),
+                            {'privilege_level':line,'method_list':line}))
+        publish_entries(state, http, field, path, entries)
+        state.consumed[line].update(values)
         return
     if rule.startswith(('xe17_http_aaa', 'xe17_http_auth')) or rule == 'services_http_auth':
         if rule == 'services_http_auth' and values.get('method') not in ('aaa', 'enable', 'local'):

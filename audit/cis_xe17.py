@@ -207,6 +207,8 @@ def audit_cis_xe17_normalized(normalized_document, *, profile_level=2, include_l
     catalogue=CISIOSXE17Catalog()
     controls=catalogue.controls_for_profile(profile_level,include_lower=include_lower)
     verify_registry(catalogue)
+    from .local_scope import validate_scope, qualify
+    validate_scope(catalogue.controls)
     version=(raw.get('device') or {}).get('software_version')
     version_known = check_version(version)
     trusted=bool(isinstance(evidence,ConfigurationEvidence) and evidence.declared_os_family=='iosxe'
@@ -241,7 +243,7 @@ def audit_cis_xe17_normalized(normalized_document, *, profile_level=2, include_l
                 d = review('A complete supplied configuration is required for this positive decision.',
                            *d.paths, applicable=True)
             finding = _finding(c, d, evidence=native_evidence(facts, d.paths))
-        findings.append(finding)
+        findings.append(qualify(finding))
     counts={s.value:sum(f.status==s for f in findings) for s in AuditStatus}
     execution={s:sum(f.execution_status==s for f in findings) for s in ('EXECUTED','NO_EVALUATOR','MANUAL')}
     cumulative=profile_level==2 and include_lower

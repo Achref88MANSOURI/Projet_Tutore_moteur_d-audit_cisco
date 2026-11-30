@@ -6330,6 +6330,35 @@
     "HTTP": {
       "additionalProperties": false,
       "properties": {
+        "authorization_exec_method_list": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Authorization Exec Method List"
+        },
+        "authorization_command_method_lists": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/HTTPAuthorizationBinding"
+              },
+              "maxItems": 16,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Authorization Command Method Lists"
+        },
         "authentication_method_list": {
           "anyOf": [
             {
@@ -6523,6 +6552,28 @@
         }
       },
       "title": "HTTP",
+      "type": "object"
+    },
+    "HTTPAuthorizationBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "privilege_level": {
+          "maximum": 15,
+          "minimum": 0,
+          "title": "Privilege Level",
+          "type": "integer"
+        },
+        "method_list": {
+          "minLength": 1,
+          "title": "Method List",
+          "type": "string"
+        }
+      },
+      "required": [
+        "privilege_level",
+        "method_list"
+      ],
+      "title": "HTTPAuthorizationBinding",
       "type": "object"
     },
     "IKEv1Policy": {

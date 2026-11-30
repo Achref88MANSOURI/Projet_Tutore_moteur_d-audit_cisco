@@ -116,7 +116,10 @@ def summary(engine, *, terminal_inventory=False):
         if not families and engine.os_family == 'iosxe':
             if words[:3] in (['ip','http','authentication'], ['ip','http','max-connections'],
                              ['ip','http','timeout-policy']):
-                families = ['xe17_http_' + words[2].replace('-', '_')]
+                if words[:4] == ['ip','http','authentication','aaa'] and len(words)>4 and words[4] in ('exec-authorization','command-authorization'):
+                    families = ['xe17_http_authorization']
+                else:
+                    families = ['xe17_http_' + words[2].replace('-', '_')]
             elif words[:1] == ['login'] and words[1:3] in (['on-success','log'], ['on-failure','log']):
                 families = ['xe17_login_' + words[1]]
             elif words[:2] == ['ip','ssh'] and len(words) >= 5 and words[3] == 'algorithm':
