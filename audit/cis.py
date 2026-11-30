@@ -275,8 +275,10 @@ def audit_cis_normalized(
     _reason_codes: dict[str, str | EvidenceNeed] | None = None,
     _operational_transaction=None,
     _tty_detail_requests=None,
+    benchmark: str | None = None,
+    _allow_platform_defaults=True,
 ) -> AuditReport:
-    """Evaluate CIS Cisco IOS 15 benchmark controls against a normalized document.
+    """Evaluate the selected CIS benchmark, with IOS 15 as the historical default.
 
     Args:
         normalized_document: RouterContractV1 dict, model, or JSON file path
@@ -289,10 +291,23 @@ def audit_cis_normalized(
     Returns:
         AuditReport with CIS-specific findings
     """
+    from .catalog.xe17_loader import BENCHMARK_ID, LEGACY_ID, BenchmarkMismatch, require_version_family
+    if benchmark == BENCHMARK_ID:
+        if _operational_transaction is not None:
+            raise ValueError('XE17 supports configuration-only assessment')
+        from .cis_xe17 import audit_cis_xe17_normalized
+        return audit_cis_xe17_normalized(
+            normalized_document, profile_level=profile_level, include_lower=include_lower,
+            evidence=evidence, evidence_operation_id=evidence_operation_id,
+            input_completeness=input_completeness, platform_family=platform_family)
+    if benchmark not in (None, LEGACY_ID):
+        raise ValueError('Unsupported CIS benchmark')
     if input_completeness not in ('complete', 'partial', 'unknown'):
         raise ValueError('input_completeness must be complete, partial, or unknown')
     if platform_family not in ('ios', 'iosxe', 'unknown'):
         raise ValueError('platform_family must be ios, iosxe, or unknown')
+    if benchmark == LEGACY_ID and platform_family == 'iosxe':
+        raise BenchmarkMismatch('CIS IOS 15 exige la famille Cisco IOS.')
 
     # Load the catalog
     catalog = CISIOS15Catalog()
@@ -310,6 +325,8 @@ def audit_cis_normalized(
     # Validate with RouterContractV1 (use a copy for validation to avoid mutation issues)
     from schemas.router_contract_v1 import RouterContractV1
     model = RouterContractV1.model_validate(raw)
+    if benchmark == LEGACY_ID:
+        require_version_family(model.device.software_version, 15)
 
     # Load reference mappings
     mapping = json.loads((Path(__file__).parent / 'mappings' / 'verified_references.json').read_text(encoding='utf-8'))
@@ -322,7 +339,8 @@ def audit_cis_normalized(
     effective_configuration = EffectiveConfiguration.build(
         raw, input_completeness=input_completeness,
         platform_family=platform_family, evidence=evidence,
-        operation_id=evidence_operation_id, operational_transaction=_operational_transaction)
+        operation_id=evidence_operation_id, operational_transaction=_operational_transaction,
+        allow_platform_defaults=_allow_platform_defaults)
     enriched = effective_configuration.operational_qualified
     excluded = exclusions(catalog_controls, enriched=enriched)
     controls = automatic_controls(catalog_controls, enriched=enriched)
@@ -475,6 +493,8 @@ def audit_cis_normalized(
         profile={
             'cis_enabled': True,
             'name': profile_name,
+            'benchmark_id': LEGACY_ID,
+            'benchmark_version': '4.1.1',
             'level_1_enabled': profile_level == 1 or cumulative,
             'level_2_enabled': profile_level == 2,
             'cumulative': cumulative,

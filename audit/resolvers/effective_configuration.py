@@ -51,10 +51,11 @@ class EffectiveConfiguration:
     operational_qualified: bool = False
     rsa_ssh: RSASSHContext | None = None
     service_captures: tuple[Capture, ...] = ()
+    allow_platform_defaults: bool = True
 
     @classmethod
     def build(cls, document, *, input_completeness, platform_family,
-              evidence=None, operation_id=None, operational_transaction=None):
+              evidence=None, operation_id=None, operational_transaction=None, allow_platform_defaults=True):
         from ..configuration_facts import ConfigurationEvidence
 
         pair = ((evidence, operation_id)
@@ -94,6 +95,7 @@ class EffectiveConfiguration:
             rsa_ssh=rsa_ssh,
             operational_qualified=operational_qualified,
             service_captures=service_captures,
+            allow_platform_defaults=allow_platform_defaults,
         )
 
     def qualifies(self, *, family=None, platforms=('ios', 'iosxe')):
@@ -120,7 +122,7 @@ class EffectiveConfiguration:
             if (self.platform_family != 'ios' or (platform and platform.conflict) or not re.fullmatch(
                     r'15\.\d+\(\d+[a-z]?\)[MT]\d*[a-z]?', release, re.I)):
                 blocked = True
-        if blocked or not self.qualifies(family=family, platforms=platforms):
+        if blocked or not self.allow_platform_defaults or not self.qualifies(family=family, platforms=platforms):
             return EffectiveValue(
                 rule='DEFAULT_NOT_QUALIFIED', reference_id=reference_id,
                 qualification=qualification,

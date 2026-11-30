@@ -106,12 +106,13 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 <input type="file" id="file" accept=".cfg,.conf,.config,.txt,text/plain" hidden>
 <div class="drop" id="drop" role="button" tabindex="0" aria-label="Importer une configuration"><span style="font-size:22px;line-height:1;display:block;color:var(--green);margin-bottom:8px">↥</span><strong id="filename">Glissez votre fichier ici ou parcourez les fichiers</strong><small>.cfg, .conf, .config, .txt · UTF-8 · 2 Mio maximum</small></div>
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-<label for="family" style="font-size:11px;font-weight:600">Famille IOS déclarée</label>
-<select id="family"><option value="ios">Cisco IOS</option><option value="iosxe">Cisco IOS-XE</option></select>
+<label for="family" style="font-size:11px;font-weight:600">Famille et référentiel CIS</label>
+<select id="family" aria-describedby="xe17-mode-note"><option value="ios">Cisco IOS 15 — CIS v4.1.1</option><option value="iosxe">Cisco IOS XE 17 — CIS v2.2.2</option></select>
 <span class="scope-indicator">Running-config complet</span>
 <span style="font-size:11px;font-weight:600">Profil CIS</span>
 <span class="tag">CIS Level 1 + Level 2</span>
 </div>
+<p class="proof-note" id="xe17-mode-note" hidden>L’audit CIS XE 17 utilise la configuration seule. Les preuves issues des commandes show sont disponibles pour IOS 15.</p>
 <div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;flex:1;display:flex;flex-direction:column;min-height:180px">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:#f8faf7;border-bottom:1px solid var(--border);font-size:10px;color:var(--muted)">
 <label for="source" style="margin:0">Contenu modifiable</label><span id="lines">0 ligne</span>
@@ -234,6 +235,14 @@ interface GigabitEthernet0/0
 'use strict';
 const $ = id => document.getElementById(id);
 const source = $('source');
+const benchmarks = Object.freeze({ios:'CIS_IOS15_V4_1_1', iosxe:'CIS_IOS_XE_17_V2_2_2'});
+const benchmarkLabels = Object.freeze({
+  [benchmarks.ios]:'Cisco IOS 15 — CIS v4.1.1',
+  [benchmarks.iosxe]:'Cisco IOS XE 17 — CIS v2.2.2'
+});
+function auditProfileLabel(profile) {
+  return `${benchmarkLabels[profile.benchmark_id]} · Level 1 + Level 2`;
+}
 let normalized = null, report = null, auditExport = null, diagnostics = [], manifest = null, catalogMeta = null;
 let busy = false, view = 'code', version = 0, fileRead = 0, auditRun = 0;
 let provenance = null, activeController = null, reading = false, originalFileText = null;
@@ -313,7 +322,15 @@ function changed() {
 }
 
 source.addEventListener('input', () => { fileRead++; reading = false; originalFileText = null; changed(); });
-$('family').addEventListener('change', changed);
+function updateBenchmarkChoice() {
+  $('xe17-mode-note').hidden = $('family').value !== 'iosxe';
+}
+$('family').addEventListener('change', () => {
+  manifest = catalogMeta = metadataPromise = null;
+  updateBenchmarkChoice();
+  changed();
+});
+updateBenchmarkChoice();
 
 $('example').addEventListener('click', () => {
   fileRead++; reading = false; originalFileText = null; originalFileName = 'exemple-laboratoire.cfg'; source.value = example;
@@ -531,7 +548,8 @@ async function runNormalize() {
   const configuration = originalFileText ?? source.value;
   if (new TextEncoder().encode(configuration).length > maxBytes) { resetNormalized(); message('La configuration dépasse 2 Mio.', 'error'); return; }
   const currentVersion = version, run = ++auditRun;
-  const family = $('family').value, inputCompleteness = 'complete';
+  const family = $('family').value, benchmark = benchmarks[family], inputCompleteness = 'complete';
+  const enriched = family === 'ios';
   const controller = new AbortController(); activeController = controller;
   let expired = false;
   const timeout = setTimeout(() => { expired = true; controller.abort(); }, 135000);
@@ -541,26 +559,29 @@ async function runNormalize() {
   $('norm-empty-desc').textContent = 'Lecture des commandes et construction du modèle JSON.';
   $('norm-status').textContent = 'Traitement en cours…';
   try {
-    const show_outputs = [...showCaptures.values()].map(({command, output, declared_completeness}) => ({command, output, declared_completeness}));
+    const show_outputs = enriched ? [...showCaptures.values()].map(({command, output, declared_completeness}) => ({command, output, declared_completeness})) : [];
     const contextValue = id => $(id).value === '' ? null : $(id).value === 'true';
-    const security_context = {snmp_required:contextValue('snmp-required'), snmp_notifications_required:contextValue('snmp-notifications-required')};
-    const [payload] = await Promise.all([fetchJson('/api/analyze', {method:'POST', signal:controller.signal, headers:{'Content-Type':'application/json'}, body:JSON.stringify({configuration, os_family:family, profile_level:2, include_lower:true, input_completeness:inputCompleteness, audit_mode:'enriched', show_outputs, security_context})}), loadManifestAndCatalog()]);
+    const security_context = enriched ? {snmp_required:contextValue('snmp-required'), snmp_notifications_required:contextValue('snmp-notifications-required')} : null;
+    const request = {configuration, os_family:family, benchmark, profile_level:2, include_lower:true, input_completeness:inputCompleteness,
+      audit_mode:enriched ? 'enriched' : 'configuration_only', show_outputs, security_context};
+    const [payload] = await Promise.all([fetchJson('/api/analyze', {method:'POST', signal:controller.signal, headers:{'Content-Type':'application/json'}, body:JSON.stringify(request)}), loadManifestAndCatalog(benchmark)]);
     if (currentVersion !== version || run !== auditRun) return;
-    if (!payload.normalized || !Array.isArray(payload.audit?.findings) || !payload.audit.counts) throw new UserMessage('Réponse d’analyse invalide. Relancez l’analyse.');
+    if (!payload.normalized || !Array.isArray(payload.audit?.findings) || !payload.audit.counts || payload.audit.profile?.benchmark_id !== benchmark) throw new UserMessage('Réponse d’analyse invalide. Relancez l’analyse.');
     const nextExport = acceptAuditExport(payload.audit_export, payload.audit);
     if (!nextExport) throw new UserMessage('Export JSON d\u2019audit invalide. Relancez l\u2019analyse.');
     const nextDiagnostics = acceptDiagnostics(payload.diagnostics);
     if (!nextDiagnostics) throw new UserMessage('Diagnostics de cohérence invalides. Relancez l\u2019analyse.');
-    if (!Array.isArray(payload.operational_evidence?.needs) || !Array.isArray(payload.operational_evidence?.captures)) throw new UserMessage('Besoins complémentaires indisponibles. Relancez l’analyse.');
+    if (enriched && (!Array.isArray(payload.operational_evidence?.needs) || !Array.isArray(payload.operational_evidence?.captures))) throw new UserMessage('Besoins complémentaires indisponibles. Relancez l’analyse.');
     normalized = payload.normalized; report = payload.audit; auditExport = nextExport; diagnostics = nextDiagnostics;
-    operationalEvidence = payload.operational_evidence;
+    operationalEvidence = payload.operational_evidence ?? null;
     provenance = acceptProvenance(payload.provenance);
     renderCode(JSON.stringify(normalized, null, 2) + '\n');
     $('tree').replaceChildren(treeNode('configuration', normalized));
     $('norm-empty').hidden = true; switchView(view); $('copy').disabled = $('download').disabled = false;
     $('norm-status').textContent = 'V1 · Terminé · ' + (payload.duration_ms / 1000).toLocaleString('fr-FR', {maximumFractionDigits:2}) + ' s';
     $('norm-size').textContent = new TextEncoder().encode(JSON.stringify(normalized, null, 2)).length.toLocaleString('fr-FR') + ' octets';
-    $('analysis-family').textContent = family === 'iosxe' ? 'Cisco IOS-XE' : 'Cisco IOS';
+    const softwareVersion = normalized.device?.software_version;
+    $('analysis-family').textContent = benchmarkLabels[benchmark] + (softwareVersion ? ` · IOS ${softwareVersion}` : '');
     $('analysis-profile').textContent = 'CIS Level 1 + Level 2 · Running-config complet';
     $('analysis-controls').textContent = report.scope ? `${report.findings.length} contrôles du périmètre / ${report.scope.catalog_controls} au catalogue · ${report.scope.excluded_controls.length} exclus` : report.findings.length + ' contrôles du profil';
     $('analysis-duration').textContent = (payload.duration_ms / 1000).toLocaleString('fr-FR', {maximumFractionDigits:2}) + ' s';
@@ -580,24 +601,28 @@ async function runNormalize() {
   } finally { clearTimeout(timeout); if (run === auditRun) { activeController = null; setBusy(false); } }
 }
 
-async function loadManifestAndCatalog() {
+async function loadManifestAndCatalog(benchmark) {
   if (metadataPromise) return metadataPromise;
-  metadataPromise = (async () => {
-  try {
-    const [m, c] = await Promise.all([fetchJson('/api/manifest'), fetchJson('/api/catalog')]);
+  const query = '?benchmark=' + encodeURIComponent(benchmark);
+  const pending = Promise.all([fetchJson('/api/manifest' + query), fetchJson('/api/catalog' + query)]).then(([m, c]) => {
+    if (metadataPromise !== pending) return;
     manifest = m; catalogMeta = c;
     // Populate family filter
     const famSel = $('filter-family');
     const families = Object.keys(c.families || {}).sort();
     famSel.replaceChildren(new Option('Toutes', ''));
     families.forEach(f => { const o = document.createElement('option'); o.value = f; o.textContent = f; famSel.append(o); });
-  } catch { manifest = {rules:[]}; catalogMeta = null; metadataPromise = null; }
-  })();
-  return metadataPromise;
+  }).catch(() => {
+    if (metadataPromise !== pending) return;
+    manifest = {rules:[]}; catalogMeta = null; metadataPromise = null;
+    $('filter-family').replaceChildren(new Option('Toutes', ''));
+  });
+  metadataPromise = pending;
+  return pending;
 }
 
 function httpError(status) {
-  return ({400:'Requête invalide. Vérifiez la configuration et le profil.',403:'Accès local refusé.',408:'Lecture de la requête expirée.',413:'Limite de taille dépassée pour la configuration ou le résultat.',415:'Format de requête non pris en charge.',422:'Plateforme non reconnue : utilisez Cisco IOS ou IOS-XE.',429:'Moteur occupé. Patientez puis relancez l’analyse.',500:'Erreur interne de l’analyse. Aucun diagnostic sensible n’est affiché.',504:'Analyse expirée. Réessayez avec une configuration plus courte.'})[status] || `La requête a échoué (HTTP ${status}).`;
+  return ({400:'Requête invalide. Vérifiez la configuration et le profil.',403:'Accès local refusé.',408:'Lecture de la requête expirée.',413:'Limite de taille dépassée pour la configuration ou le résultat.',415:'Format de requête non pris en charge.',422:'Vérifiez la plateforme et la version IOS pour le référentiel sélectionné.',429:'Moteur occupé. Patientez puis relancez l’analyse.',500:'Erreur interne de l’analyse. Aucun diagnostic sensible n’est affiché.',504:'Analyse expirée. Réessayez avec une configuration plus courte.'})[status] || `La requête a échoué (HTTP ${status}).`;
 }
 
 const qualityLabels = Object.freeze({EXACT:'Origine exacte du paramètre',CONTEXTUAL:'Contexte de configuration associé',PARTIAL:'Provenance partielle',UNAVAILABLE:'Aucune ligne source démontrée'});
@@ -925,7 +950,7 @@ $('export-findings').onclick = () => {
   const rows = report.findings.map(f => {
     const cid = f.check_id.replace('CIS-', '');
     const man = manifestLookup[cid] || {};
-    return ['CIS Level 1 + Level 2', cid, f.title, man.family||'', man.profile_level||'', man.benchmark_assessment||'', f.execution_status||'', f.applicability||'', f.status, f.reason, f.recommendation].map(escapeCsv);
+    return [auditProfileLabel(report.profile), cid, f.title, man.family||'', man.profile_level||'', man.benchmark_assessment||'', f.execution_status||'', f.applicability||'', f.status, f.reason, f.recommendation].map(escapeCsv);
   });
   downloadCSV(headers, rows, 'findings-cis-level1-level2.csv');
 };
@@ -986,7 +1011,7 @@ function generateHTMLReport() {
     .map(([label,value]) => `<div class="metric"><span>${escapeHtml(label)}</span><strong>${value}</strong></div>`).join('');
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rapport CIS — ${escapeHtml(hostname)}</title><style>
 body{margin:0;background:#f3f7f4;color:#1c322b;font:14px/1.55 Arial,sans-serif}main{max-width:1080px;margin:auto;padding:32px 24px}h1{font-size:30px;margin:4px 0}h2{font-size:20px;margin:34px 0 14px}h3,h4,p{margin:0}.eyebrow,.meta,.muted{color:#607a6e;font-size:12px}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}.metric,.finding,.diagnostic{background:white;border:1px solid #dbe7df;border-radius:10px}.metric{padding:12px}.metric span,.metric strong{display:block}.metric span{font-size:10px;color:#5b766a}.metric strong{font-size:24px}.finding{padding:18px;margin:12px 0;break-inside:avoid}.finding-head{display:flex;justify-content:space-between;gap:15px;align-items:start}.finding-head h3{font-size:15px}.control-id{font:12px Consolas,monospace;color:#26745c}.status{white-space:nowrap;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:bold;background:#edf3ef}.status-PASS{color:#136d57}.status-FAIL{color:#a92e2e}.status-NEEDS_REVIEW{color:#925c00}.status-NOT_APPLICABLE{color:#607a6e}.meta{margin:6px 0}.reason{margin:12px 0}.evidence-heading{font-size:12px;margin:14px 0 7px}.evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px}.evidence{border:1px solid #e0eae3;border-radius:8px;background:#f9fbf9;padding:10px;min-width:0}.evidence h4{font-size:12px;color:#285344}.value{padding:6px 0;border-bottom:1px solid #e8efea}.value strong{font-size:11px}.value pre{font:12px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:2px 0}.value code{font-size:10px;color:#778b81;overflow-wrap:anywhere}.value small{display:block;color:#667b71}.source{border:1px solid #dce9e0;border-radius:5px;overflow:hidden;margin-top:8px}.source-line{display:grid;grid-template-columns:45px 1fr;padding:2px 6px;font:11px/1.5 Consolas,monospace}.source-line span{text-align:right;padding-right:10px;color:#657b70}.source-line code{white-space:pre-wrap;overflow-wrap:anywhere}.source-line.command{background:#e3f3ea}.source-line.related{background:#eef3f8}.source-line.context{background:#f2f4ee}.diagnostic{padding:12px;margin:8px 0}.diagnostic span{float:right}.diagnostic p{margin-top:5px}@media(max-width:600px){main{padding:18px 12px}.summary{grid-template-columns:repeat(2,1fr)}.finding-head{flex-direction:column;gap:6px}}@media print{body{background:#fff}main{padding:0}.finding{break-inside:avoid}}
-</style></head><body><main><p class="eyebrow">CONFIG STUDIO · AUDIT CIS</p><h1>Rapport d’audit</h1><p>${escapeHtml(hostname)} · ${escapeHtml(new Date().toLocaleString('fr-FR'))}</p><p class="meta">CIS Level 1 + Level 2 · Famille déclarée ${escapeHtml(scope.platform_family || 'inconnue')} · Complétude déclarée ${escapeHtml(scope.input_completeness || 'inconnue')}</p><h2>Vue d’ensemble</h2><p>Conformité déterminable <strong>${escapeHtml(compliance)}</strong></p><div class="summary">${summary}</div><p class="meta">${escapeHtml(scope.eligible_controls ?? report.findings.length)} contrôles éligibles · Exclus ${escapeHtml(excluded || 'aucun')}</p>${diagnosticRows ? `<h2>Diagnostics complémentaires</h2>${diagnosticRows}` : ''}<h2>Résultats détaillés</h2>${controls}</main></body></html>`;
+</style></head><body><main><p class="eyebrow">CONFIG STUDIO · AUDIT CIS</p><h1>Rapport d’audit</h1><p>${escapeHtml(hostname)} · ${escapeHtml(new Date().toLocaleString('fr-FR'))}</p><p class="meta">${escapeHtml(auditProfileLabel(report.profile))} · Famille déclarée ${escapeHtml(scope.platform_family || 'inconnue')} · Complétude déclarée ${escapeHtml(scope.input_completeness || 'inconnue')}</p><h2>Vue d’ensemble</h2><p>Conformité déterminable <strong>${escapeHtml(compliance)}</strong></p><div class="summary">${summary}</div><p class="meta">${escapeHtml(scope.eligible_controls ?? report.findings.length)} contrôles éligibles · Exclus ${escapeHtml(excluded || 'aucun')}</p>${diagnosticRows ? `<h2>Diagnostics complémentaires</h2>${diagnosticRows}` : ''}<h2>Résultats détaillés</h2>${controls}</main></body></html>`;
 }
 
 async function checkServer() {

@@ -1,0 +1,85 @@
+﻿id,title,assessment,page,profile_level,page_v2_2_1,legacy_id,strategy,predicate,family
+1.1.1,Enable 'aaa new-model',Automated,16,Level 1,18,1.1.1,shared,,1.1
+1.1.2,Enable 'aaa authentication login',Automated,18,Level 1,20,1.1.2,shared,,1.1
+1.1.3,Enable 'aaa authentication enable default',Automated,20,Level 1,22,1.1.3,shared,,1.1
+1.1.4,Set 'login authentication for 'line vty',Automated,22,Level 1,24,1.1.6,shared,,1.1
+1.1.5,Set 'login authentication for 'ip http',Automated,24,Level 1,26,,native,http_auth,1.1
+1.1.6,Set 'aaa accounting' to log all privileged use commands using 'commands 15',Automated,26,Level 1,28,1.1.7,shared,,1.1
+1.1.7,Set 'aaa accounting connection',Automated,28,Level 1,30,1.1.8,shared,,1.1
+1.1.8,Set 'aaa accounting exec',Automated,30,Level 1,32,1.1.9,shared,,1.1
+1.1.9,Set 'aaa accounting network',Automated,32,Level 1,34,1.1.10,shared,,1.1
+1.1.10,Set 'aaa accounting system',Automated,34,Level 1,36,1.1.11,shared,,1.1
+1.2.1,Set 'privilege 1' for local users,Manual,37,Level 1,39,1.2.1,manual,,1.2
+1.2.2,Set 'transport input ssh' for 'line vty' connections,Automated,39,Level 1,41,1.2.2,shared,,1.2
+1.2.3,Set 'no exec' for 'line aux 0',Automated,41,Level 1,43,1.2.3,shared,,1.2
+1.2.4,Create 'access-list' for use with 'line vty',Manual,43,Level 1,45,1.2.4,manual,,1.2
+1.2.5,Set 'access-class' for 'line vty',Automated,45,Level 1,47,1.2.5,shared,,1.2
+1.2.6,Set 'exec-timeout' to less than or equal to 10 minutes for 'line aux 0',Automated,47,Level 1,49,1.2.6,shared,,1.2
+1.2.7,Set 'exec-timeout' to less than or equal to 10 minutes 'line console 0',Automated,49,Level 1,51,1.2.7,shared,,1.2
+1.2.8,Set 'exec-timeout' to less than or equal to 10 minutes 'line vty',Automated,51,Level 1,53,1.2.9,shared,,1.2
+1.2.9,Set 'http Secure-server' limit,Automated,53,Level 1,55,,native,http_connections,1.2
+1.2.10,Set 'exec-timeout' to less than or equal to 10 min on 'ip http',Automated,55,Level 1,57,,native,http_idle,1.2
+1.3.1,Set the 'banner-text' for 'banner exec',Automated,58,Level 1,60,1.3.1,shared,,1.3
+1.3.2,Set the 'banner-text' for 'banner login',Automated,60,Level 1,62,1.3.2,shared,,1.3
+1.3.3,Set the 'banner-text' for 'banner motd',Automated,62,Level 1,64,1.3.3,shared,,1.3
+1.3.4,Set the 'banner-text' for 'webauth banner',Automated,64,Level 1,66,,native,webauth,1.3
+1.4.1,Set 'password' for 'enable secret',Automated,67,Level 1,69,1.4.1,shared,,1.4
+1.4.2,Enable 'service password-encryption',Automated,69,Level 1,71,1.4.2,shared,,1.4
+1.4.3,Set 'username secret' for all local users,Automated,71,Level 1,73,1.4.3,shared,,1.4
+1.5.1,Set 'no snmp-server' to disable SNMP when unused,Manual,74,Level 1,76,1.5.1,manual,,1.5
+1.5.2,Unset 'private' for 'snmp-server community',Automated,76,Level 1,78,1.5.2,shared,,1.5
+1.5.3,Unset 'public' for 'snmp-server community',Automated,78,Level 1,80,1.5.3,shared,,1.5
+1.5.4,Do not set 'RW' for any 'snmp-server community',Manual,80,Level 1,82,1.5.4,manual,,1.5
+1.5.5,Set the ACL for each 'snmp-server community',Manual,82,Level 1,84,1.5.5,manual,,1.5
+1.5.6,Create an 'access-list' for use with SNMP,Manual,84,Level 1,86,1.5.6,manual,,1.5
+1.5.7,Set 'snmp-server host' when using SNMP,Automated,86,Level 1,88,1.5.7,shared,,1.5
+1.5.8,Set 'snmp-server enable traps snmp',Automated,88,Level 1,90,1.5.8,shared,,1.5
+1.5.9,Set 'priv' for each 'snmp-server group' using SNMPv3,Automated,90,Level 1,92,1.5.9,shared,,1.5
+1.5.10,Require 'aes 128' as minimum for 'snmp-server user' when using SNMPv3,Manual,92,Level 1,94,1.5.10,manual,,1.5
+2.1.1.1.1,Set the 'hostname',Automated,95,Level 1,97,2.1.1.1.1,shared,,2.1
+2.1.1.1.2,Set the 'ip domain-name',Automated,97,Level 1,99,2.1.1.1.2,shared,,2.1
+2.1.1.1.3,Set 'modulus' to greater than or equal to 2048 for 'crypto key generate rsa',Manual,99,Level 1,101,2.1.1.1.3,manual,,2.1
+2.1.1.1.4,Set 'seconds' for 'ip ssh timeout' for 60 seconds or less,Automated,101,Level 1,103,,native,ssh_timeout,2.1
+2.1.1.1.5,Set maximum value for 'ip ssh authentication-retries',Automated,103,Level 1,105,2.1.1.1.5,shared,,2.1
+2.1.1.2,Set version 2 for 'ip ssh version',Manual,105,Level 1,107,2.1.1.2,manual,,2.1
+2.1.2,Set 'no cdp run',Manual,107,Level 1,109,2.1.2,manual,,2.1
+2.1.3,Set 'no ip bootp server',Manual,109,Level 1,111,2.1.3,manual,,2.1
+2.1.4,Set 'no service dhcp',Automated,111,Level 1,113,2.1.4,shared,,2.1
+2.1.5,Set 'service tcp-keepalives-in',Automated,113,Level 1,115,2.1.6,shared,,2.1
+2.1.6,Set 'service tcp-keepalives-out',Automated,115,Level 1,117,2.1.7,shared,,2.1
+2.1.7,Set 'no service pad',Manual,117,Level 1,119,2.1.8,manual,,2.1
+2.2.1,Set 'logging enable',Automated,120,Level 1,122,,native,archive_logging,2.2
+2.2.2,Set 'buffer size' for 'logging buffered',Automated,122,Level 1,124,2.2.2,shared,,2.2
+2.2.3,Set 'logging console critical',Automated,124,Level 1,126,2.2.3,shared,,2.2
+2.2.4,Set IP address for 'logging host',Automated,126,Level 1,128,2.2.4,shared,,2.2
+2.2.5,Set 'logging trap informational',Automated,128,Level 1,130,2.2.5,shared,,2.2
+2.2.6,Set 'service timestamps debug datetime',Automated,130,Level 1,132,2.2.6,shared,,2.2
+2.2.7,Set 'logging source interface',Automated,132,Level 1,134,2.2.7,shared,,2.2
+2.2.8,Set 'login success/failure logging',Automated,134,Level 1,136,,native,login_logging,2.2
+2.3.1.1,Set 'ntp authenticate',Automated,136,Level 1,139,2.3.1.1,shared,,2.3
+2.3.1.2,Set 'ntp authentication-key',Automated,138,Level 1,141,2.3.1.2,shared,,2.3
+2.3.1.3,Set the 'ntp trusted-key',Automated,140,Level 1,143,2.3.1.3,shared,,2.3
+2.3.1.4,Set 'key' for each 'ntp server',Manual,142,Level 2,145,2.3.1.4,manual,,2.3
+2.3.2,Set 'ip address' for 'ntp server',Automated,144,Level 1,147,2.3.2,shared,,2.3
+2.4.1,Create a single 'interface loopback',Automated,147,Level 1,150,2.4.1,shared,,2.4
+2.4.2,Set AAA 'source-interface',Manual,149,Level 1,152,2.4.2,manual,,2.4
+2.4.3,Set 'ntp source' to Loopback Interface,Automated,151,Level 1,154,2.4.3,shared,,2.4
+2.4.4,Set 'ip tftp source-interface' to the Loopback Interface,Manual,153,Level 1,156,2.4.4,manual,,2.4
+3.1.1,Set 'no ip source-route',Manual,156,Level 1,159,3.1.1,manual,,3.1
+3.1.2,Set 'no ip proxy-arp',Manual,158,Level 2,161,3.1.2,manual,,3.1
+3.1.3,Set 'no interface tunnel',Manual,160,Level 1,163,3.1.3,manual,,3.1
+3.1.4,Set 'ip verify unicast source reachable-via',Manual,162,Level 1,165,3.1.4,manual,,3.1
+3.2.1,Set 'ip access-list extended' to Forbid Private Source Addresses from External Networks,Manual,165,Level 2,168,3.2.1,manual,,3.2
+3.2.2,Set inbound 'ip access-group' on the External Interface,Manual,167,Level 2,171,3.2.2,manual,,3.2
+3.3.1.1,Set 'key chain',Manual,170,Level 2,174,3.3.1.1,manual,,3.3
+3.3.1.2,Set 'key',Manual,172,Level 2,176,3.3.1.2,manual,,3.3
+3.3.1.3,Set 'key-string',Manual,173,Level 2,178,3.3.1.3,manual,,3.3
+3.3.1.4,Set 'address-family ipv4 autonomous-system',Manual,175,Level 2,180,3.3.1.4,manual,,3.3
+3.3.1.5,Set 'af-interface default',Manual,177,Level 2,182,3.3.1.5,manual,,3.3
+3.3.1.6,Set 'authentication key-chain',Manual,179,Level 1,184,3.3.1.6,manual,,3.3
+3.3.1.7,Set 'authentication mode md5',Manual,181,Level 1,186,3.3.1.7,manual,,3.3
+3.3.1.8,Set 'ip authentication key-chain eigrp',Manual,183,Level 1,188,3.3.1.8,manual,,3.3
+3.3.1.9,Set 'ip authentication mode eigrp',Manual,185,Level 1,190,3.3.1.9,manual,,3.3
+3.3.2.1,Set 'authentication message-digest' for OSPF area,Manual,188,Level 1,193,3.3.2.1,manual,,3.3
+3.3.2.2,Set 'ip ospf message-digest-key md5',Manual,190,Level 1,195,3.3.2.2,manual,,3.3
+3.3.3.1,Set 'neighbor password',Manual,193,Level 1,198,3.3.4.1,manual,,3.3

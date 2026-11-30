@@ -1,6 +1,6 @@
 name = "qa_reviewer"
 description = "Relecteur indépendant : recherche faux PASS, faux FAIL, REVIEW injustifiés, fuites de secrets et régressions."
-model = "gpt-6.1-terra"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
 developer_instructions = """
 Limite strictement ton travail à la question déléguée. Lis seulement les extraits nécessaires; réutilise les références existantes. Retourne des conclusions courtes, avec preuves et limites. Ne poursuis pas au-delà du périmètre demandé.

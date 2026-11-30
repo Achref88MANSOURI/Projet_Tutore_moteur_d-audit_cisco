@@ -17,9 +17,13 @@ import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 from parser.platform import unsupported_platform
 from audit.models import AuditReport, export_audit_report
+from audit.catalog.xe17_loader import (
+    BENCHMARK_ID, LEGACY_ID, BenchmarkMismatch, CISIOSXE17Catalog, XE17_PROFILE_NAME, require_version_family,
+)
 from audit.diagnostics import evaluate_configuration_diagnostics
 from schemas.router_contract_v1 import RouterContractV1
 from web_analysis_limits import MAX_CONFIG_BYTES, MAX_REQUEST_BYTES, TIMEOUT_SECONDS
@@ -57,13 +61,15 @@ def _validate_legacy_profile_parameters(profile_level: int, include_lower: bool)
 
 
 def analyze(configuration: str, *, os_family='ios', profile_level=2, include_lower=True,
-            input_completeness='unknown', audit_mode='configuration_only', show_outputs=(), security_context=None) -> dict:
+            input_completeness='unknown', audit_mode='configuration_only', show_outputs=(), security_context=None,
+            benchmark=None) -> dict:
     """One isolated producer verifies seals before emitting public evidence.
 
     The pipe carries a trusted worker's public response, never an imported
     SourceMap. subprocess.run kills and reaps this worker on timeout.
     """
-    from web_analysis import AnalysisResponse, AnalysisOutputTooLarge, validate_public_response, OUTPUT_LIMIT_EXIT
+    from web_analysis import (AnalysisResponse, AnalysisOutputTooLarge, validate_public_response,
+                              OUTPUT_LIMIT_EXIT, BENCHMARK_MISMATCH_EXIT)
     _validate_legacy_profile_parameters(profile_level, include_lower)
     process = subprocess.run(
         [sys.executable, '-m', 'web_analysis'],
@@ -71,15 +77,18 @@ def analyze(configuration: str, *, os_family='ios', profile_level=2, include_low
                               profile_level=CUMULATIVE_PROFILE_LEVEL,
                               include_lower=CUMULATIVE_INCLUDE_LOWER,
                               input_completeness=input_completeness, audit_mode=audit_mode,
-                              show_outputs=show_outputs, security_context=security_context), ensure_ascii=False).encode('utf-8'),
+                              show_outputs=show_outputs, security_context=security_context,
+                              benchmark=benchmark), ensure_ascii=False).encode('utf-8'),
         cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=TIMEOUT_SECONDS,
     )
     if process.returncode == OUTPUT_LIMIT_EXIT or len(process.stdout) > MAX_ANALYSIS_RESPONSE_BYTES:
         raise AnalysisOutputTooLarge('Analysis response limit exceeded')
+    if process.returncode == BENCHMARK_MISMATCH_EXIT:
+        raise BenchmarkMismatch('La version de la configuration ne correspond pas au référentiel sélectionné.')
     if process.returncode != 0:
         raise RuntimeError('Analysis worker failed')
     response = AnalysisResponse.model_validate_json(process.stdout)
-    validate_public_response(response, audit_mode=audit_mode)
+    validate_public_response(response, audit_mode=audit_mode, benchmark=benchmark or LEGACY_ID)
     return _analysis_payload(response)
 
 
@@ -104,7 +113,7 @@ def normalize(configuration: str, *, os_family: str = 'ios') -> dict:
 
 def audit_cis(normalized_document: dict, *, profile_level: int = 2, include_lower: bool = True,
               evidence: dict | None = None, input_completeness: str = 'unknown',
-              platform_family: str = 'unknown') -> dict:
+              platform_family: str = 'unknown', benchmark=None) -> dict:
     """Run CIS audit on a normalized document via isolated process."""
     _validate_legacy_profile_parameters(profile_level, include_lower)
     worker = (
@@ -112,7 +121,8 @@ def audit_cis(normalized_document: dict, *, profile_level: int = 2, include_lowe
         'request=json.load(sys.stdin); '
         'report=audit_cis_normalized(request["document"], profile_level=request["profile_level"], '
         'include_lower=request["include_lower"], evidence=request.get("evidence"), '
-        'input_completeness=request["input_completeness"], platform_family=request["platform_family"]); '
+        'input_completeness=request["input_completeness"], platform_family=request["platform_family"], '
+        'benchmark=request["benchmark"]); '
         'json.dump(report.model_dump(mode="json"), sys.stdout)'
     )
     process = subprocess.run(
@@ -123,7 +133,7 @@ def audit_cis(normalized_document: dict, *, profile_level: int = 2, include_lowe
             include_lower=CUMULATIVE_INCLUDE_LOWER,
             evidence=evidence,
             input_completeness=input_completeness,
-            platform_family=platform_family,
+            platform_family=platform_family, benchmark=benchmark,
         )),
         cwd=ROOT, capture_output=True, text=True, encoding='utf-8',
         errors='replace', timeout=TIMEOUT_SECONDS,
@@ -133,8 +143,50 @@ def audit_cis(normalized_document: dict, *, profile_level: int = 2, include_lowe
     return json.loads(process.stdout)
 
 
-def get_catalog_metadata() -> dict:
+def _xe17_catalog_metadata():
+    from audit.cis_xe17 import verify_registry
+
+    catalogue = CISIOSXE17Catalog()
+    verify_registry(catalogue)
+    controls = catalogue.controls
+    automated = sorted(c['id'] for c in controls if c['assessment'] == 'Automated')
+    manual = sorted(c['id'] for c in controls if c['assessment'] == 'Manual')
+    families = {}
+    for control in controls:
+        counts = families.setdefault(control['family'], {'count': 0, 'level1': 0, 'level2': 0})
+        counts['count'] += 1
+        counts['level1'] += int(control['profile_level'] == 'Level 1')
+        counts['level2'] += 1
+    return {
+        'audit_profile': {
+            'name': XE17_PROFILE_NAME, 'benchmark_id': BENCHMARK_ID, 'benchmark_version': '2.2.2',
+            'profile_level': 2, 'include_lower': True,
+            'catalog_controls': len(controls), 'eligible_controls': len(controls),
+            'audit_mode': 'configuration_only',
+        },
+        'total_controls': len(controls), 'families': families, 'controls': controls,
+        'catalog_metadata': catalogue.metadata,
+        'registered_evaluator_ids': automated, 'evaluator_count': len(automated),
+        'automatic_evaluator_ids': automated, 'automatic_evaluator_count': len(automated),
+        'manual_control_ids': manual, 'manual_control_count': len(manual),
+        'automatic_without_evaluator_ids': [], 'automatic_without_evaluator_count': 0,
+        'excluded_controls': [],
+    }
+
+
+def _query_benchmark(path):
+    values = parse_qs(urlsplit(path).query, keep_blank_values=True).get('benchmark', [LEGACY_ID])
+    if len(values) != 1 or values[0] not in (LEGACY_ID, BENCHMARK_ID):
+        raise ValueError('Référentiel CIS invalide.')
+    return values[0]
+
+
+def get_catalog_metadata(benchmark=LEGACY_ID) -> dict:
     """Get CIS catalog metadata for dashboard."""
+    if benchmark == BENCHMARK_ID:
+        return _xe17_catalog_metadata()
+    if benchmark != LEGACY_ID:
+        raise ValueError('Unsupported CIS benchmark')
     from audit.catalog.loader import CISIOS15Catalog
     from audit.cis import _build_evaluator_registry
     from audit.catalog.execution_scope import automatic_controls, exclusions
@@ -176,6 +228,8 @@ def get_catalog_metadata() -> dict:
     return {
         "audit_profile": {
             "name": CUMULATIVE_PROFILE_NAME,
+            "benchmark_id": LEGACY_ID,
+            "benchmark_version": "4.1.1",
             "profile_level": CUMULATIVE_PROFILE_LEVEL,
             "include_lower": CUMULATIVE_INCLUDE_LOWER,
             "catalog_controls": len(controls),
@@ -215,8 +269,15 @@ def get_catalog_metadata() -> dict:
     }
 
 
-def get_manifest() -> dict:
+def get_manifest(benchmark=LEGACY_ID) -> dict:
     """Get the CIS rule manifest."""
+    if benchmark == BENCHMARK_ID:
+        catalogue = CISIOSXE17Catalog()
+        return {'metadata': catalogue.metadata, 'rules': [
+            {**control, 'control_id': control['id'], 'benchmark_assessment': control['assessment']}
+            for control in catalogue.controls]}
+    if benchmark != LEGACY_ID:
+        raise ValueError('Unsupported CIS benchmark')
     manifest_path = ROOT / "audit" / "catalog" / "cis_ios15_rule_manifest.json"
     return json.loads(manifest_path.read_text(encoding="utf-8"))
 
@@ -276,18 +337,17 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/health":
             self.send_json(200, {"status": "ok", "engine": "cli.normalize", "contract": RouterContractV1.__name__,
                                  "audit_profile": CUMULATIVE_PROFILE_NAME, "ready": CLI.is_file()})
-        elif path == "/api/catalog":
+        elif path in ("/api/catalog", "/api/manifest"):
             try:
-                metadata = get_catalog_metadata()
-                self.send_json(200, metadata)
-            except Exception:
-                self.send_json(500, {"error": "Failed to load catalog metadata"})
-        elif path == "/api/manifest":
+                benchmark = _query_benchmark(self.path)
+            except ValueError as exc:
+                self.send_json(400, {'error': str(exc)})
+                return
             try:
-                manifest = get_manifest()
-                self.send_json(200, manifest)
+                loader = get_catalog_metadata if path == "/api/catalog" else get_manifest
+                self.send_json(200, loader(benchmark))
             except Exception:
-                self.send_json(500, {"error": "Failed to load manifest"})
+                self.send_json(500, {"error": "Failed to load benchmark metadata"})
         elif path in ("/", "/index.html"):
             if not INDEX.is_file():
                 self.send_json(500, {"error": "web/index.html introuvable."})
@@ -349,6 +409,9 @@ class Handler(BaseHTTPRequestHandler):
         except AnalysisInputTooLarge:
             self.send_json(413, {'error': 'Les données dépassent la limite autorisée.'})
             return
+        except BenchmarkMismatch as exc:
+            self.send_json(422, {'error': str(exc)})
+            return
         except (UnicodeError, AnalysisInputError):
             self.send_json(400, {'error': 'Paramètres d’analyse invalides.'})
             return
@@ -375,6 +438,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(200, response, escape_html=True)
         except subprocess.TimeoutExpired:
             self.send_json(504, {'error': 'L’analyse a dépassé le délai autorisé.'})
+        except BenchmarkMismatch as exc:
+            self.send_json(422, {'error': str(exc)})
         except AnalysisOutputTooLarge:
             self.send_json(413, {'error': 'Résultat d’analyse trop volumineux.'})
         except Exception:
@@ -469,6 +534,7 @@ class Handler(BaseHTTPRequestHandler):
             profile_level = payload.get("profile_level", CUMULATIVE_PROFILE_LEVEL)
             include_lower = payload.get("include_lower", True)
             evidence = payload.get("evidence")
+            benchmark = payload.get("benchmark")
             input_completeness = payload.get("input_completeness", "unknown")
             platform_family = payload.get("platform_family", "unknown")
             if not isinstance(normalized, dict):
@@ -487,6 +553,14 @@ class Handler(BaseHTTPRequestHandler):
                 normalized = RouterContractV1.model_validate(normalized).model_dump(mode="json")
             except Exception:
                 raise ValueError("Le document normalisé ne respecte pas RouterContractV1.") from None
+            from cis_operation import check_benchmark_request
+            check_benchmark_request(benchmark, platform_family, 'configuration_only')
+            if benchmark is not None:
+                require_version_family(normalized['device'].get('software_version'),
+                                       17 if benchmark == BENCHMARK_ID else 15)
+        except BenchmarkMismatch as exc:
+            self.send_json(422, {'error': str(exc)})
+            return
         except (json.JSONDecodeError, ValueError) as exc:
             self.send_json(400, {"error": str(exc)})
             return
@@ -499,7 +573,7 @@ class Handler(BaseHTTPRequestHandler):
             report = audit_cis(normalized, profile_level=CUMULATIVE_PROFILE_LEVEL,
                                include_lower=CUMULATIVE_INCLUDE_LOWER,
                                evidence=evidence, input_completeness=input_completeness,
-                               platform_family=platform_family)
+                               platform_family=platform_family, benchmark=benchmark)
             exported = export_audit_report(AuditReport.model_validate(report))
             exported['diagnostics'] = [item.model_dump(mode='json') for item in
                                        evaluate_configuration_diagnostics(normalized)]

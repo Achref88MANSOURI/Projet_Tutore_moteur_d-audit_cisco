@@ -19,7 +19,11 @@ from audit.provenance import PublicProvenance, enrich_findings
 from web_analysis_limits import MAX_REQUEST_BYTES, MAX_CONFIG_BYTES, MAX_RESPONSE_BYTES
 from audit.resolvers.routing_common import RoutingResolution
 
+from audit.catalog.xe17_loader import (BENCHMARK_ID, LEGACY_ID, BenchmarkMismatch, CISIOSXE17Catalog,
+                                      XE17_PROFILE_NAME, XE17_SCOPE_ID)
+
 OUTPUT_LIMIT_EXIT = 3
+BENCHMARK_MISMATCH_EXIT = 4
 
 
 class AnalysisInputError(ValueError):
@@ -38,6 +42,7 @@ class AnalysisRequest(SupplementInput):
     model_config = ConfigDict(extra='forbid', frozen=True)
     configuration: StrictStr
     os_family: Literal['ios', 'iosxe'] = 'ios'
+    benchmark: Literal['CIS_IOS15_V4_1_1', 'CIS_IOS_XE_17_V2_2_2'] | None = None
     profile_level: StrictInt = 2
     include_lower: StrictBool = True
     input_completeness: Literal['complete', 'partial', 'unknown'] = 'unknown'
@@ -85,7 +90,8 @@ def validate_request(payload):
         raise AnalysisInputError('Invalid analysis request') from None
     if size > MAX_CONFIG_BYTES:
         raise AnalysisInputTooLarge('Analysis input limit exceeded')
-    from cis_operation import CUMULATIVE_INCLUDE_LOWER, CUMULATIVE_PROFILE_LEVEL
+    from cis_operation import CUMULATIVE_INCLUDE_LOWER, CUMULATIVE_PROFILE_LEVEL, check_benchmark_request
+    check_benchmark_request(request.benchmark, request.os_family, request.audit_mode)
     return request.model_copy(update={
         'configuration': configuration,
         'profile_level': CUMULATIVE_PROFILE_LEVEL,
@@ -93,7 +99,7 @@ def validate_request(payload):
     })
 
 
-def validate_public_response(response, *, audit_mode=None):
+def validate_public_response(response, *, audit_mode=None, benchmark=None):
     """Structural checks on the authorized child's DTO, not MAC rehydration."""
     from schemas.router_contract_v1 import RouterContractV1
     from normalizer.common.contexts import at
@@ -132,7 +138,34 @@ def validate_public_response(response, *, audit_mode=None):
             if at(response.normalized, evidence.json_pointer) != evidence.observed_value:
                 raise ValueError('Invalid diagnostic evidence pointer')
     scope = response.audit.scope
-    if response.audit.profile.get('cis_enabled'):
+    actual_benchmark = response.audit.profile.get('benchmark_id', LEGACY_ID)
+    if actual_benchmark not in (LEGACY_ID, BENCHMARK_ID) or (benchmark is not None and actual_benchmark != benchmark):
+        raise ValueError('Inconsistent CIS benchmark identity')
+    if actual_benchmark == BENCHMARK_ID:
+        controls = CISIOSXE17Catalog().controls
+        report = response.audit
+        expected = {'EXECUTED': 51, 'NO_EVALUATOR': 0, 'MANUAL': 33}
+        if (bundle is not None or scope is None or scope.scope_id != XE17_SCOPE_ID or
+                scope.platform_family != 'iosxe' or scope.excluded_controls or
+                (scope.catalog_controls, scope.eligible_controls, scope.evaluator_controls,
+                 scope.executed_controls, scope.unevaluated_automatic_controls, scope.manual_controls) != (84, 84, 51, 51, 0, 33) or
+                report.profile.get('name') != XE17_PROFILE_NAME or report.profile.get('benchmark_version') != '2.2.2' or
+                report.profile.get('cumulative') is not True or report.profile.get('cis_enabled') is not True or
+                report.profile.get('level_1_enabled') is not True or report.profile.get('level_2_enabled') is not True or
+                report.profile.get('eligible_level_1_controls') != 75 or report.profile.get('eligible_level_2_controls') != 9 or
+                report.execution_counts != expected or len(report.findings) != len(controls) or
+                any(f.check_id != 'CIS-' + c['id'] or f.title != c['title'] or
+                    f.execution_status != ('MANUAL' if c['assessment'] == 'Manual' else 'EXECUTED') or
+                    (f.execution_status == 'MANUAL' and f.status.value != 'NEEDS_REVIEW')
+                    for f, c in zip(report.findings, controls)) or
+                any(report.counts.get(status) != sum(f.status.value == status for f in report.findings)
+                    for status in ('PASS', 'FAIL', 'NEEDS_REVIEW', 'NOT_APPLICABLE'))):
+            raise ValueError('Inconsistent XE17 audit scope')
+        if response.routing_resolution is not None and (
+                response.routing_resolution.platform_family != scope.platform_family or
+                response.routing_resolution.input_completeness != scope.input_completeness):
+            raise ValueError('Inconsistent routing audit qualification')
+    elif response.audit.profile.get('cis_enabled'):
         from cis_operation import CUMULATIVE_PROFILE_NAME
         if scope is None:
             raise ValueError('Missing configuration audit scope')
@@ -206,7 +239,7 @@ def analyze_request(payload, *, official=True, provenance_limits=None, provenanc
     document_id = result.document_id
     report, context, observation = analyze_transaction(
         result, facts, os_family=request.os_family, input_completeness=request.input_completeness,
-        supplement=request)
+        supplement=request, benchmark=request.benchmark)
     kwargs = {} if provenance_max_bytes is None else {'max_bytes': provenance_max_bytes}
     proof = enrich_findings(result, report, document_id=document_id, **kwargs)
     diagnostics = evaluate_configuration_diagnostics(
@@ -238,6 +271,8 @@ def main():
             return OUTPUT_LIMIT_EXIT
         sys.stdout.buffer.write(encoded)
         return 0
+    except BenchmarkMismatch:
+        return BENCHMARK_MISMATCH_EXIT
     except Exception:
         return 1
 

@@ -89,7 +89,8 @@ def convert_file(source, output, *, os_family='ios', official=True):
 export_file=convert_file
 
 
-def analyze_with_evidence(text, *, os_family='ios', official=True, profile_level=2, include_lower=True):
+def analyze_with_evidence(text, *, os_family='ios', official=True, profile_level=2, include_lower=True,
+                          benchmark=None):
     """Configuration-only Python transaction, including safe pre-redaction facts.
 
     Supplementary SHOW artifacts are not accepted. Historical profile arguments
@@ -97,7 +98,7 @@ def analyze_with_evidence(text, *, os_family='ios', official=True, profile_level
     """
     from cis_operation import analyze
     return analyze(text, os_family=os_family, official=official,
-                   profile_level=profile_level, include_lower=include_lower)
+                   profile_level=profile_level, include_lower=include_lower, benchmark=benchmark)
 
 
 def main(argv=None):

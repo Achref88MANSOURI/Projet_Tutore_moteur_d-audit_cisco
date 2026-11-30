@@ -126,11 +126,40 @@ def summary(engine, *, terminal_inventory=False):
                 families = ['xe17_webauth']
             elif words[:2] == ['logging','enable'] and node.parent is not None:
                 families = ['xe17_archive_logging']
+        if engine.os_family == 'iosxe':
+            # Coverage only: do not decode CLI or create normalized facts here.
+            # Qualify both HTTP flags separately; an ignored rewrite cannot
+            # be masked by a previously observed value.
+            if words[:3] == ['ip','http','server']:
+                families.append('xe17_http_server')
+            elif words[:3] == ['ip','http','secure-server']:
+                families.append('xe17_http_secure_server')
+            elif words[:1] == ['version'] and node.parent is None:
+                families.append('xe17_version')
+            elif words[:1] == ['hostname'] and node.parent is None:
+                families.append('xe17_hostname')
+            elif words[:1] == ['interface'] and node.parent is None:
+                families.append('xe17_interface_inventory')
+            elif words[:1] == ['banner'] and header[:3] == ['parameter-map','type','webauth']:
+                families.append('xe17_webauth')
+            elif action and (words[:1] == ['archive'] or words[:2] == ['log','config'] and header[:1] == ['archive']):
+                families.append('xe17_archive_logging')
+            families=list(dict.fromkeys(families))
         if not families:continue
         record=engine.records.get(line);validation=engine.validation.get(line,{})
         known=bool(record and validation.get('valid') and line not in engine.failed
                    and line not in engine.ambiguous and line not in getattr(engine,'uncertain',set())
                    and all(v=='validated' for v in validation.get('fields',{}).values()))
+        if engine.os_family == 'iosxe' and any(f.startswith('xe17_') for f in families):
+            known = bool(known and (engine.is_complete(line) or line in engine.completed_history))
+            expected = {'xe17_version': {'services_version'}, 'xe17_hostname': {'services_hostname'},
+                        'xe17_http_server': {'services_http_on','services_http_off'},
+                        'xe17_http_secure_server': {'services_https_on','services_https_off'}}
+            for f in families:
+                if known and f in expected:
+                    known = node.parent is None and record['rule'] in expected[f]
+                if known and f == 'xe17_interface_inventory':
+                    known = node.parent is None and (record['rule']=='if_header' or record['rule'].startswith('lifecycle_'))
         if families[0] == 'logging_enabled' and words[1] == 'enable':
             known = False  # The IOS meaning of this spelling is unqualified.
         if line == node.root and families[0].startswith('line_absolute_') and line not in engine.line_intervals.targets:
