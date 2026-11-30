@@ -15,7 +15,7 @@ def write_json(path, value):
 
 def _normalize_model(text, *, os_family='ios', official=True):
     if unsupported_platform(text):raise ValueError('Unsupported non-IOS platform signature')
-    extracted=extract(text,official=official)
+    extracted=extract(text,official=official,os_family=os_family)
     return normalize_captures(extracted,os_family=os_family)
 
 
@@ -50,7 +50,7 @@ def normalize_with_provenance(text, *, os_family='ios', official=True, limits=No
         if unsupported_platform(text):
             raise ProvenanceError('Unsupported non-IOS platform signature')
         categories = {} if _evidence_sink is not None else None
-        extracted = extract(text, official=official, **({'community_categories': categories} if categories is not None else {}))
+        extracted = extract(text, official=official, os_family=os_family, community_categories=categories)
         collector = None
         if not unavailable:
             try:

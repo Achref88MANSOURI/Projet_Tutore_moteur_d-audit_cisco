@@ -23,7 +23,7 @@ def community_category(value):
     return 'FORBIDDEN_152' if value == 'private' else 'FORBIDDEN_153' if value == 'public' else 'OTHER'
 
 
-def redact_admin_secrets(text, *, identities=None, community_categories=None):
+def redact_admin_secrets(text, *, identities=None, community_categories=None, iosxe=False):
     result = []
     root = ''
     private_communities = {}
@@ -95,7 +95,11 @@ def redact_admin_secrets(text, *, identities=None, community_categories=None):
                 # This is a redaction boundary, not an additional audit parser.
                 header = re.fullmatch(r'(\s+\S+(?:\s+remote\s+\S+(?:\s+udp-port\s+\d+)?)?\s+v3)(?:\s+(.*))?', suffix, re.I)
                 plain_remove = re.match(r'^no\s', snmp[1], re.I) and re.fullmatch(r'\s+\S+', suffix)
-                grammar = r'(?:encrypted\s+)?auth\s+(?:sha|md5)\s+\S+(?:\s+priv\s+(?:aes\s+(?:128|192|256)|des|3des)\s+\S+)?(?:\s+access\s+\S+)?|access\s+\S+|'
+                auth = r'sha-2\s+(?:256|384|512)|sha|md5' if iosxe else r'sha|md5'
+                access = r'(?:\s+access\s+\S+)?'
+                grammar = (r'(?:encrypted\s+)?auth\s+(?:' + auth + r')\s+\S+'
+                           r'(?:\s+priv\s+(?:aes\s+(?:128|192|256)|des|3des)\s+\S+)?'
+                           + access + r'|access\s+\S+|')
                 if not plain_remove and (header is None or re.fullmatch(grammar, header[2] or '', re.I) is None):
                     indent = raw[:len(raw)-len(raw.lstrip())]
                     ending = '\r\n' if raw.endswith('\r\n') else '\n' if raw.endswith('\n') else ''
@@ -112,7 +116,7 @@ def redact_admin_secrets(text, *, identities=None, community_categories=None):
                     return MARKER
                 
                 redacted_suffix = re.sub(
-                    r'\b(auth|priv)\s+(sha|md5|aes\s+\d+|des|3des)\s+\S+',
+                    r'\b(auth|priv)\s+(' + auth + r'|aes\s+\d+|des|3des)\s+\S+',
                     redact_secret,
                     suffix,
                     flags=re.I

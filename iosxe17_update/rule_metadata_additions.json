@@ -1,0 +1,137 @@
+{
+  "xe17_http_aaa_login": {
+    "scope": "global"
+  },
+  "xe17_http_max": {
+    "scope": "global"
+  },
+  "xe17_http_timeout": {
+    "scope": "global"
+  },
+  "xe17_http_auth_reset": {
+    "scope": "global"
+  },
+  "xe17_http_auth_reset_default": {
+    "scope": "global"
+  },
+  "xe17_http_max_reset": {
+    "scope": "global"
+  },
+  "xe17_http_max_reset_default": {
+    "scope": "global"
+  },
+  "xe17_http_timeout_reset": {
+    "scope": "global"
+  },
+  "xe17_http_timeout_reset_default": {
+    "scope": "global"
+  },
+  "xe17_login_success_every": {
+    "scope": "global"
+  },
+  "xe17_login_success_off": {
+    "scope": "global"
+  },
+  "xe17_login_success_reset": {
+    "scope": "global"
+  },
+  "xe17_login_failure_on": {
+    "scope": "global"
+  },
+  "xe17_login_failure_every": {
+    "scope": "global"
+  },
+  "xe17_login_failure_off": {
+    "scope": "global"
+  },
+  "xe17_login_failure_reset": {
+    "scope": "global"
+  },
+  "xe17_archive_on": {
+    "scope": "root:archive"
+  },
+  "xe17_archive_off": {
+    "scope": "root:archive"
+  },
+  "xe17_archive_reset": {
+    "scope": "root:archive"
+  },
+  "xe17_webauth_text": {
+    "scope": "global"
+  },
+  "xe17_webauth_file": {
+    "scope": "global"
+  },
+  "xe17_webauth_remove": {
+    "scope": "global"
+  },
+  "xe17_ssh_algorithms": {
+    "scope": "global",
+    "choices": {
+      "role": [
+        "server",
+        "client"
+      ],
+      "category": [
+        "encryption",
+        "mac",
+        "kex",
+        "hostkey"
+      ]
+    }
+  },
+  "xe17_ssh_algorithms_remove": {
+    "scope": "global",
+    "choices": {
+      "role": [
+        "server",
+        "client"
+      ],
+      "category": [
+        "encryption",
+        "mac",
+        "kex",
+        "hostkey"
+      ]
+    }
+  },
+  "xe17_ssh_algorithms_default": {
+    "scope": "global",
+    "choices": {
+      "role": [
+        "server",
+        "client"
+      ],
+      "category": [
+        "encryption",
+        "mac",
+        "kex",
+        "hostkey"
+      ]
+    }
+  },
+  "services_ntp_auth_key_xe": {
+    "scope": "global",
+    "choices": {
+      "algorithm": [
+        "cmac-aes-128",
+        "hmac-sha1",
+        "hmac-sha2-256",
+        "sha1",
+        "sha2"
+      ]
+    }
+  },
+  "services_ntp_auth_key_xe_format": {
+    "scope": "global",
+    "choices": {
+      "algorithm": [
+        "cmac-aes-128",
+        "hmac-sha1",
+        "hmac-sha2-256",
+        "sha1",
+        "sha2"
+      ]
+    }
+  }
+}

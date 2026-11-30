@@ -468,7 +468,7 @@ class Collector:
             if not visible and not capture.rule_id.startswith((
                     'services_ntp_auth_key', 'services_snmp_community', 'services_snmp_host',
                     'services_snmp_user', 'services_user', 'services_enable_', 'services_banner',
-                    'auth_key_string', 'auth_if_ospf_md5', 'auth_bgp_', 'admin_server_key')):
+                    'auth_key_string', 'auth_if_ospf_md5', 'auth_bgp_', 'admin_server_key', 'xe17_')):
                 continue
             if not (state.is_complete(line) or line in state.completed_history
                     or capture.rule_id in ('services_banner', 'services_banner_incoming')):

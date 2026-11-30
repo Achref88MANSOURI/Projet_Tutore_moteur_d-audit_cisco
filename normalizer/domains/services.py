@@ -3,7 +3,7 @@ from ipaddress import ip_address
 from schemas import router_contract_v1 as s
 from normalizer.common.collections import collection, owned_entries, publish_entries
 from normalizer.common.validation import boolean
-from . import aaa_administration, global_scalars
+from . import aaa_administration, global_scalars, xe17
 
 
 def handle(state, r):
@@ -12,6 +12,12 @@ def handle(state, r):
         update(state, r)
         return
     rule, v, line = (r['rule'], r['values'], r['source_line'])
+    if rule.startswith('xe17_snmp_user_'):
+        state.defer(r)
+        return
+    if rule.startswith('xe17_') or (state.os_family == 'iosxe' and rule in (
+            'services_http_auth', 'services_login_logging')):
+        return xe17.handle(state, r)
     if rule.startswith('services_snmp_community'):
         return snmp_community(state, r)
     if rule.startswith('services_snmp'):
@@ -49,7 +55,7 @@ def handle(state, r):
     if rule in (
         'services_ntp_global_source', 'services_ntp_global_source_remove', 'services_logging_trap', 'services_logging_trap_remove',
         'services_ntp_authenticate', 'services_ntp_authenticate_remove',
-        'services_ntp_auth_key', 'services_ntp_auth_key_format', 'services_ntp_auth_key_remove',
+        'services_ntp_auth_key', 'services_ntp_auth_key_format', 'services_ntp_auth_key_xe', 'services_ntp_auth_key_remove',
         'services_ntp_trusted_key', 'services_ntp_trusted_key_single', 'services_ntp_trusted_key_remove',
         'services_ntp_master', 'services_ntp_master_no_stratum', 'services_ntp_master_remove',
         'services_login_block', 'services_login_block_remove',
@@ -533,7 +539,7 @@ def resolve(state, r):
         state.consumed[line].update(v)
     elif rule in ('services_ntp_authenticate', 'services_ntp_authenticate_remove'):
         state.assign(system.ntp, 'authentication_enabled', not v.get('removed', False), 'system/ntp', line)
-    elif rule in ('services_ntp_auth_key', 'services_ntp_auth_key_format'):
+    elif rule in ('services_ntp_auth_key', 'services_ntp_auth_key_format', 'services_ntp_auth_key_xe'):
         ntp = system.ntp
         identifier = v['identifier']
         credential_format = v.get('credential_format')
@@ -544,7 +550,7 @@ def resolve(state, r):
             idx = len(ntp.authentication_keys or [])
             collection(ntp, 'authentication_keys').append(s.NTPAuthKey(identifier=identifier))
             existing = ntp.authentication_keys[idx]
-        existing.algorithm = 'md5'
+        existing.algorithm = v.get('algorithm', 'md5')
         existing.secret_configured = True
         existing.credential_format = credential_format
         state.bind(f'system/ntp/authentication_keys/{idx}/identifier', line)
@@ -574,7 +580,10 @@ def resolve(state, r):
         else:
             system.management.ssh.login_block_for = None
             state.unbind('system/management/ssh/login_block_for')
-    elif rule in ('services_snmp_user_v3', 'services_snmp_user_v3_remote', 'services_snmp_user_v3_plain'):
+    elif rule in ('services_snmp_user_v3', 'services_snmp_user_v3_remote', 'services_snmp_user_v3_plain',
+                   'xe17_snmp_user_remote_port'):
+        if state.os_family == 'iosxe':
+            return xe17.snmp_user(state, r)
         params = v.get('params', '')
         from parser.admin_secrets import MARKER
         if params == MARKER:
@@ -607,7 +616,9 @@ def resolve(state, r):
         if 'remote_ip' in v:
             user.remote_ip = v['remote_ip']
         replace_owned(state, system.snmp, 'users', 'system/snmp/users', lambda u: (u.username,u.group_reference,u.remote_ip)==(user.username,user.group_reference,user.remote_ip), user, line)
-    elif rule.startswith('services_snmp_user_remove'):
+    elif rule == 'xe17_snmp_user_remote_port_remove' or rule.startswith('services_snmp_user_remove'):
+        if state.os_family == 'iosxe':
+            return xe17.snmp_user(state, r, remove=True)
         replace_owned(state, system.snmp, 'users', 'system/snmp/users',
                       lambda u: u.username == v['username'] and u.group_reference == v['group']
                       and (str(u.remote_ip) if u.remote_ip is not None else None) == v.get('remote_ip')

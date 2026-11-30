@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 import re
 from .routing_secrets import redact_routing_secrets
 from .admin_secrets import redact_admin_secrets
+from . import webauth
 
 
 @dataclass
@@ -44,8 +45,9 @@ def root_family(text):
     return 'services'
 
 
-def inventory(text):
-    lines = redact_admin_secrets(redact_routing_secrets(text)).splitlines()
+def inventory(text, *, iosxe=False):
+    lines = redact_admin_secrets(redact_routing_secrets(text, iosxe=iosxe), iosxe=iosxe).splitlines()
+    original = text.splitlines() if iosxe else ()
     nodes, stack = {}, []
     i = 0
     while i < len(lines):
@@ -78,6 +80,18 @@ def inventory(text):
         nodes[i] = node
         if parent:
             nodes[parent].children.append(i)
+        banner = webauth.header(value) if iosxe else None
+        if banner is not None:
+            prefix, operand = webauth.header(original[i - 1].strip())
+            node.text, node.text_present, end = webauth.consume(prefix, operand, original, i)
+            node.end_line = end
+            if end > i:
+                blob = Node(i + 1, '<opaque webauth banner body>', indent + 1, node.line, root,
+                            family, 'opaque_banner', end)
+                nodes[i + 1] = blob
+                node.children.append(i + 1)
+            i = end
+            continue
         if value.startswith('banner '):
             parts = value.split(maxsplit=2)
             if len(parts) == 3:

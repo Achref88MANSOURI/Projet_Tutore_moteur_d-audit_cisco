@@ -3473,6 +3473,34 @@
     "ConfigLogging": {
       "additionalProperties": false,
       "properties": {
+        "enabled": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Enabled"
+        },
+        "enabled_setting": {
+          "anyOf": [
+            {
+              "enum": [
+                "configured",
+                "reset"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Enabled Setting"
+        },
         "declared": {
           "anyOf": [
             {
@@ -6302,6 +6330,167 @@
     "HTTP": {
       "additionalProperties": false,
       "properties": {
+        "authentication_method_list": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Authentication Method List"
+        },
+        "authentication_setting": {
+          "anyOf": [
+            {
+              "enum": [
+                "configured",
+                "reset"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Authentication Setting"
+        },
+        "max_connections": {
+          "anyOf": [
+            {
+              "maximum": 16,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Connections"
+        },
+        "max_connections_setting": {
+          "anyOf": [
+            {
+              "enum": [
+                "configured",
+                "reset"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Connections Setting"
+        },
+        "timeout_idle_seconds": {
+          "anyOf": [
+            {
+              "maximum": 600,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timeout Idle Seconds"
+        },
+        "timeout_life_seconds": {
+          "anyOf": [
+            {
+              "maximum": 86400,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timeout Life Seconds"
+        },
+        "timeout_request_limit": {
+          "anyOf": [
+            {
+              "maximum": 86400,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timeout Request Limit"
+        },
+        "timeout_policy_setting": {
+          "anyOf": [
+            {
+              "enum": [
+                "configured",
+                "reset"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timeout Policy Setting"
+        },
+        "webauth_banner_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "text",
+                "file",
+                "removed"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Webauth Banner Kind"
+        },
+        "webauth_banner_text_present": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Webauth Banner Text Present"
+        },
+        "webauth_parameter_maps": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/WebAuthParameterMap"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Webauth Parameter Maps"
+        },
         "enabled": {
           "anyOf": [
             {
@@ -8597,6 +8786,78 @@
           "default": null,
           "title": "Login Success Logging"
         },
+        "login_success_logging_every": {
+          "anyOf": [
+            {
+              "maximum": 65535,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Login Success Logging Every"
+        },
+        "login_failure_logging": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Login Failure Logging"
+        },
+        "login_failure_logging_every": {
+          "anyOf": [
+            {
+              "maximum": 65535,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Login Failure Logging Every"
+        },
+        "login_success_logging_setting": {
+          "anyOf": [
+            {
+              "enum": [
+                "configured",
+                "reset"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Login Success Logging Setting"
+        },
+        "login_failure_logging_setting": {
+          "anyOf": [
+            {
+              "enum": [
+                "configured",
+                "reset"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Login Failure Logging Setting"
+        },
         "enabled": {
           "anyOf": [
             {
@@ -9678,14 +9939,21 @@
       "additionalProperties": false,
       "properties": {
         "identifier": {
-          "maximum": 65535,
+          "maximum": 4294967295,
           "minimum": 1,
           "title": "Identifier",
           "type": "integer"
         },
         "algorithm": {
-          "const": "md5",
           "default": "md5",
+          "enum": [
+            "md5",
+            "cmac-aes-128",
+            "hmac-sha1",
+            "hmac-sha2-256",
+            "sha1",
+            "sha2"
+          ],
           "title": "Algorithm",
           "type": "string"
         },
@@ -12842,6 +13110,45 @@
     "SNMPUser": {
       "additionalProperties": false,
       "properties": {
+        "remote_port": {
+          "anyOf": [
+            {
+              "maximum": 65535,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Remote Port"
+        },
+        "encrypted": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Encrypted"
+        },
+        "access_list": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Access List"
+        },
         "username": {
           "minLength": 1,
           "title": "Username",
@@ -12976,6 +13283,176 @@
     "SSH": {
       "additionalProperties": false,
       "properties": {
+        "server_encryption_algorithms": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Server Encryption Algorithms"
+        },
+        "server_mac_algorithms": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Server Mac Algorithms"
+        },
+        "server_kex_algorithms": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Server Kex Algorithms"
+        },
+        "server_hostkey_algorithms": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Server Hostkey Algorithms"
+        },
+        "server_publickey_algorithms": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Server Publickey Algorithms"
+        },
+        "client_encryption_algorithms": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Client Encryption Algorithms"
+        },
+        "client_mac_algorithms": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Client Mac Algorithms"
+        },
+        "client_kex_algorithms": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Client Kex Algorithms"
+        },
+        "client_publickey_algorithms": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Client Publickey Algorithms"
+        },
+        "algorithm_list_resets": {
+          "anyOf": [
+            {
+              "items": {
+                "enum": [
+                  "server_encryption",
+                  "server_mac",
+                  "server_kex",
+                  "server_hostkey",
+                  "server_publickey",
+                  "client_encryption",
+                  "client_mac",
+                  "client_kex",
+                  "client_publickey"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Algorithm List Resets"
+        },
         "authentication_retries": {
           "anyOf": [
             {
@@ -14056,6 +14533,51 @@
         "declared"
       ],
       "title": "VirtualService",
+      "type": "object"
+    },
+    "WebAuthParameterMap": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "banner_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "text",
+                "file",
+                "builtin",
+                "removed"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Banner Kind"
+        },
+        "banner_text_present": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Banner Text Present"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "WebAuthParameterMap",
       "type": "object"
     }
   },

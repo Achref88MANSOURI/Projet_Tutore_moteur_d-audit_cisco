@@ -2091,5 +2091,159 @@
         "kilobytes"
       ]
     }
+  },
+  "xe17_http_aaa_login": {
+    "scope": "global"
+  },
+  "xe17_http_max": {
+    "scope": "global"
+  },
+  "xe17_http_timeout": {
+    "scope": "global"
+  },
+  "xe17_http_auth_reset_default": {
+    "scope": "global"
+  },
+  "xe17_http_max_reset": {
+    "scope": "global"
+  },
+  "xe17_http_max_reset_default": {
+    "scope": "global"
+  },
+  "xe17_http_timeout_reset": {
+    "scope": "global"
+  },
+  "xe17_http_timeout_reset_default": {
+    "scope": "global"
+  },
+  "xe17_login_success_every": {
+    "scope": "global"
+  },
+  "xe17_login_success_off": {
+    "scope": "global"
+  },
+  "xe17_login_success_reset": {
+    "scope": "global"
+  },
+  "xe17_login_failure_on": {
+    "scope": "global"
+  },
+  "xe17_login_failure_every": {
+    "scope": "global"
+  },
+  "xe17_login_failure_off": {
+    "scope": "global"
+  },
+  "xe17_login_failure_reset": {
+    "scope": "global"
+  },
+  "xe17_archive_on": {
+    "scope": "root:archive"
+  },
+  "xe17_archive_off": {
+    "scope": "root:archive"
+  },
+  "xe17_archive_reset": {
+    "scope": "root:archive"
+  },
+  "xe17_ssh_algorithms": {
+    "scope": "global",
+    "choices": {
+      "role": [
+        "server",
+        "client"
+      ],
+      "category": [
+        "encryption",
+        "mac",
+        "kex",
+        "hostkey",
+        "publickey"
+      ]
+    }
+  },
+  "xe17_ssh_algorithms_remove": {
+    "scope": "global",
+    "choices": {
+      "role": [
+        "server",
+        "client"
+      ],
+      "category": [
+        "encryption",
+        "mac",
+        "kex",
+        "hostkey",
+        "publickey"
+      ]
+    }
+  },
+  "xe17_ssh_algorithms_default": {
+    "scope": "global",
+    "choices": {
+      "role": [
+        "server",
+        "client"
+      ],
+      "category": [
+        "encryption",
+        "mac",
+        "kex",
+        "hostkey",
+        "publickey"
+      ]
+    }
+  },
+  "services_ntp_auth_key_xe": {
+    "scope": "global",
+    "choices": {
+      "algorithm": [
+        "cmac-aes-128",
+        "hmac-sha1",
+        "hmac-sha2-256",
+        "sha1",
+        "sha2"
+      ]
+    }
+  },
+  "xe17_http_auth_no": {
+    "scope": "global",
+    "choices": {"method": ["aaa", "enable", "local"]}
+  },
+  "xe17_http_aaa_login_no": {
+    "scope": "global"
+  },
+  "xe17_webauth_legacy_text": {
+    "scope": "global"
+  },
+  "xe17_webauth_legacy_file": {
+    "scope": "global"
+  },
+  "xe17_webauth_legacy_remove": {
+    "scope": "global"
+  },
+  "xe17_webauth_map": {
+    "scope": "global"
+  },
+  "xe17_webauth_map_remove": {
+    "scope": "global"
+  },
+  "xe17_webauth_map_text": {
+    "scope": "root:parameter-map type webauth"
+  },
+  "xe17_webauth_map_file": {
+    "scope": "root:parameter-map type webauth"
+  },
+  "xe17_webauth_map_builtin": {
+    "scope": "root:parameter-map type webauth"
+  },
+  "xe17_webauth_map_removed": {
+    "scope": "root:parameter-map type webauth"
+  },
+  "xe17_snmp_user_remote_port": {
+    "scope": "global"
+  },
+  "xe17_snmp_user_remote_port_remove": {
+    "scope": "global"
   }
 }

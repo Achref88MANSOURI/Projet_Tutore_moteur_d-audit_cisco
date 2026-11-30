@@ -31,7 +31,8 @@ def validate_record(record):
             if key == 'credential_format' and rule == 'bgp_session_password_format' and value not in ('0', '7'):
                 raise ValueError('Unsupported peer-session credential format')
             if rule.startswith('services_ntp_auth_key'):
-                if key == 'identifier' and not 1 <= value <= 65535:
+                limit = 4294967295 if record.get('os_family') == 'iosxe' else 65535
+                if key == 'identifier' and not 1 <= value <= limit:
                     raise ValueError('NTP key identifier outside the supported contract')
                 if key == 'credential_format' and value not in ('0', '7'):
                     raise ValueError('Unsupported NTP credential format')
@@ -120,6 +121,11 @@ def validate_record(record):
         fields[key]=state
     try:
         validate_eigrp(rule, v)
+        if rule.startswith('xe17_') or rule == 'services_ntp_auth_key_xe':
+            from .xe17_rules import validate as validate_xe17
+            validate_xe17(rule, v)
+            if rule.startswith('xe17_') and not errors:
+                fields = dict.fromkeys(v, 'validated')
     except (ValueError, TypeError, KeyError):
         fields = {key: 'invalid' for key in v}
         errors = list(v)

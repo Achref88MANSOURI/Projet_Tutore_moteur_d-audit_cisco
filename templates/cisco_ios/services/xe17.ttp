@@ -1,0 +1,139 @@
+<group name="xe17_http_aaa_login*" method="table">
+{{ source_line | DIGIT | to_int }} ip http authentication aaa login-authentication {{ list_name }}
+</group>
+
+<group name="xe17_http_max*" method="table">
+{{ source_line | DIGIT | to_int }} ip http max-connections {{ count | DIGIT | to_int }}
+</group>
+
+<group name="xe17_http_timeout*" method="table">
+{{ source_line | DIGIT | to_int }} ip http timeout-policy idle {{ idle_seconds | DIGIT | to_int }} life {{ life_seconds | DIGIT | to_int }} requests {{ request_limit | DIGIT | to_int }}
+</group>
+
+<group name="xe17_http_auth_reset_default*" method="table" functions="set(True, reset)">
+{{ source_line | DIGIT | to_int }} default ip http authentication
+</group>
+
+<group name="xe17_http_max_reset*" method="table" functions="set(True, reset)">
+{{ source_line | DIGIT | to_int }} no ip http max-connections
+</group>
+
+<group name="xe17_http_max_reset_default*" method="table" functions="set(True, reset)">
+{{ source_line | DIGIT | to_int }} default ip http max-connections
+</group>
+
+<group name="xe17_http_timeout_reset*" method="table" functions="set(True, reset)">
+{{ source_line | DIGIT | to_int }} no ip http timeout-policy
+</group>
+
+<group name="xe17_http_timeout_reset_default*" method="table" functions="set(True, reset)">
+{{ source_line | DIGIT | to_int }} default ip http timeout-policy
+</group>
+
+<group name="xe17_login_success_every*" method="table">
+{{ source_line | DIGIT | to_int }} login on-success log every {{ frequency | DIGIT | to_int }}
+</group>
+
+<group name="xe17_login_success_off*" method="table" functions="set(False, enabled)">
+{{ source_line | DIGIT | to_int }} no login on-success log
+</group>
+
+<group name="xe17_login_success_reset*" method="table" functions="set(True, reset)">
+{{ source_line | DIGIT | to_int }} default login on-success log
+</group>
+
+<group name="xe17_login_failure_on*" method="table" functions="set(True, enabled)">
+{{ source_line | DIGIT | to_int }} login on-failure log
+</group>
+
+<group name="xe17_login_failure_every*" method="table">
+{{ source_line | DIGIT | to_int }} login on-failure log every {{ frequency | DIGIT | to_int }}
+</group>
+
+<group name="xe17_login_failure_off*" method="table" functions="set(False, enabled)">
+{{ source_line | DIGIT | to_int }} no login on-failure log
+</group>
+
+<group name="xe17_login_failure_reset*" method="table" functions="set(True, reset)">
+{{ source_line | DIGIT | to_int }} default login on-failure log
+</group>
+
+<group name="xe17_archive_on*" method="table" functions="set(True, enabled)">
+{{ source_line | DIGIT | to_int }} logging enable
+</group>
+
+<group name="xe17_archive_off*" method="table" functions="set(False, enabled)">
+{{ source_line | DIGIT | to_int }} no logging enable
+</group>
+
+<group name="xe17_archive_reset*" method="table" functions="set(True, reset)">
+{{ source_line | DIGIT | to_int }} default logging enable
+</group>
+
+<group name="xe17_ssh_algorithms*" method="table">
+{{ source_line | DIGIT | to_int }} ip ssh {{ role }} algorithm {{ category }} {{ algorithms | ORPHRASE }}
+</group>
+
+<group name="xe17_ssh_algorithms_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no ip ssh {{ role }} algorithm {{ category }} {{ algorithms | ORPHRASE }}
+</group>
+
+<group name="xe17_ssh_algorithms_default*" method="table">
+{{ source_line | DIGIT | to_int }} default ip ssh {{ role }} algorithm {{ category }}
+</group>
+
+<group name="services_ntp_auth_key_xe*" method="table">
+{{ source_line | DIGIT | to_int }} ntp authentication-key {{ identifier | DIGIT | to_int }} {{ algorithm }} __ROUTING_SECRET_PRESENT__
+</group>
+
+<group name="xe17_http_auth_no*" method="table">
+{{ source_line | DIGIT | to_int }} no ip http authentication {{ method }}
+</group>
+
+<group name="xe17_http_aaa_login_no*" method="table">
+{{ source_line | DIGIT | to_int }} no ip http authentication aaa login-authentication {{ list_name }}
+</group>
+
+<group name="xe17_webauth_legacy_text*" method="table" functions="set(text, kind)">
+{{ source_line | DIGIT | to_int }} ip admission auth-proxy-banner http __XE17_WEB_TEXT__
+</group>
+
+<group name="xe17_webauth_legacy_file*" method="table" functions="set(file, kind)">
+{{ source_line | DIGIT | to_int }} ip admission auth-proxy-banner http __XE17_WEB_FILE__
+</group>
+
+<group name="xe17_webauth_legacy_remove*" method="table" functions="set(removed, kind)">
+{{ source_line | DIGIT | to_int }} no ip admission auth-proxy-banner http
+</group>
+
+<group name="xe17_webauth_map*" method="table">
+{{ source_line | DIGIT | to_int }} parameter-map type webauth {{ name }}
+</group>
+
+<group name="xe17_webauth_map_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no parameter-map type webauth {{ name }}
+</group>
+
+<group name="xe17_webauth_map_text*" method="table" functions="set(text, kind)">
+{{ source_line | DIGIT | to_int }} banner text __XE17_WEB_TEXT__
+</group>
+
+<group name="xe17_webauth_map_file*" method="table" functions="set(file, kind)">
+{{ source_line | DIGIT | to_int }} banner file __XE17_WEB_FILE__
+</group>
+
+<group name="xe17_webauth_map_builtin*" method="table" functions="set(builtin, kind)">
+{{ source_line | DIGIT | to_int }} banner
+</group>
+
+<group name="xe17_webauth_map_removed*" method="table" functions="set(removed, kind)">
+{{ source_line | DIGIT | to_int }} no banner
+</group>
+
+<group name="xe17_snmp_user_remote_port*" method="table">
+{{ source_line | DIGIT | to_int }} snmp-server user {{ username }} {{ group }} remote {{ remote_ip }} udp-port {{ remote_port | DIGIT | to_int }} v3 {{ params | ORPHRASE }}
+</group>
+
+<group name="xe17_snmp_user_remote_port_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no snmp-server user {{ username }} {{ group }} remote {{ remote_ip }} udp-port {{ remote_port | DIGIT | to_int }} v3
+</group>

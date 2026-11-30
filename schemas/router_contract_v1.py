@@ -136,7 +136,14 @@ class SNMPGroup(Contract):
     access_list: Name | None = None
 
 
+def _absent(value):
+    return value is None
+
+
 class SNMPUser(Contract):
+    remote_port: StrictInt | None = Field(default=None, exclude_if=_absent, ge=1, le=65535)
+    encrypted: StrictBool | None = Field(default=None, exclude_if=_absent)
+    access_list: Name | None = Field(default=None, exclude_if=_absent)
     username: Name
     group_reference: Name | None = None
     version: Literal['1', '2c', '3'] | None = None
@@ -258,6 +265,8 @@ class PasswordPolicy(Contract):
 
 
 class ConfigLogging(Contract):
+    enabled: StrictBool | None = Field(default=None, exclude_if=_absent)
+    enabled_setting: Literal['configured', 'reset'] | None = Field(default=None, exclude_if=_absent)
     declared: StrictBool | None = None
     hidekeys: StrictBool | None = None
 
@@ -1107,6 +1116,16 @@ class Identity(Contract):
 
 
 class SSH(Contract):
+    server_encryption_algorithms: list[Name] | None = Field(default=None, exclude_if=_absent)
+    server_mac_algorithms: list[Name] | None = Field(default=None, exclude_if=_absent)
+    server_kex_algorithms: list[Name] | None = Field(default=None, exclude_if=_absent)
+    server_hostkey_algorithms: list[Name] | None = Field(default=None, exclude_if=_absent)
+    server_publickey_algorithms: list[Name] | None = Field(default=None, exclude_if=_absent)
+    client_encryption_algorithms: list[Name] | None = Field(default=None, exclude_if=_absent)
+    client_mac_algorithms: list[Name] | None = Field(default=None, exclude_if=_absent)
+    client_kex_algorithms: list[Name] | None = Field(default=None, exclude_if=_absent)
+    client_publickey_algorithms: list[Name] | None = Field(default=None, exclude_if=_absent)
+    algorithm_list_resets: list[Literal['server_encryption', 'server_mac', 'server_kex', 'server_hostkey', 'server_publickey', 'client_encryption', 'client_mac', 'client_kex', 'client_publickey']] | None = Field(default=None, exclude_if=_absent)
     authentication_retries: Annotated[StrictInt, Field(ge=0)] | None = None
     version_setting: Literal['configured', 'removed'] | None = None
     enabled: StrictBool | None = None
@@ -1139,7 +1158,24 @@ class Telnet(Contract):
     enabled: StrictBool | None = None
 
 
+class WebAuthParameterMap(Contract):
+    name: Name
+    banner_kind: Literal['text', 'file', 'builtin', 'removed'] | None = None
+    banner_text_present: StrictBool | None = None
+
+
 class HTTP(Contract):
+    authentication_method_list: Name | None = Field(default=None, exclude_if=_absent)
+    authentication_setting: Literal['configured', 'reset'] | None = Field(default=None, exclude_if=_absent)
+    max_connections: StrictInt | None = Field(default=None, exclude_if=_absent, ge=1, le=16)
+    max_connections_setting: Literal['configured', 'reset'] | None = Field(default=None, exclude_if=_absent)
+    timeout_idle_seconds: StrictInt | None = Field(default=None, exclude_if=_absent, ge=1, le=600)
+    timeout_life_seconds: StrictInt | None = Field(default=None, exclude_if=_absent, ge=1, le=86400)
+    timeout_request_limit: StrictInt | None = Field(default=None, exclude_if=_absent, ge=1, le=86400)
+    timeout_policy_setting: Literal['configured', 'reset'] | None = Field(default=None, exclude_if=_absent)
+    webauth_banner_kind: Literal['text', 'file', 'removed'] | None = Field(default=None, exclude_if=_absent)
+    webauth_banner_text_present: StrictBool | None = Field(default=None, exclude_if=_absent)
+    webauth_parameter_maps: list[WebAuthParameterMap] | None = Field(default=None, exclude_if=_absent)
     enabled: StrictBool | None = None
     authentication: Literal['local', 'aaa', 'enable', 'other'] | None = None
 
@@ -1235,8 +1271,8 @@ class NTP(Contract):
 
 
 class NTPAuthKey(Contract):
-    identifier: StrictInt = Field(ge=1, le=65535)
-    algorithm: Literal['md5'] = 'md5'
+    identifier: StrictInt = Field(ge=1, le=4294967295)
+    algorithm: Literal['md5', 'cmac-aes-128', 'hmac-sha1', 'hmac-sha2-256', 'sha1', 'sha2'] = 'md5'
     secret_configured: StrictBool = True
     credential_format: Literal['0', '7'] | None = None
 
@@ -1266,6 +1302,11 @@ class Logging(Contract):
     console_logging: StrictBool | None = None
     console_severity: StrictStr | None = None
     login_success_logging: StrictBool | None = None
+    login_success_logging_every: StrictInt | None = Field(default=None, exclude_if=_absent, ge=0, le=65535)
+    login_failure_logging: StrictBool | None = Field(default=None, exclude_if=_absent)
+    login_failure_logging_every: StrictInt | None = Field(default=None, exclude_if=_absent, ge=1, le=65535)
+    login_success_logging_setting: Literal['configured', 'reset'] | None = Field(default=None, exclude_if=_absent)
+    login_failure_logging_setting: Literal['configured', 'reset'] | None = Field(default=None, exclude_if=_absent)
     enabled: StrictBool | None = None
     buffered_size: StrictInt | None = None
     buffered_setting: Literal['configured', 'removed', 'default'] | None = Field(default=None, exclude_if=lambda v: v is None)

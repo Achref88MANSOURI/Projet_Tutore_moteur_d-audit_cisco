@@ -10,6 +10,7 @@ from xml.etree import ElementTree
 from ttp import ttp
 from ttp_templates import get_template
 from .inventory import inventory, ancestors
+from . import xe17_rules, webauth
 from .logging_commands import target as logging_target
 from .routing_secrets import redact_routing_secrets
 from .admin_secrets import MARKER, redact_admin_secrets
@@ -231,10 +232,16 @@ def flatten_records(value):
                 yield from flatten_records(item)
 
 
-def extract(text, *, official=True, community_categories=None):
+def extract(text, *, official=True, community_categories=None, os_family='ios'):
     identities = {}
-    text = redact_admin_secrets(redact_routing_secrets(text), identities=identities, community_categories=community_categories)
-    nodes = inventory(text)
+    iosxe = os_family == 'iosxe'
+    if iosxe:
+        nodes = inventory(text, iosxe=True)
+        text = webauth.mask_for_templates(text, nodes)
+    text = redact_admin_secrets(redact_routing_secrets(text, iosxe=iosxe), identities=identities,
+                                community_categories=community_categories, iosxe=iosxe)
+    if not iosxe:
+        nodes = inventory(text)
     definitions, templates = load_templates()
     grouped = defaultdict(list)
     for node in nodes.values():
@@ -243,6 +250,8 @@ def extract(text, *, official=True, community_categories=None):
     records, candidates = {}, defaultdict(list)
     for family, data in grouped.items():
         for template in templates.get(family, ()):
+            if not iosxe and template.path == 'services/xe17.ttp':
+                continue
             engine = ttp(data='\n'.join(data) + '\n', template=template.source)
             engine.parse(one=True)
             for result in engine.result()[0]:
@@ -260,6 +269,11 @@ def extract(text, *, official=True, community_categories=None):
                                 continue
                         if any(record.get(k) not in allowed for k,allowed in definition.get('choices',{}).items()):continue
                         if not scope_allowed(definition,nodes[line],nodes) or not complete_line(definition['pattern'],nodes[line].text):continue
+                        if rule.startswith('xe17_') or rule == 'services_ntp_auth_key_xe':
+                            if not iosxe or not xe17_rules.context_allowed(rule, nodes[line], nodes):
+                                continue
+                        if iosxe and (rule.startswith('services_snmp_user_v3') or rule == 'xe17_snmp_user_remote_port'):
+                            record.update(xe17_rules.snmp_capture(record.get('params', '')))
                         if rule == 'advanced_qos_match_dscp_ipv4' and nodes[line].parent != nodes[line].root:
                             continue  # A nested unknown mode cannot inherit class-map qualification.
                         if not routing_auth_context(rule,nodes[line],nodes):continue
@@ -326,6 +340,8 @@ def extract(text, *, official=True, community_categories=None):
         records[line] = {'rule': rule, 'values': values, 'source_line': line,
                          'root_line': node.root, 'family': node.family,
                          'context_lines': [x.line for x in ancestors(node, nodes)]}
+        if iosxe and rule.startswith('services_ntp_auth_key'):
+            records[line]['os_family'] = 'iosxe'
         if line in identities:
             records[line]['identity_ref'] = identities[line]
     official_results = {}

@@ -22,6 +22,7 @@ from . import lifecycle
 
 class NormalizationEngine:
     def __init__(self, extracted, *, os_family='ios', provenance=None, provenance_errors='raise'):
+        self.os_family = os_family
         if os_family not in ('ios', 'iosxe'):
             raise ValueError('Supported OS families: ios, iosxe')
         self.nodes = extracted['nodes']

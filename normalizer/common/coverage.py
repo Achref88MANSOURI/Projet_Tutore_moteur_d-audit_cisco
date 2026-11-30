@@ -76,7 +76,9 @@ def summary(engine, *, terminal_inventory=False):
             families=['aaa_accounting_'+words[2]]
         elif words[:2]==['aaa','new-model']:families=['aaa_login','aaa_enable','aaa_enabled']
         elif words[:2]==['cdp','run']:families=['cdp_global']
-        elif words[:2] in (['logging','on'],['logging','enable']):families=['logging_enabled']
+        elif words[:2]==['logging','on'] or (words[:2]==['logging','enable'] and
+                (engine.os_family != 'iosxe' or node.parent is None)):
+            families=['logging_enabled']
         elif words[:2]==['logging','source-interface']:families=['logging_source']
         elif words[:3]==['snmp-server','enable','traps'] and (len(words)==3 or words[3]=='snmp'):
             families=['snmp_notifications']
@@ -111,6 +113,19 @@ def summary(engine, *, terminal_inventory=False):
             families.append('acl_definitions')
         if header[:2] == ['ip', 'ssh'] and node.parent is not None and families == ['local_users']:
             continue  # SSH public-key usernames are a separate namespace.
+        if not families and engine.os_family == 'iosxe':
+            if words[:3] in (['ip','http','authentication'], ['ip','http','max-connections'],
+                             ['ip','http','timeout-policy']):
+                families = ['xe17_http_' + words[2].replace('-', '_')]
+            elif words[:1] == ['login'] and words[1:3] in (['on-success','log'], ['on-failure','log']):
+                families = ['xe17_login_' + words[1]]
+            elif words[:2] == ['ip','ssh'] and len(words) >= 5 and words[3] == 'algorithm':
+                if words[2] in ('server','client') and words[4] in ('encryption','mac','kex','hostkey','publickey'):
+                    families = ['xe17_ssh_' + words[2] + '_' + words[4]]
+            elif words[:3] == ['parameter-map','type','webauth'] or words[:3] == ['ip','admission','auth-proxy-banner']:
+                families = ['xe17_webauth']
+            elif words[:2] == ['logging','enable'] and node.parent is not None:
+                families = ['xe17_archive_logging']
         if not families:continue
         record=engine.records.get(line);validation=engine.validation.get(line,{})
         known=bool(record and validation.get('valid') and line not in engine.failed

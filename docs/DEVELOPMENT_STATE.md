@@ -1,12 +1,12 @@
 # DEVELOPMENT_STATE — Cisco Audit Engine
 
-> Checkpoint vivant, mis à jour le 2026-11-29 après le diagnostic et les corrections ciblées de la Phase 5B.
+> Checkpoint vivant, mis à jour le 2026-11-30 après l’intégration du parsing et de la normalisation IOS XE 17.x.
 
 ## 1. Objectif et sources de vérité
 - Workspace : `C:\Users\achre\tutoré\network-config-normalizer-ttp`.
 - Objectif : audit déterministe Cisco IOS 15, enrichi par des sorties show importées manuellement ; CIS IOS 15 v4.1.1, niveaux 1+2.
 - Règles permanentes : `AGENTS.md`. Spécification : `MISSION_CODEX_AUDIT_SHOW.md` (racine). Lire uniquement la section utile.
-- HEAD vérifié `49ce71b65d13df2391e158ca62cc7281bdbc478a`. La Phase 5 s’appuie sur les changements locaux de la Phase 4B validée. Le réglage local `.codex/config.toml` a été conservé.
+- HEAD vérifié `ea91862a04fe14067fc4ccb19f0fa07838c9bcc6` (`Phase 5`). Les corrections 4B et 5B sont présentes à cette base. Le dossier local `iosxe17_update/` sert de référence à l’intégration actuelle.
 
 ## 2. Carte technique (présence vérifiée ; relire les contrats si touchés)
 - Configuration brute → TTP → `RouterContractV1` + `ConfigurationEvidence`.
@@ -77,11 +77,17 @@
 - Les besoins structurés regroupent les contrôles par commande et ciblent AUX par numéro absolu résolu. Les conflits qualifiés expliquent une revue avec les sources disponibles. L’interface montre les champs recherchés et les observations publiques pertinentes.
 - 42 tests ciblés réussis, dont HTTP, exports 88/90 et témoins RSA/SSH/SNMP/TTY. Rejeu final de 11 tests après le dernier ajustement Syslog, compilation, rendu JavaScript avec DOM simulé et `git diff --check` réussis. Comparaison en configuration seule de LAB-G et LAB-H avec l’archive Phase 4B. Les documents normalisés correspondent et trois verdicts évoluent, tous pour BOOTP ou IP Source Routing.
 
-## 9. Dernière tâche — Phase 5B
+## 9. Phase 5B
 
 - P46 a reproduit `logging_trap_effective` non couvert après `no logging trap`. Le reset est désormais couvert et peut établir le seuil `informational` sur IOS 15M&T qualifié, sans valeur synthétique dans `RouterContractV1`. P46 revient `PASS` avec la capture de version. P18 et P36 restent en revue, P35 conserve `PASS`.
 - AUX compare le type qualifié du détail avant de déduire l’absence à partir du tableau. Le transport `all` observé contredit une liste configurée limitée. La structure des transports, les diagnostics de pagination et la projection des captures CDP contradictoires sont compatibles avec le contrat existant.
 - 48 tests ciblés réussis, huit cas du corpus rejoués en lecture seule, P46 HTTP 200, exports 88/90, compilation et `git diff --check`. Les fichiers, causes, sources et limites sont dans [le rapport Phase 5B](phase_show_evidence/PHASE_5B_DIAGNOSTIC.md).
 - Reprise indépendante par l’équipe. Adapter les assertions AUX aux champs structurés, accepter `PARTIAL` sans faits en cas de pagination ou de contradictions CDP, puis rejouer la campagne.
+
+## 10. Dernière tâche — Parsing et normalisation IOS XE 17.x
+
+- Extension de la chaîne TTP → validation → RouterContractV1 en mode `iosxe`. HTTP/HTTPS, WebAuth, Syslog login et archive, NTP, SSH et SNMPv3 SHA-2. Schéma JSON régénéré, masquage et provenance vérifiés. Le référentiel d’audit demeure CIS IOS 15 v4.1.1.
+- Le corpus synthétique couvre 17.6, 17.9 et 17.12. Tests ciblés du corpus et du schéma réussis. LAB-H et LAB-I en mode IOS 15 donnent chacun 88 couples verdict/applicabilité identiques à `ea91862` et le même document normalisé.
+- Suite complète sur `ea91862` puis après intégration. 432 puis 447 réussites, 4 ignorés et les mêmes 5 échecs préexistants. Compilation, export CLI et `git diff --check` réussis. La qualification par image sur matériel reste à faire. Sources, résultats détaillés et matrice dans [le rapport IOS XE 17](IOS_XE_17_PARSING_NORMALIZATION.md).
 
 Règle de maintenance : conserver ce fichier court (objectif 80–120 lignes maximum), remplacer les informations obsolètes plutôt qu'ajouter des journaux. Écrire un checkpoint après chaque sous-tâche fonctionnelle, avant une campagne longue et avant de terminer. Réconcilier avec Git et le code ciblé au démarrage. Archiver les rapports détaillés ailleurs et les référencer plutôt que les recopier. Ne pas consigner les secrets ni les sorties CLI brutes. Ne pas démarrer la phase suivante sans demande.

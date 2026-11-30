@@ -4,6 +4,7 @@ Only safe syntax and an irreversible presence marker cross the parser boundary.
 No digest or identifier is derived from a secret.
 """
 import re
+from .xe17_rules import NTP_ALGORITHMS
 
 MARKER = '__ROUTING_SECRET_PRESENT__'
 UNSUPPORTED = '__ROUTING_SECRET_UNSUPPORTED_SYNTAX__'
@@ -21,15 +22,18 @@ PREFIXES = (
 _NTP_KEY = re.compile(r'^((?:no\s+)?ntp\s+authentication-key(?:\s+[0-9]+)?)(?:\s+(.*))?$', re.I)
 
 
-def _redact_ntp(value):
+def _redact_ntp(value, *, iosxe=False):
     match = _NTP_KEY.fullmatch(value.rstrip())
     if not match or not match[2]:
         return value
     operands = match[2].split()
-    if operands[0].lower() != 'md5':
+    algorithm = operands[0].lower()
+    if algorithm != 'md5' and not (iosxe and algorithm in NTP_ALGORITHMS):
         return match[1] + ' ' + UNSUPPORTED
     words = operands[1:]
-    base = match[1] + ' md5'
+    base = match[1] + ' ' + algorithm
+    if algorithm != 'md5':
+        return base + ' ' + (MARKER if len(words) == 1 and words[0] != UNSUPPORTED else UNSUPPORTED)
     if words == [MARKER] or words == [UNSUPPORTED] or (
             len(words) == 2 and words[0] in ('0', '7') and words[1] == MARKER):
         return value
@@ -44,7 +48,7 @@ def _redact_ntp(value):
     return base + ' ' + UNSUPPORTED
 
 
-def redact_routing_secrets(text):
+def redact_routing_secrets(text, *, iosxe=False):
     safe = []
     for raw in text.splitlines(keepends=True):
         line = raw.lstrip()
@@ -52,7 +56,7 @@ def redact_routing_secrets(text):
         ending = '\r\n' if raw.endswith('\r\n') else '\n' if raw.endswith('\n') else ''
         value = line.rstrip('\r\n')
         if _NTP_KEY.fullmatch(value.rstrip()):
-            safe.append(indent + _redact_ntp(value) + ending)
+            safe.append(indent + _redact_ntp(value, iosxe=iosxe) + ending)
             continue
         for pattern, formats in PREFIXES:
             match = pattern.match(value)
