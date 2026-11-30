@@ -1,7 +1,7 @@
-"""Opt-in raw observation input; never a public API parameter for this phase."""
+"""Raw XE captures. No precomputed observations or external context."""
 from pydantic import Field, field_validator
-from schemas.operational_evidence_v1 import StrictModel, MAX_CAPTURES, MAX_CAPTURE_BYTES, MAX_TOTAL_BYTES
-from .inputs import RawCapture, CaptureLimitExceeded
+from schemas.operational_evidence_v1 import MAX_CAPTURES
+from .inputs import RawCapture, SupplementInput
 from .registry import identify, XE17_REGISTRY
 
 class XE17RawCapture(RawCapture):
@@ -11,14 +11,6 @@ class XE17RawCapture(RawCapture):
         identify(value,registry=XE17_REGISTRY)
         return value
 
-class XE17Supplement(StrictModel):
+class XE17Supplement(SupplementInput):
     show_outputs: tuple[XE17RawCapture,...] = Field(default=(),max_length=MAX_CAPTURES,repr=False)
     security_context: None = None
-    @field_validator('show_outputs',mode='before')
-    @classmethod
-    def accept_json_array(cls,value):
-        return tuple(value) if isinstance(value,list) else value
-    def check_size(self):
-        sizes=[len(c.output.encode('utf-8')) for c in self.show_outputs]
-        if any(n>MAX_CAPTURE_BYTES for n in sizes) or sum(sizes)>MAX_TOTAL_BYTES:
-            raise CaptureLimitExceeded('Supplementary input limit exceeded')

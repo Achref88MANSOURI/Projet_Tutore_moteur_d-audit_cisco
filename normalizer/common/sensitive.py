@@ -7,7 +7,11 @@ def community_facts(engine, categories, *, terminal_inventory=False):
                   and not r['context_lines'] and engine.validation[line]['valid']),default=0)
     facts={}
     from .coverage import summary
-    facts['coverage']=summary(engine, terminal_inventory=terminal_inventory)
+    pipeline = dict.fromkeys(('relevant_commands', 'unrecognized_commands', 'recognized_not_validated',
+                              'validated_not_projected', 'projected_commands'), 0) if engine.os_family == 'iosxe' else None
+    facts['coverage']=summary(engine, terminal_inventory=terminal_inventory, pipeline=pipeline)
+    if pipeline is not None:
+        facts['pipeline'] = pipeline
     for suffix,category in [('152','FORBIDDEN_152'),('153','FORBIDDEN_153')]:
         matching={line for line,value in categories.items() if value==category}
         witnesses=[line for line in matching & active if line>disabled]

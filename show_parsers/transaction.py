@@ -26,7 +26,8 @@ class OperationalTransaction:
         if registry is not None:
             from .registry import XE17_REGISTRY
             from .xe17_inputs import XE17Supplement
-            if (registry is not XE17_REGISTRY or type(request) is not XE17Supplement
+            if (registry is not XE17_REGISTRY or not isinstance(request, XE17Supplement)
+                    or request.audit_mode != 'enriched'
                     or configuration.declared_os_family != 'iosxe' or report is not None or reason_codes is not None):
                 raise ValueError('Invalid XE17 observation registry')
         request.check_size()

@@ -12,6 +12,7 @@ import json
 from .catalog.xe17_loader import CISIOSXE17Catalog, BENCHMARK_ID, XE17_SCOPE_ID, check_version
 from .models import AuditReport, AuditStatus, CISAuditScope, Evidence, Finding
 from .rules.xe17 import Decision, Facts, EVALUATORS, review
+from .rules.xe17_configured import REFINEMENTS, supports_required_absence, ntp_relationship
 from .configuration_facts import ConfigurationEvidence
 
 # These shared controls have a semantic limitation even with correct ID
@@ -22,7 +23,6 @@ REVIEW_POSITIVE = {
     '1.5.2': 'The CIS procedure requires show snmp community; configuration absence does not certify agent state.',
     '1.5.3': 'The CIS procedure requires show snmp community; configuration absence does not certify agent state.',
     '1.5.9': 'The CIS procedure requires show snmp group; effective group inventory is unverified.',
-    '2.3.1.3': 'Trusted-key presence alone does not establish the benchmark relationship with NTP servers.',
     '2.3.2': 'Remote server configuration alone does not demonstrate a live NTP association.',
 }
 # Guard old predicates against incomplete command families even on a negative
@@ -72,12 +72,9 @@ EXPLICIT_SCALARS = {
 SHARED_REVIEW = {
     '1.2.5': 'The supported ACL association and scope must be qualified on the XE release.',
     '1.2.6': 'AUX applicability and the effective timeout require separate device evidence.',
-    '1.2.7': 'The XE audit and remediation use different console criteria; qualify the effective timeout.',
     '1.5.7': 'SNMP use and the completeness of notification destinations require qualification.',
     '1.5.8': 'SNMP use and notification scope require qualification.',
     '2.1.1.1.5': 'The configured retries and effective SSH service require a qualified XE decision.',
-    '2.3.1.2': 'The CIS MD5 example and supported XE key algorithms require a policy decision.',
-    '2.4.1': 'Additional loopbacks may have approved exceptions; the configuration does not establish approval.',
 }
 
 MANUAL_HINTS = {
@@ -117,8 +114,14 @@ def native_evidence(facts, paths):
         # No user/password/secret data, only enums, booleans, counts, list names
         # and shared evaluator's allowlisted method paths. Restrict string types
         # to public policy tokens; named identities need not be disclosed here.
-        if isinstance(value,str) and value not in ('aaa','enable','local','local-case','group','none','configured','reset','removed','text','file','builtin','password','secret'):
-            continue
+        if isinstance(value, str):
+            enums = ('aaa','enable','local','local-case','group','none','configured','reset','removed',
+                     'text','file','builtin','password','secret','ro','rw','md5','cmac-aes-128',
+                     'hmac-sha1','hmac-sha2-256','sha1','sha2')
+            public_path = (path[0] == 'interfaces' and path[-1] in ('name', 'address')
+                           or path[:3] == ('system', 'ntp', 'servers') and path[-1] == 'address')
+            if value not in enums and not public_path:
+                continue
         out.append(Evidence(json_pointer=pointer, observed_value=value));seen.add(pointer)
     return out
 
@@ -143,7 +146,7 @@ def _finding(c, decision, *, evidence=(), execution='EXECUTED'):
     return Finding(check_id='CIS-'+c['id'],title=c['title'],status=AuditStatus(decision.status),
         severity='high',reason=decision.reason,evidence=list(evidence),
         recommendation=f"Consult CIS Cisco IOS XE 17.x v2.2.2, recommendation {c['id']} (printed page {c['page']}). Validate remediation on the target image before deployment.",
-        references=[],applicability=decision.applicability,execution_status=execution)
+        references=[],applicability=decision.applicability,execution_status=execution,review_reason=decision.reason_code)
 
 
 def _shared(c, previous, facts):
@@ -152,6 +155,8 @@ def _shared(c, previous, facts):
     status=previous.status.value
     detail=previous.reason
     families = SHARED_FAMILIES[c['id']]
+    families += tuple('xe17_line_accounting_' + family.removeprefix('aaa_accounting_')
+                      for family in families if family.startswith('aaa_accounting_'))
     # Never take an unqualified old default, or a positive result from a partial
     # inventory, as an XE17 assertion. The old evaluator's own per-property
     # gates remain in effect as well.
@@ -165,6 +170,8 @@ def _shared(c, previous, facts):
         status='NEEDS_REVIEW';detail='CIS audit requests informational (6), while the rationale permits debugging (7); normative ambiguity. '+detail
     elif status in ('PASS','FAIL','NOT_APPLICABLE') and c['id'] in SHARED_REVIEW:
         status='NEEDS_REVIEW';detail=SHARED_REVIEW[c['id']]
+    elif status == 'FAIL' and supports_required_absence(c['id'], facts):
+        detail = 'Required property is explicitly removed or absent from the qualified configuration. ' + detail
     elif (status in ('PASS', 'FAIL') and (
             not any(facts.observed(family) for family in families)
             or (not any(item.observed_value is not None for item in previous.evidence)
@@ -179,6 +186,64 @@ def _shared(c, previous, facts):
         status='NEEDS_REVIEW';detail='Applicability must be qualified for the XE17 device. '+detail
     app=previous.applicability if status!='NEEDS_REVIEW' else ('APPLICABLE' if previous.applicability=='APPLICABLE' else 'APPLICABILITY_UNKNOWN')
     return _finding(c,Decision(status, f"Shared configured predicate (historical IOS15 control {c['legacy_id']}): {detail}",applicability=app),evidence=previous.evidence)
+
+
+def _manual_finding(control, facts, previous, qualified):
+    cid = control['id']
+    hint = MANUAL_HINTS.get(cid, 'Review protocol applicability, effective authentication and relevant interface/neighbor evidence.')
+    finding = _finding(control, review(hint), execution='MANUAL')
+    if not qualified:
+        return finding
+    note, evidence = None, []
+    if cid == '2.3.1.4':
+        decision = ntp_relationship(facts)
+        peers = sum(row.get('association_type') == 'peer' for row in facts.value(('system','ntp','servers')) or ())
+        note = 'Configuration: ' + decision.reason
+        paths = decision.paths
+        if peers:
+            peer = ntp_relationship(facts, association='peer')
+            note += ' Separate peer finding: ' + peer.reason
+            paths = tuple(dict.fromkeys(paths + peer.paths))
+        evidence = native_evidence(facts, paths)
+    elif cid == '3.1.1' and facts.observed('source_routing_effective'):
+        path = ('system', 'ip_services', 'source_routing')
+        state = facts.value(path)
+        if type(state) is bool:
+            note = 'Configuration: IP source routing is explicitly ' + ('enabled (deviation).' if state else 'disabled.')
+            evidence = native_evidence(facts, (path,))
+    elif cid == '3.1.2' and facts.no_gap('xe17_interface_inventory', 'xe17_proxy_arp'):
+        rows = facts.value(('interfaces',)) or ()
+        paths = tuple(('interfaces', str(i), 'proxy_arp') for i, row in enumerate(rows)
+                      if type(row.get('proxy_arp')) is bool)
+        if paths and facts.observed('xe17_proxy_arp'):
+            enabled = sum(facts.value(path) is True for path in paths)
+            note = f'Configuration: {enabled} explicit Proxy ARP enablement(s) among {len(paths)} represented settings. Other interfaces or defaults require separate evidence.'
+            evidence = native_evidence(facts, paths)
+    elif cid == '1.5.4' and facts.observed('snmp_communities'):
+        rows = facts.value(('system','snmp','communities')) or ()
+        paths = tuple(('system', 'snmp', 'communities', str(i), 'access') for i, row in enumerate(rows)
+                      if row.get('access') in ('ro','rw','RO','RW'))
+        if paths:
+            rw = sum(facts.value(path).lower() == 'rw' for path in paths)
+            note = f'Configuration: {rw} RW permission declaration(s) among {len(paths)} represented permissions. Community values are withheld and effective access needs review.'
+            evidence = native_evidence(facts, paths)
+    elif cid in ('1.5.5', '1.5.6') and facts.observed('snmp_communities'):
+        rows = facts.value(('system', 'snmp', 'communities')) or ()
+        valid = {(row.get('family'), row.get('name')) for row in facts.value(('security', 'acls')) or ()}
+        refs = [(family, row[field]) for row in rows
+                for family, field in (('ipv4', 'access_list'), ('ipv6', 'access_list_v6')) if row.get(field)]
+        absent = sum(row.get('acl_restriction') == 'absent' for row in rows)
+        if refs or absent:
+            note = (f'Configuration: {sum(ref in valid for ref in refs)} of {len(refs)} SNMP ACL references match a represented ACL. '
+                    f'{absent} represented declaration(s) explicitly lack an ACL. Policy and effective access require review.')
+    elif cid.startswith(('3.3.1.', '3.3.2.')) or cid == '3.3.3.1':
+        witness = previous.get(control['legacy_id'])
+        if witness and witness.status in (AuditStatus.PASS, AuditStatus.FAIL) and witness.evidence:
+            note = 'Local routing authentication (' + witness.status.value + '): ' + witness.reason
+            evidence = witness.evidence
+    if note:
+        return finding.model_copy(update={'technical_observation': note[:500], 'evidence': evidence})
+    return finding
 
 
 def verify_registry(catalogue):
@@ -218,7 +283,8 @@ def audit_cis_xe17_normalized(normalized_document, *, profile_level=2, include_l
         for item in evidence.facts.coverage:
             # Conflicting duplicates fail closed, even if a future producer emits them.
             coverage[item.family]=coverage.get(item.family,True) and item.covered and (item.family!='xe17_version' or item.relevant==1)
-    facts=Facts(raw,trusted,input_completeness=='complete',coverage)
+    facts=Facts(raw,trusted,input_completeness=='complete' and trusted
+                and evidence.configuration_source == 'running_config_all',coverage)
     qualified=version_known and facts.observed('xe17_version')
     previous={}
     if qualified and any(c['strategy']=='shared' for c in controls):
@@ -231,19 +297,32 @@ def audit_cis_xe17_normalized(normalized_document, *, profile_level=2, include_l
     for c in controls:
         cid=c['id']
         if c['strategy']=='manual':
-            hint=MANUAL_HINTS.get(cid,'Review protocol applicability, effective authentication and relevant interface/neighbor evidence.')
-            finding=_finding(c,review(hint),execution='MANUAL')
+            finding = _manual_finding(c, facts, previous, qualified)
         elif not qualified:
             finding = _finding(c, review('Live sealed normalization evidence and a qualified IOS XE 17 version declaration are required.'))
+        elif cid in REFINEMENTS:
+            decision = REFINEMENTS[cid](facts)
+            if decision.status == 'PASS' and not facts.complete:
+                decision = review('Configuration completeness is needed for this positive decision.', *decision.paths, applicable=True)
+            finding = _finding(c, decision, evidence=native_evidence(facts, decision.paths))
         elif c['strategy'] == 'shared':
             finding = _shared(c, previous.get(c['legacy_id']), facts)
+            size = facts.value(('system','logging','buffered_size')) if cid == '2.2.2' else None
+            if finding.status == AuditStatus.PASS and type(size) is int and size < 64000:
+                finding = finding.model_copy(update={'technical_observation': f'Configured buffer {size} bytes is below the CIS sizing recommendation of 64,000 bytes.'})
+            if cid == '2.1.4' and facts.no_gap('xe17_dhcp_pools', 'xe17_dhcp_relay'):
+                pools = len(facts.value(('system', 'dhcp', 'pools')) or ())
+                relays = sum(len(row.get('dhcp_relays') or ()) for row in facts.value(('interfaces',)) or ())
+                if pools or relays:
+                    finding = finding.model_copy(update={'technical_observation':
+                        f'Configuration: {pools} DHCP pool(s) and {relays} relay destination(s). Approved need and operational use require review.'})
         else:
             d = EVALUATORS[c['predicate']](facts, _aaa_assessor(raw) if c['predicate'] == 'http_auth' else None)
             if d.status == 'PASS' and not facts.complete:
                 d = review('A complete supplied configuration is required for this positive decision.',
                            *d.paths, applicable=True)
             finding = _finding(c, d, evidence=native_evidence(facts, d.paths))
-        findings.append(qualify(finding))
+        findings.append(qualify(finding, facts))
     counts={s.value:sum(f.status==s for f in findings) for s in AuditStatus}
     execution={s:sum(f.execution_status==s for f in findings) for s in ('EXECUTED','NO_EVALUATOR','MANUAL')}
     cumulative=profile_level==2 and include_lower

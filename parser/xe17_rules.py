@@ -29,6 +29,12 @@ IDENTIFIER = re.compile(r'[A-Za-z0-9_.:+/@-]{1,127}')
 
 
 def context_allowed(rule, node, nodes):
+    if rule.startswith('xe17_dhcp_pool_') and rule != 'xe17_dhcp_pool_remove':
+        root = nodes.get(node.root)
+        return bool(root and node.parent == root.line and root.text.startswith('ip dhcp pool '))
+    if rule.startswith('xe17_dhcp_relay'):
+        root = nodes.get(node.root)
+        return bool(root and node.parent == root.line and root.text.startswith('interface '))
     if rule.startswith('xe17_archive_'):
         parent = nodes.get(node.parent)
         archive = nodes.get(parent.parent) if parent else None
@@ -43,6 +49,9 @@ def context_allowed(rule, node, nodes):
 
 
 def validate(rule, values):
+    if rule.startswith(('xe17_http_acl_', 'xe17_dhcp_')):
+        from .xe17_services import validate_operands
+        return validate_operands(rule, values)
     if rule.startswith('xe17_http_aaa_command_authz') and (type(values.get('level')) is not int or not 0 <= values['level'] <= 15):
         raise ValueError('Invalid HTTP command authorization privilege')
     bounds = {

@@ -186,12 +186,12 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 </section>
 
 <section class="panel" id="supplement-panel" aria-labelledby="supplement-title" style="margin-bottom:20px" hidden>
-<div class="panel-head"><h2 id="supplement-title">Compléter l’audit</h2><button class="secondary" id="reaudit" type="button">Relancer l’audit enrichi</button></div>
+<div class="panel-head"><h2 id="supplement-title">Compléter l’audit</h2><button class="secondary" id="reaudit" type="button">Actualiser l’audit</button></div>
 <div style="padding:16px 18px">
-<p class="proof-note">Importez une sortie TXT par commande. Déclarez sa complétude : une sortie partielle ou inconnue ne prouve pas un inventaire complet. Les captures restent en mémoire jusqu’au changement de configuration ou de système.</p>
+<p class="proof-note">Importez une sortie TXT par commande. Conservez l’invite du routeur et la commande saisie. Déclarez un inventaire complet seulement si vous avez capturé toute sa sortie sans filtre.</p>
 <p class="proof-note">Limite : 16 captures par analyse, commandes globales et détails TTY compris. Au-delà, un inventaire TTY incomplet reste à examiner ; les résultats de plusieurs analyses ne sont jamais fusionnés en une preuve globale.</p>
 <p id="supplement-status" class="proof-note" role="status"></p>
-<div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px">
+<div id="legacy-supplement-context" style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px">
 <label class="proof-note">SNMP requis pour la supervision ou la gestion
 <select id="snmp-required"><option value="">Inconnu</option><option value="true">Oui</option><option value="false">Non</option></select></label>
 <label class="proof-note">Notifications SNMP requises
@@ -199,6 +199,11 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 </div>
 <div id="supplement-list" class="evidence-grid"></div>
 </div></section>
+
+<section class="panel" id="review-panel" aria-labelledby="review-title" style="margin-bottom:20px" hidden>
+<div class="panel-head"><h2 id="review-title">Contrôles restant en revue</h2></div>
+<div id="review-list" class="evidence-grid" style="padding:16px 18px"></div>
+</section>
 
 <!-- Section 4: Exports -->
 <section class="panel" aria-labelledby="export-title" style="margin-bottom:20px" hidden>
@@ -238,7 +243,7 @@ let normalized = null, report = null, auditExport = null, diagnostics = [], mani
 let busy = false, view = 'code', version = 0, fileRead = 0, auditRun = 0;
 let provenance = null, activeController = null, reading = false, originalFileText = null;
 let metadataRequest = null, expandedCheckId = null, originalFileName = null;
-let operationalEvidence = null;
+let operationalEvidence = null, evidenceNeeds = [], configuredAudit = null, capturesDirty = false;
 const showCaptures = new Map(), pendingShowReads = new Map();
 const maxBytes = 2 * 1024 * 1024;
 
@@ -275,8 +280,10 @@ function resetNormalized() {
 function changed() {
   version++; auditRun++; activeController?.abort(); activeController = null;
   showCaptures.clear(); pendingShowReads.clear(); operationalEvidence = null;
+  evidenceNeeds = []; configuredAudit = null; capturesDirty = false;
   $('snmp-required').value = $('snmp-notifications-required').value = '';
   $('supplement-list').replaceChildren(); $('supplement-panel').hidden = true;
+  $('review-list').replaceChildren(); $('review-panel').hidden = true;
   $('supplement-status').textContent = '';
   resetNormalized(); setBusy(false); message(''); updateNormalizeButton();
   const lines = source.value ? source.value.split('\n').length : 0;
@@ -397,17 +404,54 @@ function updateSupplementButtons() {
   $('supplement-list').querySelectorAll('input, select, button').forEach(el => { el.disabled = busy; });
 }
 
+const needLabels = {
+  CONTEXT_REQUIRED:'Contexte métier ou topologique', MANUAL_CONTROL:'Contrôle manuel',
+  NORMATIVE_AMBIGUITY:'Ambiguïté normative', INTERNAL_ERROR:'Limitation technique',
+  EVIDENCE_INSUFFICIENT:'Preuve insuffisante', SOURCE_CONFLICT:'Sources contradictoires',
+};
+
+function renderDeferredReviews(xe) {
+  const list = $('review-list');
+  list.replaceChildren();
+  const deferred = xe ? evidenceNeeds.filter(need => !need.target) : [];
+  $('review-panel').hidden = deferred.length === 0;
+  for (const need of deferred) {
+    const card = document.createElement('details'); card.className = 'evidence-card';
+    const title = document.createElement('summary');
+    title.textContent = `${needLabels[need.reason_code] || need.reason_code} (${need.controls.length})`;
+    card.append(title);
+    const ids = new Set(need.controls);
+    for (const finding of report.findings.filter(f => ids.has(f.check_id.replace(/^CIS-/, '')))) {
+      const line = document.createElement('p'); line.className = 'proof-note';
+      line.textContent = `${finding.check_id} · ${finding.reason}`;
+      card.append(line);
+    }
+    list.append(card);
+  }
+}
+
+function markCapturesDirty() {
+  capturesDirty = true;
+  $('supplement-status').textContent = 'Captures modifiées. Les résultats et exports correspondent encore à la dernière analyse.';
+}
+
 function renderSupplement() {
-  $('supplement-panel').hidden = !operationalEvidence;
+  const xe = report?.profile.benchmark_id === benchmarks.iosxe;
+  renderDeferredReviews(xe);
+  const needs = xe ? evidenceNeeds.filter(need => need.target) : evidenceNeeds;
+  $('legacy-supplement-context').hidden = xe;
+  $('supplement-panel').hidden = !report || (xe
+    ? !needs.length && !showCaptures.size && !(capturesDirty && operationalEvidence?.captures.length)
+    : !operationalEvidence);
   const list = $('supplement-list'); list.replaceChildren();
-  if (!operationalEvidence) return;
+  if ($('supplement-panel').hidden) return;
   const capabilities = catalogMeta?.operational_input;
   const supported = new Set(capabilities?.supported_commands || []);
   const requests = new Map();
-  for (const need of operationalEvidence.needs) {
+  for (const need of needs) {
     const command = need.target ? [need.target.command, ...need.target.arguments].join(' ') : null;
     const key = command || need.reason_code + ':' + need.required_fields.join(',');
-    if (!requests.has(key)) requests.set(key, {command, target:need.target, controls:new Set(), reason:need.reason_code, fields:new Set()});
+    if (!requests.has(key)) requests.set(key, {command, target:need.target, controls:new Set(), reason:need.reason_code, fields:new Set(), condition:need.condition});
     const entry = requests.get(key);
     need.controls.forEach(cid => entry.controls.add(cid));
     need.required_fields.forEach(field => entry.fields.add(field));
@@ -416,17 +460,22 @@ function renderSupplement() {
   for (const [command, capture] of showCaptures) {
     if (!requests.has(command)) requests.set(command, {command, target:capture.target, controls:new Set(), reason:'CAPTURE_REQUIRED'});
   }
-  $('supplement-status').textContent = `${showCaptures.size} capture(s) conservée(s). Les résultats et exports correspondent à la dernière analyse réussie.`;
-  const reasons = {CONTEXT_REQUIRED:'Contexte complémentaire requis', MANUAL_CONTROL:'Contrôle manuel requis',
-    NORMATIVE_AMBIGUITY:'Ambiguïté normative', INTERNAL_ERROR:'Vérification requise'};
+  if (capturesDirty) markCapturesDirty();
+  else $('supplement-status').textContent = `${showCaptures.size} capture(s) conservée(s). Les résultats et exports correspondent à la dernière analyse réussie.`;
   const fieldLabels = {cdp_enabled:'État global de CDP', logging_enabled:'État global de Syslog',
     console_enabled:'État de la console Syslog', console_severity:'Sévérité console', trap_enabled:'État des envois Syslog',
     trap_severity:'Sévérité trap', tty_inventory:'Inventaire des lignes',
-    transport_input:'Transports entrants', transport_output:'Transports sortants'};
+    transport_input:'Transports entrants', transport_output:'Transports sortants',
+    os_family:'Famille IOS', version:'Version logicielle', hostname:'Nom du routeur',
+    enabled:'Activation SSH', ssh_version:'Version SSH', timeout:'Délai SSH', retries:'Tentatives SSH',
+    idle_exec_seconds:'Délai d’inactivité EXEC', rsa_keys:'Clés publiques RSA', communities:'Communautés SNMP',
+    groups:'Groupes SNMP', users:'Utilisateurs SNMPv3', http_enabled:'Activation HTTP', https_enabled:'Activation HTTPS',
+    http_auth_method:'Méthode d’authentification', http_max_connections:'Connexions maximales',
+    http_idle_seconds:'Délai d’inactivité HTTP', ntp_associations:'Associations NTP'};
   for (const item of requests.values()) {
     const card = document.createElement('div'); card.className = 'evidence-card';
-    const title = document.createElement('h4'); title.textContent = item.command || reasons[item.reason] || item.reason; card.append(title);
-    const observed = item.command && operationalEvidence.captures.find(c => [c.target.command, ...c.target.arguments].join(' ') === item.command);
+    const title = document.createElement('h4'); title.textContent = item.command || needLabels[item.reason] || item.reason; card.append(title);
+    const observed = item.command && operationalEvidence?.captures.find(c => [c.target.command, ...c.target.arguments].join(' ') === item.command);
     const linked = observed ? (report?.findings || []).filter(f => f.operational_sources?.includes(observed.capture_id)) : [];
     const controls = new Set([...item.controls, ...linked.map(f => f.check_id.replace(/^CIS-/, ''))]);
     if (controls.size) card.append(span('Contrôles CIS : ' + [...controls].join(', '), 'proof-note'));
@@ -438,7 +487,20 @@ function renderSupplement() {
       list.append(card); continue;
     }
     const saved = showCaptures.get(item.command);
-    if (item.fields?.size) card.append(span('Propriétés recherchées : ' + [...item.fields].map(field => fieldLabels[field] || field).join(', '), 'proof-note'));
+    const copy = document.createElement('button'); copy.type = 'button'; copy.className = 'secondary'; copy.textContent = 'Copier la commande';
+    copy.onclick = async () => {
+      try { await navigator.clipboard.writeText(item.command); message('Commande copiée.'); }
+      catch { message('Copie indisponible. Sélectionnez le texte de la commande.', 'warning'); }
+    };
+    card.append(copy);
+    if (item.fields?.size) {
+      const reason = item.condition === 'qualified_platform_prerequisite' ? 'Vérifier la plateforme et le nom du routeur.'
+        : item.condition === 'identified_target_missing_field' ? 'Compléter les données de la ligne identifiée.'
+        : 'Compléter les preuves des contrôles indiqués.';
+      const detail = document.createElement('p'); detail.className = 'proof-note';
+      detail.textContent = reason + ' Propriétés recherchées : ' + [...item.fields].map(field => fieldLabels[field] || field).join(', ');
+      card.append(detail);
+    }
     const state = document.createElement('p'); state.className = 'proof-note';
     state.textContent = saved ? 'Fichier chargé en mémoire.' : 'Aucune capture importée.';
     if (observed) state.textContent += ` Dernière analyse : ${observed.result.status} · complétude qualifiée : ${observed.qualified_completeness}${observed.diagnostics.length ? ' · ' + observed.diagnostics.join(', ') : ''}.`;
@@ -446,9 +508,9 @@ function renderSupplement() {
     for (const field of observed?.result.fields || []) {
       if (!Object.hasOwn(fieldLabels, field.name) || field.coverage !== 'OBSERVED') continue;
       const value = field.value;
-      const display = field.name === 'tty_inventory' ? `${value.length} ligne(s)` :
+      const display = Array.isArray(value) ? `${value.length} élément(s)` :
         typeof value === 'boolean' ? (value ? 'activé' : 'désactivé') :
-        typeof value === 'object' ? (value.protocols.length ? value.protocols.join(' ') : value.mode) : String(value);
+        value?.protocols ? (value.protocols.length ? value.protocols.join(' ') : value.mode) : String(value);
       card.append(span(`${fieldLabels[field.name]} : ${display}`, 'proof-note'));
     }
     for (const finding of linked.filter(f => f.status === 'NEEDS_REVIEW')) {
@@ -459,15 +521,20 @@ function renderSupplement() {
       const completeness = document.createElement('select'); completeness.setAttribute('aria-label', 'Complétude ' + item.command);
       for (const [value, text] of [['unknown','Inconnue'],['partial','Partielle'],['complete','Complète']]) completeness.append(new Option(text, value));
       completeness.value = saved?.declared_completeness || 'unknown';
-      completeness.onchange = () => { const c = showCaptures.get(item.command); if (c) c.declared_completeness = completeness.value; };
-      label.append(completeness); card.append(label);
+      completeness.onchange = () => {
+        const capture = showCaptures.get(item.command);
+        if (capture) { capture.declared_completeness = completeness.value; markCapturesDirty(); }
+      };
+      if (!xe || ['show line','show snmp community','show snmp group','show crypto key mypubkey rsa'].includes(item.command)) {
+        label.append(completeness); card.append(label);
+      }
       const input = document.createElement('input'); input.type = 'file'; input.accept = '.txt,text/plain';
       input.setAttribute('aria-label', 'Importer ' + item.command); input.style.cssText = 'display:block;width:100%;margin-top:10px';
       input.onchange = () => importShowFile(item.command, item.target, input.files[0], completeness.value);
       card.append(input);
       if (saved) {
         const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'secondary'; remove.textContent = 'Retirer la capture';
-        remove.onclick = () => { pendingShowReads.delete(item.command); showCaptures.delete(item.command); renderSupplement(); };
+        remove.onclick = () => { pendingShowReads.delete(item.command); showCaptures.delete(item.command); markCapturesDirty(); renderSupplement(); };
         card.append(remove);
       }
     } else card.append(span(capabilities ? 'Parser indisponible : import non proposé.' : 'Disponibilité des parsers inconnue. Relancez l’analyse.', 'proof-note'));
@@ -489,7 +556,8 @@ async function importShowFile(command, target, file, completeness) {
     if (candidates.size > limits.max_captures || bytes.some(n => n > limits.max_capture_bytes) || bytes.reduce((a,b) => a+b, 0) > limits.max_total_bytes)
       throw new UserMessage('Limite de nombre ou de taille cumulée des captures dépassée.');
     showCaptures.set(command, candidates.get(command));
-    message('Capture chargée. Relancez l’audit enrichi pour actualiser les résultats.');
+    markCapturesDirty();
+    message('Capture chargée. Actualisez l’audit pour l’utiliser.');
   } catch (error) {
     if (currentVersion === version && pendingShowReads.get(command) === ticket)
       message(error instanceof UserMessage ? error.message : 'Import impossible : utilisez un fichier TXT UTF-8.', 'error');
@@ -499,16 +567,16 @@ async function importShowFile(command, target, file, completeness) {
     }
   }
 }
-$('reaudit').addEventListener('click', () => runNormalize());
+$('reaudit').addEventListener('click', () => runNormalize(true));
 
-async function runNormalize() {
+async function runNormalize(refresh = false) {
   if (busy || reading || pendingShowReads.size || !source.value.trim()) return;
   fileRead++;
   const configuration = originalFileText ?? source.value;
   if (new TextEncoder().encode(configuration).length > maxBytes) { resetNormalized(); message('La configuration dépasse 2 Mio.', 'error'); return; }
   const currentVersion = version, run = ++auditRun;
   const family = $('family').value, benchmark = benchmarks[family], inputCompleteness = 'complete';
-  const enriched = family === 'ios';
+  const enriched = family === 'ios' || refresh || !!(report && (showCaptures.size || operationalEvidence));
   const controller = new AbortController(); activeController = controller;
   let expired = false;
   const timeout = setTimeout(() => { expired = true; controller.abort(); }, 135000);
@@ -520,7 +588,7 @@ async function runNormalize() {
   try {
     const show_outputs = enriched ? [...showCaptures.values()].map(({command, output, declared_completeness}) => ({command, output, declared_completeness})) : [];
     const contextValue = id => $(id).value === '' ? null : $(id).value === 'true';
-    const security_context = enriched ? {snmp_required:contextValue('snmp-required'), snmp_notifications_required:contextValue('snmp-notifications-required')} : null;
+    const security_context = family === 'ios' ? {snmp_required:contextValue('snmp-required'), snmp_notifications_required:contextValue('snmp-notifications-required')} : null;
     const request = {configuration, os_family:family, benchmark, profile_level:2, include_lower:true, input_completeness:inputCompleteness,
       audit_mode:enriched ? 'enriched' : 'configuration_only', show_outputs, security_context, configuration_source:family === 'iosxe' ? 'running_config_all' : 'unknown'};
     const [payload, metadataReady] = await Promise.all([fetchJson('/api/analyze', {method:'POST', signal:controller.signal, headers:{'Content-Type':'application/json'}, body:JSON.stringify(request)}), loadManifestAndCatalog(benchmark)]);
@@ -533,8 +601,14 @@ async function runNormalize() {
     if (!nextDiagnostics) throw new UserMessage('Diagnostics de cohérence invalides. Relancez l\u2019analyse.');
     if (enriched && (!Array.isArray(payload.operational_evidence?.needs) || !Array.isArray(payload.operational_evidence?.captures))) throw new UserMessage('Besoins complémentaires indisponibles. Relancez l’analyse.');
     if (!enriched && payload.operational_evidence != null) throw new UserMessage('Réponse inattendue pour un audit en configuration seule.');
+    if (family === 'iosxe' && (enriched
+      ? payload.configured_audit?.profile?.benchmark_id !== benchmark || !acceptAuditExport(nextExport.configured_audit, payload.configured_audit)
+      : !Array.isArray(payload.evidence_needs))) throw new UserMessage('Rapport configuré ou besoins complémentaires indisponibles.');
     normalized = payload.normalized; report = payload.audit; auditExport = nextExport; diagnostics = nextDiagnostics;
     operationalEvidence = payload.operational_evidence ?? null;
+    evidenceNeeds = operationalEvidence?.needs ?? payload.evidence_needs ?? [];
+    configuredAudit = payload.configured_audit ?? null;
+    capturesDirty = false;
     provenance = acceptProvenance(payload.provenance);
     renderCode(JSON.stringify(normalized, null, 2) + '\n');
     $('tree').replaceChildren(treeNode('configuration', normalized));
@@ -754,6 +828,22 @@ function evidenceLines(group) {
   return [...lines.values()].sort((a, b) => a.line.number - b.line.number);
 }
 
+function operationalDetails(finding) {
+  const details = [];
+  const initial = configuredAudit?.findings.find(item => item.check_id === finding.check_id);
+  if (initial && initial.status !== finding.status) {
+    details.push(`Verdict configuré ${initial.status} → verdict actualisé ${finding.status}. Motif initial : ${initial.reason}`);
+  }
+  if (finding.technical_observation) details.push('Constat technique : ' + finding.technical_observation);
+  if (configuredAudit && finding.operational_sources?.length) {
+    const sources = operationalEvidence.captures
+      .filter(c => finding.operational_sources.includes(c.capture_id))
+      .map(c => [c.target.command, ...c.target.arguments].join(' '));
+    details.push('Captures utilisées : ' + sources.join(', '));
+  }
+  return details;
+}
+
 function renderInlineProof(finding) {
   const trace = findingOrigin(finding);
   const panel = document.createElement('div');
@@ -764,6 +854,9 @@ function renderInlineProof(finding) {
   head.append(title, span(qualityLabel(trace?.quality), 'proof-badge')); panel.append(head);
   const reason = document.createElement('p'); reason.className = 'proof-note';
   reason.textContent = finding.reason || 'Aucune justification disponible.'; panel.append(reason);
+  for (const detail of operationalDetails(finding)) {
+    const note = document.createElement('p'); note.className = 'proof-note'; note.textContent = detail; panel.append(note);
+  }
   const groups = evidenceGroups(finding, trace);
   if (!groups.length) {
     const empty = document.createElement('div'); empty.className = 'proof-empty';
@@ -871,6 +964,8 @@ function renderFindings() {
     if (man.benchmark_assessment) titleCell.append(span(' · ' + man.benchmark_assessment, 'proof-note'));
     const reason = span(f.reason || 'Aucune justification disponible.','finding-copy'); reason.title = f.reason || ''; titleCell.append(reason);
     const statusCell = document.createElement('td'); statusCell.textContent = status; statusCell.className = 'status status-' + statusClass(status);
+    const initial = configuredAudit?.findings.find(item => item.check_id === f.check_id);
+    if (initial && initial.status !== status) statusCell.append(span('Configuré : ' + initial.status, 'finding-copy'));
     const action = document.createElement('td'), button = document.createElement('button'); button.type = 'button'; button.className = 'secondary proof-toggle'; button.textContent = selected ? 'Masquer' : 'Afficher';
     button.setAttribute('aria-label',(selected ? 'Masquer' : 'Afficher') + ' les preuves du contrôle ' + cid); button.setAttribute('aria-controls','proof-' + f.check_id.replace(/[^A-Za-z0-9_-]/g,'-')); button.setAttribute('aria-expanded',String(selected)); action.append(button);
     tr.append(idCell,titleCell,statusCell,action);
@@ -926,11 +1021,18 @@ $('export-normalized').onclick = () => downloadJSON(normalized, normalizedArtifa
 $('export-findings').onclick = () => {
   if (!report) return;
   const headers = ['Audit Profile','Control ID','Title','Family','Level','Assessment','Execution','Applicability','Status','Reason','Recommendation'];
+  if (configuredAudit) headers.push('Configured Status', 'Technical Observation', 'Operational Sources');
+  else if (report.profile.benchmark_id === benchmarks.iosxe) headers.push('Technical Observation');
   const manifestLookup = {}; manifest.rules.forEach(r => { manifestLookup[r.control_id] = r; });
   const rows = report.findings.map(f => {
     const cid = f.check_id.replace('CIS-', '');
     const man = manifestLookup[cid] || {};
-    return [auditProfileLabel(report.profile), cid, f.title, man.family||'', man.profile_level||'', man.benchmark_assessment||'', f.execution_status||'', f.applicability||'', f.status, f.reason, f.recommendation].map(escapeCsv);
+    const values = [auditProfileLabel(report.profile), cid, f.title, man.family||'', man.profile_level||'', man.benchmark_assessment||'', f.execution_status||'', f.applicability||'', f.status, f.reason, f.recommendation];
+    if (configuredAudit) {
+      const before = configuredAudit.findings.find(item => item.check_id === f.check_id);
+      values.push(before?.status ?? '', f.technical_observation ?? '', (f.operational_sources || []).join(' '));
+    } else if (report.profile.benchmark_id === benchmarks.iosxe) values.push(f.technical_observation ?? '');
+    return values.map(escapeCsv);
   });
   downloadCSV(headers, rows, 'findings-cis-level1-level2.csv');
 };
@@ -983,7 +1085,8 @@ function generateHTMLReport() {
       return `<div class="evidence"><h4>${escapeHtml(group.title)}</h4>${values}${source}${context}</div>`;
     }).join('');
     const proof = cards ? `<div class="evidence-grid">${cards}</div>` : '<p class="muted">Aucune valeur observée disponible pour ce contrôle.</p>';
-    return `<section class="finding"><div class="finding-head"><div><span class="control-id">${escapeHtml(cid)}</span><h3>${escapeHtml(finding.title)}</h3></div><span class="status status-${statusClass(finding.status)}">${escapeHtml(finding.status)}</span></div><p class="meta">${escapeHtml(metadata.profile_level || '')} · ${escapeHtml(metadata.benchmark_assessment || '')} · ${escapeHtml(finding.execution_status || '')} · ${escapeHtml(finding.applicability || '')}</p><p class="reason">${escapeHtml(finding.reason || 'Aucune justification disponible.')}</p><h4 class="evidence-heading">Preuves</h4>${proof}</section>`;
+    const operation = operationalDetails(finding).map(detail => `<p class="meta">${escapeHtml(detail)}</p>`).join('');
+    return `<section class="finding"><div class="finding-head"><div><span class="control-id">${escapeHtml(cid)}</span><h3>${escapeHtml(finding.title)}</h3></div><span class="status status-${statusClass(finding.status)}">${escapeHtml(finding.status)}</span></div><p class="meta">${escapeHtml(metadata.profile_level || '')} · ${escapeHtml(metadata.benchmark_assessment || '')} · ${escapeHtml(finding.execution_status || '')} · ${escapeHtml(finding.applicability || '')}</p><p class="reason">${escapeHtml(finding.reason || 'Aucune justification disponible.')}</p>${operation}<h4 class="evidence-heading">Preuves</h4>${proof}</section>`;
   }).join('');
   const scope = report.scope || {};
   const excluded = (scope.excluded_controls || []).map(c => c.control_id + ' ' + c.status).join(', ');
@@ -1012,7 +1115,7 @@ async function checkServer() {
 }
 checkServer();
 loadManifestAndCatalog(benchmarks[$('family').value]);
-$('normalize').addEventListener('click', runNormalize);
+$('normalize').addEventListener('click', () => runNormalize());
 document.addEventListener('keydown', event => { if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); runNormalize(); } });
 $('copy').addEventListener('click', async () => {
   if (normalized === null) return;

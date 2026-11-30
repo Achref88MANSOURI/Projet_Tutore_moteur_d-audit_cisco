@@ -40,6 +40,9 @@ class Finding(AuditModel):
     reason: str
     evidence: list[Evidence] = Field(default_factory=list)
     operational_sources: tuple[StrictStr, ...] = Field(default=(), max_length=16, exclude_if=lambda v: not v)
+    technical_observation: StrictStr | None = Field(default=None, max_length=500, exclude_if=lambda v: v is None)
+    review_reason: Literal['NORMATIVE_AMBIGUITY', 'EVIDENCE_INSUFFICIENT', 'CONTEXT_REQUIRED'] | None = Field(
+        default=None, exclude_if=lambda value: value is None)
     references: list[Reference] = Field(default_factory=list)
     recommendation: str
     applicability: Literal['APPLICABLE', 'NOT_APPLICABLE', 'APPLICABILITY_UNKNOWN'] = 'APPLICABILITY_UNKNOWN'
@@ -55,7 +58,8 @@ class ExcludedControl(AuditModel):
 
 class CISAuditScope(AuditModel):
     version: Literal['1.0.0'] = '1.0.0'
-    scope_id: Literal['CIS_IOS15_V4_1_1_RUNNING_CONFIG', 'CIS_IOS15_V4_1_1_ENRICHED', 'CIS_IOS_XE_17_V2_2_2_RUNNING_CONFIG'] = 'CIS_IOS15_V4_1_1_RUNNING_CONFIG'
+    scope_id: Literal['CIS_IOS15_V4_1_1_RUNNING_CONFIG', 'CIS_IOS15_V4_1_1_ENRICHED',
+                      'CIS_IOS_XE_17_V2_2_2_RUNNING_CONFIG', 'CIS_IOS_XE_17_V2_2_2_ENRICHED'] = 'CIS_IOS15_V4_1_1_RUNNING_CONFIG'
     catalog_controls: int
     eligible_controls: int
     evaluator_controls: int

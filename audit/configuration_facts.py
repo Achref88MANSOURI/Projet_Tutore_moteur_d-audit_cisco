@@ -29,6 +29,28 @@ class FamilyCoverage(BaseModel):
         return self.relevant > 0 and self.recognized == self.relevant
 
 
+class ParsingPipeline(BaseModel):
+    model_config = ConfigDict(extra='forbid', frozen=True)
+    relevant_commands: StrictInt = Field(ge=0)
+    unrecognized_commands: StrictInt = Field(ge=0)
+    recognized_not_validated: StrictInt = Field(ge=0)
+    validated_not_projected: StrictInt = Field(ge=0)
+    projected_commands: StrictInt = Field(ge=0)
+
+    @model_validator(mode='after')
+    def partition(self):
+        if (self.unrecognized_commands + self.recognized_not_validated + self.validated_not_projected
+                + self.projected_commands != self.relevant_commands):
+            raise ValueError('Invalid parsing stage partition')
+        return self
+
+
+class CoverageDiagnostics(BaseModel):
+    model_config = ConfigDict(extra='forbid', frozen=True)
+    pipeline: ParsingPipeline
+    incomplete_families: tuple[FamilyCoverage, ...]
+
+
 class ConfigurationFacts(BaseModel):
     model_config = ConfigDict(extra='forbid', frozen=True)
     forbidden_152_active: StrictBool | None = None
@@ -37,6 +59,7 @@ class ConfigurationFacts(BaseModel):
     forbidden_153_removed: StrictBool = False
     exhaustive: Literal[False] = False
     coverage: tuple[FamilyCoverage, ...] = ()
+    pipeline: ParsingPipeline | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class ConfigurationEvidence(BaseModel):
@@ -46,6 +69,7 @@ class ConfigurationEvidence(BaseModel):
     source: Literal['SUPPLIED_CONFIGURATION_ONLY'] = 'SUPPLIED_CONFIGURATION_ONLY'
     origin_authenticated: Literal[False] = False
     declared_os_family: Literal['ios', 'iosxe']
+    configuration_source: Literal['running_config_all'] | None = Field(default=None, exclude_if=lambda value: value is None)
     received_at: datetime
     facts: ConfigurationFacts
     limitations: tuple[str, ...] = (
@@ -76,6 +100,12 @@ class ConfigurationEvidence(BaseModel):
                             self._mac, hmac.digest(self._key, self._payload(document), 'sha256')))
         except Exception:
             return False
+
+    def diagnostics(self):
+        if self.facts.pipeline is None:
+            return None
+        return CoverageDiagnostics(pipeline=self.facts.pipeline, incomplete_families=tuple(
+            item for item in self.facts.coverage if not item.covered and ':' not in item.family))
 
 
 def evaluate_forbidden_community(control_id, document, context):

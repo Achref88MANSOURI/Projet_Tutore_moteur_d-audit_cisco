@@ -34,12 +34,17 @@ def validate_scope(controls):
         raise ValueError('Local scope changes normative metadata or evaluator mapping')
 
 
-def qualify(finding):
-    row = _matrix()[finding.check_id.removeprefix('CIS-')]
+def qualify(finding, facts=None):
+    cid = finding.check_id.removeprefix('CIS-')
+    row = _matrix()[cid]
     if row['topology_required']:
         return finding.model_copy(update={'status':AuditStatus.NEEDS_REVIEW,
             'applicability':'APPLICABILITY_UNKNOWN','reason':row['reason']+' '+finding.reason})
     if row['context_exception'] and finding.status == AuditStatus.FAIL:
+        # The loopback refinement handles multiple-interface exceptions itself.
+        # An absent interface or missing address has a different cause.
+        if facts is not None and cid == '2.4.1':
+            return finding
         return finding.model_copy(update={'status':AuditStatus.NEEDS_REVIEW,
             'reason':'Observed CIS deviation; legitimate purpose or approved exception cannot be decided locally. '+row['reason']+' '+finding.reason})
     return finding

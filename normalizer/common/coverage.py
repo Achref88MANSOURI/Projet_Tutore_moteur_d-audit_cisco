@@ -9,7 +9,7 @@ origin/completeness of a file; no source text leaves this module.
 from parser.logging_commands import possible_destination
 
 
-def summary(engine, *, terminal_inventory=False):
+def summary(engine, *, terminal_inventory=False, pipeline=None):
     counts={}
     effective = {}
     line_header_gaps = set()
@@ -90,7 +90,7 @@ def summary(engine, *, terminal_inventory=False):
             families.append('aaa_source_interface')
         if header[:1]==['line'] and len(header)>1:
             kind='con' if header[1]=='console' else header[1]
-            if terminal_inventory and header[1][0].isdigit():
+            if (terminal_inventory or engine.os_family == 'iosxe') and header[1][0].isdigit():
                 kind='absolute'
             if kind in ('con','aux','tty','vty','absolute'):
                 if line==node.root:families=[f'line_{kind}_{p}' for p in ('auth','transport','timeout','acl','exec')]
@@ -99,6 +99,10 @@ def summary(engine, *, terminal_inventory=False):
                 elif words[:1]==['exec-timeout']:families=[f'line_{kind}_timeout']
                 elif words[:1]==['exec']:families=[f'line_{kind}_exec']
                 elif words[:1]==['access-class'] or words[:2]==['ipv6','access-class']:families=[f'line_{kind}_acl']
+            if engine.os_family == 'iosxe' and words[:1] == ['accounting']:
+                services = ('commands', 'connection', 'exec', 'network', 'system')
+                families.extend('xe17_line_accounting_' + service for service in services
+                                if len(words) < 2 or words[1] == service or words[1] not in services)
         if header[:1]==['interface'] and words[:5]==['ip','verify','unicast','source','reachable-via']:
             families=['interface_urpf']
         if header[:1] == ['interface'] and words[:2] == ['ip', 'address']:
@@ -147,9 +151,32 @@ def summary(engine, *, terminal_inventory=False):
                 families.append('xe17_webauth')
             elif action and (words[:1] == ['archive'] or words[:2] == ['log','config'] and header[:1] == ['archive']):
                 families.append('xe17_archive_logging')
+            if words[:3] == ['ip', 'http', 'access-class']:
+                families.append('xe17_http_acl')
+            if header[:3] == ['ip', 'dhcp', 'pool'] or words[:3] == ['ip', 'dhcp', 'pool']:
+                families.append('xe17_dhcp_pools')
+            if words[:3] == ['ip', 'dhcp', 'excluded-address']:
+                families.append('xe17_dhcp_exclusions')
+            if header[:1] == ['interface'] and words[:2] == ['ip', 'helper-address']:
+                families.append('xe17_dhcp_relay')
+            if header[:1] == ['interface'] and words[:2] == ['ip', 'proxy-arp']:
+                families.append('xe17_proxy_arp')
+            if (len(header) >= 2 and header[0] == 'interface' and header[1].startswith('loopback')
+                    and words[:2] in (['ip', 'address'], ['ip', 'unnumbered'], ['ipv6', 'address'], ['ipv6', 'enable'])):
+                families.append('xe17_loopback_addressing')
             families=list(dict.fromkeys(families))
         if not families:continue
         record=engine.records.get(line);validation=engine.validation.get(line,{})
+        if pipeline is not None:
+            pipeline['relevant_commands'] += 1
+            if not record:
+                pipeline['unrecognized_commands'] += 1
+            elif not validation.get('valid') or line in engine.ambiguous:
+                pipeline['recognized_not_validated'] += 1
+            elif not (engine.is_complete(line) or line in engine.completed_history or line in engine.structural):
+                pipeline['validated_not_projected'] += 1
+            else:
+                pipeline['projected_commands'] += 1
         known=bool(record and validation.get('valid') and line not in engine.failed
                    and line not in engine.ambiguous and line not in getattr(engine,'uncertain',set())
                    and all(v=='validated' for v in validation.get('fields',{}).values()))
@@ -163,6 +190,9 @@ def summary(engine, *, terminal_inventory=False):
                     known = node.parent is None and record['rule'] in expected[f]
                 if known and f == 'xe17_interface_inventory':
                     known = node.parent is None and (record['rule']=='if_header' or record['rule'].startswith('lifecycle_'))
+        if engine.os_family == 'iosxe' and any(f.startswith(('aaa_accounting_', 'line_', 'ntp_', 'enable_secret',
+                                                            'banner_', 'logging_destinations')) for f in families):
+            known = bool(known and (engine.is_complete(line) or line in engine.completed_history or line in engine.structural))
         if families[0] == 'logging_enabled' and words[1] == 'enable':
             known = False  # The IOS meaning of this spelling is unqualified.
         if line == node.root and families[0].startswith('line_absolute_') and line not in engine.line_intervals.targets:

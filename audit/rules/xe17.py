@@ -4,6 +4,7 @@ Coverage is a prerequisite to a configured verdict, not an assertion about
 actual device state. No absent value is silently replaced with a default.
 """
 from dataclasses import dataclass
+from enum import StrEnum
 
 HTTP = ('system','management','http')
 HTTPS = ('system','management','https')
@@ -18,6 +19,7 @@ class Decision:
     reason: str
     paths: tuple[tuple[str,...], ...] = ()
     applicability: str = 'APPLICABILITY_UNKNOWN'
+    reason_code: str | None = None
 
 @dataclass(frozen=True)
 class Facts:
@@ -44,9 +46,39 @@ class Facts:
     def no_gap(self, *families):
         return self.trusted and all(self.coverage.get(f) is not False for f in families)
 
+    def property_state(self, value, *families, removed=False, default=False):
+        """Classify a target after its predicate has excluded alternatives."""
+        if not self.trusted:
+            return PropertyState.UNKNOWN
+        if not self.no_gap(*families):
+            return PropertyState.COVERAGE_GAP
+        if removed and value is not None:
+            return PropertyState.CONFLICT
+        if removed and self.observed(*families):
+            return PropertyState.REMOVED
+        if default:
+            return PropertyState.DEFAULT_UNKNOWN
+        if value is not None:
+            if not self.observed(*families):
+                return PropertyState.UNKNOWN
+            return PropertyState.DISABLED if value is False else PropertyState.PRESENT
+        return PropertyState.ABSENT if self.complete else PropertyState.UNKNOWN
 
-def review(reason, *paths, applicable=False):
-    return Decision('NEEDS_REVIEW', reason, tuple(paths), 'APPLICABLE' if applicable else 'APPLICABILITY_UNKNOWN')
+
+class PropertyState(StrEnum):
+    PRESENT = 'present'
+    DISABLED = 'disabled'
+    REMOVED = 'removed'
+    ABSENT = 'qualified_absence'
+    UNKNOWN = 'unknown'
+    DEFAULT_UNKNOWN = 'default_unknown'
+    COVERAGE_GAP = 'coverage_gap'
+    CONFLICT = 'conflict'
+
+
+def review(reason, *paths, applicable=False, code=None):
+    return Decision('NEEDS_REVIEW', reason, tuple(paths),
+                    'APPLICABLE' if applicable else 'APPLICABILITY_UNKNOWN', code)
 
 
 def verdict(ok, reason, *paths):
@@ -75,8 +107,8 @@ def web_service(f):
     return None
 
 
-def http_auth(f, assess_aaa=None):
-    gate = web_service(f)
+def http_auth(f, assess_aaa=None, *, service_observed=False):
+    gate = None if service_observed else web_service(f)
     if gate: return gate
     method_path = HTTP+('authentication',)
     list_path = HTTP+('authentication_method_list',)
@@ -146,13 +178,18 @@ def webauth(f, _=None):
     return review('File content, modern parameter-map association, or effective WebAuth banner requires manual evidence.',p,t,maps,applicable=True)
 
 
+def timeout_compliance(value, *, threshold, maximum=None):
+    if type(value) is not int or value < 0 or maximum is not None and value > maximum:
+        return None
+    return 1 <= value <= threshold
+
+
 def ssh_timeout(f, _=None):
     p=SSH+('timeout_seconds',); v=f.value(p)
-    if not f.observed('ssh_timeout_effective') or type(v) is not int or not 1<=v<=120:
-        return review('SSH timeout is absent, unresolved or zero; show ip ssh is required for effective state.',p,applicable=True)
-    if v > 60:
-        return review('The CIS title sets 60 seconds and the additional information mentions 120; confirm the threshold.', p, applicable=True)
-    return verdict(True, 'Configured SSH authentication timeout meets the 60-second target.', p)
+    compliant = timeout_compliance(v, threshold=60, maximum=120) if v != 0 else None
+    if not f.observed('ssh_timeout_effective') or compliant is None:
+        return review('No qualified nonzero SSH authentication timeout is established.', p, applicable=True)
+    return verdict(compliant, 'The configured SSH authentication timeout was compared with the CIS maximum of 60 seconds.', p)
 
 
 def archive_logging(f, _=None):

@@ -815,7 +815,20 @@ class IPv6URPF(Contract):
     acl: StrictStr | None = None
 
 
+class DHCPRelayTarget(Contract):
+    address: IPv4Address
+    vrf: Name | None = None
+    global_table: StrictBool = False
+
+    @model_validator(mode='after')
+    def exclusive_routing_scope(self):
+        if self.global_table and self.vrf is not None:
+            raise ValueError('Conflicting DHCP relay routing scope')
+        return self
+
+
 class Interface(Contract):
+    dhcp_relays: list[DHCPRelayTarget] | None = Field(default=None, exclude_if=_absent)
     bandwidth_kbps: Annotated[StrictInt, Field(ge=1, le=4294967295)] | None = None
     delay_tens_of_microseconds: Annotated[StrictInt, Field(ge=1, le=16777215)] | None = None
     removed_metric_settings: list[Literal['bandwidth_kbps', 'delay_tens_of_microseconds']] | None = None
@@ -1169,7 +1182,13 @@ class HTTPAuthorizationBinding(Contract):
     method_list: Name
 
 
+class HTTPAccessClass(Contract):
+    family: Literal['ipv4', 'ipv6']
+    acl: Name | None = None  # None is an observed removal of this binding.
+
+
 class HTTP(Contract):
+    access_classes: list[HTTPAccessClass] | None = Field(default=None, max_length=2, exclude_if=_absent)
     authorization_exec_method_list: Name | None = Field(default=None, exclude_if=_absent)
     authorization_command_method_lists: list[HTTPAuthorizationBinding] | None = Field(
         default=None, max_length=16, exclude_if=_absent)
@@ -1349,7 +1368,35 @@ class FlowMonitoring(Contract):
     exporters: list[FlowExporter] | None = None
 
 
+class DHCPPool(Contract):
+    name: Name
+    network: IPv4Network | None = None
+    vrf: Name | None = None
+    default_routers: list[IPv4Address] | None = Field(default=None, max_length=8)
+    dns_servers: list[IPv4Address] | None = Field(default=None, max_length=8)
+    lease_seconds: StrictInt | None = Field(default=None, ge=0, le=365 * 86400 + 86399)
+    lease_infinite: StrictBool | None = None
+
+
+class DHCPExclusion(Contract):
+    start: IPv4Address
+    end: IPv4Address | None = None
+    vrf: Name | None = None
+
+    @model_validator(mode='after')
+    def ordered_range(self):
+        if self.end is not None and self.end < self.start:
+            raise ValueError('Reversed DHCP exclusion')
+        return self
+
+
+class DHCP(Contract):
+    pools: list[DHCPPool] | None = None
+    exclusions: list[DHCPExclusion] | None = None
+
+
 class System(Contract):
+    dhcp: DHCP | None = Field(default=None, exclude_if=_absent)
     identity: Identity = Field(default_factory=Identity)
     management: Management = Field(default_factory=Management)
     aaa: AAA = Field(default_factory=AAA)

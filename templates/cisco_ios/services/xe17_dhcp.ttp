@@ -1,0 +1,59 @@
+<group name="xe17_dhcp_pool*" method="table">
+{{ source_line | DIGIT | to_int }} ip dhcp pool {{ name }}
+</group>
+
+<group name="xe17_dhcp_pool_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no ip dhcp pool {{ name }}
+</group>
+
+<group name="xe17_dhcp_pool_network*" method="table">
+{{ source_line | DIGIT | to_int }} network {{ network }} {{ mask }}
+</group>
+
+<group name="xe17_dhcp_pool_default_routers*" method="table">
+{{ source_line | DIGIT | to_int }} default-router {{ operands | ORPHRASE }}
+</group>
+
+<group name="xe17_dhcp_pool_dns_servers*" method="table">
+{{ source_line | DIGIT | to_int }} dns-server {{ operands | ORPHRASE }}
+</group>
+
+<group name="xe17_dhcp_pool_lease*" method="table">
+{{ source_line | DIGIT | to_int }} lease {{ operands | ORPHRASE }}
+</group>
+
+<group name="xe17_dhcp_pool_vrf*" method="table">
+{{ source_line | DIGIT | to_int }} vrf {{ vrf }}
+</group>
+
+<group name="xe17_dhcp_exclusion*" method="table">
+{{ source_line | DIGIT | to_int }} ip dhcp excluded-address {{ start }}
+</group>
+
+<group name="xe17_dhcp_exclusion_no*" method="table">
+{{ source_line | DIGIT | to_int }} no ip dhcp excluded-address {{ start }}
+</group>
+
+<group name="xe17_dhcp_exclusion_range*" method="table">
+{{ source_line | DIGIT | to_int }} ip dhcp excluded-address {{ start }} {{ end }}
+</group>
+
+<group name="xe17_dhcp_exclusion_range_no*" method="table">
+{{ source_line | DIGIT | to_int }} no ip dhcp excluded-address {{ start }} {{ end }}
+</group>
+
+<group name="xe17_dhcp_exclusion_vrf*" method="table">
+{{ source_line | DIGIT | to_int }} ip dhcp excluded-address vrf {{ vrf }} {{ start }}
+</group>
+
+<group name="xe17_dhcp_exclusion_vrf_no*" method="table">
+{{ source_line | DIGIT | to_int }} no ip dhcp excluded-address vrf {{ vrf }} {{ start }}
+</group>
+
+<group name="xe17_dhcp_exclusion_vrf_range*" method="table">
+{{ source_line | DIGIT | to_int }} ip dhcp excluded-address vrf {{ vrf }} {{ start }} {{ end }}
+</group>
+
+<group name="xe17_dhcp_exclusion_vrf_range_no*" method="table">
+{{ source_line | DIGIT | to_int }} no ip dhcp excluded-address vrf {{ vrf }} {{ start }} {{ end }}
+</group>

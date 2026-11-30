@@ -250,7 +250,7 @@ def extract(text, *, official=True, community_categories=None, os_family='ios'):
     records, candidates = {}, defaultdict(list)
     for family, data in grouped.items():
         for template in templates.get(family, ()):
-            if not iosxe and template.path == 'services/xe17.ttp':
+            if not iosxe and template.path in ('services/xe17.ttp', 'services/xe17_dhcp.ttp', 'interfaces/xe17_dhcp.ttp'):
                 continue
             engine = ttp(data='\n'.join(data) + '\n', template=template.source)
             engine.parse(one=True)

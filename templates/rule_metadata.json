@@ -2257,5 +2257,86 @@
   },
   "xe17_http_aaa_command_authz_no": {
     "scope": "global"
+  },
+  "xe17_http_acl_legacy": {
+    "scope": "global"
+  },
+  "xe17_http_acl_legacy_no": {
+    "scope": "global"
+  },
+  "xe17_http_acl_ipv4": {
+    "scope": "global"
+  },
+  "xe17_http_acl_ipv4_no": {
+    "scope": "global"
+  },
+  "xe17_http_acl_ipv6": {
+    "scope": "global"
+  },
+  "xe17_http_acl_ipv6_no": {
+    "scope": "global"
+  },
+  "xe17_dhcp_pool": {
+    "scope": "global"
+  },
+  "xe17_dhcp_pool_remove": {
+    "scope": "global"
+  },
+  "xe17_dhcp_pool_network": {
+    "scope": "root:ip dhcp pool"
+  },
+  "xe17_dhcp_pool_default_routers": {
+    "scope": "root:ip dhcp pool"
+  },
+  "xe17_dhcp_pool_dns_servers": {
+    "scope": "root:ip dhcp pool"
+  },
+  "xe17_dhcp_pool_lease": {
+    "scope": "root:ip dhcp pool"
+  },
+  "xe17_dhcp_pool_vrf": {
+    "scope": "root:ip dhcp pool"
+  },
+  "xe17_dhcp_exclusion": {
+    "scope": "global"
+  },
+  "xe17_dhcp_exclusion_no": {
+    "scope": "global"
+  },
+  "xe17_dhcp_exclusion_range": {
+    "scope": "global"
+  },
+  "xe17_dhcp_exclusion_range_no": {
+    "scope": "global"
+  },
+  "xe17_dhcp_exclusion_vrf": {
+    "scope": "global"
+  },
+  "xe17_dhcp_exclusion_vrf_no": {
+    "scope": "global"
+  },
+  "xe17_dhcp_exclusion_vrf_range": {
+    "scope": "global"
+  },
+  "xe17_dhcp_exclusion_vrf_range_no": {
+    "scope": "global"
+  },
+  "xe17_dhcp_relay": {
+    "scope": "root:interface"
+  },
+  "xe17_dhcp_relay_no": {
+    "scope": "root:interface"
+  },
+  "xe17_dhcp_relay_vrf": {
+    "scope": "root:interface"
+  },
+  "xe17_dhcp_relay_vrf_no": {
+    "scope": "root:interface"
+  },
+  "xe17_dhcp_relay_global": {
+    "scope": "root:interface"
+  },
+  "xe17_dhcp_relay_global_no": {
+    "scope": "root:interface"
   }
 }

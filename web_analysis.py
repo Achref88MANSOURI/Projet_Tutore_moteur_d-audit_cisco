@@ -10,9 +10,11 @@ import sys
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
-from schemas.operational_evidence_v1 import OperationalEvidenceV1
+from schemas.operational_evidence_v1 import EvidenceNeed, OperationalEvidenceV1, RELEVANT_FIELDS
 from show_parsers.inputs import CaptureLimitExceeded, SupplementInput
+from show_parsers.xe17_inputs import XE17Supplement
 from audit.models import AuditReport
+from audit.configuration_facts import CoverageDiagnostics
 from audit.diagnostics import ConfigurationDiagnostic, evaluate_configuration_diagnostics
 from audit.resolvers.effective_configuration import EffectiveConfiguration
 from audit.provenance import PublicProvenance, enrich_findings
@@ -20,7 +22,7 @@ from web_analysis_limits import MAX_REQUEST_BYTES, MAX_CONFIG_BYTES, MAX_RESPONS
 from audit.resolvers.routing_common import RoutingResolution
 
 from audit.catalog.xe17_loader import (BENCHMARK_ID, LEGACY_ID, BenchmarkMismatch, CISIOSXE17Catalog,
-                                      XE17_PROFILE_NAME, XE17_SCOPE_ID)
+                                      XE17_PROFILE_NAME, XE17_SCOPE_ID, XE17_ENRICHED_SCOPE_ID)
 from parser.run_all_source import SourceError, prepare
 
 OUTPUT_LIMIT_EXIT = 3
@@ -40,7 +42,7 @@ class AnalysisOutputTooLarge(ValueError):
     pass
 
 
-class AnalysisRequest(SupplementInput):
+class AnalysisParameters(BaseModel):
     model_config = ConfigDict(extra='forbid', frozen=True)
     configuration: StrictStr
     os_family: Literal['ios', 'iosxe'] = 'ios'
@@ -49,6 +51,15 @@ class AnalysisRequest(SupplementInput):
     include_lower: StrictBool = True
     input_completeness: Literal['complete', 'partial', 'unknown'] = 'unknown'
     configuration_source: Literal['unknown', 'running_config_all'] = 'unknown'
+    include_coverage_diagnostics: StrictBool = False
+
+
+class AnalysisRequest(SupplementInput, AnalysisParameters):
+    pass
+
+
+class XE17AnalysisRequest(XE17Supplement, AnalysisParameters):
+    pass
 
 
 class AnalysisResponse(BaseModel):
@@ -59,6 +70,10 @@ class AnalysisResponse(BaseModel):
     diagnostics: tuple[ConfigurationDiagnostic, ...] = ()
     routing_resolution: RoutingResolution | None = None
     operational_evidence: OperationalEvidenceV1 | None = Field(default=None, exclude_if=lambda v: v is None)
+    configured_audit: AuditReport | None = Field(default=None, exclude_if=lambda v: v is None)
+    evidence_needs: tuple[EvidenceNeed, ...] | None = Field(default=None, max_length=128, exclude_if=lambda v: v is None)
+    operation_id: StrictStr | None = Field(default=None, pattern=r'^[0-9a-f]{32}$', exclude_if=lambda v: v is None)
+    coverage_diagnostics: CoverageDiagnostics | None = Field(default=None, exclude_if=lambda v: v is None)
 
 
 def decode_request(data):
@@ -79,7 +94,8 @@ def decode_request(data):
 
 def validate_request(payload):
     try:
-        request = AnalysisRequest.model_validate(payload)
+        request_type = XE17AnalysisRequest if isinstance(payload, dict) and payload.get('benchmark') == BENCHMARK_ID else AnalysisRequest
+        request = request_type.model_validate(payload)
         request.check_size()
         if request.profile_level not in (1, 2) or not request.configuration.strip() or '\x00' in request.configuration:
             raise AnalysisInputError('Invalid analysis request')
@@ -108,11 +124,95 @@ def validate_request(payload):
     })
 
 
+def _validate_xe17_report(report, controls, scope_id):
+    scope, profile = report.scope, report.profile
+    if (scope is None or scope.scope_id != scope_id or scope.platform_family != 'iosxe' or scope.excluded_controls
+            or (scope.catalog_controls, scope.eligible_controls, scope.evaluator_controls, scope.executed_controls,
+                scope.unevaluated_automatic_controls, scope.manual_controls) != (84, 84, 51, 51, 0, 33)
+            or profile.get('benchmark_id') != BENCHMARK_ID or profile.get('name') != XE17_PROFILE_NAME
+            or profile.get('benchmark_version') != '2.2.2'
+            or any(profile.get(flag) is not True for flag in ('cumulative', 'cis_enabled', 'level_1_enabled', 'level_2_enabled'))
+            or (profile.get('eligible_level_1_controls'), profile.get('eligible_level_2_controls')) != (75, 9)
+            or report.execution_counts != {'EXECUTED': 51, 'NO_EVALUATOR': 0, 'MANUAL': 33}
+            or len(report.findings) != len(controls)
+            or any(f.check_id != 'CIS-' + c['id'] or f.title != c['title'] or
+                   f.execution_status != ('MANUAL' if c['assessment'] == 'Manual' else 'EXECUTED') or
+                   (f.execution_status == 'MANUAL' and f.status.value != 'NEEDS_REVIEW')
+                   for f, c in zip(report.findings, controls))
+            or report.counts != {status: sum(f.status.value == status for f in report.findings) for status in
+                                 ('PASS', 'FAIL', 'NEEDS_REVIEW', 'NOT_APPLICABLE')}):
+        raise ValueError('Inconsistent XE17 audit scope')
+    if (profile.get('configuration_source') != 'running_config_all'
+            or profile.get('source_origin') not in ('command_echo', 'declared_only')
+            or profile.get('source_completeness') != scope.input_completeness
+            or profile.get('source_default_origin') != 'not_distinguished'
+            or (profile['source_origin'] == 'declared_only' and scope.input_completeness == 'complete')):
+        raise ValueError('Inconsistent run-all source qualification')
+
+
+def _validate_xe17_response(response):
+    from audit.resolvers.xe17_local import FIELD_WITNESSES, _same_release, _usable
+    from show_parsers.registry import XE17_REGISTRY
+    from show_parsers.xe17_needs import DECISION_FIELDS, MANUAL_FIELDS
+
+    controls = CISIOSXE17Catalog().controls
+    report, bundle = response.audit, response.operational_evidence
+    _validate_xe17_report(report, controls, XE17_ENRICHED_SCOPE_ID if bundle is not None else XE17_SCOPE_ID)
+    if bundle is None:
+        if response.evidence_needs is None or response.operation_id is not None or response.configured_audit is not None:
+            raise ValueError('Invalid configured XE17 response')
+        needs = response.evidence_needs
+    else:
+        if (response.operation_id != bundle.operation_id or response.configured_audit is None
+                or response.evidence_needs is not None
+                or any(value is not None for value in bundle.security_context.model_dump().values())):
+            raise ValueError('Inconsistent XE17 operation')
+        base = response.configured_audit
+        _validate_xe17_report(base, controls, XE17_SCOPE_ID)
+        if base.profile != report.profile:
+            raise ValueError('Inconsistent configured XE17 profile')
+        captures = {c.capture_id: c for c in bundle.captures}
+        for old, new in zip(base.findings, report.findings):
+            if (old.evidence != new.evidence or old.references != new.references
+                    or old.severity != new.severity or old.recommendation != new.recommendation
+                    or old.operational_sources
+                    or (old != new and not new.operational_sources)
+                    or (old.status.value != 'NEEDS_REVIEW' and new.status not in (old.status, 'NEEDS_REVIEW'))):
+                raise ValueError('Invalid XE17 finding transition')
+            if not new.operational_sources:
+                continue
+            sources = [captures[cid] for cid in new.operational_sources]
+            versions = [c for c in sources if c.target.command == 'show version']
+            if (len(sources) < 2 or len(versions) != 1 or not _usable(versions[0])
+                    or versions[0].result.value('os_family') != 'iosxe'
+                    or not _same_release(response.normalized['device'].get('software_version'),
+                                         versions[0].result.value('version'))
+                    or any(not _usable(c, witness=c.target.command in FIELD_WITNESSES) for c in sources)):
+                raise ValueError('Unqualified XE17 finding sources')
+        needs = bundle.needs
+    unresolved = {f.check_id.removeprefix('CIS-') for f in report.findings if f.status.value == 'NEEDS_REVIEW'}
+    seen = set()
+    for need in needs:
+        if not set(need.controls) <= unresolved:
+            raise ValueError('XE17 evidence request outside the current reviews')
+        if need.target is None:
+            continue
+        command = need.target.command
+        fields = DECISION_FIELDS.get(command, MANUAL_FIELDS.get(command, ()))
+        if (need.target in seen or XE17_REGISTRY.get(command) is None
+                or not set(need.required_fields) <= set(fields) & set(RELEVANT_FIELDS[command])):
+            raise ValueError('Invalid XE17 capture request')
+        seen.add(need.target)
+
+
 def validate_public_response(response, *, audit_mode=None, benchmark=None):
     """Structural checks on the authorized child's DTO, not MAC rehydration."""
     from schemas.router_contract_v1 import RouterContractV1
     from normalizer.common.contexts import at
     from normalizer.provenance import Quality
+    actual_benchmark = response.audit.profile.get('benchmark_id', LEGACY_ID)
+    if actual_benchmark not in (LEGACY_ID, BENCHMARK_ID) or (benchmark is not None and actual_benchmark != benchmark):
+        raise ValueError('Inconsistent CIS benchmark identity')
     bundle = response.operational_evidence
     capture_ids = {c.capture_id for c in bundle.captures} if bundle else set()
     for finding in response.audit.findings:
@@ -121,11 +221,14 @@ def validate_public_response(response, *, audit_mode=None, benchmark=None):
     if audit_mode is not None and (bundle is not None) != (audit_mode == 'enriched'):
         raise ValueError('Inconsistent operational response')
     if bundle is not None:
-        from show_parsers.registry import REGISTRY
+        from show_parsers.registry import REGISTRY, XE17_REGISTRY
+        registry = XE17_REGISTRY if actual_benchmark == BENCHMARK_ID else REGISTRY
         if response.provenance.document_id and bundle.operation_id != response.provenance.document_id:
             raise ValueError('Inconsistent operational identity')
         for capture in bundle.captures:
-            adapter = REGISTRY[capture.target.command]
+            if capture.target.command not in registry:
+                raise ValueError('Unknown operational command')
+            adapter = registry[capture.target.command]
             if capture.parser != 'common-preflight-v1' and (adapter is None or capture.parser != adapter.version):
                 raise ValueError('Unknown operational parser')
     if response.routing_resolution is not None:
@@ -147,40 +250,12 @@ def validate_public_response(response, *, audit_mode=None, benchmark=None):
             if at(response.normalized, evidence.json_pointer) != evidence.observed_value:
                 raise ValueError('Invalid diagnostic evidence pointer')
     scope = response.audit.scope
-    actual_benchmark = response.audit.profile.get('benchmark_id', LEGACY_ID)
-    if actual_benchmark not in (LEGACY_ID, BENCHMARK_ID) or (benchmark is not None and actual_benchmark != benchmark):
-        raise ValueError('Inconsistent CIS benchmark identity')
     if actual_benchmark == BENCHMARK_ID:
-        controls = CISIOSXE17Catalog().controls
-        report = response.audit
-        expected = {'EXECUTED': 51, 'NO_EVALUATOR': 0, 'MANUAL': 33}
-        if (bundle is not None or scope is None or scope.scope_id != XE17_SCOPE_ID or
-                scope.platform_family != 'iosxe' or scope.excluded_controls or
-                (scope.catalog_controls, scope.eligible_controls, scope.evaluator_controls,
-                 scope.executed_controls, scope.unevaluated_automatic_controls, scope.manual_controls) != (84, 84, 51, 51, 0, 33) or
-                report.profile.get('name') != XE17_PROFILE_NAME or report.profile.get('benchmark_version') != '2.2.2' or
-                report.profile.get('cumulative') is not True or report.profile.get('cis_enabled') is not True or
-                report.profile.get('level_1_enabled') is not True or report.profile.get('level_2_enabled') is not True or
-                report.profile.get('eligible_level_1_controls') != 75 or report.profile.get('eligible_level_2_controls') != 9 or
-                report.execution_counts != expected or len(report.findings) != len(controls) or
-                any(f.check_id != 'CIS-' + c['id'] or f.title != c['title'] or
-                    f.execution_status != ('MANUAL' if c['assessment'] == 'Manual' else 'EXECUTED') or
-                    (f.execution_status == 'MANUAL' and f.status.value != 'NEEDS_REVIEW')
-                    for f, c in zip(report.findings, controls)) or
-                any(report.counts.get(status) != sum(f.status.value == status for f in report.findings)
-                    for status in ('PASS', 'FAIL', 'NEEDS_REVIEW', 'NOT_APPLICABLE'))):
-            raise ValueError('Inconsistent XE17 audit scope')
+        _validate_xe17_response(response)
         if response.routing_resolution is not None and (
                 response.routing_resolution.platform_family != scope.platform_family or
                 response.routing_resolution.input_completeness != scope.input_completeness):
             raise ValueError('Inconsistent routing audit qualification')
-        profile = report.profile
-        if (profile.get('configuration_source') != 'running_config_all'
-                or profile.get('source_origin') not in ('command_echo', 'declared_only')
-                or profile.get('source_completeness') != scope.input_completeness
-                or profile.get('source_default_origin') != 'not_distinguished'
-                or (profile['source_origin'] == 'declared_only' and scope.input_completeness == 'complete')):
-            raise ValueError('Inconsistent run-all source qualification')
     elif response.audit.profile.get('cis_enabled'):
         from cis_operation import CUMULATIVE_PROFILE_NAME
         if scope is None:
@@ -255,13 +330,13 @@ def analyze_request(payload, *, official=True, provenance_limits=None, provenanc
     facts = {}
     result = normalize_with_provenance(request.configuration, os_family=request.os_family, official=official,
                                        limits=provenance_limits, on_provenance_error='unavailable',
-                                       _evidence_sink=facts, _terminal_inventory=request.audit_mode == 'enriched')
+                                       _evidence_sink=facts, _terminal_inventory=request.audit_mode == 'enriched'
+                                       and request.benchmark != BENCHMARK_ID)
     document_id = result.document_id
-    report, context, observation = analyze_transaction(
+    outcome = analyze_transaction(
         result, facts, os_family=request.os_family, input_completeness=request.input_completeness,
-        supplement=request, benchmark=request.benchmark)
-    if source is not None:
-        report = report.model_copy(update={'profile': {**report.profile, **source.profile()}})
+        supplement=request, benchmark=request.benchmark, source=source)
+    report, context = outcome.report, outcome.configuration
     kwargs = {} if provenance_max_bytes is None else {'max_bytes': provenance_max_bytes}
     proof = enrich_findings(result, report, document_id=document_id, **kwargs)
     diagnostics = evaluate_configuration_diagnostics(
@@ -271,7 +346,11 @@ def analyze_request(payload, *, official=True, provenance_limits=None, provenanc
             platform_family=request.os_family, evidence=context, operation_id=context.operation_id),
     )
     return AnalysisResponse(normalized=result.normalized, audit=report, provenance=proof,
-                            diagnostics=diagnostics, operational_evidence=observation,
+                            diagnostics=diagnostics, operational_evidence=outcome.observation,
+                            configured_audit=outcome.configured_audit, evidence_needs=outcome.evidence_needs,
+                            coverage_diagnostics=context.diagnostics() if request.include_coverage_diagnostics
+                            and request.benchmark == BENCHMARK_ID else None,
+                            operation_id=context.operation_id if outcome.configured_audit is not None else None,
                             routing_resolution=resolve_routing(
                                 result.normalized, input_completeness=request.input_completeness,
                                 platform_family=request.os_family))

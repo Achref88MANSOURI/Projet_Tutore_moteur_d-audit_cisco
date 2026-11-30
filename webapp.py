@@ -45,6 +45,23 @@ def _analysis_payload(response) -> dict:
     # exports, while exposing the deliberately reduced JSON download payload.
     payload['audit_export'] = export_audit_report(response.audit)
     payload['audit_export']['diagnostics'] = payload.get('diagnostics', [])
+    if response.coverage_diagnostics is not None:
+        payload['audit_export']['coverage_diagnostics'] = payload['coverage_diagnostics']
+    if response.audit.profile.get('benchmark_id') == BENCHMARK_ID:
+        payload['audit_export']['technical_findings'] = [
+            {'check_id': finding.check_id, 'observation': finding.technical_observation,
+             'evidence': [item.model_dump(mode='json') for item in finding.evidence],
+             'operational_sources': finding.operational_sources}
+            for finding in response.audit.findings if finding.technical_observation
+        ]
+    if response.configured_audit is not None:
+        payload['audit_export']['configured_audit'] = export_audit_report(response.configured_audit)
+        payload['audit_export']['operational_evidence'] = payload['operational_evidence']
+        payload['audit_export']['operational_findings'] = [
+            {key: value for key, value in finding.model_dump(mode='json').items()
+             if key in ('check_id', 'reason', 'technical_observation', 'operational_sources')}
+            for finding in response.audit.findings if finding.operational_sources
+        ]
     return payload
 
 
@@ -62,7 +79,7 @@ def _validate_legacy_profile_parameters(profile_level: int, include_lower: bool)
 
 def analyze(configuration: str, *, os_family='ios', profile_level=2, include_lower=True,
             input_completeness='unknown', audit_mode='configuration_only', show_outputs=(), security_context=None,
-            benchmark=None, configuration_source='unknown') -> dict:
+            benchmark=None, configuration_source='unknown', include_coverage_diagnostics=False) -> dict:
     """One isolated producer verifies seals before emitting public evidence.
 
     The pipe carries a trusted worker's public response, never an imported
@@ -78,7 +95,8 @@ def analyze(configuration: str, *, os_family='ios', profile_level=2, include_low
                               include_lower=CUMULATIVE_INCLUDE_LOWER,
                               input_completeness=input_completeness, audit_mode=audit_mode,
                               show_outputs=show_outputs, security_context=security_context,
-                              benchmark=benchmark, configuration_source=configuration_source), ensure_ascii=False).encode('utf-8'),
+                              benchmark=benchmark, configuration_source=configuration_source,
+                              include_coverage_diagnostics=include_coverage_diagnostics), ensure_ascii=False).encode('utf-8'),
         cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=TIMEOUT_SECONDS,
     )
     if process.returncode == OUTPUT_LIMIT_EXIT or len(process.stdout) > MAX_ANALYSIS_RESPONSE_BYTES:
@@ -146,6 +164,9 @@ def audit_cis(normalized_document: dict, *, profile_level: int = 2, include_lowe
 
 
 def _xe17_catalog_metadata():
+    from schemas.operational_evidence_v1 import MAX_CAPTURES, MAX_CAPTURE_BYTES, MAX_TOTAL_BYTES, RELEVANT_FIELDS
+    from show_parsers.registry import XE17_REGISTRY
+    from show_parsers.xe17_needs import DECISION_FIELDS, MANUAL_FIELDS
     from audit.cis_xe17 import verify_registry
 
     catalogue = CISIOSXE17Catalog()
@@ -165,6 +186,20 @@ def _xe17_catalog_metadata():
             'profile_level': 2, 'include_lower': True,
             'catalog_controls': len(controls), 'eligible_controls': len(controls),
             'audit_mode': 'configuration_only',
+            'audit_modes': ['configuration_only', 'enriched'],
+        },
+        'operational_input': {
+            'supported_commands': [name for name, adapter in XE17_REGISTRY.items() if adapter is not None],
+            'max_captures': MAX_CAPTURES, 'max_capture_bytes': MAX_CAPTURE_BYTES, 'max_total_bytes': MAX_TOTAL_BYTES,
+            'commands': {
+                name: {
+                    'observed_fields': RELEVANT_FIELDS[name],
+                    'usable_fields': DECISION_FIELDS.get(name, MANUAL_FIELDS.get(name, ())),
+                    'purpose': ('prerequisite' if name == 'show version' else
+                                'verdict' if name in DECISION_FIELDS else 'manual_review'),
+                }
+                for name, adapter in XE17_REGISTRY.items() if adapter is not None
+            },
         },
         'total_controls': len(controls), 'families': families, 'controls': controls,
         'catalog_metadata': catalogue.metadata,

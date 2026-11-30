@@ -1,0 +1,23 @@
+<group name="xe17_dhcp_relay*" method="table">
+{{ source_line | DIGIT | to_int }} ip helper-address {{ address }}
+</group>
+
+<group name="xe17_dhcp_relay_no*" method="table">
+{{ source_line | DIGIT | to_int }} no ip helper-address {{ address }}
+</group>
+
+<group name="xe17_dhcp_relay_vrf*" method="table">
+{{ source_line | DIGIT | to_int }} ip helper-address vrf {{ vrf }} {{ address }}
+</group>
+
+<group name="xe17_dhcp_relay_vrf_no*" method="table">
+{{ source_line | DIGIT | to_int }} no ip helper-address vrf {{ vrf }} {{ address }}
+</group>
+
+<group name="xe17_dhcp_relay_global*" method="table">
+{{ source_line | DIGIT | to_int }} ip helper-address global {{ address }}
+</group>
+
+<group name="xe17_dhcp_relay_global_no*" method="table">
+{{ source_line | DIGIT | to_int }} no ip helper-address global {{ address }}
+</group>

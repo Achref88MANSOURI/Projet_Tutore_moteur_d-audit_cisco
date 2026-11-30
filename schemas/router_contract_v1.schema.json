@@ -3783,6 +3783,218 @@
       "title": "CryptoProposal",
       "type": "object"
     },
+    "DHCP": {
+      "additionalProperties": false,
+      "properties": {
+        "pools": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/DHCPPool"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pools"
+        },
+        "exclusions": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/DHCPExclusion"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exclusions"
+        }
+      },
+      "title": "DHCP",
+      "type": "object"
+    },
+    "DHCPExclusion": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "format": "ipv4",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "format": "ipv4",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "vrf": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vrf"
+        }
+      },
+      "required": [
+        "start"
+      ],
+      "title": "DHCPExclusion",
+      "type": "object"
+    },
+    "DHCPPool": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "network": {
+          "anyOf": [
+            {
+              "format": "ipv4network",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Network"
+        },
+        "vrf": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vrf"
+        },
+        "default_routers": {
+          "anyOf": [
+            {
+              "items": {
+                "format": "ipv4",
+                "type": "string"
+              },
+              "maxItems": 8,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default Routers"
+        },
+        "dns_servers": {
+          "anyOf": [
+            {
+              "items": {
+                "format": "ipv4",
+                "type": "string"
+              },
+              "maxItems": 8,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dns Servers"
+        },
+        "lease_seconds": {
+          "anyOf": [
+            {
+              "maximum": 31622399,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lease Seconds"
+        },
+        "lease_infinite": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lease Infinite"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "DHCPPool",
+      "type": "object"
+    },
+    "DHCPRelayTarget": {
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "format": "ipv4",
+          "title": "Address",
+          "type": "string"
+        },
+        "vrf": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vrf"
+        },
+        "global_table": {
+          "default": false,
+          "title": "Global Table",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "address"
+      ],
+      "title": "DHCPRelayTarget",
+      "type": "object"
+    },
     "DNS": {
       "additionalProperties": false,
       "properties": {
@@ -6330,6 +6542,22 @@
     "HTTP": {
       "additionalProperties": false,
       "properties": {
+        "access_classes": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/HTTPAccessClass"
+              },
+              "maxItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Access Classes"
+        },
         "authorization_exec_method_list": {
           "anyOf": [
             {
@@ -6552,6 +6780,37 @@
         }
       },
       "title": "HTTP",
+      "type": "object"
+    },
+    "HTTPAccessClass": {
+      "additionalProperties": false,
+      "properties": {
+        "family": {
+          "enum": [
+            "ipv4",
+            "ipv6"
+          ],
+          "title": "Family",
+          "type": "string"
+        },
+        "acl": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Acl"
+        }
+      },
+      "required": [
+        "family"
+      ],
+      "title": "HTTPAccessClass",
       "type": "object"
     },
     "HTTPAuthorizationBinding": {
@@ -7562,6 +7821,21 @@
     "Interface": {
       "additionalProperties": false,
       "properties": {
+        "dhcp_relays": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/DHCPRelayTarget"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dhcp Relays"
+        },
         "bandwidth_kbps": {
           "anyOf": [
             {
@@ -13942,6 +14216,17 @@
     "System": {
       "additionalProperties": false,
       "properties": {
+        "dhcp": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DHCP"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "identity": {
           "$ref": "#/$defs/Identity"
         },

@@ -350,12 +350,12 @@ class Capture(StrictModel):
 
 class EvidenceNeed(StrictModel):
     reason_code: Literal['CAPTURE_REQUIRED', 'CONTEXT_REQUIRED', 'MANUAL_CONTROL',
-                         'NORMATIVE_AMBIGUITY', 'INTERNAL_ERROR']
+                         'NORMATIVE_AMBIGUITY', 'INTERNAL_ERROR', 'EVIDENCE_INSUFFICIENT', 'SOURCE_CONFLICT']
     controls: tuple[ControlId, ...] = Field(min_length=1, max_length=90)
     target: CommandTarget | None = None
     required_fields: tuple[Identifier, ...] = Field(default=(), max_length=16)
     # Optional prerequisite for a future targeted request.
-    condition: Literal['identified_target_missing_field'] | None = None
+    condition: Literal['identified_target_missing_field', 'qualified_platform_prerequisite'] | None = None
 
 
     @model_validator(mode='after')

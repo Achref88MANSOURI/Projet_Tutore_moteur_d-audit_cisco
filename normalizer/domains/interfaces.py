@@ -22,6 +22,9 @@ def handle(state,r):
         return
     item, path = entry
     rule, v, line = (r['rule'], r['values'], r['source_line'])
+    if rule.startswith('xe17_dhcp_relay') and state.os_family == 'iosxe':
+        from .xe17_services import handle_relay
+        return handle_relay(state, r, item, path)
     if rule in ('if_switchport', 'if_routed'):
         if v['mode'] not in ('access', 'trunk', 'dynamic auto', 'dynamic desirable', 'routed'):
             return

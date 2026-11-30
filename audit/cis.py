@@ -293,13 +293,17 @@ def audit_cis_normalized(
     """
     from .catalog.xe17_loader import BENCHMARK_ID, LEGACY_ID, BenchmarkMismatch, require_version_family
     if benchmark == BENCHMARK_ID:
-        if _operational_transaction is not None:
-            raise ValueError('XE17 supports configuration-only assessment')
         from .cis_xe17 import audit_cis_xe17_normalized
-        return audit_cis_xe17_normalized(
+        report = audit_cis_xe17_normalized(
             normalized_document, profile_level=profile_level, include_lower=include_lower,
             evidence=evidence, evidence_operation_id=evidence_operation_id,
             input_completeness=input_completeness, platform_family=platform_family)
+        if _operational_transaction is not None:
+            from .resolvers.xe17_local import resolve
+            if not isinstance(normalized_document, dict):
+                raise ValueError('XE17 enrichment requires the sealed normalized document')
+            report, _, _ = resolve(normalized_document, report, evidence, _operational_transaction)
+        return report
     if benchmark not in (None, LEGACY_ID):
         raise ValueError('Unsupported CIS benchmark')
     if input_completeness not in ('complete', 'partial', 'unknown'):

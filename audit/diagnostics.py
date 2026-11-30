@@ -163,4 +163,29 @@ def ntp_key_consistency(raw: dict, context: EffectiveConfiguration | None = None
 
 def evaluate_configuration_diagnostics(
         raw: dict, context: EffectiveConfiguration | None = None) -> tuple[ConfigurationDiagnostic, ...]:
-    return (ntp_key_consistency(raw, context),)
+    diagnostics = [ntp_key_consistency(raw, context)]
+    if context is None or context.platform_family != 'iosxe':
+        return tuple(diagnostics)
+    system = raw['system']
+    bindings = ((system.get('management') or {}).get('http') or {}).get('access_classes') or ()
+    known = {(row.get('family'), row.get('name')) for row in (raw.get('security') or {}).get('acls') or ()}
+    evidence = [DiagnosticEvidence(json_pointer=f'/system/management/http/access_classes/{i}/acl',
+                                   observed_value=row['acl'])
+                for i, row in enumerate(bindings) if row.get('acl') is not None]
+    if evidence:
+        missing = sum((row['family'], row['acl']) not in known for row in bindings if row.get('acl') is not None)
+        qualified = _qualified(context, 'xe17_http_acl') and _qualified(context, 'acl_definitions')
+        diagnostics.append(ConfigurationDiagnostic(
+            diagnostic_id='XE17-HTTP-ACL', title='HTTP access-class references',
+            status=('CONSISTENT' if not missing else 'INCONSISTENT') if qualified else 'NEEDS_REVIEW',
+            severity='warning' if missing else 'information',
+            summary=f'{missing} referenced ACL(s) lack a represented definition for their address family. Filtering policy is not assessed.',
+            evidence=evidence))
+    size = (system.get('logging') or {}).get('buffered_size')
+    if type(size) is int and 0 < size < 64000 and context.parser_coverage_trusted and 'logging_buffered_effective' not in context.incomplete_families:
+        diagnostics.append(ConfigurationDiagnostic(
+            diagnostic_id='XE17-SYSLOG-BUFFER-SIZING', title='Syslog buffer sizing',
+            status='NEEDS_REVIEW', severity='information',
+            summary='The configured buffer is smaller than the 64,000-byte sizing recommendation.',
+            evidence=[DiagnosticEvidence(json_pointer='/system/logging/buffered_size', observed_value=size)]))
+    return tuple(diagnostics)

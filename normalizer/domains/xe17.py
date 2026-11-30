@@ -84,6 +84,9 @@ def handle(state, record):
     system = state.c.system
     http = system.management.http
     http_path = 'system/management/http'
+    if rule.startswith(('xe17_http_acl_', 'xe17_dhcp_')):
+        from .xe17_services import handle_service
+        return handle_service(state, record)
     if rule.startswith('xe17_webauth_'):
         return _webauth(state, record, http, http_path)
     if rule.startswith('xe17_ssh_algorithms'):

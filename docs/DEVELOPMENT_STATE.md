@@ -1,12 +1,12 @@
 # DEVELOPMENT_STATE — Cisco Audit Engine
 
-> Checkpoint vivant, mis à jour le 2026-11-30 après l’intégration de l’audit local XE 17 sur running-config all.
+> Checkpoint vivant, mis à jour le 2026-11-30 après la correction des causes racines de l’audit XE 17.
 
 ## 1. Objectif et sources de vérité
 - Workspace : `C:\Users\achre\tutoré\network-config-normalizer-ttp`.
-- Audit déterministe des configurations selon CIS IOS 15 v4.1.1 et CIS IOS XE 17.x v2.2.2, niveaux 1 et 2. IOS 15 accepte les sorties show importées manuellement.
+- Audit déterministe des configurations selon CIS IOS 15 v4.1.1 et CIS IOS XE 17.x v2.2.2, niveaux 1 et 2. Les deux parcours acceptent des sorties show importées manuellement.
 - Règles permanentes : `AGENTS.md`. Spécification : `MISSION_CODEX_AUDIT_SHOW.md` (racine). Lire uniquement la section utile.
-- HEAD vérifié `9b6be0a820f6847fa78cb1343b198467e4e66247` (ios 17 cis interface). Seul le package local `xe17_runall_local_update/` était non suivi avant intervention.
+- HEAD vérifié `b25806906ad7f917d7827361cf605dc54d21bd66` (ios 17 cis perimetre). Le workspace était propre avant la Phase 6.
 
 ## 2. Carte technique (présence vérifiée ; relire les contrats si touchés)
 - Configuration brute → TTP → `RouterContractV1` + `ConfigurationEvidence`.
@@ -48,18 +48,12 @@
 - SNMP : identité utilisateur = pseudonyme + Engine ID, aucun moteur distant écarté implicitement ; privacy manquant ≠ NONE. Groupe priv ≠ preuve AES. Inventaire incomplet ≠ absence. Contexte SNMP requis distinct du besoin de notifications ; aucun usage métier déduit des compteurs.
 
 ## 5. Phase 6A — UI minimale livrée
-- Audit initial via `/api/analyze`, mode `enriched`, zéro capture ; besoins issus de `operational_evidence.needs`. Mode API `configuration_only` inchangé.
-- `web/index.html` : section « Compléter l'audit », commandes/contrôles associés, imports TXT UTF-8 et complétude déclarée inconnue par défaut, remplacement/retrait. Besoins sans parser affichés sans import ; cibles `show line N` générées par le moteur.
-- `webapp.py` : `/api/catalog.operational_input` expose les commandes ayant un adaptateur dans le registre et les limites existantes. Aucun parser, normaliseur, règle CIS ou contrat routeur modifié ; futurs adaptateurs reconnus sans liste de commandes dans le JavaScript.
-- Captures en mémoire seulement, renvoyées à chaque analyse, effacées au changement de configuration/famille. Affichage du statut de parsing, de la complétude qualifiée et des diagnostics ; aucun affichage de CLI show brute. Exports historiques alimentés par les résultats actualisés ; dernier résultat conservé sur erreur HTTP.
-- Procédure manuelle : lancer `.\.venv\Scripts\python.exe webapp.py`, importer une configuration et analyser ; dans « Compléter l'audit », importer `show line`, déclarer sa complétude et relancer ; importer les détails `show line N` demandés puis relancer et exporter. Vérifier remplacement/retrait et remise à zéro après nouvel import de configuration.
-- Limite : navigateur automatisé indisponible dans la session ; rendu visuel et sélecteur de fichiers natif non vérifiés. Harnais JavaScript avec DOM simulé relié au serveur/worker réel ; validation approfondie par l'équipe.
+- Parcours IOS 15 via `/api/analyze`. Audit initial enrichi à zéro capture, besoins issus de `operational_evidence.needs`, cibles dynamiques et adaptateurs annoncés par `/api/catalog`. Les captures restent en mémoire. Les exports utilisent les résultats actualisés.
+- Parcours `show line` puis `show line N` vérifié via le serveur et le worker réels avec un DOM simulé. Rendu visuel et sélecteur natif à vérifier par l’équipe.
 
 ## 6. Reprise des tests indépendants
-- LAB-A : répertoire `C:\Users\achre\Downloads\LAB-A_PHASE2_SHOW` repéré lors de la recherche ciblée des sources Phase 3 ; contenu non validé ni utilisé dans cette mission. À la reprise des validations, refaire l'audit config seul ; référence historique corrigée : 71 PASS, 0 FAIL, 8 REVIEW, 9 N/A. Anciens exports 59/1/19/9 à ne pas utiliser comme baseline finale.
-- Avec inventaire qualifié sans TTY : 1.1.5 et 1.2.8 → N/A ; 1.2.4 et 1.2.5 restent REVIEW si compatibilité inconnue. Projection si seuls ces deux verdicts changent : 71/0/6/11. Vérifier, ne pas présumer.
-- Ensuite : captures tronquées et contradictoires, TTY présentes (AAA et timeout), limites 600/601 s, inventaire partiel. Campagne A–F au jalon, via comparateur déterministe, non via analyse LLM de 528 lignes.
-- Lancement rapporté : `.\.venv\Scripts\python.exe webapp.py` (exécutable présent, serveur non lancé pendant l'initialisation). API `POST http://127.0.0.1:8000/api/analyze`, champs `configuration`, `os_family`, `input_completeness`, `audit_mode`, `show_outputs` (command/output/declared_completeness) et `security_context` facultatif ; transport et contrat confirmés par lecture ciblée.
+- LAB-A, configuration seule. Référence historique corrigée à 71 PASS, 0 FAIL, 8 REVIEW et 9 N/A. Campagne A–F via le comparateur déterministe.
+- Validation TTY à reprendre avec inventaire partiel ou sans TTY, captures contradictoires, AAA et limites de 600/601 secondes.
 
 ## 7. Phase 4B RSA/SSH
 
@@ -68,7 +62,6 @@
 - `2.1.1.1.3` traite comme contradiction une clé sélectionnée absente de l’inventaire complet alors que SSH est observé actif. Une clé faible individuelle qualifiée reste un FAIL même avec inventaire partiel. Le PASS et l’absence déduite restent soumis à la complétude. Une syntaxe inconnue avant les données empêche d’utiliser une clé en preuve individuelle. R29 sans `Key type` reste qualifié.
 - Les états privés du résolveur pilotent la demande RSA. Ils écartent la redemande d’un inventaire déjà qualifié quand la liaison SSH reste indéterminée. Schémas, seuils CIS et limites de 16 captures, 256 Kio par capture et 1 Mio cumulé sont conservés.
 - Vérifications locales réussies. 55 tests pytest ciblés, 1 ignoré pour ZIP facultatif absent, trois réponses HTTP 200, exports 88/90 et témoins SNMP/TTY. Les oracles ciblés de 12 variantes RSA/SSH, trois étapes LAB-H et deux mutations SNMP correspondent. Les 88 findings et le document normalisé LAB-H en configuration seule correspondent à la référence archivée. Compilation et `git diff --check` réussis.
-- Rejeu indépendant V2 confirmé par `synthese.json` dans l’archive `RESULTATS_PHASE4_GL_V2_20261129_200658_823453`. L’archive indique un workspace avec modifications sur `49ce71b`.
 
 ## 8. Phase 5 CDP, Syslog et AUX
 
@@ -95,21 +88,33 @@
 - Catalogue vérifié contre le PDF local. Profil cumulatif de 84 contrôles, dont 51 automatiques et 33 manuels. Sept prédicats XE et 44 adaptateurs qualifiés raccordés dans `audit/cis_xe17.py` et `audit/rules/xe17.py`. Les arbitrages non établis restent en revue.
 - Sélection du référentiel dans le moteur, la CLI, l’API et l’interface. L’audit XE utilise la configuration seule et exige la provenance scellée pour conclure. Périmètres IOS 15 de 88 et 90 contrôles et flux de captures historiques conservés.
 - Cinq tests existants réussis. Compilation, imports, schéma, syntaxe JavaScript, registre, exports CLI et `git diff --check` vérifiés. Application réelle avec HTTP 200 pour les trois fixtures XE existantes, provenance disponible et compteurs 84/51/33. Version incompatible rejetée en HTTP 422.
-- Prochaine action pour l’équipe. Validation manuelle des verdicts et des téléchargements HTML/CSV sur les configurations cibles. Sources, fichiers et procédure dans [le rapport d’intégration CIS XE 17](IOS_XE_17_CIS_AUDIT_INTEGRATION.md).
+- Sources, fichiers et procédure dans [le rapport d’intégration CIS XE 17](IOS_XE_17_CIS_AUDIT_INTEGRATION.md).
 
 ## 12. Simplification de l’interface
 
 - `web/index.html` propose les deux systèmes, l’import ou la saisie, puis l’analyse. Le profil cumulatif et le mode sont automatiques. La configuration est supposée complète. Seul IOS 15 affiche les preuves complémentaires après l’analyse initiale et demande la complétude des captures.
 - Un changement de système conserve la configuration et son nom, réinitialise résultats, filtres, statistiques, captures et exports, annule les requêtes côté navigateur et recharge immédiatement les métadonnées. Les réponses obsolètes sont ignorées. Le manifeste IOS 15 conserve son identifiant d’archive historique.
 - Compilation, imports, syntaxe JavaScript, cohérence des registres et `git diff --check` vérifiés. Application réelle sur localhost, interface, santé, catalogues et manifestes disponibles en HTTP 200. Périmètres métadonnées IOS 15 de 88/90 et XE de 84 (51 automatiques, 33 manuels).
-- Le contrôle interactif s’est arrêté avant l’ouverture de la page, l’outil n’ayant pas pu identifier l’URL d’Opera. Requêtes, annulation et exports relus statiquement. Aucun audit de configuration lancé pendant cette mission.
-- Reprise manuelle. Lancer `.\.venv\Scripts\python.exe webapp.py`, puis ouvrir `http://127.0.0.1:8000`. Vérifier le basculement en cours d’analyse, les exports et les verdicts sur les fichiers de l’équipe.
 
-## 13. Dernière tâche — Audit local XE 17 sur running-config all
+## 13. Audit local XE 17 sur running-config all
 
 - Source Web/Python qualifiée sans choix supplémentaire. Les enveloppes laissent les numéros intacts. Sans `end`, la capture est partielle. Sans écho, son origine est déclarée et sa complétude au mieux inconnue. Autorisations HTTP AAA séparées du login et schéma RouterContractV1 régénéré.
 - Périmètre XE conservé à 84 contrôles (51 Automated, 33 Manual). La politique locale traite les exceptions métier et les trois contrôles topologiques comme des motifs de revue. Le registre Python facultatif totalise 19 commandes, dont 12 adaptateurs historiques. Le rapprochement conserve le rapport configuré et peut seulement ramener un verdict en revue.
 - 19 modules compilés, imports, quatre règles TTP chargées, modèles et schéma vérifiés. Métadonnées des 84 contrôles comparées au PDF local. Syntaxe JavaScript et `git diff --check` réussis. Interface, santé, catalogues et manifestes réels en HTTP 200, avec les périmètres IOS 15 de 88/90 et XE de 84.
 - Reprise par l’équipe sur les captures d’équipement. Aucune configuration ni capture complémentaire n’a été analysée pendant l’intégration. Procédure, fichiers et variantes non couvertes dans [le rapport d’audit local XE 17](IOS_XE17_RUN_ALL_LOCAL_AUDIT.md).
+
+## 14. Phase 6 — Audit enrichi dynamique XE 17
+
+- Base propre `b25806906ad7f917d7827361cf605dc54d21bd66`. Le premier audit XE renvoie des besoins sans capture. L’actualisation reconstitue les preuves à partir du fichier original et des sorties brutes. Le worker publie les rapports configuré et actualisé. Le périmètre reste 84/51/33.
+- Résolution ciblée SSH, SNMP, lignes, HTTP/HTTPS, Syslog et NTP. RSA, version SSH et utilisateurs SNMPv3 gardent leur classification manuelle. Les contradictions, les incertitudes de source et les dépendances métier ou topologiques restent en revue. Le registre IOS 15 conserve 12 adaptateurs et son périmètre 88/90.
+- Compilation, imports, Pydantic, registres, catalogue et matrice, syntaxe JavaScript et `git diff --check` vérifiés. HTTP 200 pour les endpoints publics et pour les deux modes XE sur le même fichier déjà présent, sans capture complémentaire.
+- Prochaine action. Vérifier sur équipement les verdicts, les demandes et les exports interactifs avec les captures réelles. Procédure, fichiers et limites dans [le rapport Phase 6](IOS_XE17_DYNAMIC_EVIDENCE_UI.md).
+
+## 15. Dernière tâche — Corrections génériques après le lot 01 XE 17
+
+- HEAD `b25806906ad7f917d7827361cf605dc54d21bd66`. Les modifications Phase 6 étaient déjà présentes. Le lot 01 est resté en lecture seule. Son résumé couvre quatre cas et 108 assertions. Deux attentes historiques sur le timeout SSH au-delà de 60 secondes contredisent l’interprétation CIS retenue.
+- Qualification de l’absence dans les prédicats concernés, seuil SSH de 60 secondes, résolution console, clés et relations NTP, Loopback IPv4 et diagnostic Syslog. Constats techniques RSA, SNMP et autres contrôles manuels, couverture HTTP ACL et DHCP, besoins affinés et diagnostics facultatifs.
+- Compilation et imports, modèles Pydantic, égalité du schéma publié, 27 déclarations TTP et quatre JSON normalisés archivés vérifiés. Syntaxe JavaScript et HTTP 200 pour l’interface, la santé, les catalogues et les manifestes. Périmètres IOS 15 de 88/90 et XE de 84/51/33.
+- Reprise par l’équipe sur les lots 01 et 02 et des captures Cisco réelles. Arbitrages ouverts pour les algorithmes NTP modernes et les clés partagées, et qualification des cas opérationnels et variantes CLI. Détails dans [le rapport des corrections](IOS_XE17_ROOT_CAUSE_REMEDIATION.md).
 
 Règle de maintenance : conserver ce fichier court (objectif 80–120 lignes maximum), remplacer les informations obsolètes plutôt qu'ajouter des journaux. Écrire un checkpoint après chaque sous-tâche fonctionnelle, avant une campagne longue et avant de terminer. Réconcilier avec Git et le code ciblé au démarrage. Archiver les rapports détaillés ailleurs et les référencer plutôt que les recopier. Ne pas consigner les secrets ni les sorties CLI brutes. Ne pas démarrer la phase suivante sans demande.
