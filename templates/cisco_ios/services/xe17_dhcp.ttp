@@ -22,6 +22,18 @@
 {{ source_line | DIGIT | to_int }} lease {{ operands | ORPHRASE }}
 </group>
 
+<group name="xe17_dhcp_pool_default_routers_reset*" method="table" functions="set(True, reset)">
+{{ source_line | DIGIT | to_int }} no default-router
+</group>
+
+<group name="xe17_dhcp_pool_dns_servers_reset*" method="table" functions="set(True, reset)">
+{{ source_line | DIGIT | to_int }} no dns-server
+</group>
+
+<group name="xe17_dhcp_pool_lease_reset*" method="table" functions="set(True, reset)">
+{{ source_line | DIGIT | to_int }} no lease
+</group>
+
 <group name="xe17_dhcp_pool_vrf*" method="table">
 {{ source_line | DIGIT | to_int }} vrf {{ vrf }}
 </group>

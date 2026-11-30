@@ -61,7 +61,8 @@ def summary(engine, *, terminal_inventory=False, pipeline=None):
         elif words[:2]==['ntp','source']:families=['ntp_source']
         elif words[:3] in (['ip','radius','source-interface'],['ip','tacacs','source-interface']):
             families=['aaa_source_interface']
-        elif 'source-interface' in words and ('tacacs' in words or 'radius' in words):
+        elif 'source-interface' in words and ('tacacs' in words or 'radius' in words) and (
+                engine.os_family != 'iosxe' or words[:2] != ['logging', 'source-interface']):
             families=['aaa_source_interface']
         elif words[:2]==['tacacs-server','key']:
             families=['tacacs_global_key']
@@ -129,7 +130,8 @@ def summary(engine, *, terminal_inventory=False, pipeline=None):
             elif words[:2] == ['ip','ssh'] and len(words) >= 5 and words[3] == 'algorithm':
                 if words[2] in ('server','client') and words[4] in ('encryption','mac','kex','hostkey','publickey'):
                     families = ['xe17_ssh_' + words[2] + '_' + words[4]]
-            elif words[:3] == ['parameter-map','type','webauth'] or words[:3] == ['ip','admission','auth-proxy-banner']:
+            elif words[:3] in (['parameter-map', 'type', 'webauth'], ['ip', 'admission', 'auth-proxy-banner'],
+                               ['ip', 'auth-proxy', 'auth-proxy-banner']) or words[:4] == ['ip', 'admission', 'proxy', 'http']:
                 families = ['xe17_webauth']
             elif words[:2] == ['logging','enable'] and node.parent is not None:
                 families = ['xe17_archive_logging']
@@ -147,6 +149,8 @@ def summary(engine, *, terminal_inventory=False, pipeline=None):
                 families.append('xe17_hostname')
             elif words[:1] == ['interface'] and node.parent is None:
                 families.append('xe17_interface_inventory')
+            elif words[:2] in (['vrf', 'definition'], ['ip', 'vrf']) and node.parent is None:
+                families.append('xe17_vrf_inventory')
             elif words[:1] == ['banner'] and header[:3] == ['parameter-map','type','webauth']:
                 families.append('xe17_webauth')
             elif action and (words[:1] == ['archive'] or words[:2] == ['log','config'] and header[:1] == ['archive']):
@@ -164,6 +168,12 @@ def summary(engine, *, terminal_inventory=False, pipeline=None):
             if (len(header) >= 2 and header[0] == 'interface' and header[1].startswith('loopback')
                     and words[:2] in (['ip', 'address'], ['ip', 'unnumbered'], ['ipv6', 'address'], ['ipv6', 'enable'])):
                 families.append('xe17_loopback_addressing')
+            if header[:1] == ['interface'] and (words[:2] in (
+                    ['ip', 'address'], ['ip', 'unnumbered'], ['ipv6', 'address'], ['ipv6', 'enable'], ['vrf', 'forwarding']
+            ) or words[:3] == ['ip', 'vrf', 'forwarding']):
+                families.extend(('xe17_source_addressing', 'xe17_source_addressing_subject:' + ''.join(header[1:])))
+                if words[:1] == ['ipv6']:
+                    families.append('xe17_ipv6_management_addressing')
             families=list(dict.fromkeys(families))
         if not families:continue
         record=engine.records.get(line);validation=engine.validation.get(line,{})
@@ -171,7 +181,8 @@ def summary(engine, *, terminal_inventory=False, pipeline=None):
             pipeline['relevant_commands'] += 1
             if not record:
                 pipeline['unrecognized_commands'] += 1
-            elif not validation.get('valid') or line in engine.ambiguous:
+            elif not validation.get('valid') or line in engine.ambiguous or any(
+                    state != 'validated' for state in validation.get('fields', {}).values()):
                 pipeline['recognized_not_validated'] += 1
             elif not (engine.is_complete(line) or line in engine.completed_history or line in engine.structural):
                 pipeline['validated_not_projected'] += 1
@@ -191,7 +202,7 @@ def summary(engine, *, terminal_inventory=False, pipeline=None):
                 if known and f == 'xe17_interface_inventory':
                     known = node.parent is None and (record['rule']=='if_header' or record['rule'].startswith('lifecycle_'))
         if engine.os_family == 'iosxe' and any(f.startswith(('aaa_accounting_', 'line_', 'ntp_', 'enable_secret',
-                                                            'banner_', 'logging_destinations')) for f in families):
+                                                            'banner_', 'logging_destinations', 'logging_source')) for f in families):
             known = bool(known and (engine.is_complete(line) or line in engine.completed_history or line in engine.structural))
         if families[0] == 'logging_enabled' and words[1] == 'enable':
             known = False  # The IOS meaning of this spelling is unqualified.
@@ -248,7 +259,8 @@ def summary(engine, *, terminal_inventory=False, pipeline=None):
                     'services_logging_buffered_severity', 'services_logging_buffered_discriminator', 'services_logging_buffered_bare'))
                 if not (partial_buffer_update and prior is not None and not prior[1]):
                     effective[(family, None)] = (line, observed)
-            if family.startswith('line_') and family.endswith(('_auth', '_transport', '_timeout', '_exec')):
+            if family.startswith('line_') and (family.endswith(('_auth', '_transport', '_timeout', '_exec'))
+                    or engine.os_family == 'iosxe' and family.endswith('_acl')):
                 if line == node.root:
                     if not known:
                         line_header_gaps.add(family)

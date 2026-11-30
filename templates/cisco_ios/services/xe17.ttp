@@ -177,3 +177,26 @@
 <group name="xe17_http_acl_ipv6_no*" method="table">
 {{ source_line | DIGIT | to_int }} no ip http access-class ipv6 {{ acl }}
 </group>
+<group name="xe17_vty_acl_ipv4*" method="table">
+{{ source_line | DIGIT | to_int }} access-class {{ acl }} in {{ scope }} {{ vrf }}
+</group>
+
+<group name="xe17_vty_acl_ipv4_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no access-class {{ acl }} in {{ scope }} {{ vrf }}
+</group>
+
+<group name="xe17_vty_acl_ipv6*" method="table">
+{{ source_line | DIGIT | to_int }} ipv6 access-class {{ acl }} in {{ scope }} {{ vrf }}
+</group>
+
+<group name="xe17_vty_acl_ipv6_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no ipv6 access-class {{ acl }} in {{ scope }} {{ vrf }}
+</group>
+
+<group name="xe17_logging_source_remove_vrf*" method="table">
+{{ source_line | DIGIT | to_int }} no logging source-interface {{ interface }} vrf {{ vrf }}
+</group>
+
+<group name="xe17_logging_source_remove_named*" method="table">
+{{ source_line | DIGIT | to_int }} no logging source-interface {{ interface }}
+</group>

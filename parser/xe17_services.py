@@ -30,9 +30,10 @@ def validate_operands(rule, values):
     for field in ('name', 'vrf', 'acl'):
         if field in values and not IDENTIFIER.fullmatch(values[field]):
             raise ValueError('Invalid XE identifier')
-    if rule.startswith('xe17_http_acl_legacy'):
+    if rule.startswith('xe17_http_acl_') and '_ipv6' not in rule:
         acl = values['acl']
-        if not acl.isascii() or not acl.isdigit() or not 0 <= int(acl) <= 99:
+        numeric = acl.isascii() and acl.isdigit()
+        if (numeric and not 0 <= int(acl) <= 99) or (not numeric and '_legacy' in rule):
             raise ValueError('Expected a numeric standard IPv4 ACL')
     elif rule == 'xe17_dhcp_pool_network':
         network_value(values)

@@ -6,7 +6,8 @@ import re
 from audit.catalog.xe17_loader import BENCHMARK_ID, XE17_ENRICHED_SCOPE_ID
 from audit.configuration_facts import ConfigurationEvidence
 from audit.models import AuditReport, AuditStatus as Status
-from audit.rules.xe17 import HTTP, HTTPS, LOG, SSH, Facts, http_auth, timeout_compliance
+from audit.rules.xe17 import HTTP, HTTPS, LOG, SSH, Facts, http_auth, http_state, timeout_compliance
+from audit.rules.xe17_configured import vty_bindings
 from normalizer.common.line_intervals import identity
 from schemas.operational_evidence_v1 import CommandTarget
 from show_parsers.snmp import pseudonym
@@ -15,13 +16,16 @@ from show_parsers.xe17_needs import evidence_needs
 SEVERITIES = ('emergencies', 'alerts', 'critical', 'errors', 'warnings', 'notifications', 'informational', 'debugging')
 COMMUNITIES = 'show snmp community'
 GROUPS = 'show snmp group'
+HOSTS = 'show snmp host'
+WEBAUTH = 'show ip admission status banners'
 SSH_SHOW = 'show ip ssh'
 RSA_SHOW = 'show crypto key mypubkey rsa'
 HTTP_SHOW = 'show ip http server status'
 HTTPS_SHOW = 'show ip http server secure status'
 HTTP_IDS = ('1.1.5', '1.2.9', '1.2.10')
 TIMERS = {'1.2.6': ('AUX', 'aux'), '1.2.7': ('CTY', 'con'), '1.2.8': ('VTY', 'vty')}
-FIELD_WITNESSES = frozenset({SSH_SHOW, RSA_SHOW, COMMUNITIES, GROUPS, 'show snmp user', 'show logging', 'show line'})
+FIELD_WITNESSES = frozenset({SSH_SHOW, RSA_SHOW, COMMUNITIES, GROUPS, HOSTS, WEBAUTH,
+                             'show snmp user', 'show logging', 'show line'})
 
 
 def _version(value):
@@ -86,7 +90,7 @@ class XE17Resolution:
         item = self.captures.get(CommandTarget(command=command, arguments=arguments))
         return item if self.version is not None and item and _usable(item, witness=witness) else None
 
-    def need(self, cid, command, *fields, arguments=()):
+    def need(self, cid, command, *fields, arguments=(), inventory=False, hardware=False):
         if cid not in self.findings or self.findings[cid].status != Status.NEEDS_REVIEW or cid in self.blockers:
             return
         target = CommandTarget(command=command, arguments=arguments)
@@ -95,20 +99,31 @@ class XE17Resolution:
             self.blockers[cid] = 'SOURCE_CONFLICT'
             self.gaps.pop(cid, None)
             return
-        # A positively parsed output won't yield a different field by resubmission.
+        if previous and previous.result.status == 'UNSUPPORTED' and not previous.diagnostics:
+            if not self.gaps.get(cid):
+                self.blockers[cid] = 'UNSUPPORTED_FORMAT'
+            return
+        condition = 'hardware_inventory_required' if hardware else None
         if previous and _usable(previous, witness=command in FIELD_WITNESSES):
             missing = tuple(field for field in fields if previous.result.value(field) is None)
-            if self.platform == 'missing' and len(missing) < len(fields):
-                self.gaps[cid].append((CommandTarget(command='show version'), ('os_family', 'version', 'hostname')))
-            if previous.qualified_completeness != 'partial' or not missing:
+            if self.platform == 'missing' and not missing:
+                self.gaps[cid].append((CommandTarget(command='show version'), ('os_family', 'version', 'hostname'), None))
+            if inventory and previous.qualified_completeness != 'complete':
+                condition = ('qualify_existing_inventory' if previous.result.exhaustive and not missing
+                             else 'complete_inventory_required')
+            elif not missing:
                 return
-            fields = missing
-        self.gaps[cid].append((target, fields))
+            else:
+                fields = missing
+        elif inventory and not hardware:
+            condition = 'complete_inventory_required'
+        self.gaps[cid].append((target, fields, condition))
 
     def update(self, cid, text, captures, *, status=None, conflict=False):
         finding = self.findings.get(cid)
         if not finding or not self.version:
             return
+        patch = self.patches.get(cid, {})
         if conflict:
             self.blockers[cid] = 'SOURCE_CONFLICT'
             self.gaps.pop(cid, None)
@@ -116,17 +131,19 @@ class XE17Resolution:
             return
         elif finding.status != Status.NEEDS_REVIEW:
             return
-        earlier = self.patches.get(cid, {}).get('operational_sources', ())
+        earlier = patch.get('operational_sources', ())
         changes = {'operational_sources': tuple(dict.fromkeys(
             (self.version.capture_id, *earlier, *(capture.capture_id for capture in captures))))}
         if conflict:
-            changes.update(status=Status.NEEDS_REVIEW,
-                           reason='Unresolved conflict between qualified sources. ' + text + ' ' + finding.reason)
+            changes.update(status=Status.NEEDS_REVIEW, review_reason='SOURCE_CONFLICT',
+                           applicability='APPLICABLE' if finding.applicability == 'APPLICABLE' else 'APPLICABILITY_UNKNOWN',
+                           reason=patch['reason'] if patch.get('review_reason') == 'SOURCE_CONFLICT' else
+                           'Unresolved conflict between qualified sources. ' + text + ' ' + finding.reason)
         elif finding.execution_status == 'MANUAL':
             changes['technical_observation'] = text
         elif status is not None:
             changes.update(status=status, applicability='APPLICABLE' if status != Status.NOT_APPLICABLE else 'NOT_APPLICABLE',
-                           reason=text)
+                           reason=text, review_reason=None)
         else:
             changes['technical_observation'] = text
         self.patches[cid] = changes
@@ -212,7 +229,7 @@ class XE17Resolution:
                 continue
             capture = self.capture(COMMUNITIES, witness=True)
             if not capture:
-                self.need(cid, COMMUNITIES, 'communities')
+                self.need(cid, COMMUNITIES, 'communities', inventory=True)
                 continue
             rows = capture.result.value('communities') or ()
             exists = any(row.category == category and row.state == 'active' for row in rows)
@@ -225,18 +242,21 @@ class XE17Resolution:
                             (capture,), conflict=True)
             elif exists:
                 self.update(cid, 'An active forbidden SNMP community category was observed.', (capture,), status=Status.FAIL)
-            elif complete and (rows or capture.result.status == 'EMPTY_CONFIRMED'):
+            elif complete and (rows and all(row.state != 'unknown' for row in rows) or capture.result.status == 'EMPTY_CONFIRMED'):
                 self.update(cid, 'The qualified complete observation contains no active community of this category.',
                             (capture,), status=Status.PASS)
+            else:
+                self.need(cid, COMMUNITIES, 'communities', inventory=True)
 
         cid = '1.5.9'
         configured_groups = self.facts.value(('system', 'snmp', 'groups')) or ()
         groups = self.capture(GROUPS, witness=True)
         rows = groups.result.value('groups') or () if groups else ()
-        v3 = [row for row in rows if row.security_model == 'v3' and row.state == 'active']
+        v3_rows = [row for row in rows if row.security_model == 'v3']
+        v3 = [row for row in v3_rows if row.state == 'active']
         if self.facts.no_gap('snmp_groups'):
             if not groups:
-                self.need(cid, GROUPS, 'groups')
+                self.need(cid, GROUPS, 'groups', inventory=True)
             else:
                 # Different model/context rows can share a group label. Compare
                 # only active v3 rows with a unique, matching configured context.
@@ -251,15 +271,43 @@ class XE17Resolution:
                        and row.security_level not in levels for row in v3):
                     self.update(cid, 'The same SNMPv3 group and context have different security levels.',
                                 (groups,), conflict=True)
+                elif (groups.qualified_completeness == 'complete' and rows
+                      and all(row.security_model in ('v1', 'v2c') for row in rows) and known):
+                    self.update(cid, 'Configured SNMPv3 groups are missing from a qualified complete group inventory.',
+                                (groups,), conflict=True)
                 elif any(row.security_level in ('auth', 'noauth') for row in v3):
                     self.update(cid, 'An active SNMPv3 group without privacy was observed.', (groups,), status=Status.FAIL)
-                elif (groups.qualified_completeness == 'complete' and v3
-                      and all(row.security_level == 'priv' for row in v3)):
-                    self.update(cid, 'All active SNMPv3 groups in the qualified complete observation use privacy.',
+                elif (groups.qualified_completeness == 'complete' and v3_rows
+                      and all(row.security_model != 'unknown' and row.state != 'unknown' for row in rows)
+                      and all(row.security_level == 'priv' for row in v3_rows)):
+                    self.update(cid, 'All SNMPv3 groups in the qualified complete observation use privacy.',
                                 (groups,), status=Status.PASS)
-                elif any(row.state == 'active' and row.security_model in ('v1', 'v2c') for row in rows):
-                    self.update(cid, 'An active SNMPv1 or SNMPv2c group was observed. The privacy control applies to SNMPv3 groups.',
-                                (groups,))
+                elif (groups.qualified_completeness == 'complete' and rows
+                      and all(row.security_model in ('v1', 'v2c') and row.state != 'unknown' for row in rows)
+                      and not any(row.get('version') == 'v3' for row in configured_groups)):
+                    self.update(cid, 'The qualified complete group inventory contains no SNMPv3 group.',
+                                (groups,), status=Status.NOT_APPLICABLE)
+                else:
+                    self.need(cid, GROUPS, 'groups', inventory=True)
+
+        agent = self.capture('show snmp')
+        enabled = agent.result.value('snmp_agent_enabled') if agent else None
+        hosts = self.capture(HOSTS, witness=True)
+        recipients = hosts.result.value('hosts') if hosts else None
+        configured_hosts = self.facts.value(('system', 'snmp', 'hosts')) or ()
+        if self.facts.no_gap('snmp_hosts', 'snmp_activity'):
+            if recipients:
+                self.update('1.5.7', f'{len(recipients)} notification destination(s) were observed. '
+                            'Authorized destinations, notification need and effective delivery require review.', (hosts,))
+                if hosts.qualified_completeness != 'complete':
+                    self.need('1.5.7', HOSTS, 'hosts', inventory=True)
+            elif enabled is True or configured_hosts:
+                self.need('1.5.7', HOSTS, 'hosts', inventory=True)
+        if self.facts.no_gap('snmp_notifications', 'snmp_activity') and agent:
+            traps = self.facts.value(('system', 'snmp', 'trap_config', 'notification_types')) or ()
+            self.update('1.5.8', f'SNMP agent is reported {"enabled" if enabled else "disabled"}. '
+                        f'{len(traps)} explicitly enabled notification type(s) are represented. The agent display does not establish enabled types or their business scope.',
+                        (agent,))
 
         users = self.capture('show snmp user', witness=True)
         if users:
@@ -290,91 +338,114 @@ class XE17Resolution:
                 self.update(cid, f'{label} is reported {"enabled" if state else "disabled"}. Its business need is undetermined.',
                             (capture,))
 
+    def _line_value(self, spans, row, namespace, relative, field, suffix):
+        values = set()
+        for span, entry in spans:
+            number = row.absolute_id if span.kind == 'absolute' else relative if span.kind == namespace else None
+            if number is not None and span.first <= number <= span.last and entry.get(field) is not None:
+                if self.facts.observed(f'line_{span.kind}_{suffix}_subject:{entry["name"]}'):
+                    values.add(entry[field])
+        return values
+
     def line_timers(self):
         summary = self.capture('show line', witness=True)
         inventory = summary.result.value('tty_inventory') if summary else None
-        try:
-            spans = [(identity(line['name']), line) for line in
-                     self.facts.value(('system', 'management', 'lines')) or ()]
-        except ValueError:
-            return
-        if (summary and inventory and summary.qualified_completeness == 'complete'
-                and all(row.line_type != 'AUX' for row in inventory)
-                and all(span.kind != 'aux' for span, _ in spans)
-                and not any(not value for family, value in self.facts.coverage.items() if family.startswith('line_aux'))):
-            self.update('1.2.3', 'The qualified complete line inventory contains no AUX line.',
-                        (summary,), status=Status.NOT_APPLICABLE)
-        for cid, (line_type, namespace) in TIMERS.items():
-            family = f'line_{namespace}_timeout'
-            if any(state is False and (key.startswith(family) or key.startswith('line_absolute_timeout'))
-                   for key, state in self.facts.coverage.items()):
+        spans = [(identity(line['name']), line) for line in self.facts.value(('system', 'management', 'lines')) or ()]
+        complete = bool(inventory and summary.qualified_completeness == 'complete')
+        if complete and '1.2.5' in self.findings:
+            decision = vty_bindings(self.facts, inventory=inventory)
+            original = self.findings['1.2.5'].status
+            if decision.reason_code == 'SOURCE_CONFLICT' or (original == Status.PASS and decision.status == 'FAIL'):
+                self.update('1.2.5', decision.reason, (summary,), conflict=True)
+            elif decision.status in ('PASS', 'FAIL'):
+                self.update('1.2.5', decision.reason, (summary,), status=Status(decision.status))
+        elif self.facts.complete and self.facts.no_gap('line_absolute_acl_effective') and any(
+                span.kind == 'absolute' and row.get('access_classes') for span, row in spans):
+            self.need('1.2.5', 'show line', 'tty_inventory', inventory=True)
+        properties = {'1.2.3': ('AUX', 'aux', 'exec_disabled', 'exec')}
+        properties.update({cid: (kind, ns, 'idle_timeout_seconds', 'timeout') for cid, (kind, ns) in TIMERS.items()})
+        details = {c.target.arguments[0]: c for c in self.supplied if c.target.command == 'show line'
+                   and c.target.arguments and _usable(c, witness=True) and self.version}
+        by_ordinal = {row.absolute_id: row for row in inventory or ()}
+        for cid, (line_type, namespace, field, suffix) in properties.items():
+            if cid not in self.findings:
+                continue
+            if not self.facts.no_gap(f'line_{namespace}_{suffix}', f'line_{namespace}_{suffix}_effective',
+                                     f'line_absolute_{suffix}_effective'):
                 continue
             if not inventory:
-                self.need(cid, 'show line', 'tty_inventory')
+                self.need(cid, 'show line', 'tty_inventory', inventory=True, hardware=namespace == 'aux')
                 continue
-            rows = [row for row in inventory if row.line_type == line_type
-                    and (namespace != 'con' or row.relative_id in (None, 0))]
-            if namespace == 'con' and len(rows) != 1:
+            all_rows = [row for row in inventory if row.line_type == line_type]
+            declared = [(span, line) for span, line in spans if span.kind == namespace]
+            disagreements = [detail for ordinal, detail in details.items()
+                             if ((row := by_ordinal.get(int(ordinal)))
+                                 and detail.result.value('line_type') not in (None, row.line_type)
+                                 and line_type in (row.line_type, detail.result.value('line_type'))
+                                 or row is None and complete and detail.result.value('line_type') == line_type)]
+            if disagreements:
+                self.update(cid, 'A line detail and the terminal inventory disagree on type or presence.',
+                            (summary, *disagreements), conflict=True)
                 continue
-            complete = summary.qualified_completeness == 'complete'
-            relative = {row.relative_id for row in rows if row.relative_id is not None}
-            # A sole console can be mapped to relative console 0 by type only
-            # when a fully qualified inventory rules out another console.
-            singleton_console = namespace == 'con' and complete and sum(
-                row.line_type == 'CTY' for row in inventory) == 1
-            if singleton_console:
-                relative.add(0)
-            absolute = {row.absolute_id for row in rows}
-            # Every relevant configured segment must map without guessing.
-            unbound = False
-            for span, line in spans:
-                if (span.kind == namespace and (namespace == 'aux' or line.get('idle_timeout_seconds') is not None)
-                        and sum(span.first <= n <= span.last for n in relative) != span.last - span.first + 1):
-                    unbound = True
-                if span.kind == 'absolute' and line.get('idle_timeout_seconds') is not None and any(
-                        span.first <= row.absolute_id <= span.last for row in rows):
-                    if sum(span.first <= n <= span.last for n in absolute) != span.last - span.first + 1:
-                        unbound = True
-            if not rows and complete and namespace == 'aux' and not unbound:
-                self.update(cid, 'The qualified complete line inventory contains no AUX line.', (summary,),
-                            status=Status.NOT_APPLICABLE)
-            timeouts = []
-            sources = [summary]
-            invalid = False
-            for row in rows:
-                detail = self.capture('show line', (str(row.absolute_id),))
-                seconds = detail.result.value('idle_exec_seconds') if detail else None
-                if detail and (detail.result.value('line_identity') != row.absolute_id
-                               or detail.result.value('line_type') not in (None, row.line_type)):
-                    self.update(cid, 'The line detail and inventory refer to different identities or line types.',
-                                (summary, detail), conflict=True)
-                    invalid = True
+            if namespace == 'aux' and not all_rows:
+                if complete:
+                    if declared:
+                        self.update(cid, 'Configured AUX lines conflict with a complete inventory containing no AUX.',
+                                    (summary,), conflict=True)
+                    else:
+                        self.update(cid, 'The qualified complete terminal inventory contains no AUX line.',
+                                    (summary,), status=Status.NOT_APPLICABLE)
+                else:
+                    self.need(cid, 'show line', 'tty_inventory', inventory=True, hardware=True)
+                continue
+            singleton = (namespace in ('con', 'aux') and complete and len(all_rows) == 1
+                         and all_rows[0].relative_id is None and all(span.first == span.last == 0 for span, _ in declared))
+            rows = [(row, 0 if singleton else row.relative_id) for row in all_rows
+                    if namespace == 'vty' or row.relative_id == 0 or singleton]
+            if not rows:
+                self.need(cid, 'show line', 'tty_inventory', inventory=True, hardware=namespace == 'aux')
+                continue
+            relatives = {relative for _, relative in rows if relative is not None}
+            if (namespace == 'vty' and complete and self.findings[cid].status == Status.PASS
+                    and any(relative is not None and not any(span.first <= relative <= span.last for span, _ in declared)
+                            for _, relative in rows)):
+                self.update(cid, 'The qualified inventory includes VTY lines outside the configured interval coverage.',
+                            (summary,), conflict=True)
+                continue
+            unbound = any(line.get(field) is not None and
+                          sum(span.first <= n <= span.last for n in relatives) != span.last - span.first + 1
+                          for span, line in declared)
+            values, sources = [], [summary]
+            for row, relative in rows:
+                configured = self._line_value(spans, row, namespace, relative, field, suffix)
+                detail = details.get(str(row.absolute_id))
+                observed = detail.result.value('idle_exec_seconds') if detail and suffix == 'timeout' else None
+                if len(configured) > 1 or observed is not None and configured and observed not in configured:
+                    self.update(cid, 'The same terminal line has conflicting configured or observed settings.',
+                                (summary, detail) if observed is not None else (summary,), conflict=True)
                     continue
-                matches = [line for span, line in spans if
-                           span.kind == 'absolute' and span.first <= row.absolute_id <= span.last or
-                           span.kind == namespace and (
-                               row.relative_id is not None and span.first <= row.relative_id <= span.last
-                               or singleton_console and span.first == span.last == 0)]
-                configured = [line['idle_timeout_seconds'] for line in matches if line.get('idle_timeout_seconds') is not None]
-                if len(set(configured)) > 1 or (seconds is not None and configured and seconds not in configured):
-                    if detail:
-                        self.update(cid, 'Configured and observed timeouts differ for a mapped management line.',
-                                    (summary, detail), conflict=True)
-                    invalid = True
+                if unbound:
                     continue
-                if type(seconds) is int:
-                    timeouts.append(seconds)
+                if observed is not None:
+                    values.append(1 <= observed <= 600)
                     sources.append(detail)
-                elif not unbound:
+                elif configured:
+                    value = next(iter(configured))
+                    values.append(value if suffix == 'exec' else 1 <= value <= 600)
+                elif suffix == 'timeout':
                     self.need(cid, 'show line', 'idle_exec_seconds', arguments=(str(row.absolute_id),))
-            if invalid or unbound:
-                continue
-            if any(not 1 <= value <= 600 for value in timeouts):
-                self.update(cid, 'A qualified line has an idle EXEC timeout outside 1–600 seconds.',
+                elif complete and self.facts.complete:
+                    values.append(False)
+            if unbound:
+                self.need(cid, 'show line', 'tty_inventory', inventory=True, hardware=namespace == 'aux')
+            elif False in values:
+                self.update(cid, 'A mapped applicable line has a qualified setting outside the CIS requirement.',
                             sources, status=Status.FAIL)
-            elif complete and rows and len(timeouts) == len(rows):
-                self.update(cid, 'All relevant lines in the qualified inventory have an idle EXEC timeout of 1–600 seconds.',
+            elif complete and values and len(values) == len(rows):
+                self.update(cid, 'All applicable mapped lines have a qualified setting within the CIS requirement.',
                             sources, status=Status.PASS)
+            elif values and len(values) == len(rows):
+                self.need(cid, 'show line', 'tty_inventory', inventory=True, hardware=namespace == 'aux')
 
     def http(self):
         general, secure = self.capture(HTTP_SHOW), self.capture(HTTPS_SHOW)
@@ -390,7 +461,7 @@ class XE17Resolution:
                 continue
             left = self.scalar_conflict(cid, general, http, HTTP + ('enabled',), 'xe17_http_server')
             right = self.scalar_conflict(cid, https_capture, https, HTTPS + ('enabled',), 'xe17_http_secure_server')
-            if left or right or cid not in HTTP_IDS or not self.facts.no_gap('xe17_http_server', 'xe17_http_secure_server'):
+            if left or right or not self.facts.no_gap('xe17_http_server', 'xe17_http_secure_server'):
                 continue
             if http is https is False:
                 if general_https is False:
@@ -401,10 +472,16 @@ class XE17Resolution:
                                 'Concurrent service state remains undetermined.', state_sources)
                 continue
             if http is not True and https is not True:
+                if cid == '1.3.4' and http_state(self.facts)[0] == 'enabled':
+                    self.webauth(())
+                    continue
                 if http is None:
                     self.need(cid, HTTP_SHOW, 'http_enabled', 'https_enabled')
                 if general and https is None:
                     self.need(cid, HTTPS_SHOW, 'https_enabled')
+                continue
+            if cid == '1.3.4':
+                self.webauth(state_sources)
                 continue
             field, prop, family = {
                 '1.1.5': ('http_auth_method', 'authentication', 'xe17_http_authentication'),
@@ -436,6 +513,21 @@ class XE17Resolution:
                 limit = 2 if cid == '1.2.9' else 600
                 self.update(cid, f'The qualified observed HTTP setting was compared with the CIS maximum of {limit}.',
                             state_sources, status=Status.PASS if observed <= limit else Status.FAIL)
+
+    def webauth(self, state_sources):
+        if not self.facts.no_gap('xe17_webauth'):
+            return
+        cid = '1.3.4'
+        maps = self.facts.value(HTTP + ('webauth_parameter_maps',)) or ()
+        capture = self.capture(WEBAUTH, witness=True)
+        observed = capture.result.value('webauth_maps') if capture else None
+        if observed:
+            present = sum(row.text_present is True for row in observed)
+            self.update(cid, f'The banner preview represents {len(observed)} parameter map(s) and {present} with nonempty content. '
+                        'Effective association, actual display and the legal notice remain subject to review.',
+                        (*state_sources, capture))
+        elif any(row.get('banner_kind') == 'file' or row.get('banner_text_present') is None for row in maps):
+            self.need(cid, WEBAUTH, 'webauth_maps')
 
     def logging(self):
         capture = self.capture('show logging', witness=True)

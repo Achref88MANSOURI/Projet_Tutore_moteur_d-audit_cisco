@@ -4,6 +4,36 @@ from normalizer.common.collections import collection, owned_entries, publish_ent
 from parser.xe17_services import network_value, lease_value
 
 
+def logging_source(state, record):
+    values, line = record['values'], record['source_line']
+    vrf, interface = values.get('vrf'), values.get('interface')
+    logging = state.c.system.logging
+    path = 'system/logging/source_interfaces'
+    entries = owned_entries(state, logging, 'source_interfaces', path)
+    removing = 'remove' in record['rule']
+    entries = [(item, owners) for item, owners in entries
+               if item.vrf != vrf or removing and interface is not None and item.interface.casefold() != interface.casefold()]
+    if not removing:
+        entries.append((schema.SyslogSource(interface=interface, vrf=vrf), {'interface': line, 'vrf': line}))
+    publish_entries(state, logging, 'source_interfaces', path, entries)
+    if not removing:
+        state.assign(logging, 'source_interface', interface, 'system/logging', line)
+        state.assign(logging, 'source_interface_setting', 'configured', 'system/logging', line)
+        if vrf is None:
+            logging.source_vrf = None
+            state.unbind('system/logging/source_vrf')
+        else:
+            state.assign(logging, 'source_vrf', vrf, 'system/logging', line)
+    else:
+        if logging.source_vrf == vrf and (interface is None or logging.source_interface is not None
+                                         and logging.source_interface.casefold() == interface.casefold()):
+            logging.source_interface = logging.source_vrf = None
+            state.unbind('system/logging/source_interface')
+            state.unbind('system/logging/source_vrf')
+            state.assign(logging, 'source_interface_setting', 'removed', 'system/logging', line)
+        state.consumed[line].update(values)
+
+
 def _append_or_remove(state, owner, field, path, item, line, remove, fields):
     entries = owned_entries(state, owner, field, path)
     entries = [(value, owners) for value, owners in entries if value != item]
@@ -86,3 +116,9 @@ def handle_service(state, record):
         state.assign(pool, 'lease_infinite', values['operands'] == 'infinite', path, line)
     elif field == 'vrf':
         state.assign(pool, field, values['vrf'], path, line)
+    elif field.endswith('_reset'):
+        reset = field.removesuffix('_reset')
+        for name in ('lease_seconds', 'lease_infinite') if reset == 'lease' else (reset,):
+            setattr(pool, name, None)
+            state.unbind(path + '/' + name)
+        state.consumed[line].update(values)

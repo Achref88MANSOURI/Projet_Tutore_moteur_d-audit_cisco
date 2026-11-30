@@ -1,6 +1,9 @@
 """XE-only refinements over qualified, normalized configuration."""
-from bisect import bisect_right
+from bisect import bisect_left, bisect_right
 from collections import Counter
+from dataclasses import replace
+from ipaddress import ip_address
+import re
 
 from .xe17 import Decision, PropertyState, review, timeout_compliance, verdict
 from normalizer.common.line_intervals import identity
@@ -61,6 +64,29 @@ def console_timeout(facts):
     if status is None:
         return review('Console timeout is not established.', path, applicable=True)
     return verdict(status, 'Console 0 idle EXEC timeout was compared with the CIS range of 1–600 seconds.', path)
+
+
+def vty_timeout(facts):
+    families = ('line_vty_timeout', 'line_vty_timeout_effective', 'line_absolute_timeout_effective')
+    spans = [(i, identity(row['name']), row) for i, row in enumerate(facts.value(LINES) or ())]
+    if not facts.no_gap(*families) or any(span.kind == 'absolute' and row.get('idle_timeout_seconds') is not None
+                                        for _, span, row in spans):
+        return review('A relevant VTY setting has incomplete coverage or uses an unresolved absolute line.')
+    decisions = []
+    for index, span, row in spans:
+        if span.kind != 'vty':
+            continue
+        path = LINES + (str(index), 'idle_timeout_seconds')
+        value = row.get('idle_timeout_seconds') if facts.observed('line_vty_timeout_subject:' + row['name']) else None
+        compliant = timeout_compliance(value, threshold=600)
+        decisions.append(verdict(compliant, 'Configured VTY idle EXEC timeout was compared with 1–600 seconds.', path)
+                         if compliant is not None else review('The effective VTY idle timeout is unknown.', path, applicable=True))
+    return _source_result(decisions) if decisions else review('VTY applicability is not established.')
+
+
+def aux_applicability(_facts):
+    return review('The availability and identity of auxiliary line 0 require a qualified terminal inventory.',
+                  code='HARDWARE_APPLICABILITY_UNKNOWN')
 
 
 def loopbacks(facts):
@@ -170,4 +196,195 @@ def ntp_relationship(facts, *, association='server'):
                    'Remote synchronization and authentication are unverified.', *paths)
 
 
-REFINEMENTS = {'1.2.7': console_timeout, '2.3.1.2': ntp_keys, '2.3.1.3': ntp_relationship, '2.4.1': loopbacks}
+def vty_bindings(facts, *, controls_policy=False, inventory=None):
+    paths = []
+    spans = [(i, identity(row['name']), row) for i, row in enumerate(facts.value(LINES) or ())]
+    named = [(i, span, row) for i, span, row in spans if span.kind == 'vty']
+    absolute = [(i, span, row) for i, span, row in spans if span.kind == 'absolute' and row.get('access_classes')]
+    if not facts.complete or not facts.no_gap('line_vty_acl', 'line_vty_acl_effective',
+                                                            'line_absolute_acl_effective', 'acl_definitions'):
+        return review('The configured VTY inventory or relevant ACL command coverage is incomplete.', code='EVIDENCE_INSUFFICIENT')
+    if inventory is None and absolute:
+        return review('An absolute line has an ACL setting whose VTY identity is not established.', code='EVIDENCE_INSUFFICIENT')
+    if inventory is None:
+        if not named:
+            return review('The configured VTY inventory is unavailable.', code='EVIDENCE_INSUFFICIENT')
+        rows = [[(i, row)] for i, _, row in named]
+    else:
+        observed = [row for row in inventory if row.line_type == 'VTY']
+        relatives = sorted({row.relative_id for row in observed if row.relative_id is not None})
+        if not observed or (named and len(relatives) != len(observed)):
+            return review('The inventory does not establish the relative identities of the applicable VTY lines.')
+        if any(bisect_right(relatives, span.last) - bisect_left(relatives, span.first) != span.last - span.first + 1
+               for _, span, _ in named):
+            return review('The complete inventory and the configured VTY interval identities differ.', code='SOURCE_CONFLICT')
+        ranges = [sorted(items, key=lambda item: item[1].first) for items in (named, absolute)]
+        starts = [[span.first for _, span, _ in items] for items in ranges]
+        rows = []
+        for item in observed:
+            members = []
+            for number, candidates, offsets in zip((item.relative_id, item.absolute_id), ranges, starts):
+                position = bisect_right(offsets, number) - 1 if number is not None else -1
+                if position >= 0:
+                    i, span, row = candidates[position]
+                    if number <= span.last:
+                        members.append((i, row))
+            rows.append(members)
+    acls = {}
+    for i, acl in enumerate(facts.value(('security', 'acls')) or ()):
+        acls.setdefault((acl['family'], acl['name']), []).append(i)
+    vrfs = {row['name'] for row in facts.value(('network_instances',)) or () if row['kind'] == 'L3VRF'}
+    ipv6 = any((row.get('ipv6') or {}).get('addresses') for row in facts.value(('interfaces',)) or ())
+    missing = dangling = ambiguous = 0
+    for members in rows:
+        bindings = {}
+        for i, row in members:
+            path = LINES + (str(i),)
+            paths.append(path + ('name',))
+            for n, acl in enumerate(row.get('access_classes') or ()):
+                if acl['direction'] != 'in':
+                    continue
+                key = acl['family'], acl.get('vrf')
+                if key in bindings and bindings[key][1] != acl:
+                    return review('The absolute and relative forms of one VTY line contain conflicting inbound settings.',
+                                  *paths, applicable=True, code='SOURCE_CONFLICT')
+                bindings[key] = (path + ('access_classes', str(n)), acl)
+        incoming = [(path, acl) for path, acl in bindings.values() if acl['setting'] == 'configured']
+        if not incoming:
+            missing += 1
+        elif not any(a['family'] == 'ipv4' for _, a in incoming) or (
+                ipv6 and not any(a['family'] == 'ipv6' for _, a in incoming)):
+            ambiguous += 1
+        for binding, acl in incoming:
+            paths.append(binding + ('name',))
+            matches = acls.get((acl['family'], acl['name']), ())
+            if len(matches) != 1:
+                dangling += int(not matches)
+                ambiguous += int(bool(matches))
+            else:
+                paths.append(('security', 'acls', str(matches[0]), 'name'))
+            vrf = acl.get('vrf')
+            if vrf is not None and (vrf not in vrfs or not facts.observed('xe17_vrf_inventory') or
+                                   any(a['family'] == acl['family'] and a.get('vrf_also') for _, a in incoming)):
+                ambiguous += 1
+    if controls_policy:
+        return review(f'Local VTY inspection found {missing} interval(s) without an inbound binding and {dangling} unresolved ACL reference(s). '
+                      'Approved administration sources and effective filtering require manual review.', *paths, applicable=True,
+                      code='CONTEXT_REQUIRED')
+    if missing or dangling:
+        return verdict(False, 'At least one configured VTY interval has no inbound access-class or references an undefined ACL.', *paths)
+    if ambiguous or not facts.no_gap('xe17_ipv6_management_addressing'):
+        return review('The relevant address family, VRF scope or ACL reference is ambiguous.', *paths, applicable=True)
+    return verdict(True, 'Every configured VTY interval has a qualified inbound access-class resolving to the corresponding ACL. '
+                   'Authorized sources and filtering policy are assessed separately.', *paths)
+
+
+def _source_interface(facts, name, path, vrf, families):
+    identity = ''.join(name.split()).casefold()
+    interfaces = facts.value(('interfaces',)) or ()
+    matches = [(i, row) for i, row in enumerate(interfaces)
+               if ''.join(row['name'].split()).casefold() == identity]
+    if not matches:
+        token = re.fullmatch(r'([a-z-]+)([0-9].*)', identity)
+        if token and any(candidate[1].startswith(token[1]) and candidate[2] == token[2]
+                         for row in interfaces
+                         if (candidate := re.fullmatch(r'([a-z-]+)([0-9].*)', ''.join(row['name'].split()).casefold()))):
+            return review('The source may use a native interface abbreviation whose identity is not qualified.', path, applicable=True)
+        return verdict(False, 'The configured source does not resolve in the qualified complete interface inventory.', path)
+    if len(matches) != 1:
+        return review('The source interface identity is ambiguous.', path, applicable=True)
+    i, row = matches[0]
+    parent = ('interfaces', str(i))
+    witnesses = (path, parent + ('name',), parent + ('kind',))
+    if not facts.no_gap('xe17_source_addressing_subject:' + identity):
+        return review('The selected interface has incomplete address or VRF command coverage.', *witnesses, applicable=True)
+    if row.get('vrf') != vrf:
+        if row.get('vrf') and vrf:
+            return verdict(False, 'The source interface and the destination specify different VRFs.', *witnesses)
+        return review('The source interface and service VRF association cannot be qualified.', *witnesses, applicable=True)
+    if row['kind'] in ('unknown', 'other'):
+        return review('The source interface type is not qualified.', *witnesses, applicable=True)
+    if row['kind'] != 'loopback':
+        if vrf:
+            return review('A reachable VRF-specific non-loopback source may reflect a local design exception.', *witnesses,
+                          applicable=True, code='CONTEXT_REQUIRED')
+        return verdict(False, 'The configured source is not a Loopback interface.', *witnesses)
+    available = {}
+    for family in ('ipv4', 'ipv6'):
+        for n, address in enumerate((row.get(family) or {}).get('addresses') or ()):
+            value = ip_address(address['address'])
+            if not (value.is_unspecified or value.is_multicast or value.is_loopback or value.is_link_local):
+                available.setdefault(value.version, parent + (family, 'addresses', str(n), 'address'))
+    if available and families <= available.keys():
+        return verdict(True, 'The source resolves to an addressed Loopback in the represented routing scope.', *witnesses, *available.values())
+    if (row.get('ipv4') or {}).get('assignment_method') in ('dhcp', 'unnumbered', 'other') or len(families) == 2:
+        return review('An indirect source address or a destination family is unresolved.', *witnesses, applicable=True)
+    return verdict(False, 'The Loopback has no qualified usable address for the required family.', *witnesses)
+
+
+def _destination_family(value):
+    try:
+        return {ip_address(value).version}
+    except ValueError:
+        return {4, 6}
+
+
+def _source_result(decisions):
+    for status in ('FAIL', 'NEEDS_REVIEW', 'PASS'):
+        selected = [decision for decision in decisions if decision.status == status]
+        if selected:
+            paths = tuple(dict.fromkeys(path for decision in selected for path in decision.paths))
+            return replace(selected[0], paths=paths)
+
+
+def syslog_source(facts):
+    base = ('system', 'logging')
+    if not facts.complete or not facts.no_gap('logging_source', 'logging_destinations', 'xe17_interface_inventory'):
+        return review('Syslog source, destination or interface coverage is incomplete.')
+    sources = {row.get('vrf'): (row['interface'], base + ('source_interfaces', str(i), 'interface'))
+               for i, row in enumerate(facts.value(base + ('source_interfaces',)) or ())}
+    if not sources and facts.property_state(None, 'logging_source') == PropertyState.ABSENT:
+        return verdict(False, 'No explicit Syslog source interface is present in the qualified configuration.', base + ('source_interface_setting',))
+    targets = {}
+    for row in facts.value(base + ('destinations',)) or ():
+        targets.setdefault(row.get('vrf'), set()).update(_destination_family(row['address']))
+    decisions = []
+    for vrf in sorted(targets.keys() | sources.keys(), key=lambda scope: (scope is not None, scope or '')):
+        if vrf not in sources:
+            decisions.append(review('A Syslog destination VRF lacks its own source binding; fallback is not qualified.', applicable=True))
+        else:
+            name, path = sources[vrf]
+            decisions.append(_source_interface(facts, name, path, vrf, targets.get(vrf, set())))
+    return _source_result(decisions) if decisions else review('The Syslog source setting is unresolved.')
+
+
+def ntp_source(facts):
+    if not facts.complete or not facts.no_gap('ntp_source', 'ntp_servers', 'xe17_interface_inventory'):
+        return review('NTP association, source or interface coverage is incomplete.')
+    global_path = NTP + ('source_interface',)
+    name = facts.value(global_path)
+    rows = facts.value(NTP + ('servers',)) or ()
+    decisions = []
+    for i, row in enumerate(rows):
+        vrf = row.get('network_instance')
+        explicit = row.get('source_interface')
+        source = explicit or name
+        path = NTP + ('servers', str(i), 'source_interface') if explicit else global_path
+        if source is None and facts.property_state(None, 'ntp_source') == PropertyState.ABSENT:
+            decisions.append(review('NTP source is absent in a VRF with unresolved design constraints.', applicable=True,
+                                    code='CONTEXT_REQUIRED') if vrf else
+                             verdict(False, 'A configured NTP association has no explicit source binding.', NTP + ('servers', str(i), 'address')))
+        elif source:
+            decisions.append(_source_interface(facts, source, path, vrf, _destination_family(row['address'])))
+    if decisions:
+        return _source_result(decisions)
+    if name:
+        return _source_interface(facts, name, global_path, None, set())
+    if facts.value(NTP + ('master',)) is True:
+        return verdict(False, 'The configured NTP master has no explicit source interface.')
+    return review('No applicable NTP source relationship is established locally.', code='CONTEXT_REQUIRED')
+
+
+REFINEMENTS = {'1.2.3': aux_applicability, '1.2.5': vty_bindings, '1.2.6': aux_applicability,
+               '1.2.7': console_timeout, '1.2.8': vty_timeout, '2.2.7': syslog_source,
+               '2.3.1.2': ntp_keys, '2.3.1.3': ntp_relationship, '2.4.1': loopbacks, '2.4.3': ntp_source}

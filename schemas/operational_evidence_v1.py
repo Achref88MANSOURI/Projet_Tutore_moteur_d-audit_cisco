@@ -350,18 +350,24 @@ class Capture(StrictModel):
 
 class EvidenceNeed(StrictModel):
     reason_code: Literal['CAPTURE_REQUIRED', 'CONTEXT_REQUIRED', 'MANUAL_CONTROL',
-                         'NORMATIVE_AMBIGUITY', 'INTERNAL_ERROR', 'EVIDENCE_INSUFFICIENT', 'SOURCE_CONFLICT']
+                         'NORMATIVE_AMBIGUITY', 'INTERNAL_ERROR', 'EVIDENCE_INSUFFICIENT', 'SOURCE_CONFLICT',
+                         'INVENTORY_INCOMPLETE', 'UNSUPPORTED_FORMAT', 'HARDWARE_APPLICABILITY_UNKNOWN',
+                         'TOPOLOGY_REQUIRED', 'RESOURCE_LIMIT']
     controls: tuple[ControlId, ...] = Field(min_length=1, max_length=90)
     target: CommandTarget | None = None
     required_fields: tuple[Identifier, ...] = Field(default=(), max_length=16)
     # Optional prerequisite for a future targeted request.
-    condition: Literal['identified_target_missing_field', 'qualified_platform_prerequisite'] | None = None
+    condition: Literal['identified_target_missing_field', 'qualified_platform_prerequisite',
+                       'qualify_existing_inventory', 'complete_inventory_required',
+                       'hardware_inventory_required'] | None = None
 
 
     @model_validator(mode='after')
     def consistent_need(self) -> Self:
         if (self.target is not None) != (self.reason_code == 'CAPTURE_REQUIRED'):
             raise ValueError('Invalid supplementary request target')
+        if self.condition is not None and self.target is None:
+            raise ValueError('A request condition needs a capture target')
         if len(set(self.controls)) != len(self.controls):
             raise ValueError('Duplicate control in supplementary request')
         if self.reason_code in ('CAPTURE_REQUIRED', 'CONTEXT_REQUIRED') and not self.required_fields:

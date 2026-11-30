@@ -1,20 +1,19 @@
 # DEVELOPMENT_STATE — Cisco Audit Engine
 
-> Checkpoint vivant, mis à jour le 2026-11-30 après la correction des causes racines de l’audit XE 17.
+> Checkpoint vivant, mis à jour le 2026-12-01 après la consolidation de l’audit XE 17.
 
 ## 1. Objectif et sources de vérité
 - Workspace : `C:\Users\achre\tutoré\network-config-normalizer-ttp`.
 - Audit déterministe des configurations selon CIS IOS 15 v4.1.1 et CIS IOS XE 17.x v2.2.2, niveaux 1 et 2. Les deux parcours acceptent des sorties show importées manuellement.
 - Règles permanentes : `AGENTS.md`. Spécification : `MISSION_CODEX_AUDIT_SHOW.md` (racine). Lire uniquement la section utile.
-- HEAD vérifié `b25806906ad7f917d7827361cf605dc54d21bd66` (ios 17 cis perimetre). Le workspace était propre avant la Phase 6.
+- HEAD vérifié `7fadc5e39b0cfa7230132fb1ad741141b2f15b00`. Le workspace était propre avant la consolidation.
 
 ## 2. Carte technique (présence vérifiée ; relire les contrats si touchés)
 - Configuration brute → TTP → `RouterContractV1` + `ConfigurationEvidence`.
 - Captures show → `show_parsers/` → `schemas/operational_evidence_v1.py` → `OperationalEvidenceV1`.
 - Contexte métier déclaré et faits scellés → `audit/resolvers/effective_configuration.py` → `audit/cis.py:audit_cis_normalized` → rapport CIS.
 - `cis_operation.py`, `web_analysis.py`, `webapp.py` : orchestration, contrat API, worker isolé et HTTP. `web/index.html` : interface et exports historiques.
-- `show_parsers/{platform,terminal,registry,preflight,transaction,needs}.py` : parsing plateforme/TTY, validation, scellement et besoins.
-- `audit/resolvers/terminal_lines.py`, `audit/rules/{terminal_lines,cis_scope,cis_relations}.py` : résolution et contrôles concernés par Phase 2.
+- `show_parsers/` et `audit/resolvers/terminal_lines.py` traitent le parsing, le scellement et la résolution des preuves plateforme/TTY.
 - `show_parsers/snmp.py`, `audit/{resolvers,rules}/snmp.py` : adaptateurs, corrélation et prédicats opérationnels SNMP ; `docs/phase_show_evidence/PHASE_3_SNMP.md` : sources, formats, limites et procédure.
 - `show_parsers/{rsa,ssh}.py` et `audit/{resolvers,rules}/rsa_ssh.py` traitent les preuves et verdicts RSA/SSH. Le rapport `docs/phase_show_evidence/PHASE_4_RSA_SSH.md` documente les formats, les arbitrages et la vérification.
 - `show_parsers/{cdp,logging,terminal}.py` et `audit/{resolvers,rules}/ios_services.py` traitent CDP, Syslog, AUX, BOOTP et IP Source Routing. Le rapport `docs/phase_show_evidence/PHASE_5_CDP_LOGGING_AUX.md` détaille les décisions.
@@ -88,7 +87,6 @@
 - Catalogue vérifié contre le PDF local. Profil cumulatif de 84 contrôles, dont 51 automatiques et 33 manuels. Sept prédicats XE et 44 adaptateurs qualifiés raccordés dans `audit/cis_xe17.py` et `audit/rules/xe17.py`. Les arbitrages non établis restent en revue.
 - Sélection du référentiel dans le moteur, la CLI, l’API et l’interface. L’audit XE utilise la configuration seule et exige la provenance scellée pour conclure. Périmètres IOS 15 de 88 et 90 contrôles et flux de captures historiques conservés.
 - Cinq tests existants réussis. Compilation, imports, schéma, syntaxe JavaScript, registre, exports CLI et `git diff --check` vérifiés. Application réelle avec HTTP 200 pour les trois fixtures XE existantes, provenance disponible et compteurs 84/51/33. Version incompatible rejetée en HTTP 422.
-- Sources, fichiers et procédure dans [le rapport d’intégration CIS XE 17](IOS_XE_17_CIS_AUDIT_INTEGRATION.md).
 
 ## 12. Simplification de l’interface
 
@@ -108,13 +106,15 @@
 - Base propre `b25806906ad7f917d7827361cf605dc54d21bd66`. Le premier audit XE renvoie des besoins sans capture. L’actualisation reconstitue les preuves à partir du fichier original et des sorties brutes. Le worker publie les rapports configuré et actualisé. Le périmètre reste 84/51/33.
 - Résolution ciblée SSH, SNMP, lignes, HTTP/HTTPS, Syslog et NTP. RSA, version SSH et utilisateurs SNMPv3 gardent leur classification manuelle. Les contradictions, les incertitudes de source et les dépendances métier ou topologiques restent en revue. Le registre IOS 15 conserve 12 adaptateurs et son périmètre 88/90.
 - Compilation, imports, Pydantic, registres, catalogue et matrice, syntaxe JavaScript et `git diff --check` vérifiés. HTTP 200 pour les endpoints publics et pour les deux modes XE sur le même fichier déjà présent, sans capture complémentaire.
-- Prochaine action. Vérifier sur équipement les verdicts, les demandes et les exports interactifs avec les captures réelles. Procédure, fichiers et limites dans [le rapport Phase 6](IOS_XE17_DYNAMIC_EVIDENCE_UI.md).
 
-## 15. Dernière tâche — Corrections génériques après le lot 01 XE 17
+## 15. Corrections génériques après le lot 01 XE 17
 
-- HEAD `b25806906ad7f917d7827361cf605dc54d21bd66`. Les modifications Phase 6 étaient déjà présentes. Le lot 01 est resté en lecture seule. Son résumé couvre quatre cas et 108 assertions. Deux attentes historiques sur le timeout SSH au-delà de 60 secondes contredisent l’interprétation CIS retenue.
-- Qualification de l’absence dans les prédicats concernés, seuil SSH de 60 secondes, résolution console, clés et relations NTP, Loopback IPv4 et diagnostic Syslog. Constats techniques RSA, SNMP et autres contrôles manuels, couverture HTTP ACL et DHCP, besoins affinés et diagnostics facultatifs.
-- Compilation et imports, modèles Pydantic, égalité du schéma publié, 27 déclarations TTP et quatre JSON normalisés archivés vérifiés. Syntaxe JavaScript et HTTP 200 pour l’interface, la santé, les catalogues et les manifestes. Périmètres IOS 15 de 88/90 et XE de 84/51/33.
-- Reprise par l’équipe sur les lots 01 et 02 et des captures Cisco réelles. Arbitrages ouverts pour les algorithmes NTP modernes et les clés partagées, et qualification des cas opérationnels et variantes CLI. Détails dans [le rapport des corrections](IOS_XE17_ROOT_CAUSE_REMEDIATION.md).
+- Qualification des absences, SSH à 60 secondes, console, NTP, Loopback, Syslog, constats manuels, HTTP ACL et DHCP. Deux attentes historiques SSH restent obsolètes. Sources et vérifications dans [le rapport des corrections](IOS_XE17_ROOT_CAUSE_REMEDIATION.md).
+
+## 16. Dernière tâche — Consolidation XE 17
+
+- Association ACL VTY et sources Syslog/NTP vérifiées par portée. WebAuth distingue absence qualifiée et aperçu. Inventaires SNMP et AUX/VTY exigent une qualification adaptée. Les conflits qualifiés bloquent les promotions, et l’empreinte `analysis_revision` est disponible dans le profil et les exports XE.
+- Compilation de 17 modules, modèles et schéma, 84 contrôles, 9 déclarations TTP ajoutées, syntaxe JS et `git diff --check` vérifiés. Huit requêtes HTTP 200, dont deux analyses sur une entrée existante. Lot 02 réservé à l’équipe.
+- Reprise sur captures réelles pour les associations WebAuth, les identités de lignes et les variantes VRF. Causes, sources, fichiers et procédure dans [le rapport de consolidation](IOS_XE17_CONSOLIDATION_REMEDIATION.md).
 
 Règle de maintenance : conserver ce fichier court (objectif 80–120 lignes maximum), remplacer les informations obsolètes plutôt qu'ajouter des journaux. Écrire un checkpoint après chaque sous-tâche fonctionnelle, avant une campagne longue et avant de terminer. Réconcilier avec Git et le code ciblé au démarrage. Archiver les rapports détaillés ailleurs et les référencer plutôt que les recopier. Ne pas consigner les secrets ni les sorties CLI brutes. Ne pas démarrer la phase suivante sans demande.

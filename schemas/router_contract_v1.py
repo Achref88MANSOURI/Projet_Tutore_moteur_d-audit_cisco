@@ -914,11 +914,14 @@ class LineAccessClass(Contract):
     setting: Literal['configured', 'removed', 'default']
     name: Name | None = None
     vrf_also: StrictBool | None = None
+    vrf: Name | None = Field(default=None, exclude_if=_absent)
 
     @model_validator(mode='after')
     def configured_name(self):
         if (self.setting == 'configured') != (self.name is not None):
             raise ValueError('ACL name must correspond to a configured relation')
+        if (self.vrf is not None or self.vrf_also) and (self.direction != 'in' or self.vrf and self.vrf_also):
+            raise ValueError('Invalid management-line ACL VRF scope')
         return self
 
 
@@ -959,7 +962,7 @@ class ManagementLine(Contract):
 
     @model_validator(mode='after')
     def transport_selection(self):
-        identities = [(a.family, a.direction) for a in self.access_classes or []]
+        identities = [(a.family, a.direction, a.vrf) for a in self.access_classes or []]
         if len(identities) != len(set(identities)):
             raise ValueError('Duplicate directed management-line ACL identity')
         for selection in (self.allowed_transports, self.preferred_transports):
@@ -1322,7 +1325,13 @@ class NTPTrustedKey(Contract):
         return self
 
 
+class SyslogSource(Contract):
+    interface: Name
+    vrf: Name | None = Field(default=None, exclude_if=_absent)
+
+
 class Logging(Contract):
+    source_interfaces: list[SyslogSource] | None = Field(default=None, exclude_if=_absent)
     source_interface_setting: Literal['configured', 'removed'] | None = Field(default=None, exclude_if=lambda v: v is None)
     destinations: list[SyslogDestination] | None = None
     source_interface: Name | None = None

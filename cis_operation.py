@@ -97,8 +97,10 @@ def analyze_transaction(result, facts, *, os_family, input_completeness, supplem
         input_completeness=input_completeness, platform_family=os_family, _reason_codes=reasons,
         _operational_transaction=transaction, _tty_detail_requests=detail_requests)
     if xe:
+        from audit.analysis_revision import xe17_analysis_revision
         from xe17_local_operation import evaluate
-        configured = report.model_copy(update={'profile': {**report.profile, **source.profile()}})
+        configured = report.model_copy(update={'profile': {**report.profile, **source.profile(),
+                                                             'analysis_revision': xe17_analysis_revision()}})
         report, observation, needs = evaluate(result.normalized, configured, context, supplement)
         return AnalysisOutcome(report, context, observation, configured if observation is not None else None,
                                needs if observation is None else None)

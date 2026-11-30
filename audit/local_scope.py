@@ -39,12 +39,13 @@ def qualify(finding, facts=None):
     row = _matrix()[cid]
     if row['topology_required']:
         return finding.model_copy(update={'status':AuditStatus.NEEDS_REVIEW,
-            'applicability':'APPLICABILITY_UNKNOWN','reason':row['reason']+' '+finding.reason})
+            'applicability':'APPLICABILITY_UNKNOWN','reason':row['reason']+' '+finding.reason,
+            'review_reason':'TOPOLOGY_REQUIRED'})
     if row['context_exception'] and finding.status == AuditStatus.FAIL:
-        # The loopback refinement handles multiple-interface exceptions itself.
-        # An absent interface or missing address has a different cause.
-        if facts is not None and cid == '2.4.1':
+        # These refinements evaluate the relevant exception at the subject level.
+        if facts is not None and cid in ('1.2.5', '2.4.1', '2.4.3'):
             return finding
         return finding.model_copy(update={'status':AuditStatus.NEEDS_REVIEW,
-            'reason':'Observed CIS deviation; legitimate purpose or approved exception cannot be decided locally. '+row['reason']+' '+finding.reason})
+            'reason':'Observed CIS deviation; legitimate purpose or approved exception cannot be decided locally. '+row['reason']+' '+finding.reason,
+            'review_reason':'CONTEXT_REQUIRED'})
     return finding

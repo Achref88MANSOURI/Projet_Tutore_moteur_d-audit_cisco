@@ -41,7 +41,9 @@ class Finding(AuditModel):
     evidence: list[Evidence] = Field(default_factory=list)
     operational_sources: tuple[StrictStr, ...] = Field(default=(), max_length=16, exclude_if=lambda v: not v)
     technical_observation: StrictStr | None = Field(default=None, max_length=500, exclude_if=lambda v: v is None)
-    review_reason: Literal['NORMATIVE_AMBIGUITY', 'EVIDENCE_INSUFFICIENT', 'CONTEXT_REQUIRED'] | None = Field(
+    review_reason: Literal['NORMATIVE_AMBIGUITY', 'EVIDENCE_INSUFFICIENT', 'CONTEXT_REQUIRED', 'SOURCE_CONFLICT',
+                           'INVENTORY_INCOMPLETE', 'UNSUPPORTED_FORMAT', 'HARDWARE_APPLICABILITY_UNKNOWN',
+                           'TOPOLOGY_REQUIRED', 'RESOURCE_LIMIT'] | None = Field(
         default=None, exclude_if=lambda value: value is None)
     references: list[Reference] = Field(default_factory=list)
     recommendation: str

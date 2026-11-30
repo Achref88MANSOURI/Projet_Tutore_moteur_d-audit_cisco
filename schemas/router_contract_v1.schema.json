@@ -8958,6 +8958,19 @@
           ],
           "default": null,
           "title": "Vrf Also"
+        },
+        "vrf": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vrf"
         }
       },
       "required": [
@@ -8971,6 +8984,21 @@
     "Logging": {
       "additionalProperties": false,
       "properties": {
+        "source_interfaces": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/SyslogSource"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Interfaces"
+        },
         "source_interface_setting": {
           "anyOf": [
             {
@@ -14211,6 +14239,34 @@
         "address"
       ],
       "title": "SyslogDestination",
+      "type": "object"
+    },
+    "SyslogSource": {
+      "additionalProperties": false,
+      "properties": {
+        "interface": {
+          "minLength": 1,
+          "title": "Interface",
+          "type": "string"
+        },
+        "vrf": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vrf"
+        }
+      },
+      "required": [
+        "interface"
+      ],
+      "title": "SyslogSource",
       "type": "object"
     },
     "System": {

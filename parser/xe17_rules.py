@@ -29,6 +29,9 @@ IDENTIFIER = re.compile(r'[A-Za-z0-9_.:+/@-]{1,127}')
 
 
 def context_allowed(rule, node, nodes):
+    if rule.startswith('xe17_vty_acl_'):
+        root = nodes.get(node.root)
+        return bool(root and node.parent == root.line and re.fullmatch(r'line (?:vty )?\d+(?:\s+\d+)?', root.text))
     if rule.startswith('xe17_dhcp_pool_') and rule != 'xe17_dhcp_pool_remove':
         root = nodes.get(node.root)
         return bool(root and node.parent == root.line and root.text.startswith('ip dhcp pool '))
@@ -49,6 +52,11 @@ def context_allowed(rule, node, nodes):
 
 
 def validate(rule, values):
+    if rule.startswith('xe17_vty_acl_'):
+        if (values.get('scope') not in ('vrf', 'vrfname')
+                or any(not IDENTIFIER.fullmatch(values[field]) for field in ('acl', 'vrf'))):
+            raise ValueError('Invalid line ACL or VRF identity')
+        return
     if rule.startswith(('xe17_http_acl_', 'xe17_dhcp_')):
         from .xe17_services import validate_operands
         return validate_operands(rule, values)

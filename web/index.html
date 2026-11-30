@@ -408,6 +408,9 @@ const needLabels = {
   CONTEXT_REQUIRED:'Contexte métier ou topologique', MANUAL_CONTROL:'Contrôle manuel',
   NORMATIVE_AMBIGUITY:'Ambiguïté normative', INTERNAL_ERROR:'Limitation technique',
   EVIDENCE_INSUFFICIENT:'Preuve insuffisante', SOURCE_CONFLICT:'Sources contradictoires',
+  INVENTORY_INCOMPLETE:'Inventaire incomplet', UNSUPPORTED_FORMAT:'Format de capture non pris en charge',
+  HARDWARE_APPLICABILITY_UNKNOWN:'Présence matérielle à établir', TOPOLOGY_REQUIRED:'Topologie nécessaire',
+  RESOURCE_LIMIT:'Limite de captures atteinte',
 };
 
 function renderDeferredReviews(xe) {
@@ -471,7 +474,8 @@ function renderSupplement() {
     idle_exec_seconds:'Délai d’inactivité EXEC', rsa_keys:'Clés publiques RSA', communities:'Communautés SNMP',
     groups:'Groupes SNMP', users:'Utilisateurs SNMPv3', http_enabled:'Activation HTTP', https_enabled:'Activation HTTPS',
     http_auth_method:'Méthode d’authentification', http_max_connections:'Connexions maximales',
-    http_idle_seconds:'Délai d’inactivité HTTP', ntp_associations:'Associations NTP'};
+    http_idle_seconds:'Délai d’inactivité HTTP', ntp_associations:'Associations NTP',
+    hosts:'Destinations SNMP', webauth_maps:'Aperçu des bannières WebAuth'};
   for (const item of requests.values()) {
     const card = document.createElement('div'); card.className = 'evidence-card';
     const title = document.createElement('h4'); title.textContent = item.command || needLabels[item.reason] || item.reason; card.append(title);
@@ -495,6 +499,9 @@ function renderSupplement() {
     card.append(copy);
     if (item.fields?.size) {
       const reason = item.condition === 'qualified_platform_prerequisite' ? 'Vérifier la plateforme et le nom du routeur.'
+        : item.condition === 'qualify_existing_inventory' ? 'Si le fichier contient bien toute la sortie, ajustez sa complétude déclarée et actualisez.'
+        : item.condition === 'complete_inventory_required' ? 'Fournir la sortie complète de la commande, sans filtre ni pagination.'
+        : item.condition === 'hardware_inventory_required' ? 'Fournir l’inventaire des lignes pour établir la présence du matériel.'
         : item.condition === 'identified_target_missing_field' ? 'Compléter les données de la ligne identifiée.'
         : 'Compléter les preuves des contrôles indiqués.';
       const detail = document.createElement('p'); detail.className = 'proof-note';
@@ -1023,6 +1030,7 @@ $('export-findings').onclick = () => {
   const headers = ['Audit Profile','Control ID','Title','Family','Level','Assessment','Execution','Applicability','Status','Reason','Recommendation'];
   if (configuredAudit) headers.push('Configured Status', 'Technical Observation', 'Operational Sources');
   else if (report.profile.benchmark_id === benchmarks.iosxe) headers.push('Technical Observation');
+  if (report.profile.analysis_revision) headers.push('Analysis Revision');
   const manifestLookup = {}; manifest.rules.forEach(r => { manifestLookup[r.control_id] = r; });
   const rows = report.findings.map(f => {
     const cid = f.check_id.replace('CIS-', '');
@@ -1032,6 +1040,7 @@ $('export-findings').onclick = () => {
       const before = configuredAudit.findings.find(item => item.check_id === f.check_id);
       values.push(before?.status ?? '', f.technical_observation ?? '', (f.operational_sources || []).join(' '));
     } else if (report.profile.benchmark_id === benchmarks.iosxe) values.push(f.technical_observation ?? '');
+    if (report.profile.analysis_revision) values.push(report.profile.analysis_revision);
     return values.map(escapeCsv);
   });
   downloadCSV(headers, rows, 'findings-cis-level1-level2.csv');
@@ -1094,7 +1103,7 @@ function generateHTMLReport() {
     .map(([label,value]) => `<div class="metric"><span>${escapeHtml(label)}</span><strong>${value}</strong></div>`).join('');
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rapport CIS — ${escapeHtml(hostname)}</title><style>
 body{margin:0;background:#f3f7f4;color:#1c322b;font:14px/1.55 Arial,sans-serif}main{max-width:1080px;margin:auto;padding:32px 24px}h1{font-size:30px;margin:4px 0}h2{font-size:20px;margin:34px 0 14px}h3,h4,p{margin:0}.eyebrow,.meta,.muted{color:#607a6e;font-size:12px}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}.metric,.finding,.diagnostic{background:white;border:1px solid #dbe7df;border-radius:10px}.metric{padding:12px}.metric span,.metric strong{display:block}.metric span{font-size:10px;color:#5b766a}.metric strong{font-size:24px}.finding{padding:18px;margin:12px 0;break-inside:avoid}.finding-head{display:flex;justify-content:space-between;gap:15px;align-items:start}.finding-head h3{font-size:15px}.control-id{font:12px Consolas,monospace;color:#26745c}.status{white-space:nowrap;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:bold;background:#edf3ef}.status-PASS{color:#136d57}.status-FAIL{color:#a92e2e}.status-NEEDS_REVIEW{color:#925c00}.status-NOT_APPLICABLE{color:#607a6e}.meta{margin:6px 0}.reason{margin:12px 0}.evidence-heading{font-size:12px;margin:14px 0 7px}.evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px}.evidence{border:1px solid #e0eae3;border-radius:8px;background:#f9fbf9;padding:10px;min-width:0}.evidence h4{font-size:12px;color:#285344}.value{padding:6px 0;border-bottom:1px solid #e8efea}.value strong{font-size:11px}.value pre{font:12px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:2px 0}.value code{font-size:10px;color:#778b81;overflow-wrap:anywhere}.value small{display:block;color:#667b71}.source{border:1px solid #dce9e0;border-radius:5px;overflow:hidden;margin-top:8px}.source-line{display:grid;grid-template-columns:45px 1fr;padding:2px 6px;font:11px/1.5 Consolas,monospace}.source-line span{text-align:right;padding-right:10px;color:#657b70}.source-line code{white-space:pre-wrap;overflow-wrap:anywhere}.source-line.command{background:#e3f3ea}.source-line.related{background:#eef3f8}.source-line.context{background:#f2f4ee}.diagnostic{padding:12px;margin:8px 0}.diagnostic span{float:right}.diagnostic p{margin-top:5px}@media(max-width:600px){main{padding:18px 12px}.summary{grid-template-columns:repeat(2,1fr)}.finding-head{flex-direction:column;gap:6px}}@media print{body{background:#fff}main{padding:0}.finding{break-inside:avoid}}
-</style></head><body><main><p class="eyebrow">CONFIG STUDIO · AUDIT CIS</p><h1>Rapport d’audit</h1><p>${escapeHtml(hostname)} · ${escapeHtml(new Date().toLocaleString('fr-FR'))}</p><p class="meta">${escapeHtml(auditProfileLabel(report.profile))} · ${operationalEvidence ? 'Audit enrichi' : 'Configuration seule'} · Famille déclarée ${escapeHtml(scope.platform_family || 'inconnue')} · Complétude supposée ${escapeHtml(scope.input_completeness || 'inconnue')}</p><p class="meta">${escapeHtml(configurationSourceNote(report.profile))}</p><h2>Vue d’ensemble</h2><p>Conformité déterminable <strong>${escapeHtml(compliance)}</strong></p><div class="summary">${summary}</div><p class="meta">${escapeHtml(scope.eligible_controls ?? report.findings.length)} contrôles éligibles · Exclus ${escapeHtml(excluded || 'aucun')}</p>${diagnosticRows ? `<h2>Diagnostics complémentaires</h2>${diagnosticRows}` : ''}<h2>Résultats détaillés</h2>${controls}</main></body></html>`;
+</style></head><body><main><p class="eyebrow">CONFIG STUDIO · AUDIT CIS</p><h1>Rapport d’audit</h1><p>${escapeHtml(hostname)} · ${escapeHtml(new Date().toLocaleString('fr-FR'))}</p><p class="meta">${escapeHtml(auditProfileLabel(report.profile))} · ${operationalEvidence ? 'Audit enrichi' : 'Configuration seule'} · Famille déclarée ${escapeHtml(scope.platform_family || 'inconnue')} · Complétude supposée ${escapeHtml(scope.input_completeness || 'inconnue')}</p><p class="meta">${escapeHtml(configurationSourceNote(report.profile))}</p>${report.profile.analysis_revision ? `<p class="meta">Version de l’analyse <code>${escapeHtml(report.profile.analysis_revision)}</code></p>` : ''}<h2>Vue d’ensemble</h2><p>Conformité déterminable <strong>${escapeHtml(compliance)}</strong></p><div class="summary">${summary}</div><p class="meta">${escapeHtml(scope.eligible_controls ?? report.findings.length)} contrôles éligibles · Exclus ${escapeHtml(excluded || 'aucun')}</p>${diagnosticRows ? `<h2>Diagnostics complémentaires</h2>${diagnosticRows}` : ''}<h2>Résultats détaillés</h2>${controls}</main></body></html>`;
 }
 
 async function checkServer() {

@@ -6,6 +6,7 @@ are verified before enrichment, not reconstructed from the stdout JSON.
 import contextlib
 import json
 import os
+import re
 import sys
 from typing import Literal
 
@@ -131,13 +132,16 @@ def _validate_xe17_report(report, controls, scope_id):
                 scope.unevaluated_automatic_controls, scope.manual_controls) != (84, 84, 51, 51, 0, 33)
             or profile.get('benchmark_id') != BENCHMARK_ID or profile.get('name') != XE17_PROFILE_NAME
             or profile.get('benchmark_version') != '2.2.2'
+            or not isinstance(profile.get('analysis_revision'), str)
+            or not re.fullmatch(r'sha256:[0-9a-f]{64}', profile['analysis_revision'])
             or any(profile.get(flag) is not True for flag in ('cumulative', 'cis_enabled', 'level_1_enabled', 'level_2_enabled'))
             or (profile.get('eligible_level_1_controls'), profile.get('eligible_level_2_controls')) != (75, 9)
             or report.execution_counts != {'EXECUTED': 51, 'NO_EVALUATOR': 0, 'MANUAL': 33}
             or len(report.findings) != len(controls)
             or any(f.check_id != 'CIS-' + c['id'] or f.title != c['title'] or
                    f.execution_status != ('MANUAL' if c['assessment'] == 'Manual' else 'EXECUTED') or
-                   (f.execution_status == 'MANUAL' and f.status.value != 'NEEDS_REVIEW')
+                   (f.execution_status == 'MANUAL' and f.status.value != 'NEEDS_REVIEW') or
+                   (f.review_reason is not None and f.status.value != 'NEEDS_REVIEW')
                    for f, c in zip(report.findings, controls))
             or report.counts != {status: sum(f.status.value == status for f in report.findings) for status in
                                  ('PASS', 'FAIL', 'NEEDS_REVIEW', 'NOT_APPLICABLE')}):
@@ -158,6 +162,7 @@ def _validate_xe17_response(response):
     controls = CISIOSXE17Catalog().controls
     report, bundle = response.audit, response.operational_evidence
     _validate_xe17_report(report, controls, XE17_ENRICHED_SCOPE_ID if bundle is not None else XE17_SCOPE_ID)
+    captures_by_target = {}
     if bundle is None:
         if response.evidence_needs is None or response.operation_id is not None or response.configured_audit is not None:
             raise ValueError('Invalid configured XE17 response')
@@ -172,6 +177,7 @@ def _validate_xe17_response(response):
         if base.profile != report.profile:
             raise ValueError('Inconsistent configured XE17 profile')
         captures = {c.capture_id: c for c in bundle.captures}
+        captures_by_target = {capture.target: capture for capture in bundle.captures}
         for old, new in zip(base.findings, report.findings):
             if (old.evidence != new.evidence or old.references != new.references
                     or old.severity != new.severity or old.recommendation != new.recommendation
@@ -202,6 +208,12 @@ def _validate_xe17_response(response):
         if (need.target in seen or XE17_REGISTRY.get(command) is None
                 or not set(need.required_fields) <= set(fields) & set(RELEVANT_FIELDS[command])):
             raise ValueError('Invalid XE17 capture request')
+        if need.condition == 'qualify_existing_inventory':
+            capture = captures_by_target.get(need.target)
+            if (not capture or not _usable(capture, witness=True) or not capture.result.exhaustive
+                    or capture.qualified_completeness == 'complete'
+                    or any(capture.result.value(field) is None for field in need.required_fields)):
+                raise ValueError('Invalid XE17 inventory qualification request')
         seen.add(need.target)
 
 

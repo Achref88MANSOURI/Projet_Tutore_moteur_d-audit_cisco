@@ -12,6 +12,13 @@ def handle(state, r):
         update(state, r)
         return
     rule, v, line = (r['rule'], r['values'], r['source_line'])
+    if rule.startswith('xe17_vty_acl_'):
+        state.defer(r)
+        return
+    if state.os_family == 'iosxe' and (rule.startswith('services_logging_source')
+                                      or rule.startswith('xe17_logging_source_remove_')):
+        from .xe17_services import logging_source
+        return logging_source(state, r)
     if rule.startswith('xe17_snmp_user_'):
         state.defer(r)
         return
@@ -418,7 +425,7 @@ def resolve(state, r):
     system = state.c.system
     if rule.startswith('services_snmp_host_v3'):
         return snmp_v3_host(state, r)
-    if rule.startswith('services_access_class'):
+    if rule.startswith(('services_access_class', 'xe17_vty_acl_')):
         return line_access_class(state, r)
     if rule.startswith('services_snmp_traps_default'):
         return snmp_traps(state, r)
@@ -432,6 +439,8 @@ def resolve(state, r):
                 for field in ('exec_shell_enabled', 'exec_disabled'):
                     setattr(item, field, None)
                     state.unbind(path + '/' + field)
+                if state.os_family == 'iosxe':
+                    state.consumed[line].update(v)
             else:
                 state.assign(item, 'exec_shell_enabled', v['exec_shell_enabled'], path, line)
                 state.assign(item, 'exec_disabled', not v['exec_shell_enabled'], path, line)
@@ -531,6 +540,9 @@ def resolve(state, r):
         state.assign(system.ntp, 'source_interface', v['source'], 'system/ntp', line)
     elif rule == 'services_ntp_global_source_remove':
         state.unbind('system/ntp/source_interface')
+        if state.os_family == 'iosxe':
+            system.ntp.source_interface = None
+            state.consumed[line].update(v)
     elif rule == 'services_logging_trap':
         state.assign(system.logging, 'trap_severity', v['severity'], 'system/logging', line)
     elif rule == 'services_logging_trap_remove':
@@ -979,21 +991,31 @@ def line_access_class(state, record):
     rule, v, line = record['rule'], record['values'], record['source_line']
     family = 'ipv6' if '_ipv6' in rule else 'ipv4'
     setting = 'default' if 'default' in rule else 'removed' if 'remove' in rule else 'configured'
+    vrf = v.get('vrf') if rule.startswith('xe17_vty_acl_') else None
     directions = [v['direction']] if 'direction' in v else ['out'] if rule.endswith('_out') else ['in']
-    if setting != 'configured' and 'direction' not in v:
+    if setting != 'configured' and 'direction' not in v and not vrf:
         directions = ['in', 'out']
     entries = owned_entries(state, item, 'access_classes', path + '/access_classes')
-    entries = [(a, owners) for a, owners in entries if not (a.family == family and a.direction in directions)]
+    broad_reset = setting != 'configured' and 'direction' not in v and 'acl' not in v and not vrf
+    if vrf is not None and setting == 'removed' and any(
+            a.family == family and a.vrf == vrf and a.setting == 'configured' and a.name != v['acl']
+            for a, _ in entries):
+        state.consumed[line].update(v)
+        return
+    def superseded(relation):
+        return (relation.family == family and relation.direction in directions
+                and (relation.vrf == vrf or broad_reset))
+    entries = [(a, owners) for a, owners in entries if not superseded(a)]
     for direction in directions:
         relation = s.LineAccessClass(family=family, direction=direction, setting=setting,
             name=v.get('acl') if setting == 'configured' else None,
-            vrf_also=True if rule == 'services_access_class_vrf' else None)
+            vrf_also=True if rule == 'services_access_class_vrf' else None, vrf=vrf)
         from normalizer.common.configured import leaves
         entries.append((relation, {p.lstrip('/'): line for p, _ in leaves(relation)}))
-    entries.sort(key=lambda pair: (pair[0].family, pair[0].direction))
+    entries.sort(key=lambda pair: (pair[0].family, pair[0].direction, pair[0].vrf or ''))
     publish_entries(state, item, 'access_classes', path + '/access_classes', entries)
     # Compatibility projection only; canonical consumers use access_classes.
-    active = [(a, owners) for a, owners in entries if a.family == 'ipv4' and a.setting == 'configured']
+    active = [(a, owners) for a, owners in entries if a.family == 'ipv4' and a.setting == 'configured' and a.vrf is None]
     selected = next((pair for pair in active if pair[0].direction == 'in'), active[0] if active else None)
     for field in ('access_list', 'access_list_direction', 'access_list_vrf'):
         setattr(item, field, None)

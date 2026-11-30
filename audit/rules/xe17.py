@@ -169,13 +169,18 @@ def webauth(f, _=None):
     maps=HTTP+('webauth_parameter_maps',)
     # Benchmark explicitly references the classic banner. Modern parameter-maps
     # alone do not establish its effective association or legal message.
-    if not f.observed('xe17_webauth'):
-        return review('WebAuth banner coverage is absent or incomplete.',p,t,maps,applicable=True)
-    if f.value(p)=='text' and f.value(t) is True and not f.value(maps):
+    kind, modern = f.value(p), f.value(maps)
+    state = f.property_state(None if kind == 'removed' else kind, 'xe17_webauth', removed=kind == 'removed')
+    if not f.no_gap('xe17_http_server', 'xe17_http_secure_server', 'xe17_webauth'):
+        return review('Web services or a banner command have incomplete coverage.', p, t, maps, applicable=True)
+    if state == PropertyState.PRESENT and kind == 'text' and f.value(t) is True and not modern:
         return verdict(True,'Nonempty legacy WebAuth banner is explicitly configured; actual display is not asserted.',p,t)
-    if f.value(p)=='removed' and not f.value(maps) and f.complete:
-        return verdict(False,'The classic WebAuth banner is explicitly removed in the qualified configuration.',p)
-    return review('File content, modern parameter-map association, or effective WebAuth banner requires manual evidence.',p,t,maps,applicable=True)
+    if f.complete and not modern and (state in (PropertyState.ABSENT, PropertyState.REMOVED)
+                                      or state == PropertyState.PRESENT and kind == 'text' and f.value(t) is False):
+        return verdict(False,'An enabled web service has no nonempty classic banner in the qualified configuration.',p,t)
+    reason = ('The modern parameter-map requires evidence of its effective association and legal notice.' if modern else
+              'The classic banner file, default or effective text requires review.')
+    return review(reason,p,t,maps,applicable=True, code='EVIDENCE_INSUFFICIENT')
 
 
 def timeout_compliance(value, *, threshold, maximum=None):
@@ -197,7 +202,7 @@ def archive_logging(f, _=None):
     # The benchmark audit filters logging host and expects no result; its
     # remediation enables archive logging. These are different features.
     return review('CIS 2.2.1 audit and remediation are inconsistent. Archive logging is reported as static evidence; a normative decision is deferred.',
-                  *((p, setting) if f.observed('xe17_archive_logging') else ()), applicable=True)
+                  *((p, setting) if f.observed('xe17_archive_logging') else ()), applicable=True, code='NORMATIVE_AMBIGUITY')
 
 
 def login_logging(f, _=None):

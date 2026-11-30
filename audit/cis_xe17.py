@@ -12,7 +12,7 @@ import json
 from .catalog.xe17_loader import CISIOSXE17Catalog, BENCHMARK_ID, XE17_SCOPE_ID, check_version
 from .models import AuditReport, AuditStatus, CISAuditScope, Evidence, Finding
 from .rules.xe17 import Decision, Facts, EVALUATORS, review
-from .rules.xe17_configured import REFINEMENTS, supports_required_absence, ntp_relationship
+from .rules.xe17_configured import REFINEMENTS, supports_required_absence, ntp_relationship, vty_bindings
 from .configuration_facts import ConfigurationEvidence
 
 # These shared controls have a semantic limitation even with correct ID
@@ -70,8 +70,6 @@ EXPLICIT_SCALARS = {
 # Matching audit text does not establish compatibility of the predicate.
 # These cases need additional relationships, runtime facts, or normative decisions.
 SHARED_REVIEW = {
-    '1.2.5': 'The supported ACL association and scope must be qualified on the XE release.',
-    '1.2.6': 'AUX applicability and the effective timeout require separate device evidence.',
     '1.5.7': 'SNMP use and the completeness of notification destinations require qualification.',
     '1.5.8': 'SNMP use and notification scope require qualification.',
     '2.1.1.1.5': 'The configured retries and effective SSH service require a qualified XE decision.',
@@ -118,7 +116,11 @@ def native_evidence(facts, paths):
             enums = ('aaa','enable','local','local-case','group','none','configured','reset','removed',
                      'text','file','builtin','password','secret','ro','rw','md5','cmac-aes-128',
                      'hmac-sha1','hmac-sha2-256','sha1','sha2')
-            public_path = (path[0] == 'interfaces' and path[-1] in ('name', 'address')
+            public_path = (path[0] == 'interfaces' and path[-1] in ('name', 'address', 'kind')
+                           or path[:3] == ('system', 'management', 'lines') and path[-1] == 'name'
+                           or path[:2] == ('security', 'acls') and path[-1] == 'name'
+                           or path[:3] == ('system', 'logging', 'source_interfaces') and path[-1] == 'interface'
+                           or path[:2] == ('system', 'ntp') and path[-1] == 'source_interface'
                            or path[:3] == ('system', 'ntp', 'servers') and path[-1] == 'address')
             if value not in enums and not public_path:
                 continue
@@ -195,7 +197,10 @@ def _manual_finding(control, facts, previous, qualified):
     if not qualified:
         return finding
     note, evidence = None, []
-    if cid == '2.3.1.4':
+    if cid == '1.2.4':
+        decision = vty_bindings(facts, controls_policy=True)
+        note, evidence = decision.reason, native_evidence(facts, decision.paths)
+    elif cid == '2.3.1.4':
         decision = ntp_relationship(facts)
         peers = sum(row.get('association_type') == 'peer' for row in facts.value(('system','ntp','servers')) or ())
         note = 'Configuration: ' + decision.reason
@@ -316,6 +321,13 @@ def audit_cis_xe17_normalized(normalized_document, *, profile_level=2, include_l
                 if pools or relays:
                     finding = finding.model_copy(update={'technical_observation':
                         f'Configuration: {pools} DHCP pool(s) and {relays} relay destination(s). Approved need and operational use require review.'})
+            if cid == '1.5.8' and facts.no_gap('snmp_notifications'):
+                trap = facts.value(('system', 'snmp', 'trap_config')) or {}
+                if trap:
+                    enabled, disabled = len(trap.get('notification_types') or ()), len(trap.get('disabled_notification_types') or ())
+                    finding = finding.model_copy(update={'technical_observation':
+                        f'Configuration declares {enabled} enabled and {disabled} disabled SNMP notification type(s). '
+                        'Approved notification scope and effective delivery require review.'})
         else:
             d = EVALUATORS[c['predicate']](facts, _aaa_assessor(raw) if c['predicate'] == 'http_auth' else None)
             if d.status == 'PASS' and not facts.complete:
