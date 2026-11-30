@@ -32,6 +32,9 @@ def summary(engine, *, terminal_inventory=False):
         elif words[:3]==['ip','ssh','authentication-retries']:families=['ssh_authentication_retries']
         elif words[:4]==['ip','ssh','rsa','keypair-name']:families=['ssh_rsa_keypair_selection']
         elif words[:2]==['service','dhcp']:families=['dhcp_service']
+        elif words[:3]==['ip','bootp','server']:families=['bootp_server']
+        elif words[:3]==['ip','dhcp','bootp']:families=['dhcp_bootp']
+        elif words[:2]==['ip','source-route']:families=['source_routing']
         elif words[:2]==['ip','identd']:families=['identd']
         elif words[:2]==['service','tcp-keepalives-in']:families=['tcp_keepalives_in']
         elif words[:2]==['service','tcp-keepalives-out']:families=['tcp_keepalives_out']
@@ -73,7 +76,7 @@ def summary(engine, *, terminal_inventory=False):
             families=['aaa_accounting_'+words[2]]
         elif words[:2]==['aaa','new-model']:families=['aaa_login','aaa_enable','aaa_enabled']
         elif words[:2]==['cdp','run']:families=['cdp_global']
-        elif words[:2]==['logging','on']:families=['logging_enabled']
+        elif words[:2] in (['logging','on'],['logging','enable']):families=['logging_enabled']
         elif words[:2]==['logging','source-interface']:families=['logging_source']
         elif words[:3]==['snmp-server','enable','traps'] and (len(words)==3 or words[3]=='snmp'):
             families=['snmp_notifications']
@@ -113,6 +116,8 @@ def summary(engine, *, terminal_inventory=False):
         known=bool(record and validation.get('valid') and line not in engine.failed
                    and line not in engine.ambiguous and line not in getattr(engine,'uncertain',set())
                    and all(v=='validated' for v in validation.get('fields',{}).values()))
+        if families[0] == 'logging_enabled' and words[1] == 'enable':
+            known = False  # The IOS meaning of this spelling is unqualified.
         if line == node.root and families[0].startswith('line_absolute_') and line not in engine.line_intervals.targets:
             known = False
         if known and node.parent is not None and families[0] in ('local_users','snmp_communities','aaa_login','aaa_enable','aaa_servers','logging_source','snmp_notifications','ntp_servers'):
@@ -153,6 +158,7 @@ def summary(engine, *, terminal_inventory=False):
                 'ssh_timeout', 'ssh_version', 'ssh_authentication_retries', 'ssh_rsa_keypair_selection',
                 'password_encryption', 'aaa_enabled', 'cdp_global',
                 'logging_enabled', 'logging_console', 'logging_trap',
+                'bootp_server', 'dhcp_bootp', 'source_routing',
                 'ntp_authenticate', 'dhcp_service', 'identd',
                 'classic_pad', 'tcp_keepalives_in', 'tcp_keepalives_out',
                 'domain_name', 'logging_buffered',

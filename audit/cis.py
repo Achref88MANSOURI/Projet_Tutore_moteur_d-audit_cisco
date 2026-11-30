@@ -12,6 +12,7 @@ from pathlib import Path
 import json
 from copy import deepcopy
 from functools import wraps
+from schemas.operational_evidence_v1 import EvidenceNeed
 
 from .models import AuditReport, AuditStatus, Evidence, Finding, Reference, CISAuditScope
 from .catalog.loader import CISIOS15Catalog
@@ -19,6 +20,7 @@ from .catalog.execution_scope import automatic_controls, exclusions
 from .rules import management, logging, aaa_central, cis_scope, cis_relations, cis_level2_remaining
 from . import configuration_facts
 from .rules.terminal_lines import TerminalAssessment, evaluate_tty
+from .rules import ios_services
 from .resolvers.effective_configuration import (
     EffectiveConfiguration, configuration_evidence as _configuration_evidence,
     effective_context as _effective_context,
@@ -87,6 +89,9 @@ def _guard_unknown(evaluator):
                     'Unknown or omitted normalized fact; V1 does not prove exhaustive absence or platform defaults.')
     @wraps(evaluator)
     def evaluate(raw, control, evidence):
+        if isinstance(evidence, EffectiveConfiguration) and control_id in ios_services.CONTROLS:
+            return ios_services.evaluate(raw, control_id, evidence, _logging_severity,
+                                         lambda: configured(raw, control, evidence))
         from .rules.rsa_ssh import CONTROLS as RSA_SSH_CONTROLS, evaluate as evaluate_rsa_ssh
         if control_id in RSA_SSH_CONTROLS and getattr(evidence, 'rsa_ssh', None) is not None:
             return evaluate_rsa_ssh(control_id, evidence, lambda: configured(raw, control, evidence))
@@ -267,7 +272,7 @@ def audit_cis_normalized(
     evidence_operation_id: str | None = None,
     input_completeness: str = 'unknown',
     platform_family: str = 'unknown',
-    _reason_codes: dict[str, str] | None = None,
+    _reason_codes: dict[str, str | EvidenceNeed] | None = None,
     _operational_transaction=None,
     _tty_detail_requests=None,
 ) -> AuditReport:
@@ -384,13 +389,18 @@ def audit_cis_normalized(
 
         # Private configuration facts stay separate from the business document.
         operational_sources = ()
+        target_identified = False
         try:
             evaluation = evaluator(
                 raw, control, routing_context if control_id in cis_routing.EVALUATORS else effective_configuration)
             from .rules.snmp import SNMPAssessment
             from .rules.rsa_ssh import RSASSHAssessment
-            if isinstance(evaluation, (TerminalAssessment, SNMPAssessment, RSASSHAssessment)):
+            if isinstance(evaluation, (TerminalAssessment, SNMPAssessment, RSASSHAssessment, ios_services.ServiceAssessment)):
                 operational_sources = evaluation.sources
+                if isinstance(evaluation, ios_services.ServiceAssessment):
+                    target_identified = evaluation.target_identified
+                    if evaluation.need and _reason_codes is not None:
+                        _reason_codes[control_id] = evaluation.need
                 if isinstance(evaluation, RSASSHAssessment) and evaluation.reason_code and _reason_codes is not None:
                     _reason_codes[control_id] = evaluation.reason_code
                 if isinstance(evaluation, TerminalAssessment) and _tty_detail_requests is not None:
@@ -446,6 +456,7 @@ def audit_cis_normalized(
             references=[Reference.model_validate(r) for r in references],
             applicability=(cis_routing.applicability(raw, routing_context.graph, control_id)
                            if control_id in cis_routing.EVALUATORS else
+                           'APPLICABLE' if target_identified else
                            cis_scope.applicability(control_id, raw, effective_configuration, status)),
             execution_status='EXECUTED',
         )
@@ -962,7 +973,7 @@ def _eval_2_2_5(raw: dict, control: dict, evidence: dict | None) -> tuple[AuditS
         raw, ["system", "logging", "trap_severity"], evidence,
         default='informational', rule='TRAP_SEVERITY_INFORMATIONAL_BY_DEFAULT',
         reference_id='C07', qualification='IOS_15_MT_SYSLOG',
-        family='logging_trap', platforms=('ios',))
+        family='logging_trap_effective', platforms=('ios',))
     numeric = _logging_severity(trap_severity)
     if trap_severity is not None:
         sev = trap_severity.lower()

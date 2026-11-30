@@ -431,8 +431,10 @@ function renderSupplement() {
   for (const need of operationalEvidence.needs) {
     const command = need.target ? [need.target.command, ...need.target.arguments].join(' ') : null;
     const key = command || need.reason_code + ':' + need.required_fields.join(',');
-    if (!requests.has(key)) requests.set(key, {command, target:need.target, controls:new Set(), reason:need.reason_code, fields:need.required_fields});
-    need.controls.forEach(cid => requests.get(key).controls.add(cid));
+    if (!requests.has(key)) requests.set(key, {command, target:need.target, controls:new Set(), reason:need.reason_code, fields:new Set()});
+    const entry = requests.get(key);
+    need.controls.forEach(cid => entry.controls.add(cid));
+    need.required_fields.forEach(field => entry.fields.add(field));
   }
   // Keep imports visible when their needs disappear, so they can be replaced or removed.
   for (const [command, capture] of showCaptures) {
@@ -441,10 +443,17 @@ function renderSupplement() {
   $('supplement-status').textContent = `${showCaptures.size} capture(s) conservée(s). Les résultats et exports correspondent à la dernière analyse réussie.`;
   const reasons = {CONTEXT_REQUIRED:'Contexte complémentaire requis', MANUAL_CONTROL:'Contrôle manuel requis',
     NORMATIVE_AMBIGUITY:'Ambiguïté normative', INTERNAL_ERROR:'Vérification requise'};
+  const fieldLabels = {cdp_enabled:'État global de CDP', logging_enabled:'État global de Syslog',
+    console_enabled:'État de la console Syslog', console_severity:'Sévérité console', trap_enabled:'État des envois Syslog',
+    trap_severity:'Sévérité trap', tty_inventory:'Inventaire des lignes',
+    transport_input:'Transports entrants', transport_output:'Transports sortants'};
   for (const item of requests.values()) {
     const card = document.createElement('div'); card.className = 'evidence-card';
     const title = document.createElement('h4'); title.textContent = item.command || reasons[item.reason] || item.reason; card.append(title);
-    if (item.controls.size) card.append(span('Contrôles CIS : ' + [...item.controls].join(', '), 'proof-note'));
+    const observed = item.command && operationalEvidence.captures.find(c => [c.target.command, ...c.target.arguments].join(' ') === item.command);
+    const linked = observed ? (report?.findings || []).filter(f => f.operational_sources?.includes(observed.capture_id)) : [];
+    const controls = new Set([...item.controls, ...linked.map(f => f.check_id.replace(/^CIS-/, ''))]);
+    if (controls.size) card.append(span('Contrôles CIS : ' + [...controls].join(', '), 'proof-note'));
     if (!item.command) {
       if (item.reason === 'CONTEXT_REQUIRED') {
         const labels = {snmp_required:'Déclarez le besoin de supervision ou gestion SNMP ci-dessus.', snmp_notifications_required:'Déclarez séparément le besoin de notifications SNMP ci-dessus.'};
@@ -453,11 +462,22 @@ function renderSupplement() {
       list.append(card); continue;
     }
     const saved = showCaptures.get(item.command);
-    const observed = operationalEvidence.captures.find(c => [c.target.command, ...c.target.arguments].join(' ') === item.command);
+    if (item.fields?.size) card.append(span('Propriétés recherchées : ' + [...item.fields].map(field => fieldLabels[field] || field).join(', '), 'proof-note'));
     const state = document.createElement('p'); state.className = 'proof-note';
     state.textContent = saved ? 'Fichier chargé en mémoire.' : 'Aucune capture importée.';
     if (observed) state.textContent += ` Dernière analyse : ${observed.result.status} · complétude qualifiée : ${observed.qualified_completeness}${observed.diagnostics.length ? ' · ' + observed.diagnostics.join(', ') : ''}.`;
     card.append(state);
+    for (const field of observed?.result.fields || []) {
+      if (!Object.hasOwn(fieldLabels, field.name) || field.coverage !== 'OBSERVED') continue;
+      const value = field.value;
+      const display = field.name === 'tty_inventory' ? `${value.length} ligne(s)` :
+        typeof value === 'boolean' ? (value ? 'activé' : 'désactivé') :
+        typeof value === 'object' ? (value.protocols.length ? value.protocols.join(' ') : value.mode) : String(value);
+      card.append(span(`${fieldLabels[field.name]} : ${display}`, 'proof-note'));
+    }
+    for (const finding of linked.filter(f => f.status === 'NEEDS_REVIEW')) {
+      card.append(span(`${finding.check_id} · ${finding.reason}`, 'proof-note'));
+    }
     if (supported.has(item.target.command)) {
       const label = document.createElement('label'); label.className = 'proof-note'; label.textContent = 'Complétude déclarée ';
       const completeness = document.createElement('select'); completeness.setAttribute('aria-label', 'Complétude ' + item.command);

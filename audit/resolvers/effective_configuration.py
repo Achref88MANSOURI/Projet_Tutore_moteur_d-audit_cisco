@@ -14,6 +14,7 @@ from .routing_common import Authentication, Key, Property, Relation, Scope
 from .terminal_lines import ObservedPlatform, TerminalInventory, resolve_platform, resolve_terminals
 from .snmp import SNMPInventory, resolve_snmp
 from .rsa_ssh import RSASSHContext, resolve_rsa_ssh
+from schemas.operational_evidence_v1 import Capture
 
 
 @dataclass(frozen=True)
@@ -49,6 +50,7 @@ class EffectiveConfiguration:
     snmp: SNMPInventory | None = None
     operational_qualified: bool = False
     rsa_ssh: RSASSHContext | None = None
+    service_captures: tuple[Capture, ...] = ()
 
     @classmethod
     def build(cls, document, *, input_completeness, platform_family,
@@ -67,6 +69,7 @@ class EffectiveConfiguration:
         snmp = None
         rsa_ssh = None
         operational_qualified = False
+        service_captures = ()
         if trusted and operational_transaction is not None:
             from show_parsers.transaction import OperationalTransaction
             if type(operational_transaction) is OperationalTransaction:
@@ -76,6 +79,8 @@ class EffectiveConfiguration:
                 tty = resolve_terminals(document, bundle.captures, platform_family, observed_platform)
                 snmp = resolve_snmp(document, bundle, platform_family, observed_platform)
                 rsa_ssh = resolve_rsa_ssh(document, bundle.captures, platform_family, observed_platform)
+                service_captures = tuple(c for c in bundle.captures if c.target.command in (
+                    'show version', 'show cdp', 'show logging', 'show line'))
         return cls(
             input_completeness=input_completeness,
             platform_family=platform_family,
@@ -88,6 +93,7 @@ class EffectiveConfiguration:
             snmp=snmp,
             rsa_ssh=rsa_ssh,
             operational_qualified=operational_qualified,
+            service_captures=service_captures,
         )
 
     def qualifies(self, *, family=None, platforms=('ios', 'iosxe')):
@@ -108,9 +114,11 @@ class EffectiveConfiguration:
     def default(self, value, *, rule, reference_id, qualification,
                 family=None, platforms=('ios', 'iosxe'), blocked=False):
         if qualification == 'IOS_15_MT_SYSLOG':
-            release = self.software_version or ''
-            if self.platform_family != 'ios' or not re.fullmatch(
-                    r'15\.\d+\(\d+[a-z]?\)[MT]\d*[a-z]?', release, re.I):
+            platform = self.observed_platform
+            observed = platform.version if platform and platform.family == 'ios' and not platform.conflict else None
+            release = observed or self.software_version or ''
+            if (self.platform_family != 'ios' or (platform and platform.conflict) or not re.fullmatch(
+                    r'15\.\d+\(\d+[a-z]?\)[MT]\d*[a-z]?', release, re.I)):
                 blocked = True
         if blocked or not self.qualifies(family=family, platforms=platforms):
             return EffectiveValue(

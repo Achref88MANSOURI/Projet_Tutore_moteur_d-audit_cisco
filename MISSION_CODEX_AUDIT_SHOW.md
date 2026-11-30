@@ -200,9 +200,17 @@ Parser Python ciblé. Exemples à vérifier : `SSH Enabled - version 2.0`, `Auth
 
 Tests RSA : clés publiques DER générées en test (1024, 2048, 3072), taille explicite, plusieurs clés, nom choisi non conforme, clé inconnue, blob incomplet, non-RSA, incohérence taille déclarée/décodée. Tests SSH : 1.5/1.99/2.0, disabled, 60/120, champs absents, contradiction config/show. N'utiliser aucune clé privée réelle.
 
-## 7. Phase 5 — Interfaces, ACL et contexte topologique
+## 7. Phase 5 — CDP, Syslog, AUX et valeurs par défaut IOS
 
-### 7.1 show ip interface [interface]
+Le périmètre de la Phase 5 couvre sept contrôles. Il utilise les captures `show cdp` pour 2.1.2, `show logging` pour 2.2.1/2.2.3/2.2.5 et l'inventaire puis le détail `show line N` pour 1.2.11. Les contrôles 2.1.3 et 3.1.1 exploitent la configuration et les défauts Cisco qualifiés. L'audit conserve 88 contrôles en configuration seule et 90 en enrichi.
+
+La résolution corrèle configuration et observations scellées. Un conflit reste `NEEDS_REVIEW`. Les événements après l'en-tête du buffer Syslog sont exclus des propriétés projetées. Les transports entrants et sortants sont distincts. L'inventaire associe AUX 0 à la cible absolue de la collecte. Les champs absents conservent une couverture inconnue.
+
+Les formats, matrices de décision, limites et vérifications techniques sont documentés dans [le rapport Phase 5](docs/phase_show_evidence/PHASE_5_CDP_LOGGING_AUX.md).
+
+### Périmètre différé — Interfaces, ACL et contexte topologique
+
+#### show ip interface [interface]
 
 Parser TTP par bloc d'interface + contrôles Python de couverture des champs. Le template NTC `cisco_ios_show_ip_interface.textfsm` inspecté ignore les lignes Proxy ARP et uRPF sans extraire leurs valeurs ; Genie extrait Proxy ARP mais le mode uRPF n'a pas été identifié dans le parser consulté. Ne pas utiliser ces résultats comme preuve suffisante sans extension/test.
 
@@ -218,11 +226,11 @@ GigabitEthernet0/0 is up, line protocol is up
 
 Formats indicatifs : vérifier les variations exactes sur IOS. Normaliser interface canonique, VRF, état administratif/opérationnel si démontré, ACL entrante/sortante avec état explicite, Proxy ARP et Local Proxy ARP séparés, uRPF mode `rx`/`any`, allow-default, options ACL et état de présence. Absence de ligne uRPF ne prouve pas désactivation sans format/version qualifiés. Ne pas confondre `show ip interface brief` avec la commande détaillée. Préserver les sous-interfaces et VRF ; ne pas assimiler lien down à interface hors périmètre.
 
-### 7.2 show ip access-lists [name]
+#### show ip access-lists [name]
 
 Adaptateur Python par en-tête ACL + lignes ACE ; réutiliser les modèles et fonctions sémantiques ACL du normaliseur existant. Séparer syntaxe de sortie et syntaxe de configuration. Reconnaître séquences, standard/extended, actions, protocoles, host/any/wildcards, ports, options et compteurs `(N matches)`. Ne pas considérer les compteurs comme preuve de conformité. Préserver ordre, deny implicite et clauses inconnues. Ne pas trier les ACE arbitrairement. Ne pas prouver qu'une ACL est restrictive sur la seule présence d'un deny ; tenir compte des règles antérieures et de la politique attendue.
 
-### 7.3 Contexte et audit
+#### Contexte et audit
 
 Contexte déclaré séparément : interfaces externes, interfaces à risque, éventuelles exemptions uRPF, réseaux internes/autorisés et politique de filtrage ; listes inconnues distinctes des listes explicitement vides. Une interface peut avoir plusieurs rôles. Ne pas inférer le rôle d'après NAT outside, nom WAN, adresse publique ou description : ce sont des indices uniquement. Valider les références et la complétude déclarée de la politique.
 

@@ -8,10 +8,13 @@ from schemas.operational_evidence_v1 import Capture, FieldCoverage, ParserResult
 from .registry import REGISTRY, identify
 from .rsa import _GENERATED
 from .ssh import SSH_NEGATIVES
+from .cdp import CDP_DISABLED
+from .logging import LOG_BUFFER
 
 _COLOR = re.compile(r'\x1b\[[0-9;]{0,32}m')
 _PROMPT = re.compile(r'([A-Za-z0-9_.-]{1,80})[>#]\s*(.*)')
 _ERROR = re.compile(r'^\s*(?:command authorization failed|permission denied)\b', re.I)
+_SYSLOG_EVENT = re.compile(r'^\s*%[A-Z0-9_]+-[0-7]-[A-Z0-9_]+:', re.I)
 _TRUNCATION = re.compile(r'^\s*(?:\.{3}|…|\[truncated\]|<truncated>)\s*$|(?:\.{3}|…)\s*$', re.I)
 
 
@@ -35,6 +38,7 @@ def inspect(raw, target, filtered, hostname):
     lines = text.strip('\n').split('\n')
     hosts = set()
     body = []
+    log_buffer = False
     for index, line in enumerate(lines):
         prompt = _PROMPT.fullmatch(line.strip())
         content = prompt[2] if prompt else line.strip()
@@ -60,7 +64,11 @@ def inspect(raw, target, filtered, hostname):
         expected_negative = target.command == 'show snmp' and line.strip().casefold() == '%snmp agent not enabled'
         expected_negative |= target.command == 'show ip ssh' and line.strip().casefold() in SSH_NEGATIVES
         expected_negative |= target.command == 'show crypto key mypubkey rsa' and bool(_GENERATED.fullmatch(line.strip()))
-        if not expected_negative and (line.lstrip().startswith('%') or _ERROR.match(line)):
+        expected_negative |= target.command == 'show cdp' and bool(CDP_DISABLED.fullmatch(content))
+        if target.command == 'show logging' and LOG_BUFFER.fullmatch(content):
+            log_buffer = True
+        percent_error = line.lstrip().startswith('%') and not (log_buffer and _SYSLOG_EVENT.match(line))
+        if not expected_negative and (percent_error or _ERROR.match(line)):
             issues.append(('CLI_ERROR', 'INVALID'))
         if _TRUNCATION.search(line):
             issues.append(('TRUNCATED', 'PARTIAL'))

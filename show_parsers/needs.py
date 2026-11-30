@@ -1,4 +1,5 @@
 """Supplementary evidence requests for the current catalogue and its exclusions."""
+from audit.resolvers.rsa_ssh import RSAState
 from schemas.operational_evidence_v1 import CommandTarget, EvidenceNeed
 
 
@@ -50,7 +51,12 @@ def evidence_needs(report, context, reason_codes, detail_requests=(), *, capture
         capture('show snmp engineid', {'1.5.10'}, ('local_engine', 'remote_engines'))
     if context.snmp_notifications_required is True and not usable('show snmp host', 'hosts', complete=True):
         capture('show snmp host', review & {'1.5.7'}, ('hosts',))
-    capture('show crypto key mypubkey rsa', (review | excluded) & {'2.1.1.1.3'}, ('rsa_keys',))
+    rsa_control = '2.1.1.1.3'
+    rsa_state = reason_codes.get(rsa_control)
+    rsa_controls = (review | excluded) & {rsa_control}
+    if isinstance(rsa_state, RSAState) and rsa_state.needs_capture:
+        rsa_controls.add(rsa_control)
+    capture('show crypto key mypubkey rsa', rsa_controls, ('rsa_keys',))
     ssh_controls = review & {'2.1.1.1.4', '2.1.1.1.5', '2.1.1.2'}
     ssh = [c for c in captures if c.target.command == 'show ip ssh' and not c.diagnostics]
     if len(ssh) == 1 and ssh[0].result.value('enabled') is False:
@@ -84,4 +90,20 @@ def evidence_needs(report, context, reason_codes, detail_requests=(), *, capture
         controls = tuple(sorted(cid for cid, reason in reason_codes.items() if reason == code))
         if controls:
             needs.append(EvidenceNeed(reason_code=code, controls=controls))
+    # Several predicates can request different fields from the same capture.
+    by_target = {need.target: i for i, need in enumerate(needs) if need.target is not None}
+    for request in reason_codes.values():
+        if not isinstance(request, EvidenceNeed):
+            continue
+        position = by_target.get(request.target)
+        if position is None:
+            by_target[request.target] = len(needs)
+            needs.append(request)
+            continue
+        existing = needs[position]
+        needs[position] = EvidenceNeed(
+            reason_code='CAPTURE_REQUIRED', target=existing.target, condition=existing.condition or request.condition,
+            controls=tuple(sorted(set(existing.controls + request.controls))),
+            required_fields=tuple(dict.fromkeys(existing.required_fields + request.required_fields)),
+        )
     return tuple(needs)

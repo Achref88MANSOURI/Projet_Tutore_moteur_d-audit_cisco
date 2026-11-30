@@ -2,8 +2,23 @@
 from dataclasses import dataclass
 
 from ..models import AuditStatus as S
+from ..resolvers.rsa_ssh import RSAState
 
 CONTROLS = frozenset({'2.1.1.1.3', '2.1.1.1.4', '2.1.1.1.5', '2.1.1.2'})
+
+_RSA_REVIEW_REASONS = {
+    RSAState.CONFIGURATION_UNQUALIFIED: 'The platform or configuration coverage for RSA selection is not qualified',
+    RSAState.CAPTURE_MISSING: 'The RSA public key inventory has not been supplied',
+    RSAState.CAPTURE_UNUSABLE: 'The supplied RSA capture was rejected or does not establish any usable inventory',
+    RSAState.INVENTORY_INCOMPLETE: 'A qualified complete RSA inventory is required to establish compliance or absence of the selected pair',
+    RSAState.SELECTION_UNKNOWN: 'The RSA inventory does not establish which key is selected for SSH',
+    RSAState.SELECTION_AMBIGUOUS: 'Multiple RSA keys with the selected name prevent establishing the SSH linkage',
+    RSAState.USAGE_UNKNOWN: 'The selected key has no qualified RSA usage',
+    RSAState.USAGE_UNSUITABLE: 'The selected name identifies a specialized key rather than a qualified General Purpose key for SSH',
+    RSAState.SIZE_UNKNOWN: 'The selected key modulus is not established by valid public RSA DER',
+    RSAState.SIZE_CONFLICT: 'The selected key has conflicting announced and decoded RSA sizes',
+    RSAState.SOURCE_CONFLICT: 'Observed SSH state and the RSA inventory disagree about the selected key or the RSA prerequisite',
+}
 
 
 @dataclass(frozen=True)
@@ -23,14 +38,14 @@ def evaluate(cid, context, configured):
         return RSASSHAssessment((status, paths, detail), sources, code)
     if cid == '2.1.1.1.3':
         state, bits = inv.rsa(context)
-        if state == 'CONFLICT':
-            return result(S.NEEDS_REVIEW, 'RSA public size, selection or SSH absence observations conflict; no key is substituted')
-        if state == 'MISSING':
-            return result(S.FAIL, 'The explicitly selected RSA pair is absent from the qualified inventory, or the documented SSH response establishes its missing RSA prerequisite')
-        if state == 'QUALIFIED':
+        if state == RSAState.SELECTED_KEY_MISSING:
+            return result(S.FAIL, 'The configured RSA selection names a pair absent from the qualified complete inventory')
+        if state == RSAState.PREREQUISITE_MISSING:
+            return result(S.FAIL, 'The qualified SSH response establishes that the RSA prerequisite for SSH is missing')
+        if state == RSAState.QUALIFIED:
             return result(S.PASS if bits >= 2048 else S.FAIL,
                           f'The explicitly selected General Purpose RSA public key decodes to {bits} bits; CIS requires at least 2048, independently of SSH availability')
-        return result(S.NEEDS_REVIEW, 'A qualified selected RSA key and valid public DER are required; unknown usage, implicit ordering, generation history and announced size alone do not establish the effective modulus')
+        return result(S.NEEDS_REVIEW, _RSA_REVIEW_REASONS[state], state)
     prop = inv.property(field, context)
     if not prop.qualified:
         return result(S.NEEDS_REVIEW, 'Platform or the last relevant SSH setting is not qualified')
@@ -40,6 +55,8 @@ def evaluate(cid, context, configured):
     if provided and inv.usable('show ip ssh') is None:
         return result(S.NEEDS_REVIEW, 'The supplied SSH observation was rejected or conflicts with another capture')
     if field == 'ssh_version':
+        if not provided and prop.configured == '1.5':
+            return result(S.FAIL, 'The configured SSH version is 1, below the required version 2. SSH activation is unknown.')
         if inv.ssh_value('enabled') is not True or prop.observed is None:
             return result(S.NEEDS_REVIEW, 'An active SSH protocol version is not established; a configured version or disabled service is not operational compliance')
         if prop.observed in ('1.5', '1.99'):

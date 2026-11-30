@@ -433,6 +433,7 @@ def resolve(state, r):
     if rule == 'services_cdp_run_default':
         system.ip_services.cdp_enabled = None
         state.unbind('system/ip_services/cdp_enabled')
+        state.consumed[line].update(v)
         return
     line_fields = {'services_line_synchronous': ('logging_synchronous', 'enabled'),
                    'services_line_privilege': ('privilege_level', 'level'),
@@ -529,6 +530,7 @@ def resolve(state, r):
     elif rule == 'services_logging_trap_remove':
         system.logging.trap_severity = None
         state.unbind('system/logging/trap_severity')
+        state.consumed[line].update(v)
     elif rule in ('services_ntp_authenticate', 'services_ntp_authenticate_remove'):
         state.assign(system.ntp, 'authentication_enabled', not v.get('removed', False), 'system/ntp', line)
     elif rule in ('services_ntp_auth_key', 'services_ntp_auth_key_format'):
@@ -888,6 +890,7 @@ def resolve(state, r):
     elif rule == 'services_source_route_reset':
         system.ip_services.source_routing = None
         state.unbind('system/ip_services/source_routing')
+        state.consumed[line].update(v)
     # F07 Global Services
     elif rule in ('services_cdp_run', 'services_cdp_run_off'):
         system.ip_services.cdp_enabled = v['enabled']

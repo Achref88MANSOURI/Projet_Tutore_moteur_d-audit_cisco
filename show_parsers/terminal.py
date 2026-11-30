@@ -1,7 +1,10 @@
 """Bounded adapters for the IOS terminal summary and per-line parameter display."""
 import re
+from typing import get_args
 
-from schemas.operational_evidence_v1 import ObservedField, ParserResult, TerminalLine
+from schemas.operational_evidence_v1 import (
+    ObservedField, ParserResult, TerminalLine, TerminalTransports, TransportProtocol,
+)
 
 
 def observed(name, value):
@@ -13,6 +16,8 @@ _HEADER = re.compile(r'Tty\s+(Line\s+)?Typ\s+Tx/Rx\s+A\s+Modem\s+Roty\s+AccO\s+A
 _FOOTER = 'line(s) not in async mode -or- with no hardware support:'
 _LABEL = re.compile(r'Idle EXEC|Idle Session|Modem Answer|Session Dispatch|Session|Dispatch', re.I)
 _NUMBER = r'[0-9]{1,5}'
+_TRANSPORT = re.compile(r'Allowed\s+(input|output)\s+transports\s+are\s+(.*?)\.?', re.I)
+_PROTOCOLS = frozenset(get_args(TransportProtocol))
 
 
 def _row(text, header):
@@ -113,6 +118,27 @@ def _exec_column(header, row):
     return None
 
 
+def _transports(lines):
+    sections = {'input': [], 'output': []}
+    for line in lines:
+        if match := _TRANSPORT.fullmatch(line.strip()):
+            tokens = tuple(match[2].lower().split())
+            if tokens in (('none',), ('all',)):
+                value = TerminalTransports(mode=tokens[0])
+            elif tokens and len(set(tokens)) == len(tokens) and set(tokens) <= _PROTOCOLS:
+                value = TerminalTransports(mode='protocols', protocols=tuple(sorted(tokens)))
+            else:
+                value = None
+            sections[match[1].lower()].append(value)
+    for direction, values in sections.items():
+        if not values:
+            continue
+        if any(value != values[0] for value in values[1:]):
+            yield observed('transport_' + direction, TerminalTransports(mode='conflict'))
+        elif values[0] is not None:
+            yield observed('transport_' + direction, values[0])
+
+
 def _detail(target, lines):
     blocks = [(i, m) for i, line in enumerate(lines)
               if (m := re.match(r'^Line\s+([0-9]{1,5}),\s*Location:', line.strip(), re.I))]
@@ -134,6 +160,7 @@ def _detail(target, lines):
         if summary[0].absolute_id != ordinal:
             return ParserResult(status='INVALID', diagnostics=('LINE_ID_MISMATCH',))
         facts.append(observed('line_type', summary[0].line_type))
+    facts.extend(_transports(lines[start+1:]))
     heads = [i for i in range(start+1, len(lines)) if lines[i].lstrip().lower().startswith('timeouts:')]
     if len(heads) == 1 and heads[0]+1 < len(lines):
         i = heads[0]

@@ -1,5 +1,32 @@
 """Correlate sealed RSA/SSH facts with configured selection; no CLI parsing."""
 from dataclasses import dataclass
+from enum import StrEnum, auto
+
+
+class RSAState(StrEnum):
+    """Private resolution outcomes shared by the verdict and evidence requests."""
+
+    QUALIFIED = auto()
+    CONFIGURATION_UNQUALIFIED = auto()
+    CAPTURE_MISSING = auto()
+    CAPTURE_UNUSABLE = auto()
+    INVENTORY_INCOMPLETE = auto()
+    SELECTION_UNKNOWN = auto()
+    SELECTION_AMBIGUOUS = auto()
+    USAGE_UNKNOWN = auto()
+    USAGE_UNSUITABLE = auto()
+    SIZE_UNKNOWN = auto()
+    SIZE_CONFLICT = auto()
+    SOURCE_CONFLICT = auto()
+    SELECTED_KEY_MISSING = auto()
+    PREREQUISITE_MISSING = auto()
+
+    @property
+    def needs_capture(self):
+        return self in {
+            self.CAPTURE_MISSING, self.CAPTURE_UNUSABLE, self.INVENTORY_INCOMPLETE,
+            self.USAGE_UNKNOWN, self.SIZE_UNKNOWN, self.SIZE_CONFLICT,
+        }
 
 
 @dataclass(frozen=True)
@@ -49,33 +76,50 @@ class RSASSHContext:
                            qualified)
 
     def rsa(self, context):
-        """Return status/bits without inventing implicit key order or usage."""
+        """Resolve the selected key before using inventory completeness."""
+        if not self.platform_ok or not context.qualifies(family='ssh_rsa_keypair_selection_effective'):
+            return RSAState.CONFIGURATION_UNQUALIFIED, None
         command = 'show crypto key mypubkey rsa'
         c = self.usable(command)
         rows = c.result.value('rsa_keys') if c else None
         ssh_capture = self.usable('show ip ssh')
-        absent = (self.ssh_value('rsa_keys_absent') is True and ssh_capture is not None
-                  and ssh_capture.qualified_completeness == 'complete')
-        if not self.platform_ok or not context.qualifies(family='ssh_rsa_keypair_selection_effective'):
-            return 'UNKNOWN', None
+        absent = (ssh_capture is not None and ssh_capture.qualified_completeness == 'complete'
+                  and ssh_capture.result.value('rsa_keys_absent') is True)
         if absent:
-            if rows or self.provided(command) and c is None:
-                return 'CONFLICT', None
-            return 'MISSING', None  # Documented negative in the SSH RSA prerequisite scope.
+            if rows:
+                return RSAState.SOURCE_CONFLICT, None
+            if self.provided(command) and c is None:
+                return RSAState.CAPTURE_UNUSABLE, None
+            return RSAState.PREREQUISITE_MISSING, None
+        if not self.provided(command):
+            return RSAState.CAPTURE_MISSING, None
+        if c is None or rows is None:
+            return RSAState.CAPTURE_UNUSABLE, None
         name = self.configuration.get('rsa_keypair_name')
-        if not name or not c or c.qualified_completeness != 'complete' or rows is None:
-            return 'UNKNOWN', None
+        if not name:
+            return RSAState.SELECTION_UNKNOWN, None
+        complete = c.qualified_completeness == 'complete'
         matches = [key for key in rows if key.key_name == name]
         if not matches:
-            return 'MISSING', None
-        if len(matches) != 1 or matches[0].usage != 'general_purpose':
-            return 'UNKNOWN', None
+            if not complete:
+                return RSAState.INVENTORY_INCOMPLETE, None
+            if self.ssh_value('enabled') is True:
+                return RSAState.SOURCE_CONFLICT, None
+            return RSAState.SELECTED_KEY_MISSING, None
+        if len(matches) != 1:
+            return RSAState.SELECTION_AMBIGUOUS, None
         key = matches[0]
+        if key.usage == 'unknown':
+            return RSAState.USAGE_UNKNOWN, None
+        if key.usage != 'general_purpose':
+            return RSAState.USAGE_UNSUITABLE, None
         if key.size_consistency == 'conflict':
-            return 'CONFLICT', None
+            return RSAState.SIZE_CONFLICT, None
         if key.decode_state != 'VALID_DER' or key.decoded_bits is None:
-            return 'UNKNOWN', None
-        return 'QUALIFIED', key.decoded_bits
+            return RSAState.SIZE_UNKNOWN, None
+        if key.decoded_bits >= 2048 and not complete:
+            return RSAState.INVENTORY_INCOMPLETE, None
+        return RSAState.QUALIFIED, key.decoded_bits
 
 
 def resolve_rsa_ssh(document, captures, platform_family, platform):

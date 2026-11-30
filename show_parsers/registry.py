@@ -11,6 +11,8 @@ from .terminal import parse_line
 from .snmp import parse_snmp
 from .rsa import parse_rsa
 from .ssh import parse_ssh
+from .cdp import parse_cdp
+from .logging import parse_logging
 
 
 @dataclass(frozen=True)
@@ -23,7 +25,9 @@ class Adapter:
 REGISTRY: Mapping[str, Adapter | None] = MappingProxyType({
     **dict.fromkeys(get_args(Command)),
     'show version': Adapter(parse_version, 'ios-version-v1'),
-    'show line': Adapter(parse_line, 'ios-lines-v1'),
+    'show line': Adapter(parse_line, 'ios-lines-v2'),
+    'show cdp': Adapter(parse_cdp, 'ios-cdp-v1'),
+    'show logging': Adapter(parse_logging, 'ios-logging-v1'),
     'show crypto key mypubkey rsa': Adapter(parse_rsa, 'ios-rsa-v1'),
     'show ip ssh': Adapter(parse_ssh, 'ios-ssh-v1'),
     **{command: Adapter(parse_snmp, 'ios-snmp-v1') for command in (

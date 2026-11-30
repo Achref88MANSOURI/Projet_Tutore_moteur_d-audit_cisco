@@ -1,12 +1,12 @@
 # DEVELOPMENT_STATE — Cisco Audit Engine
 
-> Checkpoint vivant, mis à jour le 2026-11-29 après l’implémentation et les vérifications ciblées de la Phase 4 RSA/SSH. La validation indépendante de la Phase 4 relève de l’équipe.
+> Checkpoint vivant, mis à jour le 2026-11-29 après le diagnostic et les corrections ciblées de la Phase 5B.
 
 ## 1. Objectif et sources de vérité
 - Workspace : `C:\Users\achre\tutoré\network-config-normalizer-ttp`.
 - Objectif : audit déterministe Cisco IOS 15, enrichi par des sorties show importées manuellement ; CIS IOS 15 v4.1.1, niveaux 1+2.
 - Règles permanentes : `AGENTS.md`. Spécification : `MISSION_CODEX_AUDIT_SHOW.md` (racine). Lire uniquement la section utile.
-- HEAD vérifié `bc95d1c275dce92f164671bb54365787d189dc96`. Le workspace était propre avant la Phase 4. Les corrections 3B sont intégrées au commit de référence et les changements Phase 4 sont locaux.
+- HEAD vérifié `49ce71b65d13df2391e158ca62cc7281bdbc478a`. La Phase 5 s’appuie sur les changements locaux de la Phase 4B validée. Le réglage local `.codex/config.toml` a été conservé.
 
 ## 2. Carte technique (présence vérifiée ; relire les contrats si touchés)
 - Configuration brute → TTP → `RouterContractV1` + `ConfigurationEvidence`.
@@ -17,6 +17,7 @@
 - `audit/resolvers/terminal_lines.py`, `audit/rules/{terminal_lines,cis_scope,cis_relations}.py` : résolution et contrôles concernés par Phase 2.
 - `show_parsers/snmp.py`, `audit/{resolvers,rules}/snmp.py` : adaptateurs, corrélation et prédicats opérationnels SNMP ; `docs/phase_show_evidence/PHASE_3_SNMP.md` : sources, formats, limites et procédure.
 - `show_parsers/{rsa,ssh}.py` et `audit/{resolvers,rules}/rsa_ssh.py` traitent les preuves et verdicts RSA/SSH. Le rapport `docs/phase_show_evidence/PHASE_4_RSA_SSH.md` documente les formats, les arbitrages et la vérification.
+- `show_parsers/{cdp,logging,terminal}.py` et `audit/{resolvers,rules}/ios_services.py` traitent CDP, Syslog, AUX, BOOTP et IP Source Routing. Le rapport `docs/phase_show_evidence/PHASE_5_CDP_LOGGING_AUX.md` détaille les décisions.
 - `tests/test_operational_tty.py`, `tests/test_operational_evidence.py`, `tests/test_ios_evidence.py` : tests ciblés. `docs/phase_show_evidence/compare_labs.py` : comparateur des LAB, selon rapport Phase 1.
 
 ## 3. État des phases
@@ -30,8 +31,10 @@
 | 6A UI minimale (ancienne proposition 2.1) | Implémentée, validation ciblée réussie | Besoins structurés, imports TXT dynamiques, complétude, captures conservées, réaudit et exports actualisés ; voir §5. |
 | 3 SNMP | Livrée | Six adaptateurs, preuves typées et scellées, contrôles SNMP enrichis et contexte métier. |
 | 3B G/H/I/L | Validation indépendante réussie selon l’équipe | V2 après correction. 24/24 scénarios, 42/42 requêtes HTTP et 3 927 assertions satisfaites. |
-| 4 RSA/SSH | Implémentée et vérifiée techniquement | Deux adaptateurs, réintégration de 2.1.1.1.3 et preuves pour trois contrôles SSH. Validation indépendante à réaliser. |
-| 5 Interfaces/ACL | À faire | Voir mission §7. |
+| 4 RSA/SSH | Implémentée et testée par l’équipe | V2 sur `49ce71b` donne 63/73 scénarios, 91/91 réponses HTTP 200 et 9 504/9 516 assertions. Les 12 écarts ciblés concernent les verdicts et les besoins. |
+| 4B RSA/SSH | Validation indépendante réussie | Rejeu V2 archivé `RESULTATS_PHASE4_GL_V2_20261129_200658_823453`. 73/73 scénarios, 91/91 HTTP 200 et 9 516/9 516 assertions. |
+| 5 CDP, Syslog, AUX, BOOTP et IP Source Routing | Implémentée. Campagne V1 consultée | 110/125 scénarios, 143/143 HTTP 200, 12 102/12 118 assertions et 1 345/1 345 assertions CIS. Les 16 écarts sont des attentes du harnais. |
+| 5B Diagnostic et corrections | Vérifications ciblées réussies | P46, remises au défaut trap. Contradictions AUX entre inventaire et détail ou entre sélection configurée et `all` observé. Rejeu indépendant à réaliser par l’équipe. |
 | 6 Intégration finale | Partielle, 6A livrée | Adaptations SNMP et RSA/SSH disponibles dans l’interface dynamique. Autres travaux au §8 de la mission. |
 | 7 Validation finale | À faire | Équipe : oracles, cas limites et non-régression. |
 
@@ -58,13 +61,27 @@
 - Ensuite : captures tronquées et contradictoires, TTY présentes (AAA et timeout), limites 600/601 s, inventaire partiel. Campagne A–F au jalon, via comparateur déterministe, non via analyse LLM de 528 lignes.
 - Lancement rapporté : `.\.venv\Scripts\python.exe webapp.py` (exécutable présent, serveur non lancé pendant l'initialisation). API `POST http://127.0.0.1:8000/api/analyze`, champs `configuration`, `os_family`, `input_completeness`, `audit_mode`, `show_outputs` (command/output/declared_completeness) et `security_context` facultatif ; transport et contrat confirmés par lecture ciblée.
 
-## 7. Dernière tâche — Phase 4 RSA/SSH
+## 7. Phase 4B RSA/SSH
 
-- Le PDF CIS local a été relu aux pages imprimées 94–101 et les formats ont été vérifiés dans les sources Cisco. Les exemples A/B du ZIP fourni ont été lus comme données synthétiques. L’historique G/H/I/L demeure dans `docs/phase_show_evidence/PHASE_3B_GHIL.md`.
-- L’inventaire RSA typé conserve les usages et les métadonnées reconnues. Le décodeur accepte le DER public canonique et compare sa taille avec l’annonce. L’évaluateur utilise la sélection explicite qualifiée. Une demande générique de clé dans une capture SSH qualifiée peut établir le prérequis manquant. Une taille annoncée seule, une clé implicite et les formats anciens non qualifiés restent à examiner.
-- Les propriétés `show ip ssh` alimentent timeout, retries et version sans écraser le running-config. Timeout 61–120 et zéro restent `NORMATIVE_AMBIGUITY`. Une désactivation ne qualifie aucun PASS de version. Les politiques de timeout et de retries explicitement configurées restent évaluables.
-- `requirements.lock` et `wheelhouse/` ajoutent cryptography 50.0.2, cffi 2.1.1 et pycparser 3.12. L’installation locale s’est faite hors ligne depuis les wheels du projet. Les paramètres de taille et de cardinalité restent à 16 captures, 256 Kio par capture et 1 Mio cumulé. Les captures globales consomment ce même budget, dont le solde est disponible pour les détails TTY.
-- La sélection pytest RSA/SSH, UI et témoins SNMP/TTY a donné 31 réussites en 59,76 s, suivies de 2 réussites en 20,54 s après le garde-fou de complétude pour l’absence RSA. Le parcours HTTP réel valide le JSON, les exports et les périmètres 88/90. Dans A/B, les rapports de configuration seule correspondent à l’évaluateur de HEAD avec les mêmes faits normalisés. Le rapport Phase 4 donne les fichiers, les commandes et les limites.
-- Reprise par l’équipe pour la validation indépendante de la Phase 4. Pour un essai manuel, installer le verrou avec `setup.ps1` et redémarrer le serveur avant d’importer les captures. La Phase 5 demeure à faire.
+- Reproduction locale des quatre causes sur R04, R05, R20, R21, R22, R32 et R34 à partir du corpus indépendant V2 en lecture seule. Détail des règles, fichiers, tests et instructions dans `docs/phase_show_evidence/PHASE_4B_RSA_SSH.md`. Les sources normatives et formats restent décrits dans `PHASE_4_RSA_SSH.md`.
+- `2.1.1.2` conserve le FAIL d’une version 1 configurée et qualifiée sans capture SSH. Le finding sépare le réglage et l’activation du service. Les captures rejetées et les contradictions restent à examiner.
+- `2.1.1.1.3` traite comme contradiction une clé sélectionnée absente de l’inventaire complet alors que SSH est observé actif. Une clé faible individuelle qualifiée reste un FAIL même avec inventaire partiel. Le PASS et l’absence déduite restent soumis à la complétude. Une syntaxe inconnue avant les données empêche d’utiliser une clé en preuve individuelle. R29 sans `Key type` reste qualifié.
+- Les états privés du résolveur pilotent la demande RSA. Ils écartent la redemande d’un inventaire déjà qualifié quand la liaison SSH reste indéterminée. Schémas, seuils CIS et limites de 16 captures, 256 Kio par capture et 1 Mio cumulé sont conservés.
+- Vérifications locales réussies. 55 tests pytest ciblés, 1 ignoré pour ZIP facultatif absent, trois réponses HTTP 200, exports 88/90 et témoins SNMP/TTY. Les oracles ciblés de 12 variantes RSA/SSH, trois étapes LAB-H et deux mutations SNMP correspondent. Les 88 findings et le document normalisé LAB-H en configuration seule correspondent à la référence archivée. Compilation et `git diff --check` réussis.
+- Rejeu indépendant V2 confirmé par `synthese.json` dans l’archive `RESULTATS_PHASE4_GL_V2_20261129_200658_823453`. L’archive indique un workspace avec modifications sur `49ce71b`.
+
+## 8. Phase 5 CDP, Syslog et AUX
+
+- Corrélation des observations qualifiées pour 2.1.2, 2.2.1, 2.2.3, 2.2.5 et 1.2.11. Les captures Syslog projettent les paramètres typés de l’en-tête. Le buffer et les destinations n’entrent pas dans le contrat public.
+- Résolution de la dernière commande couverte et des défauts IOS 15 pour 2.1.2, 2.1.3 et 3.1.1. CDP exige un modèle qualifié pour appliquer l’exception Cisco 10000. BOOTP traite séparément le serveur BOOTP et l’ignorance des requêtes par DHCP. Le document normalisé reste la représentation de la configuration.
+- Les besoins structurés regroupent les contrôles par commande et ciblent AUX par numéro absolu résolu. Les conflits qualifiés expliquent une revue avec les sources disponibles. L’interface montre les champs recherchés et les observations publiques pertinentes.
+- 42 tests ciblés réussis, dont HTTP, exports 88/90 et témoins RSA/SSH/SNMP/TTY. Rejeu final de 11 tests après le dernier ajustement Syslog, compilation, rendu JavaScript avec DOM simulé et `git diff --check` réussis. Comparaison en configuration seule de LAB-G et LAB-H avec l’archive Phase 4B. Les documents normalisés correspondent et trois verdicts évoluent, tous pour BOOTP ou IP Source Routing.
+
+## 9. Dernière tâche — Phase 5B
+
+- P46 a reproduit `logging_trap_effective` non couvert après `no logging trap`. Le reset est désormais couvert et peut établir le seuil `informational` sur IOS 15M&T qualifié, sans valeur synthétique dans `RouterContractV1`. P46 revient `PASS` avec la capture de version. P18 et P36 restent en revue, P35 conserve `PASS`.
+- AUX compare le type qualifié du détail avant de déduire l’absence à partir du tableau. Le transport `all` observé contredit une liste configurée limitée. La structure des transports, les diagnostics de pagination et la projection des captures CDP contradictoires sont compatibles avec le contrat existant.
+- 48 tests ciblés réussis, huit cas du corpus rejoués en lecture seule, P46 HTTP 200, exports 88/90, compilation et `git diff --check`. Les fichiers, causes, sources et limites sont dans [le rapport Phase 5B](phase_show_evidence/PHASE_5B_DIAGNOSTIC.md).
+- Reprise indépendante par l’équipe. Adapter les assertions AUX aux champs structurés, accepter `PARTIAL` sans faits en cas de pagination ou de contradictions CDP, puis rejouer la campagne.
 
 Règle de maintenance : conserver ce fichier court (objectif 80–120 lignes maximum), remplacer les informations obsolètes plutôt qu'ajouter des journaux. Écrire un checkpoint après chaque sous-tâche fonctionnelle, avant une campagne longue et avant de terminer. Réconcilier avec Git et le code ciblé au démarrage. Archiver les rapports détaillés ailleurs et les référencer plutôt que les recopier. Ne pas consigner les secrets ni les sorties CLI brutes. Ne pas démarrer la phase suivante sans demande.

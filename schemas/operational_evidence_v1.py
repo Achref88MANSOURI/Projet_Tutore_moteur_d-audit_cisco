@@ -10,7 +10,7 @@ ParseStatus = Literal['SUCCESS', 'EMPTY_CONFIRMED', 'PARTIAL', 'UNSUPPORTED', 'I
 Command = Literal['show version', 'show line', 'show snmp user', 'show snmp engineid',
                   'show snmp community', 'show snmp group', 'show snmp host', 'show snmp',
                   'show crypto key mypubkey rsa', 'show ip ssh', 'show ip interface',
-                  'show ip access-lists']
+                  'show ip access-lists', 'show cdp', 'show logging']
 Identifier = Annotated[str, Field(pattern=r'^[A-Za-z0-9_][A-Za-z0-9_./:-]{0,79}$')]
 InterfaceName = Annotated[str, Field(pattern=r'^[A-Za-z][A-Za-z-]*[0-9][A-Za-z0-9./:-]{0,60}$')]
 CaptureId = Annotated[str, Field(pattern=r'^capture-[1-9][0-9]?$')]
@@ -19,7 +19,7 @@ Timestamp = Annotated[str, Field(max_length=35, pattern=r'^\d{4}-\d\d-\d\dT\d\d:
 Diagnostic = Literal['NO_ADAPTER', 'EMPTY_OUTPUT', 'PAGINATED', 'FILTERED', 'TRUNCATED',
                      'CLI_ERROR', 'COMMAND_MISMATCH', 'DEVICE_MISMATCH', 'TERMINAL_CONTROL',
                      'DUPLICATE', 'CONFLICTING_OUTPUTS', 'PARSER_ERROR', 'MULTIPLE_COMMANDS',
-                     'LINE_ID_MISMATCH', 'CONFLICTING_LINE_TYPE']
+                     'LINE_ID_MISMATCH', 'CONFLICTING_LINE_TYPE', 'CONFLICTING_FIELDS']
 MAX_CAPTURES = 16
 MAX_CAPTURE_BYTES = 256 * 1024
 MAX_TOTAL_BYTES = 1024 * 1024
@@ -76,7 +76,10 @@ class CommandTarget(StrictModel):
 # These are the properties a future adapter must account for. Missing fields stay unknown.
 RELEVANT_FIELDS = MappingProxyType({
     'show version': ('os_family', 'version', 'iosd_version', 'model', 'image', 'hostname'),
-    'show line': ('tty_inventory', 'line_identity', 'line_type', 'idle_exec_seconds', 'timeout_state'),
+    'show line': ('tty_inventory', 'line_identity', 'line_type', 'idle_exec_seconds', 'timeout_state',
+                  'transport_input', 'transport_output'),
+    'show cdp': ('cdp_enabled',),
+    'show logging': ('logging_enabled', 'console_enabled', 'console_severity', 'trap_enabled', 'trap_severity'),
     'show snmp': ('snmp_agent_enabled',),
     'show snmp user': ('users',),
     'show snmp engineid': ('local_engine', 'remote_engines'),
@@ -98,6 +101,21 @@ class TerminalLine(StrictModel):
     relative_id: LineOrdinal | None = None
     displayed_id: Identifier
     line_type: Annotated[str, Field(pattern=r'^[A-Z][A-Z0-9_-]{0,15}$')]
+
+
+TransportProtocol = Literal['acercon', 'lat', 'mop', 'nasi', 'pad', 'rlogin', 'ssh', 'telnet', 'udptn', 'v120']
+
+
+class TerminalTransports(StrictModel):
+    mode: Literal['none', 'all', 'protocols', 'conflict']
+    protocols: tuple[TransportProtocol, ...] = Field(default=(), max_length=10)
+
+    @model_validator(mode='after')
+    def valid_protocols(self) -> Self:
+        if ((self.mode == 'protocols') != bool(self.protocols)
+                or len(set(self.protocols)) != len(self.protocols)):
+            raise ValueError('Invalid transport selection')
+        return self
 
 
 Pseudonym = Annotated[str, Field(pattern=r'^snmp-[a-f0-9]{64}$')]
@@ -196,7 +214,8 @@ FactName = Literal['rsa_keys', 'enabled', 'ssh_version', 'timeout', 'retries', '
                    'users', 'communities', 'groups', 'hosts', 'local_engine', 'remote_engines',
                    'idle_exec_seconds', 'snmp_agent_enabled', 'tty_inventory', 'line_identity',
                    'line_type', 'timeout_state', 'os_family', 'version', 'iosd_version', 'model',
-                   'image', 'hostname']
+                   'image', 'hostname', 'cdp_enabled', 'logging_enabled', 'console_enabled',
+                   'console_severity', 'trap_enabled', 'trap_severity', 'transport_input', 'transport_output']
 FactValue = bool | Annotated[int, Field(ge=0, le=2147483647)] | Annotated[str, Field(
     min_length=1, max_length=180, pattern=r'^[A-Za-z0-9_./:()+-]+$')]
 
@@ -204,7 +223,7 @@ FactValue = bool | Annotated[int, Field(ge=0, le=2147483647)] | Annotated[str, F
 class ObservedField(StrictModel):
     name: FactName
     coverage: Literal['OBSERVED', 'EXPLICIT_ABSENCE', 'UNKNOWN']
-    value: (FactValue | Annotated[tuple[TerminalLine, ...], Field(max_length=2048)]
+    value: (FactValue | TerminalTransports | Annotated[tuple[TerminalLine, ...], Field(max_length=2048)]
             | Annotated[tuple[RSAKeyObservation, ...], Field(max_length=64)]
             | Annotated[tuple[SNMPUser, ...], Field(max_length=512)]
             | Annotated[tuple[SNMPCommunity, ...], Field(max_length=512)]
@@ -219,9 +238,14 @@ class ObservedField(StrictModel):
                         'rsa_keys': tuple, 'snmp_agent_enabled': bool, 'idle_exec_seconds': int,
                         'line_identity': int, 'tty_inventory': tuple, 'users': tuple,
                         'communities': tuple, 'groups': tuple, 'hosts': tuple,
-                        'remote_engines': tuple}.get(self.name, str)
+                        'remote_engines': tuple, 'cdp_enabled': bool, 'logging_enabled': bool,
+                        'console_enabled': bool, 'trap_enabled': bool, 'console_severity': int,
+                        'trap_severity': int, 'transport_input': TerminalTransports,
+                        'transport_output': TerminalTransports}.get(self.name, str)
             if type(self.value) is not expected:
                 raise ValueError('Invalid observed value')
+            if self.name in ('console_severity', 'trap_severity') and not 0 <= self.value <= 7:
+                raise ValueError('Invalid syslog severity')
             row_type = {'rsa_keys': RSAKeyObservation, 'users': SNMPUser, 'communities': SNMPCommunity, 'groups': SNMPGroup,
                         'hosts': SNMPHost, 'remote_engines': SNMPRemoteEngine,
                         'tty_inventory': TerminalLine}.get(self.name)

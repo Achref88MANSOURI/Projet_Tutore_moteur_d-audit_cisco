@@ -65,6 +65,11 @@ def finding(result, cid):
     return next(f for f in result.audit.findings if f.check_id == 'CIS-' + cid)
 
 
+def requests_rsa(result):
+    return any(n.target and n.target.command == RSA and IDS[0] in n.controls
+               for n in result.operational_evidence.needs)
+
+
 @pytest.mark.parametrize('bits', [1024, 2048, 3072])
 def test_rsa_der_size_and_no_raw_key_projection(public_keys, bits):
     c = capture(RSA, block(public_keys[bits]))
@@ -223,6 +228,120 @@ def test_conflicting_config_show_and_disabled_service():
     assert finding(unknown, IDS[3]).status.value == 'PASS'
 
 
+@pytest.mark.parametrize('version,observed,expected', [
+    (1, None, 'FAIL'), (2, None, 'NEEDS_REVIEW'),
+    (1, '1.5', 'FAIL'), (2, '2.0', 'PASS'),
+    (2, '1.99', 'NEEDS_REVIEW'), (1, '2.0', 'NEEDS_REVIEW'),
+    (None, '1.99', 'FAIL'), (None, '1.5', 'FAIL'), (None, '2.0', 'PASS'),
+])
+def test_ssh_version_configured_and_observed_matrix(version, observed, expected):
+    config = CFG + (f'ip ssh version {version}\n' if version is not None else '')
+    captures = [raw(SSH, ssh(observed))] if observed is not None else []
+    f = finding(run(*captures, configuration=config), IDS[3])
+    assert f.status.value == expected
+    if version == 1 and observed is None:
+        assert f.applicability == 'APPLICABLE'
+        assert 'configured' in f.reason and 'SSH activation is unknown' in f.reason
+        assert not f.operational_sources
+        assert any(e.json_pointer == '/system/management/ssh/version' and e.observed_value == 1
+                   for e in f.evidence)
+
+
+@pytest.mark.parametrize('rewrite', ['no ip ssh version 1', 'ip ssh version 3'])
+def test_ssh_v1_rewrite_does_not_prove_configured_violation(rewrite):
+    r = run(configuration=CFG + 'ip ssh version 1\n' + rewrite + '\n')
+    assert finding(r, IDS[3]).status.value == 'NEEDS_REVIEW'
+
+
+@pytest.mark.parametrize('observations', [
+    ('% Invalid input detected',),
+    (ssh('1.5') + '\nSSH Enabled - version 2.0',),
+    (ssh('1.5'), ssh('2.0')),
+])
+def test_ssh_rejected_capture_is_not_an_absent_capture(observations):
+    r = run(*(raw(SSH, output) for output in observations), configuration=CFG + 'ip ssh version 1\n')
+    f = finding(r, IDS[3])
+    assert f.status.value == 'NEEDS_REVIEW' and f.operational_sources
+    assert all(not c.result.fields for c in r.operational_evidence.captures)
+
+
+def test_rsa_missing_selected_key_checks_ssh_state(public_keys):
+    data = block(public_keys[3072], name='OTHER-KEY')
+    r = run(raw(RSA, data), raw(SSH, ssh()))
+    f = finding(r, IDS[0])
+    assert f.status.value == 'NEEDS_REVIEW' and 'disagree' in f.reason
+    assert f.operational_sources == ('capture-1', 'capture-2')
+    assert not requests_rsa(r)
+    f = finding(run(raw(RSA, data)), IDS[0])
+    assert f.status.value == 'FAIL' and f.operational_sources == ('capture-1',)
+    assert 'qualified complete inventory' in f.reason
+    assert finding(run(raw(RSA, data, 'partial')), IDS[0]).status.value == 'NEEDS_REVIEW'
+    r = run(raw(RSA, block(public_keys[2048])), raw(SSH, '%Please create RSA keys to enable SSH.'))
+    assert finding(r, IDS[0]).status.value == 'NEEDS_REVIEW'
+
+
+@pytest.mark.parametrize('bits,truncate,completeness,expected', [
+    (1024, None, 'partial', 'FAIL'), (1024, 'other', 'complete', 'FAIL'),
+    (2048, None, 'partial', 'NEEDS_REVIEW'), (2048, 'other', 'complete', 'NEEDS_REVIEW'),
+    (1024, 'selected', 'complete', 'NEEDS_REVIEW'),
+])
+def test_rsa_selected_key_proof_in_partial_inventory(public_keys, bits, truncate, completeness, expected):
+    der = public_keys[bits]
+    output = block(der[:-1] if truncate == 'selected' else der)
+    if truncate == 'other':
+        output += block(public_keys[3072][:-1], name='OTHER-KEY')
+    r = run(raw(RSA, output, completeness))
+    f = finding(r, IDS[0])
+    c, = r.operational_evidence.captures
+    assert c.qualified_completeness == 'partial'
+    assert f.status.value == expected and f.operational_sources == (c.capture_id,)
+    assert requests_rsa(r) == (expected == 'NEEDS_REVIEW')
+    if expected == 'FAIL':
+        selected = next(key for key in c.result.value('rsa_keys') if key.key_name == 'SSH-KEY')
+        assert selected.decode_state == 'VALID_DER' and selected.decoded_bits == 1024
+        assert any(e.json_pointer == '/system/management/ssh/rsa_keypair_name'
+                   and e.observed_value == selected.key_name for e in f.evidence)
+
+
+def test_rsa_unknown_key_metadata_cannot_supply_individual_proof(public_keys):
+    selected = block(public_keys[1024]).replace('Key type: RSA KEYS', 'Key type: EC KEYS')
+    other = block(public_keys[3072][:-1], name='OTHER-KEY')
+    r = run(raw(RSA, selected + other))
+    assert finding(r, IDS[0]).status.value == 'NEEDS_REVIEW'
+    assert r.operational_evidence.captures[0].result.value('rsa_keys') is None
+    assert requests_rsa(r)
+
+
+@pytest.mark.parametrize('reject', ['pagination', 'duplicate_row', 'duplicate_capture', 'conflicting_captures'])
+def test_rsa_rejected_capture_cannot_supply_individual_proof(public_keys, reject):
+    weak = block(public_keys[1024])
+    outputs = {
+        'pagination': [weak + '\n--More--'],
+        'duplicate_row': [weak * 2],
+        'duplicate_capture': [weak, weak],
+        'conflicting_captures': [weak, block(public_keys[3072])],
+    }[reject]
+    r = run(*(raw(RSA, output) for output in outputs))
+    assert finding(r, IDS[0]).status.value == 'NEEDS_REVIEW' and requests_rsa(r)
+    assert all(not c.result.fields for c in r.operational_evidence.captures)
+
+
+def test_rsa_needs_distinguish_selection_from_collectable_inventory(public_keys):
+    qualified = block(public_keys[1024])
+    unrelated = block(public_keys[3072], name='OTHER-KEY')
+    homonyms = block(public_keys[1024], usage='Signature Key') + block(public_keys[2048], usage='Encryption Key')
+    for config, data in ((CFG, homonyms), ('hostname R1\n', qualified), ('hostname R1\n', qualified + unrelated)):
+        r = run(raw(RSA, data), configuration=config)
+        assert finding(r, IDS[0]).status.value == 'NEEDS_REVIEW'
+        assert r.operational_evidence.captures[0].qualified_completeness == 'complete'
+        assert not requests_rsa(r)
+        assert not any(n.reason_code == 'NORMATIVE_AMBIGUITY' and IDS[0] in n.controls
+                       for n in r.operational_evidence.needs)
+    assert requests_rsa(run())
+    assert requests_rsa(run(raw(RSA, '% Invalid input detected')))
+    assert requests_rsa(run(raw(RSA, block(None, announced=2048))))
+
+
 def test_typed_rsa_pointers_and_transaction_seal(public_keys):
     doc = {'system': {'identity': {'hostname': 'R1'}}}
     op = 'a' * 32
@@ -270,9 +389,13 @@ def test_http_scope_exports_and_public_serialization(public_keys):
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:
-            for mode, count in [('configuration_only', 88), ('enriched', 90)]:
+            for mode, count, weak_and_v1 in [('configuration_only', 88, False), ('enriched', 90, False),
+                                              ('enriched', 90, True)]:
                 payload = dict(configuration=CFG + 'end\n', os_family='ios', input_completeness='complete', audit_mode=mode)
-                if mode == 'enriched':
+                if weak_and_v1:
+                    payload['configuration'] = CFG + 'ip ssh version 1\nend\n'
+                    payload['show_outputs'] = [raw(RSA, block(public_keys[1024]), 'partial')]
+                elif mode == 'enriched':
                     payload['show_outputs'] = [raw(RSA, block(public_keys[2048])), raw(SSH, ssh())]
                 request = Request(f'http://127.0.0.1:{server.server_port}/api/analyze', data=json.dumps(payload).encode(),
                                   headers={'Content-Type': 'application/json'})
@@ -287,8 +410,18 @@ def test_http_scope_exports_and_public_serialization(public_keys):
                 assert dto.audit.execution_counts == {'EXECUTED': count - 3, 'NO_EVALUATOR': 0, 'MANUAL': 3}
                 if mode == 'enriched':
                     assert not dto.audit.scope.excluded_controls
-                    assert tuple(finding(dto, cid).status.value for cid in IDS) == ('PASS',) * 4
                     assert 'Key Data' not in json.dumps(body)
+                    if weak_and_v1:
+                        rsa_finding = finding(dto, IDS[0])
+                        version_finding = finding(dto, IDS[3])
+                        assert rsa_finding.status.value == version_finding.status.value == 'FAIL'
+                        assert rsa_finding.operational_sources == ('capture-1',)
+                        assert not version_finding.operational_sources
+                        assert not requests_rsa(dto)
+                        exported_status = {f['check_id']: f['status'] for f in exported['findings']}
+                        assert exported_status[rsa_finding.check_id] == exported_status[version_finding.check_id] == 'FAIL'
+                    else:
+                        assert tuple(finding(dto, cid).status.value for cid in IDS) == ('PASS',) * 4
         finally:
             server.shutdown()
             thread.join(timeout=5)

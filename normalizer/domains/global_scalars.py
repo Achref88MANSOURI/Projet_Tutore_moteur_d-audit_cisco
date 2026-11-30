@@ -51,6 +51,9 @@ def reset(state, record, *, resolving=False):
     for field in fields:
         setattr(obj, field, None)
         state.unbind(path + '/' + field)
+    if command in ('ip bootp server', 'ip dhcp bootp ignore'):
+        # A reset consumes its operands without manufacturing a value binding.
+        state.consumed[record['source_line']].update(record['values'])
     if command in ('ip ssh time-out', 'ip ssh timeout'):
         state.assign(obj, 'timeout_setting', 'default', path, record['source_line'])
 

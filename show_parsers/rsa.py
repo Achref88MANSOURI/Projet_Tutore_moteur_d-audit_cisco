@@ -57,7 +57,7 @@ def _key(block):
 
 
 def parse_rsa(target, text):
-    blocks, current, complete = [], None, True
+    blocks, current = [], None
     try:
         for raw in text.splitlines():
             line = raw.strip()
@@ -97,10 +97,11 @@ def parse_rsa(target, text):
                 current['data'].append(line)
                 continue
             else:
-                # Unknown metadata cannot establish exhaustive coverage.
-                complete = False
-                if 'data' in current:
-                    current['data'].append('invalid')
+                if 'data' not in current:
+                    # Unknown syntax before Key Data can qualify or contradict
+                    # the key identity or usage. No individual proof survives.
+                    return ParserResult(status='PARTIAL')
+                current['data'].append('invalid')
                 continue
             if key in current:
                 raise ValueError('Duplicate RSA metadata')
@@ -113,7 +114,7 @@ def parse_rsa(target, text):
         identities = [(r.key_name, r.usage) for r in rows]
         if len(set(identities)) != len(identities):
             return ParserResult(status='INVALID', diagnostics=('CONFLICTING_OUTPUTS',))
-        complete &= all(r.usage != 'unknown' and r.decode_state == 'VALID_DER' for r in rows)
+        complete = all(r.usage != 'unknown' and r.decode_state == 'VALID_DER' for r in rows)
         return ParserResult(status='SUCCESS' if complete else 'PARTIAL', exhaustive=complete,
                             fields=(ObservedField(name='rsa_keys', coverage='OBSERVED', value=rows),))
     except (ValueError, TypeError):
