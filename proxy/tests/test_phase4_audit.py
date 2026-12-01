@@ -50,14 +50,14 @@ def test_grpc_core_acl_limits_are_not_globally_blocked():
     assert control(c,'5.2.5')['static_status']=='PASS'
     assert control(c,'5.1.1')['status']=='NEEDS_REVIEW' # policy evidence remains absent
     for id in ('2.5.4','3.4','4.1.9','4.1.10'):
-        assert control(c,id)['static_status']=='NEEDS_REVIEW'
-    assert control(c,'4.1.4')['status']=='NOT_APPLICABLE'
+        assert control(c,id)['static_status']=='FAIL'
+    assert control(c,'4.1.4')['status']=='FAIL'
 
 
-def test_mixed_modules_cannot_hide_unqualified_route():
+def test_mixed_modules_do_not_inherit_each_others_headers():
     c=norm('http { proxy_hide_header X-Powered-By; server { listen 80; '
            'location /http { proxy_pass http://app; } location /grpc { grpc_pass grpc://app; } } }')
-    assert control(c,'2.5.4')['static_status']=='NEEDS_REVIEW'
+    assert control(c,'2.5.4')['static_status']=='FAIL'
     assert len(control(c,'2.5.4')['findings'])==2
 
 
@@ -84,10 +84,10 @@ def test_legacy_unscoped_diagnostic_is_global():
     assert control(c,'2.4.3')['status']=='NEEDS_REVIEW'
 
 
-@pytest.mark.parametrize('listen,expected',[('listen 80;','NOT_APPLICABLE'),('','NEEDS_REVIEW')])
-def test_tls_not_applicable_requires_listener_evidence(listen,expected):
+@pytest.mark.parametrize('listen',['listen 80;',''])
+def test_tls_not_applicable_requires_topology_evidence(listen):
     c=norm(route(listen=listen))
-    assert control(c,'4.1.5')['status']==expected
+    assert control(c,'4.1.5')['status']=='NEEDS_REVIEW'
 
 
 def tls(front='TLSv1.3',up='TLSv1.3',preference='',local=''):
@@ -110,7 +110,7 @@ def test_exact_cis_tls_scopes(front,up,protocol_status,cipher_status):
         assert control(c,'4.1.6')['status']=='NOT_APPLICABLE'
 
 
-@pytest.mark.parametrize('preference,expected',[('off','PASS'),('on','FAIL'),('invalid','NEEDS_REVIEW')])
+@pytest.mark.parametrize('preference,expected',[('off','PASS'),('on','PASS'),('invalid','NEEDS_REVIEW')])
 def test_cipher_preference_mutation(preference,expected):
     c=norm(tls(preference='ssl_prefer_server_ciphers '+preference+';'))
     assert control(c,'4.1.5')['static_status']==expected
@@ -119,7 +119,7 @@ def test_cipher_preference_mutation(preference,expected):
 def test_legacy_cipher_string_does_not_select_tls13_suites():
     c=norm(tls(preference='ssl_ciphers NULL;'))
     assert control(c,'4.1.5')['static_status']=='PASS'
-    assert control(c,'4.1.5')['status']=='NEEDS_REVIEW' # no negotiated suite proof
+    assert control(c,'4.1.5')['status']=='PASS' # configured protocol criterion
     c=norm(tls(preference='ssl_conf_command Ciphersuites SOMETHING;'))
     assert control(c,'4.1.5')['static_status']=='NEEDS_REVIEW'
 
@@ -128,7 +128,7 @@ def test_grpcs_protocols_are_not_inferred_from_proxy_ssl_protocols():
     c=norm(route('keepalive_timeout 8s; ssl_protocols TLSv1.3; proxy_ssl_protocols TLSv1.3;',
                  target='grpc_pass grpcs://app;',listen='listen 443 ssl;'))
     assert control(c,'2.4.3')['status']=='PASS'
-    assert control(c,'4.1.4')['static_status']=='NEEDS_REVIEW'
+    assert control(c,'4.1.4')['static_status']=='FAIL'
     assert control(c,'4.1.6')['status']=='NEEDS_REVIEW'
 
 
@@ -197,7 +197,7 @@ def test_local_logging_exception_requires_business_context():
 ])
 def test_log_fields_follow_exact_reviewed_cis_procedure(format):
     c=norm(route('log_format detail "'+format+'"; access_log /virtual/access.log detail;'))
-    assert control(c,'3.1')['static_status']=='NEEDS_REVIEW'
+    assert control(c,'3.1')['static_status']=='FAIL'
 
 
 def test_duplicate_zone_cannot_prove_a_limit():

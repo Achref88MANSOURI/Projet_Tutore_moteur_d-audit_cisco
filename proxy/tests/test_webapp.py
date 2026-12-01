@@ -40,7 +40,7 @@ def test_assets(url,path,kind):
 
 def test_analyze_matches_engine(url):
     status,body,_=call(url,'/api/analyze',PARAMS);assert status==200
-    r=json.loads(body);assert r==analyze(PARAMS);assert r['audit']['summary']=={'total':40,'PASS':1,'FAIL':17,'NEEDS_REVIEW':22,'NOT_APPLICABLE':0}
+    r=json.loads(body);assert r==analyze(PARAMS);assert r['audit']['summary']=={'total':40,'PASS':1,'FAIL':18,'NEEDS_REVIEW':20,'NOT_APPLICABLE':1}
 
 def test_level1(url):
     status,body,_=call(url,'/api/analyze',{**PARAMS,'level':1});assert status==200 and json.loads(body)['audit']['summary']['total']==36

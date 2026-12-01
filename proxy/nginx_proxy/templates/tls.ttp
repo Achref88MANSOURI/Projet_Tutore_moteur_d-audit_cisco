@@ -70,3 +70,51 @@
 <group name="proxy_ssl_session_reuse*">
 {{ row_id }} proxy_ssl_session_reuse {{ payload }}
 </group>
+
+<group name="ssl_conf_command*">
+{{ row_id | _exact_ }} ssl_conf_command {{ payload }}
+</group>
+
+<group name="proxy_ssl_conf_command*">
+{{ row_id | _exact_ }} proxy_ssl_conf_command {{ payload }}
+</group>
+
+<group name="grpc_ssl_protocols*">
+{{ row_id | _exact_ }} grpc_ssl_protocols {{ payload }}
+</group>
+
+<group name="grpc_ssl_ciphers*">
+{{ row_id | _exact_ }} grpc_ssl_ciphers {{ payload }}
+</group>
+
+<group name="grpc_ssl_conf_command*">
+{{ row_id | _exact_ }} grpc_ssl_conf_command {{ payload }}
+</group>
+
+<group name="grpc_ssl_verify*">
+{{ row_id | _exact_ }} grpc_ssl_verify {{ payload }}
+</group>
+
+<group name="grpc_ssl_verify_depth*">
+{{ row_id | _exact_ }} grpc_ssl_verify_depth {{ payload }}
+</group>
+
+<group name="grpc_ssl_trusted_certificate*">
+{{ row_id | _exact_ }} grpc_ssl_trusted_certificate {{ payload }}
+</group>
+
+<group name="grpc_ssl_certificate*">
+{{ row_id | _exact_ }} grpc_ssl_certificate {{ payload }}
+</group>
+
+<group name="grpc_ssl_certificate_key*">
+{{ row_id | _exact_ }} grpc_ssl_certificate_key {{ payload }}
+</group>
+
+<group name="grpc_ssl_name*">
+{{ row_id | _exact_ }} grpc_ssl_name {{ payload }}
+</group>
+
+<group name="grpc_ssl_server_name*">
+{{ row_id | _exact_ }} grpc_ssl_server_name {{ payload }}
+</group>

@@ -1,0 +1,416 @@
+{
+  "$defs": {
+    "ApprovedException": {
+      "additionalProperties": false,
+      "properties": {
+        "control_id": {
+          "pattern": "^\\d+\\.\\d+(\\.\\d+)?$",
+          "title": "Control Id",
+          "type": "string"
+        },
+        "scope_id": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "justification": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Justification",
+          "type": "string"
+        },
+        "valid_from": {
+          "format": "date",
+          "title": "Valid From",
+          "type": "string"
+        },
+        "valid_until": {
+          "format": "date",
+          "title": "Valid Until",
+          "type": "string"
+        }
+      },
+      "required": [
+        "control_id",
+        "scope_id",
+        "justification",
+        "valid_from",
+        "valid_until"
+      ],
+      "title": "ApprovedException",
+      "type": "object"
+    },
+    "ApprovedListener": {
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Address",
+          "type": "string"
+        },
+        "port": {
+          "maximum": 65535,
+          "minimum": 1,
+          "title": "Port",
+          "type": "integer"
+        },
+        "transport": {
+          "enum": [
+            "tcp",
+            "udp"
+          ],
+          "title": "Transport",
+          "type": "string"
+        }
+      },
+      "required": [
+        "address",
+        "port",
+        "transport"
+      ],
+      "title": "ApprovedListener",
+      "type": "object"
+    },
+    "DurationRange": {
+      "additionalProperties": false,
+      "properties": {
+        "min_ms": {
+          "exclusiveMinimum": 0,
+          "title": "Min Ms",
+          "type": "integer"
+        },
+        "max_ms": {
+          "exclusiveMinimum": 0,
+          "title": "Max Ms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "min_ms",
+        "max_ms"
+      ],
+      "title": "DurationRange",
+      "type": "object"
+    },
+    "RateLimit": {
+      "additionalProperties": false,
+      "properties": {
+        "requests": {
+          "exclusiveMinimum": 0,
+          "title": "Requests",
+          "type": "integer"
+        },
+        "period": {
+          "enum": [
+            "second",
+            "minute"
+          ],
+          "title": "Period",
+          "type": "string"
+        },
+        "max_burst": {
+          "minimum": 0,
+          "title": "Max Burst",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "requests",
+        "period",
+        "max_burst"
+      ],
+      "title": "RateLimit",
+      "type": "object"
+    },
+    "ScopePolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "frontend_tls": {
+          "anyOf": [
+            {
+              "enum": [
+                "nginx",
+                "external",
+                "direct_http"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frontend Tls"
+        },
+        "upstream_transport": {
+          "anyOf": [
+            {
+              "enum": [
+                "clear",
+                "tls",
+                "mtls"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upstream Transport"
+        },
+        "trusted_proxy_networks": {
+          "anyOf": [
+            {
+              "items": {
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trusted Proxy Networks"
+        },
+        "client_ip_chain": {
+          "anyOf": [
+            {
+              "enum": [
+                "first_hop",
+                "trusted_forwarded_chain"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Client Ip Chain"
+        },
+        "critical_logging": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Critical Logging"
+        },
+        "error_log_levels": {
+          "anyOf": [
+            {
+              "items": {
+                "enum": [
+                  "debug",
+                  "info",
+                  "notice",
+                  "warn",
+                  "error",
+                  "crit",
+                  "alert",
+                  "emerg"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error Log Levels"
+        },
+        "allowed_networks": {
+          "anyOf": [
+            {
+              "items": {
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Allowed Networks"
+        },
+        "allowed_methods": {
+          "anyOf": [
+            {
+              "items": {
+                "pattern": "^[A-Z][A-Z0-9_-]{0,63}$",
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Allowed Methods"
+        },
+        "client_header_timeout": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DurationRange"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "client_body_timeout": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DurationRange"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "send_timeout": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DurationRange"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "max_body_bytes": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Body Bytes"
+        },
+        "rate_limit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RateLimit"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "max_connections_per_ip": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Connections Per Ip"
+        }
+      },
+      "title": "ScopePolicy",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "as_of": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "As Of"
+    },
+    "approved_listeners": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/ApprovedListener"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Approved Listeners"
+    },
+    "approved_necessary_modules": {
+      "anyOf": [
+        {
+          "items": {
+            "maxLength": 512,
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Approved Necessary Modules"
+    },
+    "scopes": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ScopePolicy"
+      },
+      "propertyNames": {
+        "maxLength": 512,
+        "minLength": 1
+      },
+      "title": "Scopes",
+      "type": "object"
+    },
+    "exceptions": {
+      "items": {
+        "$ref": "#/$defs/ApprovedException"
+      },
+      "title": "Exceptions",
+      "type": "array"
+    }
+  },
+  "title": "ProxyAuditContextV1",
+  "type": "object"
+}

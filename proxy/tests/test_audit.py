@@ -84,7 +84,7 @@ def test_mutations(old,new,id,expected):
 
 def test_header_replacement_not_merge():
     c=norm(conf('hardened').replace('location / {','location / { add_header X-Content-Type-Options nosniff always;'))
-    assert rule(audit_normalized(c),'4.1.8')['static_status']=='NEEDS_REVIEW'
+    assert rule(audit_normalized(c),'4.1.8')['static_status']=='FAIL'
 
 def test_missing_defaults():
     c=norm('http { server { location / { proxy_pass http://backend; } } }')

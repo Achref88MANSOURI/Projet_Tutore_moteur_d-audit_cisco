@@ -11,7 +11,8 @@ BOOL=set('http2 http3 ssl_reject_handshake daemon master_process autoindex proxy
 TIME=set('keepalive_timeout send_timeout client_header_timeout client_body_timeout proxy_connect_timeout proxy_read_timeout proxy_send_timeout resolver_timeout ssl_session_timeout keepalive_time'.split())
 SIZE=set('client_max_body_size client_header_buffer_size'.split())
 TARGETS=set('proxy_pass fastcgi_pass grpc_pass uwsgi_pass scgi_pass'.split())
-HEADERS=set('add_header proxy_set_header'.split())
+HEADERS={'add_header','proxy_set_header','grpc_set_header'}
+BOOL.update({'grpc_ssl_verify','grpc_ssl_server_name'})
 SAFE_HEADERS={'host','x-real-ip','x-forwarded-for','x-forwarded-proto','x-forwarded-host','x-forwarded-port','upgrade','connection','strict-transport-security','x-content-type-options','content-security-policy','referrer-policy','x-frame-options','permissions-policy'}
 STRUCTURAL={'http','events','server','location','upstream','limit_except','if','map','geo','stream','mail','types','split_clients'}
 HTTP_CONTEXT={'http','server','location'}
@@ -55,10 +56,14 @@ def size(v):
 def safe_args(name,args):
     """Best-effort minimization, not a general secret detector."""
     a=list(args)
+    if name.endswith(('_certificate','_certificate_key')):
+        minimized = ['[REDACTED]' if value.startswith('data:') else value for value in a]
+        if minimized != a:
+            return minimized, True
     if name in HEADERS and a and a[0].lower() not in SAFE_HEADERS:
         return [a[0]]+['[REDACTED]']*(len(a)-1),True
     # Headers on the allowlist can still contain application-specific secrets.
-    if name=='proxy_set_header' and len(a)>1 and not re.fullmatch(r'(?:\$[\w]+|\$\{\w+\}|close|upgrade|keep-alive|)',a[1],re.I):
+    if name in {'proxy_set_header','grpc_set_header'} and len(a)>1 and not re.fullmatch(r'(?:\$[\w]+|\$\{\w+\}|close|upgrade|keep-alive|)',a[1],re.I):
         return [a[0],'[REDACTED]']+a[2:],True
     if name in {'more_set_headers','proxy_cache_key','log_format','return','rewrite','server','proxy_redirect','error_page','try_files'} or name in TARGETS:
         changed=False
@@ -153,7 +158,9 @@ def normalize(files:dict[str,str], root:str, *, backend='ttp', target_version=No
         if name=='listen': f.listener=listen(a);bad=f.listener is None
         if name in TARGETS:
             f.target=target(a,{k:v[0] for k,v in upstream_names.items() if len(v)==1});bad=f.target is None
-        if name in {'ssl_protocols','proxy_ssl_protocols','ssl_ciphers','proxy_ssl_ciphers','server_name'}: f.tokens=a
+        if name in {'ssl_protocols','proxy_ssl_protocols','grpc_ssl_protocols','ssl_ciphers','proxy_ssl_ciphers','grpc_ssl_ciphers','server_name'}: f.tokens=a
+        if name in {'ssl_conf_command','proxy_ssl_conf_command','grpc_ssl_conf_command'}:
+            bad=len(a)!=2
         if name in HEADERS:
             if len(a) in ({2,3} if name=='add_header' else {2}):
                 f.header_name=a[0].lower();f.header_value=a[1];f.always=(len(a)==3 and a[2]=='always') if name=='add_header' else None
@@ -244,9 +251,12 @@ def qualify_tls_vhosts(scopes, facts, issues):
                             tls=any(f.listener.tls for _,f in members),
                             state='unresolved' if uncertain else 'resolved')
         result.append(group)
-        if not group.tls: continue
         # No cross-sibling references are fabricated in ProxyContractV1.
-        for name in ('ssl_protocols','ssl_session_cache','ssl_session_timeout','ssl_session_tickets'):
+        parameters = ('client_header_timeout','large_client_header_buffers')
+        if group.tls:
+            parameters += ('ssl_protocols','ssl_session_cache','ssl_session_timeout',
+                           'ssl_session_tickets','ssl_conf_command')
+        for name in parameters:
             signatures=[]
             for s,_ in members:
                 e=s.effective.get(name)
@@ -255,8 +265,9 @@ def qualify_tls_vhosts(scopes, facts, issues):
                                   (tuple(e.default_args),) if e.default_args is not None else ('absent',))
             if uncertain or any(sig is None for sig in signatures) or len(set(signatures))>1:
                 group.unresolved_parameters.append(name)
-                for s,f in members:
-                    mark_tls_uncertain(s,f,name,issues)
+                if name.startswith('ssl_'):
+                    for s,f in members:
+                        mark_tls_uncertain(s,f,name,issues)
     return result
 
 

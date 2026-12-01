@@ -76,3 +76,15 @@
 <group name="real_ip_recursive*">
 {{ row_id }} real_ip_recursive {{ payload }}
 </group>
+
+<group name="grpc_set_header*">
+{{ row_id | _exact_ }} grpc_set_header {{ payload }}
+</group>
+
+<group name="grpc_hide_header*">
+{{ row_id | _exact_ }} grpc_hide_header {{ payload }}
+</group>
+
+<group name="grpc_pass_header*">
+{{ row_id | _exact_ }} grpc_pass_header {{ payload }}
+</group>

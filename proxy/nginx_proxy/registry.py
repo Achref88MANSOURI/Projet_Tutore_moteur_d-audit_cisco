@@ -11,6 +11,14 @@ DOMAINS = {
  'limits': 'keepalive_timeout send_timeout client_header_timeout client_body_timeout client_max_body_size client_header_buffer_size large_client_header_buffers limit_req_zone limit_req limit_req_status limit_req_dry_run limit_conn_zone limit_conn limit_conn_status limit_conn_dry_run',
  'headers': 'server_tokens add_header more_set_headers more_clear_headers add_header_inherit',
 }
+GRPC_HEADERS = ('grpc_set_header', 'grpc_hide_header', 'grpc_pass_header')
+GRPC_TLS = tuple('grpc_ssl_' + suffix for suffix in (
+    'protocols', 'ciphers', 'conf_command', 'verify', 'verify_depth',
+    'trusted_certificate', 'certificate', 'certificate_key', 'name', 'server_name',
+))
+SSL_COMMANDS = ('ssl_conf_command', 'proxy_ssl_conf_command', 'grpc_ssl_conf_command')
+DOMAINS['proxy'] += ' ' + ' '.join(GRPC_HEADERS)
+DOMAINS['tls'] += ' ' + ' '.join((*GRPC_TLS, *SSL_COMMANDS[:2]))
 DIRECTIVES = {d:domain for domain,names in DOMAINS.items() for d in names.split()}
 # Observed in all 81 cache fixtures. NGINX 1.28.0 proxy module, h/s/l.
 DOMAINS['proxy'] += ' proxy_cache_valid'
@@ -19,11 +27,18 @@ CONTEXTS = {'proxy_cache_valid': {'http', 'server', 'location'}}
 # Only these inheritance rules are explicitly implemented, for standard HTTP contexts.
 SCALARS = set('server_tokens keepalive_timeout send_timeout client_header_timeout client_body_timeout client_max_body_size client_header_buffer_size large_client_header_buffers ssl_protocols ssl_ciphers ssl_prefer_server_ciphers ssl_stapling ssl_stapling_verify ssl_session_cache ssl_session_timeout ssl_session_tickets ssl_verify_client proxy_ssl_verify proxy_ssl_verify_depth proxy_ssl_protocols proxy_ssl_ciphers proxy_ssl_server_name proxy_ssl_name proxy_ssl_trusted_certificate proxy_ssl_certificate proxy_ssl_certificate_key proxy_ssl_session_reuse proxy_http_version proxy_connect_timeout proxy_read_timeout proxy_send_timeout proxy_buffering proxy_request_buffering auth_basic auth_basic_user_file satisfy real_ip_header real_ip_recursive'.split())
 REPLACE_LISTS = set('add_header proxy_set_header proxy_hide_header proxy_pass_header access_log error_log limit_req limit_conn ssl_certificate ssl_certificate_key set_real_ip_from'.split())
+REPLACE_LISTS.update((*GRPC_HEADERS, *SSL_COMMANDS))
+SCALARS.update(set(GRPC_TLS) - set(SSL_COMMANDS))
+SCALARS.update(('ssl_reject_handshake', 'ssl_dhparam'))
 # Access allow/deny must be inherited as one ordered family, not separately.
 INHERIT_GROUPS = {n:(n,) for n in sorted(SCALARS|REPLACE_LISTS)}
 INHERIT_GROUPS['access_rules']=('allow','deny')
-COUPLED_LISTS={n:('proxy_hide_header','proxy_pass_header')
-               for n in ('proxy_hide_header','proxy_pass_header')}
+COUPLED_LISTS = {
+    name: pair
+    for module in ('proxy', 'grpc')
+    for pair in [(module + '_hide_header', module + '_pass_header')]
+    for name in pair
+}
 
 # Rules used by the existing CIS checks, verified against release-1.28.0.
 SCALARS.update({'resolver','ssl_trusted_certificate','limit_req_dry_run','limit_conn_dry_run'})
