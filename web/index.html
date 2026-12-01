@@ -783,13 +783,25 @@ function evidenceValue(value) {
   return typeof value === 'object' ? JSON.stringify(value, null, 2) : String(value);
 }
 
-function evidenceGroups(finding, trace) {
+function evidenceGroups(finding, trace, exportCollections) {
   const groups = new Map();
   (finding.evidence || []).forEach((item, index) => {
     const parts = item.json_pointer.split('/');
     let key = item.json_pointer;
     let title = 'Élément de configuration';
-    if (parts[1] === 'interfaces' && /^\d+$/.test(parts[2] || '')) {
+    if (exportCollections) {
+      // The export uses only evidence attached to this result to name entities.
+      const collection = Object.keys(exportCollections).find(path =>
+        item.json_pointer === path || item.json_pointer.startsWith(path + '/'));
+      if (collection) {
+        const member = item.json_pointer.slice(collection.length + 1).split('/')[0];
+        key = /^\d+$/.test(member) ? collection + '/' + member : collection;
+        title = exportCollections[collection];
+      } else {
+        key = parts.length > 2 ? parts.slice(0, -1).join('/') : item.json_pointer;
+        title = 'Configuration';
+      }
+    } else if (parts[1] === 'interfaces' && /^\d+$/.test(parts[2] || '')) {
       key = '/interfaces/' + parts[2];
       title = 'Interface ' + (normalized?.interfaces?.[Number(parts[2])]?.name || parts[2]);
     } else if (parts.slice(1, 4).join('/') === 'system/management/lines' && /^\d+$/.test(parts[4] || '')) {
@@ -809,7 +821,7 @@ function evidenceGroups(finding, trace) {
         title = evidenceCollections[collection] + (identity == null ? '' : ' · ' + identity);
       }
     }
-    if (!groups.has(key)) groups.set(key, {title, items:[]});
+    if (!groups.has(key)) groups.set(key, {key, title, items:[]});
     groups.get(key).items.push({item, origin:trace?.evidence?.[index] || null});
   });
   return [...groups.values()];
@@ -1078,44 +1090,772 @@ function downloadCSV(headers, rows, filename) {
   const link = document.createElement('a'); link.href = url; link.download = filename; document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function generateHTMLReport() {
-  const hostname = normalized?.system?.identity?.hostname || 'Unknown';
-  const counts = report.counts || {};
-  const pass = counts.PASS || 0, fail = counts.FAIL || 0;
-  const compliance = pass + fail ? `${Math.round(pass / (pass + fail) * 100)}% (${pass}/${pass + fail})` : 'Non déterminable (0/0)';
-  const manifestLookup = {}; manifest.rules.forEach(rule => { manifestLookup[rule.control_id] = rule; });
-  const diagnosticRows = diagnostics.map(item => `<article class="diagnostic"><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.status)}</span><p>${escapeHtml(item.summary)}</p></article>`).join('');
-  const controls = report.findings.map(finding => {
-    const cid = finding.check_id.replace('CIS-', '');
-    const metadata = manifestLookup[cid] || {};
-    const trace = findingOrigin(finding);
-    const cards = evidenceGroups(finding, trace).map(group => {
-      const values = group.items.map(({item, origin}) => {
-        const field = item.json_pointer.split('/').pop();
-        const label = evidenceFieldLabels[field] || field || 'Valeur';
-        const qualifier = origin?.quality === 'CONTEXTUAL' ? '<small>Contexte collectif</small>' : '';
-        return `<div class="value"><strong>${escapeHtml(label)}</strong><pre>${escapeHtml(evidenceValue(item.observed_value))}</pre><code>${escapeHtml(item.json_pointer)}</code>${qualifier}</div>`;
-      }).join('');
-      const lines = evidenceLines(group);
-      const source = lines.length
-        ? `<div class="source">${lines.map(({line, kind}) => `<div class="source-line ${kind}"><span>${line.number}</span><code>${escapeHtml(line.masked ? '[Ligne masquée]' : line.text)}</code></div>`).join('')}</div>`
-        : group.items.every(({item}) => item.observed_value == null)
-          ? '<p class="muted">Aucune valeur configurée observée. Voir la justification du verdict.</p>'
-          : '<p class="muted">Aucune ligne source vérifiée pour cet élément.</p>';
-      const context = lines.some(line => line.kind === 'related') ? '<p class="muted">Les lignes associées donnent du contexte.</p>' : '';
-      return `<div class="evidence"><h4>${escapeHtml(group.title)}</h4>${values}${source}${context}</div>`;
-    }).join('');
-    const proof = cards ? `<div class="evidence-grid">${cards}</div>` : '<p class="muted">Aucune valeur observée disponible pour ce contrôle.</p>';
-    const operation = operationalDetails(finding).map(detail => `<p class="meta">${escapeHtml(detail)}</p>`).join('');
-    return `<section class="finding"><div class="finding-head"><div><span class="control-id">${escapeHtml(cid)}</span><h3>${escapeHtml(finding.title)}</h3></div><span class="status status-${statusClass(finding.status)}">${escapeHtml(finding.status)}</span></div><p class="meta">${escapeHtml(metadata.profile_level || '')} · ${escapeHtml(metadata.benchmark_assessment || '')} · ${escapeHtml(finding.execution_status || '')} · ${escapeHtml(finding.applicability || '')}</p><p class="reason">${escapeHtml(finding.reason || 'Aucune justification disponible.')}</p>${operation}<h4 class="evidence-heading">Preuves</h4>${proof}</section>`;
-  }).join('');
+// Standalone audit report. The download embeds these styles and interactions
+// and renders only the public analysis data needed for the document.
+const reportStatuses = ['PASS', 'FAIL', 'NEEDS_REVIEW', 'NOT_APPLICABLE'];
+const reportCollections = Object.freeze({
+  ...evidenceCollections,
+  '/interfaces':'Interface', '/system/management/lines':'Ligne console, AUX ou VTY',
+  '/nat/interface_roles':'Rôle NAT', '/system/snmp/groups':'Groupe SNMP',
+  '/system/snmp/users':'Utilisateur SNMP', '/vpn/tunnels':'Tunnel',
+  '/vpn/crypto/ikev2_profiles':'Profil IKEv2', '/vpn/crypto/ikev2_keyrings':'Trousseau IKEv2',
+  '/vpn/crypto/ipsec_profiles':'Profil IPsec'
+});
+const reportFields = Object.freeze({
+  ...evidenceFieldLabels,
+  identifier:'Identifiant', interface_name:'Interface', tunnel_interface:'Interface de tunnel',
+  family:'Famille', direction:'Sens', state:'État', acl:'ACL', acl_name:'Nom de l’ACL',
+  vrf:'VRF', port:'Port', group:'Groupe', key_id:'Identifiant de clé', algorithm:'Algorithme',
+  auth_protocol:'Protocole d’authentification', privacy_protocol:'Protocole de confidentialité',
+  authentication_algorithm:'Algorithme d’authentification',
+  credential_type:'Type de secret', credential_configured:'Authentifiant configuré',
+  privacy_algorithm:'Algorithme de confidentialité', security_level:'Niveau de sécurité',
+  ssh_version:'Version SSH', timeout:'Délai', retries:'Tentatives',
+  idle_exec_seconds:'Délai EXEC (s)', rsa_keys:'Clés RSA', key_name:'Nom de clé',
+  announced_bits:'Taille annoncée (bits)', decoded_bits:'Taille décodée (bits)', usage:'Usage',
+  ntp_associations:'Associations NTP', interface_brief:'État des interfaces',
+  ordered_entries:'Entrées dans leur ordre', users:'Utilisateurs', groups:'Groupes',
+  transport_input:'Transports entrants', transport_output:'Transports sortants'
+});
+const reportReviewReasons = Object.freeze({
+  EVIDENCE_INSUFFICIENT:'Preuve insuffisante', INVENTORY_INCOMPLETE:'Inventaire incomplet',
+  CONTEXT_REQUIRED:'Contexte métier nécessaire', TOPOLOGY_REQUIRED:'Topologie nécessaire',
+  SOURCE_CONFLICT:'Contradiction entre sources', NORMATIVE_AMBIGUITY:'Ambiguïté normative',
+  HARDWARE_APPLICABILITY_UNKNOWN:'Applicabilité matérielle inconnue',
+  UNSUPPORTED_FORMAT:'Format non supporté', RESOURCE_LIMIT:'Limite de ressources',
+  MANUAL_CONTROL:'Évaluation manuelle', CAPTURE_REQUIRED:'Capture complémentaire demandée',
+  INTERNAL_ERROR:'Erreur interne'
+});
+const reportConditions = Object.freeze({
+  identified_target_missing_field:'Cible identifiée et propriété manquante',
+  qualified_platform_prerequisite:'Prérequis de plateforme qualifié',
+  qualify_existing_inventory:'Qualification de l’inventaire existant',
+  complete_inventory_required:'Inventaire complet requis',
+  hardware_inventory_required:'Inventaire matériel requis'
+});
+const reportCompleteness = Object.freeze({complete:'Complète', partial:'Partielle', unknown:'Inconnue'});
+const reportTechnicalSources = Object.freeze({
+  configuration:'Configuration', observation:'Capture qualifiée', combined:'Configuration et capture qualifiée'
+});
+const reportLineKinds = Object.freeze({command:'Commande associée', related:'Référence contextuelle', context:'Contexte'});
+
+function reportLabel(labels, key) {
+  return Object.hasOwn(labels, key) ? labels[key] : key;
+}
+function reportBadge(status) {
+  return `<span class="badge status-${statusClass(status)}">${escapeHtml(status)}</span>`;
+}
+function reportRatio(numerator, denominator) {
+  const percent = denominator ? (numerator / denominator * 100).toLocaleString('fr-FR', {maximumFractionDigits:1}) + ' %' : 'Indéterminé';
+  return `${percent} (${numerator}/${denominator})`;
+}
+function reportProperties(rows) {
+  const present = rows.filter(([, value]) => value != null && value !== '');
+  return present.length ? `<dl class="properties">${present.map(([name, value]) =>
+    `<div><dt>${escapeHtml(name)}</dt><dd>${value}</dd></div>`).join('')}</dl>` : '';
+}
+function reportTextProperties(rows) {
+  return reportProperties(rows.map(([name, value]) => [name, value == null ? value : escapeHtml(value)]));
+}
+function reportList(items, className = '') {
+  return items.length ? `<ul class="${className}">${items.map(item => `<li>${item}</li>`).join('')}</ul>` : '';
+}
+function reportTable(headers, rows, className = '') {
+  return `<div class="table-wrap ${className}" tabindex="0" role="region" aria-label="Tableau · ${escapeHtml(headers[0])}"><table>
+    <thead><tr>${headers.map(label => `<th scope="col">${escapeHtml(label)}</th>`).join('')}</tr></thead>
+    <tbody>${rows.map(cells => `<tr>${cells.map((cell, index) =>
+      index ? `<td>${cell}</td>` : `<th scope="row">${cell}</th>`).join('')}</tr>`).join('')}</tbody>
+  </table></div>`;
+}
+function reportSection(id, title, content) {
+  return `<section id="${id}" aria-labelledby="${id}-title"><h2 id="${id}-title">${title}</h2>${content}</section>`;
+}
+function reportPointerField(pointer) {
+  return pointer.split('/').pop().replace(/~1/g, '/').replace(/~0/g, '~') || 'Valeur';
+}
+function reportEvidenceRepresentation(value) {
+  if (typeof value === 'string' && /^[\[{]/.test(value.trim())) {
+    try { return JSON.parse(value); } catch { /* Display the original text. */ }
+  }
+  return value;
+}
+function reportValue(value) {
+  if (value === undefined) return '<span class="muted">Propriété absente</span>';
+  if (value === null) return '<span class="muted">Non observé</span>';
+  if (typeof value === 'boolean') return value ? 'Oui' : 'Non';
+  if (value === '') return '<span class="muted">Chaîne vide</span>';
+  if (typeof value !== 'object') return `<span class="value-text">${escapeHtml(value)}</span>`;
+  if (Array.isArray(value)) {
+    if (!value.length) return '<span class="muted">Liste vide</span>';
+    if (value.every(item => item === null || typeof item !== 'object')) {
+      return reportList(value.map(reportValue), 'scalar-list');
+    }
+    const first = value[0];
+    const keys = first && typeof first === 'object' && !Array.isArray(first) ? Object.keys(first) : [];
+    const tabular = keys.length > 0 && keys.length <= 5 && value.every(row =>
+      row && typeof row === 'object' && !Array.isArray(row) && Object.keys(row).length === keys.length &&
+      keys.every(key => Object.hasOwn(row, key) && (row[key] === null || typeof row[key] !== 'object')));
+    if (tabular) {
+      return reportTable(keys.map(key => reportLabel(reportFields, key)), value.map(row => keys.map(key => reportValue(row[key]))));
+    }
+    return `<ol class="entities">${value.map(item => `<li>${reportValue(item)}</li>`).join('')}</ol>`;
+  }
+  const entries = Object.entries(value);
+  if (!entries.length) return '<span class="muted">Objet vide</span>';
+  return reportProperties(entries.map(([key, field]) => [reportLabel(reportFields, key), reportValue(field)]));
+}
+
+function reportModel() {
   const scope = report.scope || {};
-  const excluded = (scope.excluded_controls || []).map(c => c.control_id + ' ' + c.status).join(', ');
-  const summary = [['PASS',pass],['FAIL',fail],['NEEDS_REVIEW',counts.NEEDS_REVIEW || 0],['NOT_APPLICABLE',counts.NOT_APPLICABLE || 0]]
-    .map(([label,value]) => `<div class="metric"><span>${escapeHtml(label)}</span><strong>${value}</strong></div>`).join('');
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rapport CIS — ${escapeHtml(hostname)}</title><style>
-body{margin:0;background:#f3f7f4;color:#1c322b;font:14px/1.55 Arial,sans-serif}main{max-width:1080px;margin:auto;padding:32px 24px}h1{font-size:30px;margin:4px 0}h2{font-size:20px;margin:34px 0 14px}h3,h4,p{margin:0}.eyebrow,.meta,.muted{color:#607a6e;font-size:12px}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}.metric,.finding,.diagnostic{background:white;border:1px solid #dbe7df;border-radius:10px}.metric{padding:12px}.metric span,.metric strong{display:block}.metric span{font-size:10px;color:#5b766a}.metric strong{font-size:24px}.finding{padding:18px;margin:12px 0;break-inside:avoid}.finding-head{display:flex;justify-content:space-between;gap:15px;align-items:start}.finding-head h3{font-size:15px}.control-id{font:12px Consolas,monospace;color:#26745c}.status{white-space:nowrap;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:bold;background:#edf3ef}.status-PASS{color:#136d57}.status-FAIL{color:#a92e2e}.status-NEEDS_REVIEW{color:#925c00}.status-NOT_APPLICABLE{color:#607a6e}.meta{margin:6px 0}.reason{margin:12px 0}.evidence-heading{font-size:12px;margin:14px 0 7px}.evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px}.evidence{border:1px solid #e0eae3;border-radius:8px;background:#f9fbf9;padding:10px;min-width:0}.evidence h4{font-size:12px;color:#285344}.value{padding:6px 0;border-bottom:1px solid #e8efea}.value strong{font-size:11px}.value pre{font:12px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:2px 0}.value code{font-size:10px;color:#778b81;overflow-wrap:anywhere}.value small{display:block;color:#667b71}.source{border:1px solid #dce9e0;border-radius:5px;overflow:hidden;margin-top:8px}.source-line{display:grid;grid-template-columns:45px 1fr;padding:2px 6px;font:11px/1.5 Consolas,monospace}.source-line span{text-align:right;padding-right:10px;color:#657b70}.source-line code{white-space:pre-wrap;overflow-wrap:anywhere}.source-line.command{background:#e3f3ea}.source-line.related{background:#eef3f8}.source-line.context{background:#f2f4ee}.diagnostic{padding:12px;margin:8px 0}.diagnostic span{float:right}.diagnostic p{margin-top:5px}@media(max-width:600px){main{padding:18px 12px}.summary{grid-template-columns:repeat(2,1fr)}.finding-head{flex-direction:column;gap:6px}}@media print{body{background:#fff}main{padding:0}.finding{break-inside:avoid}}
-</style></head><body><main><p class="eyebrow">CONFIG STUDIO · AUDIT CIS</p><h1>Rapport d’audit</h1><p>${escapeHtml(hostname)} · ${escapeHtml(new Date().toLocaleString('fr-FR'))}</p><p class="meta">${escapeHtml(auditProfileLabel(report.profile))} · ${operationalEvidence ? 'Audit enrichi' : 'Configuration seule'} · Famille déclarée ${escapeHtml(scope.platform_family || 'inconnue')} · Complétude supposée ${escapeHtml(scope.input_completeness || 'inconnue')}</p><p class="meta">${escapeHtml(configurationSourceNote(report.profile))}</p>${report.profile.analysis_revision ? `<p class="meta">Version de l’analyse <code>${escapeHtml(report.profile.analysis_revision)}</code></p>` : ''}<h2>Vue d’ensemble</h2><p>Conformité déterminable <strong>${escapeHtml(compliance)}</strong></p><div class="summary">${summary}</div><p class="meta">${escapeHtml(scope.eligible_controls ?? report.findings.length)} contrôles éligibles · Exclus ${escapeHtml(excluded || 'aucun')}</p>${diagnosticRows ? `<h2>Diagnostics complémentaires</h2>${diagnosticRows}` : ''}<h2>Résultats détaillés</h2>${controls}</main></body></html>`;
+  const profile = report.profile;
+  const catalogue = new Map((catalogMeta?.controls || []).map(control => [control.id, control]));
+  const rules = new Map((manifest?.rules || []).map(rule => [rule.control_id, rule]));
+  const initial = new Map((configuredAudit?.findings || []).map(finding => [finding.check_id, finding]));
+  const captures = new Map((operationalEvidence?.captures || []).map((capture, index) =>
+    [capture.capture_id, {capture, anchor:'capture-' + (index + 1)}]));
+  const usedCaptures = new Set();
+  const controlLinks = new Map(), families = new Map(), transitions = new Map();
+  const controls = report.findings.map((finding, index) => {
+    const id = finding.check_id.replace(/^CIS-/, '');
+    const rule = rules.get(id), entry = catalogue.get(id);
+    const family = entry?.family || rule?.family || 'Famille non renseignée';
+    if (!families.has(family)) {
+      families.set(family, {anchor:'famille-' + (families.size + 1), label:family, controls:[]});
+    }
+    const group = families.get(family);
+    const control = {
+      finding, id, family:group, anchor:'controle-' + (index + 1), before:initial.get(finding.check_id),
+      assessment:entry?.assessment || rule?.benchmark_assessment ||
+        (finding.execution_status === 'MANUAL' ? 'Manual' : finding.execution_status ? 'Automated' : ''),
+      level:entry?.profile_level || rule?.profile_level,
+      recommendation:finding.recommendation || entry?.remediation || '',
+      trace:findingOrigin(finding)
+    };
+    group.controls.push(control);
+    controlLinks.set(id, control);
+    for (const captureId of [...(finding.operational_sources || []), ...(finding.technical_result?.operational_sources || [])]) {
+      if (captures.has(captureId)) usedCaptures.add(captureId);
+    }
+    if (control.before && control.before.status !== finding.status) {
+      const key = control.before.status + ' → ' + finding.status;
+      if (!transitions.has(key)) transitions.set(key, []);
+      transitions.get(key).push(control);
+    }
+    return control;
+  });
+  return {scope, profile, controls, families, controlLinks, captures, usedCaptures, transitions};
+}
+
+function reportControlLink(control) {
+  return `<a href="#${control.anchor}">${escapeHtml(control.finding.check_id)}</a>`;
+}
+function reportClipLink(control) {
+  return `<a href="#${control.anchor}">Voir le contrôle ${escapeHtml(control.finding.check_id)}</a>`;
+}
+function reportCaptureLinks(ids, model) {
+  return reportList((ids || []).map(id => {
+    const item = model.captures.get(id);
+    return item ? `<a href="#${item.anchor}"><code>${escapeHtml(reportCommand(item.capture.target))}</code></a> <span class="muted">${escapeHtml(id)}</span>`
+      : `<code>${escapeHtml(id)}</code> · capture indisponible`;
+  }), 'compact-list');
+}
+function reportCommand(target) {
+  return [target.command, ...(target.arguments || [])].join(' ');
+}
+function reportMetadata(model, hostname) {
+  const {scope, profile} = model;
+  const xe17 = profile.benchmark_id === benchmarks.iosxe;
+  const family = reportLabel({ios:'Cisco IOS 15', iosxe:'Cisco IOS XE 17', unknown:'Inconnue'}, scope.platform_family);
+  const benchmark = catalogMeta?.catalog_metadata?.title || (xe17 ? 'CIS Cisco IOS XE 17 Benchmark' : 'CIS Cisco IOS 15 Benchmark');
+  const date = new Date();
+  return `<header class="masthead"><div class="eyebrow">CONFIG STUDIO · AUDIT CIS</div>
+    <h1>Rapport d’audit CIS</h1><p class="device">${escapeHtml(hostname)}</p>
+    ${reportProperties([
+      ['Famille logicielle', escapeHtml(family ?? 'Inconnue')],
+      ['Version de l’équipement', escapeHtml(normalized?.device?.software_version ?? 'Non renseignée')],
+      ['Référentiel', escapeHtml(benchmark)],
+      ['Version du Benchmark', escapeHtml(profile.benchmark_version ?? catalogMeta?.audit_profile?.benchmark_version ?? 'Non renseignée')],
+      ['Profil', escapeHtml(profile.cumulative ? 'Level 1 + Level 2' : profile.name ?? 'Non renseigné')],
+      ['Mode', operationalEvidence ? 'Audit enrichi' : 'Configuration seule'],
+      ['Source de configuration', profile.configuration_source === 'running_config_all'
+        ? (profile.source_origin === 'command_echo' ? 'Running-config all · commande visible dans la capture' : 'Running-config all · origine déclarée')
+        : 'Configuration fournie · origine non qualifiée'],
+      ['Complétude de la configuration', escapeHtml(profile.source_completeness
+        ? reportLabel(reportCompleteness, profile.source_completeness)
+        : scope.input_completeness === 'complete' ? 'Complète par hypothèse' :
+          reportLabel(reportCompleteness, scope.input_completeness) || 'Inconnue')],
+      ['Génération du rapport', `<time datetime="${date.toISOString()}">${escapeHtml(date.toLocaleString('fr-FR', {timeZoneName:'short'}))}</time>`]
+    ])}
+  </header>`;
+}
+function reportTechnicalMetadata({scope, profile}) {
+  return `${reportProperties([
+      ['Identifiant du Benchmark', escapeHtml(profile.benchmark_id)],
+      ['Périmètre', scope.scope_id && escapeHtml(scope.scope_id)],
+      ['Version du moteur', report.engine_version && escapeHtml(report.engine_version)],
+      ['Version du contrat', report.contract_version && escapeHtml(report.contract_version)],
+      ['Empreinte de l’analyse', profile.analysis_revision && `<code>${escapeHtml(profile.analysis_revision)}</code>`],
+      ['Provenance des valeurs', provenance ? escapeHtml(provenance.coverage) : 'Indisponible']
+    ])}
+    <p>${escapeHtml(configurationSourceNote(profile))}</p>
+    ${reportLimitations(provenance?.limitations, limitationsText)}`;
+}
+
+function reportExecutive(model) {
+  const {scope, controls} = model;
+  const counts = reportStatuses.map(status => {
+    const value = report.counts?.[status];
+    return [status, Number.isSafeInteger(value) && value >= 0 ? value : 0];
+  });
+  const total = counts.reduce((sum, [, count]) => sum + count, 0);
+  const [pass, fail] = counts.map(([, count]) => count);
+  const automatic = controls.filter(control => control.assessment === 'Automated');
+  const conclusive = automatic.filter(({finding}) => ['PASS','FAIL','NOT_APPLICABLE'].includes(finding.status)).length;
+  const excluded = scope.excluded_controls || [];
+  const scorecards = counts.map(([status, count]) => `<div class="metric status-${status}">
+    <span>${status}</span><strong>${count}</strong></div>`).join('');
+  const bar = counts.filter(([, count]) => count > 0).map(([status, count]) =>
+    `<span class="status-${status}" style="flex-grow:${count}"></span>`).join('');
+  return `<div class="metrics">${scorecards}</div>
+    ${total ? `<div class="distribution" role="img" aria-label="${counts.map(([status, count]) => `${status} ${count}/${total}`).join(', ')}">${bar}</div>` : ''}
+    <div class="rates">
+      <div><strong>${reportRatio(pass, pass + fail)}</strong><span>Conformité parmi les verdicts PASS et FAIL</span></div>
+      <div><strong>${reportRatio(conclusive, automatic.length)}</strong><span>Décisions Automated conclusives (PASS, FAIL ou NOT_APPLICABLE)</span></div>
+    </div>
+    ${reportTextProperties([
+      ['Contrôles au catalogue', scope.catalog_controls ?? catalogMeta?.total_controls ?? 'Non renseigné'],
+      ['Contrôles du périmètre', scope.eligible_controls ?? controls.length],
+      ['Contrôles évalués par le moteur', scope.executed_controls ?? report.execution_counts?.EXECUTED ?? 'Non renseigné'],
+      ['Contrôles Automated du périmètre', automatic.length],
+      ['Contrôles Manual du périmètre', scope.manual_controls ?? controls.filter(control => control.assessment === 'Manual').length],
+      ['Contrôles exclus', excluded.length || null]
+    ])}
+    ${excluded.length ? `<details><summary>Contrôles exclus du périmètre</summary>
+      ${reportList(excluded.map(item => `<strong>${escapeHtml(item.control_id)} · ${escapeHtml(item.title)}</strong><br>
+        ${escapeHtml(item.status)} · ${escapeHtml(item.reason)}`))}</details>` : ''}
+    <p class="muted">La conformité affichée porte sur les décisions CIS positives et négatives. Les constats techniques Manual et les diagnostics sont présentés à part.</p>`;
+}
+
+function reportFamilies(model) {
+  const rows = [...model.families.values()].map(family => {
+    const totals = reportStatuses.map(status => family.controls.filter(({finding}) => finding.status === status).length);
+    return [`<a href="#${family.anchor}">${escapeHtml(family.label)}</a>`, family.controls.length, ...totals];
+  });
+  return rows.length ? reportTable(['Famille','Périmètre',...reportStatuses], rows) : '<p>Aucune famille dans ce périmètre.</p>';
+}
+
+function reportLimitations(limits, format = items => items[0]) {
+  return reportList((limits || []).map(limit => escapeHtml(format([limit]))), 'compact-list');
+}
+function reportGroupTitle(group) {
+  const position = group.key.match(/\/(\d+)$/)?.[1];
+  if (position === undefined) return group.title;
+  const fields = ['name','interface_name','address','identifier','destination','tunnel_interface'];
+  for (const {item} of group.items) {
+    const field = fields.find(name => item.json_pointer === group.key + '/' + name);
+    const observed = item.json_pointer === group.key ? reportEvidenceRepresentation(item.observed_value) : null;
+    const identity = field ? item.observed_value : fields.map(name => observed?.[name]).find(value => value != null && value !== '');
+    if ((typeof identity === 'string' && identity !== '') || typeof identity === 'number') {
+      return `${group.title} · ${identity}`;
+    }
+  }
+  return `${group.title} · index ${position}`;
+}
+function reportRawEvidence(item, origin) {
+  const original = JSON.stringify(item.observed_value, null, 2);
+  const commandReferences = commands => (commands || []).map(command => `
+    <li>Ligne ${escapeHtml(command.source_line)} · ${escapeHtml(command.role)}${command.redacted ? ' · Masquée' : ''}
+      ${command.context_lines.length ? `· Contexte ${escapeHtml(command.context_lines.join(', '))}` : ''}</li>`).join('');
+  const related = (origin?.related || []).map(link => `<li><code>${escapeHtml(link.json_pointer)}</code>
+    · ${escapeHtml(qualityLabel(link.quality))} · Contexte uniquement
+    ${link.commands.length ? `<ul>${commandReferences(link.commands)}</ul>` : ''}
+    ${reportLimitations(link.limitations, limitationsText)}</li>`);
+  return `<details class="raw-evidence"><summary>Valeur originale et provenance</summary>
+    ${reportProperties([
+      ['JSON Pointer', `<code>${escapeHtml(item.json_pointer)}</code>`],
+      ['Qualification', escapeHtml(qualityLabel(origin?.quality))],
+      ['Type d’association', origin?.claim && escapeHtml(origin.claim)],
+      ['Responsabilité dans l’écart', origin?.failure_responsibility === 'NOT_INFERRED' ? 'Non inférée' : '']
+    ])}
+    ${original === undefined ? '<p>Propriété absente</p>' : `<pre>${escapeHtml(original)}</pre>`}
+    ${origin?.commands.length ? `<ul>${commandReferences(origin.commands)}</ul>` : ''}
+    ${reportList(related, 'compact-list')}
+    ${reportLimitations(origin?.limitations, limitationsText)}</details>`;
+}
+function reportSourceLines(group) {
+  const lines = evidenceLines(group);
+  if (!lines.length) return '<p class="muted">Aucune ligne CLI vérifiée pour ce groupe.</p>';
+  return `<div class="cli" role="group" aria-label="Lignes CLI associées">
+    ${lines.map(({line, kind}) => `<div class="cli-line ${kind}"><span class="line-number">${line.number}</span>
+      <span class="line-kind">${reportLineKinds[kind]}</span><code>${escapeHtml(line.masked ? '[Ligne masquée]' : line.text)}</code></div>`).join('')}
+  </div>`;
+}
+function reportEvidence(finding, trace, {raw = true, cli = false} = {}) {
+  return evidenceGroups(finding, trace, reportCollections).map(group => `<div class="evidence-block">
+    <p class="entity-title">${escapeHtml(reportGroupTitle(group))}</p>
+    ${reportProperties(group.items.map(({item, origin}) => [
+      reportLabel(reportFields, reportPointerField(item.json_pointer)),
+      reportValue(reportEvidenceRepresentation(item.observed_value)) + (raw ? reportRawEvidence(item, origin) : '')
+    ]))}
+    ${cli ? reportSourceLines(group) : ''}
+  </div>`).join('');
+}
+function reportSubheading(title, content) {
+  return content ? `<div class="subsection"><h4>${title}</h4>${content}</div>` : '';
+}
+function reportRecommendation(recommendation) {
+  return recommendation ? `<p class="value-text">${escapeHtml(recommendation)}</p>` : '';
+}
+function reportFailures(model) {
+  const failures = model.controls.filter(({finding}) => finding.status === 'FAIL');
+  if (!failures.length) return '<p>Aucun verdict CIS FAIL dans le périmètre.</p>';
+  return failures.map(control => {
+    const {finding, family, recommendation} = control;
+    const proof = reportEvidence(finding, null, {raw:false});
+    return `<article class="item fail-item"><div class="item-heading"><h3>${reportControlLink(control)} · ${escapeHtml(finding.title)}</h3>${reportBadge('FAIL')}</div>
+      ${reportTextProperties([['Famille', family.label], ['Sévérité', finding.severity]])}
+      <p>${escapeHtml(finding.reason)}</p>
+      ${proof ? `<details><summary>Propriétés observées</summary>${proof}</details>` : ''}
+      ${reportSubheading('Recommandation', reportRecommendation(recommendation))}
+      <p class="detail-link">${reportClipLink(control)}</p></article>`;
+  }).join('');
+}
+function reportNeeds(model) {
+  const needs = (evidenceNeeds || []).filter(need => need.target);
+  if (!needs.length) return '<p>Aucune commande complémentaire demandée par le moteur.</p>';
+  return needs.map(need => `<article class="item">
+    <h4><code>${escapeHtml(need.target.command)}</code></h4>
+    ${reportProperties([
+      ['Arguments', need.target.arguments?.length ? reportValue(need.target.arguments) : 'Aucun'],
+      ['Contrôles concernés', reportList((need.controls || []).map(id => {
+        const control = model.controlLinks.get(id.replace(/^CIS-/, ''));
+        return control ? reportControlLink(control) : escapeHtml(id);
+      }), 'compact-list')],
+      ['Propriétés recherchées', reportList((need.required_fields || []).map(field =>
+        escapeHtml(reportLabel(reportFields, field))), 'compact-list')],
+      ['Condition de qualification', need.condition && escapeHtml(reportLabel(reportConditions, need.condition))],
+      ['Motif de la demande', escapeHtml(reportLabel(reportReviewReasons, need.reason_code))]
+    ])}</article>`).join('');
+}
+function reportReviews(model) {
+  const reasonsByControl = new Map();
+  for (const need of evidenceNeeds || []) {
+    if (need.target) continue;
+    for (const id of need.controls || []) {
+      const cid = id.replace(/^CIS-/, '');
+      if (!reasonsByControl.has(cid)) reasonsByControl.set(cid, new Set());
+      reasonsByControl.get(cid).add(need.reason_code);
+    }
+  }
+  const reasons = new Map();
+  for (const control of model.controls) {
+    const {finding, id} = control;
+    if (finding.status !== 'NEEDS_REVIEW') continue;
+    const category = finding.review_reason ? [finding.review_reason] : [...(reasonsByControl.get(id) || [])];
+    if (!category.length) category.push(control.assessment === 'Manual' ? 'MANUAL_CONTROL' : 'Motif détaillé dans le contrôle');
+    for (const key of category) {
+      if (!reasons.has(key)) reasons.set(key, []);
+      reasons.get(key).push(control);
+    }
+  }
+  const reviews = [...reasons].map(([reason, controls]) => `<details class="review-group">
+    <summary>${escapeHtml(reportLabel(reportReviewReasons, reason))} <span class="muted">· ${controls.length}</span></summary>
+    ${reportList(controls.map(control => `<strong>${reportControlLink(control)} · ${escapeHtml(control.finding.title)}</strong>
+      <p>${escapeHtml(control.finding.reason)}</p>`), 'review-list')}</details>`).join('');
+  return (reviews || '<p>Aucun verdict CIS NEEDS_REVIEW dans le périmètre.</p>') +
+    `<h3>Commandes complémentaires demandées</h3>${reportNeeds(model)}`;
+}
+function reportTechnical(finding, model, raw = true) {
+  const result = finding.technical_result;
+  if (!result) {
+    return finding.technical_observation ? `<p class="value-text">${escapeHtml(finding.technical_observation)}</p>` : '';
+  }
+  return `${reportProperties([
+    ['Constat technique', reportBadge(result.status)],
+    ['Périmètre', escapeHtml(result.scope)],
+    ['Applicabilité technique', escapeHtml(result.applicability)],
+    ['Source', escapeHtml(reportLabel(reportTechnicalSources, result.source))],
+    ['Motif', escapeHtml(result.reason)],
+    ['Limites', reportLimitations(result.limitations)],
+    ['Captures associées au constat', reportCaptureLinks(result.operational_sources, model)]
+  ])}
+  ${reportSubheading('Preuves du constat', reportEvidence(result, null, {raw}))}`;
+}
+function reportManual(model) {
+  const controls = model.controls.filter(({assessment, finding}) => assessment === 'Manual' &&
+    (finding.technical_result || finding.technical_observation));
+  if (!controls.length) return '<p>Aucun constat technique Manual disponible.</p>';
+  return '<p class="muted">Les constats techniques documentent leur périmètre et leurs limites. Le verdict CIS officiel figure sur chaque fiche.</p>' +
+    controls.map(control => `<details class="manual-item"><summary>
+      <span class="manual-title">${escapeHtml(control.finding.check_id)} · ${escapeHtml(control.finding.title)}</span>
+      <span class="manual-status">Verdict CIS ${reportBadge(control.finding.status)}
+        ${control.finding.technical_result ? `· Constat ${reportBadge(control.finding.technical_result.status)}` : ''}</span></summary>
+      <div class="item-body">${reportTechnical(control.finding, model, false)}
+      <p class="detail-link">${reportClipLink(control)}</p></div></details>`).join('');
+}
+function reportDiagnostics() {
+  if (!diagnostics.length) return '<p>Aucun diagnostic complémentaire disponible.</p>';
+  return diagnostics.map(item => `<article class="item diagnostic-item">
+    <div class="item-heading"><h3>${escapeHtml(item.diagnostic_id)} · ${escapeHtml(item.title)}</h3>${reportBadge(item.status)}</div>
+    ${reportTextProperties([['Sévérité', item.severity]])}
+    <p>${escapeHtml(item.summary)}</p>
+    ${item.evidence.length ? `<details><summary>Preuves du diagnostic</summary>${reportEvidence(item, null)}</details>` : ''}
+  </article>`).join('');
+}
+
+function reportCaptures(model) {
+  return [...model.usedCaptures].map(id => {
+    const {capture, anchor} = model.captures.get(id);
+    const {target, result} = capture;
+    const fields = new Map(result.fields.map(field => [field.name, field]));
+    const sshLabels = target.command === 'show ip ssh' ? {timeout:'Délai SSH (s)', retries:'Tentatives SSH'} : {};
+    const rows = capture.field_coverage.map(({name, state}) => [
+      escapeHtml(sshLabels[name] ?? reportLabel(reportFields, name)),
+      escapeHtml(state), state === 'OBSERVED' ? reportValue(fields.get(name)?.value) : '—'
+    ]);
+    const notes = [...new Set([...capture.diagnostics, ...(result.diagnostics || [])])];
+    return `<details class="capture" id="${anchor}"><summary><code>${escapeHtml(reportCommand(target))}</code><span class="muted">${escapeHtml(id)}</span></summary>
+      <div class="item-body">${reportTextProperties([
+        ['Identifiant de capture', id], ['Commande', target.command], ['Arguments', target.arguments.join(' ') || 'Aucun'],
+        ['Portée', capture.scope], ['Parseur', capture.parser], ['Statut du parseur', result.status],
+        ['Couverture exhaustive établie par le parseur', result.exhaustive ? 'Oui' : 'Non'],
+        ['Complétude déclarée', reportLabel(reportCompleteness, capture.declared_completeness)],
+        ['Complétude qualifiée', reportLabel(reportCompleteness, capture.qualified_completeness)],
+        ['Relation d’identité', capture.identity], ['Relation temporelle', capture.time_relation],
+        ['Date de collecte déclarée', capture.collected_at]
+      ])}
+      ${reportSubheading('Diagnostics de capture', reportLimitations(notes))}
+      ${rows.length ? `<h4>Champs et couverture de la capture</h4>
+        <p class="muted">Ces champs décrivent la capture. Le moteur associe la capture au contrôle selon le périmètre indiqué dans le détail.</p>
+        ${reportTable(['Propriété','Couverture','Valeur'], rows, 'capture-fields')}` : ''}</div></details>`;
+  }).join('');
+}
+function reportEnrichment(model) {
+  if (!configuredAudit) return '';
+  const compared = model.controls.filter(control => control.before).length;
+  const changed = [...model.transitions.values()].reduce((sum, controls) => sum + controls.length, 0);
+  const rows = [...model.transitions].map(([transition, controls]) =>
+    [escapeHtml(transition), controls.length, controls.map(reportControlLink).join(' · ')]);
+  return `<p><strong>${changed}/${compared}</strong> verdicts comparés ont changé après enrichissement.</p>
+    <p class="muted">Les transitions rendent compte de l’évolution des informations disponibles pour l’évaluation.</p>
+    ${rows.length ? reportTable(['Transition', 'Contrôles', 'Détail'], rows) : ''}`;
+}
+function reportComparison(control, model) {
+  const {before, finding} = control;
+  if (!before) return '';
+  return reportProperties([
+    ['Verdict configuré', reportBadge(before.status)], ['Verdict enrichi', reportBadge(finding.status)],
+    ['Motif initial', escapeHtml(before.reason)], ['Motif final', escapeHtml(finding.reason)],
+    ['Captures associées au verdict', reportCaptureLinks(finding.operational_sources, model)]
+  ]);
+}
+function reportReferenceSource(source) {
+  if (typeof source !== 'string' || !source) return '';
+  try {
+    const url = new URL(source);
+    if (['https:', 'http:'].includes(url.protocol) && !url.username && !url.password) {
+      return `<a href="${escapeHtml(url.href)}" rel="noreferrer">${escapeHtml(source)}</a>`;
+    }
+  } catch { /* A source can be a document title. */ }
+  return escapeHtml(source);
+}
+function reportReferences(references) {
+  return reportList((references || []).map(reference => {
+    const {framework, platform, version, control_id} = reference;
+    return `<strong>${escapeHtml([framework, platform, version, control_id].filter(Boolean).join(' · '))}</strong>
+      ${reportProperties([
+        ['Relation', escapeHtml(reference.relationship)], ['Source', reportReferenceSource(reference.source)],
+        ['Provenance', reference.provenance && escapeHtml(reference.provenance)],
+        ['Vérification', escapeHtml(reference.verification_status)],
+        ['Limite', reference.limitation && escapeHtml(reference.limitation)]
+      ])}`;
+  }), 'compact-list');
+}
+function reportControl(control, model) {
+  const {finding, before, family, level, assessment, trace, recommendation, anchor} = control;
+  const sources = reportCaptureLinks(finding.operational_sources, model);
+  const evidence = reportEvidence(finding, trace, {cli:true});
+  return `<details class="control" id="${anchor}" data-check-id="${escapeHtml(finding.check_id)}"
+    data-status="${escapeHtml(finding.status)}" data-assessment="${escapeHtml(assessment)}">
+    <summary class="control-summary"><span class="control-id">${escapeHtml(finding.check_id)}</span>
+      <span class="control-title">${escapeHtml(finding.title)}</span>${reportBadge(finding.status)}</summary>
+    <div class="control-body">${reportTextProperties([
+      ['Famille', family.label], ['Niveau CIS', level], ['Classification', assessment],
+      ['Applicabilité', finding.applicability], ['Sévérité', finding.severity],
+      ['Exécution', finding.execution_status], ['Motif de revue', reportLabel(reportReviewReasons, finding.review_reason)]
+    ])}
+    ${reportSubheading('Motif de décision', `<p>${escapeHtml(finding.reason)}</p>`)}
+    ${reportSubheading('Constat technique', reportTechnical(finding, model))}
+    ${evidence ? reportSubheading('Preuves de configuration', `<p class="muted">${escapeHtml(qualityLabel(trace?.quality))}</p>${evidence}`) : ''}
+    ${reportSubheading('Limites de provenance', reportLimitations(trace?.limitations, limitationsText))}
+    ${before ? reportSubheading('Comparaison après enrichissement', reportComparison(control, model))
+      : reportSubheading('Observations opérationnelles associées au verdict', sources)}
+    ${reportSubheading('Recommandation', reportRecommendation(recommendation))}
+    ${reportSubheading('Références', reportReferences(finding.references))}
+  </div></details>`;
+}
+function reportSelect(id, label, all, options) {
+  return `<label for="${id}">${label}<select id="${id}"><option value="">${all}</option>
+    ${options.map(([value, name]) => `<option value="${escapeHtml(value)}">${escapeHtml(name)}</option>`).join('')}</select></label>`;
+}
+function reportControls(model) {
+  return `<div id="filters" class="filters" hidden>
+    <div class="filter-fields">
+      <label for="search">Recherche<input id="search" type="search" placeholder="Identifiant ou intitulé"></label>
+      ${reportSelect('status-filter', 'Verdict CIS', 'Tous les statuts', reportStatuses.map(status => [status, status]))}
+      ${reportSelect('family-filter', 'Famille', 'Toutes les familles', [...model.families.values()].map(family => [family.anchor, family.label]))}
+      ${reportSelect('assessment-filter', 'Classification', 'Automated et Manual', ['Automated','Manual'].map(type => [type,type]))}
+    </div>
+    <div class="filter-actions"><p id="matches" role="status">${model.controls.length} contrôles affichés</p>
+      <button type="button" id="expand">Développer</button><button type="button" id="collapse">Replier</button>
+      <button type="button" id="reset-filters">Réinitialiser</button>
+    </div></div>
+    <p id="no-matches" hidden>Aucun contrôle ne correspond à ces filtres.</p>
+    ${[...model.families.values()].map(family => `<section class="control-family" id="${family.anchor}">
+      <h3>Famille ${escapeHtml(family.label)} <span class="muted">· ${family.controls.length}</span></h3>
+      ${family.controls.map(control => reportControl(control, model)).join('')}</section>`).join('')}`;
+}
+
+// Runs only inside the exported document. Its source is embedded verbatim.
+function enableReportNavigation() {
+  const byId = id => document.getElementById(id);
+  const filters = [byId('search'), byId('status-filter'), byId('family-filter'), byId('assessment-filter')];
+  const families = [...document.querySelectorAll('.control-family')];
+  const matching = byId('matches');
+  const searchable = value => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+  const searchableControls = families.flatMap(group => [...group.querySelectorAll('.control')].map(control => ({
+    control, group, text:searchable(control.dataset.checkId + ' ' + control.querySelector('.control-title').textContent)
+  })));
+  function applyFilters() {
+    const [query, status, family, assessment] = filters.map(field => field.value);
+    const words = searchable(query).split(/\s+/);
+    const visibleFamilies = new Set();
+    let count = 0;
+    for (const {control, group, text} of searchableControls) {
+      const visible = (!status || status === control.dataset.status) && (!family || family === group.id) &&
+        (!assessment || assessment === control.dataset.assessment) && words.every(word => text.includes(word));
+      control.hidden = !visible;
+      if (visible) {
+        count++;
+        visibleFamilies.add(group);
+      }
+    }
+    for (const group of families) group.hidden = !visibleFamilies.has(group);
+    matching.textContent = count + ' / ' + searchableControls.length + ' contrôles affichés';
+    byId('no-matches').hidden = count !== 0;
+  }
+  function resetFilters() {
+    for (const filter of filters) filter.value = '';
+    applyFilters();
+  }
+  function reveal(hash) {
+    const target = byId(hash.slice(1));
+    if (!target) return;
+    if (target.closest('.control[hidden], .control-family[hidden]')) resetFilters();
+    for (let detail = target.closest('details'); detail; detail = detail.parentElement.closest('details')) detail.open = true;
+  }
+  for (const [index, filter] of filters.entries()) filter.addEventListener(index === 0 ? 'input' : 'change', applyFilters);
+  for (const id of ['expand','collapse']) byId(id).addEventListener('click', () => {
+    for (const {control} of searchableControls) if (!control.hidden) control.open = id === 'expand';
+  });
+  byId('reset-filters').addEventListener('click', resetFilters);
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link) reveal(link.hash);
+  });
+  window.addEventListener('hashchange', () => reveal(location.hash));
+  byId('print').addEventListener('click', () => window.print());
+  let expandedForPrint = [];
+  window.addEventListener('beforeprint', () => {
+    if (expandedForPrint.length) return;
+    expandedForPrint = [...document.querySelectorAll('details:not([open])')];
+    for (const detail of expandedForPrint) detail.open = true;
+  });
+  window.addEventListener('afterprint', () => {
+    for (const detail of expandedForPrint) detail.open = false;
+    expandedForPrint = [];
+  });
+  byId('filters').hidden = false;
+  byId('print').hidden = false;
+  applyFilters();
+  reveal(location.hash);
+}
+
+const auditReportStyles = `
+:root{color-scheme:light;--ink:#192a40;--muted:#4e6175;--navy:#142840;--paper:#fff;--bg:#eef2f6;--border:#d4dee8;--soft:#f5f8fb;--link:#17568c}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+main{max-width:1160px;margin:auto;padding:28px 32px 52px}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
+h1{font-size:clamp(1.85rem,4vw,2.65rem);line-height:1.12;letter-spacing:-.025em}
+h2{font-size:1.43rem;line-height:1.25;margin-bottom:16px;letter-spacing:-.018em}
+h3{font-size:1.05rem;line-height:1.35}
+h4{font-size:.95rem;line-height:1.35;margin-bottom:8px}
+p+p{margin-top:8px}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid #2377b6;outline-offset:3px}
+:target{scroll-margin-block-start:16px}
+.control:target,.capture:target,.control-family:target>h3{outline:2px solid #2974aa;outline-offset:2px}
+code,pre,.control-id,.line-number{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}
+pre,code,.value-text{white-space:pre-wrap;overflow-wrap:anywhere}
+pre{margin:10px 0;font-size:.84rem}
+.muted{color:var(--muted);font-size:.89rem}
+.masthead{background:var(--navy);color:#fff;border-radius:12px;padding:28px 32px 24px}
+.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.13em;color:#c3d7eb;margin-bottom:9px}
+.device{color:#dfebf6;font-size:1.1rem;margin:9px 0 19px}
+.properties{display:grid;grid-template-columns:1fr;margin-block:8px}
+.properties>div{display:grid;grid-template-columns:minmax(10rem,29%) minmax(0,1fr);gap:4px 12px;padding:6px 0;border-bottom:1px solid var(--border)}
+.properties>div:last-child{border-bottom:0}
+.properties dt{font-weight:650;font-size:.88rem;color:var(--muted)}
+.properties dd{min-width:0}
+.properties .properties{margin-block:0;padding-left:12px;border-left:2px solid var(--border)}
+.masthead .properties{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 18px;margin-bottom:0}
+.masthead .properties>div{grid-template-columns:1fr;gap:2px;border-bottom:0;border-top:1px solid #566a80;padding-top:9px}
+.masthead dt{color:#c3d7eb}.masthead dd{font-size:.94rem}
+.report-nav{display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap;padding:14px 0;font-size:.9rem}
+.report-nav ul{display:flex;gap:6px 18px;flex-wrap:wrap;padding:0;margin:0;list-style:none}
+.report-nav button{margin-left:auto}
+main>section{background:var(--paper);border:1px solid var(--border);border-radius:10px;padding:22px 24px;margin:0 0 16px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.metric{border:1px solid var(--border);border-block-start:3px solid var(--tone);border-radius:7px;padding:10px 12px;background:var(--tint);color:var(--tone)}
+.metric span{font-size:.76rem;font-weight:750;letter-spacing:.025em}
+.metric strong{display:block;font-size:1.85rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.status-PASS{--tone:#17613f;--tint:#eaf6ef}
+.status-FAIL{--tone:#a12931;--tint:#fcf0f1}
+.status-NEEDS_REVIEW{--tone:#784809;--tint:#fff5dd}
+.status-NOT_APPLICABLE,.status-UNKNOWN{--tone:#44546a;--tint:#edf1f6}
+.distribution{display:flex;gap:2px;height:9px;overflow:hidden;border-radius:5px;margin:16px 0}
+.distribution span{flex-basis:0;background:var(--tone)}
+.rates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rates>div{border:1px solid var(--border);border-radius:7px;padding:10px 12px}
+.rates strong,.rates span{display:block}
+.rates strong{font-size:1.12rem}
+.rates span{font-size:.87rem;color:var(--muted)}
+.table-wrap{max-width:100%;overflow:auto;margin:8px 0 12px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+thead th{background:var(--soft);color:var(--muted);font-size:.8rem}
+tbody th{font-weight:650}
+tbody tr:nth-child(even){background:#f8fafc}
+.table-wrap .table-wrap{margin:0}
+.capture-fields>table>thead th:first-child{width:18%}
+.capture-fields>table>thead th:nth-child(2){width:21%}
+.badge{display:inline-block;padding:2px 7px;border-radius:4px;background:var(--tint);color:var(--tone);font-size:.73rem;font-weight:750;line-height:1.55;letter-spacing:.015em}
+.item{padding:13px 15px;border:1px solid var(--border);border-radius:7px;margin:9px 0}
+.item-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:6px 10px;flex-wrap:wrap}
+.fail-item{border-inline-start:3px solid #a12931}
+.diagnostic-item{border-inline-start:3px solid #647a91;background:var(--soft)}
+.detail-link{margin-top:9px;font-size:.9rem}
+.review-list{padding:0 4px 0 24px}
+.review-list li,.compact-list li{margin-block:4px}
+.compact-list,.scalar-list{padding-left:1.3rem}
+.scalar-list{display:flex;flex-wrap:wrap;gap:2px 22px}
+.entities{padding-left:1.65rem}
+.entities>li{margin-bottom:6px;padding:6px 10px;border:1px solid var(--border);border-radius:5px}
+.subsection{margin-top:14px}
+.review-group,.manual-item,.capture,.control{border:1px solid var(--border);border-radius:7px;margin:7px 0}
+summary{cursor:pointer;font-weight:650;padding-block:6px}
+summary::marker{color:var(--link)}
+.review-group>summary,.manual-item>summary,.capture>summary,.control>summary{padding:9px 12px}
+.review-group[open],.capture[open],.control[open],.manual-item[open]{background:var(--soft)}
+.review-group[open]>summary,.manual-item[open]>summary,.capture[open]>summary,.control[open]>summary{border-bottom:1px solid var(--border)}
+.review-group+.review-group~h3,#verification>h3,.control-family{margin-top:18px}
+.manual-status,.capture summary .muted{display:block;margin:2px 0 0 17px;font-size:.85rem}
+.control-summary .control-id{color:var(--link);font-size:.83rem;margin-right:8px}
+.control-title{margin-right:8px}
+.item-body,.control-body{padding:10px 14px 16px}
+.evidence-block{min-width:0;margin-top:8px;padding:8px 10px;border:1px solid var(--border);border-radius:6px;background:var(--paper)}
+.entity-title{font-weight:700;font-size:.9rem;margin-bottom:4px}
+.raw-evidence{font-size:.83rem;margin-top:4px}
+.raw-evidence summary{color:var(--link);padding-block:2px}
+.raw-evidence ul{padding-left:1.3rem}
+.raw-evidence pre{background:var(--soft);padding:8px}
+.cli{border:1px solid var(--border);border-radius:5px;margin-top:8px;overflow:hidden}
+.cli-line{display:grid;grid-template-columns:3rem 10rem minmax(0,1fr);gap:4px 8px;align-items:baseline;padding:5px 8px;font-size:.83rem}
+.cli-line+.cli-line{border-top:1px solid var(--border)}
+.cli-line.command{background:#e9f2fb}.cli-line.related{background:#f2f4f8}
+.line-number,.line-kind{color:var(--muted)}.line-kind{font-size:.77rem}
+.filters{padding:12px;background:var(--soft);border:1px solid var(--border);border-radius:7px}
+.filter-fields{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px}
+.filter-fields label{display:grid;gap:4px;font-size:.84rem;font-weight:650;min-width:0}
+button,input,select{max-width:100%;padding:7px 9px;border:1px solid #a6b6c7;border-radius:5px;background:#fff;color:var(--ink);font:inherit}
+button{cursor:pointer;font-size:.86rem;font-weight:650}
+button:hover{background:#e8f1fb}
+.filter-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+#matches{margin-right:auto;font-size:.88rem;color:var(--muted)}
+#no-matches{margin-top:12px}
+@media(max-width:760px){
+  main{padding:12px 12px 28px}.masthead,main>section{padding:16px}.masthead .properties{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metrics,.filter-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){
+  main{padding:9px 9px 24px}.masthead,main>section{padding:12px}
+  .properties>div,.rates{grid-template-columns:minmax(0,1fr)}
+  .cli-line{grid-template-columns:2.3rem minmax(0,1fr)}.cli-line code{grid-column:1/-1}
+  .metric span{font-size:.69rem}
+}
+@page{size:A4;margin:13mm}
+@media print{
+  :root{--bg:#fff;--paper:#fff;--soft:#fff;--ink:#111;--muted:#333;font-size:13px}
+  body{font-size:9.5pt;background:white}
+  main{margin:0;max-width:none;padding:0}
+  main>section,.masthead{border:0;border-radius:0;padding:10px 0;margin:0}
+  .masthead,.masthead dt,.device,.eyebrow{background:white;color:#111}
+  .masthead .properties{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .masthead .properties>div{grid-template-columns:1fr;border-color:var(--border)}
+  .metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .metrics,.rates,.masthead .properties>div{break-inside:avoid}
+  .badge,.metric,.distribution{print-color-adjust:exact}
+  .properties>div{grid-template-columns:minmax(7rem,26%) minmax(0,1fr);padding-block:3px}
+  .masthead .properties>div{padding-block:5px}
+  .raw-evidence .properties>div{grid-template-columns:minmax(7rem,35%) minmax(0,1fr);padding-block:2px}
+  .raw-evidence pre{margin-block:4px;padding:4px}
+  .report-nav,.filters,#no-matches{display:none!important}
+  .control[hidden],.control-family[hidden]{display:block!important}
+  details::details-content{content-visibility:visible}
+  summary::marker{content:''}
+  summary,h2,h3,h4,.entity-title,.item-heading{break-after:avoid}
+  .table-wrap{overflow:visible}
+  table{table-layout:fixed}
+  thead{display:table-header-group}
+  tr,.cli-line{break-inside:avoid}
+  .capture-fields>table>tbody>tr{break-inside:auto}
+  th,td{padding:4px;overflow-wrap:anywhere}
+  .cli-line{grid-template-columns:2.2rem 6.5rem minmax(0,1fr)}
+  .cli-line code{grid-column:auto}
+  a{color:#111}
+  :target,.control-family:target>h3{outline:none}
+}
+`;
+
+function generateHTMLReport() {
+  const model = reportModel();
+  const hostname = normalized?.system?.identity?.hostname || 'Équipement sans nom';
+  const sections = [
+    ['synthese', 'Synthèse exécutive', reportExecutive(model)],
+    ['familles', 'Résultats par famille', reportFamilies(model)],
+    ['remediations', 'Non-conformités et remédiations', reportFailures(model)],
+    ['verification', 'Contrôles nécessitant une vérification', reportReviews(model)],
+    ['constats', 'Résultats techniques des contrôles Manual', reportManual(model)],
+    ['diagnostics', 'Diagnostics complémentaires', reportDiagnostics()],
+    ['enrichissement', 'Comparaison après enrichissement', reportEnrichment(model)],
+    ['captures', 'Captures opérationnelles associées', reportCaptures(model)],
+    ['controles', 'Résultats détaillés', reportControls(model)],
+    ['metadonnees', 'Métadonnées techniques', reportTechnicalMetadata(model)]
+  ].filter(([, , content]) => content);
+  return `<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Rapport CIS — ${escapeHtml(hostname)}</title><style>${auditReportStyles}</style></head>
+<body><main>${reportMetadata(model, hostname)}
+  <nav class="report-nav" aria-label="Sommaire du rapport">
+    ${reportList(sections.map(([id, title]) => `<a href="#${id}">${title}</a>`))}
+    <button type="button" id="print" hidden>Imprimer / enregistrer en PDF</button>
+  </nav>
+  ${sections.map(([id, title, content]) => reportSection(id, title, content)).join('\n')}
+</main><script>(${enableReportNavigation.toString()})();<\/script></body></html>`;
 }
 
 async function checkServer() {

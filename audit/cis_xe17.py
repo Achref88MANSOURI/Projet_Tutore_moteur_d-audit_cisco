@@ -14,7 +14,8 @@ from .models import AuditReport, AuditStatus, CISAuditScope, Evidence, Finding, 
 from .rules.cis_routing import xe17_ospf_interface_keys
 from .rules.xe17 import Decision, Facts, EVALUATORS, review, verdict
 from .rules.xe17_configured import (REFINEMENTS, aaa_sources, ntp_relationship,
-                                   snmpv3_group_absence, supports_required_absence, tftp_source, vty_ipv6_observation)
+                                   snmpv3_group_absence, supports_required_absence, tftp_source,
+                                   vty_bindings, vty_ipv6_observation)
 from .configuration_facts import ConfigurationEvidence
 
 # These shared controls have a semantic limitation even with correct ID
