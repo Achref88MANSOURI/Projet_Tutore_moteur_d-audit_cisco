@@ -1,0 +1,41 @@
+﻿cis_id,profil,classification_CIS,domaine,donnees_a_collecter,verification_complementaire_a_etudier,statut
+1.1.1,Level 1 - Proxy,Manual,system,version et modules,nginx -V,Conception uniquement - non évalué
+1.2.1,Level 1 - Proxy,Manual,system,aucun,état des dépôts de paquets,Conception uniquement - non évalué
+1.2.2,Level 1 - Proxy,Manual,system,aucun,version installée et état des mises à jour,Conception uniquement - non évalué
+2.1.1,Level 1 - Proxy,Manual,system,load_module,nginx -V et autorisation métier,Conception uniquement - non évalué
+2.2.1,Level 1 - Proxy,Manual,system,user,"UID, groupes, droits sudo",Conception uniquement - non évalué
+2.2.2,Level 1 - Proxy,Manual,system,user,état du compte,Conception uniquement - non évalué
+2.2.3,Level 1 - Proxy,Manual,system,user,shell du compte,Conception uniquement - non évalué
+2.3.1,Level 1 - Proxy,Manual,system,chemin de configuration,propriétaires Linux,Conception uniquement - non évalué
+2.3.2,Level 1 - Proxy,Manual,system,chemin de configuration,permissions Linux,Conception uniquement - non évalué
+2.3.3,Level 1 - Proxy,Manual,system,pid,propriétaire et permissions PID,Conception uniquement - non évalué
+2.4.1,Level 1 - Proxy,Manual,network,listen,ports autorisés et sockets,Conception uniquement - non évalué
+2.4.2,Level 1 - Proxy,Manual,network,listen; server_name; return; ssl_reject_handshake,sélection des vhosts et requêtes de test,Conception uniquement - non évalué
+2.4.3,Level 1 - Proxy,Manual,limits,keepalive_timeout,configuration complète et héritage,Conception uniquement - non évalué
+2.4.4,Level 1 - Proxy,Manual,limits,send_timeout,configuration complète et héritage,Conception uniquement - non évalué
+2.5.1,Level 1 - Proxy,Manual,headers,server_tokens,réponses HTTP,Conception uniquement - non évalué
+2.5.2,Level 1 - Proxy,Manual,routing,error_page; root; index,contenu des pages et réponses HTTP,Conception uniquement - non évalué
+2.5.3,Level 1 - Proxy,Manual,access,location; deny; return,sélection des locations et tests HTTP,Conception uniquement - non évalué
+2.5.4,Level 1 - Proxy,Manual,proxy,proxy_hide_header; proxy_pass_header; fastcgi_hide_header,réponses des backends et HTTP,Conception uniquement - non évalué
+3.1,Level 1 - Proxy,Manual,logging,log_format; access_log,politique de journalisation,Conception uniquement - non évalué
+3.2,Level 1 - Proxy,Manual,logging,access_log,criticité et fonctionnement des logs,Conception uniquement - non évalué
+3.3,Level 1 - Proxy,Manual,logging,error_log,politique et fonctionnement des logs,Conception uniquement - non évalué
+3.4,Level 1 - Proxy,Manual,proxy,proxy_set_header; real_ip_header; set_real_ip_from,chaîne de confiance des proxies,Conception uniquement - non évalué
+4.1.1,Level 1 - Proxy,Manual,routing,listen; return; rewrite,tests HTTP/HTTPS,Conception uniquement - non évalué
+4.1.2,Level 1 - Proxy,Manual,tls,ssl_certificate; ssl_trusted_certificate,chaîne et validité des certificats,Conception uniquement - non évalué
+4.1.3,Level 1 - Proxy,Manual,tls,ssl_certificate_key; proxy_ssl_certificate_key,permissions Linux,Conception uniquement - non évalué
+4.1.4,Level 1 - Proxy,Manual,tls,ssl_protocols; proxy_ssl_protocols,version et négociation TLS,Conception uniquement - non évalué
+4.1.5,Level 1 - Proxy,Manual,tls,ssl_ciphers; proxy_ssl_ciphers,négociation et configuration OpenSSL,Conception uniquement - non évalué
+4.1.6,Level 1 - Proxy,Manual,tls,ssl_dhparam; ssl_protocols,"version, contexte et vérification manuelle",Conception uniquement - non évalué
+4.1.7,Level 1 - Proxy,Manual,tls,ssl_stapling; ssl_stapling_verify,certificats et réponse OCSP,Conception uniquement - non évalué
+4.1.8,Level 1 - Proxy,Manual,headers,add_header,réponses HTTPS et héritage,Conception uniquement - non évalué
+4.1.9,Level 1 - Proxy,Manual,tls,proxy_ssl_certificate; proxy_ssl_certificate_key; proxy_pass,authentification upstream effective,Conception uniquement - non évalué
+4.1.10,Level 2 - Proxy,Manual,tls,proxy_ssl_verify; proxy_ssl_trusted_certificate; proxy_ssl_name,chaîne de confiance et négociation upstream,Conception uniquement - non évalué
+4.1.11,Level 1 - Proxy,Manual,tls,ssl_session_cache; ssl_session_tickets; ssl_session_timeout,fonctionnement de la reprise TLS,Conception uniquement - non évalué
+5.1.1,Level 2 - Proxy,Manual,access,allow; deny,politique métier des adresses,Conception uniquement - non évalué
+5.1.2,Level 1 - Proxy,Manual,access,limit_except; if; return,méthodes autorisées et tests,Conception uniquement - non évalué
+5.2.1,Level 1 - Proxy,Manual,limits,client_header_timeout; client_body_timeout,héritage et unités,Conception uniquement - non évalué
+5.2.2,Level 1 - Proxy,Manual,limits,client_max_body_size,héritage et unités,Conception uniquement - non évalué
+5.2.3,Level 1 - Proxy,Manual,limits,large_client_header_buffers; client_header_buffer_size,héritage et unités,Conception uniquement - non évalué
+5.2.4,Level 2 - Proxy,Manual,limits,limit_conn_zone; limit_conn,résolution des zones et politique,Conception uniquement - non évalué
+5.2.5,Level 2 - Proxy,Manual,limits,limit_req_zone; limit_req,résolution des zones et politique,Conception uniquement - non évalué

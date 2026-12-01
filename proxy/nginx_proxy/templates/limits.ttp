@@ -1,0 +1,45 @@
+<group name="keepalive_timeout*">
+{{ row_id }} keepalive_timeout {{ payload }}
+</group>
+<group name="send_timeout*">
+{{ row_id }} send_timeout {{ payload }}
+</group>
+<group name="client_header_timeout*">
+{{ row_id }} client_header_timeout {{ payload }}
+</group>
+<group name="client_body_timeout*">
+{{ row_id }} client_body_timeout {{ payload }}
+</group>
+<group name="client_max_body_size*">
+{{ row_id }} client_max_body_size {{ payload }}
+</group>
+<group name="client_header_buffer_size*">
+{{ row_id }} client_header_buffer_size {{ payload }}
+</group>
+<group name="large_client_header_buffers*">
+{{ row_id }} large_client_header_buffers {{ payload }}
+</group>
+<group name="limit_req_zone*">
+{{ row_id }} limit_req_zone {{ payload }}
+</group>
+<group name="limit_req*">
+{{ row_id }} limit_req {{ payload }}
+</group>
+<group name="limit_req_status*">
+{{ row_id }} limit_req_status {{ payload }}
+</group>
+<group name="limit_req_dry_run*">
+{{ row_id }} limit_req_dry_run {{ payload }}
+</group>
+<group name="limit_conn_zone*">
+{{ row_id }} limit_conn_zone {{ payload }}
+</group>
+<group name="limit_conn*">
+{{ row_id }} limit_conn {{ payload }}
+</group>
+<group name="limit_conn_status*">
+{{ row_id }} limit_conn_status {{ payload }}
+</group>
+<group name="limit_conn_dry_run*">
+{{ row_id }} limit_conn_dry_run {{ payload }}
+</group>

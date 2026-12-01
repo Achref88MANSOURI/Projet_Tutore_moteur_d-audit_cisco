@@ -1,0 +1,24 @@
+<group name="user*">
+{{ row_id }} user {{ payload }}
+</group>
+<group name="pid*">
+{{ row_id }} pid {{ payload }}
+</group>
+<group name="worker_processes*">
+{{ row_id }} worker_processes {{ payload }}
+</group>
+<group name="worker_connections*">
+{{ row_id }} worker_connections {{ payload }}
+</group>
+<group name="load_module*">
+{{ row_id }} load_module {{ payload }}
+</group>
+<group name="daemon*">
+{{ row_id }} daemon {{ payload }}
+</group>
+<group name="master_process*">
+{{ row_id }} master_process {{ payload }}
+</group>
+<group name="worker_rlimit_nofile*">
+{{ row_id }} worker_rlimit_nofile {{ payload }}
+</group>

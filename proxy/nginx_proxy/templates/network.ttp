@@ -1,0 +1,21 @@
+<group name="listen*">
+{{ row_id }} listen {{ payload }}
+</group>
+<group name="server_name*">
+{{ row_id }} server_name {{ payload }}
+</group>
+<group name="resolver*">
+{{ row_id }} resolver {{ payload }}
+</group>
+<group name="resolver_timeout*">
+{{ row_id }} resolver_timeout {{ payload }}
+</group>
+<group name="http2*">
+{{ row_id }} http2 {{ payload }}
+</group>
+<group name="http3*">
+{{ row_id }} http3 {{ payload }}
+</group>
+<group name="ssl_reject_handshake*">
+{{ row_id }} ssl_reject_handshake {{ payload }}
+</group>

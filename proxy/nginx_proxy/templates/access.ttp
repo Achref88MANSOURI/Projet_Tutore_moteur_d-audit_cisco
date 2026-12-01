@@ -1,0 +1,18 @@
+<group name="allow*">
+{{ row_id }} allow {{ payload }}
+</group>
+<group name="deny*">
+{{ row_id }} deny {{ payload }}
+</group>
+<group name="auth_basic*">
+{{ row_id }} auth_basic {{ payload }}
+</group>
+<group name="auth_basic_user_file*">
+{{ row_id }} auth_basic_user_file {{ payload }}
+</group>
+<group name="auth_request*">
+{{ row_id }} auth_request {{ payload }}
+</group>
+<group name="satisfy*">
+{{ row_id }} satisfy {{ payload }}
+</group>

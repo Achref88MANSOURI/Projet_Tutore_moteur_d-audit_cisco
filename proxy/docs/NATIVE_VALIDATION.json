@@ -1,0 +1,22 @@
+{
+  "version": "nginx version: nginx/1.26.3",
+  "method": "nginx -t on adapted synthetic fixtures; temporary certificates, paths, loopback upstreams and local service user; no service started",
+  "local_user": "www-data",
+  "results": [
+    {
+      "fixture": "hardened",
+      "returncode": 0,
+      "stderr": "2026/11/30 18:38:03 [warn] 1028#1028: \"ssl_stapling\" ignored, no OCSP responder URL in the certificate \"<temp>/certs/site.pem\"\nnginx: the configuration file <temp>/hardened.conf syntax is ok\nnginx: configuration file <temp>/hardened.conf test is successful"
+    },
+    {
+      "fixture": "weak",
+      "returncode": 0,
+      "stderr": "nginx: the configuration file <temp>/weak.conf syntax is ok\nnginx: configuration file <temp>/weak.conf test is successful"
+    },
+    {
+      "fixture": "override",
+      "returncode": 0,
+      "stderr": "nginx: the configuration file <temp>/override.conf syntax is ok\nnginx: configuration file <temp>/override.conf test is successful"
+    }
+  ]
+}

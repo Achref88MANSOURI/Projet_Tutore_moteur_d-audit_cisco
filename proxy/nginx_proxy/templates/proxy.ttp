@@ -1,0 +1,75 @@
+<group name="proxy_pass*">
+{{ row_id }} proxy_pass {{ payload }}
+</group>
+<group name="fastcgi_pass*">
+{{ row_id }} fastcgi_pass {{ payload }}
+</group>
+<group name="grpc_pass*">
+{{ row_id }} grpc_pass {{ payload }}
+</group>
+<group name="uwsgi_pass*">
+{{ row_id }} uwsgi_pass {{ payload }}
+</group>
+<group name="scgi_pass*">
+{{ row_id }} scgi_pass {{ payload }}
+</group>
+<group name="proxy_http_version*">
+{{ row_id }} proxy_http_version {{ payload }}
+</group>
+<group name="proxy_set_header*">
+{{ row_id }} proxy_set_header {{ payload }}
+</group>
+<group name="proxy_hide_header*">
+{{ row_id }} proxy_hide_header {{ payload }}
+</group>
+<group name="proxy_pass_header*">
+{{ row_id }} proxy_pass_header {{ payload }}
+</group>
+<group name="fastcgi_hide_header*">
+{{ row_id }} fastcgi_hide_header {{ payload }}
+</group>
+<group name="fastcgi_pass_header*">
+{{ row_id }} fastcgi_pass_header {{ payload }}
+</group>
+<group name="proxy_buffering*">
+{{ row_id }} proxy_buffering {{ payload }}
+</group>
+<group name="proxy_request_buffering*">
+{{ row_id }} proxy_request_buffering {{ payload }}
+</group>
+<group name="proxy_connect_timeout*">
+{{ row_id }} proxy_connect_timeout {{ payload }}
+</group>
+<group name="proxy_read_timeout*">
+{{ row_id }} proxy_read_timeout {{ payload }}
+</group>
+<group name="proxy_send_timeout*">
+{{ row_id }} proxy_send_timeout {{ payload }}
+</group>
+<group name="proxy_redirect*">
+{{ row_id }} proxy_redirect {{ payload }}
+</group>
+<group name="proxy_next_upstream*">
+{{ row_id }} proxy_next_upstream {{ payload }}
+</group>
+<group name="proxy_next_upstream_tries*">
+{{ row_id }} proxy_next_upstream_tries {{ payload }}
+</group>
+<group name="proxy_cache*">
+{{ row_id }} proxy_cache {{ payload }}
+</group>
+<group name="proxy_cache_path*">
+{{ row_id }} proxy_cache_path {{ payload }}
+</group>
+<group name="proxy_cache_key*">
+{{ row_id }} proxy_cache_key {{ payload }}
+</group>
+<group name="real_ip_header*">
+{{ row_id }} real_ip_header {{ payload }}
+</group>
+<group name="set_real_ip_from*">
+{{ row_id }} set_real_ip_from {{ payload }}
+</group>
+<group name="real_ip_recursive*">
+{{ row_id }} real_ip_recursive {{ payload }}
+</group>

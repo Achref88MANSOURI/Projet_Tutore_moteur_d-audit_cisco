@@ -1,0 +1,72 @@
+<group name="ssl_protocols*">
+{{ row_id }} ssl_protocols {{ payload }}
+</group>
+<group name="ssl_ciphers*">
+{{ row_id }} ssl_ciphers {{ payload }}
+</group>
+<group name="ssl_prefer_server_ciphers*">
+{{ row_id }} ssl_prefer_server_ciphers {{ payload }}
+</group>
+<group name="ssl_certificate*">
+{{ row_id }} ssl_certificate {{ payload }}
+</group>
+<group name="ssl_certificate_key*">
+{{ row_id }} ssl_certificate_key {{ payload }}
+</group>
+<group name="ssl_trusted_certificate*">
+{{ row_id }} ssl_trusted_certificate {{ payload }}
+</group>
+<group name="ssl_stapling*">
+{{ row_id }} ssl_stapling {{ payload }}
+</group>
+<group name="ssl_stapling_verify*">
+{{ row_id }} ssl_stapling_verify {{ payload }}
+</group>
+<group name="ssl_session_cache*">
+{{ row_id }} ssl_session_cache {{ payload }}
+</group>
+<group name="ssl_session_timeout*">
+{{ row_id }} ssl_session_timeout {{ payload }}
+</group>
+<group name="ssl_session_tickets*">
+{{ row_id }} ssl_session_tickets {{ payload }}
+</group>
+<group name="ssl_dhparam*">
+{{ row_id }} ssl_dhparam {{ payload }}
+</group>
+<group name="ssl_verify_client*">
+{{ row_id }} ssl_verify_client {{ payload }}
+</group>
+<group name="ssl_client_certificate*">
+{{ row_id }} ssl_client_certificate {{ payload }}
+</group>
+<group name="proxy_ssl_protocols*">
+{{ row_id }} proxy_ssl_protocols {{ payload }}
+</group>
+<group name="proxy_ssl_ciphers*">
+{{ row_id }} proxy_ssl_ciphers {{ payload }}
+</group>
+<group name="proxy_ssl_verify*">
+{{ row_id }} proxy_ssl_verify {{ payload }}
+</group>
+<group name="proxy_ssl_verify_depth*">
+{{ row_id }} proxy_ssl_verify_depth {{ payload }}
+</group>
+<group name="proxy_ssl_trusted_certificate*">
+{{ row_id }} proxy_ssl_trusted_certificate {{ payload }}
+</group>
+<group name="proxy_ssl_certificate*">
+{{ row_id }} proxy_ssl_certificate {{ payload }}
+</group>
+<group name="proxy_ssl_certificate_key*">
+{{ row_id }} proxy_ssl_certificate_key {{ payload }}
+</group>
+<group name="proxy_ssl_name*">
+{{ row_id }} proxy_ssl_name {{ payload }}
+</group>
+<group name="proxy_ssl_server_name*">
+{{ row_id }} proxy_ssl_server_name {{ payload }}
+</group>
+<group name="proxy_ssl_session_reuse*">
+{{ row_id }} proxy_ssl_session_reuse {{ payload }}
+</group>

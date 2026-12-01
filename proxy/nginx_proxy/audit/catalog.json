@@ -1,0 +1,402 @@
+[
+  {
+    "id": "1.1.1",
+    "title": "Installation et version",
+    "level": 1,
+    "page": 17,
+    "cis_classification": "Manual",
+    "domain": "system",
+    "additional_evidence": "nginx -V",
+    "recommendation": "Collecter nginx -V et confirmer version et modules."
+  },
+  {
+    "id": "1.2.1",
+    "title": "Sources des paquets",
+    "level": 1,
+    "page": 20,
+    "cis_classification": "Manual",
+    "domain": "system",
+    "additional_evidence": "état des dépôts de paquets",
+    "recommendation": "Inspecter les dépôts et leur provenance."
+  },
+  {
+    "id": "1.2.2",
+    "title": "Mises à jour",
+    "level": 1,
+    "page": 23,
+    "cis_classification": "Manual",
+    "domain": "system",
+    "additional_evidence": "version installée et état des mises à jour",
+    "recommendation": "Comparer les mises à jour disponibles avec les paquets installés."
+  },
+  {
+    "id": "2.1.1",
+    "title": "Modules nécessaires",
+    "level": 1,
+    "page": 26,
+    "cis_classification": "Manual",
+    "domain": "system",
+    "additional_evidence": "nginx -V et autorisation métier",
+    "recommendation": "Justifier les modules chargés et désactiver ceux qui sont inutiles."
+  },
+  {
+    "id": "2.2.1",
+    "title": "Identité des workers",
+    "level": 1,
+    "page": 30,
+    "cis_classification": "Manual",
+    "domain": "system",
+    "additional_evidence": "UID, groupes, droits sudo",
+    "recommendation": "Utiliser un compte de service dédié sans privilèges ; vérifier UID et sudo."
+  },
+  {
+    "id": "2.2.2",
+    "title": "Verrouillage du compte",
+    "level": 1,
+    "page": 33,
+    "cis_classification": "Manual",
+    "domain": "system",
+    "additional_evidence": "état du compte",
+    "recommendation": "Vérifier que le compte de service est verrouillé."
+  },
+  {
+    "id": "2.2.3",
+    "title": "Shell du compte",
+    "level": 1,
+    "page": 36,
+    "cis_classification": "Manual",
+    "domain": "system",
+    "additional_evidence": "shell du compte",
+    "recommendation": "Vérifier que le compte de service ne permet pas une connexion interactive."
+  },
+  {
+    "id": "2.3.1",
+    "title": "Propriétaires des fichiers",
+    "level": 1,
+    "page": 40,
+    "cis_classification": "Manual",
+    "domain": "system",
+    "additional_evidence": "propriétaires Linux",
+    "recommendation": "Vérifier les propriétaires sur le système cible."
+  },
+  {
+    "id": "2.3.2",
+    "title": "Permissions de configuration",
+    "level": 1,
+    "page": 43,
+    "cis_classification": "Manual",
+    "domain": "system",
+    "additional_evidence": "permissions Linux",
+    "recommendation": "Restreindre les permissions aux besoins opérationnels."
+  },
+  {
+    "id": "2.3.3",
+    "title": "Protection du PID",
+    "level": 1,
+    "page": 47,
+    "cis_classification": "Manual",
+    "domain": "system",
+    "additional_evidence": "propriétaire et permissions PID",
+    "recommendation": "Vérifier le propriétaire et les permissions de la PID."
+  },
+  {
+    "id": "2.4.1",
+    "title": "Ports approuvés",
+    "level": 1,
+    "page": 50,
+    "cis_classification": "Manual",
+    "domain": "network",
+    "additional_evidence": "ports autorisés et sockets",
+    "recommendation": "Comparer les listeners et sockets à la politique des ports."
+  },
+  {
+    "id": "2.4.2",
+    "title": "Rejet des hôtes inconnus",
+    "level": 1,
+    "page": 53,
+    "cis_classification": "Manual",
+    "domain": "network",
+    "additional_evidence": "sélection des vhosts et requêtes de test",
+    "recommendation": "Définir une politique catch-all sur chaque groupe de listeners et effectuer des tests."
+  },
+  {
+    "id": "2.4.3",
+    "title": "Durée keepalive",
+    "level": 1,
+    "page": 57,
+    "cis_classification": "Manual",
+    "domain": "limits",
+    "additional_evidence": "configuration complète et héritage",
+    "recommendation": "Définir une durée keepalive positive au plus égale à 10 secondes, après test."
+  },
+  {
+    "id": "2.4.4",
+    "title": "Durée send timeout",
+    "level": 1,
+    "page": 59,
+    "cis_classification": "Manual",
+    "domain": "limits",
+    "additional_evidence": "configuration complète et héritage",
+    "recommendation": "Définir send_timeout entre 0 exclu et 10 secondes, après test."
+  },
+  {
+    "id": "2.5.1",
+    "title": "Masquage de version",
+    "level": 1,
+    "page": 62,
+    "cis_classification": "Manual",
+    "domain": "headers",
+    "additional_evidence": "réponses HTTP",
+    "recommendation": "Désactiver server_tokens dans les contextes concernés et contrôler les réponses."
+  },
+  {
+    "id": "2.5.2",
+    "title": "Pages d’erreur",
+    "level": 1,
+    "page": 64,
+    "cis_classification": "Manual",
+    "domain": "routing",
+    "additional_evidence": "contenu des pages et réponses HTTP",
+    "recommendation": "Inspecter les pages par défaut et les remplacer si nécessaire."
+  },
+  {
+    "id": "2.5.3",
+    "title": "Fichiers cachés",
+    "level": 1,
+    "page": 66,
+    "cis_classification": "Manual",
+    "domain": "access",
+    "additional_evidence": "sélection des locations et tests HTTP",
+    "recommendation": "Vérifier les règles de fichiers cachés et les exceptions ACME."
+  },
+  {
+    "id": "2.5.4",
+    "title": "En-têtes du backend",
+    "level": 1,
+    "page": 70,
+    "cis_classification": "Manual",
+    "domain": "proxy",
+    "additional_evidence": "réponses des backends et HTTP",
+    "recommendation": "Contrôler proxy_hide_header et proxy_pass_header et tester les réponses du backend."
+  },
+  {
+    "id": "3.1",
+    "title": "Format des journaux",
+    "level": 1,
+    "page": 73,
+    "cis_classification": "Manual",
+    "domain": "logging",
+    "additional_evidence": "politique de journalisation",
+    "recommendation": "Associer un format détaillé aux access logs et vérifier la confidentialité."
+  },
+  {
+    "id": "3.2",
+    "title": "Journalisation des accès",
+    "level": 1,
+    "page": 77,
+    "cis_classification": "Manual",
+    "domain": "logging",
+    "additional_evidence": "criticité et fonctionnement des logs",
+    "recommendation": "Activer la journalisation des routes critiques et justifier les exceptions."
+  },
+  {
+    "id": "3.3",
+    "title": "Journalisation des erreurs",
+    "level": 1,
+    "page": 81,
+    "cis_classification": "Manual",
+    "domain": "logging",
+    "additional_evidence": "politique et fonctionnement des logs",
+    "recommendation": "Choisir un niveau et une destination cohérents avec la politique de journalisation."
+  },
+  {
+    "id": "3.4",
+    "title": "Transmission IP client",
+    "level": 1,
+    "page": 84,
+    "cis_classification": "Manual",
+    "domain": "proxy",
+    "additional_evidence": "chaîne de confiance des proxies",
+    "recommendation": "Transmettre les informations IP via les en-têtes adaptés et valider la chaîne de confiance."
+  },
+  {
+    "id": "4.1.1",
+    "title": "Redirection HTTPS",
+    "level": 1,
+    "page": 88,
+    "cis_classification": "Manual",
+    "domain": "routing",
+    "additional_evidence": "tests HTTP/HTTPS",
+    "recommendation": "Vérifier les redirections HTTPS et les exceptions."
+  },
+  {
+    "id": "4.1.2",
+    "title": "Chaîne de certificats",
+    "level": 1,
+    "page": 90,
+    "cis_classification": "Manual",
+    "domain": "tls",
+    "additional_evidence": "chaîne et validité des certificats",
+    "recommendation": "Valider les certificats et leurs chaînes de confiance."
+  },
+  {
+    "id": "4.1.3",
+    "title": "Permissions des clés",
+    "level": 1,
+    "page": 94,
+    "cis_classification": "Manual",
+    "domain": "tls",
+    "additional_evidence": "permissions Linux",
+    "recommendation": "Contrôler les droits des clés privées sur la cible."
+  },
+  {
+    "id": "4.1.4",
+    "title": "TLS 1.3",
+    "level": 1,
+    "page": 96,
+    "cis_classification": "Manual",
+    "domain": "tls",
+    "additional_evidence": "version et négociation TLS",
+    "recommendation": "Étudier la compatibilité puis restreindre les protocoles à TLS 1.3 selon le benchmark."
+  },
+  {
+    "id": "4.1.5",
+    "title": "Chiffrement TLS",
+    "level": 1,
+    "page": 100,
+    "cis_classification": "Manual",
+    "domain": "tls",
+    "additional_evidence": "négociation et configuration OpenSSL",
+    "recommendation": "Valider la configuration TLS 1.3 et les suites réellement négociées."
+  },
+  {
+    "id": "4.1.6",
+    "title": "Paramètres DH",
+    "level": 1,
+    "page": 103,
+    "cis_classification": "Manual",
+    "domain": "tls",
+    "additional_evidence": "version, contexte et vérification manuelle",
+    "recommendation": "Vérifier le besoin de paramètres DH en fonction des protocoles actifs."
+  },
+  {
+    "id": "4.1.7",
+    "title": "OCSP",
+    "level": 1,
+    "page": 105,
+    "cis_classification": "Manual",
+    "domain": "tls",
+    "additional_evidence": "certificats et réponse OCSP",
+    "recommendation": "Vérifier OCSP, chaîne CA et DNS ; documenter les exceptions liées aux CA."
+  },
+  {
+    "id": "4.1.8",
+    "title": "HSTS",
+    "level": 1,
+    "page": 108,
+    "cis_classification": "Manual",
+    "domain": "headers",
+    "additional_evidence": "réponses HTTPS et héritage",
+    "recommendation": "Déployer HSTS progressivement avec les sous-domaines et confirmer les réponses."
+  },
+  {
+    "id": "4.1.9",
+    "title": "Authentification client upstream",
+    "level": 1,
+    "page": 111,
+    "cis_classification": "Manual",
+    "domain": "tls",
+    "additional_evidence": "authentification upstream effective",
+    "recommendation": "Configurer et valider mTLS sur les deux extrémités."
+  },
+  {
+    "id": "4.1.10",
+    "title": "Validation du certificat upstream",
+    "level": 2,
+    "page": 115,
+    "cis_classification": "Manual",
+    "domain": "tls",
+    "additional_evidence": "chaîne de confiance et négociation upstream",
+    "recommendation": "Activer la vérification upstream et confirmer CA, nom et négociation."
+  },
+  {
+    "id": "4.1.11",
+    "title": "Reprise de session",
+    "level": 1,
+    "page": 118,
+    "cis_classification": "Manual",
+    "domain": "tls",
+    "additional_evidence": "fonctionnement de la reprise TLS",
+    "recommendation": "Valider la reprise des sessions et la politique de tickets."
+  },
+  {
+    "id": "5.1.1",
+    "title": "ACL IP",
+    "level": 2,
+    "page": 124,
+    "cis_classification": "Manual",
+    "domain": "access",
+    "additional_evidence": "politique métier des adresses",
+    "recommendation": "Comparer les ACL ordonnées aux sources approuvées et aux règles satisfy."
+  },
+  {
+    "id": "5.1.2",
+    "title": "Méthodes HTTP",
+    "level": 1,
+    "page": 126,
+    "cis_classification": "Manual",
+    "domain": "access",
+    "additional_evidence": "méthodes autorisées et tests",
+    "recommendation": "Valider les méthodes autorisées par endpoint et les tests fonctionnels."
+  },
+  {
+    "id": "5.2.1",
+    "title": "Délais de lecture",
+    "level": 1,
+    "page": 131,
+    "cis_classification": "Manual",
+    "domain": "limits",
+    "additional_evidence": "héritage et unités",
+    "recommendation": "Ajuster les délais selon les exigences métier et justifier les exceptions."
+  },
+  {
+    "id": "5.2.2",
+    "title": "Taille des requêtes",
+    "level": 1,
+    "page": 134,
+    "cis_classification": "Manual",
+    "domain": "limits",
+    "additional_evidence": "héritage et unités",
+    "recommendation": "Définir une limite globale positive et justifier les surcharges."
+  },
+  {
+    "id": "5.2.3",
+    "title": "Tampons des en-têtes",
+    "level": 1,
+    "page": 137,
+    "cis_classification": "Manual",
+    "domain": "limits",
+    "additional_evidence": "héritage et unités",
+    "recommendation": "Conserver les tampons par défaut ou justifier les valeurs différentes."
+  },
+  {
+    "id": "5.2.4",
+    "title": "Limites de connexions",
+    "level": 2,
+    "page": 140,
+    "cis_classification": "Manual",
+    "domain": "limits",
+    "additional_evidence": "résolution des zones et politique",
+    "recommendation": "Définir des zones par IP et des limites adaptées, hors dry-run."
+  },
+  {
+    "id": "5.2.5",
+    "title": "Limites de débit",
+    "level": 2,
+    "page": 144,
+    "cis_classification": "Manual",
+    "domain": "limits",
+    "additional_evidence": "résolution des zones et politique",
+    "recommendation": "Définir des zones par IP et des débits adaptés, hors dry-run."
+  }
+]

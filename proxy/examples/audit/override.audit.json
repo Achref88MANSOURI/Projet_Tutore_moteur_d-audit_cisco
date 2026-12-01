@@ -1,0 +1,1255 @@
+{
+  "schema_version": "1.0",
+  "benchmark": {
+    "name": "CIS NGINX Benchmark",
+    "version": "3.1.0",
+    "edition": "DEU/GER",
+    "profile": "Proxy",
+    "level": 2
+  },
+  "input": {
+    "target_version": "1.28.0",
+    "version_verified": false,
+    "backend": "python-reference",
+    "completeness": "complete",
+    "configuration_qualified_for_static_checks": true,
+    "semantic_validation": "not_validated_by_nginx",
+    "diagnostic_count": 0,
+    "unknown_count": 0
+  },
+  "disclaimer": "Offline static screening only. PASS is not live CIS certification. All CIS recommendations are Manual. No overall compliance score.",
+  "summary": {
+    "total": 40,
+    "PASS": 2,
+    "FAIL": 7,
+    "NEEDS_REVIEW": 31,
+    "NOT_APPLICABLE": 0
+  },
+  "static_summary": {
+    "PASS": 2,
+    "FAIL": 7,
+    "NEEDS_REVIEW": 31,
+    "NOT_APPLICABLE": 0
+  },
+  "controls": [
+    {
+      "id": "1.1.1",
+      "title": "Installation et version",
+      "level": 1,
+      "page": 17,
+      "cis_classification": "Manual",
+      "domain": "system",
+      "additional_evidence": "nginx -V",
+      "recommendation": "Collecter nginx -V et confirmer version et modules.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": null,
+          "status": "NEEDS_REVIEW",
+          "message": "Version déclarée, non prouvée par nginx -V; vérifier installation et modules.",
+          "evidence": []
+        }
+      ],
+      "review_reason": "nginx -V"
+    },
+    {
+      "id": "1.2.1",
+      "title": "Sources des paquets",
+      "level": 1,
+      "page": 20,
+      "cis_classification": "Manual",
+      "domain": "system",
+      "additional_evidence": "état des dépôts de paquets",
+      "recommendation": "Inspecter les dépôts et leur provenance.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": null,
+          "status": "NEEDS_REVIEW",
+          "message": "Preuve système indispensable; aucun accès à la machine cible.",
+          "evidence": []
+        }
+      ],
+      "review_reason": "état des dépôts de paquets"
+    },
+    {
+      "id": "1.2.2",
+      "title": "Mises à jour",
+      "level": 1,
+      "page": 23,
+      "cis_classification": "Manual",
+      "domain": "system",
+      "additional_evidence": "version installée et état des mises à jour",
+      "recommendation": "Comparer les mises à jour disponibles avec les paquets installés.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": null,
+          "status": "NEEDS_REVIEW",
+          "message": "Preuve système indispensable; aucun accès à la machine cible.",
+          "evidence": []
+        }
+      ],
+      "review_reason": "version installée et état des mises à jour"
+    },
+    {
+      "id": "2.1.1",
+      "title": "Modules nécessaires",
+      "level": 1,
+      "page": 26,
+      "cis_classification": "Manual",
+      "domain": "system",
+      "additional_evidence": "nginx -V et autorisation métier",
+      "recommendation": "Justifier les modules chargés et désactiver ceux qui sont inutiles.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": "s0",
+          "status": "NEEDS_REVIEW",
+          "message": "Vérifier la nécessité des modules et les options de compilation.",
+          "evidence": []
+        }
+      ],
+      "review_reason": "nginx -V et autorisation métier"
+    },
+    {
+      "id": "2.2.1",
+      "title": "Identité des workers",
+      "level": 1,
+      "page": 30,
+      "cis_classification": "Manual",
+      "domain": "system",
+      "additional_evidence": "UID, groupes, droits sudo",
+      "recommendation": "Utiliser un compte de service dédié sans privilèges ; vérifier UID et sudo.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": "s0",
+          "status": "NEEDS_REVIEW",
+          "message": "Vérifier identité effective, UID, groupes et sudo.",
+          "evidence": []
+        }
+      ],
+      "review_reason": "UID, groupes, droits sudo"
+    },
+    {
+      "id": "2.2.2",
+      "title": "Verrouillage du compte",
+      "level": 1,
+      "page": 33,
+      "cis_classification": "Manual",
+      "domain": "system",
+      "additional_evidence": "état du compte",
+      "recommendation": "Vérifier que le compte de service est verrouillé.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": null,
+          "status": "NEEDS_REVIEW",
+          "message": "Preuve système indispensable; aucun accès à la machine cible.",
+          "evidence": []
+        }
+      ],
+      "review_reason": "état du compte"
+    },
+    {
+      "id": "2.2.3",
+      "title": "Shell du compte",
+      "level": 1,
+      "page": 36,
+      "cis_classification": "Manual",
+      "domain": "system",
+      "additional_evidence": "shell du compte",
+      "recommendation": "Vérifier que le compte de service ne permet pas une connexion interactive.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": null,
+          "status": "NEEDS_REVIEW",
+          "message": "Preuve système indispensable; aucun accès à la machine cible.",
+          "evidence": []
+        }
+      ],
+      "review_reason": "shell du compte"
+    },
+    {
+      "id": "2.3.1",
+      "title": "Propriétaires des fichiers",
+      "level": 1,
+      "page": 40,
+      "cis_classification": "Manual",
+      "domain": "system",
+      "additional_evidence": "propriétaires Linux",
+      "recommendation": "Vérifier les propriétaires sur le système cible.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": null,
+          "status": "NEEDS_REVIEW",
+          "message": "Preuve système indispensable; aucun accès à la machine cible.",
+          "evidence": []
+        }
+      ],
+      "review_reason": "propriétaires Linux"
+    },
+    {
+      "id": "2.3.2",
+      "title": "Permissions de configuration",
+      "level": 1,
+      "page": 43,
+      "cis_classification": "Manual",
+      "domain": "system",
+      "additional_evidence": "permissions Linux",
+      "recommendation": "Restreindre les permissions aux besoins opérationnels.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": null,
+          "status": "NEEDS_REVIEW",
+          "message": "Preuve système indispensable; aucun accès à la machine cible.",
+          "evidence": []
+        }
+      ],
+      "review_reason": "permissions Linux"
+    },
+    {
+      "id": "2.3.3",
+      "title": "Protection du PID",
+      "level": 1,
+      "page": 47,
+      "cis_classification": "Manual",
+      "domain": "system",
+      "additional_evidence": "propriétaire et permissions PID",
+      "recommendation": "Vérifier le propriétaire et les permissions de la PID.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": null,
+          "status": "NEEDS_REVIEW",
+          "message": "Preuve système indispensable; aucun accès à la machine cible.",
+          "evidence": []
+        }
+      ],
+      "review_reason": "propriétaire et permissions PID"
+    },
+    {
+      "id": "2.4.1",
+      "title": "Ports approuvés",
+      "level": 1,
+      "page": 50,
+      "cis_classification": "Manual",
+      "domain": "network",
+      "additional_evidence": "ports autorisés et sockets",
+      "recommendation": "Comparer les listeners et sockets à la politique des ports.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": "s3",
+          "status": "NEEDS_REVIEW",
+          "message": "Comparer les écoutes à la liste approuvée et aux sockets actifs.",
+          "evidence": [
+            {
+              "fact_id": "d5",
+              "directive": "listen",
+              "source": {
+                "file": "/etc/nginx/nginx.conf",
+                "line": 7
+              }
+            }
+          ]
+        }
+      ],
+      "review_reason": "ports autorisés et sockets"
+    },
+    {
+      "id": "2.4.2",
+      "title": "Rejet des hôtes inconnus",
+      "level": 1,
+      "page": 53,
+      "cis_classification": "Manual",
+      "domain": "network",
+      "additional_evidence": "sélection des vhosts et requêtes de test",
+      "recommendation": "Définir une politique catch-all sur chaque groupe de listeners et effectuer des tests.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": "s3",
+          "status": "NEEDS_REVIEW",
+          "message": "Résoudre les groupes adresse/port, le serveur par défaut et tester les hôtes inconnus.",
+          "evidence": [
+            {
+              "fact_id": "d5",
+              "directive": "listen",
+              "source": {
+                "file": "/etc/nginx/nginx.conf",
+                "line": 7
+              }
+            }
+          ]
+        }
+      ],
+      "review_reason": "sélection des vhosts et requêtes de test"
+    },
+    {
+      "id": "2.4.3",
+      "title": "Durée keepalive",
+      "level": 1,
+      "page": 57,
+      "cis_classification": "Manual",
+      "domain": "limits",
+      "additional_evidence": "configuration complète et héritage",
+      "recommendation": "Définir une durée keepalive positive au plus égale à 10 secondes, après test.",
+      "status": "PASS",
+      "static_status": "PASS",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": "s3",
+          "status": "PASS",
+          "message": "Durée 8000 ms (limite 10000 ms, non nulle).",
+          "evidence": [
+            {
+              "fact_id": "d2",
+              "directive": "keepalive_timeout",
+              "source": {
+                "file": "/etc/nginx/nginx.conf",
+                "line": 3
+              }
+            }
+          ]
+        },
+        {
+          "scope_id": "s4",
+          "status": "PASS",
+          "message": "Durée 8000 ms (limite 10000 ms, non nulle).",
+          "evidence": [
+            {
+              "fact_id": "d2",
+              "directive": "keepalive_timeout",
+              "source": {
+                "file": "/etc/nginx/nginx.conf",
+                "line": 3
+              }
+            }
+          ]
+        },
+        {
+          "scope_id": "s5",
+          "status": "PASS",
+          "message": "Durée 8000 ms (limite 10000 ms, non nulle).",
+          "evidence": [
+            {
+              "fact_id": "d2",
+              "directive": "keepalive_timeout",
+              "source": {
+                "file": "/etc/nginx/nginx.conf",
+                "line": 3
+              }
+            }
+          ]
+        }
+      ],
+      "review_reason": null
+    },
+    {
+      "id": "2.4.4",
+      "title": "Durée send timeout",
+      "level": 1,
+      "page": 59,
+      "cis_classification": "Manual",
+      "domain": "limits",
+      "additional_evidence": "configuration complète et héritage",
+      "recommendation": "Définir send_timeout entre 0 exclu et 10 secondes, après test.",
+      "status": "FAIL",
+      "static_status": "FAIL",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": "s3",
+          "status": "PASS",
+          "message": "Durée 8000 ms (limite 10000 ms, non nulle).",
+          "evidence": [
+            {
+              "fact_id": "d3",
+              "directive": "send_timeout",
+              "source": {
+                "file": "/etc/nginx/nginx.conf",
+                "line": 4
+              }
+            }
+          ]
+        },
+        {
+          "scope_id": "s4",
+          "status": "PASS",
+          "message": "Durée 8000 ms (limite 10000 ms, non nulle).",
+          "evidence": [
+            {
+              "fact_id": "d3",
+              "directive": "send_timeout",
+              "source": {
+                "file": "/etc/nginx/nginx.conf",
+                "line": 4
+              }
+            }
+          ]
+        },
+        {
+          "scope_id": "s5",
+          "status": "FAIL",
+          "message": "Durée 30000 ms (limite 10000 ms, non nulle).",
+          "evidence": [
+            {
+              "fact_id": "d7",
+              "directive": "send_timeout",
+              "source": {
+                "file": "/etc/nginx/nginx.conf",
+                "line": 9
+              }
+            }
+          ]
+        }
+      ],
+      "review_reason": null
+    },
+    {
+      "id": "2.5.1",
+      "title": "Masquage de version",
+      "level": 1,
+      "page": 62,
+      "cis_classification": "Manual",
+      "domain": "headers",
+      "additional_evidence": "réponses HTTP",
+      "recommendation": "Désactiver server_tokens dans les contextes concernés et contrôler les réponses.",
+      "status": "FAIL",
+      "static_status": "FAIL",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": "s3",
+          "status": "PASS",
+          "message": "server_tokens doit être off; vérifier aussi les réponses HTTP.",
+          "evidence": [
+            {
+              "fact_id": "d4",
+              "directive": "server_tokens",
+              "source": {
+                "file": "/etc/nginx/nginx.conf",
+                "line": 5
+              }
+            }
+          ]
+        },
+        {
+          "scope_id": "s4",
+          "status": "PASS",
+          "message": "server_tokens doit être off; vérifier aussi les réponses HTTP.",
+          "evidence": [
+            {
+              "fact_id": "d4",
+              "directive": "server_tokens",
+              "source": {
+                "file": "/etc/nginx/nginx.conf",
+                "line": 5
+              }
+            }
+          ]
+        },
+        {
+          "scope_id": "s5",
+          "status": "FAIL",
+          "message": "server_tokens doit être off; vérifier aussi les réponses HTTP.",
+          "evidence": [
+            {
+              "fact_id": "d8",
+              "directive": "server_tokens",
+              "source": {
+                "file": "/etc/nginx/nginx.conf",
+                "line": 9
+              }
+            }
+          ]
+        }
+      ],
+      "review_reason": null
+    },
+    {
+      "id": "2.5.2",
+      "title": "Pages d’erreur",
+      "level": 1,
+      "page": 64,
+      "cis_classification": "Manual",
+      "domain": "routing",
+      "additional_evidence": "contenu des pages et réponses HTTP",
+      "recommendation": "Inspecter les pages par défaut et les remplacer si nécessaire.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": "s3",
+          "status": "NEEDS_REVIEW",
+          "message": "Inspecter le contenu des pages et les réponses réelles.",
+          "evidence": []
+        },
+        {
+          "scope_id": "s4",
+          "status": "NEEDS_REVIEW",
+          "message": "Inspecter le contenu des pages et les réponses réelles.",
+          "evidence": []
+        },
+        {
+          "scope_id": "s5",
+          "status": "NEEDS_REVIEW",
+          "message": "Inspecter le contenu des pages et les réponses réelles.",
+          "evidence": []
+        }
+      ],
+      "review_reason": "contenu des pages et réponses HTTP"
+    },
+    {
+      "id": "2.5.3",
+      "title": "Fichiers cachés",
+      "level": 1,
+      "page": 66,
+      "cis_classification": "Manual",
+      "domain": "access",
+      "additional_evidence": "sélection des locations et tests HTTP",
+      "recommendation": "Vérifier les règles de fichiers cachés et les exceptions ACME.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": "s4",
+          "status": "NEEDS_REVIEW",
+          "message": "Vérifier la sélection des locations, les exceptions ACME et les réponses HTTP.",
+          "evidence": []
+        },
+        {
+          "scope_id": "s5",
+          "status": "NEEDS_REVIEW",
+          "message": "Vérifier la sélection des locations, les exceptions ACME et les réponses HTTP.",
+          "evidence": []
+        }
+      ],
+      "review_reason": "sélection des locations et tests HTTP"
+    },
+    {
+      "id": "2.5.4",
+      "title": "En-têtes du backend",
+      "level": 1,
+      "page": 70,
+      "cis_classification": "Manual",
+      "domain": "proxy",
+      "additional_evidence": "réponses des backends et HTTP",
+      "recommendation": "Contrôler proxy_hide_header et proxy_pass_header et tester les réponses du backend.",
+      "status": "FAIL",
+      "static_status": "FAIL",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": "s4",
+          "status": "FAIL",
+          "message": "Masquage Server et X-Powered-By; confirmer les réponses backend.",
+          "evidence": []
+        },
+        {
+          "scope_id": "s5",
+          "status": "FAIL",
+          "message": "Masquage Server et X-Powered-By; confirmer les réponses backend.",
+          "evidence": []
+        }
+      ],
+      "review_reason": null
+    },
+    {
+      "id": "3.1",
+      "title": "Format des journaux",
+      "level": 1,
+      "page": 73,
+      "cis_classification": "Manual",
+      "domain": "logging",
+      "additional_evidence": "politique de journalisation",
+      "recommendation": "Associer un format détaillé aux access logs et vérifier la confidentialité.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": "s3",
+          "status": "NEEDS_REVIEW",
+          "message": "Format actif : vérifier champs, collecte, criticité et confidentialité.",
+          "evidence": []
+        },
+        {
+          "scope_id": "s4",
+          "status": "NEEDS_REVIEW",
+          "message": "Format actif : vérifier champs, collecte, criticité et confidentialité.",
+          "evidence": []
+        },
+        {
+          "scope_id": "s5",
+          "status": "NEEDS_REVIEW",
+          "message": "Format actif : vérifier champs, collecte, criticité et confidentialité.",
+          "evidence": []
+        }
+      ],
+      "review_reason": "politique de journalisation"
+    },
+    {
+      "id": "3.2",
+      "title": "Journalisation des accès",
+      "level": 1,
+      "page": 77,
+      "cis_classification": "Manual",
+      "domain": "logging",
+      "additional_evidence": "criticité et fonctionnement des logs",
+      "recommendation": "Activer la journalisation des routes critiques et justifier les exceptions.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": "s3",
+          "status": "NEEDS_REVIEW",
+          "message": "Log par défaut; vérifier destination effective et collecte.",
+          "evidence": []
+        },
+        {
+          "scope_id": "s4",
+          "status": "NEEDS_REVIEW",
+          "message": "Log par défaut; vérifier destination effective et collecte.",
+          "evidence": []
+        },
+        {
+          "scope_id": "s5",
+          "status": "NEEDS_REVIEW",
+          "message": "Log par défaut; vérifier destination effective et collecte.",
+          "evidence": []
+        }
+      ],
+      "review_reason": "criticité et fonctionnement des logs"
+    },
+    {
+      "id": "3.3",
+      "title": "Journalisation des erreurs",
+      "level": 1,
+      "page": 81,
+      "cis_classification": "Manual",
+      "domain": "logging",
+      "additional_evidence": "politique et fonctionnement des logs",
+      "recommendation": "Choisir un niveau et une destination cohérents avec la politique de journalisation.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": "s3",
+          "status": "NEEDS_REVIEW",
+          "message": "Destination ou niveau non établi.",
+          "evidence": []
+        },
+        {
+          "scope_id": "s4",
+          "status": "NEEDS_REVIEW",
+          "message": "Destination ou niveau non établi.",
+          "evidence": []
+        },
+        {
+          "scope_id": "s5",
+          "status": "NEEDS_REVIEW",
+          "message": "Destination ou niveau non établi.",
+          "evidence": []
+        }
+      ],
+      "review_reason": "politique et fonctionnement des logs"
+    },
+    {
+      "id": "3.4",
+      "title": "Transmission IP client",
+      "level": 1,
+      "page": 84,
+      "cis_classification": "Manual",
+      "domain": "proxy",
+      "additional_evidence": "chaîne de confiance des proxies",
+      "recommendation": "Transmettre les informations IP via les en-têtes adaptés et valider la chaîne de confiance.",
+      "status": "FAIL",
+      "static_status": "FAIL",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": "s4",
+          "status": "FAIL",
+          "message": "Deux en-têtes IP attendus; vérifier la chaîne de confiance.",
+          "evidence": []
+        },
+        {
+          "scope_id": "s5",
+          "status": "FAIL",
+          "message": "Deux en-têtes IP attendus; vérifier la chaîne de confiance.",
+          "evidence": []
+        }
+      ],
+      "review_reason": null
+    },
+    {
+      "id": "4.1.1",
+      "title": "Redirection HTTPS",
+      "level": 1,
+      "page": 88,
+      "cis_classification": "Manual",
+      "domain": "routing",
+      "additional_evidence": "tests HTTP/HTTPS",
+      "recommendation": "Vérifier les redirections HTTPS et les exceptions.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": "s3",
+          "status": "NEEDS_REVIEW",
+          "message": "Redirection explicite observée; sinon vérifier routage, catch-all et exceptions.",
+          "evidence": [
+            {
+              "fact_id": "d5",
+              "directive": "listen",
+              "source": {
+                "file": "/etc/nginx/nginx.conf",
+                "line": 7
+              }
+            }
+          ]
+        }
+      ],
+      "review_reason": "tests HTTP/HTTPS"
+    },
+    {
+      "id": "4.1.2",
+      "title": "Chaîne de certificats",
+      "level": 1,
+      "page": 90,
+      "cis_classification": "Manual",
+      "domain": "tls",
+      "additional_evidence": "chaîne et validité des certificats",
+      "recommendation": "Valider les certificats et leurs chaînes de confiance.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": null,
+          "status": "NEEDS_REVIEW",
+          "message": "Aucun contexte pertinent établi.",
+          "evidence": []
+        }
+      ],
+      "review_reason": "chaîne et validité des certificats"
+    },
+    {
+      "id": "4.1.3",
+      "title": "Permissions des clés",
+      "level": 1,
+      "page": 94,
+      "cis_classification": "Manual",
+      "domain": "tls",
+      "additional_evidence": "permissions Linux",
+      "recommendation": "Contrôler les droits des clés privées sur la cible.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": null,
+          "status": "NEEDS_REVIEW",
+          "message": "Preuve système indispensable; aucun accès à la machine cible.",
+          "evidence": []
+        }
+      ],
+      "review_reason": "permissions Linux"
+    },
+    {
+      "id": "4.1.4",
+      "title": "TLS 1.3",
+      "level": 1,
+      "page": 96,
+      "cis_classification": "Manual",
+      "domain": "tls",
+      "additional_evidence": "version et négociation TLS",
+      "recommendation": "Étudier la compatibilité puis restreindre les protocoles à TLS 1.3 selon le benchmark.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": null,
+          "status": "NEEDS_REVIEW",
+          "message": "Aucun contexte TLS entrant établi.",
+          "evidence": []
+        }
+      ],
+      "review_reason": "version et négociation TLS"
+    },
+    {
+      "id": "4.1.5",
+      "title": "Chiffrement TLS",
+      "level": 1,
+      "page": 100,
+      "cis_classification": "Manual",
+      "domain": "tls",
+      "additional_evidence": "négociation et configuration OpenSSL",
+      "recommendation": "Valider la configuration TLS 1.3 et les suites réellement négociées.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": null,
+          "status": "NEEDS_REVIEW",
+          "message": "Aucun contexte TLS entrant établi.",
+          "evidence": []
+        }
+      ],
+      "review_reason": "négociation et configuration OpenSSL"
+    },
+    {
+      "id": "4.1.6",
+      "title": "Paramètres DH",
+      "level": 1,
+      "page": 103,
+      "cis_classification": "Manual",
+      "domain": "tls",
+      "additional_evidence": "version, contexte et vérification manuelle",
+      "recommendation": "Vérifier le besoin de paramètres DH en fonction des protocoles actifs.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": null,
+          "status": "NEEDS_REVIEW",
+          "message": "Aucun contexte TLS entrant établi.",
+          "evidence": []
+        }
+      ],
+      "review_reason": "version, contexte et vérification manuelle"
+    },
+    {
+      "id": "4.1.7",
+      "title": "OCSP",
+      "level": 1,
+      "page": 105,
+      "cis_classification": "Manual",
+      "domain": "tls",
+      "additional_evidence": "certificats et réponse OCSP",
+      "recommendation": "Vérifier OCSP, chaîne CA et DNS ; documenter les exceptions liées aux CA.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": null,
+          "status": "NEEDS_REVIEW",
+          "message": "Aucun contexte pertinent établi.",
+          "evidence": []
+        }
+      ],
+      "review_reason": "certificats et réponse OCSP"
+    },
+    {
+      "id": "4.1.8",
+      "title": "HSTS",
+      "level": 1,
+      "page": 108,
+      "cis_classification": "Manual",
+      "domain": "headers",
+      "additional_evidence": "réponses HTTPS et héritage",
+      "recommendation": "Déployer HSTS progressivement avec les sous-domaines et confirmer les réponses.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": null,
+          "status": "NEEDS_REVIEW",
+          "message": "Aucun contexte pertinent établi.",
+          "evidence": []
+        }
+      ],
+      "review_reason": "réponses HTTPS et héritage"
+    },
+    {
+      "id": "4.1.9",
+      "title": "Authentification client upstream",
+      "level": 1,
+      "page": 111,
+      "cis_classification": "Manual",
+      "domain": "tls",
+      "additional_evidence": "authentification upstream effective",
+      "recommendation": "Configurer et valider mTLS sur les deux extrémités.",
+      "status": "FAIL",
+      "static_status": "FAIL",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": "s4",
+          "status": "FAIL",
+          "message": "Upstream HTTP sans TLS; mTLS et validation de certificat impossibles.",
+          "evidence": [
+            {
+              "fact_id": "d6",
+              "directive": "proxy_pass",
+              "source": {
+                "file": "/etc/nginx/nginx.conf",
+                "line": 8
+              }
+            }
+          ]
+        },
+        {
+          "scope_id": "s5",
+          "status": "FAIL",
+          "message": "Upstream HTTP sans TLS; mTLS et validation de certificat impossibles.",
+          "evidence": [
+            {
+              "fact_id": "d9",
+              "directive": "proxy_pass",
+              "source": {
+                "file": "/etc/nginx/nginx.conf",
+                "line": 9
+              }
+            }
+          ]
+        }
+      ],
+      "review_reason": null
+    },
+    {
+      "id": "4.1.10",
+      "title": "Validation du certificat upstream",
+      "level": 2,
+      "page": 115,
+      "cis_classification": "Manual",
+      "domain": "tls",
+      "additional_evidence": "chaîne de confiance et négociation upstream",
+      "recommendation": "Activer la vérification upstream et confirmer CA, nom et négociation.",
+      "status": "FAIL",
+      "static_status": "FAIL",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": "s4",
+          "status": "FAIL",
+          "message": "Upstream HTTP sans TLS; mTLS et validation de certificat impossibles.",
+          "evidence": [
+            {
+              "fact_id": "d6",
+              "directive": "proxy_pass",
+              "source": {
+                "file": "/etc/nginx/nginx.conf",
+                "line": 8
+              }
+            }
+          ]
+        },
+        {
+          "scope_id": "s5",
+          "status": "FAIL",
+          "message": "Upstream HTTP sans TLS; mTLS et validation de certificat impossibles.",
+          "evidence": [
+            {
+              "fact_id": "d9",
+              "directive": "proxy_pass",
+              "source": {
+                "file": "/etc/nginx/nginx.conf",
+                "line": 9
+              }
+            }
+          ]
+        }
+      ],
+      "review_reason": null
+    },
+    {
+      "id": "4.1.11",
+      "title": "Reprise de session",
+      "level": 1,
+      "page": 118,
+      "cis_classification": "Manual",
+      "domain": "tls",
+      "additional_evidence": "fonctionnement de la reprise TLS",
+      "recommendation": "Valider la reprise des sessions et la politique de tickets.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": null,
+          "status": "NEEDS_REVIEW",
+          "message": "Aucun contexte pertinent établi.",
+          "evidence": []
+        }
+      ],
+      "review_reason": "fonctionnement de la reprise TLS"
+    },
+    {
+      "id": "5.1.1",
+      "title": "ACL IP",
+      "level": 2,
+      "page": 124,
+      "cis_classification": "Manual",
+      "domain": "access",
+      "additional_evidence": "politique métier des adresses",
+      "recommendation": "Comparer les ACL ordonnées aux sources approuvées et aux règles satisfy.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": "s4",
+          "status": "NEEDS_REVIEW",
+          "message": "Aucune ACL; vérifier nécessité selon politique.",
+          "evidence": []
+        },
+        {
+          "scope_id": "s5",
+          "status": "NEEDS_REVIEW",
+          "message": "Aucune ACL; vérifier nécessité selon politique.",
+          "evidence": []
+        }
+      ],
+      "review_reason": "politique métier des adresses"
+    },
+    {
+      "id": "5.1.2",
+      "title": "Méthodes HTTP",
+      "level": 1,
+      "page": 126,
+      "cis_classification": "Manual",
+      "domain": "access",
+      "additional_evidence": "méthodes autorisées et tests",
+      "recommendation": "Valider les méthodes autorisées par endpoint et les tests fonctionnels.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": "s4",
+          "status": "NEEDS_REVIEW",
+          "message": "Restriction non démontrée; vérifier méthodes approuvées et tests HTTP.",
+          "evidence": []
+        },
+        {
+          "scope_id": "s5",
+          "status": "NEEDS_REVIEW",
+          "message": "Restriction non démontrée; vérifier méthodes approuvées et tests HTTP.",
+          "evidence": []
+        }
+      ],
+      "review_reason": "méthodes autorisées et tests"
+    },
+    {
+      "id": "5.2.1",
+      "title": "Délais de lecture",
+      "level": 1,
+      "page": 131,
+      "cis_classification": "Manual",
+      "domain": "limits",
+      "additional_evidence": "héritage et unités",
+      "recommendation": "Ajuster les délais selon les exigences métier et justifier les exceptions.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": "s3",
+          "status": "NEEDS_REVIEW",
+          "message": "Délais comparés à la plage indicative CIS; exceptions applicatives à vérifier.",
+          "evidence": [
+            {
+              "fact_id": "d3",
+              "directive": "send_timeout",
+              "source": {
+                "file": "/etc/nginx/nginx.conf",
+                "line": 4
+              }
+            }
+          ]
+        },
+        {
+          "scope_id": "s4",
+          "status": "NEEDS_REVIEW",
+          "message": "Délais locaux à valider selon les besoins.",
+          "evidence": [
+            {
+              "fact_id": "d3",
+              "directive": "send_timeout",
+              "source": {
+                "file": "/etc/nginx/nginx.conf",
+                "line": 4
+              }
+            }
+          ]
+        },
+        {
+          "scope_id": "s5",
+          "status": "NEEDS_REVIEW",
+          "message": "Délais locaux à valider selon les besoins.",
+          "evidence": [
+            {
+              "fact_id": "d7",
+              "directive": "send_timeout",
+              "source": {
+                "file": "/etc/nginx/nginx.conf",
+                "line": 9
+              }
+            }
+          ]
+        }
+      ],
+      "review_reason": "héritage et unités"
+    },
+    {
+      "id": "5.2.2",
+      "title": "Taille des requêtes",
+      "level": 1,
+      "page": 134,
+      "cis_classification": "Manual",
+      "domain": "limits",
+      "additional_evidence": "héritage et unités",
+      "recommendation": "Définir une limite globale positive et justifier les surcharges.",
+      "status": "FAIL",
+      "static_status": "FAIL",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": "s2",
+          "status": "FAIL",
+          "message": "Limite globale explicite et non nulle attendue.",
+          "evidence": []
+        },
+        {
+          "scope_id": "s3",
+          "status": "NEEDS_REVIEW",
+          "message": "Vérifier justification des tailles et éventuelles surcharges.",
+          "evidence": []
+        },
+        {
+          "scope_id": "s4",
+          "status": "NEEDS_REVIEW",
+          "message": "Vérifier justification des tailles et éventuelles surcharges.",
+          "evidence": []
+        },
+        {
+          "scope_id": "s5",
+          "status": "NEEDS_REVIEW",
+          "message": "Vérifier justification des tailles et éventuelles surcharges.",
+          "evidence": []
+        }
+      ],
+      "review_reason": null
+    },
+    {
+      "id": "5.2.3",
+      "title": "Tampons des en-têtes",
+      "level": 1,
+      "page": 137,
+      "cis_classification": "Manual",
+      "domain": "limits",
+      "additional_evidence": "héritage et unités",
+      "recommendation": "Conserver les tampons par défaut ou justifier les valeurs différentes.",
+      "status": "PASS",
+      "static_status": "PASS",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": "s3",
+          "status": "PASS",
+          "message": "4 × 8 Kio ou défaut NGINX accepté; autre valeur à justifier.",
+          "evidence": []
+        }
+      ],
+      "review_reason": null
+    },
+    {
+      "id": "5.2.4",
+      "title": "Limites de connexions",
+      "level": 2,
+      "page": 140,
+      "cis_classification": "Manual",
+      "domain": "limits",
+      "additional_evidence": "résolution des zones et politique",
+      "recommendation": "Définir des zones par IP et des limites adaptées, hors dry-run.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": "s4",
+          "status": "NEEDS_REVIEW",
+          "message": "Limite absente; vérifier si cet endpoint doit être limité.",
+          "evidence": []
+        },
+        {
+          "scope_id": "s5",
+          "status": "NEEDS_REVIEW",
+          "message": "Limite absente; vérifier si cet endpoint doit être limité.",
+          "evidence": []
+        }
+      ],
+      "review_reason": "résolution des zones et politique"
+    },
+    {
+      "id": "5.2.5",
+      "title": "Limites de débit",
+      "level": 2,
+      "page": 144,
+      "cis_classification": "Manual",
+      "domain": "limits",
+      "additional_evidence": "résolution des zones et politique",
+      "recommendation": "Définir des zones par IP et des débits adaptés, hors dry-run.",
+      "status": "NEEDS_REVIEW",
+      "static_status": "NEEDS_REVIEW",
+      "assessment_scope": "offline_configuration_only",
+      "findings": [
+        {
+          "scope_id": "s4",
+          "status": "NEEDS_REVIEW",
+          "message": "Limite absente; vérifier si cet endpoint doit être limité.",
+          "evidence": []
+        },
+        {
+          "scope_id": "s5",
+          "status": "NEEDS_REVIEW",
+          "message": "Limite absente; vérifier si cet endpoint doit être limité.",
+          "evidence": []
+        }
+      ],
+      "review_reason": "résolution des zones et politique"
+    }
+  ]
+}

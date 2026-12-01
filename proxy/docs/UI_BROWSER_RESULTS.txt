@@ -1,0 +1,4 @@
+Attempted local browser smoke test with Chromium and Playwright.
+Navigation to the loopback HTTP server was blocked by browser policy: net::ERR_BLOCKED_BY_ADMINISTRATOR.
+Browser interaction and visual validation: NOT EXECUTED.
+Backend integration tests: see UI_TEST_RESULTS.txt.

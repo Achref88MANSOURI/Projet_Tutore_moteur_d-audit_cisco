@@ -1,0 +1,609 @@
+{
+  "$defs": {
+    "Effective": {
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "enum": [
+            "explicit",
+            "inherited",
+            "unknown",
+            "unresolved"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "fact_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Fact Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "state",
+        "fact_ids"
+      ],
+      "title": "Effective",
+      "type": "object"
+    },
+    "Fact": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "scope_id": {
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        },
+        "directive": {
+          "title": "Directive",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        },
+        "args": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Args",
+          "type": "array"
+        },
+        "state": {
+          "default": "observed",
+          "enum": [
+            "observed",
+            "unsupported_value",
+            "redacted"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "boolean": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Boolean"
+        },
+        "milliseconds": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Milliseconds"
+        },
+        "bytes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bytes"
+        },
+        "listener": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Listener"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "target": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Target"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "tokens": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tokens"
+        },
+        "header_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Header Name"
+        },
+        "header_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Header Value"
+        },
+        "always": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Always"
+        }
+      },
+      "required": [
+        "id",
+        "scope_id",
+        "domain",
+        "directive",
+        "source",
+        "args"
+      ],
+      "title": "Fact",
+      "type": "object"
+    },
+    "Include": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "line": {
+          "title": "Line",
+          "type": "integer"
+        },
+        "pattern": {
+          "title": "Pattern",
+          "type": "string"
+        },
+        "matches": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Matches",
+          "type": "array"
+        }
+      },
+      "required": [
+        "file",
+        "line",
+        "pattern",
+        "matches"
+      ],
+      "title": "Include",
+      "type": "object"
+    },
+    "Issue": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "line": {
+          "minimum": 1,
+          "title": "Line",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "code",
+        "file",
+        "line"
+      ],
+      "title": "Issue",
+      "type": "object"
+    },
+    "Listener": {
+      "additionalProperties": false,
+      "properties": {
+        "endpoint": {
+          "title": "Endpoint",
+          "type": "string"
+        },
+        "port": {
+          "anyOf": [
+            {
+              "maximum": 65535,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Port"
+        },
+        "transport": {
+          "enum": [
+            "tcp",
+            "udp",
+            "unix",
+            "unknown"
+          ],
+          "title": "Transport",
+          "type": "string"
+        },
+        "tls": {
+          "title": "Tls",
+          "type": "boolean"
+        },
+        "default_server": {
+          "title": "Default Server",
+          "type": "boolean"
+        },
+        "options": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Options",
+          "type": "array"
+        }
+      },
+      "required": [
+        "endpoint",
+        "transport",
+        "tls",
+        "default_server",
+        "options"
+      ],
+      "title": "Listener",
+      "type": "object"
+    },
+    "Scope": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Parent Id"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "args": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Args",
+          "type": "array"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fact_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Fact Ids",
+          "type": "array"
+        },
+        "children": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Children",
+          "type": "array"
+        },
+        "effective": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Effective"
+          },
+          "title": "Effective",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "parent_id",
+        "kind",
+        "args",
+        "source",
+        "fact_ids",
+        "children",
+        "effective"
+      ],
+      "title": "Scope",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "line": {
+          "minimum": 1,
+          "title": "Line",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "file",
+        "line"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "Target": {
+      "additionalProperties": false,
+      "properties": {
+        "scheme": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Scheme"
+        },
+        "destination": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Destination"
+        },
+        "dynamic": {
+          "title": "Dynamic",
+          "type": "boolean"
+        },
+        "upstream_scope_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upstream Scope Id"
+        }
+      },
+      "required": [
+        "scheme",
+        "destination",
+        "dynamic"
+      ],
+      "title": "Target",
+      "type": "object"
+    },
+    "Unknown": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "scope_id": {
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "argument_count": {
+          "title": "Argument Count",
+          "type": "integer"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "name",
+        "scope_id",
+        "argument_count",
+        "source"
+      ],
+      "title": "Unknown",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "technology": {
+      "const": "nginx",
+      "default": "nginx",
+      "title": "Technology",
+      "type": "string"
+    },
+    "profile": {
+      "const": "reverse_proxy_http",
+      "default": "reverse_proxy_http",
+      "title": "Profile",
+      "type": "string"
+    },
+    "target_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Target Version"
+    },
+    "backend": {
+      "enum": [
+        "ttp",
+        "python-reference"
+      ],
+      "title": "Backend",
+      "type": "string"
+    },
+    "root": {
+      "title": "Root",
+      "type": "string"
+    },
+    "source_kind": {
+      "enum": [
+        "files",
+        "nginx-T"
+      ],
+      "title": "Source Kind",
+      "type": "string"
+    },
+    "declared_completeness": {
+      "enum": [
+        "complete",
+        "partial",
+        "unknown"
+      ],
+      "title": "Declared Completeness",
+      "type": "string"
+    },
+    "include_resolution": {
+      "enum": [
+        "resolved_in_supplied_files",
+        "unresolved"
+      ],
+      "title": "Include Resolution",
+      "type": "string"
+    },
+    "semantic_validation": {
+      "const": "not_validated_by_nginx",
+      "default": "not_validated_by_nginx",
+      "title": "Semantic Validation",
+      "type": "string"
+    },
+    "audit_ready": {
+      "const": false,
+      "default": false,
+      "title": "Audit Ready",
+      "type": "boolean"
+    },
+    "scopes": {
+      "items": {
+        "$ref": "#/$defs/Scope"
+      },
+      "title": "Scopes",
+      "type": "array"
+    },
+    "facts": {
+      "items": {
+        "$ref": "#/$defs/Fact"
+      },
+      "title": "Facts",
+      "type": "array"
+    },
+    "includes": {
+      "items": {
+        "$ref": "#/$defs/Include"
+      },
+      "title": "Includes",
+      "type": "array"
+    },
+    "unknown": {
+      "items": {
+        "$ref": "#/$defs/Unknown"
+      },
+      "title": "Unknown",
+      "type": "array"
+    },
+    "diagnostics": {
+      "items": {
+        "$ref": "#/$defs/Issue"
+      },
+      "title": "Diagnostics",
+      "type": "array"
+    }
+  },
+  "required": [
+    "target_version",
+    "backend",
+    "root",
+    "source_kind",
+    "declared_completeness",
+    "include_resolution",
+    "scopes",
+    "facts",
+    "includes",
+    "unknown",
+    "diagnostics"
+  ],
+  "title": "ProxyContractV1",
+  "type": "object"
+}

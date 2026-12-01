@@ -1,0 +1,15 @@
+<group name="server_tokens*">
+{{ row_id }} server_tokens {{ payload }}
+</group>
+<group name="add_header*">
+{{ row_id }} add_header {{ payload }}
+</group>
+<group name="more_set_headers*">
+{{ row_id }} more_set_headers {{ payload }}
+</group>
+<group name="more_clear_headers*">
+{{ row_id }} more_clear_headers {{ payload }}
+</group>
+<group name="add_header_inherit*">
+{{ row_id }} add_header_inherit {{ payload }}
+</group>

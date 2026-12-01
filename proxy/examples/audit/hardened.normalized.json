@@ -1,0 +1,2117 @@
+{
+  "schema_version": "1.0",
+  "technology": "nginx",
+  "profile": "reverse_proxy_http",
+  "target_version": "1.28.0",
+  "backend": "python-reference",
+  "root": "/etc/nginx/nginx.conf",
+  "source_kind": "files",
+  "declared_completeness": "complete",
+  "include_resolution": "resolved_in_supplied_files",
+  "semantic_validation": "not_validated_by_nginx",
+  "audit_ready": false,
+  "scopes": [
+    {
+      "id": "s0",
+      "parent_id": null,
+      "kind": "main",
+      "args": [],
+      "source": null,
+      "fact_ids": [
+        "d1",
+        "d2"
+      ],
+      "children": [
+        "s1",
+        "s2"
+      ],
+      "effective": {}
+    },
+    {
+      "id": "s1",
+      "parent_id": "s0",
+      "kind": "events",
+      "args": [],
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 4
+      },
+      "fact_ids": [
+        "d3"
+      ],
+      "children": [],
+      "effective": {}
+    },
+    {
+      "id": "s2",
+      "parent_id": "s0",
+      "kind": "http",
+      "args": [],
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 5
+      },
+      "fact_ids": [
+        "d4",
+        "d5",
+        "d6",
+        "d7",
+        "d8",
+        "d9",
+        "d10",
+        "d11",
+        "d12",
+        "d13",
+        "d14",
+        "d15",
+        "d16"
+      ],
+      "children": [
+        "s3",
+        "s4"
+      ],
+      "effective": {
+        "access_log": {
+          "state": "explicit",
+          "fact_ids": [
+            "d14"
+          ]
+        },
+        "add_header": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "auth_basic": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "auth_basic_user_file": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "client_body_timeout": {
+          "state": "explicit",
+          "fact_ids": [
+            "d8"
+          ]
+        },
+        "client_header_buffer_size": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "client_header_timeout": {
+          "state": "explicit",
+          "fact_ids": [
+            "d7"
+          ]
+        },
+        "client_max_body_size": {
+          "state": "explicit",
+          "fact_ids": [
+            "d9"
+          ]
+        },
+        "error_log": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "keepalive_timeout": {
+          "state": "explicit",
+          "fact_ids": [
+            "d5"
+          ]
+        },
+        "large_client_header_buffers": {
+          "state": "explicit",
+          "fact_ids": [
+            "d10"
+          ]
+        },
+        "limit_conn": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "limit_req": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_buffering": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_connect_timeout": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_hide_header": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_http_version": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_pass_header": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_read_timeout": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_request_buffering": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_send_timeout": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_set_header": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_certificate": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_certificate_key": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_ciphers": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_name": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_protocols": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_server_name": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_session_reuse": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_trusted_certificate": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_verify": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_verify_depth": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "real_ip_header": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "real_ip_recursive": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "satisfy": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "send_timeout": {
+          "state": "explicit",
+          "fact_ids": [
+            "d6"
+          ]
+        },
+        "server_tokens": {
+          "state": "explicit",
+          "fact_ids": [
+            "d4"
+          ]
+        },
+        "set_real_ip_from": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "ssl_certificate": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "ssl_certificate_key": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "ssl_ciphers": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "ssl_prefer_server_ciphers": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "ssl_protocols": {
+          "state": "explicit",
+          "fact_ids": [
+            "d11"
+          ]
+        },
+        "ssl_session_cache": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "ssl_session_tickets": {
+          "state": "explicit",
+          "fact_ids": [
+            "d12"
+          ]
+        },
+        "ssl_session_timeout": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "ssl_stapling": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "ssl_stapling_verify": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "ssl_verify_client": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "access_rules": {
+          "state": "unknown",
+          "fact_ids": []
+        }
+      }
+    },
+    {
+      "id": "s3",
+      "parent_id": "s2",
+      "kind": "server",
+      "args": [],
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 19
+      },
+      "fact_ids": [
+        "d17",
+        "d18",
+        "d19"
+      ],
+      "children": [],
+      "effective": {
+        "access_log": {
+          "state": "inherited",
+          "fact_ids": [
+            "d14"
+          ]
+        },
+        "add_header": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "auth_basic": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "auth_basic_user_file": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "client_body_timeout": {
+          "state": "inherited",
+          "fact_ids": [
+            "d8"
+          ]
+        },
+        "client_header_buffer_size": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "client_header_timeout": {
+          "state": "inherited",
+          "fact_ids": [
+            "d7"
+          ]
+        },
+        "client_max_body_size": {
+          "state": "inherited",
+          "fact_ids": [
+            "d9"
+          ]
+        },
+        "error_log": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "keepalive_timeout": {
+          "state": "inherited",
+          "fact_ids": [
+            "d5"
+          ]
+        },
+        "large_client_header_buffers": {
+          "state": "inherited",
+          "fact_ids": [
+            "d10"
+          ]
+        },
+        "limit_conn": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "limit_req": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_buffering": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_connect_timeout": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_hide_header": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_http_version": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_pass_header": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_read_timeout": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_request_buffering": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_send_timeout": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_set_header": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_certificate": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_certificate_key": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_ciphers": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_name": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_protocols": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_server_name": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_session_reuse": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_trusted_certificate": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_verify": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_verify_depth": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "real_ip_header": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "real_ip_recursive": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "satisfy": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "send_timeout": {
+          "state": "inherited",
+          "fact_ids": [
+            "d6"
+          ]
+        },
+        "server_tokens": {
+          "state": "inherited",
+          "fact_ids": [
+            "d4"
+          ]
+        },
+        "set_real_ip_from": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "ssl_certificate": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "ssl_certificate_key": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "ssl_ciphers": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "ssl_prefer_server_ciphers": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "ssl_protocols": {
+          "state": "inherited",
+          "fact_ids": [
+            "d11"
+          ]
+        },
+        "ssl_session_cache": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "ssl_session_tickets": {
+          "state": "inherited",
+          "fact_ids": [
+            "d12"
+          ]
+        },
+        "ssl_session_timeout": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "ssl_stapling": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "ssl_stapling_verify": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "ssl_verify_client": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "access_rules": {
+          "state": "unknown",
+          "fact_ids": []
+        }
+      }
+    },
+    {
+      "id": "s4",
+      "parent_id": "s2",
+      "kind": "server",
+      "args": [],
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 20
+      },
+      "fact_ids": [
+        "d20",
+        "d21",
+        "d22",
+        "d23",
+        "d24",
+        "d25",
+        "d26",
+        "d27",
+        "d28"
+      ],
+      "children": [
+        "s5"
+      ],
+      "effective": {
+        "access_log": {
+          "state": "inherited",
+          "fact_ids": [
+            "d14"
+          ]
+        },
+        "add_header": {
+          "state": "explicit",
+          "fact_ids": [
+            "d28"
+          ]
+        },
+        "auth_basic": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "auth_basic_user_file": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "client_body_timeout": {
+          "state": "inherited",
+          "fact_ids": [
+            "d8"
+          ]
+        },
+        "client_header_buffer_size": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "client_header_timeout": {
+          "state": "inherited",
+          "fact_ids": [
+            "d7"
+          ]
+        },
+        "client_max_body_size": {
+          "state": "inherited",
+          "fact_ids": [
+            "d9"
+          ]
+        },
+        "error_log": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "keepalive_timeout": {
+          "state": "inherited",
+          "fact_ids": [
+            "d5"
+          ]
+        },
+        "large_client_header_buffers": {
+          "state": "inherited",
+          "fact_ids": [
+            "d10"
+          ]
+        },
+        "limit_conn": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "limit_req": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_buffering": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_connect_timeout": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_hide_header": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_http_version": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_pass_header": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_read_timeout": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_request_buffering": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_send_timeout": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_set_header": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_certificate": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_certificate_key": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_ciphers": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_name": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_protocols": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_server_name": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_session_reuse": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_trusted_certificate": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_verify": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_verify_depth": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "real_ip_header": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "real_ip_recursive": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "satisfy": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "send_timeout": {
+          "state": "inherited",
+          "fact_ids": [
+            "d6"
+          ]
+        },
+        "server_tokens": {
+          "state": "inherited",
+          "fact_ids": [
+            "d4"
+          ]
+        },
+        "set_real_ip_from": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "ssl_certificate": {
+          "state": "explicit",
+          "fact_ids": [
+            "d22"
+          ]
+        },
+        "ssl_certificate_key": {
+          "state": "explicit",
+          "fact_ids": [
+            "d23"
+          ]
+        },
+        "ssl_ciphers": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "ssl_prefer_server_ciphers": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "ssl_protocols": {
+          "state": "inherited",
+          "fact_ids": [
+            "d11"
+          ]
+        },
+        "ssl_session_cache": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "ssl_session_tickets": {
+          "state": "inherited",
+          "fact_ids": [
+            "d12"
+          ]
+        },
+        "ssl_session_timeout": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "ssl_stapling": {
+          "state": "explicit",
+          "fact_ids": [
+            "d24"
+          ]
+        },
+        "ssl_stapling_verify": {
+          "state": "explicit",
+          "fact_ids": [
+            "d25"
+          ]
+        },
+        "ssl_verify_client": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "access_rules": {
+          "state": "unknown",
+          "fact_ids": []
+        }
+      }
+    },
+    {
+      "id": "s5",
+      "parent_id": "s4",
+      "kind": "location",
+      "args": [
+        "/"
+      ],
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 30
+      },
+      "fact_ids": [
+        "d29",
+        "d30",
+        "d31",
+        "d32",
+        "d33",
+        "d34",
+        "d35",
+        "d36",
+        "d37",
+        "d38",
+        "d39",
+        "d40",
+        "d41",
+        "d42",
+        "d43"
+      ],
+      "children": [],
+      "effective": {
+        "access_log": {
+          "state": "inherited",
+          "fact_ids": [
+            "d14"
+          ]
+        },
+        "add_header": {
+          "state": "inherited",
+          "fact_ids": [
+            "d28"
+          ]
+        },
+        "auth_basic": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "auth_basic_user_file": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "client_body_timeout": {
+          "state": "inherited",
+          "fact_ids": [
+            "d8"
+          ]
+        },
+        "client_header_buffer_size": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "client_header_timeout": {
+          "state": "inherited",
+          "fact_ids": [
+            "d7"
+          ]
+        },
+        "client_max_body_size": {
+          "state": "inherited",
+          "fact_ids": [
+            "d9"
+          ]
+        },
+        "error_log": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "keepalive_timeout": {
+          "state": "inherited",
+          "fact_ids": [
+            "d5"
+          ]
+        },
+        "large_client_header_buffers": {
+          "state": "inherited",
+          "fact_ids": [
+            "d10"
+          ]
+        },
+        "limit_conn": {
+          "state": "explicit",
+          "fact_ids": [
+            "d42"
+          ]
+        },
+        "limit_req": {
+          "state": "explicit",
+          "fact_ids": [
+            "d43"
+          ]
+        },
+        "proxy_buffering": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_connect_timeout": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_hide_header": {
+          "state": "explicit",
+          "fact_ids": [
+            "d37"
+          ]
+        },
+        "proxy_http_version": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_pass_header": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_read_timeout": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_request_buffering": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_send_timeout": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_set_header": {
+          "state": "explicit",
+          "fact_ids": [
+            "d38",
+            "d39"
+          ]
+        },
+        "proxy_ssl_certificate": {
+          "state": "explicit",
+          "fact_ids": [
+            "d35"
+          ]
+        },
+        "proxy_ssl_certificate_key": {
+          "state": "explicit",
+          "fact_ids": [
+            "d36"
+          ]
+        },
+        "proxy_ssl_ciphers": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_name": {
+          "state": "explicit",
+          "fact_ids": [
+            "d32"
+          ]
+        },
+        "proxy_ssl_protocols": {
+          "state": "explicit",
+          "fact_ids": [
+            "d30"
+          ]
+        },
+        "proxy_ssl_server_name": {
+          "state": "explicit",
+          "fact_ids": [
+            "d33"
+          ]
+        },
+        "proxy_ssl_session_reuse": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "proxy_ssl_trusted_certificate": {
+          "state": "explicit",
+          "fact_ids": [
+            "d34"
+          ]
+        },
+        "proxy_ssl_verify": {
+          "state": "explicit",
+          "fact_ids": [
+            "d31"
+          ]
+        },
+        "proxy_ssl_verify_depth": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "real_ip_header": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "real_ip_recursive": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "satisfy": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "send_timeout": {
+          "state": "inherited",
+          "fact_ids": [
+            "d6"
+          ]
+        },
+        "server_tokens": {
+          "state": "inherited",
+          "fact_ids": [
+            "d4"
+          ]
+        },
+        "set_real_ip_from": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "ssl_certificate": {
+          "state": "inherited",
+          "fact_ids": [
+            "d22"
+          ]
+        },
+        "ssl_certificate_key": {
+          "state": "inherited",
+          "fact_ids": [
+            "d23"
+          ]
+        },
+        "ssl_ciphers": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "ssl_prefer_server_ciphers": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "ssl_protocols": {
+          "state": "inherited",
+          "fact_ids": [
+            "d11"
+          ]
+        },
+        "ssl_session_cache": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "ssl_session_tickets": {
+          "state": "inherited",
+          "fact_ids": [
+            "d12"
+          ]
+        },
+        "ssl_session_timeout": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "ssl_stapling": {
+          "state": "inherited",
+          "fact_ids": [
+            "d24"
+          ]
+        },
+        "ssl_stapling_verify": {
+          "state": "inherited",
+          "fact_ids": [
+            "d25"
+          ]
+        },
+        "ssl_verify_client": {
+          "state": "unknown",
+          "fact_ids": []
+        },
+        "access_rules": {
+          "state": "explicit",
+          "fact_ids": [
+            "d40",
+            "d41"
+          ]
+        }
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "d1",
+      "scope_id": "s0",
+      "domain": "system",
+      "directive": "user",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 2
+      },
+      "args": [
+        "nginx"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d2",
+      "scope_id": "s0",
+      "domain": "logging",
+      "directive": "error_log",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 3
+      },
+      "args": [
+        "/var/log/nginx/error.log",
+        "info"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d3",
+      "scope_id": "s1",
+      "domain": "system",
+      "directive": "worker_connections",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 4
+      },
+      "args": [
+        "256"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d4",
+      "scope_id": "s2",
+      "domain": "headers",
+      "directive": "server_tokens",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 6
+      },
+      "args": [
+        "off"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d5",
+      "scope_id": "s2",
+      "domain": "limits",
+      "directive": "keepalive_timeout",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 7
+      },
+      "args": [
+        "8s"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": 8000,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d6",
+      "scope_id": "s2",
+      "domain": "limits",
+      "directive": "send_timeout",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 8
+      },
+      "args": [
+        "10s"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": 10000,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d7",
+      "scope_id": "s2",
+      "domain": "limits",
+      "directive": "client_header_timeout",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 9
+      },
+      "args": [
+        "10s"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": 10000,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d8",
+      "scope_id": "s2",
+      "domain": "limits",
+      "directive": "client_body_timeout",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 10
+      },
+      "args": [
+        "10s"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": 10000,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d9",
+      "scope_id": "s2",
+      "domain": "limits",
+      "directive": "client_max_body_size",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 11
+      },
+      "args": [
+        "2m"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": 2097152,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d10",
+      "scope_id": "s2",
+      "domain": "limits",
+      "directive": "large_client_header_buffers",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 12
+      },
+      "args": [
+        "4",
+        "8k"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d11",
+      "scope_id": "s2",
+      "domain": "tls",
+      "directive": "ssl_protocols",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 13
+      },
+      "args": [
+        "TLSv1.3"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": [
+        "TLSv1.3"
+      ],
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d12",
+      "scope_id": "s2",
+      "domain": "tls",
+      "directive": "ssl_session_tickets",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 14
+      },
+      "args": [
+        "on"
+      ],
+      "state": "observed",
+      "boolean": true,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d13",
+      "scope_id": "s2",
+      "domain": "logging",
+      "directive": "log_format",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 15
+      },
+      "args": [
+        "audit",
+        "$remote_addr $remote_user $time_iso8601 $request $status $http_user_agent"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d14",
+      "scope_id": "s2",
+      "domain": "logging",
+      "directive": "access_log",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 16
+      },
+      "args": [
+        "/var/log/nginx/access.log",
+        "audit"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d15",
+      "scope_id": "s2",
+      "domain": "limits",
+      "directive": "limit_conn_zone",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 17
+      },
+      "args": [
+        "$binary_remote_addr",
+        "zone=perip:10m"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d16",
+      "scope_id": "s2",
+      "domain": "limits",
+      "directive": "limit_req_zone",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 18
+      },
+      "args": [
+        "$binary_remote_addr",
+        "zone=requests:10m",
+        "rate=10r/s"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d17",
+      "scope_id": "s3",
+      "domain": "network",
+      "directive": "listen",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 19
+      },
+      "args": [
+        "80"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": {
+        "endpoint": "80",
+        "port": 80,
+        "transport": "tcp",
+        "tls": false,
+        "default_server": false,
+        "options": []
+      },
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d18",
+      "scope_id": "s3",
+      "domain": "network",
+      "directive": "server_name",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 19
+      },
+      "args": [
+        "app.example.test"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": [
+        "app.example.test"
+      ],
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d19",
+      "scope_id": "s3",
+      "domain": "routing",
+      "directive": "return",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 19
+      },
+      "args": [
+        "301",
+        "https://$host$request_uri"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d20",
+      "scope_id": "s4",
+      "domain": "network",
+      "directive": "listen",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 21
+      },
+      "args": [
+        "443",
+        "ssl"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": {
+        "endpoint": "443",
+        "port": 443,
+        "transport": "tcp",
+        "tls": true,
+        "default_server": false,
+        "options": [
+          "ssl"
+        ]
+      },
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d21",
+      "scope_id": "s4",
+      "domain": "network",
+      "directive": "server_name",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 22
+      },
+      "args": [
+        "app.example.test"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": [
+        "app.example.test"
+      ],
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d22",
+      "scope_id": "s4",
+      "domain": "tls",
+      "directive": "ssl_certificate",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 23
+      },
+      "args": [
+        "/etc/nginx/certs/site.pem"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d23",
+      "scope_id": "s4",
+      "domain": "tls",
+      "directive": "ssl_certificate_key",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 24
+      },
+      "args": [
+        "/etc/nginx/certs/site.key"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d24",
+      "scope_id": "s4",
+      "domain": "tls",
+      "directive": "ssl_stapling",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 25
+      },
+      "args": [
+        "on"
+      ],
+      "state": "observed",
+      "boolean": true,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d25",
+      "scope_id": "s4",
+      "domain": "tls",
+      "directive": "ssl_stapling_verify",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 26
+      },
+      "args": [
+        "on"
+      ],
+      "state": "observed",
+      "boolean": true,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d26",
+      "scope_id": "s4",
+      "domain": "tls",
+      "directive": "ssl_trusted_certificate",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 27
+      },
+      "args": [
+        "/etc/nginx/certs/ca.pem"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d27",
+      "scope_id": "s4",
+      "domain": "network",
+      "directive": "resolver",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 28
+      },
+      "args": [
+        "192.0.2.53"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d28",
+      "scope_id": "s4",
+      "domain": "headers",
+      "directive": "add_header",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 29
+      },
+      "args": [
+        "Strict-Transport-Security",
+        "max-age=31536000; includeSubDomains",
+        "always"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": "strict-transport-security",
+      "header_value": "max-age=31536000; includeSubDomains",
+      "always": true
+    },
+    {
+      "id": "d29",
+      "scope_id": "s5",
+      "domain": "proxy",
+      "directive": "proxy_pass",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 31
+      },
+      "args": [
+        "https://backend.example.test"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": {
+        "scheme": "https",
+        "destination": "backend.example.test",
+        "dynamic": false,
+        "upstream_scope_id": null
+      },
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d30",
+      "scope_id": "s5",
+      "domain": "tls",
+      "directive": "proxy_ssl_protocols",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 32
+      },
+      "args": [
+        "TLSv1.3"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": [
+        "TLSv1.3"
+      ],
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d31",
+      "scope_id": "s5",
+      "domain": "tls",
+      "directive": "proxy_ssl_verify",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 33
+      },
+      "args": [
+        "on"
+      ],
+      "state": "observed",
+      "boolean": true,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d32",
+      "scope_id": "s5",
+      "domain": "tls",
+      "directive": "proxy_ssl_name",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 34
+      },
+      "args": [
+        "backend.example.test"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d33",
+      "scope_id": "s5",
+      "domain": "tls",
+      "directive": "proxy_ssl_server_name",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 35
+      },
+      "args": [
+        "on"
+      ],
+      "state": "observed",
+      "boolean": true,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d34",
+      "scope_id": "s5",
+      "domain": "tls",
+      "directive": "proxy_ssl_trusted_certificate",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 36
+      },
+      "args": [
+        "/etc/nginx/certs/ca.pem"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d35",
+      "scope_id": "s5",
+      "domain": "tls",
+      "directive": "proxy_ssl_certificate",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 37
+      },
+      "args": [
+        "/etc/nginx/certs/client.pem"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d36",
+      "scope_id": "s5",
+      "domain": "tls",
+      "directive": "proxy_ssl_certificate_key",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 38
+      },
+      "args": [
+        "/etc/nginx/certs/client.key"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d37",
+      "scope_id": "s5",
+      "domain": "proxy",
+      "directive": "proxy_hide_header",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 39
+      },
+      "args": [
+        "X-Powered-By"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d38",
+      "scope_id": "s5",
+      "domain": "proxy",
+      "directive": "proxy_set_header",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 40
+      },
+      "args": [
+        "X-Forwarded-For",
+        "$proxy_add_x_forwarded_for"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": "x-forwarded-for",
+      "header_value": "$proxy_add_x_forwarded_for",
+      "always": null
+    },
+    {
+      "id": "d39",
+      "scope_id": "s5",
+      "domain": "proxy",
+      "directive": "proxy_set_header",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 41
+      },
+      "args": [
+        "X-Real-IP",
+        "$remote_addr"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": "x-real-ip",
+      "header_value": "$remote_addr",
+      "always": null
+    },
+    {
+      "id": "d40",
+      "scope_id": "s5",
+      "domain": "access",
+      "directive": "allow",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 42
+      },
+      "args": [
+        "192.0.2.0/24"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d41",
+      "scope_id": "s5",
+      "domain": "access",
+      "directive": "deny",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 43
+      },
+      "args": [
+        "all"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d42",
+      "scope_id": "s5",
+      "domain": "limits",
+      "directive": "limit_conn",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 44
+      },
+      "args": [
+        "perip",
+        "20"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d43",
+      "scope_id": "s5",
+      "domain": "limits",
+      "directive": "limit_req",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 45
+      },
+      "args": [
+        "zone=requests",
+        "burst=10"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    }
+  ],
+  "includes": [],
+  "unknown": [],
+  "diagnostics": []
+}

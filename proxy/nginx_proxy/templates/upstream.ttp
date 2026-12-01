@@ -1,0 +1,27 @@
+<group name="server*">
+{{ row_id }} server {{ payload }}
+</group>
+<group name="zone*">
+{{ row_id }} zone {{ payload }}
+</group>
+<group name="least_conn*">
+{{ row_id }} least_conn {{ payload }}
+</group>
+<group name="ip_hash*">
+{{ row_id }} ip_hash {{ payload }}
+</group>
+<group name="hash*">
+{{ row_id }} hash {{ payload }}
+</group>
+<group name="random*">
+{{ row_id }} random {{ payload }}
+</group>
+<group name="keepalive*">
+{{ row_id }} keepalive {{ payload }}
+</group>
+<group name="keepalive_requests*">
+{{ row_id }} keepalive_requests {{ payload }}
+</group>
+<group name="keepalive_time*">
+{{ row_id }} keepalive_time {{ payload }}
+</group>

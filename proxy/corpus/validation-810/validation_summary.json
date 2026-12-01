@@ -1,0 +1,12 @@
+{
+  "files": 810,
+  "native_version": "nginx version: nginx/1.26.3",
+  "native_pass": 810,
+  "native_fail": 0,
+  "mapping_backend": "python-reference",
+  "mapping_status": {
+    "ok": 810
+  },
+  "files_with_unknowns": 162,
+  "files_with_all_review": 243
+}

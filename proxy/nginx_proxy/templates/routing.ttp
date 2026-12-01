@@ -1,0 +1,30 @@
+<group name="return*">
+{{ row_id }} return {{ payload }}
+</group>
+<group name="rewrite*">
+{{ row_id }} rewrite {{ payload }}
+</group>
+<group name="root*">
+{{ row_id }} root {{ payload }}
+</group>
+<group name="alias*">
+{{ row_id }} alias {{ payload }}
+</group>
+<group name="index*">
+{{ row_id }} index {{ payload }}
+</group>
+<group name="try_files*">
+{{ row_id }} try_files {{ payload }}
+</group>
+<group name="error_page*">
+{{ row_id }} error_page {{ payload }}
+</group>
+<group name="internal*">
+{{ row_id }} internal {{ payload }}
+</group>
+<group name="autoindex*">
+{{ row_id }} autoindex {{ payload }}
+</group>
+<group name="proxy_intercept_errors*">
+{{ row_id }} proxy_intercept_errors {{ payload }}
+</group>

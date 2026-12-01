@@ -1,0 +1,754 @@
+{
+  "schema_version": "1.0",
+  "technology": "nginx",
+  "profile": "reverse_proxy_http",
+  "target_version": null,
+  "backend": "python-reference",
+  "root": "/etc/nginx/nginx.conf",
+  "source_kind": "files",
+  "declared_completeness": "unknown",
+  "include_resolution": "unresolved",
+  "semantic_validation": "not_validated_by_nginx",
+  "audit_ready": false,
+  "scopes": [
+    {
+      "id": "s0",
+      "parent_id": null,
+      "kind": "main",
+      "args": [],
+      "source": null,
+      "fact_ids": [],
+      "children": [
+        "s1"
+      ],
+      "effective": {}
+    },
+    {
+      "id": "s1",
+      "parent_id": "s0",
+      "kind": "http",
+      "args": [],
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 1
+      },
+      "fact_ids": [
+        "d1"
+      ],
+      "children": [
+        "s2"
+      ],
+      "effective": {
+        "access_log": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "add_header": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "auth_basic": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "auth_basic_user_file": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "client_body_timeout": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "client_header_buffer_size": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "client_header_timeout": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "client_max_body_size": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "error_log": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "keepalive_timeout": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "large_client_header_buffers": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "limit_conn": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "limit_req": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_buffering": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_connect_timeout": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_hide_header": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_http_version": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_pass_header": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_read_timeout": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_request_buffering": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_send_timeout": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_set_header": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_certificate": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_certificate_key": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_ciphers": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_name": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_protocols": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_server_name": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_session_reuse": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_trusted_certificate": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_verify": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_verify_depth": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "real_ip_header": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "real_ip_recursive": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "satisfy": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "send_timeout": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "server_tokens": {
+          "state": "unresolved",
+          "fact_ids": [
+            "d1"
+          ]
+        },
+        "set_real_ip_from": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_certificate": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_certificate_key": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_ciphers": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_prefer_server_ciphers": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_protocols": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_session_cache": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_session_tickets": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_session_timeout": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_stapling": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_stapling_verify": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_verify_client": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "access_rules": {
+          "state": "unresolved",
+          "fact_ids": []
+        }
+      }
+    },
+    {
+      "id": "s2",
+      "parent_id": "s1",
+      "kind": "server",
+      "args": [],
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 4
+      },
+      "fact_ids": [],
+      "children": [
+        "s3"
+      ],
+      "effective": {
+        "access_log": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "add_header": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "auth_basic": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "auth_basic_user_file": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "client_body_timeout": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "client_header_buffer_size": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "client_header_timeout": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "client_max_body_size": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "error_log": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "keepalive_timeout": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "large_client_header_buffers": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "limit_conn": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "limit_req": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_buffering": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_connect_timeout": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_hide_header": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_http_version": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_pass_header": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_read_timeout": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_request_buffering": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_send_timeout": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_set_header": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_certificate": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_certificate_key": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_ciphers": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_name": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_protocols": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_server_name": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_session_reuse": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_trusted_certificate": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_verify": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_verify_depth": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "real_ip_header": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "real_ip_recursive": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "satisfy": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "send_timeout": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "server_tokens": {
+          "state": "unresolved",
+          "fact_ids": [
+            "d1"
+          ]
+        },
+        "set_real_ip_from": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_certificate": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_certificate_key": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_ciphers": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_prefer_server_ciphers": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_protocols": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_session_cache": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_session_tickets": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_session_timeout": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_stapling": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_stapling_verify": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_verify_client": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "access_rules": {
+          "state": "unresolved",
+          "fact_ids": []
+        }
+      }
+    },
+    {
+      "id": "s3",
+      "parent_id": "s2",
+      "kind": "location",
+      "args": [
+        "/"
+      ],
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 4
+      },
+      "fact_ids": [
+        "d2"
+      ],
+      "children": [],
+      "effective": {
+        "access_log": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "add_header": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "auth_basic": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "auth_basic_user_file": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "client_body_timeout": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "client_header_buffer_size": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "client_header_timeout": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "client_max_body_size": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "error_log": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "keepalive_timeout": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "large_client_header_buffers": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "limit_conn": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "limit_req": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_buffering": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_connect_timeout": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_hide_header": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_http_version": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_pass_header": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_read_timeout": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_request_buffering": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_send_timeout": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_set_header": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_certificate": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_certificate_key": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_ciphers": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_name": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_protocols": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_server_name": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_session_reuse": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_trusted_certificate": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_verify": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "proxy_ssl_verify_depth": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "real_ip_header": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "real_ip_recursive": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "satisfy": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "send_timeout": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "server_tokens": {
+          "state": "unresolved",
+          "fact_ids": [
+            "d1"
+          ]
+        },
+        "set_real_ip_from": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_certificate": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_certificate_key": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_ciphers": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_prefer_server_ciphers": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_protocols": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_session_cache": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_session_tickets": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_session_timeout": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_stapling": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_stapling_verify": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "ssl_verify_client": {
+          "state": "unresolved",
+          "fact_ids": []
+        },
+        "access_rules": {
+          "state": "unresolved",
+          "fact_ids": []
+        }
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "d1",
+      "scope_id": "s1",
+      "domain": "headers",
+      "directive": "server_tokens",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 2
+      },
+      "args": [
+        "off"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": null,
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    },
+    {
+      "id": "d2",
+      "scope_id": "s3",
+      "domain": "proxy",
+      "directive": "proxy_pass",
+      "source": {
+        "file": "/etc/nginx/nginx.conf",
+        "line": 4
+      },
+      "args": [
+        "http://127.0.0.1:9000"
+      ],
+      "state": "observed",
+      "boolean": null,
+      "milliseconds": null,
+      "bytes": null,
+      "listener": null,
+      "target": {
+        "scheme": "http",
+        "destination": "127.0.0.1:9000",
+        "dynamic": false,
+        "upstream_scope_id": null
+      },
+      "tokens": null,
+      "header_name": null,
+      "header_value": null,
+      "always": null
+    }
+  ],
+  "includes": [
+    {
+      "file": "/etc/nginx/nginx.conf",
+      "line": 3,
+      "pattern": "/etc/nginx/conf.d/*.conf",
+      "matches": []
+    }
+  ],
+  "unknown": [],
+  "diagnostics": [
+    {
+      "code": "UNRESOLVED_INCLUDE",
+      "file": "/etc/nginx/nginx.conf",
+      "line": 3
+    }
+  ]
+}

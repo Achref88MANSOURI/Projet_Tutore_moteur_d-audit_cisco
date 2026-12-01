@@ -1,0 +1,12 @@
+<group name="access_log*">
+{{ row_id }} access_log {{ payload }}
+</group>
+<group name="error_log*">
+{{ row_id }} error_log {{ payload }}
+</group>
+<group name="log_format*">
+{{ row_id }} log_format {{ payload }}
+</group>
+<group name="log_not_found*">
+{{ row_id }} log_not_found {{ payload }}
+</group>
