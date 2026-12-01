@@ -1,0 +1,18 @@
+{
+  "files": 810,
+  "status_counts": {
+    "OK": 810
+  },
+  "parity_counts": {
+    "True": 810
+  },
+  "unknown_directives_by_file_count": {},
+  "audit_verdict_totals": {
+    "PASS": 1215,
+    "FAIL": 4905,
+    "NEEDS_REVIEW": 26109,
+    "NOT_APPLICABLE": 171
+  },
+  "native_validation": "NOT_RUN",
+  "semantic_oracle": "separate unit tests; parity is not semantic proof"
+}

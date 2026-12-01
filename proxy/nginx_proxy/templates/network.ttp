@@ -11,10 +11,10 @@
 {{ row_id }} resolver_timeout {{ payload }}
 </group>
 <group name="http2*">
-{{ row_id }} http2 {{ payload }}
+{{ row_id | _exact_ }} http2 {{ payload }}
 </group>
 <group name="http3*">
-{{ row_id }} http3 {{ payload }}
+{{ row_id | _exact_ }} http3 {{ payload }}
 </group>
 <group name="ssl_reject_handshake*">
 {{ row_id }} ssl_reject_handshake {{ payload }}

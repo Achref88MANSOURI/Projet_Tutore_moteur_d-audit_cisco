@@ -57,9 +57,12 @@ def test_missing_include(): assert report('incomplete')['summary']['NEEDS_REVIEW
 
 def test_no_dh_if_tls13(): assert rule(report('hardened'),'4.1.6')['status']=='NOT_APPLICABLE'
 
-def test_dynamic_is_unknown():
+def test_dynamic_target_does_not_block_unrelated_core_checks():
     c=norm('http { server { location / { proxy_pass http://$backend; } } }')
-    assert audit_normalized(c)['summary']['NEEDS_REVIEW']==40
+    r=audit_normalized(c)
+    assert rule(r,'2.4.3')['status']=='FAIL' # documented 75 s core default
+    assert rule(r,'4.1.9')['status']=='NEEDS_REVIEW'
+    assert rule(r,'4.1.10')['status']=='NEEDS_REVIEW'
 
 @pytest.mark.parametrize('old,new,id,expected',[
  ('keepalive_timeout 8s','keepalive_timeout 0','2.4.3','FAIL'),

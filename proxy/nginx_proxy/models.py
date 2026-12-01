@@ -12,6 +12,8 @@ class Issue(StrictModel):
     code: str
     file: str
     line: int = Field(ge=1)
+    scope_id: str | None = None
+    directive: str | None = None
 
 class Include(StrictModel):
     file: str
@@ -54,6 +56,8 @@ class Fact(StrictModel):
 class Effective(StrictModel):
     state: Literal['explicit','inherited','unknown','unresolved']
     fact_ids: list[str]
+    default_args: list[str] | None = None
+    default_source: str | None = None
 
 class Scope(StrictModel):
     id: str
@@ -70,6 +74,19 @@ class Unknown(StrictModel):
     scope_id: str
     argument_count: int
     source: Source
+
+class ListenerGroup(StrictModel):
+    id: str
+    address: str | None
+    port: int | None
+    transport: Literal['tcp','udp','unix','unknown']
+    server_scope_ids: list[str]
+    listen_fact_ids: list[str]
+    default_server_scope_id: str | None
+    default_selection: Literal['explicit','first','unresolved']
+    tls: bool
+    state: Literal['resolved','unresolved']
+    unresolved_parameters: list[str] = Field(default_factory=list)
 
 class ProxyContractV1(StrictModel):
     schema_version: Literal['1.0']='1.0'
@@ -88,3 +105,4 @@ class ProxyContractV1(StrictModel):
     includes: list[Include]
     unknown: list[Unknown]
     diagnostics: list[Issue]
+    listener_groups: list[ListenerGroup] = Field(default_factory=list)

@@ -64,6 +64,9 @@
 <group name="proxy_cache_key*">
 {{ row_id }} proxy_cache_key {{ payload }}
 </group>
+<group name="proxy_cache_valid*">
+{{ row_id | _exact_ }} proxy_cache_valid {{ payload }}
+</group>
 <group name="real_ip_header*">
 {{ row_id }} real_ip_header {{ payload }}
 </group>

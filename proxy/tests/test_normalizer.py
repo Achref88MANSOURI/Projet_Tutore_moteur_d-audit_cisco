@@ -97,10 +97,12 @@ def test_tls():
     assert next(f for f in r.facts if f.directive=='proxy_ssl_verify').boolean is True
 
 
-def test_map_unknown():
+def test_map_data_and_dynamic_target():
     r=run((BASE/'corpus/synthetic/dynamic.conf').read_text())
-    assert r.unknown and r.diagnostics
-    assert scope(r,'location').effective['server_tokens'].state=='unresolved'
+    assert not r.unknown and not r.diagnostics
+    assert [f.args for f in r.facts if f.domain=='data']==[['default','upgrade'],['','close']]
+    assert next(f for f in r.facts if f.target).target.dynamic
+    assert scope(r,'location').effective['server_tokens'].state=='unknown'
 
 
 def test_duplicates():

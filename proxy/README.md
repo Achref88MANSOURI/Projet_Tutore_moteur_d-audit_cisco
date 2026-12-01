@@ -3,6 +3,18 @@
 Projet tutoré SUP’COM — Audit et analyse de configuration de routeurs, proxies et SD-WAN.
 Dépôt local autonome, sans dépendance au moteur Cisco et sans écriture GitHub.
 
+## État courant — Phases 4A, 4B et 4C
+
+**810/810 configurations synthétiques traitées avec TTP, 810 contrats et audits,
+222 tests réussis.** Incertitudes ciblées, héritages qualifiés par module, défauts
+documentés distincts des faits et audit par dépendance. Le contrat 1.0 reçoit des
+champs additifs ; anciens JSON lisibles, anciens lecteurs stricts à mettre à jour.
+Aucun fallback TTP. Voir [le rapport final](docs/phase4/FINAL_REPORT.md).
+
+Les documents des phases 1–3 conservent l'historique de leurs validations initiales.
+NGINX natif 1.28.x non disponible ; navigateur bloqué faute de Playwright.
+Une réussite de parsing n'est pas une certification CIS opérationnelle.
+
 ## Objectif et périmètre
 
 Transformer des configurations NGINX HTTP reverse proxy en faits structurés, contextualisés et traçables, puis en JSON `ProxyContractV1`. Préparer l'audit du CIS NGINX Benchmark v3.1.0 (édition DEU/GER, 19/10/2026), profil Proxy L1 + L2, NGINX 1.28.x sous Linux/systemd (référence du benchmark : 1.28.0, RHEL 9.0). Les 40 recommandations de ce profil sont manuelles dans le PDF : la phase 2 ajoute une évaluation statique, sans prétendre certifier la conformité opérationnelle. La version fournie en CLI est déclarative, non vérifiée.
@@ -19,7 +31,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m nginx_proxy corpus/synthetic/multifile --format bundle --backend ttp --version 1.28.0 --completeness complete --output outputs/normalized.json
 ```
 
-Le moteur TTP est sélectionné par défaut. S'il est absent ou si ses captures ne correspondent pas à l'inventaire, le programme échoue explicitement (aucun basculement automatique). La validation du backend TTP reste à faire localement : le téléchargement de la dépendance a échoué dans l'environnement de préparation.
+Le moteur TTP est sélectionné par défaut. S'il est absent ou si ses captures ne correspondent pas à l'inventaire, le programme échoue explicitement (aucun basculement automatique). TTP 0.10.1 a été qualifié sur le corpus synthétique en Phase 4 ; voir docs/phase4/TEST_RESULTS.md.
 
 Mode de référence Python, explicitement distinct de TTP (Pydantic seul nécessaire) :
 
@@ -76,7 +88,7 @@ Aucun PDF CIS ni texte intégral du référentiel n'est redistribué. Les identi
 
 ## Phase 2 — audit de configuration
 
-Le module `nginx_proxy.audit` reçoit **exclusivement** le contrat normalisé, jamais la CLI brute. Le schéma ProxyContractV1, le normaliseur et les dix templates initiaux ne sont pas modifiés. Le champ historique `audit_ready: false` signifie que le contrat n'est pas une preuve d'audit opérationnel.
+Le module `nginx_proxy.audit` reçoit **exclusivement** le contrat normalisé, jamais la CLI brute. La phase 2 conservait le normaliseur et ses dix templates initiaux ; la phase 4 apporte les évolutions ciblées documentées ci-dessus. Le champ historique `audit_ready: false` signifie que le contrat n'est pas une preuve d'audit opérationnel.
 
 ### Utilisation (PowerShell)
 

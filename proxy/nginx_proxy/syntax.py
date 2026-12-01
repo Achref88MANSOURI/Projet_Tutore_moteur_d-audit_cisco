@@ -14,6 +14,8 @@ class Node:
     file: str
     line: int
     children: list['Node'] | None = None
+    data_entry: bool = False
+    unresolved_include: bool = False
 
 
 def parse_file(text: str, path: str) -> list[Node]:
@@ -68,7 +70,7 @@ def parse_file(text: str, path: str) -> list[Node]:
                 stack.pop()
             else:
                 if not words: fail()
-                # Non-directive data rows in map/geo/types are preserved as unknowns.
+                # Interpretation of data blocks belongs to extraction/normalization.
                 node = Node(words[0], words[1:], path, start, [] if c == '{' else None)
                 stack[-1].append(node); words = []
                 if node.children is not None:
@@ -121,7 +123,11 @@ def expand(files: dict[str,str], root: str):
                     return len(a)==len(b) and all(fnmatch.fnmatchcase(x,y) and (not x.startswith('.') or y.startswith('.')) for x,y in zip(a,b))
                 paths=sorted(p for p in files if matches(p))
                 includes.append({'file':node.file,'line':node.line,'pattern':pattern,'matches':paths})
-                if not paths: issues.append({'code':'UNRESOLVED_INCLUDE','file':node.file,'line':node.line})
+                if not paths:
+                    # Retain an internal marker until its expanded scope is known.
+                    # It never becomes a directive fact or triggers host reads.
+                    node.unresolved_include=True
+                    out.append(node)
                 for p in paths:
                     if p in chain or len(chain)>=32: raise ConfigError(f'Include cycle/depth at {node.file}:{node.line}')
                     out.extend(walk(parse_file(files[p],p),chain+(p,)))

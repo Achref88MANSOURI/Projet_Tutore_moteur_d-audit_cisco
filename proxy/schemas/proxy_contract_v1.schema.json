@@ -19,6 +19,33 @@
           },
           "title": "Fact Ids",
           "type": "array"
+        },
+        "default_args": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default Args"
+        },
+        "default_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default Source"
         }
       },
       "required": [
@@ -235,6 +262,30 @@
           "minimum": 1,
           "title": "Line",
           "type": "integer"
+        },
+        "scope_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scope Id"
+        },
+        "directive": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Directive"
         }
       },
       "required": [
@@ -300,6 +351,114 @@
         "options"
       ],
       "title": "Listener",
+      "type": "object"
+    },
+    "ListenerGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "address": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Address"
+        },
+        "port": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Port"
+        },
+        "transport": {
+          "enum": [
+            "tcp",
+            "udp",
+            "unix",
+            "unknown"
+          ],
+          "title": "Transport",
+          "type": "string"
+        },
+        "server_scope_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Server Scope Ids",
+          "type": "array"
+        },
+        "listen_fact_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Listen Fact Ids",
+          "type": "array"
+        },
+        "default_server_scope_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Default Server Scope Id"
+        },
+        "default_selection": {
+          "enum": [
+            "explicit",
+            "first",
+            "unresolved"
+          ],
+          "title": "Default Selection",
+          "type": "string"
+        },
+        "tls": {
+          "title": "Tls",
+          "type": "boolean"
+        },
+        "state": {
+          "enum": [
+            "resolved",
+            "unresolved"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "unresolved_parameters": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unresolved Parameters",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "address",
+        "port",
+        "transport",
+        "server_scope_ids",
+        "listen_fact_ids",
+        "default_server_scope_id",
+        "default_selection",
+        "tls",
+        "state"
+      ],
+      "title": "ListenerGroup",
       "type": "object"
     },
     "Scope": {
@@ -588,6 +747,13 @@
         "$ref": "#/$defs/Issue"
       },
       "title": "Diagnostics",
+      "type": "array"
+    },
+    "listener_groups": {
+      "items": {
+        "$ref": "#/$defs/ListenerGroup"
+      },
+      "title": "Listener Groups",
       "type": "array"
     }
   },
