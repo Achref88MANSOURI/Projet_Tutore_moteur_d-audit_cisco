@@ -197,14 +197,14 @@ class View:
         # Legacy contracts cannot establish cross-vhost TLS negotiation.
         if rule_id in {'4.1.2','4.1.4','4.1.5','4.1.6','4.1.7','4.1.8','4.1.11','5.2.1','5.2.3'}:
             own = self.server(self.scopes[scope_id])
-            if not own or self.scopes[scope_id].kind != 'server':
+            if not own or (self.scopes[scope_id].kind != 'server' and rule_id != '4.1.8'):
                 return False
             if not self.c.listener_groups:
                 sockets={(f.listener.transport,f.listener.port) for f in self.local(own,'listen') if f.listener} if own else set()
                 if any((f.listener.transport,f.listener.port) in sockets for s in self.servers if s!=own for f in self.local(s,'listen') if f.listener):
                     return True
             for group in self.c.listener_groups:
-                if scope_id in group.server_scope_ids:
+                if own.id in group.server_scope_ids:
                     if group.state=='unresolved' or names.intersection(group.unresolved_parameters): return True
                     if any(self.uncertainty.affects(member, names) for member in group.server_scope_ids):
                         return True
@@ -282,8 +282,15 @@ def audit_log_formats(v):
             candidates.append(REVIEW if conditional else PASS if LOG_FIELDS<=fields else FAIL)
         if PASS in candidates:
             status, message = PASS, 'Un journal actif sans condition contient les six champs CIS.'
-        elif REVIEW in candidates or not candidates:
+        elif REVIEW in candidates:
             status, message = REVIEW, 'Format détaillé actif non établi.'
+        elif not candidates:
+            if scope in v.routes and logs and all(
+                log.args and log.args[0] in {'off','/dev/null'} for log in logs
+            ):
+                status, message = FAIL, 'Aucun journal détaillé actif sur la route proxy.'
+            else:
+                status, message = REVIEW, 'Format détaillé actif non établi pour ce contexte.'
         else:
             status, message = FAIL, 'Les formats actifs connus omettent au moins un champ requis.'
         findings.append(finding(scope,status,message,evidence))
@@ -642,14 +649,17 @@ def audit_normalized(value, *, context=None, level=2):
         states={f['status'] for f in findings}
         static=FAIL if FAIL in states else REVIEW if REVIEW in states else PASS if PASS in states else NA
         verified = ()
+        violated = ()
         if business is not None:
             approved = [item for item in business['checks'] if item['control_id']==i]
             if i=='5.1.1' and approved and all(item['status']==PASS for item in approved):
                 if {item['scope_id'] for item in approved}=={s.id for s in v.routes}:
                     verified = ('approved_networks',)
+            elif i=='5.1.1' and any(item['status']==FAIL for item in approved):
+                violated = ('approved_networks',)
             elif i=='2.4.1' and approved and all(item['status']==PASS for item in approved):
                 verified = ('authorized_listeners',)
-        status, criteria = POLICIES[i].decide(static, verified)
+        status, criteria = POLICIES[i].decide(static, verified, violated)
         for item in findings:
             item['configuration_criterion'] = POLICIES[i].decide(item['status'])[1]['configuration']
             v.add_map_provenance(item)

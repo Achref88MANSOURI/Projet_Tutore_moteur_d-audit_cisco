@@ -255,7 +255,7 @@ def qualify_tls_vhosts(scopes, facts, issues):
         parameters = ('client_header_timeout','large_client_header_buffers')
         if group.tls:
             parameters += ('ssl_protocols','ssl_session_cache','ssl_session_timeout',
-                           'ssl_session_tickets','ssl_conf_command')
+                           'ssl_session_tickets','ssl_conf_command','ssl_reject_handshake')
         for name in parameters:
             signatures=[]
             for s,_ in members:

@@ -25,7 +25,7 @@ DEPENDENCIES = {
     '4.1.8': ('listen','ssl_reject_handshake','add_header'),
     '4.1.9': ('proxy_pass','proxy_ssl_certificate','proxy_ssl_certificate_key'),
     '4.1.10': ('proxy_pass','proxy_ssl_verify','proxy_ssl_trusted_certificate','proxy_ssl_name','proxy_ssl_conf_command','proxy_ssl_server_name','proxy_ssl_verify_depth'),
-    '4.1.11': ('listen','ssl_session_tickets','ssl_conf_command'),
+    '4.1.11': ('listen','ssl_reject_handshake','ssl_session_tickets','ssl_conf_command'),
     '5.1.1': ('proxy_pass','grpc_pass','allow','deny','satisfy'),
     '5.1.2': ('proxy_pass','grpc_pass','allow','deny'),
     '5.2.1': ('client_header_timeout','client_body_timeout','send_timeout'),

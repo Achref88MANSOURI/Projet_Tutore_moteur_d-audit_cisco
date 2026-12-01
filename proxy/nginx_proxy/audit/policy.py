@@ -6,7 +6,7 @@ from dataclasses import dataclass
 class DecisionPolicy:
     required: tuple[str, ...]
 
-    def decide(self, static_status, verified=()):
+    def decide(self, static_status, verified=(), violated=()):
         states = {
             'PASS': 'verified', 'FAIL': 'violated',
             'NEEDS_REVIEW': 'indeterminate', 'NOT_APPLICABLE': 'not_applicable',
@@ -14,9 +14,11 @@ class DecisionPolicy:
         criteria = {'configuration': states[static_status]}
         for name in self.required:
             criteria[name] = ('not_applicable' if static_status == 'NOT_APPLICABLE'
+                              else 'violated' if name in violated
                               else 'verified' if name in verified else 'not_verified')
         missing = any(criteria[name] != 'verified' for name in self.required)
-        status = 'NEEDS_REVIEW' if static_status == 'PASS' and missing else static_status
+        status = ('FAIL' if violated and static_status != 'NOT_APPLICABLE'
+                  else 'NEEDS_REVIEW' if static_status == 'PASS' and missing else static_status)
         return status, criteria
 
 
