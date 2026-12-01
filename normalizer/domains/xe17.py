@@ -84,6 +84,12 @@ def handle(state, record):
     system = state.c.system
     http = system.management.http
     http_path = 'system/management/http'
+    if rule.startswith('xe17_aaa_'):
+        from .aaa_administration import scoped_source
+        return scoped_source(state, record)
+    if rule.startswith('xe17_ikev2_'):
+        from .ikev2 import apply
+        return apply(state, record)
     if rule.startswith(('xe17_http_acl_', 'xe17_dhcp_')):
         from .xe17_services import handle_service
         return handle_service(state, record)

@@ -89,6 +89,9 @@ def summary(engine, *, terminal_inventory=False, pipeline=None):
             families.append('aaa_members')
         if header[:3] == ['aaa','group','server'] and (words[:1] == ['vrf'] or words[:3] == ['ip','vrf','forwarding']):
             families.append('aaa_source_interface')
+        if engine.os_family == 'iosxe' and header[:3] == ['aaa','group','server'] and (
+                words[:1] == ['vrf'] or words[:3] in (['ip','vrf','forwarding'], ['ipv6','vrf','forwarding'])):
+            families.append('xe17_aaa_vrf')
         if header[:1]==['line'] and len(header)>1:
             kind='con' if header[1]=='console' else header[1]
             if (terminal_inventory or engine.os_family == 'iosxe') and header[1][0].isdigit():
@@ -136,6 +139,16 @@ def summary(engine, *, terminal_inventory=False, pipeline=None):
             elif words[:2] == ['logging','enable'] and node.parent is not None:
                 families = ['xe17_archive_logging']
         if engine.os_family == 'iosxe':
+            if node.parent is None and words == ['snmp-server']:
+                families.append('xe17_snmp_agent_switch')
+            if header[:2] == ['crypto', 'ikev2'] or (node.parent is None and words[:2] == ['crypto', 'ikev2']):
+                families.append('xe17_vpn_ikev2')
+            if header[:3] in (['crypto', 'ipsec', 'profile'], ['crypto', 'ipsec', 'transform-set']) or (
+                    node.parent is None and words[:3] in (['crypto', 'ipsec', 'profile'],
+                                                          ['crypto', 'ipsec', 'transform-set'])):
+                families.append('xe17_vpn_ipsec')
+            if header[:1] == ['interface'] and len(header) > 1 and header[1].startswith('tunnel') and words[:1] == ['tunnel']:
+                families.append('xe17_vpn_tunnel')
             # Coverage only: do not decode CLI or create normalized facts here.
             # Qualify both HTTP flags separately; an ignored rewrite cannot
             # be masked by a previously observed value.

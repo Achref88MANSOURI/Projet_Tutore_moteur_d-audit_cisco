@@ -29,6 +29,13 @@ IDENTIFIER = re.compile(r'[A-Za-z0-9_.:+/@-]{1,127}')
 
 
 def context_allowed(rule, node, nodes):
+    if rule.startswith('xe17_ikev2_'):
+        from .ikev2_commands import allowed
+        return allowed(rule, node, nodes)
+    if rule.startswith('xe17_aaa_group_'):
+        parent = nodes.get(node.parent)
+        return bool(parent and parent.parent is None
+                    and re.fullmatch(r'aaa group server (?:radius|tacacs\+?) \S+', parent.text))
     if rule.startswith('xe17_vty_acl_'):
         root = nodes.get(node.root)
         return bool(root and node.parent == root.line and re.fullmatch(r'line (?:vty )?\d+(?:\s+\d+)?', root.text))
@@ -52,6 +59,16 @@ def context_allowed(rule, node, nodes):
 
 
 def validate(rule, values):
+    if rule.startswith('xe17_ikev2_'):
+        from .ikev2_commands import decode
+        decode(rule, values)
+        return
+    if rule.startswith('xe17_aaa_'):
+        interface = values.get('interface')
+        if (not IDENTIFIER.fullmatch(values['vrf'])
+                or (interface is not None and not re.fullmatch(r'[A-Za-z][A-Za-z-]*\s*[0-9][A-Za-z0-9./:-]{0,60}', interface))):
+            raise ValueError('Invalid AAA scope operand')
+        return
     if rule.startswith('xe17_vty_acl_'):
         if (values.get('scope') not in ('vrf', 'vrfname')
                 or any(not IDENTIFIER.fullmatch(values[field]) for field in ('acl', 'vrf'))):

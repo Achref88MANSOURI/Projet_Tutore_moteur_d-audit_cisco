@@ -152,6 +152,14 @@ def _validate_xe17_report(report, controls, scope_id):
             or profile.get('source_default_origin') != 'not_distinguished'
             or (profile['source_origin'] == 'declared_only' and scope.input_completeness == 'complete')):
         raise ValueError('Inconsistent run-all source qualification')
+    for finding in report.findings:
+        result = finding.technical_result
+        if result is None:
+            continue
+        if (finding.execution_status != 'MANUAL' or result.evidence != finding.evidence
+                or not set(result.operational_sources) <= set(finding.operational_sources)
+                or (result.source == 'configuration') != (not result.operational_sources)):
+            raise ValueError('Inconsistent XE17 manual technical result')
 
 
 def _validate_xe17_response(response):

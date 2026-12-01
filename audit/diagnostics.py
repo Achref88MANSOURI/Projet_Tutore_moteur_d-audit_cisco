@@ -3,6 +3,7 @@
 Diagnostics are deliberately separate from :class:`AuditReport`: they do not
 change CIS findings, counts, applicability, or catalogue coverage.
 """
+from collections import Counter
 from typing import Literal
 
 from pydantic import Field, StrictBool, StrictInt, StrictStr
@@ -166,6 +167,38 @@ def evaluate_configuration_diagnostics(
     diagnostics = [ntp_key_consistency(raw, context)]
     if context is None or context.platform_family != 'iosxe':
         return tuple(diagnostics)
+    if context.parser_coverage_trusted and context.configuration_evidence:
+        from .catalog.xe17_loader import check_version
+        from .resolvers.vpn import resolve_vpn
+        from .rules.xe17 import Facts
+
+        configuration, _ = context.configuration_evidence
+        versions = [item for item in configuration.facts.coverage if item.family == 'xe17_version']
+        if check_version(context.software_version) and len(versions) == 1 and versions[0].covered and versions[0].relevant == 1:
+            facts = Facts(raw, True, context.qualifies() and configuration.configuration_source == 'running_config_all',
+                          dict.fromkeys(context.incomplete_families, False))
+            relations = resolve_vpn(facts)
+            for kind, title in (
+                ('tunnel_ipsec_profile', 'Tunnel to IPsec profile'),
+                ('ipsec_transform_set', 'IPsec profile to transform set'),
+                ('ipsec_ikev2_profile', 'IPsec profile to IKEv2 profile'),
+                ('ikev2_keyring', 'IKEv2 profile to keyring'),
+                ('ikev2_keyring_peers', 'IKEv2 keyring peer declarations'),
+                ('ikev2_proposal', 'IKEv2 policy to proposal'),
+                ('ikev2_policy_selection', 'IKEv2 policy selection'),
+            ):
+                counts = Counter(relation.status for relation in relations if relation.kind == kind)
+                if not counts:
+                    continue
+                inconsistent = bool(counts['UNRESOLVED_REFERENCE'] or counts['CONTRADICTORY_REFERENCE'])
+                status = ('INCONSISTENT' if inconsistent else 'CONSISTENT' if set(counts) == {'RESOLVED'}
+                          else 'NEEDS_REVIEW')
+                detail = ', '.join(f'{count} {state.lower().replace("_", " ")}'
+                                   for state, count in sorted(counts.items()) if count)
+                diagnostics.append(ConfigurationDiagnostic(
+                    diagnostic_id='XE17-VPN-' + kind.upper().replace('_', '-'), title=title,
+                    status=status, severity='warning' if inconsistent else 'information',
+                    summary=detail + '. Negotiated state and peer settings require separate evidence.'))
     system = raw['system']
     bindings = ((system.get('management') or {}).get('http') or {}).get('access_classes') or ()
     known = {(row.get('family'), row.get('name')) for row in (raw.get('security') or {}).get('acls') or ()}

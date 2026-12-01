@@ -23,6 +23,29 @@ def community_category(value):
     return 'FORBIDDEN_152' if value == 'private' else 'FORBIDDEN_153' if value == 'public' else 'OTHER'
 
 
+def redact_ikev2(value, root):
+    ike_context = bool(re.match(r'crypto\s+ikev2\s+', root, re.I))
+    key = re.fullmatch(r'(?:(no|default)\s+)?pre-shared-key(?:\s+(.*))?', value, re.I) if ike_context else None
+    if key:
+        action, payload = key.groups()
+        words = (payload or '').split()
+        direction = words.pop(0).lower() if words and words[0].lower() in ('local', 'remote') else 'symmetric'
+        if action:
+            return f'{action.lower()} pre-shared-key {direction}' if not words else MARKER
+        fmt = words.pop(0).lower() if len(words) > 1 and words[0].lower() in ('0', '6', 'hex') else None
+        if fmt is None and len(words) > 1 and words[0].isdigit():
+            return MARKER
+        return ' '.join(filter(None, ('pre-shared-key', direction, fmt, MARKER))) if words else MARKER
+    inline = re.fullmatch(r'((?:(?:no|default)\s+)?authentication\s+(?:local|remote)\s+pre-share\s+key)\s+([06])\s+(.+)', value, re.I)
+    if inline:
+        return f'{inline[1]} {inline[2]} {MARKER}'
+    if re.match(r'^(?:(?:no|default)\s+)?authentication\s+(?:local|remote)\s+', value, re.I) and re.search(r'\s(?:key|password)\b', value, re.I):
+        return MARKER
+    if re.match(r'^(?:(?:no|default)\s+)?(?:keyring\b.*\spassword\b|ppk\b)', value, re.I):
+        return MARKER
+    return None
+
+
 def redact_admin_secrets(text, *, identities=None, community_categories=None, iosxe=False):
     result = []
     root = ''
@@ -31,7 +54,7 @@ def redact_admin_secrets(text, *, identities=None, community_categories=None, io
         value = raw.strip()
         if value and not value.startswith('!') and not raw[0].isspace():
             root = value
-        ike_key = redact_key(value, MARKER)
+        ike_key = (redact_ikev2(value, root) if iosxe else None) or redact_key(value, MARKER)
         if ike_key is not None or re.match(r'^(?:(?:no|default)\s+)?pre-shared-key\b', value, re.I):
             indent = raw[:len(raw)-len(raw.lstrip())]
             ending = '\r\n' if raw.endswith('\r\n') else '\n' if raw.endswith('\n') else ''

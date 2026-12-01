@@ -2338,5 +2338,158 @@
   },
   "xe17_dhcp_relay_global_no": {
     "scope": "root:interface"
+  },
+  "xe17_aaa_group_ipv4_set": {
+    "scope": "root:aaa group server"
+  },
+  "xe17_aaa_group_ipv4_remove": {
+    "scope": "root:aaa group server"
+  },
+  "xe17_aaa_group_ipv6_set": {
+    "scope": "root:aaa group server"
+  },
+  "xe17_aaa_group_ipv6_remove": {
+    "scope": "root:aaa group server"
+  },
+  "xe17_aaa_global_radius_set": {
+    "scope": "global"
+  },
+  "xe17_aaa_group_radius_vrf_set": {
+    "scope": "root:aaa group server radius"
+  },
+  "xe17_aaa_global_tacacs_set": {
+    "scope": "global"
+  },
+  "xe17_ikev2_policy": {
+    "scope": "global"
+  },
+  "xe17_ikev2_policy_remove": {
+    "scope": "global"
+  },
+  "xe17_ikev2_profile": {
+    "scope": "global"
+  },
+  "xe17_ikev2_profile_remove": {
+    "scope": "global"
+  },
+  "xe17_ikev2_keyring": {
+    "scope": "global"
+  },
+  "xe17_ikev2_keyring_remove": {
+    "scope": "global"
+  },
+  "xe17_ikev2_peer": {
+    "scope": "root:crypto ikev2 keyring"
+  },
+  "xe17_ikev2_peer_remove": {
+    "scope": "root:crypto ikev2 keyring"
+  },
+  "xe17_ikev2_peer_address": {
+    "scope": "root:crypto ikev2 keyring"
+  },
+  "xe17_ikev2_peer_hostname": {
+    "scope": "root:crypto ikev2 keyring"
+  },
+  "xe17_ikev2_peer_identity": {
+    "scope": "root:crypto ikev2 keyring"
+  },
+  "xe17_ikev2_peer_description": {
+    "scope": "root:crypto ikev2 keyring"
+  },
+  "xe17_ikev2_peer_key": {
+    "scope": "root:crypto ikev2 keyring"
+  },
+  "xe17_ikev2_peer_key_formatted": {
+    "scope": "root:crypto ikev2 keyring"
+  },
+  "xe17_ikev2_peer_key_no": {
+    "scope": "root:crypto ikev2 keyring"
+  },
+  "xe17_ikev2_peer_key_default": {
+    "scope": "root:crypto ikev2 keyring"
+  },
+  "xe17_ikev2_policy_proposal": {
+    "scope": "root:crypto ikev2 policy"
+  },
+  "xe17_ikev2_policy_proposal_remove": {
+    "scope": "root:crypto ikev2 policy"
+  },
+  "xe17_ikev2_policy_address": {
+    "scope": "root:crypto ikev2 policy"
+  },
+  "xe17_ikev2_policy_address_remove": {
+    "scope": "root:crypto ikev2 policy"
+  },
+  "xe17_ikev2_match_fvrf": {
+    "scope": "root:crypto ikev2"
+  },
+  "xe17_ikev2_match_fvrf_remove": {
+    "scope": "root:crypto ikev2"
+  },
+  "xe17_ikev2_profile_ivrf": {
+    "scope": "root:crypto ikev2 profile"
+  },
+  "xe17_ikev2_profile_ivrf_remove": {
+    "scope": "root:crypto ikev2 profile"
+  },
+  "xe17_ikev2_profile_identity_local": {
+    "scope": "root:crypto ikev2 profile"
+  },
+  "xe17_ikev2_profile_identity_remote": {
+    "scope": "root:crypto ikev2 profile"
+  },
+  "xe17_ikev2_profile_identity_remote_remove": {
+    "scope": "root:crypto ikev2 profile"
+  },
+  "xe17_ikev2_profile_auth": {
+    "scope": "root:crypto ikev2 profile"
+  },
+  "xe17_ikev2_profile_auth_inline": {
+    "scope": "root:crypto ikev2 profile"
+  },
+  "xe17_ikev2_profile_auth_remove": {
+    "scope": "root:crypto ikev2 profile"
+  },
+  "xe17_ikev2_profile_keyring": {
+    "scope": "root:crypto ikev2 profile"
+  },
+  "xe17_ikev2_profile_keyring_kind": {
+    "scope": "root:crypto ikev2 profile"
+  },
+  "xe17_ikev2_profile_keyring_remove": {
+    "scope": "root:crypto ikev2 profile"
+  },
+  "xe17_ikev2_profile_keyring_remove_kind": {
+    "scope": "root:crypto ikev2 profile"
+  },
+  "xe17_ikev2_prf": {
+    "scope": "root:crypto ikev2 proposal"
+  },
+  "xe17_ikev2_prf_remove": {
+    "scope": "root:crypto ikev2 proposal"
+  },
+  "xe17_ikev2_peer_hostname_reset": {
+    "scope": "root:crypto ikev2 keyring"
+  },
+  "xe17_ikev2_peer_hostname_remove": {
+    "scope": "root:crypto ikev2 keyring"
+  },
+  "xe17_ikev2_peer_identity_reset": {
+    "scope": "root:crypto ikev2 keyring"
+  },
+  "xe17_ikev2_peer_identity_remove": {
+    "scope": "root:crypto ikev2 keyring"
+  },
+  "xe17_ikev2_peer_address_reset": {
+    "scope": "root:crypto ikev2 keyring"
+  },
+  "xe17_ikev2_peer_address_remove": {
+    "scope": "root:crypto ikev2 keyring"
+  },
+  "xe17_ikev2_profile_identity_local_reset": {
+    "scope": "root:crypto ikev2 profile"
+  },
+  "xe17_ikev2_profile_identity_local_remove": {
+    "scope": "root:crypto ikev2 profile"
   }
 }

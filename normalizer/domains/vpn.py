@@ -47,6 +47,8 @@ def handle(state, record):
     elif rule == 'if_tunnel_mode_off':
         obj.mode = None
         state.unbind(path + '/mode')
+        if state.os_family == 'iosxe':
+            state.consumed[record['source_line']].update(record['values'])
     elif rule in ('if_tunnel_protection', 'if_tunnel_protection_shared'):
         state.assign(obj, 'ipsec_profile_reference', record['values']['profile'], path, record['source_line'])
 
@@ -55,6 +57,8 @@ def handle(state, record):
             return
         obj.ipsec_profile_reference = None
         state.unbind(path + '/ipsec_profile_reference')
+        if state.os_family == 'iosxe':
+            state.consumed[record['source_line']].update(record['values'])
     else:
         return
     technology = 'unknown'
@@ -124,7 +128,11 @@ def crypto(state, record):
 
     root_rule = root.get('rule', '')
     if root_rule.endswith('_remove') and root_rule.removesuffix('_remove') in rules:
-        if record['context_lines'] or state.c.vpn.crypto is None:
+        if record['context_lines']:
+            return
+        if state.os_family == 'iosxe':
+            state.consumed[line].update(values)
+        if state.c.vpn.crypto is None:
             return
         field, kind = rules[root_rule.removesuffix('_remove')]
         path = 'vpn/crypto/' + field
@@ -187,10 +195,20 @@ def crypto(state, record):
             replace_crypto_field(state, item, 'proposal_references', values['names'].split(), path, line)
         elif rule in ('crypto_profile_ike','crypto_profile_isakmp'):
             state.assign(item, 'ike_profile_reference', values['name'], path, line)
+            if state.os_family == 'iosxe':
+                state.assign(item, 'ike_profile_version', 2 if rule == 'crypto_profile_ike' else 1, path, line)
         elif rule in ('crypto_profile_transforms_remove','crypto_profile_ike_remove','crypto_profile_isakmp_remove'):
             key = 'proposal_references' if rule == 'crypto_profile_transforms_remove' else 'ike_profile_reference'
+            if key == 'ike_profile_reference' and state.os_family == 'iosxe':
+                if item.ike_profile_version != (2 if rule == 'crypto_profile_ike_remove' else 1):
+                    state.consumed[line].update(values)
+                    return
+                item.ike_profile_version = None
+                state.unbind(path + '/ike_profile_version')
             setattr(item, key, None)
             state.unbind(path + '/' + key)
+            if state.os_family == 'iosxe':
+                state.consumed[line].update(values)
 
 
 def isakmp_policy(state, record, root):

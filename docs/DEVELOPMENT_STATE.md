@@ -1,12 +1,12 @@
 # DEVELOPMENT_STATE — Cisco Audit Engine
 
-> Checkpoint vivant, mis à jour le 2026-12-01 après la consolidation de l’audit XE 17.
+> Checkpoint vivant, mis à jour le 2026-12-01 après les corrections du lot 02 XE 17.
 
 ## 1. Objectif et sources de vérité
 - Workspace : `C:\Users\achre\tutoré\network-config-normalizer-ttp`.
 - Audit déterministe des configurations selon CIS IOS 15 v4.1.1 et CIS IOS XE 17.x v2.2.2, niveaux 1 et 2. Les deux parcours acceptent des sorties show importées manuellement.
 - Règles permanentes : `AGENTS.md`. Spécification : `MISSION_CODEX_AUDIT_SHOW.md` (racine). Lire uniquement la section utile.
-- HEAD vérifié `7fadc5e39b0cfa7230132fb1ad741141b2f15b00`. Le workspace était propre avant la consolidation.
+- HEAD de départ vérifié `a230ca7231b71823c74fe6a85d8b866520e1e13e`. Le workspace était propre au démarrage du lot 02.
 
 ## 2. Carte technique (présence vérifiée ; relire les contrats si touchés)
 - Configuration brute → TTP → `RouterContractV1` + `ConfigurationEvidence`.
@@ -111,10 +111,16 @@
 
 - Qualification des absences, SSH à 60 secondes, console, NTP, Loopback, Syslog, constats manuels, HTTP ACL et DHCP. Deux attentes historiques SSH restent obsolètes. Sources et vérifications dans [le rapport des corrections](IOS_XE17_ROOT_CAUSE_REMEDIATION.md).
 
-## 16. Dernière tâche — Consolidation XE 17
+## 16. Consolidation XE 17
 
 - Association ACL VTY et sources Syslog/NTP vérifiées par portée. WebAuth distingue absence qualifiée et aperçu. Inventaires SNMP et AUX/VTY exigent une qualification adaptée. Les conflits qualifiés bloquent les promotions, et l’empreinte `analysis_revision` est disponible dans le profil et les exports XE.
 - Compilation de 17 modules, modèles et schéma, 84 contrôles, 9 déclarations TTP ajoutées, syntaxe JS et `git diff --check` vérifiés. Huit requêtes HTTP 200, dont deux analyses sur une entrée existante. Lot 02 réservé à l’équipe.
 - Reprise sur captures réelles pour les associations WebAuth, les identités de lignes et les variantes VRF. Causes, sources, fichiers et procédure dans [le rapport de consolidation](IOS_XE17_CONSOLIDATION_REMEDIATION.md).
+
+## 17. Lot 02 XE 17
+
+- A–C · Applicabilité OSPFv2 pour les clés d’interface, portées AAA/VRF et objets IKEv2 masqués, avec diagnostics des relations VPN. Règles, templates, normalisation et schéma mis à jour.
+- D–F · ACL VTY IPv4 et constat IPv6, qualification agent SNMP en amont des besoins, résultats techniques Manual et matrice des 33 contrôles. Périmètre officiel 84/51/33. [Rapport, fichiers et procédure](IOS_XE17_LOT02_REMEDIATION.md)
+- Vérifications techniques ciblées, 12 anciens JSON du lot valides et six endpoints locaux en HTTP 200. Reprise par l’équipe pour vérifier les prédicats et les variantes sur captures réelles. Aucun rejeu de campagne.
 
 Règle de maintenance : conserver ce fichier court (objectif 80–120 lignes maximum), remplacer les informations obsolètes plutôt qu'ajouter des journaux. Écrire un checkpoint après chaque sous-tâche fonctionnelle, avant une campagne longue et avant de terminer. Réconcilier avec Git et le code ciblé au démarrage. Archiver les rapports détaillés ailleurs et les référencer plutôt que les recopier. Ne pas consigner les secrets ni les sorties CLI brutes. Ne pas démarrer la phase suivante sans demande.

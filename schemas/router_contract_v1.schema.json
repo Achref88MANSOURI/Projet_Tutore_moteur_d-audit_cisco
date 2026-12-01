@@ -134,6 +134,21 @@
           "default": null,
           "title": "Tacacs Source Interface"
         },
+        "scoped_source_interfaces": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/AAAScopedSource"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scoped Source Interfaces"
+        },
         "tacacs_global_key_configured": {
           "anyOf": [
             {
@@ -431,6 +446,36 @@
       "title": "AAAMethodList",
       "type": "object"
     },
+    "AAAScopedSource": {
+      "additionalProperties": false,
+      "properties": {
+        "protocol": {
+          "enum": [
+            "radius",
+            "tacacs"
+          ],
+          "title": "Protocol",
+          "type": "string"
+        },
+        "vrf": {
+          "minLength": 1,
+          "title": "Vrf",
+          "type": "string"
+        },
+        "interface": {
+          "minLength": 1,
+          "title": "Interface",
+          "type": "string"
+        }
+      },
+      "required": [
+        "protocol",
+        "vrf",
+        "interface"
+      ],
+      "title": "AAAScopedSource",
+      "type": "object"
+    },
     "AAAServerGroup": {
       "additionalProperties": false,
       "properties": {
@@ -474,6 +519,32 @@
           ],
           "default": null,
           "title": "Source Interface"
+        },
+        "vrf": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vrf"
+        },
+        "ipv6_vrf": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ipv6 Vrf"
         }
       },
       "required": [
@@ -3598,6 +3669,51 @@
     "Crypto": {
       "additionalProperties": false,
       "properties": {
+        "ikev2_policies": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/IKEv2Policy"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ikev2 Policies"
+        },
+        "ikev2_profiles": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/IKEv2Profile"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ikev2 Profiles"
+        },
+        "ikev2_keyrings": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/IKEv2Keyring"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ikev2 Keyrings"
+        },
         "global_lifetime_seconds": {
           "anyOf": [
             {
@@ -3775,6 +3891,28 @@
           ],
           "default": null,
           "title": "Dh Groups"
+        },
+        "prf_algorithms": {
+          "anyOf": [
+            {
+              "items": {
+                "enum": [
+                  "md5",
+                  "sha1",
+                  "sha256",
+                  "sha384",
+                  "sha512"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prf Algorithms"
         }
       },
       "required": [
@@ -7006,6 +7144,435 @@
       "title": "IKEv1PreSharedKey",
       "type": "object"
     },
+    "IKEv2Authentication": {
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "enum": [
+            "pre-share",
+            "rsa-sig",
+            "ecdsa-sig",
+            "eap"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "credential_configured": {
+          "anyOf": [
+            {
+              "const": true,
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Credential Configured"
+        },
+        "credential_format": {
+          "anyOf": [
+            {
+              "enum": [
+                "0",
+                "6"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Credential Format"
+        }
+      },
+      "required": [
+        "method"
+      ],
+      "title": "IKEv2Authentication",
+      "type": "object"
+    },
+    "IKEv2Credential": {
+      "additionalProperties": false,
+      "properties": {
+        "direction": {
+          "enum": [
+            "symmetric",
+            "local",
+            "remote"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "configured": {
+          "const": true,
+          "default": true,
+          "title": "Configured",
+          "type": "boolean"
+        },
+        "format": {
+          "anyOf": [
+            {
+              "enum": [
+                "0",
+                "6",
+                "hex"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Format"
+        }
+      },
+      "required": [
+        "direction"
+      ],
+      "title": "IKEv2Credential",
+      "type": "object"
+    },
+    "IKEv2Keyring": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "peers": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/IKEv2Peer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Peers"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "IKEv2Keyring",
+      "type": "object"
+    },
+    "IKEv2Peer": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "address": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IKEv2Selector"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "hostname": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hostname"
+        },
+        "identity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IKEv2Selector"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "credentials": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/IKEv2Credential"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Credentials"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "IKEv2Peer",
+      "type": "object"
+    },
+    "IKEv2Policy": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "proposal_references": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Proposal References"
+        },
+        "match_fvrf": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Match Fvrf"
+        },
+        "match_local_addresses": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Match Local Addresses"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "IKEv2Policy",
+      "type": "object"
+    },
+    "IKEv2Profile": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "match_fvrf": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Match Fvrf"
+        },
+        "ivrf": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ivrf"
+        },
+        "local_identity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IKEv2Selector"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "remote_identities": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/IKEv2Selector"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Remote Identities"
+        },
+        "local_authentication": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IKEv2Authentication"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "remote_authentication": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/IKEv2Authentication"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Remote Authentication"
+        },
+        "keyring_reference": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Keyring Reference"
+        },
+        "keyring_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "local",
+                "aaa"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Keyring Kind"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "IKEv2Profile",
+      "type": "object"
+    },
+    "IKEv2Selector": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "address",
+            "fqdn",
+            "email",
+            "key-id",
+            "dn",
+            "any"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "operand": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Operand"
+        },
+        "mask": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mask"
+        },
+        "domain": {
+          "anyOf": [
+            {
+              "const": true,
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "IKEv2Selector",
+      "type": "object"
+    },
     "IPServices": {
       "additionalProperties": false,
       "properties": {
@@ -7284,6 +7851,22 @@
           ],
           "default": null,
           "title": "Ike Profile Reference"
+        },
+        "ike_profile_version": {
+          "anyOf": [
+            {
+              "enum": [
+                1,
+                2
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ike Profile Version"
         },
         "pfs_enabled": {
           "anyOf": [

@@ -1,0 +1,175 @@
+<group name="xe17_ikev2_policy*" method="table">
+{{ source_line | DIGIT | to_int }} crypto ikev2 policy {{ name }}
+</group>
+
+<group name="xe17_ikev2_policy_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no crypto ikev2 policy {{ name }}
+</group>
+
+<group name="xe17_ikev2_profile*" method="table">
+{{ source_line | DIGIT | to_int }} crypto ikev2 profile {{ name }}
+</group>
+
+<group name="xe17_ikev2_profile_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no crypto ikev2 profile {{ name }}
+</group>
+
+<group name="xe17_ikev2_keyring*" method="table">
+{{ source_line | DIGIT | to_int }} crypto ikev2 keyring {{ name }}
+</group>
+
+<group name="xe17_ikev2_keyring_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no crypto ikev2 keyring {{ name }}
+</group>
+
+<group name="xe17_ikev2_peer*" method="table">
+{{ source_line | DIGIT | to_int }} peer {{ name }}
+</group>
+
+<group name="xe17_ikev2_peer_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no peer {{ name }}
+</group>
+
+<group name="xe17_ikev2_peer_address*" method="table">
+{{ source_line | DIGIT | to_int }} address {{ operands | ORPHRASE }}
+</group>
+
+<group name="xe17_ikev2_peer_hostname*" method="table">
+{{ source_line | DIGIT | to_int }} hostname {{ name }}
+</group>
+
+<group name="xe17_ikev2_peer_identity*" method="table">
+{{ source_line | DIGIT | to_int }} identity {{ operands | ORPHRASE }}
+</group>
+
+<group name="xe17_ikev2_peer_description*" method="table">
+{{ source_line | DIGIT | to_int }} description {{ operands | ORPHRASE }}
+</group>
+
+<group name="xe17_ikev2_peer_key*" method="table">
+{{ source_line | DIGIT | to_int }} pre-shared-key {{ direction }} __ADMIN_SECRET_PRESENT__
+</group>
+
+<group name="xe17_ikev2_peer_key_formatted*" method="table">
+{{ source_line | DIGIT | to_int }} pre-shared-key {{ direction }} {{ credential_format }} __ADMIN_SECRET_PRESENT__
+</group>
+
+<group name="xe17_ikev2_peer_key_no*" method="table">
+{{ source_line | DIGIT | to_int }} no pre-shared-key {{ direction }}
+</group>
+
+<group name="xe17_ikev2_peer_key_default*" method="table">
+{{ source_line | DIGIT | to_int }} default pre-shared-key {{ direction }}
+</group>
+
+<group name="xe17_ikev2_policy_proposal*" method="table">
+{{ source_line | DIGIT | to_int }} proposal {{ name }}
+</group>
+
+<group name="xe17_ikev2_policy_proposal_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no proposal {{ name }}
+</group>
+
+<group name="xe17_ikev2_policy_address*" method="table">
+{{ source_line | DIGIT | to_int }} match address local {{ operands }}
+</group>
+
+<group name="xe17_ikev2_policy_address_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no match address local {{ operands }}
+</group>
+
+<group name="xe17_ikev2_match_fvrf*" method="table">
+{{ source_line | DIGIT | to_int }} match fvrf {{ name }}
+</group>
+
+<group name="xe17_ikev2_match_fvrf_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no match fvrf {{ name }}
+</group>
+
+<group name="xe17_ikev2_profile_ivrf*" method="table">
+{{ source_line | DIGIT | to_int }} ivrf {{ name }}
+</group>
+
+<group name="xe17_ikev2_profile_ivrf_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no ivrf {{ name }}
+</group>
+
+<group name="xe17_ikev2_profile_identity_local*" method="table">
+{{ source_line | DIGIT | to_int }} identity local {{ operands | ORPHRASE }}
+</group>
+
+<group name="xe17_ikev2_profile_identity_remote*" method="table">
+{{ source_line | DIGIT | to_int }} match identity remote {{ operands | ORPHRASE }}
+</group>
+
+<group name="xe17_ikev2_profile_identity_remote_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no match identity remote {{ operands | ORPHRASE }}
+</group>
+
+<group name="xe17_ikev2_profile_auth*" method="table">
+{{ source_line | DIGIT | to_int }} authentication {{ direction }} {{ auth_method }}
+</group>
+
+<group name="xe17_ikev2_profile_auth_inline*" method="table" functions="set('pre-share', auth_method)">
+{{ source_line | DIGIT | to_int }} authentication {{ direction }} pre-share key {{ credential_format }} __ADMIN_SECRET_PRESENT__
+</group>
+
+<group name="xe17_ikev2_profile_auth_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no authentication {{ direction }} {{ auth_method }}
+</group>
+
+<group name="xe17_ikev2_profile_keyring*" method="table" functions="set(local, keyring_kind)">
+{{ source_line | DIGIT | to_int }} keyring {{ name }}
+</group>
+
+<group name="xe17_ikev2_profile_keyring_kind*" method="table">
+{{ source_line | DIGIT | to_int }} keyring {{ keyring_kind }} {{ name }}
+</group>
+
+<group name="xe17_ikev2_profile_keyring_remove*" method="table" functions="set(local, keyring_kind)">
+{{ source_line | DIGIT | to_int }} no keyring {{ name }}
+</group>
+
+<group name="xe17_ikev2_profile_keyring_remove_kind*" method="table">
+{{ source_line | DIGIT | to_int }} no keyring {{ keyring_kind }} {{ name }}
+</group>
+
+<group name="xe17_ikev2_prf*" method="table">
+{{ source_line | DIGIT | to_int }} prf {{ operands | ORPHRASE }}
+</group>
+
+<group name="xe17_ikev2_prf_remove*" method="table" functions="set(True, removed)">
+{{ source_line | DIGIT | to_int }} no prf
+</group>
+
+<group name="xe17_ikev2_peer_hostname_reset*" method="table" functions="set(True, removed)">
+{{ source_line | DIGIT | to_int }} no hostname
+</group>
+
+<group name="xe17_ikev2_peer_hostname_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no hostname {{ operands | ORPHRASE }}
+</group>
+
+<group name="xe17_ikev2_peer_identity_reset*" method="table" functions="set(True, removed)">
+{{ source_line | DIGIT | to_int }} no identity
+</group>
+
+<group name="xe17_ikev2_peer_identity_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no identity {{ operands | ORPHRASE }}
+</group>
+
+<group name="xe17_ikev2_peer_address_reset*" method="table" functions="set(True, removed)">
+{{ source_line | DIGIT | to_int }} no address
+</group>
+
+<group name="xe17_ikev2_peer_address_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no address {{ operands | ORPHRASE }}
+</group>
+
+<group name="xe17_ikev2_profile_identity_local_reset*" method="table" functions="set(True, removed)">
+{{ source_line | DIGIT | to_int }} no identity local
+</group>
+
+<group name="xe17_ikev2_profile_identity_local_remove*" method="table">
+{{ source_line | DIGIT | to_int }} no identity local {{ operands | ORPHRASE }}
+</group>

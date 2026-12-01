@@ -884,6 +884,7 @@ class AAA(Contract):
     accounting_method_lists: list[AAAMethodList] | None = None
     radius_source_interface: Name | None = None
     tacacs_source_interface: Name | None = None
+    scoped_source_interfaces: list[AAAScopedSource] | None = Field(default=None, exclude_if=_absent)
     tacacs_global_key_configured: StrictBool | None = Field(default=None, exclude_if=lambda v: v is None)
     tacacs_global_key_format: Literal['0', '6', '7'] | None = Field(default=None, exclude_if=lambda v: v is None)
     tacacs_global_key_setting: Literal['configured', 'removed'] | None = Field(default=None, exclude_if=lambda v: v is None)
@@ -1278,6 +1279,14 @@ class AAAServerGroup(Contract):
     protocol: Literal['radius', 'tacacs']
     servers: list[AAAServerReference] | None = None
     source_interface: Name | None = None
+    vrf: Name | None = Field(default=None, exclude_if=_absent)
+    ipv6_vrf: Name | None = Field(default=None, exclude_if=_absent)
+
+
+class AAAScopedSource(Contract):
+    protocol: Literal['radius', 'tacacs']
+    vrf: Name
+    interface: Name
 
 
 class SNMP(Contract):
@@ -1620,6 +1629,7 @@ class CryptoProposal(Contract):
     encryption_algorithms: list[Name] | None = None
     integrity_algorithms: list[Name] | None = None
     dh_groups: list[Annotated[StrictInt, Field(ge=1)]] | None = None
+    prf_algorithms: list[Literal['md5', 'sha1', 'sha256', 'sha384', 'sha512']] | None = Field(default=None, exclude_if=_absent)
 
 
 class IKEv1Policy(Contract):
@@ -1638,6 +1648,7 @@ class IPsecProfile(Contract):
     name: Name
     proposal_references: list[Name] | None = None
     ike_profile_reference: Name | None = None
+    ike_profile_version: Literal[1, 2] | None = Field(default=None, exclude_if=_absent)
     pfs_enabled: StrictBool | None = Field(default=None, exclude_if=lambda v: v is None,
         description='Whether this profile is explicitly configured to request PFS.')
     pfs_dh_group: Annotated[StrictInt, Field(ge=1)] | None = Field(default=None, exclude_if=lambda v: v is None,
@@ -1653,7 +1664,61 @@ class IKEv1PreSharedKey(Contract):
     no_xauth: Literal[True] | None = Field(default=None, exclude_if=lambda v: v is None)
 
 
+class IKEv2Selector(Contract):
+    kind: Literal['address', 'fqdn', 'email', 'key-id', 'dn', 'any']
+    operand: Name | None = Field(default=None, exclude_if=_absent)
+    mask: Name | None = Field(default=None, exclude_if=_absent)
+    domain: Literal[True] | None = Field(default=None, exclude_if=_absent)
+
+
+class IKEv2Policy(Contract):
+    name: Name
+    proposal_references: list[Name] | None = Field(default=None, exclude_if=_absent)
+    match_fvrf: Name | None = Field(default=None, exclude_if=_absent)
+    match_local_addresses: list[Name] | None = Field(default=None, exclude_if=_absent)
+
+
+class IKEv2Authentication(Contract):
+    method: Literal['pre-share', 'rsa-sig', 'ecdsa-sig', 'eap']
+    credential_configured: Literal[True] | None = Field(default=None, exclude_if=_absent)
+    credential_format: Literal['0', '6'] | None = Field(default=None, exclude_if=_absent)
+
+
+class IKEv2Profile(Contract):
+    name: Name
+    match_fvrf: Name | None = Field(default=None, exclude_if=_absent)
+    ivrf: Name | None = Field(default=None, exclude_if=_absent)
+    local_identity: IKEv2Selector | None = Field(default=None, exclude_if=_absent)
+    remote_identities: list[IKEv2Selector] | None = Field(default=None, exclude_if=_absent)
+    local_authentication: IKEv2Authentication | None = Field(default=None, exclude_if=_absent)
+    remote_authentication: list[IKEv2Authentication] | None = Field(default=None, exclude_if=_absent)
+    keyring_reference: Name | None = Field(default=None, exclude_if=_absent)
+    keyring_kind: Literal['local', 'aaa'] | None = Field(default=None, exclude_if=_absent)
+
+
+class IKEv2Credential(Contract):
+    direction: Literal['symmetric', 'local', 'remote']
+    configured: Literal[True] = True
+    format: Literal['0', '6', 'hex'] | None = Field(default=None, exclude_if=_absent)
+
+
+class IKEv2Peer(Contract):
+    name: Name
+    address: IKEv2Selector | None = Field(default=None, exclude_if=_absent)
+    hostname: Name | None = Field(default=None, exclude_if=_absent)
+    identity: IKEv2Selector | None = Field(default=None, exclude_if=_absent)
+    credentials: list[IKEv2Credential] | None = Field(default=None, exclude_if=_absent)
+
+
+class IKEv2Keyring(Contract):
+    name: Name
+    peers: list[IKEv2Peer] | None = Field(default=None, exclude_if=_absent)
+
+
 class Crypto(Contract):
+    ikev2_policies: list[IKEv2Policy] | None = Field(default=None, exclude_if=_absent)
+    ikev2_profiles: list[IKEv2Profile] | None = Field(default=None, exclude_if=_absent)
+    ikev2_keyrings: list[IKEv2Keyring] | None = Field(default=None, exclude_if=_absent)
     global_lifetime_seconds: Annotated[StrictInt, Field(ge=1)] | None = Field(default=None, exclude_if=lambda v: v is None)
     global_lifetime_kilobytes: Annotated[StrictInt, Field(ge=1)] | None = Field(default=None, exclude_if=lambda v: v is None)
     ikev1_policies: list[IKEv1Policy] | None = Field(default=None, exclude_if=lambda v: v is None)

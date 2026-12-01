@@ -400,6 +400,78 @@ def applicability(raw, graph, control_id):
     return 'APPLICABILITY_UNKNOWN' if relations or any(scope.relations for scope in scopes) else 'NOT_APPLICABLE'
 
 
+def _ospf_interface_key(raw, graph, decisions, relation):
+    keys = [k for k in relation.authentication.keys if (at(raw, k.pointer) or {}).get('kind') == 'message_digest'
+            and (at(raw, k.pointer) or {}).get('algorithm') == 'md5']
+    good = [k for k in keys if k.identifier is not None and k.secret_configured is True]
+    if good:
+        decisions.add(S.PASS, [p for k in good for p in (k.pointer+'/key_id', k.pointer+'/secret_configured')],
+                      'OSPF participating interface declares an MD5 key and secret')
+    elif keys and all(k.secret_configured is False for k in keys):
+        decisions.add(S.FAIL, [k.pointer+'/secret_configured' for k in keys], 'All interface MD5 keys explicitly removed')
+    elif keys:
+        decisions.add(S.NEEDS_REVIEW, [k.pointer for k in keys],
+                      'An interface MD5 key is recorded but its identifier or secret presence is unresolved')
+    else:
+        absent = _absence_qualified(graph, 'ospf', '3.3.2.2')
+        decisions.add(S.FAIL if absent else S.NEEDS_REVIEW, relation.pointers,
+                      'MD5 interface key proven absent in complete qualified OSPF scope' if absent else
+                      'No configured MD5 key demonstrated on participating interface')
+
+
+def xe17_ospf_interface_keys(raw, *, complete):
+    """CIS 3.3.2.2 for OSPFv2 interfaces that can exchange OSPF packets."""
+    from audit.resolvers.routing_common import interface_identity
+    from audit.rules.xe17 import Decision
+
+    cid = '3.3.2.2'
+    graph = resolve_routing(raw, input_completeness='complete' if complete else 'unknown',
+                            platform_family='iosxe', control_id=cid)
+    absent = _not_applicable_reason(raw, graph, cid)
+    if absent and not any(orphan.protocol == 'ospf' for orphan in graph.orphans):
+        return Decision('NOT_APPLICABLE', absent, applicability='NOT_APPLICABLE')
+    decisions, excluded = Decisions(), []
+    applicable = False
+    known_interfaces = {interface_identity(row['name']) for row in raw.get('interfaces') or ()}
+    for scope, relation in _relations(raw, graph, decisions, 'ospf'):
+        process = at(raw, scope.pointer)
+        passive = relation.passive
+        selectors = [p['interface'] if isinstance(p, dict) else p for p in process.get('passive_interfaces') or ()]
+        selectors.extend(process.get('non_passive_interfaces') or ())
+        non_passive = {interface_identity(name) for name in process.get('non_passive_interfaces') or ()}
+        explicitly_passive = {interface_identity(p['interface'] if isinstance(p, dict) else p)
+                              for p in process.get('passive_interfaces') or ()}
+        identity = interface_identity(relation.subject)
+        unresolved_selector = (any(interface_identity(name) not in known_interfaces for name in selectors)
+                               or identity in non_passive & explicitly_passive)
+        paths = relation.pointers + passive.pointers
+        if unresolved_selector or (identity not in non_passive and passive.status != 'RESOLVED' and not complete):
+            decisions.add(S.NEEDS_REVIEW, paths, 'OSPF passive state is not qualified for this interface')
+        elif passive.value is True and identity not in non_passive:
+            excluded.extend(paths)
+        else:
+            # With complete membership and covered selectors, Cisco defaults
+            # to non-passive when no passive setting selects this interface.
+            applicable = True
+            _ospf_interface_key(raw, graph, decisions, relation)
+    for orphan in graph.orphans:
+        if orphan.protocol == 'ospf':
+            decisions.add(S.NEEDS_REVIEW, orphan.pointers, 'Unresolved OSPF reference')
+    for i, issue in enumerate(graph.integrity_issues):
+        if relevant_gap(issue, 'ospf', cid):
+            decisions.add(S.NEEDS_REVIEW, [f'/routing/integrity_issues/{i}'], 'Relevant OSPF coverage gap')
+    if complete and excluded and not decisions.observations:
+        return Decision('NOT_APPLICABLE', 'All resolved OSPFv2 members are passive and have no adjacency obligation.',
+                        tuple(tuple(p.strip('/').split('/')) for p in dict.fromkeys(excluded)), 'NOT_APPLICABLE')
+    status, paths, reason = decisions.finish()
+    if status == S.PASS and not complete:
+        status, reason = S.NEEDS_REVIEW, 'Complete OSPF membership is required for a universal conclusion.'
+    if excluded:
+        reason += ' Qualified passive members only advertise their networks and are outside the local adjacency-key scope.'
+    return Decision(status.value, reason, tuple(map(tuple, paths)),
+                    'APPLICABLE' if applicable else 'APPLICABILITY_UNKNOWN')
+
+
 def evaluate(raw, control, context=None):
     cid = control['id']
     graph = context.graph if isinstance(context, RoutingContext) else resolve_routing(raw)
@@ -426,20 +498,7 @@ def evaluate(raw, control, context=None):
             elif protocol == 'ospf':
                 # CIS 3.3.2.2 audits the interface key declaration. Area-wide
                 # activation belongs to 3.3.2.1; runtime use is a separate fact.
-                keys = [k for k in auth.keys if (at(raw, k.pointer) or {}).get('kind') == 'message_digest' and
-                        (at(raw, k.pointer) or {}).get('algorithm') == 'md5']
-                good = [k for k in keys if k.identifier is not None and k.secret_configured is True]
-                if good:
-                    d.add(S.PASS, [p for k in good for p in (k.pointer+'/key_id', k.pointer+'/secret_configured')], 'OSPF participating interface declares an MD5 key and secret')
-                elif keys and all(k.secret_configured is False for k in keys):
-                    d.add(S.FAIL, [k.pointer+'/secret_configured' for k in keys], 'All interface MD5 keys explicitly removed')
-                elif keys:
-                    d.add(S.NEEDS_REVIEW, [k.pointer for k in keys],
-                          'An interface MD5 key is recorded but its identifier or secret presence is unresolved')
-                else:
-                    d.add(S.FAIL if _absence_qualified(graph, 'ospf', cid) else S.NEEDS_REVIEW, relation.pointers,
-                          'MD5 interface key proven absent in complete qualified OSPF scope' if _absence_qualified(graph, 'ospf', cid) else
-                          'No configured MD5 key demonstrated on participating interface')
+                _ospf_interface_key(raw, graph, d, relation)
             else:
                 _property(d, auth.secret, {True}, 'BGP effective password presence', relation.pointers)
                 _property(d, auth.mode, {'tcp_md5'}, 'BGP effective TCP-MD5 method', relation.pointers)

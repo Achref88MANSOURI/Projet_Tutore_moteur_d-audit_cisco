@@ -196,11 +196,12 @@ def ntp_relationship(facts, *, association='server'):
                    'Remote synchronization and authentication are unverified.', *paths)
 
 
-def vty_bindings(facts, *, controls_policy=False, inventory=None):
+def vty_bindings(facts, *, controls_policy=False, inventory=None, family='ipv4'):
     paths = []
     spans = [(i, identity(row['name']), row) for i, row in enumerate(facts.value(LINES) or ())]
     named = [(i, span, row) for i, span, row in spans if span.kind == 'vty']
-    absolute = [(i, span, row) for i, span, row in spans if span.kind == 'absolute' and row.get('access_classes')]
+    absolute = [(i, span, row) for i, span, row in spans if span.kind == 'absolute'
+                and any(a['family'] == family for a in row.get('access_classes') or ())]
     if not facts.complete or not facts.no_gap('line_vty_acl', 'line_vty_acl_effective',
                                                             'line_absolute_acl_effective', 'acl_definitions'):
         return review('The configured VTY inventory or relevant ACL command coverage is incomplete.', code='EVIDENCE_INSUFFICIENT')
@@ -234,7 +235,6 @@ def vty_bindings(facts, *, controls_policy=False, inventory=None):
     for i, acl in enumerate(facts.value(('security', 'acls')) or ()):
         acls.setdefault((acl['family'], acl['name']), []).append(i)
     vrfs = {row['name'] for row in facts.value(('network_instances',)) or () if row['kind'] == 'L3VRF'}
-    ipv6 = any((row.get('ipv6') or {}).get('addresses') for row in facts.value(('interfaces',)) or ())
     missing = dangling = ambiguous = 0
     for members in rows:
         bindings = {}
@@ -242,7 +242,7 @@ def vty_bindings(facts, *, controls_policy=False, inventory=None):
             path = LINES + (str(i),)
             paths.append(path + ('name',))
             for n, acl in enumerate(row.get('access_classes') or ()):
-                if acl['direction'] != 'in':
+                if acl['direction'] != 'in' or acl['family'] != family:
                     continue
                 key = acl['family'], acl.get('vrf')
                 if key in bindings and bindings[key][1] != acl:
@@ -252,9 +252,6 @@ def vty_bindings(facts, *, controls_policy=False, inventory=None):
         incoming = [(path, acl) for path, acl in bindings.values() if acl['setting'] == 'configured']
         if not incoming:
             missing += 1
-        elif not any(a['family'] == 'ipv4' for _, a in incoming) or (
-                ipv6 and not any(a['family'] == 'ipv6' for _, a in incoming)):
-            ambiguous += 1
         for binding, acl in incoming:
             paths.append(binding + ('name',))
             matches = acls.get((acl['family'], acl['name']), ())
@@ -272,11 +269,21 @@ def vty_bindings(facts, *, controls_policy=False, inventory=None):
                       'Approved administration sources and effective filtering require manual review.', *paths, applicable=True,
                       code='CONTEXT_REQUIRED')
     if missing or dangling:
-        return verdict(False, 'At least one configured VTY interval has no inbound access-class or references an undefined ACL.', *paths)
-    if ambiguous or not facts.no_gap('xe17_ipv6_management_addressing'):
+        return verdict(False, f'At least one configured VTY interval has no inbound {family} access-class or references an undefined ACL.', *paths)
+    if ambiguous:
         return review('The relevant address family, VRF scope or ACL reference is ambiguous.', *paths, applicable=True)
-    return verdict(True, 'Every configured VTY interval has a qualified inbound access-class resolving to the corresponding ACL. '
+    return verdict(True, f'Every configured VTY interval has a qualified inbound {family} access-class resolving to the corresponding ACL. '
                    'Authorized sources and filtering policy are assessed separately.', *paths)
+
+
+def vty_ipv6_observation(facts, *, inventory=None):
+    has_address = any((row.get('ipv6') or {}).get('addresses') for row in facts.value(('interfaces',)) or ())
+    has_binding = any(a['family'] == 'ipv6' for row in facts.value(LINES) or ()
+                      for a in row.get('access_classes') or ())
+    if not (has_address or has_binding or not facts.no_gap('xe17_ipv6_management_addressing')):
+        return None
+    decision = vty_bindings(facts, inventory=inventory, family='ipv6')
+    return 'Supplementary IPv6 VTY inspection. ' + decision.reason + ' Reachability over IPv6 is undetermined.'
 
 
 def _source_interface(facts, name, path, vrf, families):
@@ -327,6 +334,66 @@ def _destination_family(value):
         return {ip_address(value).version}
     except ValueError:
         return {4, 6}
+
+
+def aaa_sources(facts):
+    """Qualify named-group members and configured AAA sources for CIS 2.4.2."""
+    from audit.rules.aaa_central import _server_hits, resolve_group
+    from schemas.router_contract_v1 import AAA, AAAMethod
+
+    base = ('system', 'aaa')
+    if not facts.complete or not facts.no_gap('aaa_members', 'aaa_servers', 'aaa_source_interface',
+                                             'xe17_aaa_vrf', 'xe17_vrf_inventory', 'xe17_interface_inventory'):
+        return review('Complete AAA, VRF and interface configuration is needed.')
+    aaa = AAA.model_validate(facts.value(base) or {})
+    groups = aaa.server_groups or ()
+    vrfs = {row['name'] for row in facts.value(('network_instances',)) or () if row['kind'] == 'L3VRF'}
+    decisions = []
+    for index, group in enumerate(groups):
+        path = base + ('server_groups', str(index))
+        target, reason = resolve_group(aaa, AAAMethod(method='group', group_reference=group.name))
+        if target is None:
+            decisions.append(review('AAA group membership is unresolved. ' + reason, path + ('name',)))
+            continue
+        if group.ipv6_vrf is not None:
+            message = ('The IPv6 AAA group VRF is absent from the qualified inventory.'
+                       if group.ipv6_vrf not in vrfs else 'IPv6 AAA source selection requires family-specific qualification.')
+            decisions.append(review(message, path + ('ipv6_vrf',), applicable=True))
+        if group.vrf is not None and group.vrf not in vrfs:
+            decisions.append(verdict(False, 'The AAA group references a VRF absent from the qualified inventory.', path + ('vrf',)))
+            continue
+        source, source_path = group.source_interface, path + ('source_interface',)
+        if source is None:
+            choices = [(i, row) for i, row in enumerate(aaa.scoped_source_interfaces or ())
+                       if row.protocol == group.protocol and row.vrf == group.vrf]
+            if len(choices) > 1:
+                decisions.append(review('Multiple global sources match the group VRF.', path + ('name',), applicable=True))
+                continue
+            if choices:
+                i, row = choices[0]
+                source, source_path = row.interface, base + ('scoped_source_interfaces', str(i), 'interface')
+            elif group.vrf is None:
+                source_path = base + (group.protocol + '_source_interface',)
+                source = facts.value(source_path)
+        if source is None:
+            decisions.append(review('No explicit or qualified inherited AAA source is established for the group.',
+                                    path + ('name',), applicable=True))
+        else:
+            servers = aaa.servers or ()
+            families = set().union(*(_destination_family(servers[si].address)
+                                   for ref in group.servers
+                                   for si in _server_hits(servers, ref.name, group.protocol, ref.reference_type)))
+            decisions.append(_source_interface(facts, source, source_path, group.vrf, families))
+    if not groups:
+        for protocol in ('radius', 'tacacs'):
+            addresses = [s.address for s in aaa.servers or () if s.protocol == protocol and s.address]
+            path = base + (protocol + '_source_interface',)
+            if addresses and (source := facts.value(path)):
+                decisions.append(_source_interface(facts, source, path, None,
+                                                   set().union(*map(_destination_family, addresses))))
+    if not decisions:
+        return review('A named AAA group and its applicable source scope are not established.')
+    return _source_result(decisions)
 
 
 def _source_result(decisions):

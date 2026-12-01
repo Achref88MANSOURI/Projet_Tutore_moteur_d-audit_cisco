@@ -10,9 +10,11 @@ from pathlib import Path
 import json
 
 from .catalog.xe17_loader import CISIOSXE17Catalog, BENCHMARK_ID, XE17_SCOPE_ID, check_version
-from .models import AuditReport, AuditStatus, CISAuditScope, Evidence, Finding
-from .rules.xe17 import Decision, Facts, EVALUATORS, review
-from .rules.xe17_configured import REFINEMENTS, supports_required_absence, ntp_relationship, vty_bindings
+from .models import AuditReport, AuditStatus, CISAuditScope, Evidence, Finding, TechnicalResult
+from .rules.cis_routing import xe17_ospf_interface_keys
+from .rules.xe17 import Decision, Facts, EVALUATORS, review, verdict
+from .rules.xe17_configured import (REFINEMENTS, aaa_sources, supports_required_absence, ntp_relationship,
+                                   vty_bindings, vty_ipv6_observation)
 from .configuration_facts import ConfigurationEvidence
 
 # These shared controls have a semantic limitation even with correct ID
@@ -115,13 +117,16 @@ def native_evidence(facts, paths):
         if isinstance(value, str):
             enums = ('aaa','enable','local','local-case','group','none','configured','reset','removed',
                      'text','file','builtin','password','secret','ro','rw','md5','cmac-aes-128',
-                     'hmac-sha1','hmac-sha2-256','sha1','sha2')
+                     'hmac-sha1','hmac-sha2-256','sha1','sha2','des','3des','aes128','aes192','aes256',
+                     'ipsec','gre','wireguard','ssl','other','unknown')
             public_path = (path[0] == 'interfaces' and path[-1] in ('name', 'address', 'kind')
                            or path[:3] == ('system', 'management', 'lines') and path[-1] == 'name'
                            or path[:2] == ('security', 'acls') and path[-1] == 'name'
                            or path[:3] == ('system', 'logging', 'source_interfaces') and path[-1] == 'interface'
                            or path[:2] == ('system', 'ntp') and path[-1] == 'source_interface'
-                           or path[:3] == ('system', 'ntp', 'servers') and path[-1] == 'address')
+                           or path[:3] == ('system', 'ntp', 'servers') and path[-1] == 'address'
+                           or path[:2] == ('vpn', 'tunnels') and path[-1] in (
+                               'mode', 'ipsec_profile_reference', 'local_endpoint', 'remote_endpoint', 'transport_network_instance'))
             if value not in enums and not public_path:
                 continue
         out.append(Evidence(json_pointer=pointer, observed_value=value));seen.add(pointer)
@@ -196,12 +201,29 @@ def _manual_finding(control, facts, previous, qualified):
     finding = _finding(control, review(hint), execution='MANUAL')
     if not qualified:
         return finding
-    note, evidence = None, []
-    if cid == '1.2.4':
+    note, evidence, decision = None, [], None
+    scope = 'Supplied configuration'
+    limits = ('Official manual assessment requires auditor review.',)
+    if cid == '1.2.1' and facts.observed('local_users'):
+        rows = facts.value(('system', 'aaa', 'local_users')) or ()
+        paths = tuple(('system', 'aaa', 'local_users', str(i), 'privilege_level')
+                      for i, row in enumerate(rows) if row.get('privilege_level') is not None)
+        bad = tuple(path for path in paths if facts.value(path) != 1)
+        scope = 'Local account privilege declarations'
+        if bad:
+            decision = verdict(False, 'At least one represented account explicitly declares a privilege other than 1.', *bad)
+        elif paths and len(paths) == len(rows) and facts.complete:
+            decision = verdict(True, 'All local account declarations in the qualified inventory explicitly select privilege 1.', *paths)
+        else:
+            decision = review('Complete account coverage and explicit privilege per account are required.', *paths)
+    elif cid == '1.2.4':
         decision = vty_bindings(facts, controls_policy=True)
-        note, evidence = decision.reason, native_evidence(facts, decision.paths)
+        scope = 'Configured VTY ACL definitions and associations'
+        limits += ('Authorized source policy and effective access require separate evidence.',)
     elif cid == '2.3.1.4':
         decision = ntp_relationship(facts)
+        scope = 'Configured NTP server-to-key relationships'
+        limits += ('Synchronization and authentication by the remote server require separate evidence.',)
         peers = sum(row.get('association_type') == 'peer' for row in facts.value(('system','ntp','servers')) or ())
         note = 'Configuration: ' + decision.reason
         paths = decision.paths
@@ -214,24 +236,75 @@ def _manual_finding(control, facts, previous, qualified):
         path = ('system', 'ip_services', 'source_routing')
         state = facts.value(path)
         if type(state) is bool:
-            note = 'Configuration: IP source routing is explicitly ' + ('enabled (deviation).' if state else 'disabled.')
-            evidence = native_evidence(facts, (path,))
+            scope = 'IPv4 source-routing setting'
+            decision = verdict(not state, 'IPv4 source routing is explicitly ' + ('enabled.' if state else 'disabled.'), path)
+    elif cid == '2.1.1.2' and facts.observed('ssh_version_effective'):
+        path = ('system', 'management', 'ssh', 'version')
+        version = facts.value(path)
+        scope = 'Configured SSH protocol version'
+        if version == 1:
+            decision = verdict(False, 'SSH is explicitly configured for version 1.', path)
+        elif version == 2:
+            decision = review('The configuration selects SSH version 2. A qualified service observation is needed.', path, applicable=True)
     elif cid == '3.1.2' and facts.no_gap('xe17_interface_inventory', 'xe17_proxy_arp'):
         rows = facts.value(('interfaces',)) or ()
         paths = tuple(('interfaces', str(i), 'proxy_arp') for i, row in enumerate(rows)
                       if type(row.get('proxy_arp')) is bool)
         if paths and facts.observed('xe17_proxy_arp'):
-            enabled = sum(facts.value(path) is True for path in paths)
-            note = f'Configuration: {enabled} explicit Proxy ARP enablement(s) among {len(paths)} represented settings. Other interfaces or defaults require separate evidence.'
-            evidence = native_evidence(facts, paths)
-    elif cid == '1.5.4' and facts.observed('snmp_communities'):
+            enabled = tuple(path for path in paths if facts.value(path) is True)
+            scope = 'IPv4 Proxy ARP settings by interface'
+            if enabled:
+                decision = verdict(False, 'At least one interface explicitly enables Proxy ARP.', *enabled)
+            elif len(paths) == len(rows) and facts.complete:
+                decision = verdict(True, 'Proxy ARP is explicitly disabled on every represented interface in the qualified inventory.', *paths)
+            else:
+                decision = review('No enablement in the represented settings. Remaining interfaces and defaults require proof.', *paths, applicable=True)
+    elif cid == '3.1.3':
+        from collections import Counter
+        from .resolvers.vpn import TUNNELS
+        scope = 'Configured tunnel inventory and explicit VPN dependencies'
+        limits += ('Business purpose, negotiated policy, peer authentication and SA state require separate evidence.',)
+        rows = facts.value(TUNNELS) or ()
+        declared = tuple(('interfaces', str(i), 'kind') for i, row in enumerate(facts.value(('interfaces',)) or ())
+                         if row['kind'] == 'tunnel')
+        paths = declared + tuple(TUNNELS + (str(i), field) for i, row in enumerate(rows)
+                                 for field in ('technology', 'mode', 'ipsec_profile_reference', 'local_endpoint',
+                                               'remote_endpoint', 'transport_network_instance') if row.get(field) is not None)
+        if rows or declared:
+            types = Counter(row['technology'] for row in rows)
+            summary = ', '.join(f'{kind.upper()} {count}' for kind, count in sorted(types.items())) or 'technology unknown'
+            protected = sum(bool(row.get('ipsec_profile_reference')) for row in rows)
+            scoped = sum(bool(row.get('transport_network_instance')) for row in rows)
+            decision = review(f'{max(len(rows), len(declared))} configured tunnel interface(s). {summary}. '
+                              f'{protected} reference an IPsec profile. {scoped} declare a transport VRF. '
+                              'Approved use requires review.', *paths, applicable=True, code='CONTEXT_REQUIRED')
+        elif facts.complete and facts.no_gap('xe17_interface_inventory', 'xe17_vpn_tunnel'):
+            decision = verdict(True, 'No tunnel interface is represented in the qualified complete configuration.')
+    elif cid == '1.5.4' and facts.observed('snmp_communities', 'snmp_community_access'):
         rows = facts.value(('system','snmp','communities')) or ()
         paths = tuple(('system', 'snmp', 'communities', str(i), 'access') for i, row in enumerate(rows)
                       if row.get('access') in ('ro','rw','RO','RW'))
         if paths:
-            rw = sum(facts.value(path).lower() == 'rw' for path in paths)
-            note = f'Configuration: {rw} RW permission declaration(s) among {len(paths)} represented permissions. Community values are withheld and effective access needs review.'
-            evidence = native_evidence(facts, paths)
+            scope = 'Persistent SNMP community access declarations'
+            limits += ('Effective access and authorized stations require separate evidence.',)
+            rw = tuple(path for path in paths if facts.value(path).lower() == 'rw')
+            if rw:
+                decision = verdict(False, 'At least one represented community explicitly permits read-write access.', *rw)
+            elif len(paths) == len(rows) and facts.complete:
+                decision = verdict(True, 'All community permission declarations in the qualified inventory are read-only.', *paths)
+            else:
+                decision = review('Represented permissions are read-only. Complete coverage is needed.', *paths, applicable=True)
+    elif cid == '1.5.10' and facts.observed('snmp_users'):
+        scope = 'Persistent SNMPv3 user privacy declarations'
+        rows = facts.value(('system', 'snmp', 'users')) or ()
+        weak = tuple(('system', 'snmp', 'users', str(i), 'privacy_algorithm')
+                     for i, row in enumerate(rows) if row.get('version') == '3'
+                     and row.get('privacy_algorithm') in ('des', '3des'))
+        if weak:
+            decision = verdict(False, 'At least one declared SNMPv3 user explicitly uses privacy below the AES minimum.', *weak)
+        elif any(row.get('version') == '3' for row in rows):
+            decision = review('SNMPv3 users are declared. An independent user inventory is needed to establish their algorithms.',
+                              applicable=True)
     elif cid in ('1.5.5', '1.5.6') and facts.observed('snmp_communities'):
         rows = facts.value(('system', 'snmp', 'communities')) or ()
         valid = {(row.get('family'), row.get('name')) for row in facts.value(('security', 'acls')) or ()}
@@ -241,13 +314,32 @@ def _manual_finding(control, facts, previous, qualified):
         if refs or absent:
             note = (f'Configuration: {sum(ref in valid for ref in refs)} of {len(refs)} SNMP ACL references match a represented ACL. '
                     f'{absent} represented declaration(s) explicitly lack an ACL. Policy and effective access require review.')
+            scope = 'Configured SNMP community ACL relationships'
+    elif cid == '3.3.2.2':
+        decision = xe17_ospf_interface_keys(facts.document, complete=facts.complete)
+        scope = 'Configured OSPFv2 adjacency interfaces and MD5 key declarations'
+        limits += ('Peer settings, area authentication activation and adjacency state are separate checks.',)
+    elif cid == '2.4.2':
+        decision = aaa_sources(facts)
+        scope = 'Configured AAA group, VRF and source-interface relationships'
+        limits += ('Routing, server reachability and live AAA exchanges are undetermined.',)
     elif cid.startswith(('3.3.1.', '3.3.2.')) or cid == '3.3.3.1':
         witness = previous.get(control['legacy_id'])
-        if witness and witness.status in (AuditStatus.PASS, AuditStatus.FAIL) and witness.evidence:
-            note = 'Local routing authentication (' + witness.status.value + '): ' + witness.reason
+        if witness:
+            scope = 'Configured protocol scope and local authentication relationships'
+            limits += ('Peer configuration, matching credentials and session state require separate evidence.',)
             evidence = witness.evidence
-    if note:
-        return finding.model_copy(update={'technical_observation': note[:500], 'evidence': evidence})
+            status = witness.status if witness.evidence or witness.status == AuditStatus.NOT_APPLICABLE else AuditStatus.NEEDS_REVIEW
+            decision = Decision(status.value, witness.reason, applicability=witness.applicability)
+    if decision or note:
+        if decision is None:
+            decision = review(note)
+        evidence = evidence or native_evidence(facts, decision.paths)
+        result = TechnicalResult(status=AuditStatus(decision.status), scope=scope,
+                                 applicability=decision.applicability, source='configuration',
+                                 reason=(note or decision.reason)[:1000], limitations=limits, evidence=evidence)
+        return finding.model_copy(update={'technical_observation': result.reason[:500], 'technical_result': result,
+                                          'evidence': evidence})
     return finding
 
 
@@ -310,6 +402,8 @@ def audit_cis_xe17_normalized(normalized_document, *, profile_level=2, include_l
             if decision.status == 'PASS' and not facts.complete:
                 decision = review('Configuration completeness is needed for this positive decision.', *decision.paths, applicable=True)
             finding = _finding(c, decision, evidence=native_evidence(facts, decision.paths))
+            if cid == '1.2.5':
+                finding = finding.model_copy(update={'technical_observation': vty_ipv6_observation(facts)})
         elif c['strategy'] == 'shared':
             finding = _shared(c, previous.get(c['legacy_id']), facts)
             size = facts.value(('system','logging','buffered_size')) if cid == '2.2.2' else None

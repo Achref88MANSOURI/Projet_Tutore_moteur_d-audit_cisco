@@ -32,6 +32,17 @@ class Reference(AuditModel):
     limitation: str
 
 
+class TechnicalResult(AuditModel):
+    status: AuditStatus
+    scope: StrictStr = Field(max_length=160)
+    applicability: Literal['APPLICABLE', 'NOT_APPLICABLE', 'APPLICABILITY_UNKNOWN']
+    source: Literal['configuration', 'observation', 'combined']
+    reason: StrictStr = Field(max_length=1000)
+    limitations: tuple[StrictStr, ...] = Field(max_length=8)
+    evidence: list[Evidence] = Field(default_factory=list)
+    operational_sources: tuple[StrictStr, ...] = Field(default=(), max_length=16)
+
+
 class Finding(AuditModel):
     check_id: str
     title: str
@@ -41,6 +52,7 @@ class Finding(AuditModel):
     evidence: list[Evidence] = Field(default_factory=list)
     operational_sources: tuple[StrictStr, ...] = Field(default=(), max_length=16, exclude_if=lambda v: not v)
     technical_observation: StrictStr | None = Field(default=None, max_length=500, exclude_if=lambda v: v is None)
+    technical_result: TechnicalResult | None = Field(default=None, exclude_if=lambda v: v is None)
     review_reason: Literal['NORMATIVE_AMBIGUITY', 'EVIDENCE_INSUFFICIENT', 'CONTEXT_REQUIRED', 'SOURCE_CONFLICT',
                            'INVENTORY_INCOMPLETE', 'UNSUPPORTED_FORMAT', 'HARDWARE_APPLICABILITY_UNKNOWN',
                            'TOPOLOGY_REQUIRED', 'RESOURCE_LIMIT'] | None = Field(
@@ -104,4 +116,19 @@ def export_audit_report(report: AuditReport) -> dict:
          for field in AUDIT_EXPORT_FINDING_FIELDS}
         for finding in report.findings
     ]
+    from .catalog.xe17_loader import BENCHMARK_ID
+    if report.profile.get('benchmark_id') == BENCHMARK_ID:
+        technical = []
+        for finding in report.findings:
+            if not (finding.technical_result or finding.technical_observation):
+                continue
+            row = {'check_id': finding.check_id,
+                   'assessment': 'Manual' if finding.execution_status == 'MANUAL' else 'Automated',
+                   'observation': finding.technical_observation,
+                   'evidence': [item.model_dump(mode='json') for item in finding.evidence],
+                   'operational_sources': list(finding.operational_sources)}
+            if finding.technical_result:
+                row['result'] = finding.technical_result.model_dump(mode='json')
+            technical.append(row)
+        exported['technical_findings'] = technical
     return exported

@@ -47,13 +47,6 @@ def _analysis_payload(response) -> dict:
     payload['audit_export']['diagnostics'] = payload.get('diagnostics', [])
     if response.coverage_diagnostics is not None:
         payload['audit_export']['coverage_diagnostics'] = payload['coverage_diagnostics']
-    if response.audit.profile.get('benchmark_id') == BENCHMARK_ID:
-        payload['audit_export']['technical_findings'] = [
-            {'check_id': finding.check_id, 'observation': finding.technical_observation,
-             'evidence': [item.model_dump(mode='json') for item in finding.evidence],
-             'operational_sources': finding.operational_sources}
-            for finding in response.audit.findings if finding.technical_observation
-        ]
     if response.configured_audit is not None:
         payload['audit_export']['configured_audit'] = export_audit_report(response.configured_audit)
         payload['audit_export']['operational_evidence'] = payload['operational_evidence']

@@ -25,6 +25,7 @@ MANUAL_FIELDS = {
     'show snmp user': ('users',),
     'show cdp': ('cdp_enabled',),
     'show snmp': ('snmp_agent_enabled',),
+    'show ip interface': ('interface_identity', 'proxy_arp'),
 }
 
 

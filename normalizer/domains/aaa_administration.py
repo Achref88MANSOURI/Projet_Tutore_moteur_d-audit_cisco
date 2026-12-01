@@ -189,10 +189,44 @@ def source_interface(state, record):
     if removed:
         setattr(aaa, field, None)
         state.unbind(path + '/' + field)
+        if state.os_family == 'iosxe' and any(row.protocol == protocol for row in aaa.scoped_source_interfaces or ()):
+            # The documented bare removal has no VRF selector. The effects
+            # on already represented per-VRF bindings require qualification.
+            state.uncertain.add(record['source_line'])
         state.consumed[record['source_line']].update(values)
     else:
         state.assign(aaa, field, values['interface'], path,
                      record['source_line'], ['interface'])
+
+
+def scoped_source(state, record):
+    from normalizer.common.collections import owned_entries, publish_entries
+
+    rule, values, line = record['rule'], record['values'], record['source_line']
+    vrf = values['vrf']
+    remove = rule.endswith('_remove')
+    if rule.startswith('xe17_aaa_group_'):
+        entry = state.entity(line)
+        if entry is None or not isinstance(entry[0], s.AAAServerGroup):
+            return
+        group, path = entry
+        field = 'vrf' if values['address_family'] == 'ipv4' else 'ipv6_vrf'
+        if not remove:
+            state.assign(group, field, vrf, path, line)
+        elif getattr(group, field) == vrf:
+            setattr(group, field, None)
+            state.unbind(path + '/' + field)
+    else:
+        owner = state.c.system.aaa
+        field = 'scoped_source_interfaces'
+        path = 'system/aaa/' + field
+        identity = values['protocol'], vrf
+        entries = [(item, owners) for item, owners in owned_entries(state, owner, field, path)
+                   if (item.protocol, item.vrf) != identity]
+        entries.append((s.AAAScopedSource(protocol=identity[0], vrf=vrf, interface=''.join(values['interface'].split())),
+                        {'protocol': line, 'vrf': line, 'interface': line}))
+        publish_entries(state, owner, field, path, entries)
+    state.consumed[line].update(values)
 
 
 def ssh(state, record):
