@@ -7,10 +7,10 @@ from audit.catalog.xe17_loader import BENCHMARK_ID, XE17_ENRICHED_SCOPE_ID
 from audit.configuration_facts import ConfigurationEvidence
 from audit.models import AuditReport, AuditStatus as Status, TechnicalResult
 from audit.rules.xe17 import HTTP, HTTPS, LOG, SSH, Facts, http_auth, http_state, timeout_compliance
-from audit.rules.xe17_configured import vty_bindings, vty_ipv6_observation
+from audit.rules.xe17_configured import ntp_server_targets, snmpv3_group_absence, vty_bindings, vty_ipv6_observation
 from normalizer.common.line_intervals import identity
 from schemas.operational_evidence_v1 import CommandTarget
-from show_parsers.snmp import pseudonym
+from show_parsers.snmp import privacy, pseudonym
 from show_parsers.xe17_needs import evidence_needs
 
 SEVERITIES = ('emergencies', 'alerts', 'critical', 'errors', 'warnings', 'notifications', 'informational', 'debugging')
@@ -119,11 +119,13 @@ class XE17Resolution:
             condition = 'complete_inventory_required'
         self.gaps[cid].append((target, fields, condition))
 
-    def update(self, cid, text, captures, *, status=None, conflict=False, technical_scope=None, limitations=()):
+    def update(self, cid, text, captures, *, status=None, conflict=False, technical_scope=None,
+               limitations=(), technical_applicability=None):
         finding = self.findings.get(cid)
         if not finding or not self.version:
             return
         patch = self.patches.get(cid, {})
+        previous_result = patch.get('technical_result', finding.technical_result)
         if conflict:
             self.blockers[cid] = 'SOURCE_CONFLICT'
             self.gaps.pop(cid, None)
@@ -139,28 +141,39 @@ class XE17Resolution:
                            applicability='APPLICABLE' if finding.applicability == 'APPLICABLE' else 'APPLICABILITY_UNKNOWN',
                            reason=patch['reason'] if patch.get('review_reason') == 'SOURCE_CONFLICT' else
                            'Unresolved conflict between qualified sources. ' + text + ' ' + finding.reason)
-            previous_result = finding.technical_result
-            if previous_result:
-                changes['technical_result'] = previous_result.model_copy(update={
-                    'status': Status.NEEDS_REVIEW, 'applicability': changes['applicability'],
-                    'source': 'combined', 'reason': text, 'operational_sources': changes['operational_sources'],
-                })
         elif finding.execution_status == 'MANUAL':
+            if previous_result and previous_result.status == Status.FAIL and status != Status.FAIL:
+                return
+            if previous_result and previous_result.status == Status.FAIL and previous_result.reason != text:
+                text = previous_result.reason + ' ' + text
             changes['technical_observation'] = text[:500]
-            if technical_scope:
-                result_status = status or Status.NEEDS_REVIEW
-                changes['technical_result'] = TechnicalResult(
-                    status=result_status, scope=technical_scope,
-                    applicability=('APPLICABILITY_UNKNOWN' if result_status == Status.NEEDS_REVIEW else 'APPLICABLE'),
-                    source='combined' if finding.evidence else 'observation', reason=text,
-                    evidence=finding.evidence, operational_sources=changes['operational_sources'],
-                    limitations=limitations + ('Official manual assessment requires auditor review.',))
         elif status is not None:
             changes.update(status=status, applicability='APPLICABLE' if status != Status.NOT_APPLICABLE else 'NOT_APPLICABLE',
                            reason=text, review_reason=None)
         else:
             changes['technical_observation'] = text
-        self.patches[cid] = changes
+        if finding.execution_status == 'MANUAL' and (technical_scope or conflict and previous_result):
+            if conflict and previous_result:
+                if patch.get('review_reason') == 'SOURCE_CONFLICT':
+                    text = previous_result.reason
+                else:
+                    text += ' Prior technical evidence: ' + previous_result.reason
+            result_status = Status.NEEDS_REVIEW if conflict else status or Status.NEEDS_REVIEW
+            applicability = ('NOT_APPLICABLE' if result_status == Status.NOT_APPLICABLE else
+                             technical_applicability or (
+                                 'APPLICABLE' if result_status != Status.NEEDS_REVIEW
+                                 or (previous_result and previous_result.applicability == 'APPLICABLE')
+                                 else 'APPLICABILITY_UNKNOWN'))
+            prior_limits = previous_result.limitations if previous_result else ()
+            result_limits = tuple(dict.fromkeys((*limitations, *prior_limits,
+                                                'Official manual assessment requires auditor review.')))
+            changes['technical_result'] = TechnicalResult(
+                status=result_status, scope=technical_scope or previous_result.scope, applicability=applicability,
+                source='combined' if finding.evidence or (previous_result and previous_result.source != 'observation')
+                else 'observation', reason=text[:1000], evidence=finding.evidence,
+                operational_sources=changes['operational_sources'], limitations=result_limits[:8])
+            changes['technical_observation'] = text[:500]
+        self.patches[cid] = {**patch, **changes}
 
     def scalar_conflict(self, cid, capture, observed, path, family, *, convert=None):
         if observed is None or not self.facts.observed(family):
@@ -252,16 +265,17 @@ class XE17Resolution:
         elif type(enabled) is bool:
             self.update('1.5.1', f'SNMP agent is reported {"enabled" if enabled else "disabled"}. Its business need is undetermined.',
                         (agent,), technical_scope='Observed SNMP agent state',
-                        limitations=('A business declaration is needed to assess whether SNMP is required.',))
+                        limitations=('A business declaration is needed to assess whether SNMP is required.',),
+                        technical_applicability='APPLICABLE')
         else:
             self.need('1.5.1', 'show snmp', 'snmp_agent_enabled')
         # Agent state gates collection. The inventories, when supplied, still
         # independently qualify the persistent objects and their row states.
         inactive = not state_conflict and (enabled is False or enabled is None and configured_state is False)
+        may_collect = not inactive and not state_conflict
         if state_conflict:
-            for cid in ('1.5.2', '1.5.3', '1.5.7', '1.5.8', '1.5.9', '1.5.10'):
+            for cid in ('1.5.2', '1.5.3', '1.5.7', '1.5.8'):
                 self.update(cid, 'The sources disagree on the SNMP agent state.', (agent,), conflict=True)
-            return
         configured_groups = self.facts.value(('system', 'snmp', 'groups')) or ()
         configured_v3 = any(row.get('version') == 'v3' for row in configured_groups)
         configured_communities = self.facts.value(('system', 'snmp', 'communities')) or ()
@@ -270,9 +284,9 @@ class XE17Resolution:
                 continue
             capture = self.capture(COMMUNITIES, witness=True)
             if not capture:
-                if not inactive and (enabled is True or configured_communities):
+                if may_collect and (enabled is True or configured_communities):
                     self.need(cid, COMMUNITIES, 'communities', inventory=True)
-                elif enabled is None:
+                elif may_collect and enabled is None:
                     self.need(cid, 'show snmp', 'snmp_agent_enabled')
                 continue
             rows = capture.result.value('communities') or ()
@@ -289,53 +303,10 @@ class XE17Resolution:
             elif complete and rows and all(row.state != 'unknown' for row in rows):
                 self.update(cid, 'The qualified complete observation contains no active community of this category.',
                             (capture,), status=Status.PASS)
-            elif not inactive:
+            elif may_collect:
                 self.need(cid, COMMUNITIES, 'communities', inventory=True)
 
-        cid = '1.5.9'
-        groups = self.capture(GROUPS, witness=True)
-        rows = groups.result.value('groups') or () if groups else ()
-        v3_rows = [row for row in rows if row.security_model == 'v3']
-        v3 = [row for row in v3_rows if row.state == 'active']
-        if self.facts.no_gap('snmp_groups'):
-            if not groups:
-                if not inactive and (enabled is True or configured_v3):
-                    self.need(cid, GROUPS, 'groups', inventory=True)
-                elif enabled is None and not inactive:
-                    self.need(cid, 'show snmp', 'snmp_agent_enabled')
-            else:
-                # Different model/context rows can share a group label. Compare
-                # only active v3 rows with a unique, matching configured context.
-                known = defaultdict(set)
-                for item in configured_groups:
-                    if (item.get('version') == 'v3' and item.get('name') and item.get('security_level')
-                            and self.facts.observed('snmp_groups')):
-                        key = (pseudonym(item['name']), None)
-                        known[key].add(item['security_level'])
-                if any(row.context_known and row.security_level != 'unknown'
-                       and (levels := known.get((row.group_id, row.context_id)))
-                       and row.security_level not in levels for row in v3):
-                    self.update(cid, 'The same SNMPv3 group and context have different security levels.',
-                                (groups,), conflict=True)
-                elif (groups.qualified_completeness == 'complete' and rows
-                      and all(row.security_model in ('v1', 'v2c') for row in rows) and known):
-                    self.update(cid, 'Configured SNMPv3 groups are missing from a qualified complete group inventory.',
-                                (groups,), conflict=True)
-                elif any(row.security_level in ('auth', 'noauth') for row in v3):
-                    self.update(cid, 'An active SNMPv3 group without privacy was observed.', (groups,), status=Status.FAIL)
-                elif (groups.qualified_completeness == 'complete' and v3_rows
-                      and all(row.security_model != 'unknown' and row.state != 'unknown' for row in rows)
-                      and all(row.security_level == 'priv' for row in v3_rows)):
-                    self.update(cid, 'All SNMPv3 groups in the qualified complete observation use privacy.',
-                                (groups,), status=Status.PASS)
-                elif (groups.qualified_completeness == 'complete' and rows
-                      and all(row.security_model in ('v1', 'v2c') and row.state != 'unknown' for row in rows)
-                      and not any(row.get('version') == 'v3' for row in configured_groups)):
-                    self.update(cid, 'The qualified complete group inventory contains no SNMPv3 group.',
-                                (groups,), status=Status.NOT_APPLICABLE)
-                elif not inactive:
-                    self.need(cid, GROUPS, 'groups', inventory=True)
-
+        v3_rows = self.snmp_groups(configured_groups, may_collect=may_collect)
         hosts = self.capture(HOSTS, witness=True)
         recipients = hosts.result.value('hosts') if hosts else None
         configured_hosts = self.facts.value(('system', 'snmp', 'hosts')) or ()
@@ -343,18 +314,78 @@ class XE17Resolution:
             if recipients:
                 self.update('1.5.7', f'{len(recipients)} notification destination(s) were observed. '
                             'Authorized destinations, notification need and effective delivery require review.', (hosts,))
-                if not inactive and hosts.qualified_completeness != 'complete':
+                if may_collect and hosts.qualified_completeness != 'complete':
                     self.need('1.5.7', HOSTS, 'hosts', inventory=True)
-            elif not inactive and configured_hosts:
+            elif may_collect and configured_hosts:
                 self.need('1.5.7', HOSTS, 'hosts', inventory=True)
         if self.facts.no_gap('snmp_notifications', 'snmp_activity') and type(enabled) is bool:
             traps = self.facts.value(('system', 'snmp', 'trap_config', 'notification_types')) or ()
             self.update('1.5.8', f'SNMP agent is reported {"enabled" if enabled else "disabled"}. '
                         f'{len(traps)} explicitly enabled notification type(s) are represented. The agent display does not establish enabled types or their business scope.',
                         (agent,))
+        self.snmp_users(may_collect=configured_v3 or bool(self.facts.value(('system', 'snmp', 'users')))
+                        or (may_collect and bool(v3_rows)))
 
-        self.snmp_users(may_collect=not inactive and (v3 or configured_v3
-                                                      or bool(self.facts.value(('system', 'snmp', 'users')))))
+    def snmp_groups(self, configured, *, may_collect):
+        cid = '1.5.9'
+        groups = self.capture(GROUPS, witness=True)
+        rows = (groups.result.value('groups') or ()) if groups else ()
+        v3 = [row for row in rows if row.security_model == 'v3']
+        if not self.facts.no_gap('snmp_groups'):
+            return v3
+        known = defaultdict(set)
+        for row in configured:
+            if row.get('version') == 'v3':
+                # The covered configuration syntax declares only the default context.
+                known[pseudonym(row['name'])].add(row.get('security_level'))
+        if not groups:
+            if may_collect or known:
+                self.need(cid, GROUPS, 'groups', inventory=True)
+            return v3
+        finding = self.findings.get(cid)
+        default = {row.group_id: row for row in v3 if row.context_known and row.context_id is None}
+        complete = (groups.qualified_completeness == 'complete' and groups.result.exhaustive
+                    and all(row.security_model != 'unknown' and row.state != 'unknown' for row in rows)
+                    and all(row.context_known and row.security_level != 'unknown' for row in v3))
+        missing = known.keys() - default.keys()
+        conflicts = {key for key, row in default.items() if key in known and row.state == 'active'
+                     and row.security_level != 'unknown' and row.security_level not in known[key]}
+        weak = {'auth', 'noauth'}
+        configured_violation = any(levels <= weak for key, levels in known.items() if key not in conflicts)
+        observed_violation = any(
+            row.state == 'active' and row.security_level in weak
+            and (row.context_id is not None or row.group_id not in conflicts)
+            and (row.context_known or row.group_id not in known or known[row.group_id] == {row.security_level})
+            for row in v3)
+        if conflicts and not (configured_violation or observed_violation):
+            self.update(cid, 'The same SNMPv3 group in the default context has conflicting security levels.',
+                        (groups,), conflict=True)
+        elif finding and finding.status == Status.NOT_APPLICABLE and v3:
+            self.update(cid, 'Observed SNMPv3 rows require reconciliation with the qualified persistent configuration.',
+                        (groups,), conflict=True)
+        elif observed_violation or conflicts and configured_violation:
+            text = ('A persistent or active SNMPv3 group is demonstrably configured without privacy.'
+                    + (' Other group rows still require reconciliation.' if conflicts or missing else ''))
+            if finding and finding.status == Status.FAIL and (conflicts or missing):
+                self.patches[cid] = {'technical_observation': text,
+                                     'operational_sources': (self.version.capture_id, groups.capture_id)}
+            else:
+                self.update(cid, text, (groups,), status=Status.FAIL)
+        elif complete and missing and may_collect and finding and finding.status != Status.FAIL:
+            self.update(cid, 'A configured default-context group is missing from the qualified complete inventory.',
+                        (groups,), conflict=True)
+        elif complete and v3 and not missing and self.facts.complete and all(
+                row.security_level == 'priv' for row in v3) and all(levels == {'priv'} for levels in known.values()):
+            self.update(cid, 'All observed SNMPv3 groups use privacy and all configured groups match by model and context.',
+                        (groups,), status=Status.PASS)
+        elif complete and not v3 and snmpv3_group_absence(self.facts):
+            self.update(cid, 'The qualified configuration and group inventory establish no SNMPv3 target.',
+                        (groups,), status=Status.NOT_APPLICABLE)
+        elif may_collect or known:
+            self.need(cid, GROUPS, 'groups', inventory=True)
+            if not self.gaps.get(cid) and finding and finding.status == Status.NEEDS_REVIEW:
+                self.blockers.setdefault(cid, 'INVENTORY_INCOMPLETE')
+        return v3
 
     def snmp_users(self, *, may_collect):
         cid, command = '1.5.10', 'show snmp user'
@@ -362,41 +393,85 @@ class XE17Resolution:
         if users:
             rows = users.result.value('users') or ()
             aes = sum(row.privacy_protocol in ('AES128', 'AES192', 'AES256') for row in rows)
-            weak = sum(row.privacy_protocol in ('DES', '3DES', 'NONE') and row.state != 'unknown' for row in rows)
             local = self.capture('show snmp engineid')
             engine_id = local.result.value('local_engine') if local else None
+            remote_engines = defaultdict(set)
+            if local:
+                for engine in local.result.value('remote_engines') or ():
+                    remote_engines[(engine.address, engine.port)].add(engine.engine_id)
             configured = defaultdict(set)
-            if self.facts.observed('snmp_users') and engine_id:
-                for row in self.facts.value(('system', 'snmp', 'users')) or ():
-                    if row.get('version') == '3' and not row.get('remote_ip') and row.get('privacy_algorithm'):
-                        configured[pseudonym(row['username'])].add(row['privacy_algorithm'].upper())
-            if any(engine_id and row.engine_id == engine_id and row.privacy_protocol != 'UNKNOWN'
-                   and (algorithms := configured.get(row.user_id)) and algorithms != {row.privacy_protocol} for row in rows):
-                self.update(cid, 'Qualified configured and observed privacy values differ for the same local user.',
+            unmapped = []
+            for row in self.facts.value(('system', 'snmp', 'users')) or ():
+                if row.get('version') != '3':
+                    continue
+                engines = (remote_engines[(row['remote_ip'], row.get('remote_port') or 162)]
+                           if row.get('remote_ip') else {engine_id} if engine_id else set())
+                if len(engines) != 1 or not row.get('group_reference'):
+                    unmapped.append(privacy(row.get('privacy_algorithm')))
+                    continue
+                key = (pseudonym(row['username']), next(iter(engines)), pseudonym(row['group_reference']))
+                configured[key].add(privacy(row.get('privacy_algorithm')))
+            observed = {(row.user_id, row.engine_id, row.group_id): row for row in rows}
+            conflicts = {key for key, row in observed.items() if key in configured and row.state == 'active'
+                         and row.privacy_protocol != 'UNKNOWN' and 'UNKNOWN' not in configured[key]
+                         and configured[key] != {row.privacy_protocol}} if self.facts.observed('snmp_users') else set()
+            weak = sum(1 for key, row in observed.items() if key not in conflicts
+                       and row.privacy_protocol in ('DES', '3DES', 'NONE') and row.engine_id
+                       and row.group_id and row.state != 'unknown')
+            configured_violation = self.facts.observed('snmp_users') and (
+                bool({'DES', '3DES'}.intersection(unmapped))
+                or any(values <= {'DES', '3DES'} for key, values in configured.items() if key not in conflicts))
+            if conflicts and not (configured_violation or weak):
+                self.update(cid, 'Qualified configured and observed privacy values differ for the same user, engine and group.',
                             (users, local), conflict=True)
                 return
             complete = (users.qualified_completeness == 'complete' and users.result.exhaustive and bool(rows)
-                        and all(row.engine_id and row.state != 'unknown' and row.auth_protocol not in ('UNKNOWN', 'NONE')
+                        and all(row.engine_id and row.group_id and row.state != 'unknown'
+                                and row.auth_protocol not in ('UNKNOWN', 'NONE')
                                 for row in rows))
-            finding = self.findings.get(cid)
-            if finding and finding.technical_result and finding.technical_result.status == Status.FAIL and not weak:
-                # A different user or engine with AES cannot erase a configured deviation.
-                return
-            status = Status.FAIL if weak else Status.PASS if complete and aes == len(rows) else None
+            missing = configured.keys() - observed.keys()
+            configuration_qualified = self.facts.complete and self.facts.no_gap('snmp_users')
+            matched = not unmapped and not missing and all(
+                values <= {'UNKNOWN', observed[key].privacy_protocol} for key, values in configured.items())
+            status = (Status.FAIL if weak or configured_violation and conflicts else Status.PASS
+                      if complete and aes == len(rows) and configuration_qualified and matched else None)
             text = f'SNMPv3 inventory contains {aes} row(s) with AES and {weak} with weaker or explicitly absent privacy.'
-            self.update(cid, text, (users,), status=status, technical_scope='Privacy algorithms of observed SNMPv3 users',
+            if unmapped or missing:
+                text += ' The configured user inventory has unmatched identities, groups or engines.'
+            if conflicts:
+                text += ' Other user rows have conflicting privacy declarations.'
+            if configured and local:
+                sources = (users, local)
+            else:
+                sources = (users,)
+            self.update(cid, text, sources, status=status, technical_scope='SNMPv3 user privacy and inventory reconciliation',
                         limitations=('All observed engines are retained. Delivery and peer use require separate evidence.',))
             if status is None and may_collect:
+                if unmapped:
+                    self.need(cid, 'show snmp engineid', 'local_engine', 'remote_engines')
                 self.need(cid, command, 'users', inventory=True)
+                if complete and (missing or unmapped) and not self.gaps.get(cid):
+                    self.blockers[cid] = 'INVENTORY_INCOMPLETE'
         elif may_collect:
             self.need(cid, command, 'users', inventory=True)
 
     def cdp(self):
+        cid = '2.1.2'
         cdp = self.capture('show cdp')
         state = cdp.result.value('cdp_enabled') if cdp else None
+        configured = (self.facts.value(('system', 'ip_services', 'cdp_enabled'))
+                      if self.facts.observed('cdp_global_effective') else None)
+        scope = 'Global CDP service setting'
+        limits = ('Business exceptions and interface-level CDP use require separate evidence.',)
         if type(state) is bool:
-            self.update('2.1.2', f'CDP is reported {"enabled" if state else "disabled"}. Its business need is undetermined.',
-                        (cdp,))
+            conflict = type(configured) is bool and state != configured
+            text = ('The explicit global CDP setting and qualified observation disagree.' if conflict else
+                    'CDP is observed enabled. The technical deviation is subject to the business exception assessment.' if state
+                    else 'CDP is observed disabled globally.')
+            self.update(cid, text, (cdp,), status=Status.FAIL if state else Status.PASS, conflict=conflict,
+                        technical_scope=scope, limitations=limits, technical_applicability='APPLICABLE')
+        elif configured is not False:
+            self.need(cid, 'show cdp', 'cdp_enabled')
 
     def proxy_arp(self):
         cid, command = '3.1.2', 'show ip interface'
@@ -677,29 +752,36 @@ class XE17Resolution:
                 self.need(cid, 'show logging', 'logging_enabled', f'{prefix}_enabled', f'{prefix}_severity')
 
     def ntp(self):
-        if not self.facts.observed('ntp_servers'):
+        cid = '2.3.2'
+        targets, unresolved = ntp_server_targets(self.facts)
+        if not self.facts.observed('ntp_servers') or not (targets or unresolved):
             return
-        local = {entry['address'] for interface in self.facts.value(('interfaces',)) or ()
-                 for family in ('ipv4', 'ipv6') for entry in (interface.get(family) or {}).get('addresses') or ()}
-        servers = set()
-        for server in self.facts.value(('system', 'ntp', 'servers')) or ():
-            if server.get('association_type') != 'server' or server.get('network_instance'):
-                continue
+        collisions = defaultdict(int)
+        unqualified_names = False
+        for row in self.facts.value(('system', 'ntp', 'servers')) or ():
             try:
-                address = ip_address(server['address'])
+                collisions[str(ip_address(row['address']))] += 1
             except ValueError:
-                continue
-            if str(address) not in local and not address.is_loopback and not address.is_unspecified:
-                servers.add(str(address))
-        if not servers:
+                unqualified_names = True
+        matchable = {str(address) for _, vrf, address in targets
+                     if vrf is None and collisions[str(address)] == 1 and not unqualified_names}
+        finding = self.findings.get(cid)
+        if not finding:
             return
         capture = self.capture('show ntp associations')
-        if not capture:
-            self.need('2.3.2', 'show ntp associations', 'ntp_associations')
-        elif any(row.configured and row.reach > 0 and row.address in servers
-                 for row in capture.result.value('ntp_associations') or ()):
-            self.update('2.3.2', 'A configured non-loopback NTP server has a reachable local association. '
-                        'Authentication was not evaluated.', (capture,), status=Status.PASS)
+        matches = [row for row in (capture.result.value('ntp_associations') or ()) if
+                   row.configured and row.address in matchable] if capture else []
+        note = []
+        if matches:
+            note.append(f'{len(matches)} association(s) match unique default-scope server addresses. '
+                        f'{sum(row.reach > 0 for row in matches)} report nonzero reach. '
+                        f'{sum(row.selected for row in matches)} report system-peer selection.')
+        if unresolved or len(matchable) != len(targets):
+            note.append('Unscoped output cannot qualify VRF associations, shared addresses or DNS names.')
+        if matches:
+            patch = self.patches.setdefault(cid, {})
+            patch['technical_observation'] = (' '.join(note) + ' Synchronization and authentication remain separate.')[:500]
+            patch['operational_sources'] = (self.version.capture_id, capture.capture_id)
 
     def evaluate(self):
         self.blockers['2.2.1'] = 'NORMATIVE_AMBIGUITY'

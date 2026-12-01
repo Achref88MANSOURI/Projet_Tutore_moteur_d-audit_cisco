@@ -9,9 +9,12 @@ def community_facts(engine, categories, *, terminal_inventory=False):
     from .coverage import summary
     pipeline = dict.fromkeys(('relevant_commands', 'unrecognized_commands', 'recognized_not_validated',
                               'validated_not_projected', 'projected_commands'), 0) if engine.os_family == 'iosxe' else None
-    facts['coverage']=summary(engine, terminal_inventory=terminal_inventory, pipeline=pipeline)
+    issues = [] if pipeline is not None else None
+    facts['coverage']=summary(engine, terminal_inventory=terminal_inventory, pipeline=pipeline, issues=issues)
     if pipeline is not None:
         facts['pipeline'] = pipeline
+    if issues:
+        facts['ikev2_issues'] = tuple(issues)
     for suffix,category in [('152','FORBIDDEN_152'),('153','FORBIDDEN_153')]:
         matching={line for line,value in categories.items() if value==category}
         witnesses=[line for line in matching & active if line>disabled]

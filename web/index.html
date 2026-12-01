@@ -1036,7 +1036,7 @@ $('export-findings').onclick = () => {
   if (configuredAudit) headers.push('Configured Status', 'Technical Observation', 'Operational Sources');
   else if (report.profile.benchmark_id === benchmarks.iosxe) headers.push('Technical Observation');
   const xe = report.profile.benchmark_id === benchmarks.iosxe;
-  if (xe) headers.push('Technical Status', 'Technical Scope', 'Technical Applicability', 'Technical Source', 'Technical Reason', 'Technical Limitations');
+  if (xe) headers.push('Technical Status', 'Technical Scope', 'Technical Applicability', 'Technical Source', 'Technical Reason', 'Technical Limitations', 'Technical Evidence Pointers', 'Technical Operational Sources');
   if (report.profile.analysis_revision) headers.push('Analysis Revision');
   const manifestLookup = {}; manifest.rules.forEach(r => { manifestLookup[r.control_id] = r; });
   const rows = report.findings.map(f => {
@@ -1049,7 +1049,8 @@ $('export-findings').onclick = () => {
     } else if (report.profile.benchmark_id === benchmarks.iosxe) values.push(f.technical_observation ?? '');
     if (xe) {
       const r = f.technical_result;
-      values.push(r?.status, r?.scope, r?.applicability, r?.source, r?.reason, r?.limitations.join(' | '));
+      values.push(r?.status, r?.scope, r?.applicability, r?.source, r?.reason, r?.limitations.join(' | '),
+                  r?.evidence.map(item => item.json_pointer).join(' '), r?.operational_sources.join(' '));
     }
     if (report.profile.analysis_revision) values.push(report.profile.analysis_revision);
     return values.map(escapeCsv);

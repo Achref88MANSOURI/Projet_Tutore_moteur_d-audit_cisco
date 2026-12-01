@@ -13,8 +13,8 @@ from .catalog.xe17_loader import CISIOSXE17Catalog, BENCHMARK_ID, XE17_SCOPE_ID,
 from .models import AuditReport, AuditStatus, CISAuditScope, Evidence, Finding, TechnicalResult
 from .rules.cis_routing import xe17_ospf_interface_keys
 from .rules.xe17 import Decision, Facts, EVALUATORS, review, verdict
-from .rules.xe17_configured import (REFINEMENTS, aaa_sources, supports_required_absence, ntp_relationship,
-                                   vty_bindings, vty_ipv6_observation)
+from .rules.xe17_configured import (REFINEMENTS, aaa_sources, ntp_relationship,
+                                   snmpv3_group_absence, supports_required_absence, tftp_source, vty_ipv6_observation)
 from .configuration_facts import ConfigurationEvidence
 
 # These shared controls have a semantic limitation even with correct ID
@@ -25,7 +25,6 @@ REVIEW_POSITIVE = {
     '1.5.2': 'The CIS procedure requires show snmp community; configuration absence does not certify agent state.',
     '1.5.3': 'The CIS procedure requires show snmp community; configuration absence does not certify agent state.',
     '1.5.9': 'The CIS procedure requires show snmp group; effective group inventory is unverified.',
-    '2.3.2': 'Remote server configuration alone does not demonstrate a live NTP association.',
 }
 # Guard old predicates against incomplete command families even on a negative
 # witness. These names are from the inspected producing coverage registry.
@@ -124,7 +123,8 @@ def native_evidence(facts, paths):
                            or path[:2] == ('security', 'acls') and path[-1] == 'name'
                            or path[:3] == ('system', 'logging', 'source_interfaces') and path[-1] == 'interface'
                            or path[:2] == ('system', 'ntp') and path[-1] == 'source_interface'
-                           or path[:3] == ('system', 'ntp', 'servers') and path[-1] == 'address'
+                           or path[:3] == ('system', 'ntp', 'servers') and path[-1] in ('address', 'network_instance')
+                           or path == ('system', 'file_transfer', 'tftp', 'source_interface')
                            or path[:2] == ('vpn', 'tunnels') and path[-1] in (
                                'mode', 'ipsec_profile_reference', 'local_endpoint', 'remote_endpoint', 'transport_network_instance'))
             if value not in enums and not public_path:
@@ -189,6 +189,8 @@ def _shared(c, previous, facts):
     elif status=='PASS' and c['id'] in REVIEW_POSITIVE:
         status='NEEDS_REVIEW';detail=REVIEW_POSITIVE[c['id']]+' '+detail
     # Hardware/applicability constraints are not transferred as a proof of N/A.
+    elif status == 'NOT_APPLICABLE' and c['id'] == '1.5.9' and snmpv3_group_absence(facts):
+        detail = 'No SNMPv3 group in the qualified complete persistent group configuration.'
     elif status=='NOT_APPLICABLE':
         status='NEEDS_REVIEW';detail='Applicability must be qualified for the XE17 device. '+detail
     app=previous.applicability if status!='NEEDS_REVIEW' else ('APPLICABLE' if previous.applicability=='APPLICABLE' else 'APPLICABILITY_UNKNOWN')
@@ -220,6 +222,43 @@ def _manual_finding(control, facts, previous, qualified):
         decision = vty_bindings(facts, controls_policy=True)
         scope = 'Configured VTY ACL definitions and associations'
         limits += ('Authorized source policy and effective access require separate evidence.',)
+    elif cid == '1.5.1' and facts.observed('xe17_snmp_agent_switch'):
+        path = ('system', 'snmp', 'enabled')
+        state = facts.value(path)
+        if type(state) is bool:
+            scope = 'Explicit SNMP agent setting'
+            decision = review(f'The configuration explicitly sets the SNMP agent {"enabled" if state else "disabled"}. '
+                              'The business need remains undetermined.', path, applicable=True, code='CONTEXT_REQUIRED')
+    elif cid == '2.1.2' and facts.observed('cdp_global_effective'):
+        path = ('system', 'ip_services', 'cdp_enabled')
+        state = facts.value(path)
+        if type(state) is bool:
+            scope = 'Global CDP service setting'
+            limits += ('Business exceptions and interface-level CDP use require separate evidence.',)
+            decision = verdict(not state, 'The configuration explicitly sets CDP ' + ('enabled.' if state else 'disabled.'), path)
+    elif cid == '2.1.3':
+        server = ('system', 'ip_services', 'bootp_server_enabled')
+        ignore = ('system', 'ip_services', 'dhcp_bootp_ignore')
+        paths = tuple(path for path, family in ((server, 'bootp_server_effective'), (ignore, 'dhcp_bootp_effective'))
+                      if facts.observed(family) and type(facts.value(path)) is bool)
+        if paths:
+            scope = 'BOOTP server and DHCP handling declarations'
+            settings = []
+            if server in paths:
+                settings.append('BOOTP server explicitly ' + ('enabled.' if facts.value(server) else 'disabled.'))
+            if ignore in paths:
+                settings.append('DHCP BOOTP ignore explicitly ' + ('enabled.' if facts.value(ignore) else 'disabled.'))
+            decision = (verdict(True, ' '.join(settings), *paths)
+                        if paths == (server, ignore) and facts.value(server) is False and facts.value(ignore) is True
+                        else review(' '.join(settings) + ' Effective BOOTP service needs qualification.', *paths, applicable=True))
+            limits += ('The CIS audit and remediation address distinct server and DHCP settings.',)
+    elif cid == '2.1.7' and facts.observed('classic_pad_effective'):
+        path = ('system', 'ip_services', 'pad_enabled')
+        state = facts.value(path)
+        if type(state) is bool:
+            scope = 'Configured PAD service setting'
+            limits += ('PAD availability and effective state depend on the device image.',)
+            decision = verdict(not state, 'PAD is explicitly ' + ('enabled.' if state else 'disabled.'), path)
     elif cid == '2.3.1.4':
         decision = ntp_relationship(facts)
         scope = 'Configured NTP server-to-key relationships'
@@ -305,16 +344,25 @@ def _manual_finding(control, facts, previous, qualified):
         elif any(row.get('version') == '3' for row in rows):
             decision = review('SNMPv3 users are declared. An independent user inventory is needed to establish their algorithms.',
                               applicable=True)
-    elif cid in ('1.5.5', '1.5.6') and facts.observed('snmp_communities'):
+    elif cid in ('1.5.5', '1.5.6') and facts.observed('snmp_communities', 'snmp_community_access'):
         rows = facts.value(('system', 'snmp', 'communities')) or ()
         valid = {(row.get('family'), row.get('name')) for row in facts.value(('security', 'acls')) or ()}
-        refs = [(family, row[field]) for row in rows
+        base = ('system', 'snmp', 'communities')
+        refs = [(family, row[field], base + (str(i), field)) for i, row in enumerate(rows)
                 for family, field in (('ipv4', 'access_list'), ('ipv6', 'access_list_v6')) if row.get(field)]
-        absent = sum(row.get('acl_restriction') == 'absent' for row in rows)
+        absent = tuple(base + (str(i), 'acl_restriction') for i, row in enumerate(rows)
+                       if row.get('acl_restriction') == 'absent')
         if refs or absent:
-            note = (f'Configuration: {sum(ref in valid for ref in refs)} of {len(refs)} SNMP ACL references match a represented ACL. '
-                    f'{absent} represented declaration(s) explicitly lack an ACL. Policy and effective access require review.')
             scope = 'Configured SNMP community ACL relationships'
+            limits += ('Authorized sources, ACL syntax equivalence and effective filtering require separate evidence.',)
+            if cid == '1.5.5' and absent:
+                decision = verdict(False, 'At least one represented community declaration explicitly lacks a source ACL.', *absent)
+            else:
+                matched = sum((family, name) in valid for family, name, _ in refs)
+                decision = review(f'{matched} of {len(refs)} references match an ACL of the same address family. '
+                                  f'{len(absent)} represented community declaration(s) explicitly lack a source ACL. '
+                                  'Scope and source policy require review.',
+                                  *(path for _, _, path in refs), *absent, applicable=True)
     elif cid == '3.3.2.2':
         decision = xe17_ospf_interface_keys(facts.document, complete=facts.complete)
         scope = 'Configured OSPFv2 adjacency interfaces and MD5 key declarations'
@@ -323,6 +371,10 @@ def _manual_finding(control, facts, previous, qualified):
         decision = aaa_sources(facts)
         scope = 'Configured AAA group, VRF and source-interface relationships'
         limits += ('Routing, server reachability and live AAA exchanges are undetermined.',)
+    elif cid == '2.4.4':
+        decision = tftp_source(facts)
+        scope = 'Configured TFTP IPv4 source and Loopback relationship'
+        limits += ('TFTP use, policy and the effective source for a transfer require separate evidence.',)
     elif cid.startswith(('3.3.1.', '3.3.2.')) or cid == '3.3.3.1':
         witness = previous.get(control['legacy_id'])
         if witness:
@@ -334,6 +386,10 @@ def _manual_finding(control, facts, previous, qualified):
     if decision or note:
         if decision is None:
             decision = review(note)
+        if decision.status in ('PASS', 'FAIL') and decision.applicability != 'APPLICABLE':
+            decision = review('Technical applicability is unresolved. ' + decision.reason, *decision.paths)
+        elif decision.status == 'NEEDS_REVIEW' and decision.applicability == 'NOT_APPLICABLE':
+            decision = review(decision.reason, *decision.paths)
         evidence = evidence or native_evidence(facts, decision.paths)
         result = TechnicalResult(status=AuditStatus(decision.status), scope=scope,
                                  applicability=decision.applicability, source='configuration',

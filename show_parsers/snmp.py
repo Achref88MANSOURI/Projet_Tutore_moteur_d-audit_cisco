@@ -149,10 +149,13 @@ def _groups(text):
             continue
         model = re.fullmatch(r'(v1|v2c|v3)(?:\s+(priv|auth|noauth))?', b.get('security model', ''), re.I)
         context = b.get('contextname')
+        default_context = bool(context and context.casefold() == '<no context specified>')
+        named_context = context if context and not context.startswith('<') else None
         row = SNMPGroup(group_id=pseudonym(b['groupname']),
                         security_model=model[1].lower() if model else 'unknown',
                         security_level=(model[2] or 'unknown').lower() if model else 'unknown',
-                        context_id=_view(context), context_known=context is not None,
+                        context_id=pseudonym(named_context) if named_context else None,
+                        context_known=default_context or named_context is not None,
                         read_view=_view(b.get('readview')), write_view=_view(b.get('writeview')),
                         notify_view=_view(b.get('notifyview')), state=_state(b), acl=_acl(b))
         identity = row.group_id, row.security_model, row.context_id

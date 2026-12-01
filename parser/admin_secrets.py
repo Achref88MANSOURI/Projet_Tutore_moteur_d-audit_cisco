@@ -31,7 +31,8 @@ def redact_ikev2(value, root):
         words = (payload or '').split()
         direction = words.pop(0).lower() if words and words[0].lower() in ('local', 'remote') else 'symmetric'
         if action:
-            return f'{action.lower()} pre-shared-key {direction}' if not words else MARKER
+            return (f'{action.lower()} pre-shared-key {direction}'
+                    if direction != 'symmetric' and not words else MARKER)
         fmt = words.pop(0).lower() if len(words) > 1 and words[0].lower() in ('0', '6', 'hex') else None
         if fmt is None and len(words) > 1 and words[0].isdigit():
             return MARKER
@@ -39,6 +40,8 @@ def redact_ikev2(value, root):
     inline = re.fullmatch(r'((?:(?:no|default)\s+)?authentication\s+(?:local|remote)\s+pre-share\s+key)\s+([06])\s+(.+)', value, re.I)
     if inline:
         return f'{inline[1]} {inline[2]} {MARKER}'
+    if re.match(r'^(?:(?:no|default)\s+)?authentication\s+(?:local|remote)\s+pre-share\s+\S', value, re.I):
+        return MARKER
     if re.match(r'^(?:(?:no|default)\s+)?authentication\s+(?:local|remote)\s+', value, re.I) and re.search(r'\s(?:key|password)\b', value, re.I):
         return MARKER
     if re.match(r'^(?:(?:no|default)\s+)?(?:keyring\b.*\spassword\b|ppk\b)', value, re.I):

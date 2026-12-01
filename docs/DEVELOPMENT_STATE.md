@@ -123,4 +123,11 @@
 - D–F · ACL VTY IPv4 et constat IPv6, qualification agent SNMP en amont des besoins, résultats techniques Manual et matrice des 33 contrôles. Périmètre officiel 84/51/33. [Rapport, fichiers et procédure](IOS_XE17_LOT02_REMEDIATION.md)
 - Vérifications techniques ciblées, 12 anciens JSON du lot valides et six endpoints locaux en HTTP 200. Reprise par l’équipe pour vérifier les prédicats et les variantes sur captures réelles. Aucun rejeu de campagne.
 
+## 18. Consolidation XE 17 après les lots 02 et 03
+
+- A–B · Validation directionnelle IKEv2 par règle, masquage des formes de retrait incertaines et diagnostic distinct des références VPN et du matériel PSK. `parser/`, `normalizer/domains/ikev2.py`, `audit/resolvers/vpn.py`.
+- C–D · SNMP rapproche les identités, contextes et moteurs. NTP 2.3.2 évalue une déclaration externe par portée et publie séparément les observations rattachables. `audit/cis_xe17.py`, `audit/resolvers/xe17_local.py`, `audit/rules/xe17_configured.py`.
+- E–G · Résultats Manual CDP, SNMP, BOOTP, PAD et TFTP, garde des sélecteurs OSPF et diagnostics IKEv2 bornés. [Rapport et procédure](IOS_XE17_LOT03_CONSOLIDATION.md). Les deux archives citées sont indisponibles sous `test/`.
+- Vérifications techniques réussies. 16 modules, 36 JSON archivés, 44 règles TTP IKEv2 et six endpoints HTTP 200. Prochaine étape par l’équipe sur captures indépendantes, avec contrôle des omissions de projection et des conflits entre sources.
+
 Règle de maintenance : conserver ce fichier court (objectif 80–120 lignes maximum), remplacer les informations obsolètes plutôt qu'ajouter des journaux. Écrire un checkpoint après chaque sous-tâche fonctionnelle, avant une campagne longue et avant de terminer. Réconcilier avec Git et le code ciblé au démarrage. Archiver les rapports détaillés ailleurs et les référencer plutôt que les recopier. Ne pas consigner les secrets ni les sorties CLI brutes. Ne pas démarrer la phase suivante sans demande.

@@ -4,6 +4,16 @@ import re
 
 
 PREFIX = 'xe17_ikev2_'
+AUTH_DIRECTIONS = frozenset({'local', 'remote'})
+PSK_DIRECTIONS = AUTH_DIRECTIONS | {'symmetric'}
+
+
+def direction_domain(rule):
+    if rule.startswith(PREFIX + 'profile_auth'):
+        return AUTH_DIRECTIONS
+    if rule.startswith(PREFIX + 'peer_key'):
+        return PSK_DIRECTIONS
+    return None
 
 
 def allowed(rule, node, nodes):
@@ -70,11 +80,11 @@ def decode(rule, values):
     direction = values.get('direction')
     fmt = values.get('credential_format')
     if rule.startswith('peer_key'):
-        if direction not in ('local', 'remote', 'symmetric') or fmt not in (None, '0', '6', 'hex'):
+        if direction not in PSK_DIRECTIONS or fmt not in (None, '0', '6', 'hex'):
             raise ValueError('Unsupported IKEv2 preshared key format')
     if rule.startswith('profile_auth'):
         method = values.get('auth_method')
-        if direction not in ('local', 'remote') or method not in ('pre-share', 'rsa-sig', 'ecdsa-sig', 'eap') or fmt not in (None, '0', '6'):
+        if direction not in AUTH_DIRECTIONS or method not in ('pre-share', 'rsa-sig', 'ecdsa-sig', 'eap') or fmt not in (None, '0', '6'):
             raise ValueError('Unsupported IKEv2 authentication')
         return {'method': method, **({'credential_configured': True, 'credential_format': fmt} if fmt else {})}
     if values.get('keyring_kind') not in (None, 'local', 'aaa'):

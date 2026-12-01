@@ -7,7 +7,7 @@ import hmac
 import json
 import secrets
 import time
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, StrictBool, StrictInt, StrictStr, model_validator
 from .models import AuditStatus
@@ -45,10 +45,21 @@ class ParsingPipeline(BaseModel):
         return self
 
 
+class IKEv2CoverageIssue(BaseModel):
+    model_config = ConfigDict(extra='forbid', frozen=True)
+    family: Literal['xe17_vpn_ikev2']
+    source_line: StrictInt = Field(ge=1)
+    stage: Literal['unrecognized_commands', 'recognized_not_validated', 'validated_not_projected']
+    rule: Annotated[StrictStr, Field(pattern=r'^[a-zA-Z0-9_]{1,100}$')] | None = None
+    fields: tuple[Literal['name', 'direction', 'credential_format', 'auth_method', 'keyring_kind', 'operands'], ...] = ()
+    reason: Literal['AMBIGUOUS_MATCH', 'NO_SUPPORTED_RULE', 'FIELD_OR_CONTEXT_VALIDATION', 'NO_QUALIFIED_PROJECTION']
+
+
 class CoverageDiagnostics(BaseModel):
     model_config = ConfigDict(extra='forbid', frozen=True)
     pipeline: ParsingPipeline
     incomplete_families: tuple[FamilyCoverage, ...]
+    ikev2_issues: tuple[IKEv2CoverageIssue, ...] = Field(default=(), max_length=128, exclude_if=lambda v: not v)
 
 
 class ConfigurationFacts(BaseModel):
@@ -60,6 +71,7 @@ class ConfigurationFacts(BaseModel):
     exhaustive: Literal[False] = False
     coverage: tuple[FamilyCoverage, ...] = ()
     pipeline: ParsingPipeline | None = Field(default=None, exclude_if=lambda value: value is None)
+    ikev2_issues: tuple[IKEv2CoverageIssue, ...] = Field(default=(), max_length=128, exclude_if=lambda v: not v)
 
 
 class ConfigurationEvidence(BaseModel):
@@ -105,7 +117,8 @@ class ConfigurationEvidence(BaseModel):
         if self.facts.pipeline is None:
             return None
         return CoverageDiagnostics(pipeline=self.facts.pipeline, incomplete_families=tuple(
-            item for item in self.facts.coverage if not item.covered and ':' not in item.family))
+            item for item in self.facts.coverage if not item.covered and ':' not in item.family),
+            ikev2_issues=self.facts.ikev2_issues)
 
 
 def evaluate_forbidden_community(control_id, document, context):

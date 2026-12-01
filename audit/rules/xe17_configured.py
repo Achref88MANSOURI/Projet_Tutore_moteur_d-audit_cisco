@@ -425,6 +425,73 @@ def syslog_source(facts):
     return _source_result(decisions) if decisions else review('The Syslog source setting is unresolved.')
 
 
+def snmpv3_group_absence(facts):
+    base = ('system', 'snmp')
+    return (facts.complete and facts.no_gap('snmp_groups', 'snmp_hosts', 'snmp_users')
+            and all(row.get('version') in ('v1', 'v2c') for row in facts.value(base + ('groups',)) or ())
+            and not any(row.get('version') == '3' for field in ('hosts', 'users')
+                        for row in facts.value(base + (field,)) or ()))
+
+
+def ntp_server_targets(facts):
+    """Separate configured external candidates from unresolved destinations."""
+    base = ('system', 'ntp', 'servers')
+    rows = facts.value(base) or ()
+    families = ('ntp_servers', 'xe17_interface_inventory', 'xe17_source_addressing', 'xe17_vrf_inventory')
+    if not facts.complete or not facts.no_gap(*families):
+        return (), ()
+    vrfs = {row['name'] for row in facts.value(('network_instances',)) or () if row['kind'] == 'L3VRF'}
+    local = {(interface.get('vrf'), ip_address(entry['address']))
+             for interface in facts.value(('interfaces',)) or ()
+             for family in ('ipv4', 'ipv6') for entry in (interface.get(family) or {}).get('addresses') or ()}
+    eligible, unresolved = [], []
+    for i, row in enumerate(rows):
+        if row.get('association_type') != 'server':
+            continue
+        path = base + (str(i), 'address')
+        vrf = row.get('network_instance')
+        try:
+            address = ip_address(row['address'])
+        except ValueError:
+            unresolved.append(path)
+            continue
+        if (vrf is not None and vrf not in vrfs) or address.is_link_local:
+            unresolved.append(path)
+        elif (vrf, address) not in local and not (address.is_unspecified or address.is_loopback or address.is_multicast):
+            eligible.append((path, vrf, address))
+    return eligible, unresolved
+
+
+def ntp_external_server(facts):
+    targets, unresolved = ntp_server_targets(facts)
+    if targets and facts.observed('ntp_servers'):
+        path, vrf, _ = targets[0]
+        paths = (path, path[:-1] + ('network_instance',)) if vrf else (path,)
+        reason = ('At least one external NTP server IP is explicitly configured in a qualified routing scope. '
+                  'Reachability, selection, synchronization and authentication require separate evidence.')
+        if any(target_vrf is not None for _, target_vrf, _ in targets):
+            reason += ' VRF observations remain unbound in the unscoped association format.'
+        if unresolved:
+            reason += ' Additional server destinations remain unresolved.'
+        return verdict(True, reason, *paths)
+    if unresolved:
+        return review('An NTP server name, link-local address or VRF could not be qualified as an external server.',
+                      *unresolved, applicable=True)
+    if facts.complete and facts.no_gap('ntp_servers') and not any(
+            row.get('association_type') == 'server' for row in facts.value(('system', 'ntp', 'servers')) or ()):
+        return verdict(False, 'No NTP server declaration exists in the qualified complete configuration.')
+    return review('No external server IP in a qualified routing scope is established.')
+
+
+def tftp_source(facts):
+    path = ('system', 'file_transfer', 'tftp', 'source_interface')
+    source = facts.value(path)
+    if source and facts.observed('tftp_source') and facts.complete and facts.no_gap(
+            'xe17_interface_inventory', 'xe17_source_addressing'):
+        return _source_interface(facts, source, path, None, {4})
+    return review('A qualified TFTP source declaration and interface inventory are required.', path)
+
+
 def ntp_source(facts):
     if not facts.complete or not facts.no_gap('ntp_source', 'ntp_servers', 'xe17_interface_inventory'):
         return review('NTP association, source or interface coverage is incomplete.')
@@ -454,4 +521,5 @@ def ntp_source(facts):
 
 REFINEMENTS = {'1.2.3': aux_applicability, '1.2.5': vty_bindings, '1.2.6': aux_applicability,
                '1.2.7': console_timeout, '1.2.8': vty_timeout, '2.2.7': syslog_source,
-               '2.3.1.2': ntp_keys, '2.3.1.3': ntp_relationship, '2.4.1': loopbacks, '2.4.3': ntp_source}
+               '2.3.1.2': ntp_keys, '2.3.1.3': ntp_relationship, '2.3.2': ntp_external_server,
+               '2.4.1': loopbacks, '2.4.3': ntp_source}

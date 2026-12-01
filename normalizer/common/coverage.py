@@ -9,7 +9,13 @@ origin/completeness of a file; no source text leaves this module.
 from parser.logging_commands import possible_destination
 
 
-def summary(engine, *, terminal_inventory=False, pipeline=None):
+IKEV2_DIAGNOSTIC_FIELDS = frozenset({
+    'name', 'direction', 'credential_format', 'auth_method', 'keyring_kind', 'operands',
+})
+MAX_COVERAGE_ISSUES = 128
+
+
+def summary(engine, *, terminal_inventory=False, pipeline=None, issues=None):
     counts={}
     effective = {}
     line_header_gaps = set()
@@ -193,14 +199,28 @@ def summary(engine, *, terminal_inventory=False, pipeline=None):
         if pipeline is not None:
             pipeline['relevant_commands'] += 1
             if not record:
-                pipeline['unrecognized_commands'] += 1
+                stage = 'unrecognized_commands'
             elif not validation.get('valid') or line in engine.ambiguous or any(
                     state != 'validated' for state in validation.get('fields', {}).values()):
-                pipeline['recognized_not_validated'] += 1
-            elif not (engine.is_complete(line) or line in engine.completed_history or line in engine.structural):
-                pipeline['validated_not_projected'] += 1
+                stage = 'recognized_not_validated'
+            elif line in engine.uncertain or not (
+                    engine.is_complete(line) or line in engine.completed_history or line in engine.structural):
+                stage = 'validated_not_projected'
             else:
-                pipeline['projected_commands'] += 1
+                stage = 'projected_commands'
+            pipeline[stage] += 1
+            if (issues is not None and len(issues) < MAX_COVERAGE_ISSUES
+                    and 'xe17_vpn_ikev2' in families and stage != 'projected_commands'):
+                issues.append(dict(
+                    family='xe17_vpn_ikev2', source_line=line, stage=stage,
+                    rule=record['rule'] if record else None,
+                    fields=tuple(sorted(IKEV2_DIAGNOSTIC_FIELDS.intersection(
+                        name for name, outcome in validation.get('fields', {}).items() if outcome != 'validated')))
+                    if stage == 'recognized_not_validated' else (),
+                    reason=('AMBIGUOUS_MATCH' if line in engine.ambiguous else
+                            'NO_SUPPORTED_RULE' if not record else
+                            'FIELD_OR_CONTEXT_VALIDATION' if stage == 'recognized_not_validated'
+                            else 'NO_QUALIFIED_PROJECTION')))
         known=bool(record and validation.get('valid') and line not in engine.failed
                    and line not in engine.ambiguous and line not in getattr(engine,'uncertain',set())
                    and all(v=='validated' for v in validation.get('fields',{}).values()))

@@ -3,6 +3,7 @@ from ipaddress import ip_address,ip_network
 import re
 from normalizer.common.addresses import asn,prefix_length
 from .eigrp_commands import validate as validate_eigrp
+from .ikev2_commands import direction_domain
 
 PROTOCOLS={'ip','ipv6','tcp','udp','icmp','icmp6','icmpv6','gre','esp','ahp','ospf','eigrp','igmp','pim','sctp','ipinip'}
 OPAQUE_FIELDS={'options','member','subject','value','method','expression'}
@@ -82,8 +83,9 @@ def validate_record(record):
             if key=='mss' and not 1<=int(value)<=65535:raise ValueError('MSS range')
             if key=='mtu' and not 64<=int(value)<=65535:raise ValueError('MTU range')
             if key=='percent' and not 0<=int(value)<=100:raise ValueError('Percentage')
-            if key=='direction' and str(value) not in ('in','out','input','output','ingress','egress','import','export','both'):raise ValueError('Direction')
             if key=='direction':
+                domain = direction_domain(rule) or ('in','out','input','output','ingress','egress','import','export','both')
+                if str(value) not in domain:raise ValueError('Direction')
                 choices={'bgp_route_map':{'in','out'},'if_acl4':{'in','out'},'if_acl6':{'in','out'},'services_access_class':{'in','out'},'if_service_policy':{'input','output'}}.get(rule)
                 if choices is not None and value not in choices:raise ValueError('Direction for this CLI concept')
             if key=='action' and value not in ('permit','deny'):raise ValueError('Action')

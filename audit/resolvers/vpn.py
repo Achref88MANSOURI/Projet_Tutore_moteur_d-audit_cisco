@@ -96,3 +96,56 @@ def resolve_vpn(facts):
             else:
                 reference('ikev2_proposal', path + (str(j),), name, proposals, ike)
     return tuple(relations)
+
+
+def ikev2_authentication_coverage(facts, relations):
+    """Describe configured PSK material without predicting the selected peer."""
+    if not facts.trusted:
+        return ()
+    ring_links = {r.path: r for r in relations if r.kind == 'ikev2_keyring'}
+    peer_inventory = {}
+    checks = []
+    for i, profile in enumerate(facts.value(CRYPTO + ('ikev2_profiles',)) or ()):
+        local = profile.get('local_authentication') or {}
+        remote = profile.get('remote_authentication') or ()
+        psk = [(direction, auth) for direction, methods in (('local', (local,)), ('remote', remote))
+               for auth in methods if auth.get('method') == 'pre-share']
+        if not psk:
+            continue
+        if not facts.no_gap('xe17_vpn_ikev2'):
+            checks.append('IKEv2 command coverage incomplete')
+            continue
+        directions = frozenset(direction for direction, auth in psk if not auth.get('credential_configured'))
+        if not directions:
+            checks.append('inline PSK material represented')
+            continue
+        if profile.get('keyring_kind') == 'aaa':
+            checks.append('AAA supplies PSK dynamically')
+            continue
+        path = CRYPTO + ('ikev2_profiles', str(i), 'keyring_reference')
+        link = ring_links[path]
+        if link.status != 'RESOLVED':
+            checks.append('PSK keyring ' + link.status.lower().replace('_', ' '))
+            continue
+        ring_path = link.targets[0][:-1]
+        if ring_path not in peer_inventory:
+            peers = facts.value(ring_path + ('peers',)) or ()
+            peer_inventory[ring_path] = {
+                (any(peer.get(field) for field in ('address', 'hostname', 'identity')),
+                 frozenset(key['direction'] for key in peer.get('credentials') or () if key.get('configured')))
+                for peer in peers
+            }
+        candidates = peer_inventory[ring_path]
+        usable = {keys for selected, keys in candidates if selected}
+        matched = {keys for keys in usable if 'symmetric' in keys or directions <= keys}
+        if not facts.complete:
+            checks.append('PSK peer inventory not qualified as complete')
+        elif not usable:
+            checks.append('no represented PSK peer with a lookup selector')
+        elif not matched:
+            checks.append('no represented lookup candidate with every required PSK direction')
+        elif matched != usable or any(not selected for selected, _ in candidates):
+            checks.append('PSK directions or selectors incomplete for some peer declarations')
+        else:
+            checks.append('PSK directions represented for every declared lookup candidate')
+    return tuple(checks)

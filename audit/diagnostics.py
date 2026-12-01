@@ -169,7 +169,7 @@ def evaluate_configuration_diagnostics(
         return tuple(diagnostics)
     if context.parser_coverage_trusted and context.configuration_evidence:
         from .catalog.xe17_loader import check_version
-        from .resolvers.vpn import resolve_vpn
+        from .resolvers.vpn import ikev2_authentication_coverage, resolve_vpn
         from .rules.xe17 import Facts
 
         configuration, _ = context.configuration_evidence
@@ -199,6 +199,13 @@ def evaluate_configuration_diagnostics(
                     diagnostic_id='XE17-VPN-' + kind.upper().replace('_', '-'), title=title,
                     status=status, severity='warning' if inconsistent else 'information',
                     summary=detail + '. Negotiated state and peer settings require separate evidence.'))
+            psk = Counter(ikev2_authentication_coverage(facts, relations))
+            if psk:
+                diagnostics.append(ConfigurationDiagnostic(
+                    diagnostic_id='XE17-VPN-IKEV2-PSK-COVERAGE', title='IKEv2 configured PSK material',
+                    status='NEEDS_REVIEW', severity='information',
+                    summary='; '.join(f'{count} profile(s): {state}' for state, count in sorted(psk.items()))
+                    + '. Peer matching, alternate authentication methods and negotiated state are separate.'))
     system = raw['system']
     bindings = ((system.get('management') or {}).get('http') or {}).get('access_classes') or ()
     known = {(row.get('family'), row.get('name')) for row in (raw.get('security') or {}).get('acls') or ()}

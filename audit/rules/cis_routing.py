@@ -5,6 +5,7 @@ properties may carry documented Cisco defaults or proven absence, but no rule
 parses CLI or claims an operational adjacency.
 """
 from dataclasses import dataclass, field
+from collections import Counter, defaultdict
 from audit.models import AuditStatus as S
 from audit.resolvers.routing import resolve_routing
 from audit.resolvers.routing_common import relevant_gap
@@ -432,28 +433,40 @@ def xe17_ospf_interface_keys(raw, *, complete):
         return Decision('NOT_APPLICABLE', absent, applicability='NOT_APPLICABLE')
     decisions, excluded = Decisions(), []
     applicable = False
-    known_interfaces = {interface_identity(row['name']) for row in raw.get('interfaces') or ()}
+    known_interfaces = Counter(interface_identity(row['name']) for row in raw.get('interfaces') or ())
+    selector_inventory = {}
     for scope, relation in _relations(raw, graph, decisions, 'ospf'):
         process = at(raw, scope.pointer)
         passive = relation.passive
-        selectors = [p['interface'] if isinstance(p, dict) else p for p in process.get('passive_interfaces') or ()]
-        selectors.extend(process.get('non_passive_interfaces') or ())
-        non_passive = {interface_identity(name) for name in process.get('non_passive_interfaces') or ()}
-        explicitly_passive = {interface_identity(p['interface'] if isinstance(p, dict) else p)
-                              for p in process.get('passive_interfaces') or ()}
+        if scope.pointer not in selector_inventory:
+            values, sources = defaultdict(set), defaultdict(list)
+            for field in ('passive_interfaces', 'non_passive_interfaces'):
+                for i, item in enumerate(process.get(field) or ()):
+                    identity = interface_identity(item['interface'] if isinstance(item, dict) else item)
+                    values[identity].add(item['passive'] if isinstance(item, dict) else field == 'passive_interfaces')
+                    sources[identity].append(f'{scope.pointer}/{field}/{i}' + ('/passive' if isinstance(item, dict) else ''))
+            selector_inventory[scope.pointer] = (
+                values, sources, any(not known_interfaces[name] for name in values),
+                any(known_interfaces[name] > 1 for name in values))
+        values, sources, unresolved, aliases = selector_inventory[scope.pointer]
         identity = interface_identity(relation.subject)
-        unresolved_selector = (any(interface_identity(name) not in known_interfaces for name in selectors)
-                               or identity in non_passive & explicitly_passive)
-        paths = relation.pointers + passive.pointers
-        if unresolved_selector or (identity not in non_passive and passive.status != 'RESOLVED' and not complete):
-            decisions.add(S.NEEDS_REVIEW, paths, 'OSPF passive state is not qualified for this interface')
-        elif passive.value is True and identity not in non_passive:
+        selected = values.get(identity, set())
+        paths = relation.pointers + passive.pointers + sources.get(identity, [])
+        if len(selected) > 1 or passive.status in ('AMBIGUOUS', 'UNRESOLVED_REFERENCE', 'NOT_SUPPORTED', 'PLATFORM_DEPENDENT'):
+            decisions.add(S.NEEDS_REVIEW, paths, 'OSPF passive settings for this interface are contradictory or unresolved')
+        elif aliases or known_interfaces[identity] != 1:
+            decisions.add(S.NEEDS_REVIEW, paths, 'OSPF passive selector or member alias is ambiguous')
+        elif unresolved:
+            decisions.add(S.NEEDS_REVIEW, paths, 'An OSPF passive selector does not identify a represented interface')
+        elif selected == {True} or not selected and passive.status == 'RESOLVED' and passive.value is True:
             excluded.extend(paths)
-        else:
-            # With complete membership and covered selectors, Cisco defaults
-            # to non-passive when no passive setting selects this interface.
+        elif (selected == {False} or passive.status == 'RESOLVED' and passive.value is False
+              or passive.status == 'UNKNOWN' and process.get('passive_default') is None
+              and _absence_qualified(graph, 'ospf', cid)):
             applicable = True
             _ospf_interface_key(raw, graph, decisions, relation)
+        else:
+            decisions.add(S.NEEDS_REVIEW, paths, 'No explicit passive setting or qualified non-passive default was established')
     for orphan in graph.orphans:
         if orphan.protocol == 'ospf':
             decisions.add(S.NEEDS_REVIEW, orphan.pointers, 'Unresolved OSPF reference')

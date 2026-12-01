@@ -23,6 +23,7 @@ DECISION_FIELDS = {
 MANUAL_FIELDS = {
     'show crypto key mypubkey rsa': ('rsa_keys',),
     'show snmp user': ('users',),
+    'show snmp engineid': ('local_engine', 'remote_engines'),
     'show cdp': ('cdp_enabled',),
     'show snmp': ('snmp_agent_enabled',),
     'show ip interface': ('interface_identity', 'proxy_arp'),

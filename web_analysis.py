@@ -158,6 +158,8 @@ def _validate_xe17_report(report, controls, scope_id):
             continue
         if (finding.execution_status != 'MANUAL' or result.evidence != finding.evidence
                 or not set(result.operational_sources) <= set(finding.operational_sources)
+                or (result.status.value == 'NOT_APPLICABLE') != (result.applicability == 'NOT_APPLICABLE')
+                or result.status.value in ('PASS', 'FAIL') and result.applicability != 'APPLICABLE'
                 or (result.source == 'configuration') != (not result.operational_sources)):
             raise ValueError('Inconsistent XE17 manual technical result')
 

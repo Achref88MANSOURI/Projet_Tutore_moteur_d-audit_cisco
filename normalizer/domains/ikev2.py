@@ -62,6 +62,12 @@ def _peer_field(state, peer, path, rule, values, decoded, line):
     remove = rule.endswith(('_remove', '_reset', '_no', '_default'))
     if rule.startswith('peer_key'):
         direction = values['direction']
+        if remove and direction != 'symmetric' and any(
+                key.direction == 'symmetric' for key in peer.credentials or ()):
+            # Cisco documents directed removal for an asymmetric key pair.
+            # A direction-specific reset on symmetric material needs qualification.
+            state.uncertain.add(line)
+            return
         value = IKEv2Credential(direction=direction, configured=True, format=values.get('credential_format'))
         _entry(state, peer, path, 'credentials', value, line, remove=remove,
                matches=lambda item: item.direction == direction or (not remove and
