@@ -1,0 +1,99 @@
+XE17-LAB-08#show running-config all
+Building configuration...
+
+Current configuration : 1927 bytes
+version 17.9
+!
+hostname XE17-LAB-08
+!
+no service password-encryption
+service timestamps debug datetime msec
+service timestamps log datetime msec
+cdp run
+no ip source-route
+service dhcp
+no service tcp-keepalives-in
+no service tcp-keepalives-out
+ip domain name lab8.example.invalid
+username labadmin privilege 15 password 0 LabOnlyUser08
+enable password 0 LabOnlyEnable08
+no aaa new-model
+ip ssh version 2
+ip ssh time-out 90
+ip ssh authentication-retries 5
+ip ssh rsa keypair-name XE17-LAB-08-SSH
+ip http server
+no ip http secure-server
+ip http authentication enable
+ip http max-connections 8
+ip http timeout-policy idle 600 life 1200 requests 100
+login on-success log
+no login on-failure log
+logging on
+logging buffered 4096 informational
+logging console debugging
+logging trap warnings
+archive
+ log config
+  no logging enable
+  hidekeys
+!
+no ntp authenticate
+ntp server 10.18.8.21
+snmp-server community public RW
+snmp-server community private RO
+banner motd ^CWelcome to the training router.^C
+!
+access-list 10 permit 10.18.8.0 0.0.0.255
+access-list 10 deny any log
+!
+interface Loopback0
+ ip address 10.255.18.8 255.255.255.255
+!
+interface GigabitEthernet0/0/0
+ description WAN-TRANSIT
+ ip address 192.0.2.33 255.255.255.252
+ ip proxy-arp
+ no ip redirects
+ no shutdown
+!
+interface GigabitEthernet0/0/1
+ description SITE-LAN
+ ip address 10.18.8.1 255.255.255.0
+ ip proxy-arp
+ no shutdown
+!
+interface GigabitEthernet0/0/2
+ description SECOND-TRANSIT
+ ip address 198.51.100.33 255.255.255.252
+ no ip proxy-arp
+ no shutdown
+!
+ip dhcp excluded-address 10.18.8.1 10.18.8.30
+ip dhcp pool OFFICE
+ network 10.18.8.0 255.255.255.0
+ default-router 10.18.8.1
+!
+ip route 0.0.0.0 0.0.0.0 192.0.2.34
+ip route 0.0.0.0 0.0.0.0 198.51.100.34 200
+!
+line con 0
+ exec-timeout 0 0
+ login local
+!
+line aux 0
+ no exec
+ exec-timeout 0 0
+!
+line vty 0 4
+ exec-timeout 0 0
+ login local
+ transport input telnet ssh
+!
+line vty 5 15
+ exec-timeout 0 0
+ login local
+ transport input telnet ssh
+!
+end
+XE17-LAB-08#

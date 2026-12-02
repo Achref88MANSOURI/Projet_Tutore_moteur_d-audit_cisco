@@ -1,0 +1,4 @@
+XE17-LAB-08#show ip ssh
+SSH Enabled - version 2.0
+Authentication timeout: 90 secs; Authentication retries: 5
+XE17-LAB-08#

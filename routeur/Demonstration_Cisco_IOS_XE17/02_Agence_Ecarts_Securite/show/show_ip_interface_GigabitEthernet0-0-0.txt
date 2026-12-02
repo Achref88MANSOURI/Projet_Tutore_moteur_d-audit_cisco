@@ -1,0 +1,8 @@
+XE17-LAB-08#show ip interface GigabitEthernet0/0/0
+GigabitEthernet0/0/0 is up, line protocol is up
+  Internet address is 192.0.2.33/30
+  Inbound access list is not set
+  Outgoing access list is not set
+  Proxy ARP is enabled
+  Local Proxy ARP is disabled
+XE17-LAB-08#

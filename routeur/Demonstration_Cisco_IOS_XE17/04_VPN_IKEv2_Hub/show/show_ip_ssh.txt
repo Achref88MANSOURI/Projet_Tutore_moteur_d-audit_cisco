@@ -1,0 +1,4 @@
+R-IKEV2-DUAL-SPOKE-13#show ip ssh
+SSH Enabled - version 2.0
+Authentication timeout: 55 secs; Authentication retries: 3
+R-IKEV2-DUAL-SPOKE-13#

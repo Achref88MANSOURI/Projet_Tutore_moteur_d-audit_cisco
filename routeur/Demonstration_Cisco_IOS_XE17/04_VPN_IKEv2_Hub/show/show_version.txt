@@ -1,0 +1,6 @@
+R-IKEV2-DUAL-SPOKE-13#show version
+Cisco IOS XE Software, Version 17.12.04
+R-IKEV2-DUAL-SPOKE-13 uptime is 2 weeks, 3 days
+System image file is "bootflash:packages.conf"
+cisco C8000V processor
+R-IKEV2-DUAL-SPOKE-13#

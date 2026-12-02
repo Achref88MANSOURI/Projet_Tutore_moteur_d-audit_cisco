@@ -1,0 +1,7 @@
+XE17-LAB-08#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+Loopback0                10.255.18.8     YES manual up                    up
+GigabitEthernet0/0/0     192.0.2.33      YES manual up                    up
+GigabitEthernet0/0/1     10.18.8.1       YES manual up                    up
+GigabitEthernet0/0/2     198.51.100.33   YES manual up                    up
+XE17-LAB-08#

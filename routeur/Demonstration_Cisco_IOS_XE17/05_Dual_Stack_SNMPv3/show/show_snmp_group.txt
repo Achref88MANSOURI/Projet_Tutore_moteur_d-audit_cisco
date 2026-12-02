@@ -1,0 +1,13 @@
+R-DUAL-STACK-MONITOR-14#show snmp group
+groupname: SECURE14                             security model:v3 priv
+contextname: <no context specified>         storage-type: nonvolatile
+readview : v1default                        writeview: <no writeview specified>
+notifyview: <no notifyview specified>
+row status: active       access-list: ADMIN-14
+
+groupname: LEGACY14                             security model:v3 auth
+contextname: <no context specified>         storage-type: nonvolatile
+readview : v1default                        writeview: <no writeview specified>
+notifyview: <no notifyview specified>
+row status: active       access-list: ADMIN-14
+R-DUAL-STACK-MONITOR-14#

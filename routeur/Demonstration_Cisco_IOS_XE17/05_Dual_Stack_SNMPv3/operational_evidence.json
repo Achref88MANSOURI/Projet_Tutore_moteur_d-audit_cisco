@@ -1,0 +1,1034 @@
+{
+  "version": "1.0.0",
+  "operation_id": "2841d88b4f864a7281199162efaf62eb",
+  "limitation": "MANUAL_CAPTURE_ORIGIN_AND_FRESHNESS_UNVERIFIED",
+  "security_context": {
+    "snmp_required": null,
+    "snmp_notifications_required": null,
+    "high_risk_interfaces": null,
+    "external_interfaces": null
+  },
+  "captures": [
+    {
+      "capture_id": "capture-1",
+      "target": {
+        "command": "show version",
+        "arguments": []
+      },
+      "scope": "global",
+      "collected_at": null,
+      "time_relation": "undated",
+      "identity": "hostname_matches",
+      "parser": "ios-version-v1",
+      "result": {
+        "status": "SUCCESS",
+        "exhaustive": false,
+        "fields": [
+          {
+            "name": "hostname",
+            "coverage": "OBSERVED",
+            "value": "R-DUAL-STACK-MONITOR-14"
+          },
+          {
+            "name": "image",
+            "coverage": "OBSERVED",
+            "value": "bootflash:packages.conf"
+          },
+          {
+            "name": "model",
+            "coverage": "OBSERVED",
+            "value": "C8000V"
+          },
+          {
+            "name": "os_family",
+            "coverage": "OBSERVED",
+            "value": "iosxe"
+          },
+          {
+            "name": "version",
+            "coverage": "OBSERVED",
+            "value": "17.12.04"
+          }
+        ]
+      },
+      "field_coverage": [
+        {
+          "name": "os_family",
+          "state": "OBSERVED"
+        },
+        {
+          "name": "version",
+          "state": "OBSERVED"
+        },
+        {
+          "name": "iosd_version",
+          "state": "UNKNOWN"
+        },
+        {
+          "name": "model",
+          "state": "OBSERVED"
+        },
+        {
+          "name": "image",
+          "state": "OBSERVED"
+        },
+        {
+          "name": "hostname",
+          "state": "OBSERVED"
+        }
+      ],
+      "declared_completeness": "unknown",
+      "qualified_completeness": "unknown",
+      "diagnostics": []
+    },
+    {
+      "capture_id": "capture-2",
+      "target": {
+        "command": "show ip ssh",
+        "arguments": []
+      },
+      "scope": "global",
+      "collected_at": null,
+      "time_relation": "undated",
+      "identity": "hostname_matches",
+      "parser": "ios-ssh-v1",
+      "result": {
+        "status": "SUCCESS",
+        "exhaustive": true,
+        "fields": [
+          {
+            "name": "enabled",
+            "coverage": "OBSERVED",
+            "value": true
+          },
+          {
+            "name": "ssh_version",
+            "coverage": "OBSERVED",
+            "value": "2.0"
+          },
+          {
+            "name": "timeout",
+            "coverage": "OBSERVED",
+            "value": 75
+          },
+          {
+            "name": "retries",
+            "coverage": "OBSERVED",
+            "value": 4
+          }
+        ]
+      },
+      "field_coverage": [
+        {
+          "name": "ssh_version",
+          "state": "OBSERVED"
+        },
+        {
+          "name": "enabled",
+          "state": "OBSERVED"
+        },
+        {
+          "name": "timeout",
+          "state": "OBSERVED"
+        },
+        {
+          "name": "retries",
+          "state": "OBSERVED"
+        },
+        {
+          "name": "rsa_keys_absent",
+          "state": "UNKNOWN"
+        }
+      ],
+      "declared_completeness": "unknown",
+      "qualified_completeness": "unknown",
+      "diagnostics": []
+    },
+    {
+      "capture_id": "capture-3",
+      "target": {
+        "command": "show crypto key mypubkey rsa",
+        "arguments": []
+      },
+      "scope": "global",
+      "collected_at": null,
+      "time_relation": "undated",
+      "identity": "hostname_matches",
+      "parser": "ios-rsa-v1",
+      "result": {
+        "status": "SUCCESS",
+        "exhaustive": true,
+        "fields": [
+          {
+            "name": "rsa_keys",
+            "coverage": "OBSERVED",
+            "value": [
+              {
+                "key_name": "R-DUAL-STACK-MONITOR-14-RSA",
+                "usage": "general_purpose",
+                "generated_at": "09:30:00 UTC Nov 15 2026",
+                "announced_bits": 3072,
+                "decoded_bits": 3072,
+                "decode_state": "VALID_DER",
+                "size_consistency": "consistent",
+                "fingerprint": "23fdf76b74d3edd8bd55b79cfe603ef60bee8f3fd5f46fec52820635724df61b",
+                "storage": "private-config",
+                "protection": "unknown",
+                "exportable": false
+              }
+            ]
+          }
+        ]
+      },
+      "field_coverage": [
+        {
+          "name": "rsa_keys",
+          "state": "OBSERVED"
+        }
+      ],
+      "declared_completeness": "unknown",
+      "qualified_completeness": "unknown",
+      "diagnostics": []
+    },
+    {
+      "capture_id": "capture-4",
+      "target": {
+        "command": "show ip http server status",
+        "arguments": []
+      },
+      "scope": "global",
+      "collected_at": null,
+      "time_relation": "undated",
+      "identity": "hostname_matches",
+      "parser": "xe17-http-v1",
+      "result": {
+        "status": "SUCCESS",
+        "exhaustive": false,
+        "fields": [
+          {
+            "name": "http_enabled",
+            "coverage": "OBSERVED",
+            "value": false
+          },
+          {
+            "name": "http_auth_method",
+            "coverage": "OBSERVED",
+            "value": "local"
+          },
+          {
+            "name": "http_max_connections",
+            "coverage": "OBSERVED",
+            "value": 4
+          },
+          {
+            "name": "http_idle_seconds",
+            "coverage": "OBSERVED",
+            "value": 600
+          },
+          {
+            "name": "http_life_seconds",
+            "coverage": "OBSERVED",
+            "value": 1200
+          },
+          {
+            "name": "http_request_limit",
+            "coverage": "OBSERVED",
+            "value": 100
+          },
+          {
+            "name": "https_enabled",
+            "coverage": "OBSERVED",
+            "value": true
+          }
+        ]
+      },
+      "field_coverage": [
+        {
+          "name": "http_enabled",
+          "state": "OBSERVED"
+        },
+        {
+          "name": "https_enabled",
+          "state": "OBSERVED"
+        },
+        {
+          "name": "http_auth_method",
+          "state": "OBSERVED"
+        },
+        {
+          "name": "http_max_connections",
+          "state": "OBSERVED"
+        },
+        {
+          "name": "http_idle_seconds",
+          "state": "OBSERVED"
+        },
+        {
+          "name": "http_life_seconds",
+          "state": "OBSERVED"
+        },
+        {
+          "name": "http_request_limit",
+          "state": "OBSERVED"
+        }
+      ],
+      "declared_completeness": "unknown",
+      "qualified_completeness": "unknown",
+      "diagnostics": []
+    },
+    {
+      "capture_id": "capture-5",
+      "target": {
+        "command": "show ip http server secure status",
+        "arguments": []
+      },
+      "scope": "global",
+      "collected_at": null,
+      "time_relation": "undated",
+      "identity": "hostname_matches",
+      "parser": "xe17-http-v1",
+      "result": {
+        "status": "SUCCESS",
+        "exhaustive": false,
+        "fields": [
+          {
+            "name": "https_enabled",
+            "coverage": "OBSERVED",
+            "value": true
+          }
+        ]
+      },
+      "field_coverage": [
+        {
+          "name": "https_enabled",
+          "state": "OBSERVED"
+        }
+      ],
+      "declared_completeness": "unknown",
+      "qualified_completeness": "unknown",
+      "diagnostics": []
+    },
+    {
+      "capture_id": "capture-6",
+      "target": {
+        "command": "show logging",
+        "arguments": []
+      },
+      "scope": "global",
+      "collected_at": null,
+      "time_relation": "undated",
+      "identity": "hostname_matches",
+      "parser": "ios-logging-v1",
+      "result": {
+        "status": "SUCCESS",
+        "exhaustive": true,
+        "fields": [
+          {
+            "name": "logging_enabled",
+            "coverage": "OBSERVED",
+            "value": true
+          },
+          {
+            "name": "console_enabled",
+            "coverage": "OBSERVED",
+            "value": true
+          },
+          {
+            "name": "console_severity",
+            "coverage": "OBSERVED",
+            "value": 2
+          },
+          {
+            "name": "trap_enabled",
+            "coverage": "OBSERVED",
+            "value": true
+          },
+          {
+            "name": "trap_severity",
+            "coverage": "OBSERVED",
+            "value": 6
+          }
+        ]
+      },
+      "field_coverage": [
+        {
+          "name": "logging_enabled",
+          "state": "OBSERVED"
+        },
+        {
+          "name": "console_enabled",
+          "state": "OBSERVED"
+        },
+        {
+          "name": "console_severity",
+          "state": "OBSERVED"
+        },
+        {
+          "name": "trap_enabled",
+          "state": "OBSERVED"
+        },
+        {
+          "name": "trap_severity",
+          "state": "OBSERVED"
+        }
+      ],
+      "declared_completeness": "unknown",
+      "qualified_completeness": "unknown",
+      "diagnostics": []
+    },
+    {
+      "capture_id": "capture-7",
+      "target": {
+        "command": "show cdp",
+        "arguments": []
+      },
+      "scope": "global",
+      "collected_at": null,
+      "time_relation": "undated",
+      "identity": "hostname_matches",
+      "parser": "ios-cdp-v1",
+      "result": {
+        "status": "SUCCESS",
+        "exhaustive": true,
+        "fields": [
+          {
+            "name": "cdp_enabled",
+            "coverage": "OBSERVED",
+            "value": false
+          }
+        ]
+      },
+      "field_coverage": [
+        {
+          "name": "cdp_enabled",
+          "state": "OBSERVED"
+        }
+      ],
+      "declared_completeness": "unknown",
+      "qualified_completeness": "unknown",
+      "diagnostics": []
+    },
+    {
+      "capture_id": "capture-8",
+      "target": {
+        "command": "show ntp associations",
+        "arguments": []
+      },
+      "scope": "global",
+      "collected_at": null,
+      "time_relation": "undated",
+      "identity": "hostname_matches",
+      "parser": "xe17-ntp-v1",
+      "result": {
+        "status": "SUCCESS",
+        "exhaustive": false,
+        "fields": [
+          {
+            "name": "ntp_associations",
+            "coverage": "OBSERVED",
+            "value": [
+              {
+                "address": "10.73.14.21",
+                "stratum": 2,
+                "reach": 255,
+                "selected": true,
+                "configured": true
+              }
+            ]
+          }
+        ]
+      },
+      "field_coverage": [
+        {
+          "name": "ntp_associations",
+          "state": "OBSERVED"
+        }
+      ],
+      "declared_completeness": "unknown",
+      "qualified_completeness": "unknown",
+      "diagnostics": []
+    },
+    {
+      "capture_id": "capture-9",
+      "target": {
+        "command": "show line",
+        "arguments": [
+          "0"
+        ]
+      },
+      "scope": "line",
+      "collected_at": null,
+      "time_relation": "undated",
+      "identity": "hostname_matches",
+      "parser": "ios-lines-v2",
+      "result": {
+        "status": "SUCCESS",
+        "exhaustive": true,
+        "fields": [
+          {
+            "name": "line_identity",
+            "coverage": "OBSERVED",
+            "value": 0
+          },
+          {
+            "name": "idle_exec_seconds",
+            "coverage": "OBSERVED",
+            "value": 300
+          },
+          {
+            "name": "timeout_state",
+            "coverage": "OBSERVED",
+            "value": "enabled"
+          }
+        ]
+      },
+      "field_coverage": [
+        {
+          "name": "tty_inventory",
+          "state": "UNKNOWN"
+        },
+        {
+          "name": "line_identity",
+          "state": "OBSERVED"
+        },
+        {
+          "name": "line_type",
+          "state": "UNKNOWN"
+        },
+        {
+          "name": "idle_exec_seconds",
+          "state": "OBSERVED"
+        },
+        {
+          "name": "timeout_state",
+          "state": "OBSERVED"
+        },
+        {
+          "name": "transport_input",
+          "state": "UNKNOWN"
+        },
+        {
+          "name": "transport_output",
+          "state": "UNKNOWN"
+        }
+      ],
+      "declared_completeness": "unknown",
+      "qualified_completeness": "unknown",
+      "diagnostics": []
+    },
+    {
+      "capture_id": "capture-10",
+      "target": {
+        "command": "show snmp group",
+        "arguments": []
+      },
+      "scope": "global",
+      "collected_at": null,
+      "time_relation": "undated",
+      "identity": "hostname_matches",
+      "parser": "ios-snmp-v1",
+      "result": {
+        "status": "SUCCESS",
+        "exhaustive": true,
+        "fields": [
+          {
+            "name": "groups",
+            "coverage": "OBSERVED",
+            "value": [
+              {
+                "group_id": "snmp-1305d19aa8742aa76a4a5dfc616fd9dc2622c2d69329d706f6d5ea66124b3579",
+                "security_model": "v3",
+                "security_level": "priv",
+                "context_id": null,
+                "context_known": true,
+                "read_view": "snmp-6e49dbcc0819f78024e146e248df19ba66b5e7886530825ab696e4707f630707",
+                "write_view": null,
+                "notify_view": null,
+                "state": "active",
+                "acl": {
+                  "state": "present",
+                  "name": "ADMIN-14"
+                }
+              },
+              {
+                "group_id": "snmp-d0db70aa22c6ba3de1f11555ad747e2196904dcd788276aa3f7eee41fb894729",
+                "security_model": "v3",
+                "security_level": "auth",
+                "context_id": null,
+                "context_known": true,
+                "read_view": "snmp-6e49dbcc0819f78024e146e248df19ba66b5e7886530825ab696e4707f630707",
+                "write_view": null,
+                "notify_view": null,
+                "state": "active",
+                "acl": {
+                  "state": "present",
+                  "name": "ADMIN-14"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "field_coverage": [
+        {
+          "name": "groups",
+          "state": "OBSERVED"
+        }
+      ],
+      "declared_completeness": "complete",
+      "qualified_completeness": "complete",
+      "diagnostics": []
+    },
+    {
+      "capture_id": "capture-11",
+      "target": {
+        "command": "show snmp user",
+        "arguments": []
+      },
+      "scope": "global",
+      "collected_at": null,
+      "time_relation": "undated",
+      "identity": "hostname_matches",
+      "parser": "ios-snmp-v1",
+      "result": {
+        "status": "SUCCESS",
+        "exhaustive": true,
+        "fields": [
+          {
+            "name": "users",
+            "coverage": "OBSERVED",
+            "value": [
+              {
+                "user_id": "snmp-bc67958fe8bbf59e27973acdfc1a8bc550c1b22464e50951d01300edab1cc564",
+                "engine_id": "80000009030002000000000E",
+                "group_id": "snmp-1305d19aa8742aa76a4a5dfc616fd9dc2622c2d69329d706f6d5ea66124b3579",
+                "auth_protocol": "SHA",
+                "privacy_protocol": "AES128",
+                "state": "active",
+                "acl": {
+                  "state": "unknown",
+                  "name": null
+                }
+              },
+              {
+                "user_id": "snmp-7746161d4219d29350839d110e9bdb7165791b80a8cd94fc238fc660aecfc5eb",
+                "engine_id": "80000009030002000000000E",
+                "group_id": "snmp-d0db70aa22c6ba3de1f11555ad747e2196904dcd788276aa3f7eee41fb894729",
+                "auth_protocol": "SHA",
+                "privacy_protocol": "NONE",
+                "state": "active",
+                "acl": {
+                  "state": "unknown",
+                  "name": null
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "field_coverage": [
+        {
+          "name": "users",
+          "state": "OBSERVED"
+        }
+      ],
+      "declared_completeness": "complete",
+      "qualified_completeness": "complete",
+      "diagnostics": []
+    },
+    {
+      "capture_id": "capture-12",
+      "target": {
+        "command": "show snmp engineid",
+        "arguments": []
+      },
+      "scope": "global",
+      "collected_at": null,
+      "time_relation": "undated",
+      "identity": "hostname_matches",
+      "parser": "ios-snmp-v1",
+      "result": {
+        "status": "SUCCESS",
+        "exhaustive": true,
+        "fields": [
+          {
+            "name": "local_engine",
+            "coverage": "OBSERVED",
+            "value": "80000009030002000000000E"
+          },
+          {
+            "name": "remote_engines",
+            "coverage": "OBSERVED",
+            "value": []
+          }
+        ]
+      },
+      "field_coverage": [
+        {
+          "name": "local_engine",
+          "state": "OBSERVED"
+        },
+        {
+          "name": "remote_engines",
+          "state": "OBSERVED"
+        }
+      ],
+      "declared_completeness": "complete",
+      "qualified_completeness": "complete",
+      "diagnostics": []
+    },
+    {
+      "capture_id": "capture-13",
+      "target": {
+        "command": "show snmp community",
+        "arguments": []
+      },
+      "scope": "global",
+      "collected_at": null,
+      "time_relation": "undated",
+      "identity": "hostname_matches",
+      "parser": "ios-snmp-v1",
+      "result": {
+        "status": "SUCCESS",
+        "exhaustive": true,
+        "fields": [
+          {
+            "name": "communities",
+            "coverage": "OBSERVED",
+            "value": [
+              {
+                "category": "other",
+                "state": "active",
+                "acl": {
+                  "state": "present",
+                  "name": "ADMIN-14"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "field_coverage": [
+        {
+          "name": "communities",
+          "state": "OBSERVED"
+        },
+        {
+          "name": "snmp_agent_enabled",
+          "state": "UNKNOWN"
+        }
+      ],
+      "declared_completeness": "complete",
+      "qualified_completeness": "complete",
+      "diagnostics": []
+    },
+    {
+      "capture_id": "capture-14",
+      "target": {
+        "command": "show line",
+        "arguments": []
+      },
+      "scope": "global",
+      "collected_at": null,
+      "time_relation": "undated",
+      "identity": "hostname_matches",
+      "parser": "ios-lines-v2",
+      "result": {
+        "status": "SUCCESS",
+        "exhaustive": true,
+        "fields": [
+          {
+            "name": "tty_inventory",
+            "coverage": "OBSERVED",
+            "value": [
+              {
+                "absolute_id": 0,
+                "relative_id": 0,
+                "displayed_id": "CTY0",
+                "line_type": "CTY"
+              },
+              {
+                "absolute_id": 1,
+                "relative_id": 0,
+                "displayed_id": "VTY0",
+                "line_type": "VTY"
+              },
+              {
+                "absolute_id": 2,
+                "relative_id": 1,
+                "displayed_id": "VTY1",
+                "line_type": "VTY"
+              },
+              {
+                "absolute_id": 3,
+                "relative_id": 2,
+                "displayed_id": "VTY2",
+                "line_type": "VTY"
+              },
+              {
+                "absolute_id": 4,
+                "relative_id": 3,
+                "displayed_id": "VTY3",
+                "line_type": "VTY"
+              },
+              {
+                "absolute_id": 5,
+                "relative_id": 4,
+                "displayed_id": "VTY4",
+                "line_type": "VTY"
+              },
+              {
+                "absolute_id": 6,
+                "relative_id": 5,
+                "displayed_id": "VTY5",
+                "line_type": "VTY"
+              },
+              {
+                "absolute_id": 7,
+                "relative_id": 6,
+                "displayed_id": "VTY6",
+                "line_type": "VTY"
+              },
+              {
+                "absolute_id": 8,
+                "relative_id": 7,
+                "displayed_id": "VTY7",
+                "line_type": "VTY"
+              },
+              {
+                "absolute_id": 9,
+                "relative_id": 8,
+                "displayed_id": "VTY8",
+                "line_type": "VTY"
+              },
+              {
+                "absolute_id": 10,
+                "relative_id": 9,
+                "displayed_id": "VTY9",
+                "line_type": "VTY"
+              },
+              {
+                "absolute_id": 11,
+                "relative_id": 10,
+                "displayed_id": "VTY10",
+                "line_type": "VTY"
+              },
+              {
+                "absolute_id": 12,
+                "relative_id": 11,
+                "displayed_id": "VTY11",
+                "line_type": "VTY"
+              },
+              {
+                "absolute_id": 13,
+                "relative_id": 12,
+                "displayed_id": "VTY12",
+                "line_type": "VTY"
+              },
+              {
+                "absolute_id": 14,
+                "relative_id": 13,
+                "displayed_id": "VTY13",
+                "line_type": "VTY"
+              },
+              {
+                "absolute_id": 15,
+                "relative_id": 14,
+                "displayed_id": "VTY14",
+                "line_type": "VTY"
+              },
+              {
+                "absolute_id": 16,
+                "relative_id": 15,
+                "displayed_id": "VTY15",
+                "line_type": "VTY"
+              }
+            ]
+          }
+        ]
+      },
+      "field_coverage": [
+        {
+          "name": "tty_inventory",
+          "state": "OBSERVED"
+        },
+        {
+          "name": "line_identity",
+          "state": "UNKNOWN"
+        },
+        {
+          "name": "line_type",
+          "state": "UNKNOWN"
+        },
+        {
+          "name": "idle_exec_seconds",
+          "state": "UNKNOWN"
+        },
+        {
+          "name": "timeout_state",
+          "state": "UNKNOWN"
+        },
+        {
+          "name": "transport_input",
+          "state": "UNKNOWN"
+        },
+        {
+          "name": "transport_output",
+          "state": "UNKNOWN"
+        }
+      ],
+      "declared_completeness": "complete",
+      "qualified_completeness": "complete",
+      "diagnostics": []
+    },
+    {
+      "capture_id": "capture-15",
+      "target": {
+        "command": "show snmp",
+        "arguments": []
+      },
+      "scope": "global",
+      "collected_at": null,
+      "time_relation": "undated",
+      "identity": "hostname_matches",
+      "parser": "ios-snmp-v1",
+      "result": {
+        "status": "SUCCESS",
+        "exhaustive": true,
+        "fields": [
+          {
+            "name": "snmp_agent_enabled",
+            "coverage": "OBSERVED",
+            "value": true
+          }
+        ]
+      },
+      "field_coverage": [
+        {
+          "name": "snmp_agent_enabled",
+          "state": "OBSERVED"
+        }
+      ],
+      "declared_completeness": "unknown",
+      "qualified_completeness": "unknown",
+      "diagnostics": []
+    },
+    {
+      "capture_id": "capture-16",
+      "target": {
+        "command": "show snmp host",
+        "arguments": []
+      },
+      "scope": "global",
+      "collected_at": null,
+      "time_relation": "undated",
+      "identity": "hostname_matches",
+      "parser": "ios-snmp-v1",
+      "result": {
+        "status": "SUCCESS",
+        "exhaustive": true,
+        "fields": [
+          {
+            "name": "hosts",
+            "coverage": "OBSERVED",
+            "value": [
+              {
+                "destination": "10.73.14.25",
+                "port": 162,
+                "version": "3",
+                "notification_mode": "traps",
+                "security_level": "priv",
+                "user_id": "snmp-bc67958fe8bbf59e27973acdfc1a8bc550c1b22464e50951d01300edab1cc564",
+                "identity_present": true
+              }
+            ]
+          }
+        ]
+      },
+      "field_coverage": [
+        {
+          "name": "hosts",
+          "state": "OBSERVED"
+        }
+      ],
+      "declared_completeness": "complete",
+      "qualified_completeness": "complete",
+      "diagnostics": []
+    }
+  ],
+  "needs": [
+    {
+      "reason_code": "NORMATIVE_AMBIGUITY",
+      "controls": [
+        "1.1.5",
+        "2.2.1"
+      ],
+      "target": null,
+      "required_fields": [],
+      "condition": null
+    },
+    {
+      "reason_code": "CONTEXT_REQUIRED",
+      "controls": [
+        "1.2.1",
+        "1.2.4",
+        "1.5.1",
+        "1.5.5",
+        "1.5.6",
+        "1.5.7",
+        "1.5.8",
+        "2.1.2",
+        "2.1.3",
+        "2.1.7",
+        "2.4.2",
+        "2.4.4",
+        "3.1.3"
+      ],
+      "target": null,
+      "required_fields": [
+        "business_context"
+      ],
+      "condition": null
+    },
+    {
+      "reason_code": "MANUAL_CONTROL",
+      "controls": [
+        "1.5.4",
+        "1.5.10",
+        "2.1.1.1.3",
+        "2.1.1.2",
+        "2.3.1.4",
+        "3.1.1",
+        "3.1.2",
+        "3.3.1.1",
+        "3.3.1.2",
+        "3.3.1.3",
+        "3.3.1.4",
+        "3.3.1.5",
+        "3.3.1.6",
+        "3.3.1.7",
+        "3.3.1.8",
+        "3.3.1.9",
+        "3.3.2.1",
+        "3.3.2.2",
+        "3.3.3.1"
+      ],
+      "target": null,
+      "required_fields": [],
+      "condition": null
+    },
+    {
+      "reason_code": "TOPOLOGY_REQUIRED",
+      "controls": [
+        "3.1.4",
+        "3.2.1",
+        "3.2.2"
+      ],
+      "target": null,
+      "required_fields": [
+        "topology"
+      ],
+      "condition": null
+    }
+  ]
+}

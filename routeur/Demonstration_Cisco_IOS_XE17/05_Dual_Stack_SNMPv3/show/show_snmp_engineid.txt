@@ -1,0 +1,4 @@
+R-DUAL-STACK-MONITOR-14#show snmp engineid
+Local SNMP engineID: 80000009030002000000000E
+Remote Engine ID          IP-addr          Port
+R-DUAL-STACK-MONITOR-14#

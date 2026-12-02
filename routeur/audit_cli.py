@@ -3,10 +3,82 @@
 No device access, no supplementary SHOW and no serialization of private facts.
 """
 import argparse
+from html import escape
 import json
 from pathlib import Path
+import re
+from tempfile import TemporaryDirectory
+from zipfile import ZIP_DEFLATED, ZipFile
 from cis_operation import analyze
 from audit.catalog.xe17_loader import BENCHMARK_ID, LEGACY_ID, BenchmarkMismatch
+
+
+def _finding_html(finding):
+    technical = finding.get('technical_result')
+    status = finding['status']
+    technical_na = (status == 'NEEDS_REVIEW' and technical
+                    and technical['status'] == technical['applicability'] == 'NOT_APPLICABLE')
+    summary = ('Technique NOT_APPLICABLE · CIS officiel NEEDS_REVIEW' if technical_na else status)
+    body = []
+    show_reason = finding['reason'] and (not technical_na or finding.get('review_reason'))
+    if show_reason:
+        body.append(f"<p>{escape(finding['reason'])}</p>")
+    if technical:
+        body.append('<h3>Constat technique</h3><p>' + escape(' · '.join(
+            technical[key] for key in ('status', 'scope', 'applicability', 'source'))) + '</p>')
+        if technical['reason'] != finding['reason'] or not show_reason:
+            body.append(f"<p>{escape(technical['reason'])}</p>")
+        if technical['limitations']:
+            body.append('<ul>' + ''.join(f'<li>{escape(limit)}</li>' for limit in technical['limitations']) + '</ul>')
+    elif finding.get('technical_observation') and finding['technical_observation'] != finding['reason']:
+        body.append(f"<p>{escape(finding['technical_observation'])}</p>")
+    evidence = finding['evidence'] + (technical['evidence'] if technical else [])
+    proofs = dict.fromkeys(
+        (item['json_pointer'], json.dumps(item['observed_value'], ensure_ascii=False)) for item in evidence)
+    if proofs:
+        body.append('<h3>Preuves de configuration</h3><dl>' + ''.join(
+            f'<dt><code>{escape(pointer)}</code></dt><dd>{escape(value)}</dd>' for pointer, value in proofs) + '</dl>')
+    heading = escape(f"{finding['check_id']} · {finding['title']}")
+    return (f'<details open data-check-id="{escape(finding["check_id"])}" data-status="{escape(status)}">'
+            f'<summary>{heading} <strong>{escape(summary)}</strong></summary>{"".join(body)}</details>')
+
+
+def _report_html(hostname, normalized, audit):
+    title = f'Rapport d’audit CIS · {escape(hostname)}'
+    profile = escape(audit['profile']['name'])
+    version = escape(normalized.get('device', {}).get('software_version') or 'Version non renseignée')
+    counts = ''.join(f'<li>{escape(status)} <strong>{count}</strong></li>' for status, count in audit['counts'].items())
+    findings = ''.join(_finding_html(finding) for finding in audit['findings'])
+    return f"""<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>{title}</title><style>
+body{{margin:24px auto;padding:0 16px;max-width:68rem;font:1rem/1.45 system-ui,sans-serif;color:#192a40;overflow-wrap:anywhere}}
+header{{background:#142840;color:white;padding:20px;border-radius:8px}}
+summary{{cursor:pointer;font-weight:600}} summary strong{{color:#415975;margin-left:.45rem}}
+details{{border:1px solid #d4dee8;border-radius:6px;margin-block:8px;padding:10px}}
+dd{{white-space:pre-wrap}} h3{{font-size:1rem}} @page{{size:A4;margin:13mm}}
+@media print{{header{{background:white;color:#111;padding:0}}summary,h2,h3{{break-after:avoid}}}}
+</style></head><body><main>
+<header><h1>{title}</h1><p>{profile} · {version} · Configuration seule</p></header>
+<section><h2>Synthèse des verdicts CIS</h2><ul>{counts}</ul></section>
+<section><h2>Résultats détaillés</h2>{findings}</section></main></body></html>
+"""
+
+
+def _write_archive(output, normalized, audit):
+    hostname = normalized.get('system', {}).get('identity', {}).get('hostname') or 'equipement'
+    slug = re.sub(r'[^A-Za-z0-9_.-]', '_', hostname.strip())[:120].rstrip('.') or 'equipement'
+    name = f'Audit_{slug}.zip'
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=output.parent, prefix='.audit-') as staging:
+        staged = Path(staging) / name
+        with ZipFile(staged, 'w', compression=ZIP_DEFLATED) as archive:
+            archive.writestr('report.html', _report_html(hostname, normalized, audit))
+            for filename, value in (('normalized.json', normalized), ('audit.json', audit)):
+                archive.writestr(filename, json.dumps(value, ensure_ascii=False, indent=2) + '\n')
+        output.mkdir(exist_ok=False)
+        return staged.replace(output / name)
 
 
 def main(argv=None) -> int:
@@ -28,22 +100,14 @@ def main(argv=None) -> int:
         result = analyze(source.read_text(encoding='utf-8-sig'), os_family=args.os_family,
                          input_completeness=args.input_completeness, profile_level=args.profile_level,
                          include_lower=not args.only_level, benchmark=args.benchmark)
-        outputs = {
-            'normalized.json': result.normalized,
-            'report.json': result.audit.model_dump(mode='json'),
-            'provenance.json': result.provenance,
-        }
-        encoded = {name: json.dumps(value, ensure_ascii=False, indent=2) + '\n' for name, value in outputs.items()}
-        output.mkdir(parents=True, exist_ok=False)
-        for name, value in encoded.items():
-            (output / name).write_text(value, encoding='utf-8')
+        archive = _write_archive(output, result.normalized, result.audit.model_dump(mode='json'))
     except BenchmarkMismatch as exc:
         parser.error(str(exc))
     except Exception:
         print('Analysis or export failed. No raw exception or configuration is displayed.')
         return 2
     print(json.dumps(result.audit.counts, sort_keys=True))
-    print(output)
+    print(archive)
     return 0
 
 if __name__ == '__main__':

@@ -1,0 +1,161 @@
+R-IKEV2-DUAL-SPOKE-13#show running-config all
+Building configuration...
+
+Current configuration : 3854 bytes
+version 17.12
+hostname R-IKEV2-DUAL-SPOKE-13
+!
+service password-encryption
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no cdp run
+no ip source-route
+no service dhcp
+service tcp-keepalives-in
+service tcp-keepalives-out
+ip domain name site13.example.invalid
+username netops privilege 1 secret 8 $8$Q13UK7T9n3PzL8$A15rFce32sbgY/aBWmv.atuq3JRcH0PxjQeEaHZnen2
+enable secret 8 $8$Q13EK7T9n3PzL8$tshALnviNV9lWnUn7sMvCZtzbTVjiaPRKG6v4zXnANw
+aaa new-model
+aaa authentication login default local
+aaa authentication enable default enable
+ip ssh version 2
+ip ssh time-out 55
+ip ssh authentication-retries 3
+ip ssh rsa keypair-name R-IKEV2-DUAL-SPOKE-13-RSA
+no ip http server
+no ip http secure-server
+ip http authentication local
+ip http max-connections 2
+ip http timeout-policy idle 300 life 1200 requests 100
+ip http access-class ipv4 ADMIN-13
+login on-success log
+login on-failure log
+logging on
+logging buffered 64000 informational
+logging console critical
+logging trap informational
+logging host 10.73.13.20
+logging source-interface Loopback7
+archive
+ log config
+  logging enable
+  hidekeys
+!
+ntp authenticate
+ntp authentication-key 31 md5 022A055924080338625A1948563C415A 7
+ntp trusted-key 31
+ntp server 10.73.13.21 key 31
+ntp source Loopback7
+no snmp-server
+banner exec ^CRestricted management access.^C
+banner login ^CAuthorized staff only.^C
+banner motd ^CIsolated engineering lab.^C
+!
+ip access-list standard ADMIN-13
+ 10 permit 10.73.13.0 0.0.0.255
+ 90 deny any log
+!
+crypto ikev2 proposal HUB-PROP
+ encryption aes-cbc-256
+ integrity sha256
+ prf sha256
+ group 14
+!
+crypto ikev2 policy HUB-POL
+ match address local 203.0.113.82
+ proposal HUB-PROP
+!
+crypto ikev2 keyring HUB-KEYRING
+ peer SPOKE-1
+  address 203.0.113.83
+  pre-shared-key local LabOnlyIke13Local1
+  pre-shared-key remote LabOnlyIke13Remote1
+ peer SPOKE-2
+  address 203.0.113.84
+  pre-shared-key local LabOnlyIke13Local2
+  pre-shared-key remote LabOnlyIke13Remote2
+!
+crypto ikev2 profile SPOKE-IKE-1
+ match identity remote address 203.0.113.83 255.255.255.255
+ authentication local pre-share
+ authentication remote pre-share
+ keyring local HUB-KEYRING
+!
+crypto ikev2 profile SPOKE-IKE-2
+ match identity remote address 203.0.113.84 255.255.255.255
+ authentication local pre-share
+ authentication remote pre-share
+ keyring local HUB-KEYRING
+!
+crypto ipsec transform-set HUB-TS esp-aes 256 esp-sha256-hmac
+ mode tunnel
+!
+crypto ipsec profile SPOKE-IPSEC-1
+ set transform-set HUB-TS
+ set ikev2-profile SPOKE-IKE-1
+ set pfs group14
+!
+crypto ipsec profile SPOKE-IPSEC-2
+ set transform-set HUB-TS
+ set ikev2-profile SPOKE-IKE-2
+ set pfs group14
+!
+interface Loopback7
+ ip address 10.254.73.13 255.255.255.255
+ no ip proxy-arp
+ no shutdown
+!
+interface GigabitEthernet1
+ ip address 203.0.113.82 255.255.255.248
+ description VPN-WAN
+ no ip proxy-arp
+ no ip redirects
+ no shutdown
+!
+interface GigabitEthernet2
+ ip address 10.73.13.1 255.255.255.0
+ description HUB-LAN
+ no ip proxy-arp
+ no shutdown
+!
+interface Tunnel41
+ ip address 172.31.41.1 255.255.255.252
+ description SPOKE-1
+ tunnel source GigabitEthernet1
+ tunnel mode ipsec ipv4
+ tunnel destination 203.0.113.83
+ tunnel protection ipsec profile SPOKE-IPSEC-1
+ no shutdown
+!
+interface Tunnel42
+ ip address 172.31.42.1 255.255.255.252
+ description SPOKE-2
+ tunnel source GigabitEthernet1
+ tunnel mode ipsec ipv4
+ tunnel destination 203.0.113.84
+ tunnel protection ipsec profile SPOKE-IPSEC-2
+ no shutdown
+!
+ip route 0.0.0.0 0.0.0.0 203.0.113.81
+ip route 10.81.0.0 255.255.0.0 172.31.41.2
+ip route 10.82.0.0 255.255.0.0 172.31.42.2
+!
+line con 0
+ exec-timeout 5 0
+ login authentication default
+!
+line vty 0 4
+ exec-timeout 3 0
+ login authentication default
+ access-class ADMIN-13 in
+ transport input ssh
+!
+line vty 5 15
+ exec-timeout 8 0
+ login authentication default
+ access-class ADMIN-13 in
+ transport input ssh
+!
+end
+R-IKEV2-DUAL-SPOKE-13#

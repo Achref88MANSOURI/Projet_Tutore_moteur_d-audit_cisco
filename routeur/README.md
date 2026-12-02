@@ -6,6 +6,7 @@ L’analyse peut être complétée par des sorties `show` collectées manuelleme
 
 ## Sommaire
 
+- [Extrait des tests réalisés](#extrait-des-tests-réalisés)
 - [Fonctionnalités](#fonctionnalités)
 - [Référentiels et périmètre](#référentiels-et-périmètre)
 - [Architecture et fonctionnement](#architecture-et-fonctionnement)
@@ -23,6 +24,26 @@ L’analyse peut être complétée par des sorties `show` collectées manuelleme
 - [Documentation complémentaire](#documentation-complémentaire)
 - [Contexte académique et auteurs](#contexte-académique-et-auteurs)
 
+## Extrait des tests réalisés
+
+Le dossier [Demonstration_Cisco_IOS_XE17/](Demonstration_Cisco_IOS_XE17/) présente un extrait des campagnes de validation du moteur Cisco IOS XE 17, selon le CIS Benchmark v2.2.2 (Level 1 + Level 2). Chaque scénario contient la configuration source, les captures `show` complémentaires, le JSON normalisé, les résultats d’audit JSON, les preuves opérationnelles et le rapport HTML final.
+
+| Scénario | Domaine principal | Assertions réussies | Rapport final |
+| --- | --- | ---: | --- |
+| [01 — OSPF multi-aires](Demonstration_Cisco_IOS_XE17/01_OSPF_Multi_Aires/) | Routage OSPF et authentification | 34/34 | [HTML](Demonstration_Cisco_IOS_XE17/01_OSPF_Multi_Aires/report.html) |
+| [02 — Agence avec écarts de sécurité](Demonstration_Cisco_IOS_XE17/02_Agence_Ecarts_Securite/) | Administration, DHCP, double WAN et non-conformités volontaires | 37/37 | [HTML](Demonstration_Cisco_IOS_XE17/02_Agence_Ecarts_Securite/report.html) |
+| [03 — AAA RADIUS et VRF](Demonstration_Cisco_IOS_XE17/03_AAA_RADIUS_VRF/) | Authentification et accounting centralisés | 34/34 | [HTML](Demonstration_Cisco_IOS_XE17/03_AAA_RADIUS_VRF/report.html) |
+| [04 — VPN IKEv2 Hub](Demonstration_Cisco_IOS_XE17/04_VPN_IKEv2_Hub/) | VPN IPsec, profils IKEv2 et tunnels | 41/41 | [HTML](Demonstration_Cisco_IOS_XE17/04_VPN_IKEv2_Hub/report.html) |
+| [05 — Dual-stack SNMPv3](Demonstration_Cisco_IOS_XE17/05_Dual_Stack_SNMPv3/) | IPv4/IPv6 et supervision SNMPv3 | 34/34 | [HTML](Demonstration_Cisco_IOS_XE17/05_Dual_Stack_SNMPv3/report.html) |
+| **Total** | | **180/180** | |
+
+La campagne du 2 décembre 2026 a traité **5 configurations**, reconnu **72/72 captures `show`** et projeté **425/425 commandes pertinentes recensées**. Après enrichissement, 238 des 255 instances Automated ont obtenu un verdict conclusif (`PASS`, `FAIL` ou `NOT_APPLICABLE`), soit **93,33 %**. Il s’agit d’un taux de résolution, et non d’un taux d’exactitude.
+
+- [Description détaillée des scénarios](Demonstration_Cisco_IOS_XE17/README.md)
+- [Méthodologie et résultats des tests](Demonstration_Cisco_IOS_XE17/TESTS.md)
+
+Ces résultats portent sur des configurations et captures de laboratoire reconstituées. Ils ne constituent pas une validation exhaustive sur des équipements physiques. Les conditions d’exécution, notamment l’état local modifié du dépôt, sont documentées dans `TESTS.md`.
+
 ## Fonctionnalités
 
 | Fonctionnalité | Description |
@@ -35,7 +56,7 @@ L’analyse peut être complétée par des sorties `show` collectées manuelleme
 | Provenance | Relie les preuves aux chemins JSON et, lorsque l’association est établie, aux lignes CLI pertinentes. |
 | Diagnostics | Signale des incohérences de configuration en dehors du catalogue CIS. |
 | Constats techniques | Documente ce que les preuves établissent pour certains contrôles Manual. |
-| Restitution et exports | Propose un tableau de bord local, le JSON normalisé, l’audit JSON, un tableau CSV et un rapport HTML autonome. |
+| Restitution et exports | Propose un tableau de bord local, un rapport HTML autonome, des résultats JSON et un téléchargement ZIP. |
 
 ## Référentiels et périmètre
 
@@ -182,7 +203,7 @@ Les exemples supposent un fichier utilisateur complet de la famille choisie. Pou
 .\.venv\Scripts\python.exe audit_cli.py .\configuration.txt --os-family iosxe --benchmark CIS_IOS_XE_17_V2_2_2 --input-completeness complete --output .\outputs\audit-xe17
 ```
 
-Le dossier de sortie doit être nouveau et distinct du fichier d’entrée. Il reçoit `normalized.json`, le rapport détaillé `report.json` et `provenance.json`. IOS 15 impose le profil cumulatif. Avec XE 17, `--profile-level 1` limite l’analyse au Level 1. Le niveau par défaut est 2 et inclut le Level 1, sauf avec `--only-level`. Cette CLI traite la configuration seule. Les captures complémentaires passent par le dashboard, `/api/analyze` ou le point d’entrée Python.
+Le dossier de sortie doit être nouveau et distinct du fichier d’entrée. Il reçoit `Audit_<hostname>.zip`, qui contient `report.html`, `normalized.json` et `audit.json`. IOS 15 impose le profil cumulatif. Avec XE 17, `--profile-level 1` limite l’analyse au Level 1. Le niveau par défaut est 2 et inclut le Level 1, sauf avec `--only-level`. Cette CLI traite la configuration seule. Les captures complémentaires passent par le dashboard, `/api/analyze` ou le point d’entrée Python.
 
 ## API et intégration Python
 
@@ -238,7 +259,7 @@ $resultat.audit.counts
 | `provenance` | Toujours présente. Peut être dégradée si les associations ne sont pas utilisables. |
 | `diagnostics` | Toujours présents. Liste éventuellement vide de diagnostics hors CIS. |
 | `routing_resolution` | Résolution de routage produite par l’analyse. Le contrat admet `null`. |
-| `audit_export` | Projection HTTP du rapport destinée au téléchargement JSON. |
+| `audit_export` | Projection HTTP historique conservée pour les clients API. |
 | `duration_ms` | Durée de traitement mesurée par le serveur HTTP. |
 | `operational_evidence` | Présent en mode enrichi. Contient les captures projetées, leur qualification et les besoins restants. |
 | `configured_audit`, `operation_id` | Présents pour XE enrichi. Donnent le rapport configuré de la même analyse et l’identifiant de l’opération. |
@@ -288,24 +309,25 @@ Le rapport HTML présente deux ratios, indéterminés lorsque leur dénominateur
 
 ## Rapports et exports
 
-Dans le dashboard, les noms reprennent le nom de base du fichier importé. Après une saisie directe, le nom de base par défaut est `configuration`.
+Le dashboard télécharge les fichiers séparément ou ensemble dans `Audit_<hostname>.zip`. Le nom d’équipement provient de la configuration normalisée. Après modification de la configuration, des captures ou du contexte, relancer l’analyse avant de télécharger les résultats.
 
 | Format web | Nom généré | Contenu et usage |
 | --- | --- | --- |
-| Configuration JSON | `<nom>-norm.json` | Modèle normalisé pour le traitement automatisé ou l’intégration. |
-| Audit JSON | `<nom>.json` | Profil, périmètre, compteurs, diagnostics et projection des contrôles (`check_id`, `title`, `status`, `applicability`). Certains compléments opérationnels sont inclus lorsque disponibles. Le champ `audit` de `/api/analyze` contient les fiches détaillées. |
-| CSV | `<nom>.csv` | Tableau avec classifications, verdicts, motifs et recommandations, pour le suivi et l’analyse tabulaire. |
-| HTML | `<nom>.html` | Rapport autonome détaillé pour consultation, communication et impression. |
+| HTML | `report.html` | Rapport final autonome pour consultation et impression. |
+| Configuration JSON | `normalized.json` | Modèle normalisé RouterContractV1 pour le traitement automatisé. |
+| Audit JSON | `audit.json` | Résultats CIS finaux avec profil, compteurs, verdicts, motifs et constats techniques. |
+| Preuves opérationnelles JSON | `operational_evidence.json` | Observations structurées et qualification, si des captures ont été traitées. |
+
+Le ZIP contient les trois premiers fichiers et ajoute `operational_evidence.json` lorsque des captures ont été traitées.
 
 ### Rapport HTML autonome
 
-Cliquer sur **Exporter le rapport HTML**, puis ouvrir le fichier téléchargé dans le navigateur. L’export est généré côté navigateur, contient ses propres styles et interactions et s’ouvre hors ligne.
+Cliquer sur **Télécharger le rapport HTML**, puis ouvrir le fichier dans le navigateur. Le rapport du dashboard est généré localement, contient ses propres styles et interactions et s’ouvre hors ligne.
 
-- **Identification et synthèse**. Équipement, version logicielle, référentiel, mode, source, complétude, date de génération, compteurs officiels et résultats par famille. Les métadonnées techniques incluent l’empreinte `analysis_revision` lorsqu’elle est disponible.
-- **Lecture des écarts**. Accès direct aux non-conformités et recommandations, aux contrôles à vérifier et aux demandes de captures, aux constats techniques Manual et aux diagnostics complémentaires.
-- **Résultats détaillés**. Les fiches regroupent les preuves par entité. Les objets et collections apparaissent sous forme de propriétés, listes, tableaux ou fiches. Le volet technique conserve la valeur originale et son JSON Pointer. Les lignes CLI qualifiées gardent leur numéro et leur rôle. Les fiches peuvent inclure des recommandations et références.
-- **Enrichissement**. Lorsque les données sont disponibles, le rapport compare les verdicts configurés et enrichis et relie les contrôles aux captures associées. Les captures indiquent leurs champs, leur couverture et leur qualification.
-- **Navigation et impression**. Le sommaire relie les sections aux contrôles repliables. La recherche porte sur l’identifiant ou l’intitulé. Les filtres couvrent le verdict, la famille et la classification. Le bouton **Imprimer / enregistrer en PDF** ouvre l’impression du navigateur, avec une mise en page A4 prévue pour le rapport complet.
+- **Identification et synthèse**. Équipement, référentiel, mode, compteurs officiels et résultats par famille.
+- **Résultats détaillés**. Les fiches regroupent les motifs, preuves et limites. Les constats de non-applicabilité qualifiés restent distincts des verdicts officiels.
+- **Preuves opérationnelles**. Les fiches renvoient aux observations associées et à leur qualification.
+- **Navigation et impression**. La recherche et les filtres parcourent les fiches. Le bouton **Imprimer / enregistrer en PDF** ouvre l’impression A4 du rapport complet.
 
 ## Organisation du code
 
@@ -349,6 +371,10 @@ Cliquer sur **Exporter le rapport HTML**, puis ouvrir le fichier téléchargé d
 │   └── transaction.py
 ├── web/index.html
 ├── tests/
+├── Demonstration_Cisco_IOS_XE17/
+│   ├── README.md
+│   ├── TESTS.md
+│   └── ... (5 scénarios documentés)
 ├── docs/
 ├── wheelhouse/
 ├── cli.py

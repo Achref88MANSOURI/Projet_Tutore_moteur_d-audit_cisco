@@ -1,0 +1,5 @@
+R-IKEV2-DUAL-SPOKE-13#show ntp associations
+address         ref clock       st   when   poll reach  delay  offset   disp
+*~10.73.13.21       198.51.100.53   2     15     64   377   1.234   0.100    1.23
+ * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured
+R-IKEV2-DUAL-SPOKE-13#

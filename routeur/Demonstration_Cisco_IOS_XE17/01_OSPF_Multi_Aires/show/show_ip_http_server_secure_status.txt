@@ -1,0 +1,4 @@
+R-OSPF-AREA-BORDER-11#show ip http server secure status
+HTTP secure server status: Disabled
+HTTP secure server port: 443
+R-OSPF-AREA-BORDER-11#

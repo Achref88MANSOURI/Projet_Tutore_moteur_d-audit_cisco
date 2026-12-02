@@ -1,0 +1,5 @@
+R-DUAL-STACK-MONITOR-14#show snmp host
+Notification host: 10.73.14.25 udp-port: 162   type: trap
+user: observer14    security model: v3 priv
+traps: 00001000.00000000.00000000
+R-DUAL-STACK-MONITOR-14#

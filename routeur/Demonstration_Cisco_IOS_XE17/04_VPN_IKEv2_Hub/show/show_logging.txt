@@ -1,0 +1,8 @@
+R-IKEV2-DUAL-SPOKE-13#show logging
+Syslog logging: enabled (0 messages dropped, 0 messages rate-limited)
+    Console logging: level critical, 0 messages logged
+    Trap logging: level informational, 0 message lines logged
+        Logging to 10.73.13.20 (udp port 514, audit disabled, link up),
+        0 message lines logged
+Log Buffer (64000 bytes):
+R-IKEV2-DUAL-SPOKE-13#

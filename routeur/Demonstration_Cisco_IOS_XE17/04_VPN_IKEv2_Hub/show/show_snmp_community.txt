@@ -1,0 +1,3 @@
+R-IKEV2-DUAL-SPOKE-13#show snmp community
+%SNMP agent not enabled
+R-IKEV2-DUAL-SPOKE-13#

@@ -1,0 +1,11 @@
+XE17-LAB-08#show snmp community
+Community name: public
+Community Index: public
+Community SecurityName: public
+storage-type: nonvolatile        active
+
+Community name: private
+Community Index: private
+Community SecurityName: private
+storage-type: nonvolatile        active
+XE17-LAB-08#

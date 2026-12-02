@@ -1,0 +1,4 @@
+R-IKEV2-DUAL-SPOKE-13#show ip http server secure status
+HTTP secure server status: Disabled
+HTTP secure server port: 443
+R-IKEV2-DUAL-SPOKE-13#

@@ -1,0 +1,6 @@
+XE17-LAB-08#show logging
+Syslog logging: enabled (0 messages dropped, 0 messages rate-limited)
+    Console logging: level debugging, 0 messages logged
+    Trap logging: level warnings, 0 message lines logged
+Log Buffer (4096 bytes):
+XE17-LAB-08#

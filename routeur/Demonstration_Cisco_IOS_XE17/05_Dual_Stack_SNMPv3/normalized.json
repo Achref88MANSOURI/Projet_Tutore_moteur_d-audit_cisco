@@ -1,0 +1,861 @@
+{
+  "contract_version": "1.0.0",
+  "device": {
+    "vendor": null,
+    "platform": null,
+    "software_version": "17.12",
+    "role": null
+  },
+  "system": {
+    "identity": {
+      "hostname": "R-DUAL-STACK-MONITOR-14",
+      "domain_name": "site14.example.invalid",
+      "domain_name_setting": "configured",
+      "banners": [
+        {
+          "type": "exec",
+          "text_present": true
+        },
+        {
+          "type": "login",
+          "text_present": true
+        },
+        {
+          "type": "motd",
+          "text_present": true
+        }
+      ]
+    },
+    "management": {
+      "ssh": {
+        "authentication_retries": 4,
+        "version_setting": "configured",
+        "enabled": null,
+        "version": 2,
+        "timeout_seconds": 75,
+        "timeout_setting": "configured",
+        "session_limit": null,
+        "rsa_keypair_name": "R-DUAL-STACK-MONITOR-14-RSA",
+        "source_interface": null,
+        "pubkey_chain_enabled": null,
+        "domain_list": null,
+        "domain_lookup_enabled": null,
+        "login_block_for": null
+      },
+      "telnet": {
+        "enabled": null
+      },
+      "http": {
+        "access_classes": [
+          {
+            "family": "ipv4",
+            "acl": "ADMIN-14"
+          }
+        ],
+        "authentication_setting": "configured",
+        "max_connections": 4,
+        "max_connections_setting": "configured",
+        "timeout_idle_seconds": 600,
+        "timeout_life_seconds": 1200,
+        "timeout_request_limit": 100,
+        "timeout_policy_setting": "configured",
+        "enabled": false,
+        "authentication": "local"
+      },
+      "https": {
+        "enabled": true,
+        "authentication": null
+      },
+      "lines": [
+        {
+          "name": "con 0",
+          "allowed_transports": null,
+          "idle_timeout_seconds": 300,
+          "timeout_setting": "configured",
+          "authentication_setting": "configured",
+          "access_list": null,
+          "access_list_vrf": null,
+          "access_list_direction": null,
+          "authentication": {
+            "method": "aaa",
+            "method_list": "default"
+          },
+          "logging_synchronous": null,
+          "privilege_level": null,
+          "stopbits": null,
+          "screen_length": null,
+          "preferred_transports": null,
+          "exec_disabled": null,
+          "login_disabled": false,
+          "transport_output": null,
+          "transport_preferred": null,
+          "exec_shell_enabled": null,
+          "exec_banner": null,
+          "motd_banner": null,
+          "accounting_commands": null,
+          "accounting_exec": null,
+          "accounting_connection": null,
+          "accounting_system": null
+        },
+        {
+          "name": "vty 0 4",
+          "allowed_transports": [
+            "ssh"
+          ],
+          "idle_timeout_seconds": 300,
+          "timeout_setting": "configured",
+          "transport_input_setting": "configured",
+          "authentication_setting": "configured",
+          "access_list": "ADMIN-14",
+          "access_list_vrf": null,
+          "access_list_direction": "in",
+          "access_classes": [
+            {
+              "family": "ipv4",
+              "direction": "in",
+              "setting": "configured",
+              "name": "ADMIN-14",
+              "vrf_also": null
+            },
+            {
+              "family": "ipv6",
+              "direction": "in",
+              "setting": "configured",
+              "name": "V6-ADMIN-14",
+              "vrf_also": null
+            }
+          ],
+          "authentication": {
+            "method": "aaa",
+            "method_list": "default"
+          },
+          "logging_synchronous": null,
+          "privilege_level": null,
+          "stopbits": null,
+          "screen_length": null,
+          "preferred_transports": null,
+          "exec_disabled": null,
+          "login_disabled": false,
+          "transport_output": null,
+          "transport_preferred": null,
+          "exec_shell_enabled": null,
+          "exec_banner": null,
+          "motd_banner": null,
+          "accounting_commands": null,
+          "accounting_exec": null,
+          "accounting_connection": null,
+          "accounting_system": null
+        },
+        {
+          "name": "vty 5 15",
+          "allowed_transports": [
+            "ssh"
+          ],
+          "idle_timeout_seconds": 600,
+          "timeout_setting": "configured",
+          "transport_input_setting": "configured",
+          "authentication_setting": "configured",
+          "access_list": "ADMIN-14",
+          "access_list_vrf": null,
+          "access_list_direction": "in",
+          "access_classes": [
+            {
+              "family": "ipv4",
+              "direction": "in",
+              "setting": "configured",
+              "name": "ADMIN-14",
+              "vrf_also": null
+            },
+            {
+              "family": "ipv6",
+              "direction": "in",
+              "setting": "configured",
+              "name": "V6-ADMIN-14",
+              "vrf_also": null
+            }
+          ],
+          "authentication": {
+            "method": "aaa",
+            "method_list": "default"
+          },
+          "logging_synchronous": null,
+          "privilege_level": null,
+          "stopbits": null,
+          "screen_length": null,
+          "preferred_transports": null,
+          "exec_disabled": null,
+          "login_disabled": false,
+          "transport_output": null,
+          "transport_preferred": null,
+          "exec_shell_enabled": null,
+          "exec_banner": null,
+          "motd_banner": null,
+          "accounting_commands": null,
+          "accounting_exec": null,
+          "accounting_connection": null,
+          "accounting_system": null
+        }
+      ]
+    },
+    "aaa": {
+      "server_groups": null,
+      "enabled": true,
+      "local_users": [
+        {
+          "username": "netops",
+          "privilege_level": 1,
+          "credential_configured": true,
+          "credential_type": "secret:8",
+          "algorithm_type": null,
+          "nopassword": null,
+          "access_class": null,
+          "view": null
+        }
+      ],
+      "servers": null,
+      "password_policy": {
+        "minimum_length": null
+      },
+      "authentication_method_lists": [
+        {
+          "privilege_level": null,
+          "local_setting": "configured",
+          "name": "default",
+          "service": "login",
+          "methods": [
+            {
+              "group_protocol": null,
+              "method": "local",
+              "group_reference": null,
+              "native_method": null
+            }
+          ],
+          "accounting_mode": null
+        },
+        {
+          "privilege_level": null,
+          "local_setting": "configured",
+          "name": "default",
+          "service": "enable",
+          "methods": [
+            {
+              "group_protocol": null,
+              "method": "enable",
+              "group_reference": null,
+              "native_method": null
+            }
+          ],
+          "accounting_mode": null
+        }
+      ],
+      "authorization_method_lists": null,
+      "accounting_method_lists": null,
+      "radius_source_interface": null,
+      "tacacs_source_interface": null,
+      "enable_secrets": [
+        {
+          "level": 15,
+          "secret_type": "8",
+          "secret_configured": true,
+          "algorithm_type": null,
+          "credential_format": null,
+          "removed": false
+        }
+      ],
+      "enable_passwords": null,
+      "authentication_enable": null
+    },
+    "dns": {
+      "lookup_source_interface": null,
+      "views": null,
+      "lookup_enabled": null,
+      "servers": null
+    },
+    "ntp": {
+      "enabled": null,
+      "servers": [
+        {
+          "address": "10.73.14.21",
+          "prefer": null,
+          "source_interface": null,
+          "network_instance": null,
+          "association_type": "server",
+          "key_id": 31,
+          "version": null
+        }
+      ],
+      "source_interface": "Loopback7",
+      "authentication_enabled": true,
+      "authentication_keys": [
+        {
+          "identifier": 31,
+          "algorithm": "md5",
+          "secret_configured": true,
+          "credential_format": "7"
+        }
+      ],
+      "trusted_keys": [
+        {
+          "identifier": 31,
+          "range_end": null
+        }
+      ],
+      "master": null
+    },
+    "logging": {
+      "source_interfaces": [
+        {
+          "interface": "Loopback7"
+        }
+      ],
+      "source_interface_setting": "configured",
+      "destinations": [
+        {
+          "address": "10.73.14.20",
+          "port": null,
+          "transport": null,
+          "severity": null,
+          "vrf": null
+        }
+      ],
+      "source_interface": "Loopback7",
+      "source_vrf": null,
+      "trap_severity": "informational",
+      "timestamps": [
+        {
+          "category": "debug",
+          "format": "datetime",
+          "options": [
+            "msec"
+          ]
+        },
+        {
+          "category": "log",
+          "format": "datetime",
+          "options": [
+            "msec"
+          ]
+        }
+      ],
+      "console_logging": true,
+      "console_severity": "critical",
+      "login_success_logging": true,
+      "login_failure_logging": true,
+      "login_success_logging_setting": "configured",
+      "login_failure_logging_setting": "configured",
+      "enabled": true,
+      "buffered_size": 64000,
+      "buffered_setting": "configured",
+      "buffered_severity": "informational",
+      "buffered_discriminator": null
+    },
+    "snmp": {
+      "enabled": null,
+      "communities": [
+        {
+          "access": "ro",
+          "access_list": "ADMIN-14",
+          "access_list_v6": null,
+          "view": null,
+          "identifier_redacted": true,
+          "acl_restriction": "present"
+        }
+      ],
+      "users": null,
+      "versions": null,
+      "location": null,
+      "contact": null,
+      "ifindex_persistent": null,
+      "groups": [
+        {
+          "name": "SECURE14",
+          "version": "v3",
+          "security_level": "priv",
+          "read_view": null,
+          "write_view": null,
+          "notify_view": null,
+          "access_list": "ADMIN-14"
+        },
+        {
+          "name": "LEGACY14",
+          "version": "v3",
+          "security_level": "auth",
+          "read_view": null,
+          "write_view": null,
+          "notify_view": null,
+          "access_list": "ADMIN-14"
+        }
+      ],
+      "hosts": [
+        {
+          "destination": "10.73.14.25",
+          "vrf": null,
+          "type": "traps",
+          "version": "3",
+          "community_or_user": "observer14",
+          "udp_port": null,
+          "notification_types": null,
+          "security_level": "priv"
+        }
+      ],
+      "views": null,
+      "trap_config": {
+        "enabled": true,
+        "notification_types": [
+          "authentication",
+          "linkdown",
+          "linkup",
+          "coldstart",
+          "warmstart"
+        ]
+      },
+      "engine_id": null,
+      "trap_source_interface": null,
+      "trap_source_vrf": null
+    },
+    "flow_monitoring": {
+      "export": null,
+      "aggregation_caches": null,
+      "exporters": null
+    },
+    "ip_services": {
+      "cef_ipv4_enabled": null,
+      "cef_ipv6_enabled": null,
+      "icmp_unreachable_rate_limit_enabled": null,
+      "tcp_synwait_seconds": null,
+      "broadcast_forwarding_protocols": null,
+      "source_routing": false,
+      "ipv6_unicast_routing": true,
+      "password_encryption_service": true,
+      "cdp_enabled": false,
+      "bootp_server_enabled": null,
+      "dhcp_service_enabled": false,
+      "dhcp_bootp_ignore": null,
+      "ident_enabled": null,
+      "finger_enabled": null,
+      "pad_enabled": null,
+      "tcp_keepalives_in": true,
+      "tcp_keepalives_out": true
+    },
+    "file_transfer": {
+      "tftp": {
+        "source_interface": null
+      }
+    },
+    "config_archive": {
+      "declared": true,
+      "config_logging": {
+        "enabled": true,
+        "enabled_setting": "configured",
+        "declared": true,
+        "hidekeys": true
+      }
+    },
+    "call_home": {
+      "declared": null,
+      "enabled": null,
+      "contact_email": null,
+      "profiles": null
+    },
+    "boot": {
+      "configuration_register": null,
+      "images": null
+    }
+  },
+  "interfaces": [
+    {
+      "bandwidth_kbps": null,
+      "delay_tens_of_microseconds": null,
+      "removed_metric_settings": null,
+      "name": "Loopback7",
+      "kind": "loopback",
+      "parent_interface": null,
+      "subinterface_index": null,
+      "description": null,
+      "admin_enabled": true,
+      "mtu": null,
+      "vrf": null,
+      "lag": null,
+      "acl_ingress": null,
+      "acl_egress": null,
+      "pim_bsr_border": null,
+      "sap_listen_enabled": null,
+      "ethernet": {
+        "speed_mode": null,
+        "speed_bps": null,
+        "duplex": null,
+        "negotiation": null,
+        "media": null
+      },
+      "encapsulation": null,
+      "tcp_mss": null,
+      "proxy_arp": false,
+      "redirects": null,
+      "keepalive_enabled": null,
+      "mpls_enabled": null,
+      "pim_mode": null,
+      "isis_process": null,
+      "isis_network_type": null,
+      "ospf_network_type": null,
+      "ospf_bindings": null,
+      "flow_directions": null,
+      "cdp_enabled": null,
+      "mop_enabled": null,
+      "mop_sysid": null,
+      "urpf": {
+        "mode": null,
+        "allow_default": null,
+        "allow_self_ping": null,
+        "acl": null,
+        "l2_src": null
+      },
+      "ipv6_urpf": {
+        "mode": null,
+        "allow_default": null,
+        "allow_self_ping": null,
+        "acl": null
+      },
+      "ipv4": {
+        "assignment_method": null,
+        "addresses": [
+          {
+            "address": "10.254.73.14",
+            "prefix_length": 32,
+            "secondary": false
+          }
+        ],
+        "unnumbered_interface": null
+      },
+      "ipv6": {
+        "enabled": null,
+        "addresses": null
+      }
+    },
+    {
+      "bandwidth_kbps": null,
+      "delay_tens_of_microseconds": null,
+      "removed_metric_settings": null,
+      "name": "GigabitEthernet1",
+      "kind": "physical",
+      "parent_interface": null,
+      "subinterface_index": null,
+      "description": "PROVIDER",
+      "admin_enabled": true,
+      "mtu": null,
+      "vrf": null,
+      "lag": null,
+      "acl_ingress": null,
+      "acl_egress": null,
+      "pim_bsr_border": null,
+      "sap_listen_enabled": null,
+      "ethernet": {
+        "speed_mode": null,
+        "speed_bps": null,
+        "duplex": null,
+        "negotiation": null,
+        "media": null
+      },
+      "encapsulation": null,
+      "tcp_mss": null,
+      "proxy_arp": false,
+      "redirects": null,
+      "keepalive_enabled": null,
+      "mpls_enabled": null,
+      "pim_mode": null,
+      "isis_process": null,
+      "isis_network_type": null,
+      "ospf_network_type": null,
+      "ospf_bindings": null,
+      "flow_directions": null,
+      "cdp_enabled": null,
+      "mop_enabled": null,
+      "mop_sysid": null,
+      "urpf": {
+        "mode": null,
+        "allow_default": null,
+        "allow_self_ping": null,
+        "acl": null,
+        "l2_src": null
+      },
+      "ipv6_urpf": {
+        "mode": null,
+        "allow_default": null,
+        "allow_self_ping": null,
+        "acl": null
+      },
+      "ipv4": {
+        "assignment_method": null,
+        "addresses": [
+          {
+            "address": "192.0.2.73",
+            "prefix_length": 30,
+            "secondary": false
+          }
+        ],
+        "unnumbered_interface": null
+      },
+      "ipv6": {
+        "enabled": null,
+        "addresses": [
+          {
+            "address": "2001:db8:14:1::1",
+            "prefix_length": 64
+          }
+        ]
+      }
+    },
+    {
+      "bandwidth_kbps": null,
+      "delay_tens_of_microseconds": null,
+      "removed_metric_settings": null,
+      "name": "GigabitEthernet2",
+      "kind": "physical",
+      "parent_interface": null,
+      "subinterface_index": null,
+      "description": "MONITORING",
+      "admin_enabled": true,
+      "mtu": null,
+      "vrf": null,
+      "lag": null,
+      "acl_ingress": null,
+      "acl_egress": null,
+      "pim_bsr_border": null,
+      "sap_listen_enabled": null,
+      "ethernet": {
+        "speed_mode": null,
+        "speed_bps": null,
+        "duplex": null,
+        "negotiation": null,
+        "media": null
+      },
+      "encapsulation": null,
+      "tcp_mss": null,
+      "proxy_arp": false,
+      "redirects": null,
+      "keepalive_enabled": null,
+      "mpls_enabled": null,
+      "pim_mode": null,
+      "isis_process": null,
+      "isis_network_type": null,
+      "ospf_network_type": null,
+      "ospf_bindings": null,
+      "flow_directions": null,
+      "cdp_enabled": null,
+      "mop_enabled": null,
+      "mop_sysid": null,
+      "urpf": {
+        "mode": null,
+        "allow_default": null,
+        "allow_self_ping": null,
+        "acl": null,
+        "l2_src": null
+      },
+      "ipv6_urpf": {
+        "mode": null,
+        "allow_default": null,
+        "allow_self_ping": null,
+        "acl": null
+      },
+      "ipv4": {
+        "assignment_method": null,
+        "addresses": [
+          {
+            "address": "10.73.14.1",
+            "prefix_length": 24,
+            "secondary": false
+          }
+        ],
+        "unnumbered_interface": null
+      },
+      "ipv6": {
+        "enabled": null,
+        "addresses": [
+          {
+            "address": "2001:db8:14:2::1",
+            "prefix_length": 64
+          }
+        ]
+      }
+    }
+  ],
+  "interface_aggregations": null,
+  "network_instances": null,
+  "routing": {
+    "eigrp": null,
+    "eigrp_interfaces": null,
+    "key_chains": null,
+    "interface_authentication": null,
+    "static_routes": [
+      {
+        "destination": "0.0.0.0/0",
+        "next_hop": "192.0.2.74",
+        "outgoing_interface": null,
+        "network_instance": null,
+        "admin_distance": null,
+        "description": null
+      },
+      {
+        "destination": "::/0",
+        "next_hop": "2001:db8:14:1::2",
+        "outgoing_interface": null,
+        "network_instance": null,
+        "admin_distance": null,
+        "description": null
+      }
+    ],
+    "bgp": null,
+    "ospf": null,
+    "isis": null,
+    "rip": null,
+    "rip_interfaces": null
+  },
+  "routing_policies": {
+    "route_maps": null,
+    "prefix_lists": null,
+    "community_lists": null,
+    "as_path_lists": null
+  },
+  "security": {
+    "acls": [
+      {
+        "name": "ADMIN-14",
+        "family": "ipv4",
+        "entries": [
+          {
+            "sequence": 10,
+            "action": "permit",
+            "protocol": null,
+            "source": {
+              "kind": "wildcard",
+              "address": "10.73.14.0",
+              "wildcard_mask": "0.0.0.255"
+            },
+            "destination": null,
+            "source_port": null,
+            "destination_port": null,
+            "log": null,
+            "description": null,
+            "log_input": null,
+            "tcp_established": null,
+            "fragments": null,
+            "time_range": null,
+            "unparsed_clauses": null
+          },
+          {
+            "sequence": 90,
+            "action": "deny",
+            "protocol": null,
+            "source": {
+              "kind": "any",
+              "address_family": null
+            },
+            "destination": null,
+            "source_port": null,
+            "destination_port": null,
+            "log": true,
+            "description": null,
+            "log_input": null,
+            "tcp_established": null,
+            "fragments": null,
+            "time_range": null,
+            "unparsed_clauses": null
+          }
+        ]
+      },
+      {
+        "name": "V6-ADMIN-14",
+        "family": "ipv6",
+        "entries": [
+          {
+            "sequence": null,
+            "action": "permit",
+            "protocol": "ipv6",
+            "source": {
+              "kind": "prefix",
+              "prefix": "2001:db8:14:2::/64"
+            },
+            "destination": {
+              "kind": "any",
+              "address_family": null
+            },
+            "source_port": null,
+            "destination_port": null,
+            "log": null,
+            "description": null,
+            "log_input": null,
+            "tcp_established": null,
+            "fragments": null,
+            "time_range": null,
+            "unparsed_clauses": null
+          },
+          {
+            "sequence": null,
+            "action": "deny",
+            "protocol": "ipv6",
+            "source": {
+              "kind": "any",
+              "address_family": null
+            },
+            "destination": {
+              "kind": "any",
+              "address_family": null
+            },
+            "source_port": null,
+            "destination_port": null,
+            "log": true,
+            "description": null,
+            "log_input": null,
+            "tcp_established": null,
+            "fragments": null,
+            "time_range": null,
+            "unparsed_clauses": null
+          }
+        ]
+      }
+    ],
+    "acl_attachments": null
+  },
+  "nat": {
+    "rules": null,
+    "interface_roles": null
+  },
+  "vpn": {
+    "tunnels": null,
+    "crypto": null
+  },
+  "qos": {
+    "attachments": null,
+    "class_maps": null,
+    "policy_maps": null
+  },
+  "mpls": {
+    "label_protocol": null,
+    "ldp": {
+      "router_id_interface": null,
+      "force": null
+    }
+  },
+  "multicast": {
+    "auto_rp": {
+      "listener_configured": null,
+      "discovery_scope": null
+    },
+    "bsr_candidates": null,
+    "rp_candidates": null,
+    "ssm": {
+      "range_selector": null
+    },
+    "msdp": {
+      "peers": null
+    },
+    "routing_enabled": null,
+    "rendezvous_points": null
+  },
+  "pki": {
+    "trustpoints": null,
+    "certificate_chains": null
+  },
+  "extensions": {
+    "cisco": null
+  }
+}

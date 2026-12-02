@@ -1,0 +1,15 @@
+R-DUAL-STACK-MONITOR-14#show snmp user
+User name: observer14
+Engine ID: 80000009030002000000000E
+storage-type: nonvolatile        active
+Authentication Protocol: SHA
+Privacy Protocol: AES128
+Group-name: SECURE14
+
+User name: legacy14
+Engine ID: 80000009030002000000000E
+storage-type: nonvolatile        active
+Authentication Protocol: SHA
+Privacy Protocol: NONE
+Group-name: LEGACY14
+R-DUAL-STACK-MONITOR-14#

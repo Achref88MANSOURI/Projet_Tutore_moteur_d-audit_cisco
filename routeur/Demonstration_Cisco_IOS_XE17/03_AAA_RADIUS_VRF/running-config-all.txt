@@ -1,0 +1,134 @@
+R-AAA-DUAL-VRF-12#show running-config all
+Building configuration...
+
+Current configuration : 3273 bytes
+version 17.9
+hostname R-AAA-DUAL-VRF-12
+!
+service password-encryption
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no cdp run
+no ip source-route
+no service dhcp
+service tcp-keepalives-in
+service tcp-keepalives-out
+ip domain name site12.example.invalid
+username netops privilege 1 secret 8 $8$Q12UK7T9n3PzL8$T.ugEA/nbfXMyXIq0mAcD.n5v1vWP.SbP67YvkmEajM
+enable secret 8 $8$Q12EK7T9n3PzL8$5mNQQ4HkprEA2pnva1RWgZHERUEW27yX0y7kQY5D9Gg
+aaa new-model
+vrf definition OPS
+ address-family ipv4
+ exit-address-family
+!
+vrf definition SECLOG
+ address-family ipv4
+ exit-address-family
+!
+radius server OPS-RAD
+ address ipv4 172.23.12.10 auth-port 1812 acct-port 1813
+ key 7 022A0559240803387E4F0D4857380218
+!
+radius server LOG-RAD
+ address ipv4 172.24.12.10 auth-port 1812 acct-port 1813
+ key 7 022A0559240803387E4F0D48573B1D0C
+!
+aaa group server radius OPERATORS
+ server name OPS-RAD
+ ip vrf forwarding OPS
+ ip radius source-interface GigabitEthernet0/0/1
+!
+aaa group server radius ACCOUNTING
+ server name LOG-RAD
+ ip vrf forwarding SECLOG
+ ip radius source-interface GigabitEthernet0/0/2
+!
+aaa authentication login default group OPERATORS local
+aaa authentication enable default enable
+aaa accounting commands 15 default start-stop group ACCOUNTING
+aaa accounting connection default start-stop group ACCOUNTING
+aaa accounting exec default start-stop group ACCOUNTING
+aaa accounting network default start-stop group ACCOUNTING
+aaa accounting system default start-stop group ACCOUNTING
+ip ssh version 2
+ip ssh time-out 60
+ip ssh authentication-retries 3
+ip ssh rsa keypair-name R-AAA-DUAL-VRF-12-RSA
+no ip http server
+no ip http secure-server
+ip http authentication local
+ip http max-connections 2
+ip http timeout-policy idle 300 life 1200 requests 100
+ip http access-class ipv4 ADMIN-12
+login on-success log
+login on-failure log
+logging on
+logging buffered 64000 informational
+logging console critical
+logging trap informational
+logging host 10.73.12.20
+logging source-interface Loopback7
+archive
+ log config
+  logging enable
+  hidekeys
+!
+ntp authenticate
+ntp authentication-key 31 md5 022A055924080338625A1948573C415A 7
+ntp trusted-key 31
+ntp server 10.73.12.21 key 31
+ntp source Loopback7
+no snmp-server
+banner exec ^CRestricted management access.^C
+banner login ^CAuthorized staff only.^C
+banner motd ^CIsolated engineering lab.^C
+!
+ip access-list standard ADMIN-12
+ 10 permit 10.73.12.0 0.0.0.255
+ 90 deny any log
+!
+interface Loopback7
+ ip address 10.254.73.12 255.255.255.255
+ no ip proxy-arp
+ no shutdown
+!
+interface GigabitEthernet0/0/0
+ ip address 192.0.2.69 255.255.255.252
+ description GLOBAL-UPLINK
+ no ip proxy-arp
+ no shutdown
+!
+interface GigabitEthernet0/0/1
+ vrf forwarding OPS
+ ip address 172.23.12.1 255.255.255.0
+ description OPS-AUTH
+ no ip proxy-arp
+ no shutdown
+!
+interface GigabitEthernet0/0/2
+ vrf forwarding SECLOG
+ ip address 172.24.12.1 255.255.255.0
+ description ACCOUNTING
+ no ip proxy-arp
+ no shutdown
+!
+ip route 0.0.0.0 0.0.0.0 192.0.2.70
+!
+line con 0
+ exec-timeout 5 0
+ login authentication default
+!
+line vty 0 4
+ exec-timeout 7 0
+ login authentication default
+ access-class ADMIN-12 in
+ transport input ssh
+!
+line vty 5 15
+ exec-timeout 9 0
+ login authentication default
+ access-class ADMIN-12 in
+ transport input ssh
+!
+end
+R-AAA-DUAL-VRF-12#

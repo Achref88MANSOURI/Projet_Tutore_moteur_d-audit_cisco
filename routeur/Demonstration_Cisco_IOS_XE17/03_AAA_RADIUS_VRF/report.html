@@ -1,0 +1,2002 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Rapport CIS — R-AAA-DUAL-VRF-12</title><style>
+:root{color-scheme:light;--ink:#192a40;--muted:#4e6175;--navy:#142840;--paper:#fff;--bg:#eef2f6;--border:#d4dee8;--soft:#f5f8fb;--link:#17568c}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+main{max-width:1160px;margin:auto;padding:28px 32px 52px}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
+h1{font-size:clamp(1.85rem,4vw,2.65rem);line-height:1.12;letter-spacing:-.025em}
+h2{font-size:1.43rem;line-height:1.25;margin-bottom:16px;letter-spacing:-.018em}
+h3{font-size:1.05rem;line-height:1.35}
+h4{font-size:.95rem;line-height:1.35;margin-bottom:8px}
+p+p{margin-top:8px}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid #2377b6;outline-offset:3px}
+:target{scroll-margin-block-start:16px}
+.control:target,.capture:target,.control-family:target>h3{outline:2px solid #2974aa;outline-offset:2px}
+code,pre,.control-id,.line-number{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}
+pre,code,.value-text{white-space:pre-wrap;overflow-wrap:anywhere}
+pre{margin:10px 0;font-size:.84rem}
+.muted{color:var(--muted);font-size:.89rem}
+.masthead{background:var(--navy);color:#fff;border-radius:12px;padding:28px 32px 24px}
+.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.13em;color:#c3d7eb;margin-bottom:9px}
+.device{color:#dfebf6;font-size:1.1rem;margin:9px 0 19px}
+.properties{display:grid;grid-template-columns:1fr;margin-block:8px}
+.properties>div{display:grid;grid-template-columns:minmax(10rem,29%) minmax(0,1fr);gap:4px 12px;padding:6px 0;border-bottom:1px solid var(--border)}
+.properties>div:last-child{border-bottom:0}
+.properties dt{font-weight:650;font-size:.88rem;color:var(--muted)}
+.properties dd{min-width:0}
+.properties .properties{margin-block:0;padding-left:12px;border-left:2px solid var(--border)}
+.masthead .properties{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 18px;margin-bottom:0}
+.masthead .properties>div{grid-template-columns:1fr;gap:2px;border-bottom:0;border-top:1px solid #566a80;padding-top:9px}
+.masthead dt{color:#c3d7eb}.masthead dd{font-size:.94rem}
+.report-nav{display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap;padding:14px 0;font-size:.9rem}
+.report-nav ul{display:flex;gap:6px 18px;flex-wrap:wrap;padding:0;margin:0;list-style:none}
+.report-nav button{margin-left:auto}
+main>section{background:var(--paper);border:1px solid var(--border);border-radius:10px;padding:22px 24px;margin:0 0 16px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.metric{border:1px solid var(--border);border-block-start:3px solid var(--tone);border-radius:7px;padding:10px 12px;background:var(--tint);color:var(--tone)}
+.metric span{font-size:.76rem;font-weight:750;letter-spacing:.025em}
+.metric strong{display:block;font-size:1.85rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.status-PASS{--tone:#17613f;--tint:#eaf6ef}
+.status-FAIL{--tone:#a12931;--tint:#fcf0f1}
+.status-NEEDS_REVIEW{--tone:#784809;--tint:#fff5dd}
+.status-NOT_APPLICABLE,.status-UNKNOWN{--tone:#44546a;--tint:#edf1f6}
+.distribution{display:flex;gap:2px;height:9px;overflow:hidden;border-radius:5px;margin:16px 0}
+.distribution span{flex-basis:0;background:var(--tone)}
+.summary-note{color:var(--muted);font-size:.92rem;margin-block:8px}
+.table-wrap{max-width:100%;overflow:auto;margin:8px 0 12px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+thead th{background:var(--soft);color:var(--muted);font-size:.8rem}
+tbody th{font-weight:650}
+tbody tr:nth-child(even){background:#f8fafc}
+.table-wrap .table-wrap{margin:0}
+.family-results table{min-width:35rem}
+.capture-fields>table>thead th:first-child{width:18%}
+.capture-fields>table>thead th:nth-child(2){width:21%}
+.badge{display:inline-block;padding:2px 7px;border-radius:4px;background:var(--tint);color:var(--tone);font-size:.73rem;font-weight:750;line-height:1.55;letter-spacing:.015em}
+.item{padding:13px 15px;border:1px solid var(--border);border-radius:7px;margin:9px 0}
+.item-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:6px 10px;flex-wrap:wrap}
+.diagnostic-item{border-inline-start:3px solid #647a91;background:var(--soft)}
+.control-index{list-style:none;padding:0}
+.control-index li{display:grid;grid-template-columns:6.7rem minmax(0,1fr);gap:3px 10px;padding:7px 0;border-top:1px solid var(--border)}
+.control-index a{font-weight:650;white-space:nowrap}
+.compact-list li{margin-block:4px}
+.compact-list,.scalar-list{padding-left:1.3rem}
+.scalar-list{display:flex;flex-wrap:wrap;gap:2px 22px}
+.entities{padding-left:1.65rem}
+.entities>li{margin-bottom:6px;padding:6px 10px;border:1px solid var(--border);border-radius:5px}
+.subsection{margin-top:14px}
+.capture,.control{border:1px solid var(--border);border-radius:7px;margin:7px 0}
+summary{cursor:pointer;font-weight:650;padding-block:6px}
+summary::marker{color:var(--link)}
+.capture>summary,.control>summary{padding:8px 12px}
+.capture[open],.control[open]{background:var(--soft)}
+.capture[open]>summary,.control[open]>summary{border-bottom:1px solid var(--border)}
+.control-family{margin-top:18px}
+.result-label{color:var(--muted);font-size:.79rem}
+.official-status{display:block;margin:2px 0 0 16px;color:var(--muted);font-size:.78rem;font-weight:500}
+.control-summary .control-id{color:var(--link);font-size:.83rem;margin-right:8px}
+.control-title{margin-right:8px}
+.item-body,.control-body{padding:10px 14px 16px}
+.evidence-block{min-width:0;margin-top:8px;padding:8px 10px;border:1px solid var(--border);border-radius:6px;background:var(--paper)}
+.entity-title{font-weight:700;font-size:.9rem;margin-bottom:4px}
+.proof-quality{color:var(--muted);font-size:.8rem}
+.evidence-block>.compact-list{margin-top:6px;color:var(--muted);font-size:.84rem}
+.cli{border:1px solid var(--border);border-radius:5px;margin-top:8px;overflow:hidden}
+.cli-line{display:grid;grid-template-columns:3rem 10rem minmax(0,1fr);gap:4px 8px;align-items:baseline;padding:5px 8px;font-size:.83rem}
+.cli-line+.cli-line{border-top:1px solid var(--border)}
+.cli-line.command{background:#e9f2fb}.cli-line.related{background:#f2f4f8}
+.line-number,.line-kind{color:var(--muted)}.line-kind{font-size:.77rem}
+.filters{padding:12px;background:var(--soft);border:1px solid var(--border);border-radius:7px}
+.filter-fields{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
+.filter-fields label{display:grid;gap:4px;font-size:.84rem;font-weight:650;min-width:0}
+button,input,select{max-width:100%;padding:7px 9px;border:1px solid #a6b6c7;border-radius:5px;background:#fff;color:var(--ink);font:inherit}
+button{cursor:pointer;font-size:.86rem;font-weight:650}
+button:hover{background:#e8f1fb}
+.filter-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+#matches{margin-right:auto;font-size:.88rem;color:var(--muted)}
+#no-matches{margin-top:12px}
+@media(max-width:760px){
+  main{padding:12px 12px 28px}.masthead,main>section{padding:16px}.masthead .properties{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metrics,.filter-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){
+  main{padding:9px 9px 24px}.masthead,main>section{padding:12px}
+  .properties>div{grid-template-columns:minmax(0,1fr)}
+  .cli-line{grid-template-columns:2.3rem minmax(0,1fr)}.cli-line code{grid-column:1/-1}
+  .metric span{font-size:.69rem}
+}
+@page{size:A4;margin:13mm}
+@media print{
+  :root{--bg:#fff;--paper:#fff;--soft:#fff;--ink:#111;--muted:#333;font-size:13px}
+  body{font-size:9.5pt;background:white}
+  main{margin:0;max-width:none;padding:0}
+  main>section,.masthead{border:0;border-radius:0;padding:10px 0;margin:0}
+  .masthead,.masthead dt,.device,.eyebrow{background:white;color:#111}
+  .masthead .properties{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .masthead .properties>div{grid-template-columns:1fr;border-color:var(--border)}
+  .metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .metrics,.masthead .properties>div{break-inside:avoid}
+  .badge,.metric,.distribution{print-color-adjust:exact}
+  .properties>div{grid-template-columns:minmax(7rem,26%) minmax(0,1fr);padding-block:3px}
+  .masthead .properties>div{padding-block:5px}
+  .report-nav,.filters,#no-matches{display:none!important}
+  .control[hidden],.control-family[hidden]{display:block!important}
+  details::details-content{content-visibility:visible}
+  summary::marker{content:''}
+  summary,h2,h3,h4,.entity-title,.item-heading{break-after:avoid}
+  .table-wrap{overflow:visible}
+  table{table-layout:fixed}
+  thead{display:table-header-group}
+  .family-results table{min-width:0}
+  tr,.cli-line,.control-index li{break-inside:avoid}
+  .control[data-status="NEEDS_REVIEW"][data-result="NOT_APPLICABLE"]{break-inside:avoid}
+  .capture-fields>table>tbody>tr{break-inside:auto}
+  th,td{padding:4px;overflow-wrap:anywhere}
+  .cli-line{grid-template-columns:2.2rem 6.5rem minmax(0,1fr)}
+  .cli-line code{grid-column:auto}
+  a{color:#111}
+  :target,:focus-visible,.control-family:target>h3{outline:none}
+}
+</style></head>
+<body><main><header class="masthead"><div class="eyebrow">CONFIG STUDIO · AUDIT CIS</div>
+    <h1>Rapport d’audit CIS</h1><p class="device">R-AAA-DUAL-VRF-12</p>
+    <dl class="properties"><div><dt>Plateforme</dt><dd>Cisco IOS XE 17 · 17.9</dd></div><div><dt>Référentiel</dt><dd>CIS Cisco IOS XE 17 Benchmark · 2.2.2</dd></div><div><dt>Profil</dt><dd>Level 1 + Level 2</dd></div><div><dt>Mode</dt><dd>Audit enrichi</dd></div><div><dt>Source de configuration</dt><dd>Running-config all · commande visible dans la capture</dd></div><div><dt>Complétude de la configuration</dt><dd>Complète</dd></div><div><dt>Génération du rapport</dt><dd><time datetime="2026-12-02T03:55:28.310Z">02/12/2026 4:55:28 UTC+1</time></dd></div></dl>
+  </header>
+  <nav class="report-nav" aria-label="Sommaire du rapport">
+    <ul class=""><li><a href="#synthese">Synthèse exécutive</a></li><li><a href="#familles">Verdicts CIS par famille</a></li><li><a href="#captures">Preuves opérationnelles</a></li><li><a href="#controles">Résultats détaillés</a></li></ul>
+    <button type="button" id="print" hidden>Imprimer / enregistrer en PDF</button>
+  </nav>
+  <section id="synthese" aria-labelledby="synthese-title"><h2 id="synthese-title">Synthèse exécutive</h2><div class="metrics"><div class="metric status-PASS">
+    <span>PASS</span><strong>43</strong></div><div class="metric status-FAIL">
+    <span>FAIL</span><strong>0</strong></div><div class="metric status-NEEDS_REVIEW">
+    <span>NEEDS_REVIEW</span><strong>36</strong></div><div class="metric status-NOT_APPLICABLE">
+    <span>NOT_APPLICABLE</span><strong>5</strong></div></div>
+    <div class="distribution" role="img" aria-label="PASS 43/84, FAIL 0/84, NEEDS_REVIEW 36/84, NOT_APPLICABLE 5/84"><span class="status-PASS" style="flex-grow:43"></span><span class="status-NEEDS_REVIEW" style="flex-grow:36"></span><span class="status-NOT_APPLICABLE" style="flex-grow:5"></span></div>
+    <p class="summary-note"><strong>84 contrôles</strong> ·
+      Compteurs des verdicts CIS officiels · Conformité parmi les PASS et FAIL <strong>100 % (43/43)</strong></p>
+    </section>
+<section id="familles" aria-labelledby="familles-title"><h2 id="familles-title">Verdicts CIS par famille</h2><div class="table-wrap family-results" tabindex="0" role="region" aria-label="Tableau · Famille"><table>
+    <thead><tr><th scope="col">Famille</th><th scope="col">Périmètre</th><th scope="col">PASS</th><th scope="col">FAIL</th><th scope="col">NEEDS_REVIEW</th><th scope="col">NOT_APPLICABLE</th></tr></thead>
+    <tbody><tr><th scope="row"><a href="#famille-1">1.1</a></th><td>10</td><td>10</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row"><a href="#famille-2">1.2</a></th><td>10</td><td>6</td><td>0</td><td>2</td><td>2</td></tr><tr><th scope="row"><a href="#famille-3">1.3</a></th><td>4</td><td>4</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row"><a href="#famille-4">1.4</a></th><td>3</td><td>3</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row"><a href="#famille-5">1.5</a></th><td>10</td><td>0</td><td>0</td><td>7</td><td>3</td></tr><tr><th scope="row"><a href="#famille-6">2.1</a></th><td>12</td><td>7</td><td>0</td><td>5</td><td>0</td></tr><tr><th scope="row"><a href="#famille-7">2.2</a></th><td>8</td><td>7</td><td>0</td><td>1</td><td>0</td></tr><tr><th scope="row"><a href="#famille-8">2.3</a></th><td>5</td><td>4</td><td>0</td><td>1</td><td>0</td></tr><tr><th scope="row"><a href="#famille-9">2.4</a></th><td>4</td><td>2</td><td>0</td><td>2</td><td>0</td></tr><tr><th scope="row"><a href="#famille-10">3.1</a></th><td>4</td><td>0</td><td>0</td><td>4</td><td>0</td></tr><tr><th scope="row"><a href="#famille-11">3.2</a></th><td>2</td><td>0</td><td>0</td><td>2</td><td>0</td></tr><tr><th scope="row"><a href="#famille-12">3.3</a></th><td>12</td><td>0</td><td>0</td><td>12</td><td>0</td></tr></tbody>
+  </table></div></section>
+<section id="captures" aria-labelledby="captures-title"><h2 id="captures-title">Preuves opérationnelles</h2><details class="capture" id="capture-1"><summary><code>show version</code></summary>
+      <div class="item-body"><dl class="properties"><div><dt>Complétude qualifiée</dt><dd>Inconnue</dd></div><div><dt>Identité</dt><dd>Nom d’équipement concordant</dd></div></dl>
+      
+      <div class="table-wrap capture-fields" tabindex="0" role="region" aria-label="Tableau · Propriété"><table>
+    <thead><tr><th scope="col">Propriété</th><th scope="col">Qualification</th><th scope="col">Valeur</th></tr></thead>
+    <tbody><tr><th scope="row">hostname</th><td>Observé</td><td><span class="value-text">R-AAA-DUAL-VRF-12</span></td></tr><tr><th scope="row">image</th><td>Observé</td><td><span class="value-text">bootflash:packages.conf</span></td></tr><tr><th scope="row">model</th><td>Observé</td><td><span class="value-text">C8300</span></td></tr><tr><th scope="row">os_family</th><td>Observé</td><td><span class="value-text">iosxe</span></td></tr><tr><th scope="row">version</th><td>Observé</td><td><span class="value-text">17.09.04a</span></td></tr></tbody>
+  </table></div></div></details><details class="capture" id="capture-12"><summary><code>show line</code></summary>
+      <div class="item-body"><dl class="properties"><div><dt>Complétude qualifiée</dt><dd>Complète</dd></div><div><dt>Identité</dt><dd>Nom d’équipement concordant</dd></div></dl>
+      
+      <div class="table-wrap capture-fields" tabindex="0" role="region" aria-label="Tableau · Propriété"><table>
+    <thead><tr><th scope="col">Propriété</th><th scope="col">Qualification</th><th scope="col">Valeur</th></tr></thead>
+    <tbody><tr><th scope="row">tty_inventory</th><td>Observé</td><td><div class="table-wrap " tabindex="0" role="region" aria-label="Tableau · absolute_id"><table>
+    <thead><tr><th scope="col">absolute_id</th><th scope="col">relative_id</th><th scope="col">displayed_id</th><th scope="col">line_type</th></tr></thead>
+    <tbody><tr><th scope="row"><span class="value-text">0</span></th><td><span class="value-text">0</span></td><td><span class="value-text">CTY0</span></td><td><span class="value-text">CTY</span></td></tr><tr><th scope="row"><span class="value-text">1</span></th><td><span class="value-text">0</span></td><td><span class="value-text">VTY0</span></td><td><span class="value-text">VTY</span></td></tr><tr><th scope="row"><span class="value-text">2</span></th><td><span class="value-text">1</span></td><td><span class="value-text">VTY1</span></td><td><span class="value-text">VTY</span></td></tr><tr><th scope="row"><span class="value-text">3</span></th><td><span class="value-text">2</span></td><td><span class="value-text">VTY2</span></td><td><span class="value-text">VTY</span></td></tr><tr><th scope="row"><span class="value-text">4</span></th><td><span class="value-text">3</span></td><td><span class="value-text">VTY3</span></td><td><span class="value-text">VTY</span></td></tr><tr><th scope="row"><span class="value-text">5</span></th><td><span class="value-text">4</span></td><td><span class="value-text">VTY4</span></td><td><span class="value-text">VTY</span></td></tr><tr><th scope="row"><span class="value-text">6</span></th><td><span class="value-text">5</span></td><td><span class="value-text">VTY5</span></td><td><span class="value-text">VTY</span></td></tr><tr><th scope="row"><span class="value-text">7</span></th><td><span class="value-text">6</span></td><td><span class="value-text">VTY6</span></td><td><span class="value-text">VTY</span></td></tr><tr><th scope="row"><span class="value-text">8</span></th><td><span class="value-text">7</span></td><td><span class="value-text">VTY7</span></td><td><span class="value-text">VTY</span></td></tr><tr><th scope="row"><span class="value-text">9</span></th><td><span class="value-text">8</span></td><td><span class="value-text">VTY8</span></td><td><span class="value-text">VTY</span></td></tr><tr><th scope="row"><span class="value-text">10</span></th><td><span class="value-text">9</span></td><td><span class="value-text">VTY9</span></td><td><span class="value-text">VTY</span></td></tr><tr><th scope="row"><span class="value-text">11</span></th><td><span class="value-text">10</span></td><td><span class="value-text">VTY10</span></td><td><span class="value-text">VTY</span></td></tr><tr><th scope="row"><span class="value-text">12</span></th><td><span class="value-text">11</span></td><td><span class="value-text">VTY11</span></td><td><span class="value-text">VTY</span></td></tr><tr><th scope="row"><span class="value-text">13</span></th><td><span class="value-text">12</span></td><td><span class="value-text">VTY12</span></td><td><span class="value-text">VTY</span></td></tr><tr><th scope="row"><span class="value-text">14</span></th><td><span class="value-text">13</span></td><td><span class="value-text">VTY13</span></td><td><span class="value-text">VTY</span></td></tr><tr><th scope="row"><span class="value-text">15</span></th><td><span class="value-text">14</span></td><td><span class="value-text">VTY14</span></td><td><span class="value-text">VTY</span></td></tr><tr><th scope="row"><span class="value-text">16</span></th><td><span class="value-text">15</span></td><td><span class="value-text">VTY15</span></td><td><span class="value-text">VTY</span></td></tr></tbody>
+  </table></div></td></tr></tbody>
+  </table></div></div></details><details class="capture" id="capture-11"><summary><code>show snmp</code></summary>
+      <div class="item-body"><dl class="properties"><div><dt>Complétude qualifiée</dt><dd>Complète</dd></div><div><dt>Identité</dt><dd>Nom d’équipement concordant</dd></div></dl>
+      
+      <div class="table-wrap capture-fields" tabindex="0" role="region" aria-label="Tableau · Propriété"><table>
+    <thead><tr><th scope="col">Propriété</th><th scope="col">Qualification</th><th scope="col">Valeur</th></tr></thead>
+    <tbody><tr><th scope="row">snmp_agent_enabled</th><td>Observé</td><td>Non</td></tr></tbody>
+  </table></div></div></details><details class="capture" id="capture-13"><summary><code>show snmp community</code></summary>
+      <div class="item-body"><dl class="properties"><div><dt>Complétude qualifiée</dt><dd>Inconnue</dd></div><div><dt>Identité</dt><dd>Nom d’équipement concordant</dd></div></dl>
+      
+      <div class="table-wrap capture-fields" tabindex="0" role="region" aria-label="Tableau · Propriété"><table>
+    <thead><tr><th scope="col">Propriété</th><th scope="col">Qualification</th><th scope="col">Valeur</th></tr></thead>
+    <tbody><tr><th scope="row">snmp_agent_enabled</th><td>Observé</td><td>Non</td></tr></tbody>
+  </table></div></div></details><details class="capture" id="capture-3"><summary><code>show crypto key mypubkey rsa</code></summary>
+      <div class="item-body"><dl class="properties"><div><dt>Complétude qualifiée</dt><dd>Inconnue</dd></div><div><dt>Identité</dt><dd>Nom d’équipement concordant</dd></div></dl>
+      
+      <div class="table-wrap capture-fields" tabindex="0" role="region" aria-label="Tableau · Propriété"><table>
+    <thead><tr><th scope="col">Propriété</th><th scope="col">Qualification</th><th scope="col">Valeur</th></tr></thead>
+    <tbody><tr><th scope="row">Clés RSA</th><td>Observé</td><td><ol class="entities"><li><dl class="properties"><div><dt>Nom de clé</dt><dd><span class="value-text">R-AAA-DUAL-VRF-12-RSA</span></dd></div><div><dt>Usage</dt><dd><span class="value-text">general_purpose</span></dd></div><div><dt>generated_at</dt><dd><span class="value-text">09:30:00 UTC Nov 15 2026</span></dd></div><div><dt>Taille annoncée (bits)</dt><dd><span class="value-text">2048</span></dd></div><div><dt>Taille décodée (bits)</dt><dd><span class="value-text">2048</span></dd></div><div><dt>decode_state</dt><dd><span class="value-text">VALID_DER</span></dd></div><div><dt>size_consistency</dt><dd><span class="value-text">consistent</span></dd></div><div><dt>fingerprint</dt><dd><span class="value-text">d26a2238662040d8537583bb9282e2d86fd66fe8800b0f8f0855eefb0016ee8f</span></dd></div><div><dt>storage</dt><dd><span class="value-text">private-config</span></dd></div><div><dt>protection</dt><dd><span class="value-text">unknown</span></dd></div><div><dt>exportable</dt><dd>Non</dd></div></dl></li></ol></td></tr></tbody>
+  </table></div></div></details><details class="capture" id="capture-2"><summary><code>show ip ssh</code></summary>
+      <div class="item-body"><dl class="properties"><div><dt>Complétude qualifiée</dt><dd>Inconnue</dd></div><div><dt>Identité</dt><dd>Nom d’équipement concordant</dd></div></dl>
+      
+      <div class="table-wrap capture-fields" tabindex="0" role="region" aria-label="Tableau · Propriété"><table>
+    <thead><tr><th scope="col">Propriété</th><th scope="col">Qualification</th><th scope="col">Valeur</th></tr></thead>
+    <tbody><tr><th scope="row">Activé</th><td>Observé</td><td>Oui</td></tr><tr><th scope="row">Version SSH</th><td>Observé</td><td><span class="value-text">2.0</span></td></tr><tr><th scope="row">Délai SSH (s)</th><td>Observé</td><td><span class="value-text">60</span></td></tr><tr><th scope="row">Tentatives SSH</th><td>Observé</td><td><span class="value-text">3</span></td></tr></tbody>
+  </table></div></div></details><details class="capture" id="capture-7"><summary><code>show cdp</code></summary>
+      <div class="item-body"><dl class="properties"><div><dt>Complétude qualifiée</dt><dd>Inconnue</dd></div><div><dt>Identité</dt><dd>Nom d’équipement concordant</dd></div></dl>
+      
+      <div class="table-wrap capture-fields" tabindex="0" role="region" aria-label="Tableau · Propriété"><table>
+    <thead><tr><th scope="col">Propriété</th><th scope="col">Qualification</th><th scope="col">Valeur</th></tr></thead>
+    <tbody><tr><th scope="row">cdp_enabled</th><td>Observé</td><td>Non</td></tr></tbody>
+  </table></div></div></details><details class="capture" id="capture-8"><summary><code>show ntp associations</code></summary>
+      <div class="item-body"><dl class="properties"><div><dt>Complétude qualifiée</dt><dd>Inconnue</dd></div><div><dt>Identité</dt><dd>Nom d’équipement concordant</dd></div></dl>
+      
+      <div class="table-wrap capture-fields" tabindex="0" role="region" aria-label="Tableau · Propriété"><table>
+    <thead><tr><th scope="col">Propriété</th><th scope="col">Qualification</th><th scope="col">Valeur</th></tr></thead>
+    <tbody><tr><th scope="row">Associations NTP</th><td>Observé</td><td><div class="table-wrap " tabindex="0" role="region" aria-label="Tableau · Adresse"><table>
+    <thead><tr><th scope="col">Adresse</th><th scope="col">stratum</th><th scope="col">reach</th><th scope="col">selected</th><th scope="col">configured</th></tr></thead>
+    <tbody><tr><th scope="row"><span class="value-text">10.73.12.21</span></th><td><span class="value-text">2</span></td><td><span class="value-text">255</span></td><td>Oui</td><td>Oui</td></tr></tbody>
+  </table></div></td></tr></tbody>
+  </table></div></div></details></section>
+<section id="controles" aria-labelledby="controles-title"><h2 id="controles-title">Résultats détaillés</h2><div id="filters" class="filters" hidden>
+    <div class="filter-fields">
+      <label for="search">Recherche<input id="search" type="search" placeholder="Identifiant ou intitulé"></label>
+      <label for="status-filter">Résultat affiché<select id="status-filter"><option value="">Tous les statuts</option>
+    <option value="PASS">PASS</option><option value="FAIL">FAIL</option><option value="NEEDS_REVIEW">NEEDS_REVIEW</option><option value="NOT_APPLICABLE">NOT_APPLICABLE</option></select></label>
+      <label for="family-filter">Famille<select id="family-filter"><option value="">Toutes les familles</option>
+    <option value="famille-1">1.1</option><option value="famille-2">1.2</option><option value="famille-3">1.3</option><option value="famille-4">1.4</option><option value="famille-5">1.5</option><option value="famille-6">2.1</option><option value="famille-7">2.2</option><option value="famille-8">2.3</option><option value="famille-9">2.4</option><option value="famille-10">3.1</option><option value="famille-11">3.2</option><option value="famille-12">3.3</option></select></label>
+    </div>
+    <div class="filter-actions"><p id="matches" role="status">84 contrôles affichés</p>
+      <button type="button" id="expand">Développer</button><button type="button" id="collapse">Replier</button>
+      <button type="button" id="reset-filters">Réinitialiser</button>
+    </div></div>
+    <p id="no-matches" hidden>Aucun contrôle ne correspond à ces filtres.</p>
+    <section class="control-family" id="famille-1">
+      <h3>Famille 1.1 <span class="muted">· 10</span></h3>
+      <details class="control" id="controle-1" data-check-id="CIS-1.1.1"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-1.1.1</span>
+      <span class="control-title">Enable &#39;aaa new-model&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Shared configured predicate (historical IOS15 control 1.1.1): AAA new-model is explicitly enabled</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>Activé</dt><dd>Oui <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">19</span>
+      <span class="line-kind">Commande associée</span><code>aaa new-model</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-2" data-check-id="CIS-1.1.2"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-1.1.2</span>
+      <span class="control-title">Enable &#39;aaa authentication login&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Shared configured predicate (historical IOS15 control 1.1.2): Declared authentication methods and references are established; effective authentication, credentials and reachability are not certified</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Liste d’authentification AAA · default</p>
+      <dl class="properties"><div><dt>0</dt><dd><dl class="properties"><div><dt>privilege_level</dt><dd><span class="muted">Non observé</span></dd></div><div><dt>local_setting</dt><dd><span class="value-text">configured</span></dd></div><div><dt>Nom</dt><dd><span class="value-text">default</span></dd></div><div><dt>service</dt><dd><span class="value-text">login</span></dd></div><div><dt>methods</dt><dd><div class="table-wrap " tabindex="0" role="region" aria-label="Tableau · group_protocol"><table>
+    <thead><tr><th scope="col">group_protocol</th><th scope="col">Méthode</th><th scope="col">group_reference</th><th scope="col">native_method</th></tr></thead>
+    <tbody><tr><th scope="row"><span class="muted">Non observé</span></th><td><span class="value-text">group</span></td><td><span class="value-text">OPERATORS</span></td><td><span class="muted">Non observé</span></td></tr><tr><th scope="row"><span class="muted">Non observé</span></th><td><span class="value-text">local</span></td><td><span class="muted">Non observé</span></td><td><span class="muted">Non observé</span></td></tr></tbody>
+  </table></div></dd></div><div><dt>accounting_mode</dt><dd><span class="muted">Non observé</span></dd></div></dl> <span class="proof-quality">Contexte de configuration associé</span></dd></div><div><dt>Méthode</dt><dd><span class="value-text">group</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">46</span>
+      <span class="line-kind">Commande associée</span><code>aaa authentication login default group OPERATORS local</code></div>
+  </div>
+      <ul class="compact-list"><li>Contexte collectif ; aucune cause unique établie.</li></ul>
+    </div><div class="evidence-block">
+      <p class="entity-title">Serveur AAA · 172.23.12.10</p>
+      <dl class="properties"><div><dt>Adresse</dt><dd><span class="value-text">172.23.12.10</span> <span class="proof-quality">Aucune ligne source démontrée</span></dd></div></dl>
+      
+      <ul class="compact-list"><li>Aucune ligne pertinente démontrée.</li></ul>
+    </div><div class="evidence-block">
+      <p class="entity-title">Groupe de serveurs AAA · OPERATORS</p>
+      <dl class="properties"><div><dt>Nom</dt><dd><span class="value-text">OPERATORS</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div><div><dt>Nom</dt><dd><span class="value-text">OPS-RAD</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">36</span>
+      <span class="line-kind">Commande associée</span><code>aaa group server radius OPERATORS</code></div><div class="cli-line command"><span class="line-number">37</span>
+      <span class="line-kind">Commande associée</span><code> server name OPS-RAD</code></div>
+  </div>
+      
+    </div><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>Activé</dt><dd>Oui <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">19</span>
+      <span class="line-kind">Commande associée</span><code>aaa new-model</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-3" data-check-id="CIS-1.1.3"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-1.1.3</span>
+      <span class="control-title">Enable &#39;aaa authentication enable default&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Shared configured predicate (historical IOS15 control 1.1.3): Declared authentication methods and references are established; effective authentication, credentials and reachability are not certified</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Liste d’authentification AAA · default</p>
+      <dl class="properties"><div><dt>1</dt><dd><dl class="properties"><div><dt>privilege_level</dt><dd><span class="muted">Non observé</span></dd></div><div><dt>local_setting</dt><dd><span class="value-text">configured</span></dd></div><div><dt>Nom</dt><dd><span class="value-text">default</span></dd></div><div><dt>service</dt><dd><span class="value-text">enable</span></dd></div><div><dt>methods</dt><dd><div class="table-wrap " tabindex="0" role="region" aria-label="Tableau · group_protocol"><table>
+    <thead><tr><th scope="col">group_protocol</th><th scope="col">Méthode</th><th scope="col">group_reference</th><th scope="col">native_method</th></tr></thead>
+    <tbody><tr><th scope="row"><span class="muted">Non observé</span></th><td><span class="value-text">enable</span></td><td><span class="muted">Non observé</span></td><td><span class="muted">Non observé</span></td></tr></tbody>
+  </table></div></dd></div><div><dt>accounting_mode</dt><dd><span class="muted">Non observé</span></dd></div></dl> <span class="proof-quality">Contexte de configuration associé</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line related"><span class="line-number">47</span>
+      <span class="line-kind">Référence contextuelle</span><code>aaa authentication enable default enable</code></div>
+  </div>
+      <ul class="compact-list"><li>Contexte collectif ; aucune cause unique établie.</li></ul>
+    </div><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>Activé</dt><dd>Oui <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">19</span>
+      <span class="line-kind">Commande associée</span><code>aaa new-model</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-4" data-check-id="CIS-1.1.4"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-1.1.4</span>
+      <span class="control-title">Set &#39;login authentication for &#39;line vty&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Shared configured predicate (historical IOS15 control 1.1.6): Every observed target line has an explicit AAA login association whose method-list dependencies resolve; server reachability and credentials are not certified</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Ligne console, AUX ou VTY · élément 2</p>
+      <dl class="properties"><div><dt>Liste AAA</dt><dd><span class="value-text">default</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line related"><span class="line-number">46</span>
+      <span class="line-kind">Référence contextuelle</span><code>aaa authentication login default group OPERATORS local</code></div><div class="cli-line context"><span class="line-number">121</span>
+      <span class="line-kind">Contexte</span><code>line vty 0 4</code></div><div class="cli-line command"><span class="line-number">123</span>
+      <span class="line-kind">Commande associée</span><code> login authentication default</code></div>
+  </div>
+      <ul class="compact-list"><li>Déclaration liée ; héritage effectif non démontré.</li></ul>
+    </div><div class="evidence-block">
+      <p class="entity-title">Liste d’authentification AAA · default</p>
+      <dl class="properties"><div><dt>0</dt><dd><dl class="properties"><div><dt>privilege_level</dt><dd><span class="muted">Non observé</span></dd></div><div><dt>local_setting</dt><dd><span class="value-text">configured</span></dd></div><div><dt>Nom</dt><dd><span class="value-text">default</span></dd></div><div><dt>service</dt><dd><span class="value-text">login</span></dd></div><div><dt>methods</dt><dd><div class="table-wrap " tabindex="0" role="region" aria-label="Tableau · group_protocol"><table>
+    <thead><tr><th scope="col">group_protocol</th><th scope="col">Méthode</th><th scope="col">group_reference</th><th scope="col">native_method</th></tr></thead>
+    <tbody><tr><th scope="row"><span class="muted">Non observé</span></th><td><span class="value-text">group</span></td><td><span class="value-text">OPERATORS</span></td><td><span class="muted">Non observé</span></td></tr><tr><th scope="row"><span class="muted">Non observé</span></th><td><span class="value-text">local</span></td><td><span class="muted">Non observé</span></td><td><span class="muted">Non observé</span></td></tr></tbody>
+  </table></div></dd></div><div><dt>accounting_mode</dt><dd><span class="muted">Non observé</span></dd></div></dl> <span class="proof-quality">Contexte de configuration associé</span></dd></div><div><dt>Méthode</dt><dd><span class="value-text">group</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">46</span>
+      <span class="line-kind">Commande associée</span><code>aaa authentication login default group OPERATORS local</code></div>
+  </div>
+      <ul class="compact-list"><li>Contexte collectif ; aucune cause unique établie.</li></ul>
+    </div><div class="evidence-block">
+      <p class="entity-title">Serveur AAA · 172.23.12.10</p>
+      <dl class="properties"><div><dt>Adresse</dt><dd><span class="value-text">172.23.12.10</span> <span class="proof-quality">Aucune ligne source démontrée</span></dd></div></dl>
+      
+      <ul class="compact-list"><li>Aucune ligne pertinente démontrée.</li></ul>
+    </div><div class="evidence-block">
+      <p class="entity-title">Groupe de serveurs AAA · OPERATORS</p>
+      <dl class="properties"><div><dt>Nom</dt><dd><span class="value-text">OPERATORS</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div><div><dt>Nom</dt><dd><span class="value-text">OPS-RAD</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">36</span>
+      <span class="line-kind">Commande associée</span><code>aaa group server radius OPERATORS</code></div><div class="cli-line command"><span class="line-number">37</span>
+      <span class="line-kind">Commande associée</span><code> server name OPS-RAD</code></div>
+  </div>
+      
+    </div><div class="evidence-block">
+      <p class="entity-title">Ligne console, AUX ou VTY · élément 3</p>
+      <dl class="properties"><div><dt>Liste AAA</dt><dd><span class="value-text">default</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line related"><span class="line-number">46</span>
+      <span class="line-kind">Référence contextuelle</span><code>aaa authentication login default group OPERATORS local</code></div><div class="cli-line context"><span class="line-number">127</span>
+      <span class="line-kind">Contexte</span><code>line vty 5 15</code></div><div class="cli-line command"><span class="line-number">129</span>
+      <span class="line-kind">Commande associée</span><code> login authentication default</code></div>
+  </div>
+      <ul class="compact-list"><li>Déclaration liée ; héritage effectif non démontré.</li></ul>
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-5" data-check-id="CIS-1.1.5"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-1.1.5</span>
+      <span class="control-title">Set &#39;login authentication for &#39;ip http&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Both HTTP and HTTPS are explicitly disabled in the qualified supplied configuration.</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>Activé</dt><dd>Non <span class="proof-quality">Aucune ligne source démontrée</span></dd></div></dl>
+      
+      <ul class="compact-list"><li>Aucune ligne pertinente démontrée.</li></ul>
+    </div><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>Activé</dt><dd>Non <span class="proof-quality">Aucune ligne source démontrée</span></dd></div></dl>
+      
+      <ul class="compact-list"><li>Aucune ligne pertinente démontrée.</li></ul>
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-6" data-check-id="CIS-1.1.6"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-1.1.6</span>
+      <span class="control-title">Set &#39;aaa accounting&#39; to log all privileged use commands using &#39;commands 15&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Shared configured predicate (historical IOS15 control 1.1.7): Default accounting mode and declared server references are configured; full override coverage and receipt of records are not certified</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>Activé</dt><dd>Oui <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">19</span>
+      <span class="line-kind">Commande associée</span><code>aaa new-model</code></div>
+  </div>
+      
+    </div><div class="evidence-block">
+      <p class="entity-title">Liste de journalisation AAA · élément 1</p>
+      <dl class="properties"><div><dt>accounting_mode</dt><dd><span class="value-text">start-stop</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div><div><dt>Méthode</dt><dd><span class="value-text">group</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">48</span>
+      <span class="line-kind">Commande associée</span><code>aaa accounting commands 15 default start-stop group ACCOUNTING</code></div>
+  </div>
+      
+    </div><div class="evidence-block">
+      <p class="entity-title">Serveur AAA · 172.24.12.10</p>
+      <dl class="properties"><div><dt>Adresse</dt><dd><span class="value-text">172.24.12.10</span> <span class="proof-quality">Aucune ligne source démontrée</span></dd></div></dl>
+      
+      <ul class="compact-list"><li>Aucune ligne pertinente démontrée.</li></ul>
+    </div><div class="evidence-block">
+      <p class="entity-title">Groupe de serveurs AAA · ACCOUNTING</p>
+      <dl class="properties"><div><dt>Nom</dt><dd><span class="value-text">ACCOUNTING</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">41</span>
+      <span class="line-kind">Commande associée</span><code>aaa group server radius ACCOUNTING</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-7" data-check-id="CIS-1.1.7"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-1.1.7</span>
+      <span class="control-title">Set &#39;aaa accounting connection&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Shared configured predicate (historical IOS15 control 1.1.8): Default accounting mode and declared server references are configured; full override coverage and receipt of records are not certified</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>Activé</dt><dd>Oui <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">19</span>
+      <span class="line-kind">Commande associée</span><code>aaa new-model</code></div>
+  </div>
+      
+    </div><div class="evidence-block">
+      <p class="entity-title">Liste de journalisation AAA · élément 2</p>
+      <dl class="properties"><div><dt>accounting_mode</dt><dd><span class="value-text">start-stop</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div><div><dt>Méthode</dt><dd><span class="value-text">group</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">49</span>
+      <span class="line-kind">Commande associée</span><code>aaa accounting connection default start-stop group ACCOUNTING</code></div>
+  </div>
+      
+    </div><div class="evidence-block">
+      <p class="entity-title">Serveur AAA · 172.24.12.10</p>
+      <dl class="properties"><div><dt>Adresse</dt><dd><span class="value-text">172.24.12.10</span> <span class="proof-quality">Aucune ligne source démontrée</span></dd></div></dl>
+      
+      <ul class="compact-list"><li>Aucune ligne pertinente démontrée.</li></ul>
+    </div><div class="evidence-block">
+      <p class="entity-title">Groupe de serveurs AAA · ACCOUNTING</p>
+      <dl class="properties"><div><dt>Nom</dt><dd><span class="value-text">ACCOUNTING</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">41</span>
+      <span class="line-kind">Commande associée</span><code>aaa group server radius ACCOUNTING</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-8" data-check-id="CIS-1.1.8"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-1.1.8</span>
+      <span class="control-title">Set &#39;aaa accounting exec&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Shared configured predicate (historical IOS15 control 1.1.9): Default accounting mode and declared server references are configured; full override coverage and receipt of records are not certified</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>Activé</dt><dd>Oui <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">19</span>
+      <span class="line-kind">Commande associée</span><code>aaa new-model</code></div>
+  </div>
+      
+    </div><div class="evidence-block">
+      <p class="entity-title">Liste de journalisation AAA · élément 3</p>
+      <dl class="properties"><div><dt>accounting_mode</dt><dd><span class="value-text">start-stop</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div><div><dt>Méthode</dt><dd><span class="value-text">group</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">50</span>
+      <span class="line-kind">Commande associée</span><code>aaa accounting exec default start-stop group ACCOUNTING</code></div>
+  </div>
+      
+    </div><div class="evidence-block">
+      <p class="entity-title">Serveur AAA · 172.24.12.10</p>
+      <dl class="properties"><div><dt>Adresse</dt><dd><span class="value-text">172.24.12.10</span> <span class="proof-quality">Aucune ligne source démontrée</span></dd></div></dl>
+      
+      <ul class="compact-list"><li>Aucune ligne pertinente démontrée.</li></ul>
+    </div><div class="evidence-block">
+      <p class="entity-title">Groupe de serveurs AAA · ACCOUNTING</p>
+      <dl class="properties"><div><dt>Nom</dt><dd><span class="value-text">ACCOUNTING</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">41</span>
+      <span class="line-kind">Commande associée</span><code>aaa group server radius ACCOUNTING</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-9" data-check-id="CIS-1.1.9"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-1.1.9</span>
+      <span class="control-title">Set &#39;aaa accounting network&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Shared configured predicate (historical IOS15 control 1.1.10): Default accounting mode and declared server references are configured; full override coverage and receipt of records are not certified</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>Activé</dt><dd>Oui <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">19</span>
+      <span class="line-kind">Commande associée</span><code>aaa new-model</code></div>
+  </div>
+      
+    </div><div class="evidence-block">
+      <p class="entity-title">Liste de journalisation AAA · élément 4</p>
+      <dl class="properties"><div><dt>accounting_mode</dt><dd><span class="value-text">start-stop</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div><div><dt>Méthode</dt><dd><span class="value-text">group</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">51</span>
+      <span class="line-kind">Commande associée</span><code>aaa accounting network default start-stop group ACCOUNTING</code></div>
+  </div>
+      
+    </div><div class="evidence-block">
+      <p class="entity-title">Serveur AAA · 172.24.12.10</p>
+      <dl class="properties"><div><dt>Adresse</dt><dd><span class="value-text">172.24.12.10</span> <span class="proof-quality">Aucune ligne source démontrée</span></dd></div></dl>
+      
+      <ul class="compact-list"><li>Aucune ligne pertinente démontrée.</li></ul>
+    </div><div class="evidence-block">
+      <p class="entity-title">Groupe de serveurs AAA · ACCOUNTING</p>
+      <dl class="properties"><div><dt>Nom</dt><dd><span class="value-text">ACCOUNTING</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">41</span>
+      <span class="line-kind">Commande associée</span><code>aaa group server radius ACCOUNTING</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-10" data-check-id="CIS-1.1.10"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-1.1.10</span>
+      <span class="control-title">Set &#39;aaa accounting system&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Shared configured predicate (historical IOS15 control 1.1.11): Default accounting mode and declared server references are configured; full override coverage and receipt of records are not certified</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>Activé</dt><dd>Oui <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">19</span>
+      <span class="line-kind">Commande associée</span><code>aaa new-model</code></div>
+  </div>
+      
+    </div><div class="evidence-block">
+      <p class="entity-title">Liste de journalisation AAA · élément 5</p>
+      <dl class="properties"><div><dt>accounting_mode</dt><dd><span class="value-text">start-stop</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div><div><dt>Méthode</dt><dd><span class="value-text">group</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">52</span>
+      <span class="line-kind">Commande associée</span><code>aaa accounting system default start-stop group ACCOUNTING</code></div>
+  </div>
+      
+    </div><div class="evidence-block">
+      <p class="entity-title">Serveur AAA · 172.24.12.10</p>
+      <dl class="properties"><div><dt>Adresse</dt><dd><span class="value-text">172.24.12.10</span> <span class="proof-quality">Aucune ligne source démontrée</span></dd></div></dl>
+      
+      <ul class="compact-list"><li>Aucune ligne pertinente démontrée.</li></ul>
+    </div><div class="evidence-block">
+      <p class="entity-title">Groupe de serveurs AAA · ACCOUNTING</p>
+      <dl class="properties"><div><dt>Nom</dt><dd><span class="value-text">ACCOUNTING</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">41</span>
+      <span class="line-kind">Commande associée</span><code>aaa group server radius ACCOUNTING</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details></section><section class="control-family" id="famille-2">
+      <h3>Famille 1.2 <span class="muted">· 10</span></h3>
+      <details class="control" id="controle-11" data-check-id="CIS-1.2.1"
+    data-status="NEEDS_REVIEW" data-result="NEEDS_REVIEW">
+    <summary class="control-summary"><span class="control-id">CIS-1.2.1</span>
+      <span class="control-title">Set &#39;privilege 1&#39; for local users</span>
+      <span class="badge status-NEEDS_REVIEW">NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Review the privileges and authentication policy of every local account.</p></div><div class="subsection"><h4>Constat technique</h4><dl class="properties"><div><dt>Résultat technique</dt><dd><span class="badge status-PASS">PASS</span></dd></div><div><dt>Périmètre</dt><dd>Local account privilege declarations</dd></div><div><dt>Applicabilité technique</dt><dd>APPLICABLE</dd></div><div><dt>Source</dt><dd>Configuration</dd></div></dl>
+  <p class="value-text">All local account declarations in the qualified inventory explicitly select privilege 1.</p>
+  <div class="subsection"><h4>Limites</h4><ul class="compact-list"><li>Official manual assessment requires auditor review.</li></ul></div>
+  
+  </div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Compte local · élément 1</p>
+      <dl class="properties"><div><dt>privilege_level</dt><dd><span class="value-text">1</span> <span class="proof-quality">Provenance partielle</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">17</span>
+      <span class="line-kind">Commande associée</span><code>[Ligne masquée]</code></div>
+  </div>
+      <ul class="compact-list"><li>Source masquée ou incomplète.</li></ul>
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-12" data-check-id="CIS-1.2.2"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-1.2.2</span>
+      <span class="control-title">Set &#39;transport input ssh&#39; for &#39;line vty&#39; connections</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Shared configured predicate (historical IOS15 control 1.2.2): All configured VTY groups allow only SSH</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Ligne console, AUX ou VTY · élément 2</p>
+      <dl class="properties"><div><dt>Transports entrants</dt><dd><ul class="scalar-list"><li><span class="value-text">ssh</span></li></ul> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line context"><span class="line-number">121</span>
+      <span class="line-kind">Contexte</span><code>line vty 0 4</code></div><div class="cli-line command"><span class="line-number">125</span>
+      <span class="line-kind">Commande associée</span><code> transport input ssh</code></div>
+  </div>
+      
+    </div><div class="evidence-block">
+      <p class="entity-title">Ligne console, AUX ou VTY · élément 3</p>
+      <dl class="properties"><div><dt>Transports entrants</dt><dd><ul class="scalar-list"><li><span class="value-text">ssh</span></li></ul> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line context"><span class="line-number">127</span>
+      <span class="line-kind">Contexte</span><code>line vty 5 15</code></div><div class="cli-line command"><span class="line-number">131</span>
+      <span class="line-kind">Commande associée</span><code> transport input ssh</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-13" data-check-id="CIS-1.2.3"
+    data-status="NOT_APPLICABLE" data-result="NOT_APPLICABLE">
+    <summary class="control-summary"><span class="control-id">CIS-1.2.3</span>
+      <span class="control-title">Set &#39;no exec&#39; for &#39;line aux 0&#39;</span>
+      <span class="badge status-NOT_APPLICABLE">NOT_APPLICABLE</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">The qualified complete terminal inventory contains no AUX line.</p></div>
+    
+    <div class="subsection"><h4>Captures du verdict CIS</h4><ul class="compact-list"><li><a href="#capture-1"><code>show version</code></a></li><li><a href="#capture-12"><code>show line</code></a></li></ul></div>
+    </div></details><details class="control" id="controle-14" data-check-id="CIS-1.2.4"
+    data-status="NEEDS_REVIEW" data-result="NEEDS_REVIEW">
+    <summary class="control-summary"><span class="control-id">CIS-1.2.4</span>
+      <span class="control-title">Create &#39;access-list&#39; for use with &#39;line vty&#39;</span>
+      <span class="badge status-NEEDS_REVIEW">NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Review ACL content, permitted administration sources and all VTY associations.</p></div><div class="subsection"><h4>Constat technique</h4><dl class="properties"><div><dt>Résultat technique</dt><dd><span class="badge status-NEEDS_REVIEW">NEEDS_REVIEW</span></dd></div><div><dt>Périmètre</dt><dd>Configured VTY ACL definitions and associations</dd></div><div><dt>Applicabilité technique</dt><dd>APPLICABLE</dd></div><div><dt>Source</dt><dd>Configuration</dd></div></dl>
+  <p class="value-text">Local VTY inspection found 0 interval(s) without an inbound binding and 0 unresolved ACL reference(s). Approved administration sources and effective filtering require manual review.</p>
+  <div class="subsection"><h4>Limites</h4><ul class="compact-list"><li>Official manual assessment requires auditor review.</li><li>Authorized source policy and effective access require separate evidence.</li></ul></div>
+  
+  </div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Ligne console, AUX ou VTY · vty 0 4</p>
+      <dl class="properties"><div><dt>Nom</dt><dd><span class="value-text">vty 0 4</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div><div><dt>Nom</dt><dd><span class="value-text">ADMIN-12</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">121</span>
+      <span class="line-kind">Commande associée</span><code>line vty 0 4</code></div><div class="cli-line command"><span class="line-number">124</span>
+      <span class="line-kind">Commande associée</span><code> access-class ADMIN-12 in</code></div>
+  </div>
+      
+    </div><div class="evidence-block">
+      <p class="entity-title">ACL · ADMIN-12</p>
+      <dl class="properties"><div><dt>Nom</dt><dd><span class="value-text">ADMIN-12</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line context"><span class="line-number">86</span>
+      <span class="line-kind">Contexte</span><code>ip access-list standard ADMIN-12</code></div><div class="cli-line command"><span class="line-number">88</span>
+      <span class="line-kind">Commande associée</span><code> 90 deny any log</code></div>
+  </div>
+      
+    </div><div class="evidence-block">
+      <p class="entity-title">Ligne console, AUX ou VTY · vty 5 15</p>
+      <dl class="properties"><div><dt>Nom</dt><dd><span class="value-text">vty 5 15</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div><div><dt>Nom</dt><dd><span class="value-text">ADMIN-12</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">127</span>
+      <span class="line-kind">Commande associée</span><code>line vty 5 15</code></div><div class="cli-line command"><span class="line-number">130</span>
+      <span class="line-kind">Commande associée</span><code> access-class ADMIN-12 in</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-15" data-check-id="CIS-1.2.5"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-1.2.5</span>
+      <span class="control-title">Set &#39;access-class&#39; for &#39;line vty&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Every configured VTY interval has a qualified inbound ipv4 access-class resolving to the corresponding ACL. Authorized sources and filtering policy are assessed separately.</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Ligne console, AUX ou VTY · vty 0 4</p>
+      <dl class="properties"><div><dt>Nom</dt><dd><span class="value-text">vty 0 4</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div><div><dt>Nom</dt><dd><span class="value-text">ADMIN-12</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">121</span>
+      <span class="line-kind">Commande associée</span><code>line vty 0 4</code></div><div class="cli-line command"><span class="line-number">124</span>
+      <span class="line-kind">Commande associée</span><code> access-class ADMIN-12 in</code></div>
+  </div>
+      
+    </div><div class="evidence-block">
+      <p class="entity-title">ACL · ADMIN-12</p>
+      <dl class="properties"><div><dt>Nom</dt><dd><span class="value-text">ADMIN-12</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line context"><span class="line-number">86</span>
+      <span class="line-kind">Contexte</span><code>ip access-list standard ADMIN-12</code></div><div class="cli-line command"><span class="line-number">88</span>
+      <span class="line-kind">Commande associée</span><code> 90 deny any log</code></div>
+  </div>
+      
+    </div><div class="evidence-block">
+      <p class="entity-title">Ligne console, AUX ou VTY · vty 5 15</p>
+      <dl class="properties"><div><dt>Nom</dt><dd><span class="value-text">vty 5 15</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div><div><dt>Nom</dt><dd><span class="value-text">ADMIN-12</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">127</span>
+      <span class="line-kind">Commande associée</span><code>line vty 5 15</code></div><div class="cli-line command"><span class="line-number">130</span>
+      <span class="line-kind">Commande associée</span><code> access-class ADMIN-12 in</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-16" data-check-id="CIS-1.2.6"
+    data-status="NOT_APPLICABLE" data-result="NOT_APPLICABLE">
+    <summary class="control-summary"><span class="control-id">CIS-1.2.6</span>
+      <span class="control-title">Set &#39;exec-timeout&#39; to less than or equal to 10 minutes for &#39;line aux 0&#39;</span>
+      <span class="badge status-NOT_APPLICABLE">NOT_APPLICABLE</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">The qualified complete terminal inventory contains no AUX line.</p></div>
+    
+    <div class="subsection"><h4>Captures du verdict CIS</h4><ul class="compact-list"><li><a href="#capture-1"><code>show version</code></a></li><li><a href="#capture-12"><code>show line</code></a></li></ul></div>
+    </div></details><details class="control" id="controle-17" data-check-id="CIS-1.2.7"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-1.2.7</span>
+      <span class="control-title">Set &#39;exec-timeout&#39; to less than or equal to 10 minutes &#39;line console 0&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Console 0 idle EXEC timeout was compared with the CIS range of 1–600 seconds.</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Ligne console, AUX ou VTY · élément 1</p>
+      <dl class="properties"><div><dt>Délai d’inactivité (s)</dt><dd><span class="value-text">300</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line context"><span class="line-number">117</span>
+      <span class="line-kind">Contexte</span><code>line con 0</code></div><div class="cli-line command"><span class="line-number">118</span>
+      <span class="line-kind">Commande associée</span><code> exec-timeout 5 0</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-18" data-check-id="CIS-1.2.8"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-1.2.8</span>
+      <span class="control-title">Set &#39;exec-timeout&#39; to less than or equal to 10 minutes &#39;line vty&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Configured VTY idle EXEC timeout was compared with 1–600 seconds.</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Ligne console, AUX ou VTY · élément 2</p>
+      <dl class="properties"><div><dt>Délai d’inactivité (s)</dt><dd><span class="value-text">420</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line context"><span class="line-number">121</span>
+      <span class="line-kind">Contexte</span><code>line vty 0 4</code></div><div class="cli-line command"><span class="line-number">122</span>
+      <span class="line-kind">Commande associée</span><code> exec-timeout 7 0</code></div>
+  </div>
+      
+    </div><div class="evidence-block">
+      <p class="entity-title">Ligne console, AUX ou VTY · élément 3</p>
+      <dl class="properties"><div><dt>Délai d’inactivité (s)</dt><dd><span class="value-text">540</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line context"><span class="line-number">127</span>
+      <span class="line-kind">Contexte</span><code>line vty 5 15</code></div><div class="cli-line command"><span class="line-number">128</span>
+      <span class="line-kind">Commande associée</span><code> exec-timeout 9 0</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-19" data-check-id="CIS-1.2.9"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-1.2.9</span>
+      <span class="control-title">Set &#39;http Secure-server&#39; limit</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Both HTTP and HTTPS are explicitly disabled in the qualified supplied configuration.</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>Activé</dt><dd>Non <span class="proof-quality">Aucune ligne source démontrée</span></dd></div></dl>
+      
+      <ul class="compact-list"><li>Aucune ligne pertinente démontrée.</li></ul>
+    </div><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>Activé</dt><dd>Non <span class="proof-quality">Aucune ligne source démontrée</span></dd></div></dl>
+      
+      <ul class="compact-list"><li>Aucune ligne pertinente démontrée.</li></ul>
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-20" data-check-id="CIS-1.2.10"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-1.2.10</span>
+      <span class="control-title">Set &#39;exec-timeout&#39; to less than or equal to 10 min on &#39;ip http&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Both HTTP and HTTPS are explicitly disabled in the qualified supplied configuration.</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>Activé</dt><dd>Non <span class="proof-quality">Aucune ligne source démontrée</span></dd></div></dl>
+      
+      <ul class="compact-list"><li>Aucune ligne pertinente démontrée.</li></ul>
+    </div><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>Activé</dt><dd>Non <span class="proof-quality">Aucune ligne source démontrée</span></dd></div></dl>
+      
+      <ul class="compact-list"><li>Aucune ligne pertinente démontrée.</li></ul>
+    </div>
+      </div>
+    
+    </div></details></section><section class="control-family" id="famille-3">
+      <h3>Famille 1.3 <span class="muted">· 4</span></h3>
+      <details class="control" id="controle-21" data-check-id="CIS-1.3.1"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-1.3.1</span>
+      <span class="control-title">Set the &#39;banner-text&#39; for &#39;banner exec&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Shared configured predicate (historical IOS15 control 1.3.1): EXEC banner has explicitly configured text; legal approval and effective display are not established</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration · élément 1</p>
+      <dl class="properties"><div><dt>text_present</dt><dd>Oui <span class="proof-quality">Provenance partielle</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">82</span>
+      <span class="line-kind">Commande associée</span><code>[Ligne masquée]</code></div>
+  </div>
+      <ul class="compact-list"><li>Source masquée ou incomplète.</li></ul>
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-22" data-check-id="CIS-1.3.2"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-1.3.2</span>
+      <span class="control-title">Set the &#39;banner-text&#39; for &#39;banner login&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Shared configured predicate (historical IOS15 control 1.3.2): LOGIN banner has explicitly configured text; legal approval and effective display are not established</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration · élément 2</p>
+      <dl class="properties"><div><dt>text_present</dt><dd>Oui <span class="proof-quality">Provenance partielle</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">83</span>
+      <span class="line-kind">Commande associée</span><code>[Ligne masquée]</code></div>
+  </div>
+      <ul class="compact-list"><li>Source masquée ou incomplète.</li></ul>
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-23" data-check-id="CIS-1.3.3"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-1.3.3</span>
+      <span class="control-title">Set the &#39;banner-text&#39; for &#39;banner motd&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Shared configured predicate (historical IOS15 control 1.3.3): MOTD banner has explicitly configured text; legal approval and effective display are not established</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration · élément 3</p>
+      <dl class="properties"><div><dt>text_present</dt><dd>Oui <span class="proof-quality">Provenance partielle</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">84</span>
+      <span class="line-kind">Commande associée</span><code>[Ligne masquée]</code></div>
+  </div>
+      <ul class="compact-list"><li>Source masquée ou incomplète.</li></ul>
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-24" data-check-id="CIS-1.3.4"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-1.3.4</span>
+      <span class="control-title">Set the &#39;banner-text&#39; for &#39;webauth banner&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Both HTTP and HTTPS are explicitly disabled in the qualified supplied configuration.</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>Activé</dt><dd>Non <span class="proof-quality">Aucune ligne source démontrée</span></dd></div></dl>
+      
+      <ul class="compact-list"><li>Aucune ligne pertinente démontrée.</li></ul>
+    </div><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>Activé</dt><dd>Non <span class="proof-quality">Aucune ligne source démontrée</span></dd></div></dl>
+      
+      <ul class="compact-list"><li>Aucune ligne pertinente démontrée.</li></ul>
+    </div>
+      </div>
+    
+    </div></details></section><section class="control-family" id="famille-4">
+      <h3>Famille 1.4 <span class="muted">· 3</span></h3>
+      <details class="control" id="controle-25" data-check-id="CIS-1.4.1"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-1.4.1</span>
+      <span class="control-title">Set &#39;password&#39; for &#39;enable secret&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Shared configured predicate (historical IOS15 control 1.4.1): Established normalized fact satisfies the CIS rule.</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>enable_secrets</dt><dd><ol class="entities"><li><dl class="properties"><div><dt>level</dt><dd><span class="value-text">15</span></dd></div><div><dt>secret_type</dt><dd><span class="value-text">&lt;REDACTED&gt;</span></dd></div><div><dt>secret_configured</dt><dd><span class="value-text">&lt;REDACTED&gt;</span></dd></div><div><dt>algorithm_type</dt><dd><span class="muted">Non observé</span></dd></div><div><dt>credential_format</dt><dd><span class="value-text">&lt;REDACTED&gt;</span></dd></div><div><dt>removed</dt><dd>Non</dd></div></dl></li></ol> <span class="proof-quality">Contexte de configuration associé</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line related"><span class="line-number">18</span>
+      <span class="line-kind">Référence contextuelle</span><code>[Ligne masquée]</code></div>
+  </div>
+      <ul class="compact-list"><li>Contexte collectif ; aucune cause unique établie.</li><li>Source masquée ou incomplète.</li></ul>
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-26" data-check-id="CIS-1.4.2"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-1.4.2</span>
+      <span class="control-title">Enable &#39;service password-encryption&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Shared configured predicate (historical IOS15 control 1.4.2): Service password-encryption is explicitly enabled; cryptographic strength is not assessed</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>password_encryption_service</dt><dd>Oui <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">8</span>
+      <span class="line-kind">Commande associée</span><code>service password-encryption</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-27" data-check-id="CIS-1.4.3"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-1.4.3</span>
+      <span class="control-title">Set &#39;username secret&#39; for all local users</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Shared configured predicate (historical IOS15 control 1.4.3): All local users have secret credentials configured</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Compte local · élément 1</p>
+      <dl class="properties"><div><dt>Type de secret</dt><dd><span class="value-text">secret:8</span> <span class="proof-quality">Provenance partielle</span></dd></div><div><dt>Authentifiant configuré</dt><dd>Oui <span class="proof-quality">Provenance partielle</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">17</span>
+      <span class="line-kind">Commande associée</span><code>[Ligne masquée]</code></div>
+  </div>
+      <ul class="compact-list"><li>Source masquée ou incomplète.</li></ul>
+    </div>
+      </div>
+    
+    </div></details></section><section class="control-family" id="famille-5">
+      <h3>Famille 1.5 <span class="muted">· 10</span></h3>
+      <details class="control" id="controle-28" data-check-id="CIS-1.5.1"
+    data-status="NEEDS_REVIEW" data-result="NEEDS_REVIEW">
+    <summary class="control-summary"><span class="control-id">CIS-1.5.1</span>
+      <span class="control-title">Set &#39;no snmp-server&#39; to disable SNMP when unused</span>
+      <span class="badge status-NEEDS_REVIEW">NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Establish SNMP business usage and agent status using qualified device evidence.</p></div><div class="subsection"><h4>Constat technique</h4><dl class="properties"><div><dt>Résultat technique</dt><dd><span class="badge status-NEEDS_REVIEW">NEEDS_REVIEW</span></dd></div><div><dt>Périmètre</dt><dd>Observed SNMP agent state</dd></div><div><dt>Applicabilité technique</dt><dd>APPLICABLE</dd></div><div><dt>Source</dt><dd>Configuration et capture qualifiée</dd></div></dl>
+  <p class="value-text">SNMP agent is reported disabled. Its business need is undetermined.</p>
+  <div class="subsection"><h4>Limites</h4><ul class="compact-list"><li>A business declaration is needed to assess whether SNMP is required.</li><li>Official manual assessment requires auditor review.</li></ul></div>
+  
+  <div class="subsection"><h4>Captures du constat</h4><ul class="compact-list"><li><a href="#capture-1"><code>show version</code></a></li><li><a href="#capture-11"><code>show snmp</code></a></li><li><a href="#capture-13"><code>show snmp community</code></a></li></ul></div></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>Activé</dt><dd>Non <span class="proof-quality">Aucune ligne source démontrée</span></dd></div></dl>
+      
+      <ul class="compact-list"><li>Aucune ligne pertinente démontrée.</li></ul>
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-29" data-check-id="CIS-1.5.2"
+    data-status="NEEDS_REVIEW" data-result="NEEDS_REVIEW">
+    <summary class="control-summary"><span class="control-id">CIS-1.5.2</span>
+      <span class="control-title">Unset &#39;private&#39; for &#39;snmp-server community&#39;</span>
+      <span class="badge status-NEEDS_REVIEW">NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">The community command reports the agent disabled. Persistent community inventory is still required.</p></div>
+    
+    <div class="subsection"><h4>Captures du verdict CIS</h4><ul class="compact-list"><li><a href="#capture-1"><code>show version</code></a></li><li><a href="#capture-13"><code>show snmp community</code></a></li></ul></div>
+    </div></details><details class="control" id="controle-30" data-check-id="CIS-1.5.3"
+    data-status="NEEDS_REVIEW" data-result="NEEDS_REVIEW">
+    <summary class="control-summary"><span class="control-id">CIS-1.5.3</span>
+      <span class="control-title">Unset &#39;public&#39; for &#39;snmp-server community&#39;</span>
+      <span class="badge status-NEEDS_REVIEW">NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">The community command reports the agent disabled. Persistent community inventory is still required.</p></div>
+    
+    <div class="subsection"><h4>Captures du verdict CIS</h4><ul class="compact-list"><li><a href="#capture-1"><code>show version</code></a></li><li><a href="#capture-13"><code>show snmp community</code></a></li></ul></div>
+    </div></details><details class="control" id="controle-31" data-check-id="CIS-1.5.4"
+    data-status="NEEDS_REVIEW" data-result="NEEDS_REVIEW">
+    <summary class="control-summary"><span class="control-id">CIS-1.5.4</span>
+      <span class="control-title">Do not set &#39;RW&#39; for any &#39;snmp-server community&#39;</span>
+      <span class="badge status-NEEDS_REVIEW">NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Review all configured and effective community access permissions.</p></div>
+    
+    
+    </div></details><details class="control" id="controle-32" data-check-id="CIS-1.5.5"
+    data-status="NEEDS_REVIEW" data-result="NEEDS_REVIEW">
+    <summary class="control-summary"><span class="control-id">CIS-1.5.5</span>
+      <span class="control-title">Set the ACL for each &#39;snmp-server community&#39;</span>
+      <span class="badge status-NEEDS_REVIEW">NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Verify ACL association for every community and the authorized source policy.</p></div>
+    
+    
+    </div></details><details class="control" id="controle-33" data-check-id="CIS-1.5.6"
+    data-status="NEEDS_REVIEW" data-result="NEEDS_REVIEW">
+    <summary class="control-summary"><span class="control-id">CIS-1.5.6</span>
+      <span class="control-title">Create an &#39;access-list&#39; for use with SNMP</span>
+      <span class="badge status-NEEDS_REVIEW">NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Review SNMP ACL definitions against the authorized management policy.</p></div>
+    
+    
+    </div></details><details class="control" id="controle-34" data-check-id="CIS-1.5.7"
+    data-status="NOT_APPLICABLE" data-result="NOT_APPLICABLE">
+    <summary class="control-summary"><span class="control-id">CIS-1.5.7</span>
+      <span class="control-title">Set &#39;snmp-server host&#39; when using SNMP</span>
+      <span class="badge status-NOT_APPLICABLE">NOT_APPLICABLE</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">The observed SNMP agent is disabled. The qualified configuration has no notification destinations or enabled generic SNMP notification types. Business notification need remains undetermined.</p></div>
+    
+    <div class="subsection"><h4>Captures du verdict CIS</h4><ul class="compact-list"><li><a href="#capture-1"><code>show version</code></a></li><li><a href="#capture-11"><code>show snmp</code></a></li><li><a href="#capture-13"><code>show snmp community</code></a></li></ul></div>
+    </div></details><details class="control" id="controle-35" data-check-id="CIS-1.5.8"
+    data-status="NOT_APPLICABLE" data-result="NOT_APPLICABLE">
+    <summary class="control-summary"><span class="control-id">CIS-1.5.8</span>
+      <span class="control-title">Set &#39;snmp-server enable traps snmp&#39;</span>
+      <span class="badge status-NOT_APPLICABLE">NOT_APPLICABLE</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">The observed SNMP agent is disabled. The qualified configuration has no notification destinations or enabled generic SNMP notification types. Business notification need remains undetermined.</p></div>
+    
+    <div class="subsection"><h4>Captures du verdict CIS</h4><ul class="compact-list"><li><a href="#capture-1"><code>show version</code></a></li><li><a href="#capture-11"><code>show snmp</code></a></li><li><a href="#capture-13"><code>show snmp community</code></a></li></ul></div>
+    </div></details><details class="control" id="controle-36" data-check-id="CIS-1.5.9"
+    data-status="NOT_APPLICABLE" data-result="NOT_APPLICABLE">
+    <summary class="control-summary"><span class="control-id">CIS-1.5.9</span>
+      <span class="control-title">Set &#39;priv&#39; for each &#39;snmp-server group&#39; using SNMPv3</span>
+      <span class="badge status-NOT_APPLICABLE">NOT_APPLICABLE</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Shared configured predicate (historical IOS15 control 1.5.9): No SNMPv3 group in the qualified complete persistent group configuration.</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Groupe SNMP</p>
+      <dl class="properties"><div><dt>Groupes</dt><dd><span class="muted">Non observé</span> <span class="proof-quality">Aucune ligne source démontrée</span></dd></div></dl>
+      
+      <ul class="compact-list"><li>Aucune ligne pertinente démontrée.</li></ul>
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-37" data-check-id="CIS-1.5.10"
+    data-status="NEEDS_REVIEW" data-result="NEEDS_REVIEW">
+    <summary class="control-summary"><span class="control-id">CIS-1.5.10</span>
+      <span class="control-title">Require &#39;aes 128&#39; as minimum for &#39;snmp-server user&#39; when using SNMPv3</span>
+      <span class="badge status-NEEDS_REVIEW">NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Review the persistent SNMPv3 user inventory and privacy algorithms using show snmp user.</p></div>
+    
+    
+    </div></details></section><section class="control-family" id="famille-6">
+      <h3>Famille 2.1 <span class="muted">· 12</span></h3>
+      <details class="control" id="controle-38" data-check-id="CIS-2.1.1.1.1"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-2.1.1.1.1</span>
+      <span class="control-title">Set the &#39;hostname&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Shared configured predicate (historical IOS15 control 2.1.1.1.1): Established normalized fact satisfies the CIS rule.</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>hostname</dt><dd><span class="value-text">R-AAA-DUAL-VRF-12</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">6</span>
+      <span class="line-kind">Commande associée</span><code>hostname R-AAA-DUAL-VRF-12</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-39" data-check-id="CIS-2.1.1.1.2"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-2.1.1.1.2</span>
+      <span class="control-title">Set the &#39;ip domain-name&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Shared configured predicate (historical IOS15 control 2.1.1.1.2): Established normalized fact satisfies the CIS rule.</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>domain_name</dt><dd><span class="value-text">site12.example.invalid</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">16</span>
+      <span class="line-kind">Commande associée</span><code>ip domain name site12.example.invalid</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-40" data-check-id="CIS-2.1.1.1.3"
+    data-status="NEEDS_REVIEW" data-result="NEEDS_REVIEW">
+    <summary class="control-summary"><span class="control-id">CIS-2.1.1.1.3</span>
+      <span class="control-title">Set &#39;modulus&#39; to greater than or equal to 2048 for &#39;crypto key generate rsa&#39;</span>
+      <span class="badge status-NEEDS_REVIEW">NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Verify the RSA key actually selected for SSH and its modulus using qualified key evidence.</p></div><div class="subsection"><h4>Constat technique</h4><dl class="properties"><div><dt>Résultat technique</dt><dd><span class="badge status-NEEDS_REVIEW">NEEDS_REVIEW</span></dd></div><div><dt>Périmètre</dt><dd>Modulus of the configured named RSA key</dd></div><div><dt>Applicabilité technique</dt><dd>APPLICABILITY_UNKNOWN</dd></div><div><dt>Source</dt><dd>Capture qualifiée</dd></div></dl>
+  <p class="value-text">A general-purpose RSA row matching the configured selection has 2048 bits. Completeness is unqualified. Actual use by SSH remains subject to manual review.</p>
+  <div class="subsection"><h4>Limites</h4><ul class="compact-list"><li>The captures do not identify the key used by an SSH session.</li><li>Official manual assessment requires auditor review.</li></ul></div>
+  
+  <div class="subsection"><h4>Captures du constat</h4><ul class="compact-list"><li><a href="#capture-1"><code>show version</code></a></li><li><a href="#capture-3"><code>show crypto key mypubkey rsa</code></a></li></ul></div></div>
+    
+    
+    </div></details><details class="control" id="controle-41" data-check-id="CIS-2.1.1.1.4"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-2.1.1.1.4</span>
+      <span class="control-title">Set &#39;seconds&#39; for &#39;ip ssh timeout&#39; for 60 seconds or less</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">The configured SSH authentication timeout was compared with the CIS maximum of 60 seconds.</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>Délai SSH (s)</dt><dd><span class="value-text">60</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">54</span>
+      <span class="line-kind">Commande associée</span><code>ip ssh time-out 60</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-42" data-check-id="CIS-2.1.1.1.5"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-2.1.1.1.5</span>
+      <span class="control-title">Set maximum value for &#39;ip ssh authentication-retries&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Active SSH authentication retries were compared with the CIS maximum of 3.</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>authentication_retries</dt><dd><span class="value-text">3</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">55</span>
+      <span class="line-kind">Commande associée</span><code>ip ssh authentication-retries 3</code></div>
+  </div>
+      
+    </div>
+      </div>
+    <div class="subsection"><h4>Captures du verdict CIS</h4><ul class="compact-list"><li><a href="#capture-1"><code>show version</code></a></li><li><a href="#capture-2"><code>show ip ssh</code></a></li></ul></div>
+    </div></details><details class="control" id="controle-43" data-check-id="CIS-2.1.1.2"
+    data-status="NEEDS_REVIEW" data-result="NEEDS_REVIEW">
+    <summary class="control-summary"><span class="control-id">CIS-2.1.1.2</span>
+      <span class="control-title">Set version 2 for &#39;ip ssh version&#39;</span>
+      <span class="badge status-NEEDS_REVIEW">NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Confirm effective SSH version using show ip ssh and the applicable release.</p></div><div class="subsection"><h4>Constat technique</h4><dl class="properties"><div><dt>Résultat technique</dt><dd><span class="badge status-PASS">PASS</span></dd></div><div><dt>Périmètre</dt><dd>Observed SSH service protocol version</dd></div><div><dt>Applicabilité technique</dt><dd>APPLICABLE</dd></div><div><dt>Source</dt><dd>Configuration et capture qualifiée</dd></div></dl>
+  <p class="value-text">The active SSH service reports version 2.0.</p>
+  <div class="subsection"><h4>Limites</h4><ul class="compact-list"><li>The supplied observation has no verified device-side collection timestamp.</li><li>Official manual assessment requires auditor review.</li></ul></div>
+  
+  <div class="subsection"><h4>Captures du constat</h4><ul class="compact-list"><li><a href="#capture-1"><code>show version</code></a></li><li><a href="#capture-2"><code>show ip ssh</code></a></li></ul></div></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>version</dt><dd><span class="value-text">2</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">53</span>
+      <span class="line-kind">Commande associée</span><code>ip ssh version 2</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-44" data-check-id="CIS-2.1.2"
+    data-status="NEEDS_REVIEW" data-result="NEEDS_REVIEW">
+    <summary class="control-summary"><span class="control-id">CIS-2.1.2</span>
+      <span class="control-title">Set &#39;no cdp run&#39;</span>
+      <span class="badge status-NEEDS_REVIEW">NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Verify effective CDP service state and platform applicability.</p></div><div class="subsection"><h4>Constat technique</h4><dl class="properties"><div><dt>Résultat technique</dt><dd><span class="badge status-PASS">PASS</span></dd></div><div><dt>Périmètre</dt><dd>Global CDP service setting</dd></div><div><dt>Applicabilité technique</dt><dd>APPLICABLE</dd></div><div><dt>Source</dt><dd>Configuration et capture qualifiée</dd></div></dl>
+  <p class="value-text">CDP is observed disabled globally.</p>
+  <div class="subsection"><h4>Limites</h4><ul class="compact-list"><li>Business exceptions and interface-level CDP use require separate evidence.</li><li>Official manual assessment requires auditor review.</li></ul></div>
+  
+  <div class="subsection"><h4>Captures du constat</h4><ul class="compact-list"><li><a href="#capture-1"><code>show version</code></a></li><li><a href="#capture-7"><code>show cdp</code></a></li></ul></div></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>cdp_enabled</dt><dd>Non <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">11</span>
+      <span class="line-kind">Commande associée</span><code>no cdp run</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-45" data-check-id="CIS-2.1.3"
+    data-status="NEEDS_REVIEW" data-result="NEEDS_REVIEW">
+    <summary class="control-summary"><span class="control-id">CIS-2.1.3</span>
+      <span class="control-title">Set &#39;no ip bootp server&#39;</span>
+      <span class="badge status-NEEDS_REVIEW">NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">The audit and remediation spellings differ; qualify BOOTP and DHCP behavior for this release.</p></div>
+    
+    
+    </div></details><details class="control" id="controle-46" data-check-id="CIS-2.1.4"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-2.1.4</span>
+      <span class="control-title">Set &#39;no service dhcp&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Shared configured predicate (historical IOS15 control 2.1.4): DHCP service is disabled</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>dhcp_service_enabled</dt><dd>Non <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">13</span>
+      <span class="line-kind">Commande associée</span><code>no service dhcp</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-47" data-check-id="CIS-2.1.5"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-2.1.5</span>
+      <span class="control-title">Set &#39;service tcp-keepalives-in&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Shared configured predicate (historical IOS15 control 2.1.6): TCP keepalives-in is enabled</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>tcp_keepalives_in</dt><dd>Oui <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">14</span>
+      <span class="line-kind">Commande associée</span><code>service tcp-keepalives-in</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-48" data-check-id="CIS-2.1.6"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-2.1.6</span>
+      <span class="control-title">Set &#39;service tcp-keepalives-out&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Shared configured predicate (historical IOS15 control 2.1.7): TCP keepalives-out is enabled</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>tcp_keepalives_out</dt><dd>Oui <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">15</span>
+      <span class="line-kind">Commande associée</span><code>service tcp-keepalives-out</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-49" data-check-id="CIS-2.1.7"
+    data-status="NEEDS_REVIEW" data-result="NEEDS_REVIEW">
+    <summary class="control-summary"><span class="control-id">CIS-2.1.7</span>
+      <span class="control-title">Set &#39;no service pad&#39;</span>
+      <span class="badge status-NEEDS_REVIEW">NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Check PAD availability and effective service state for this platform.</p></div>
+    
+    
+    </div></details></section><section class="control-family" id="famille-7">
+      <h3>Famille 2.2 <span class="muted">· 8</span></h3>
+      <details class="control" id="controle-50" data-check-id="CIS-2.2.1"
+    data-status="NEEDS_REVIEW" data-result="NEEDS_REVIEW">
+    <summary class="control-summary"><span class="control-id">CIS-2.2.1</span>
+      <span class="control-title">Set &#39;logging enable&#39;</span>
+      <span class="badge status-NEEDS_REVIEW">NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Configuration change logging under archive log config is explicitly enabled. CIS 2.2.1 filters Syslog destinations (logging host) in the audit and configures archive change logging in the remediation. An approved interpretation is required.</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>Activé</dt><dd>Oui <span class="proof-quality">Provenance partielle</span></dd></div><div><dt>enabled_setting</dt><dd><span class="value-text">configured</span> <span class="proof-quality">Provenance partielle</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line context"><span class="line-number">71</span>
+      <span class="line-kind">Contexte</span><code>[Ligne masquée]</code></div><div class="cli-line context"><span class="line-number">72</span>
+      <span class="line-kind">Contexte</span><code>[Ligne masquée]</code></div><div class="cli-line command"><span class="line-number">73</span>
+      <span class="line-kind">Commande associée</span><code>[Ligne masquée]</code></div>
+  </div>
+      <ul class="compact-list"><li>Source masquée ou incomplète.</li></ul>
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-51" data-check-id="CIS-2.2.2"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-2.2.2</span>
+      <span class="control-title">Set &#39;buffer size&#39; for &#39;logging buffered&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Shared configured predicate (historical IOS15 control 2.2.2): Logging buffered size set to 64000</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>buffered_size</dt><dd><span class="value-text">64000</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">66</span>
+      <span class="line-kind">Commande associée</span><code>logging buffered 64000 informational</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-52" data-check-id="CIS-2.2.3"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-2.2.3</span>
+      <span class="control-title">Set &#39;logging console critical&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Shared configured predicate (historical IOS15 control 2.2.3): Console logging severity is critical (critical level 2)</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>console_severity</dt><dd><span class="value-text">critical</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">67</span>
+      <span class="line-kind">Commande associée</span><code>logging console critical</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-53" data-check-id="CIS-2.2.4"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-2.2.4</span>
+      <span class="control-title">Set IP address for &#39;logging host&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Shared configured predicate (historical IOS15 control 2.2.4): Remote Syslog IP target is declared; delivery, VRF reachability and logging enablement are separate evidence</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration · 10.73.12.20</p>
+      <dl class="properties"><div><dt>Adresse</dt><dd><span class="value-text">10.73.12.20</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">69</span>
+      <span class="line-kind">Commande associée</span><code>logging host 10.73.12.20</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-54" data-check-id="CIS-2.2.5"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-2.2.5</span>
+      <span class="control-title">Set &#39;logging trap informational&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Shared configured predicate (historical IOS15 control 2.2.5): Logging trap severity is informational; a remote destination is evaluated separately</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>trap_severity</dt><dd><span class="value-text">informational</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">68</span>
+      <span class="line-kind">Commande associée</span><code>logging trap informational</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-55" data-check-id="CIS-2.2.6"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-2.2.6</span>
+      <span class="control-title">Set &#39;service timestamps debug datetime&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Shared configured predicate (historical IOS15 control 2.2.6): Debug timestamps explicitly use datetime; msec, localtime and show-timezone are optional operands in the benchmark remediation rather than additional audit prerequisites</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>0</dt><dd><dl class="properties"><div><dt>category</dt><dd><span class="value-text">debug</span></dd></div><div><dt>format</dt><dd><span class="value-text">datetime</span></dd></div><div><dt>options</dt><dd><ul class="scalar-list"><li><span class="value-text">msec</span></li></ul></dd></div></dl> <span class="proof-quality">Contexte de configuration associé</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line related"><span class="line-number">9</span>
+      <span class="line-kind">Référence contextuelle</span><code>service timestamps debug datetime msec</code></div>
+  </div>
+      <ul class="compact-list"><li>Contexte collectif ; aucune cause unique établie.</li></ul>
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-56" data-check-id="CIS-2.2.7"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-2.2.7</span>
+      <span class="control-title">Set &#39;logging source interface&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">The configured source resolves to an addressed Loopback in the represented routing scope. Reachability and actual exchanges remain undetermined.</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration · élément 1</p>
+      <dl class="properties"><div><dt>interface</dt><dd><span class="value-text">Loopback7</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">70</span>
+      <span class="line-kind">Commande associée</span><code>logging source-interface Loopback7</code></div>
+  </div>
+      
+    </div><div class="evidence-block">
+      <p class="entity-title">Interface · Loopback7</p>
+      <dl class="properties"><div><dt>Nom</dt><dd><span class="value-text">Loopback7</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div><div><dt>kind</dt><dd><span class="value-text">loopback</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div><div><dt>Adresse</dt><dd><span class="value-text">10.254.73.12</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">90</span>
+      <span class="line-kind">Commande associée</span><code>interface Loopback7</code></div><div class="cli-line command"><span class="line-number">91</span>
+      <span class="line-kind">Commande associée</span><code> ip address 10.254.73.12 255.255.255.255</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-57" data-check-id="CIS-2.2.8"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-2.2.8</span>
+      <span class="control-title">Set &#39;login success/failure logging&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Success and failure login logging are both explicitly configured.</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>login_success_logging</dt><dd>Oui <span class="proof-quality">Aucune ligne source démontrée</span></dd></div><div><dt>login_failure_logging</dt><dd>Oui <span class="proof-quality">Provenance partielle</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">64</span>
+      <span class="line-kind">Commande associée</span><code>[Ligne masquée]</code></div>
+  </div>
+      <ul class="compact-list"><li>Aucune ligne pertinente démontrée.</li><li>Source masquée ou incomplète.</li></ul>
+    </div>
+      </div>
+    
+    </div></details></section><section class="control-family" id="famille-8">
+      <h3>Famille 2.3 <span class="muted">· 5</span></h3>
+      <details class="control" id="controle-58" data-check-id="CIS-2.3.1.1"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-2.3.1.1</span>
+      <span class="control-title">Set &#39;ntp authenticate&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Shared configured predicate (historical IOS15 control 2.3.1.1): Established normalized fact satisfies the CIS rule.</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>authentication_enabled</dt><dd>Oui <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">76</span>
+      <span class="line-kind">Commande associée</span><code>ntp authenticate</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-59" data-check-id="CIS-2.3.1.2"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-2.3.1.2</span>
+      <span class="control-title">Set &#39;ntp authentication-key&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">An NTP authentication key with the CIS remediation algorithm and a secret witness is represented.</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Clé NTP · 31</p>
+      <dl class="properties"><div><dt>Identifiant</dt><dd><span class="value-text">31</span> <span class="proof-quality">Provenance partielle</span></dd></div><div><dt>Algorithme</dt><dd><span class="value-text">md5</span> <span class="proof-quality">Provenance partielle</span></dd></div><div><dt>secret_configured</dt><dd>Oui <span class="proof-quality">Provenance partielle</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">77</span>
+      <span class="line-kind">Commande associée</span><code>[Ligne masquée]</code></div>
+  </div>
+      <ul class="compact-list"><li>Source masquée ou incomplète.</li></ul>
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-60" data-check-id="CIS-2.3.1.3"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-2.3.1.3</span>
+      <span class="control-title">Set the &#39;ntp trusted-key&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Each configured server has a defined trusted key with a secret witness. Remote synchronization and authentication are unverified.</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Association NTP · 10.73.12.21</p>
+      <dl class="properties"><div><dt>Adresse</dt><dd><span class="value-text">10.73.12.21</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div><div><dt>Identifiant de clé</dt><dd><span class="value-text">31</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">79</span>
+      <span class="line-kind">Commande associée</span><code>ntp server 10.73.12.21 key 31</code></div>
+  </div>
+      
+    </div><div class="evidence-block">
+      <p class="entity-title">Clé NTP · 31</p>
+      <dl class="properties"><div><dt>Identifiant</dt><dd><span class="value-text">31</span> <span class="proof-quality">Provenance partielle</span></dd></div><div><dt>secret_configured</dt><dd>Oui <span class="proof-quality">Provenance partielle</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">77</span>
+      <span class="line-kind">Commande associée</span><code>[Ligne masquée]</code></div>
+  </div>
+      <ul class="compact-list"><li>Source masquée ou incomplète.</li></ul>
+    </div><div class="evidence-block">
+      <p class="entity-title">Configuration · 31</p>
+      <dl class="properties"><div><dt>Identifiant</dt><dd><span class="value-text">31</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">78</span>
+      <span class="line-kind">Commande associée</span><code>ntp trusted-key 31</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-61" data-check-id="CIS-2.3.1.4"
+    data-status="NEEDS_REVIEW" data-result="NEEDS_REVIEW">
+    <summary class="control-summary"><span class="control-id">CIS-2.3.1.4</span>
+      <span class="control-title">Set &#39;key&#39; for each &#39;ntp server&#39;</span>
+      <span class="badge status-NEEDS_REVIEW">NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Verify each NTP server association, key reference and trusted-key relationship.</p></div><div class="subsection"><h4>Constat technique</h4><dl class="properties"><div><dt>Résultat technique</dt><dd><span class="badge status-PASS">PASS</span></dd></div><div><dt>Périmètre</dt><dd>Configured NTP server-to-key relationships</dd></div><div><dt>Applicabilité technique</dt><dd>APPLICABLE</dd></div><div><dt>Source</dt><dd>Configuration</dd></div></dl>
+  <p class="value-text">Configuration: Each configured server has a defined trusted key with a secret witness. Remote synchronization and authentication are unverified.</p>
+  <div class="subsection"><h4>Limites</h4><ul class="compact-list"><li>Official manual assessment requires auditor review.</li><li>Synchronization and authentication by the remote server require separate evidence.</li></ul></div>
+  
+  </div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Association NTP · 10.73.12.21</p>
+      <dl class="properties"><div><dt>Adresse</dt><dd><span class="value-text">10.73.12.21</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div><div><dt>Identifiant de clé</dt><dd><span class="value-text">31</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">79</span>
+      <span class="line-kind">Commande associée</span><code>ntp server 10.73.12.21 key 31</code></div>
+  </div>
+      
+    </div><div class="evidence-block">
+      <p class="entity-title">Clé NTP · 31</p>
+      <dl class="properties"><div><dt>Identifiant</dt><dd><span class="value-text">31</span> <span class="proof-quality">Provenance partielle</span></dd></div><div><dt>secret_configured</dt><dd>Oui <span class="proof-quality">Provenance partielle</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">77</span>
+      <span class="line-kind">Commande associée</span><code>[Ligne masquée]</code></div>
+  </div>
+      <ul class="compact-list"><li>Source masquée ou incomplète.</li></ul>
+    </div><div class="evidence-block">
+      <p class="entity-title">Configuration · 31</p>
+      <dl class="properties"><div><dt>Identifiant</dt><dd><span class="value-text">31</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">78</span>
+      <span class="line-kind">Commande associée</span><code>ntp trusted-key 31</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-62" data-check-id="CIS-2.3.2"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-2.3.2</span>
+      <span class="control-title">Set &#39;ip address&#39; for &#39;ntp server&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">At least one external NTP server IP is explicitly configured in a qualified routing scope. Reachability, selection, synchronization and authentication require separate evidence.</p></div><div class="subsection"><h4>Constat technique</h4><p class="value-text">1 association(s) match unique default-scope server addresses. 1 report nonzero reach. 1 report system-peer selection. Synchronization and authentication remain separate.</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Association NTP · 10.73.12.21</p>
+      <dl class="properties"><div><dt>Adresse</dt><dd><span class="value-text">10.73.12.21</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">79</span>
+      <span class="line-kind">Commande associée</span><code>ntp server 10.73.12.21 key 31</code></div>
+  </div>
+      
+    </div>
+      </div>
+    <div class="subsection"><h4>Captures du verdict CIS</h4><ul class="compact-list"><li><a href="#capture-1"><code>show version</code></a></li><li><a href="#capture-8"><code>show ntp associations</code></a></li></ul></div>
+    </div></details></section><section class="control-family" id="famille-9">
+      <h3>Famille 2.4 <span class="muted">· 4</span></h3>
+      <details class="control" id="controle-63" data-check-id="CIS-2.4.1"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-2.4.1</span>
+      <span class="control-title">Create a single &#39;interface loopback&#39;</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">The qualified interface inventory contains one loopback. Its IP address requirement was checked.</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Interface · Loopback7</p>
+      <dl class="properties"><div><dt>Nom</dt><dd><span class="value-text">Loopback7</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div><div><dt>Adresse</dt><dd><span class="value-text">10.254.73.12</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">90</span>
+      <span class="line-kind">Commande associée</span><code>interface Loopback7</code></div><div class="cli-line command"><span class="line-number">91</span>
+      <span class="line-kind">Commande associée</span><code> ip address 10.254.73.12 255.255.255.255</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-64" data-check-id="CIS-2.4.2"
+    data-status="NEEDS_REVIEW" data-result="NEEDS_REVIEW">
+    <summary class="control-summary"><span class="control-id">CIS-2.4.2</span>
+      <span class="control-title">Set AAA &#39;source-interface&#39;</span>
+      <span class="badge status-NEEDS_REVIEW">NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Review AAA server groups, VRFs and source-interface relationships.</p></div><div class="subsection"><h4>Constat technique</h4><dl class="properties"><div><dt>Résultat technique</dt><dd><span class="badge status-NEEDS_REVIEW">NEEDS_REVIEW</span></dd></div><div><dt>Périmètre</dt><dd>Configured AAA group, VRF and source-interface relationships</dd></div><div><dt>Applicabilité technique</dt><dd>APPLICABLE</dd></div><div><dt>Source</dt><dd>Configuration</dd></div></dl>
+  <p class="value-text">The configured source resolves to a non-Loopback interface in the same configured VRF as the service binding. Reachability and actual exchanges remain undetermined. A local design exception requires review.</p>
+  <div class="subsection"><h4>Limites</h4><ul class="compact-list"><li>Official manual assessment requires auditor review.</li><li>Routing, server reachability and live AAA exchanges are undetermined.</li></ul></div>
+  
+  </div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Interface · GigabitEthernet0/0/1</p>
+      <dl class="properties"><div><dt>Nom</dt><dd><span class="value-text">GigabitEthernet0/0/1</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div><div><dt>kind</dt><dd><span class="value-text">physical</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">101</span>
+      <span class="line-kind">Commande associée</span><code>interface GigabitEthernet0/0/1</code></div>
+  </div>
+      
+    </div><div class="evidence-block">
+      <p class="entity-title">Interface · GigabitEthernet0/0/2</p>
+      <dl class="properties"><div><dt>Nom</dt><dd><span class="value-text">GigabitEthernet0/0/2</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div><div><dt>kind</dt><dd><span class="value-text">physical</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">108</span>
+      <span class="line-kind">Commande associée</span><code>interface GigabitEthernet0/0/2</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-65" data-check-id="CIS-2.4.3"
+    data-status="PASS" data-result="PASS">
+    <summary class="control-summary"><span class="control-id">CIS-2.4.3</span>
+      <span class="control-title">Set &#39;ntp source&#39; to Loopback Interface</span>
+      <span class="badge status-PASS">PASS</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">The configured source resolves to an addressed Loopback in the represented routing scope. Reachability and actual exchanges remain undetermined.</p></div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>Interface source</dt><dd><span class="value-text">Loopback7</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">80</span>
+      <span class="line-kind">Commande associée</span><code>ntp source Loopback7</code></div>
+  </div>
+      
+    </div><div class="evidence-block">
+      <p class="entity-title">Interface · Loopback7</p>
+      <dl class="properties"><div><dt>Nom</dt><dd><span class="value-text">Loopback7</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div><div><dt>kind</dt><dd><span class="value-text">loopback</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div><div><dt>Adresse</dt><dd><span class="value-text">10.254.73.12</span> <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">90</span>
+      <span class="line-kind">Commande associée</span><code>interface Loopback7</code></div><div class="cli-line command"><span class="line-number">91</span>
+      <span class="line-kind">Commande associée</span><code> ip address 10.254.73.12 255.255.255.255</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-66" data-check-id="CIS-2.4.4"
+    data-status="NEEDS_REVIEW" data-result="NEEDS_REVIEW">
+    <summary class="control-summary"><span class="control-id">CIS-2.4.4</span>
+      <span class="control-title">Set &#39;ip tftp source-interface&#39; to the Loopback Interface</span>
+      <span class="badge status-NEEDS_REVIEW">NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Verify the TFTP source-interface and loopback relationship.</p></div><div class="subsection"><h4>Constat technique</h4><dl class="properties"><div><dt>Résultat technique</dt><dd><span class="badge status-NEEDS_REVIEW">NEEDS_REVIEW</span></dd></div><div><dt>Périmètre</dt><dd>Configured TFTP IPv4 source and Loopback relationship</dd></div><div><dt>Applicabilité technique</dt><dd>APPLICABILITY_UNKNOWN</dd></div><div><dt>Source</dt><dd>Configuration</dd></div></dl>
+  <p class="value-text">A qualified TFTP source declaration and interface inventory are required.</p>
+  <div class="subsection"><h4>Limites</h4><ul class="compact-list"><li>Official manual assessment requires auditor review.</li><li>TFTP use, policy, reachability and actual transfers require separate evidence.</li></ul></div>
+  
+  </div>
+    
+    
+    </div></details></section><section class="control-family" id="famille-10">
+      <h3>Famille 3.1 <span class="muted">· 4</span></h3>
+      <details class="control" id="controle-67" data-check-id="CIS-3.1.1"
+    data-status="NEEDS_REVIEW" data-result="NEEDS_REVIEW">
+    <summary class="control-summary"><span class="control-id">CIS-3.1.1</span>
+      <span class="control-title">Set &#39;no ip source-route&#39;</span>
+      <span class="badge status-NEEDS_REVIEW">NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Verify effective IP source-route policy for the applicable release.</p></div><div class="subsection"><h4>Constat technique</h4><dl class="properties"><div><dt>Résultat technique</dt><dd><span class="badge status-PASS">PASS</span></dd></div><div><dt>Périmètre</dt><dd>IPv4 source-routing setting</dd></div><div><dt>Applicabilité technique</dt><dd>APPLICABLE</dd></div><div><dt>Source</dt><dd>Configuration</dd></div></dl>
+  <p class="value-text">IPv4 source routing is explicitly disabled.</p>
+  <div class="subsection"><h4>Limites</h4><ul class="compact-list"><li>Official manual assessment requires auditor review.</li></ul></div>
+  
+  </div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Configuration</p>
+      <dl class="properties"><div><dt>source_routing</dt><dd>Non <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line command"><span class="line-number">12</span>
+      <span class="line-kind">Commande associée</span><code>no ip source-route</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-68" data-check-id="CIS-3.1.2"
+    data-status="NEEDS_REVIEW" data-result="NEEDS_REVIEW">
+    <summary class="control-summary"><span class="control-id">CIS-3.1.2</span>
+      <span class="control-title">Set &#39;no ip proxy-arp&#39;</span>
+      <span class="badge status-NEEDS_REVIEW">NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Verify Proxy ARP on each applicable interface.</p></div><div class="subsection"><h4>Constat technique</h4><dl class="properties"><div><dt>Résultat technique</dt><dd><span class="badge status-PASS">PASS</span></dd></div><div><dt>Périmètre</dt><dd>IPv4 Proxy ARP settings by interface</dd></div><div><dt>Applicabilité technique</dt><dd>APPLICABLE</dd></div><div><dt>Source</dt><dd>Configuration</dd></div></dl>
+  <p class="value-text">Proxy ARP is explicitly disabled on every represented interface in the qualified inventory.</p>
+  <div class="subsection"><h4>Limites</h4><ul class="compact-list"><li>Official manual assessment requires auditor review.</li></ul></div>
+  
+  </div>
+    <div class="subsection"><h4>Preuves de configuration</h4><div class="evidence-block">
+      <p class="entity-title">Interface · élément 1</p>
+      <dl class="properties"><div><dt>Proxy ARP</dt><dd>Non <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line context"><span class="line-number">90</span>
+      <span class="line-kind">Contexte</span><code>interface Loopback7</code></div><div class="cli-line command"><span class="line-number">92</span>
+      <span class="line-kind">Commande associée</span><code> no ip proxy-arp</code></div>
+  </div>
+      
+    </div><div class="evidence-block">
+      <p class="entity-title">Interface · élément 2</p>
+      <dl class="properties"><div><dt>Proxy ARP</dt><dd>Non <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line context"><span class="line-number">95</span>
+      <span class="line-kind">Contexte</span><code>interface GigabitEthernet0/0/0</code></div><div class="cli-line command"><span class="line-number">98</span>
+      <span class="line-kind">Commande associée</span><code> no ip proxy-arp</code></div>
+  </div>
+      
+    </div><div class="evidence-block">
+      <p class="entity-title">Interface · élément 3</p>
+      <dl class="properties"><div><dt>Proxy ARP</dt><dd>Non <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line context"><span class="line-number">101</span>
+      <span class="line-kind">Contexte</span><code>interface GigabitEthernet0/0/1</code></div><div class="cli-line command"><span class="line-number">105</span>
+      <span class="line-kind">Commande associée</span><code> no ip proxy-arp</code></div>
+  </div>
+      
+    </div><div class="evidence-block">
+      <p class="entity-title">Interface · élément 4</p>
+      <dl class="properties"><div><dt>Proxy ARP</dt><dd>Non <span class="proof-quality">Origine exacte du paramètre</span></dd></div></dl>
+      <div class="cli" role="group" aria-label="Lignes CLI associées">
+    <div class="cli-line context"><span class="line-number">108</span>
+      <span class="line-kind">Contexte</span><code>interface GigabitEthernet0/0/2</code></div><div class="cli-line command"><span class="line-number">112</span>
+      <span class="line-kind">Commande associée</span><code> no ip proxy-arp</code></div>
+  </div>
+      
+    </div>
+      </div>
+    
+    </div></details><details class="control" id="controle-69" data-check-id="CIS-3.1.3"
+    data-status="NEEDS_REVIEW" data-result="NEEDS_REVIEW">
+    <summary class="control-summary"><span class="control-id">CIS-3.1.3</span>
+      <span class="control-title">Set &#39;no interface tunnel&#39;</span>
+      <span class="badge status-NEEDS_REVIEW">NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Review tunnel inventory and authorized business exceptions.</p></div><div class="subsection"><h4>Constat technique</h4><dl class="properties"><div><dt>Résultat technique</dt><dd><span class="badge status-PASS">PASS</span></dd></div><div><dt>Périmètre</dt><dd>Configured tunnel inventory and explicit VPN dependencies</dd></div><div><dt>Applicabilité technique</dt><dd>APPLICABLE</dd></div><div><dt>Source</dt><dd>Configuration</dd></div></dl>
+  <p class="value-text">No tunnel interface is represented in the qualified complete configuration.</p>
+  <div class="subsection"><h4>Limites</h4><ul class="compact-list"><li>Official manual assessment requires auditor review.</li><li>Business purpose, negotiated policy, peer authentication and SA state require separate evidence.</li></ul></div>
+  
+  </div>
+    
+    
+    </div></details><details class="control" id="controle-70" data-check-id="CIS-3.1.4"
+    data-status="NEEDS_REVIEW" data-result="NEEDS_REVIEW">
+    <summary class="control-summary"><span class="control-id">CIS-3.1.4</span>
+      <span class="control-title">Set &#39;ip verify unicast source reachable-via&#39;</span>
+      <span class="badge status-NEEDS_REVIEW">NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">External/high-risk interface roles and routing symmetry are unknown. Identify external/high-risk interfaces and review uRPF against topology.</p></div>
+    
+    
+    </div></details></section><section class="control-family" id="famille-11">
+      <h3>Famille 3.2 <span class="muted">· 2</span></h3>
+      <details class="control" id="controle-71" data-check-id="CIS-3.2.1"
+    data-status="NEEDS_REVIEW" data-result="NEEDS_REVIEW">
+    <summary class="control-summary"><span class="control-id">CIS-3.2.1</span>
+      <span class="control-title">Set &#39;ip access-list extended&#39; to Forbid Private Source Addresses from External Networks</span>
+      <span class="badge status-NEEDS_REVIEW">NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">Internal/external prefixes and ordered ACL policy are unknown. Identify external interfaces and assess ordered ACL semantics and authorized exceptions.</p></div>
+    
+    
+    </div></details><details class="control" id="controle-72" data-check-id="CIS-3.2.2"
+    data-status="NEEDS_REVIEW" data-result="NEEDS_REVIEW">
+    <summary class="control-summary"><span class="control-id">CIS-3.2.2</span>
+      <span class="control-title">Set inbound &#39;ip access-group&#39; on the External Interface</span>
+      <span class="badge status-NEEDS_REVIEW">NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Motif du verdict CIS</h4><p class="value-text">External interfaces and intended ingress policy are unknown. Verify ingress ACL binding on the external interfaces identified by the auditor.</p></div>
+    
+    
+    </div></details></section><section class="control-family" id="famille-12">
+      <h3>Famille 3.3 <span class="muted">· 12</span></h3>
+      <details class="control" id="controle-73" data-check-id="CIS-3.3.1.1"
+    data-status="NEEDS_REVIEW" data-result="NOT_APPLICABLE">
+    <summary class="control-summary"><span class="control-id">CIS-3.3.1.1</span>
+      <span class="control-title">Set &#39;key chain&#39;</span>
+      <span class="result-label">Technique</span> <span class="badge status-NOT_APPLICABLE">NOT_APPLICABLE</span>
+        <span class="official-status">CIS officiel · NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Constat technique</h4><dl class="properties"><div><dt>Périmètre</dt><dd>Configured protocol scope and local authentication relationships</dd></div><div><dt>Applicabilité technique</dt><dd>NOT_APPLICABLE</dd></div><div><dt>Source</dt><dd>Configuration</dd></div></dl>
+  <p class="value-text">No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target</p>
+  <div class="subsection"><h4>Limites</h4><ul class="compact-list"><li>Official manual assessment requires auditor review.</li><li>Peer configuration, matching credentials and session state require separate evidence.</li></ul></div>
+  
+  </div>
+    
+    
+    </div></details><details class="control" id="controle-74" data-check-id="CIS-3.3.1.2"
+    data-status="NEEDS_REVIEW" data-result="NOT_APPLICABLE">
+    <summary class="control-summary"><span class="control-id">CIS-3.3.1.2</span>
+      <span class="control-title">Set &#39;key&#39;</span>
+      <span class="result-label">Technique</span> <span class="badge status-NOT_APPLICABLE">NOT_APPLICABLE</span>
+        <span class="official-status">CIS officiel · NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Constat technique</h4><dl class="properties"><div><dt>Périmètre</dt><dd>Configured protocol scope and local authentication relationships</dd></div><div><dt>Applicabilité technique</dt><dd>NOT_APPLICABLE</dd></div><div><dt>Source</dt><dd>Configuration</dd></div></dl>
+  <p class="value-text">No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target</p>
+  <div class="subsection"><h4>Limites</h4><ul class="compact-list"><li>Official manual assessment requires auditor review.</li><li>Peer configuration, matching credentials and session state require separate evidence.</li></ul></div>
+  
+  </div>
+    
+    
+    </div></details><details class="control" id="controle-75" data-check-id="CIS-3.3.1.3"
+    data-status="NEEDS_REVIEW" data-result="NOT_APPLICABLE">
+    <summary class="control-summary"><span class="control-id">CIS-3.3.1.3</span>
+      <span class="control-title">Set &#39;key-string&#39;</span>
+      <span class="result-label">Technique</span> <span class="badge status-NOT_APPLICABLE">NOT_APPLICABLE</span>
+        <span class="official-status">CIS officiel · NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Constat technique</h4><dl class="properties"><div><dt>Périmètre</dt><dd>Configured protocol scope and local authentication relationships</dd></div><div><dt>Applicabilité technique</dt><dd>NOT_APPLICABLE</dd></div><div><dt>Source</dt><dd>Configuration</dd></div></dl>
+  <p class="value-text">No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target</p>
+  <div class="subsection"><h4>Limites</h4><ul class="compact-list"><li>Official manual assessment requires auditor review.</li><li>Peer configuration, matching credentials and session state require separate evidence.</li></ul></div>
+  
+  </div>
+    
+    
+    </div></details><details class="control" id="controle-76" data-check-id="CIS-3.3.1.4"
+    data-status="NEEDS_REVIEW" data-result="NOT_APPLICABLE">
+    <summary class="control-summary"><span class="control-id">CIS-3.3.1.4</span>
+      <span class="control-title">Set &#39;address-family ipv4 autonomous-system&#39;</span>
+      <span class="result-label">Technique</span> <span class="badge status-NOT_APPLICABLE">NOT_APPLICABLE</span>
+        <span class="official-status">CIS officiel · NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Constat technique</h4><dl class="properties"><div><dt>Périmètre</dt><dd>Configured protocol scope and local authentication relationships</dd></div><div><dt>Applicabilité technique</dt><dd>NOT_APPLICABLE</dd></div><div><dt>Source</dt><dd>Configuration</dd></div></dl>
+  <p class="value-text">No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target</p>
+  <div class="subsection"><h4>Limites</h4><ul class="compact-list"><li>Official manual assessment requires auditor review.</li><li>Peer configuration, matching credentials and session state require separate evidence.</li></ul></div>
+  
+  </div>
+    
+    
+    </div></details><details class="control" id="controle-77" data-check-id="CIS-3.3.1.5"
+    data-status="NEEDS_REVIEW" data-result="NOT_APPLICABLE">
+    <summary class="control-summary"><span class="control-id">CIS-3.3.1.5</span>
+      <span class="control-title">Set &#39;af-interface default&#39;</span>
+      <span class="result-label">Technique</span> <span class="badge status-NOT_APPLICABLE">NOT_APPLICABLE</span>
+        <span class="official-status">CIS officiel · NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Constat technique</h4><dl class="properties"><div><dt>Périmètre</dt><dd>Configured protocol scope and local authentication relationships</dd></div><div><dt>Applicabilité technique</dt><dd>NOT_APPLICABLE</dd></div><div><dt>Source</dt><dd>Configuration</dd></div></dl>
+  <p class="value-text">No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target</p>
+  <div class="subsection"><h4>Limites</h4><ul class="compact-list"><li>Official manual assessment requires auditor review.</li><li>Peer configuration, matching credentials and session state require separate evidence.</li></ul></div>
+  
+  </div>
+    
+    
+    </div></details><details class="control" id="controle-78" data-check-id="CIS-3.3.1.6"
+    data-status="NEEDS_REVIEW" data-result="NOT_APPLICABLE">
+    <summary class="control-summary"><span class="control-id">CIS-3.3.1.6</span>
+      <span class="control-title">Set &#39;authentication key-chain&#39;</span>
+      <span class="result-label">Technique</span> <span class="badge status-NOT_APPLICABLE">NOT_APPLICABLE</span>
+        <span class="official-status">CIS officiel · NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Constat technique</h4><dl class="properties"><div><dt>Périmètre</dt><dd>Configured protocol scope and local authentication relationships</dd></div><div><dt>Applicabilité technique</dt><dd>NOT_APPLICABLE</dd></div><div><dt>Source</dt><dd>Configuration</dd></div></dl>
+  <p class="value-text">No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target</p>
+  <div class="subsection"><h4>Limites</h4><ul class="compact-list"><li>Official manual assessment requires auditor review.</li><li>Peer configuration, matching credentials and session state require separate evidence.</li></ul></div>
+  
+  </div>
+    
+    
+    </div></details><details class="control" id="controle-79" data-check-id="CIS-3.3.1.7"
+    data-status="NEEDS_REVIEW" data-result="NOT_APPLICABLE">
+    <summary class="control-summary"><span class="control-id">CIS-3.3.1.7</span>
+      <span class="control-title">Set &#39;authentication mode md5&#39;</span>
+      <span class="result-label">Technique</span> <span class="badge status-NOT_APPLICABLE">NOT_APPLICABLE</span>
+        <span class="official-status">CIS officiel · NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Constat technique</h4><dl class="properties"><div><dt>Périmètre</dt><dd>Configured protocol scope and local authentication relationships</dd></div><div><dt>Applicabilité technique</dt><dd>NOT_APPLICABLE</dd></div><div><dt>Source</dt><dd>Configuration</dd></div></dl>
+  <p class="value-text">No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target</p>
+  <div class="subsection"><h4>Limites</h4><ul class="compact-list"><li>Official manual assessment requires auditor review.</li><li>Peer configuration, matching credentials and session state require separate evidence.</li></ul></div>
+  
+  </div>
+    
+    
+    </div></details><details class="control" id="controle-80" data-check-id="CIS-3.3.1.8"
+    data-status="NEEDS_REVIEW" data-result="NOT_APPLICABLE">
+    <summary class="control-summary"><span class="control-id">CIS-3.3.1.8</span>
+      <span class="control-title">Set &#39;ip authentication key-chain eigrp&#39;</span>
+      <span class="result-label">Technique</span> <span class="badge status-NOT_APPLICABLE">NOT_APPLICABLE</span>
+        <span class="official-status">CIS officiel · NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Constat technique</h4><dl class="properties"><div><dt>Périmètre</dt><dd>Configured protocol scope and local authentication relationships</dd></div><div><dt>Applicabilité technique</dt><dd>NOT_APPLICABLE</dd></div><div><dt>Source</dt><dd>Configuration</dd></div></dl>
+  <p class="value-text">No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target</p>
+  <div class="subsection"><h4>Limites</h4><ul class="compact-list"><li>Official manual assessment requires auditor review.</li><li>Peer configuration, matching credentials and session state require separate evidence.</li></ul></div>
+  
+  </div>
+    
+    
+    </div></details><details class="control" id="controle-81" data-check-id="CIS-3.3.1.9"
+    data-status="NEEDS_REVIEW" data-result="NOT_APPLICABLE">
+    <summary class="control-summary"><span class="control-id">CIS-3.3.1.9</span>
+      <span class="control-title">Set &#39;ip authentication mode eigrp&#39;</span>
+      <span class="result-label">Technique</span> <span class="badge status-NOT_APPLICABLE">NOT_APPLICABLE</span>
+        <span class="official-status">CIS officiel · NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Constat technique</h4><dl class="properties"><div><dt>Périmètre</dt><dd>Configured protocol scope and local authentication relationships</dd></div><div><dt>Applicabilité technique</dt><dd>NOT_APPLICABLE</dd></div><div><dt>Source</dt><dd>Configuration</dd></div></dl>
+  <p class="value-text">No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target</p>
+  <div class="subsection"><h4>Limites</h4><ul class="compact-list"><li>Official manual assessment requires auditor review.</li><li>Peer configuration, matching credentials and session state require separate evidence.</li></ul></div>
+  
+  </div>
+    
+    
+    </div></details><details class="control" id="controle-82" data-check-id="CIS-3.3.2.1"
+    data-status="NEEDS_REVIEW" data-result="NOT_APPLICABLE">
+    <summary class="control-summary"><span class="control-id">CIS-3.3.2.1</span>
+      <span class="control-title">Set &#39;authentication message-digest&#39; for OSPF area</span>
+      <span class="result-label">Technique</span> <span class="badge status-NOT_APPLICABLE">NOT_APPLICABLE</span>
+        <span class="official-status">CIS officiel · NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Constat technique</h4><dl class="properties"><div><dt>Périmètre</dt><dd>Configured protocol scope and local authentication relationships</dd></div><div><dt>Applicabilité technique</dt><dd>NOT_APPLICABLE</dd></div><div><dt>Source</dt><dd>Configuration</dd></div></dl>
+  <p class="value-text">No OSPF process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target</p>
+  <div class="subsection"><h4>Limites</h4><ul class="compact-list"><li>Official manual assessment requires auditor review.</li><li>Peer configuration, matching credentials and session state require separate evidence.</li></ul></div>
+  
+  </div>
+    
+    
+    </div></details><details class="control" id="controle-83" data-check-id="CIS-3.3.2.2"
+    data-status="NEEDS_REVIEW" data-result="NOT_APPLICABLE">
+    <summary class="control-summary"><span class="control-id">CIS-3.3.2.2</span>
+      <span class="control-title">Set &#39;ip ospf message-digest-key md5&#39;</span>
+      <span class="result-label">Technique</span> <span class="badge status-NOT_APPLICABLE">NOT_APPLICABLE</span>
+        <span class="official-status">CIS officiel · NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Constat technique</h4><dl class="properties"><div><dt>Périmètre</dt><dd>Configured OSPFv2 adjacency interfaces and MD5 key declarations</dd></div><div><dt>Applicabilité technique</dt><dd>NOT_APPLICABLE</dd></div><div><dt>Source</dt><dd>Configuration</dd></div></dl>
+  <p class="value-text">No OSPF process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target</p>
+  <div class="subsection"><h4>Limites</h4><ul class="compact-list"><li>Official manual assessment requires auditor review.</li><li>Peer settings, area authentication activation and adjacency state are separate checks.</li></ul></div>
+  
+  </div>
+    
+    
+    </div></details><details class="control" id="controle-84" data-check-id="CIS-3.3.3.1"
+    data-status="NEEDS_REVIEW" data-result="NOT_APPLICABLE">
+    <summary class="control-summary"><span class="control-id">CIS-3.3.3.1</span>
+      <span class="control-title">Set &#39;neighbor password&#39;</span>
+      <span class="result-label">Technique</span> <span class="badge status-NOT_APPLICABLE">NOT_APPLICABLE</span>
+        <span class="official-status">CIS officiel · NEEDS_REVIEW</span></summary>
+    <div class="control-body">
+    <div class="subsection"><h4>Constat technique</h4><dl class="properties"><div><dt>Périmètre</dt><dd>Configured protocol scope and local authentication relationships</dd></div><div><dt>Applicabilité technique</dt><dd>NOT_APPLICABLE</dd></div><div><dt>Source</dt><dd>Configuration</dd></div></dl>
+  <p class="value-text">No BGP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target</p>
+  <div class="subsection"><h4>Limites</h4><ul class="compact-list"><li>Official manual assessment requires auditor review.</li><li>Peer configuration, matching credentials and session state require separate evidence.</li></ul></div>
+  
+  </div>
+    
+    
+    </div></details></section></section>
+</main><script>(function enableReportNavigation() {
+  const byId = id => document.getElementById(id);
+  const filters = [byId('search'), byId('status-filter'), byId('family-filter')];
+  const families = [...document.querySelectorAll('.control-family')];
+  const matching = byId('matches');
+  const searchable = value => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+  const searchableControls = families.flatMap(group => [...group.querySelectorAll('.control')].map(control => ({
+    control, group, text:searchable(control.dataset.checkId + ' ' + control.querySelector('.control-title').textContent)
+  })));
+  function applyFilters() {
+    const [query, status, family] = filters.map(field => field.value);
+    const words = searchable(query).split(/\s+/);
+    const visibleFamilies = new Set();
+    let count = 0;
+    for (const {control, group, text} of searchableControls) {
+      const visible = (!status || status === control.dataset.result) && (!family || family === group.id) &&
+        words.every(word => text.includes(word));
+      control.hidden = !visible;
+      if (visible) {
+        count++;
+        visibleFamilies.add(group);
+      }
+    }
+    for (const group of families) group.hidden = !visibleFamilies.has(group);
+    matching.textContent = count + ' / ' + searchableControls.length + ' contrôles affichés';
+    byId('no-matches').hidden = count !== 0;
+  }
+  function resetFilters() {
+    for (const filter of filters) filter.value = '';
+    applyFilters();
+  }
+  function reveal(hash) {
+    const target = byId(hash.slice(1));
+    if (!target) return;
+    if (target.closest('.control[hidden], .control-family[hidden]')) resetFilters();
+    for (let detail = target.closest('details'); detail; detail = detail.parentElement.closest('details')) detail.open = true;
+  }
+  for (const [index, filter] of filters.entries()) filter.addEventListener(index === 0 ? 'input' : 'change', applyFilters);
+  for (const id of ['expand','collapse']) byId(id).addEventListener('click', () => {
+    for (const {control} of searchableControls) if (!control.hidden) control.open = id === 'expand';
+  });
+  byId('reset-filters').addEventListener('click', resetFilters);
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link) reveal(link.hash);
+  });
+  window.addEventListener('hashchange', () => reveal(location.hash));
+  byId('print').addEventListener('click', () => window.print());
+  let expandedForPrint = [];
+  window.addEventListener('beforeprint', () => {
+    if (expandedForPrint.length) return;
+    expandedForPrint = [...document.querySelectorAll('details:not([open])')];
+    for (const detail of expandedForPrint) detail.open = true;
+  });
+  window.addEventListener('afterprint', () => {
+    for (const detail of expandedForPrint) detail.open = false;
+    expandedForPrint = [];
+  });
+  byId('filters').hidden = false;
+  byId('print').hidden = false;
+  applyFilters();
+  reveal(location.hash);
+})();</script></body></html>

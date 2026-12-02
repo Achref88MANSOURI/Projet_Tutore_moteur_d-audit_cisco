@@ -1,0 +1,4 @@
+R-AAA-DUAL-VRF-12#show ip http server secure status
+HTTP secure server status: Disabled
+HTTP secure server port: 443
+R-AAA-DUAL-VRF-12#

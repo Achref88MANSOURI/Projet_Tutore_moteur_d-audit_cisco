@@ -1,0 +1,20 @@
+R-OSPF-AREA-BORDER-11#show line
+Tty Line Typ Tx/Rx A Modem Roty AccO AccI Uses Noise Overruns Int
+CTY0 0 CTY 9600/9600 - - - - - 0 0 0/0 -
+VTY0 1 VTY - - - - - 0 0 0/0 -
+VTY1 2 VTY - - - - - 0 0 0/0 -
+VTY2 3 VTY - - - - - 0 0 0/0 -
+VTY3 4 VTY - - - - - 0 0 0/0 -
+VTY4 5 VTY - - - - - 0 0 0/0 -
+VTY5 6 VTY - - - - - 0 0 0/0 -
+VTY6 7 VTY - - - - - 0 0 0/0 -
+VTY7 8 VTY - - - - - 0 0 0/0 -
+VTY8 9 VTY - - - - - 0 0 0/0 -
+VTY9 10 VTY - - - - - 0 0 0/0 -
+VTY10 11 VTY - - - - - 0 0 0/0 -
+VTY11 12 VTY - - - - - 0 0 0/0 -
+VTY12 13 VTY - - - - - 0 0 0/0 -
+VTY13 14 VTY - - - - - 0 0 0/0 -
+VTY14 15 VTY - - - - - 0 0 0/0 -
+VTY15 16 VTY - - - - - 0 0 0/0 -
+R-OSPF-AREA-BORDER-11#
