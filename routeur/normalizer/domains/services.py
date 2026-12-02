@@ -1038,10 +1038,14 @@ def snmp_v3_host(state, record):
                   type=v.get('notification', 'traps'), security_level=v['sec_level'])
     tokens = v.get('options', '').split()
     types = []
+    seen_options = {'vrf'} if v.get('vrf') else set()
+    options_qualified = True
     index = 0
     while index < len(tokens):
         token = tokens[index]
         if token in ('udp-port', 'vrf'):
+            options_qualified &= token not in seen_options
+            seen_options.add(token)
             if index + 1 >= len(tokens):
                 raise ValueError('Incomplete SNMP host option')
             operand = tokens[index + 1]
@@ -1066,6 +1070,9 @@ def snmp_v3_host(state, record):
     replace_owned(state, state.c.system.snmp, 'hosts', 'system/snmp/hosts',
                   lambda h: (h.destination, h.vrf, h.type) == (host.destination, host.vrf, host.type),
                   None if v.get('removed') else host, record['source_line'])
+    if state.os_family == 'iosxe' and 'options' in v and options_qualified:
+        # The full option list has been decoded and checked by this handler.
+        state.validation[record['source_line']]['fields']['options'] = 'validated'
 
 
 def snmp_community(state, record):

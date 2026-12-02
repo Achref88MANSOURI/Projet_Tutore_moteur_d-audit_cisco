@@ -53,7 +53,7 @@ L’analyse peut être complétée par des sorties `show` collectées manuelleme
 
 Le dashboard et l’API web appliquent le profil cumulatif **Level 1 + Level 2**. En configuration seule, IOS 15 exclut deux contrôles qui portent sur la désactivation de SNMP lorsqu’il est inutilisé et sur la taille des clés RSA. Ce périmètre comprend 85 contrôles Automated et 3 Manual. Le mode enrichi réintègre les deux contrôles. Leur verdict dépend des observations et du contexte disponibles.
 
-IOS XE 17 dispose de son propre catalogue. Parmi ses 51 contrôles Automated, 44 correspondent à des prédicats historiques réutilisés et adaptés au périmètre XE, et 7 disposent de prédicats spécifiques. Le moteur applique des vérifications propres à XE sur la couverture, les valeurs effectives et les relations entre objets. Il conserve les identifiants et la classification du catalogue XE, y compris les 33 contrôles Manual. Un évaluateur disponible peut rendre `NEEDS_REVIEW` si les preuves restent insuffisantes.
+IOS XE 17 dispose de son propre catalogue. Parmi ses 51 contrôles Automated, 42 correspondent à des prédicats historiques réutilisés et adaptés au périmètre XE, et 9 disposent de prédicats spécifiques. Le moteur applique des vérifications propres à XE sur la couverture, les valeurs effectives et les relations entre objets. Il conserve les identifiants et la classification du catalogue XE, y compris les 33 contrôles Manual. Un évaluateur disponible peut rendre `NEEDS_REVIEW` si les preuves restent insuffisantes.
 
 ## Architecture et fonctionnement
 

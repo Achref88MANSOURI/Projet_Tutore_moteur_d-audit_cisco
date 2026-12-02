@@ -10,6 +10,7 @@ from .rsa import _GENERATED
 from .ssh import SSH_NEGATIVES
 from .cdp import CDP_DISABLED
 from .logging import LOG_BUFFER
+from .snmp import AGENT_DISABLED
 
 _COLOR = re.compile(r'\x1b\[[0-9;]{0,32}m')
 _PROMPT = re.compile(r'([A-Za-z0-9_.-]{1,80})[>#]\s*(.*)')
@@ -61,7 +62,8 @@ def inspect(raw, target, filtered, hostname, *, registry=None):
             if content or index not in (0, len(lines) - 1):
                 issues.append(('MULTIPLE_COMMANDS', 'INVALID'))
             continue
-        expected_negative = target.command == 'show snmp' and line.strip().casefold() == '%snmp agent not enabled'
+        expected_negative = (target.command in ('show snmp', 'show snmp community')
+                             and content.casefold() == AGENT_DISABLED)
         expected_negative |= target.command == 'show ip ssh' and line.strip().casefold() in SSH_NEGATIVES
         expected_negative |= target.command == 'show crypto key mypubkey rsa' and bool(_GENERATED.fullmatch(line.strip()))
         expected_negative |= target.command == 'show cdp' and bool(CDP_DISABLED.fullmatch(content))

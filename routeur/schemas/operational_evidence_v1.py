@@ -87,7 +87,7 @@ RELEVANT_FIELDS = MappingProxyType({
     'show snmp': ('snmp_agent_enabled',),
     'show snmp user': ('users',),
     'show snmp engineid': ('local_engine', 'remote_engines'),
-    'show snmp community': ('communities',),
+    'show snmp community': ('communities', 'snmp_agent_enabled'),
     'show snmp group': ('groups',),
     'show snmp host': ('hosts',),
     'show crypto key mypubkey rsa': ('rsa_keys',),

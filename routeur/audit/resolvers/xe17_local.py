@@ -6,7 +6,10 @@ import re
 from audit.catalog.xe17_loader import BENCHMARK_ID, XE17_ENRICHED_SCOPE_ID
 from audit.configuration_facts import ConfigurationEvidence
 from audit.models import AuditReport, AuditStatus as Status, TechnicalResult
-from audit.rules.xe17 import HTTP, HTTPS, LOG, SSH, Facts, http_auth, http_state, timeout_compliance
+from audit.rules.xe17 import (
+    HTTP, HTTPS, HTTP_LOCAL_REVIEW, LOG, SNMP, SNMP_HOSTS, SSH, Facts, http_auth, http_state, snmp_agent_setting,
+    snmp_notification_hosts, snmp_notification_types, timeout_compliance,
+)
 from audit.rules.xe17_configured import ntp_server_targets, snmpv3_group_absence, vty_bindings, vty_ipv6_observation
 from normalizer.common.line_intervals import identity
 from schemas.operational_evidence_v1 import CommandTarget
@@ -14,6 +17,7 @@ from show_parsers.snmp import privacy, pseudonym
 from show_parsers.xe17_needs import evidence_needs
 
 SEVERITIES = ('emergencies', 'alerts', 'critical', 'errors', 'warnings', 'notifications', 'informational', 'debugging')
+AGENT = 'show snmp'
 COMMUNITIES = 'show snmp community'
 GROUPS = 'show snmp group'
 HOSTS = 'show snmp host'
@@ -120,7 +124,7 @@ class XE17Resolution:
         self.gaps[cid].append((target, fields, condition))
 
     def update(self, cid, text, captures, *, status=None, conflict=False, technical_scope=None,
-               limitations=(), technical_applicability=None):
+               limitations=(), technical_applicability=None, review_reason=None, review_applicability=None):
         finding = self.findings.get(cid)
         if not finding or not self.version:
             return
@@ -150,6 +154,9 @@ class XE17Resolution:
         elif status is not None:
             changes.update(status=status, applicability='APPLICABLE' if status != Status.NOT_APPLICABLE else 'NOT_APPLICABLE',
                            reason=text, review_reason=None)
+        elif review_reason:
+            changes.update(reason=text, review_reason=review_reason,
+                           applicability=review_applicability or finding.applicability)
         else:
             changes['technical_observation'] = text
         if finding.execution_status == 'MANUAL' and (technical_scope or conflict and previous_result):
@@ -255,76 +262,106 @@ class XE17Resolution:
                         (capture, rsa), conflict=True)
 
     def snmp(self):
-        agent = self.capture('show snmp')
-        enabled = agent.result.value('snmp_agent_enabled') if agent else None
-        configured_state = (self.facts.value(('system', 'snmp', 'enabled'))
-                            if self.facts.observed('xe17_snmp_agent_switch') else None)
-        state_conflict = type(enabled) is bool and type(configured_state) is bool and enabled != configured_state
+        agent_states = [(capture, value) for command in (AGENT, COMMUNITIES)
+                        if (capture := self.capture(command))
+                        and type(value := capture.result.value('snmp_agent_enabled')) is bool]
+        observed_states = {value for _, value in agent_states}
+        configured_state = snmp_agent_setting(self.facts)
+        state_conflict = (len(observed_states) > 1
+                          or configured_state is not None and bool(observed_states - {configured_state}))
+        enabled = next(iter(observed_states)) if len(observed_states) == 1 else None
+        sources = tuple(capture for capture, _ in agent_states)
         if state_conflict:
-            self.update('1.5.1', 'The explicit SNMP agent setting and the observation disagree.', (agent,), conflict=True)
+            for cid in ('1.5.1', '1.5.7', '1.5.8'):
+                self.update(cid, 'The sources disagree on the SNMP agent state.', sources, conflict=True)
         elif type(enabled) is bool:
             self.update('1.5.1', f'SNMP agent is reported {"enabled" if enabled else "disabled"}. Its business need is undetermined.',
-                        (agent,), technical_scope='Observed SNMP agent state',
+                        sources, technical_scope='Observed SNMP agent state',
                         limitations=('A business declaration is needed to assess whether SNMP is required.',),
                         technical_applicability='APPLICABLE')
         else:
-            self.need('1.5.1', 'show snmp', 'snmp_agent_enabled')
-        # Agent state gates collection. The inventories, when supplied, still
-        # independently qualify the persistent objects and their row states.
-        inactive = not state_conflict and (enabled is False or enabled is None and configured_state is False)
-        may_collect = not inactive and not state_conflict
-        if state_conflict:
-            for cid in ('1.5.2', '1.5.3', '1.5.7', '1.5.8'):
-                self.update(cid, 'The sources disagree on the SNMP agent state.', (agent,), conflict=True)
-        configured_groups = self.facts.value(('system', 'snmp', 'groups')) or ()
+            self.need('1.5.1', AGENT, 'snmp_agent_enabled')
+        self.snmp_communities()
+        if not state_conflict:
+            self.snmp_notifications(enabled, sources)
+
+        # A stopped agent does not eliminate a persistent group/user to check.
+        may_collect = not state_conflict and enabled is not False and not (
+            enabled is None and configured_state is False)
+        configured_groups = self.facts.value(SNMP + ('groups',)) or ()
         configured_v3 = any(row.get('version') == 'v3' for row in configured_groups)
-        configured_communities = self.facts.value(('system', 'snmp', 'communities')) or ()
+        v3_rows = self.snmp_groups(configured_groups, may_collect=may_collect)
+        self.snmp_users(may_collect=configured_v3 or bool(self.facts.value(SNMP + ('users',)))
+                        or (may_collect and bool(v3_rows)))
+
+    def snmp_communities(self):
+        if not self.facts.no_gap('snmp_communities'):
+            return
+        capture = self.capture(COMMUNITIES, witness=True)
+        rows = capture.result.value('communities') if capture else None
+        complete = bool(capture and capture.qualified_completeness == 'complete' and capture.result.exhaustive)
         for cid, category, suffix in (('1.5.2', 'private', '152'), ('1.5.3', 'public', '153')):
-            if not self.facts.no_gap('snmp_communities'):
-                continue
-            capture = self.capture(COMMUNITIES, witness=True)
-            if not capture:
-                if may_collect and (enabled is True or configured_communities):
+            if not rows:
+                if capture and _usable(capture) and capture.result.value('snmp_agent_enabled') is False:
+                    self.update(cid, 'The community command reports the agent disabled. Persistent community '
+                                'inventory is still required.', (capture,), review_reason='INVENTORY_INCOMPLETE')
+                else:
                     self.need(cid, COMMUNITIES, 'communities', inventory=True)
-                elif may_collect and enabled is None:
-                    self.need(cid, 'show snmp', 'snmp_agent_enabled')
                 continue
-            rows = capture.result.value('communities') or ()
-            exists = any(row.category == category and row.state == 'active' for row in rows)
+            matching = [row for row in rows if row.category == category]
+            active = any(row.state == 'active' for row in matching)
             sealed = self.configuration.facts
             configured = getattr(sealed, 'forbidden_' + suffix + '_active')
             removed = getattr(sealed, 'forbidden_' + suffix + '_removed')
-            complete = capture.qualified_completeness == 'complete'
-            if (exists and removed and configured is not True) or (not exists and complete and configured is True):
-                self.update(cid, 'SNMP evidence disagrees on an active forbidden community category.',
+            if (active and removed and configured is not True) or (not matching and complete and configured is True):
+                self.update(cid, 'SNMP evidence disagrees on the presence of a forbidden community category.',
                             (capture,), conflict=True)
-            elif exists:
+            elif active:
                 self.update(cid, 'An active forbidden SNMP community category was observed.', (capture,), status=Status.FAIL)
-            elif complete and rows and all(row.state != 'unknown' for row in rows):
-                self.update(cid, 'The qualified complete observation contains no active community of this category.',
+            elif matching and complete:
+                self.update(cid, 'The qualified inventory still lists a forbidden community category with an '
+                            'inactive row. Its removal remains uncertain.', (capture,), review_reason='EVIDENCE_INSUFFICIENT')
+            elif complete and all(row.state != 'unknown' for row in rows):
+                self.update(cid, 'The qualified complete observation contains no community of this category.',
                             (capture,), status=Status.PASS)
-            elif may_collect:
+            else:
                 self.need(cid, COMMUNITIES, 'communities', inventory=True)
 
-        v3_rows = self.snmp_groups(configured_groups, may_collect=may_collect)
+    def snmp_notifications(self, enabled, agent_sources):
+        controls = (('1.5.7', snmp_notification_hosts), ('1.5.8', snmp_notification_types))
         hosts = self.capture(HOSTS, witness=True)
-        recipients = hosts.result.value('hosts') if hosts else None
-        configured_hosts = self.facts.value(('system', 'snmp', 'hosts')) or ()
-        if self.facts.no_gap('snmp_hosts', 'snmp_activity'):
-            if recipients:
-                self.update('1.5.7', f'{len(recipients)} notification destination(s) were observed. '
-                            'Authorized destinations, notification need and effective delivery require review.', (hosts,))
-                if may_collect and hosts.qualified_completeness != 'complete':
-                    self.need('1.5.7', HOSTS, 'hosts', inventory=True)
-            elif may_collect and configured_hosts:
-                self.need('1.5.7', HOSTS, 'hosts', inventory=True)
-        if self.facts.no_gap('snmp_notifications', 'snmp_activity') and type(enabled) is bool:
-            traps = self.facts.value(('system', 'snmp', 'trap_config', 'notification_types')) or ()
-            self.update('1.5.8', f'SNMP agent is reported {"enabled" if enabled else "disabled"}. '
-                        f'{len(traps)} explicitly enabled notification type(s) are represented. The agent display does not establish enabled types or their business scope.',
-                        (agent,))
-        self.snmp_users(may_collect=configured_v3 or bool(self.facts.value(('system', 'snmp', 'users')))
-                        or (may_collect and bool(v3_rows)))
+        recipients = (hosts.result.value('hosts') or ()) if hosts else ()
+        configured = self.facts.value(SNMP_HOSTS) or ()
+        expected = None
+        if (hosts and hosts.qualified_completeness == 'complete' and self.facts.complete
+                and self.facts.no_gap('snmp_hosts') and not any(row.get('vrf') for row in configured)):
+            try:
+                expected = {(str(ip_address(row['destination'])), row['type']) for row in configured}
+            except ValueError:
+                pass  # The format has no name resolution or VRF identity.
+        if expected is not None and expected != {(row.destination, row.notification_mode) for row in recipients}:
+            for cid, _ in controls:
+                self.update(cid, 'The configured and observed notification destinations or modes disagree.',
+                            (hosts,), conflict=True)
+            return
+
+        for cid, assess in controls:
+            sources = agent_sources
+            if recipients and (cid == '1.5.7' or enabled is False and not configured):
+                sources = (*sources, hosts)
+            decision = assess(self.facts, agent_enabled=enabled, observed_hosts=recipients)
+            if sources:
+                text = decision.reason
+                if cid == '1.5.7' and recipients:
+                    text += f' The device display contains {len(recipients)} destination row(s).'
+                self.update(cid, text, sources,
+                            status=Status(decision.status) if decision.status != 'NEEDS_REVIEW' else None,
+                            review_reason=decision.reason_code, review_applicability=decision.applicability)
+            if decision.status == 'NEEDS_REVIEW' and enabled is None and self.facts.complete and self.facts.no_gap(
+                    'snmp_activity', 'snmp_hosts', 'snmp_notifications'):
+                self.need(cid, AGENT, 'snmp_agent_enabled')
+        if self.facts.no_gap('snmp_hosts') and (configured or recipients):
+            self.need('1.5.7', HOSTS, 'hosts', inventory=True)
 
     def snmp_groups(self, configured, *, may_collect):
         cid = '1.5.9'
@@ -371,7 +408,7 @@ class XE17Resolution:
                                      'operational_sources': (self.version.capture_id, groups.capture_id)}
             else:
                 self.update(cid, text, (groups,), status=Status.FAIL)
-        elif complete and missing and may_collect and finding and finding.status != Status.FAIL:
+        elif complete and missing and finding and finding.status != Status.FAIL:
             self.update(cid, 'A configured default-context group is missing from the qualified complete inventory.',
                         (groups,), conflict=True)
         elif complete and v3 and not missing and self.facts.complete and all(
@@ -697,7 +734,8 @@ class XE17Resolution:
                     if decision.status in ('PASS', 'FAIL'):
                         self.update(cid, decision.reason, state_sources, status=Status(decision.status))
                 elif observed == 'local':
-                    self.blockers[cid] = 'NORMATIVE_AMBIGUITY'
+                    self.update(cid, HTTP_LOCAL_REVIEW, state_sources, review_reason='NORMATIVE_AMBIGUITY',
+                                review_applicability='APPLICABLE')
             elif type(observed) is int and observed > 0:
                 limit = 2 if cid == '1.2.9' else 600
                 self.update(cid, f'The qualified observed HTTP setting was compared with the CIS maximum of {limit}.',

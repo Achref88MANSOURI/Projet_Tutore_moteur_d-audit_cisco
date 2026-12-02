@@ -26,7 +26,7 @@ def check_version(version):
     return bool(re.fullmatch(r'17\.[0-9]+(?:\.[0-9]+[a-zA-Z]?)?', version or ''))
 
 
-NATIVE_IDS = frozenset({'1.1.5','1.2.9','1.2.10','1.3.4','2.1.1.1.4','2.2.1','2.2.8'})
+NATIVE_IDS = frozenset({'1.1.5','1.2.9','1.2.10','1.3.4','1.5.7','1.5.8','2.1.1.1.4','2.2.1','2.2.8'})
 
 
 class CISIOSXE17Catalog:
@@ -37,7 +37,7 @@ class CISIOSXE17Catalog:
         ids = [c['id'] for c in self.controls]
         if self.metadata['benchmark_id'] != BENCHMARK_ID or len(ids) != 84 or len(set(ids)) != 84:
             raise ValueError('Invalid XE17 catalogue identity')
-        if Counter(c['strategy'] for c in self.controls) != {'shared':44,'native':7,'manual':33}:
+        if Counter(c['strategy'] for c in self.controls) != {'shared':42,'native':9,'manual':33}:
             raise ValueError('Invalid XE17 implementation inventory')
         if Counter((c['profile_level'],c['assessment']) for c in self.controls) != {('Level 1','Automated'):51,('Level 1','Manual'):24,('Level 2','Manual'):9}:
             raise ValueError('Invalid XE17 profile inventory')

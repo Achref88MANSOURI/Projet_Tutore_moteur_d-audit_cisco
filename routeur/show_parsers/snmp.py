@@ -12,6 +12,8 @@ from schemas.operational_evidence_v1 import (
     SNMPRemoteEngine, SNMPUser,
 )
 
+AGENT_DISABLED = '%snmp agent not enabled'
+
 
 def pseudonym(value):
     return 'snmp-' + hashlib.sha256(value.encode('utf-8')).hexdigest()
@@ -119,16 +121,23 @@ def _users(text):
 
 
 def _communities(text):
+    # CIS XE 1.5.1 documents this reply to show snmp community. It reports
+    # the agent state and supplies no information about persistent rows.
+    if text.strip().casefold() == AGENT_DISABLED:
+        return _agent(text, exhaustive=False)
     blocks, complete = _blocks(text, 'community name')
     rows = []
     allowed = {'community name', 'community index', 'community securityname', 'storage-type',
                'rowstatus', 'row status', 'access-list'}
     for b in blocks:
+        if not b['community name']:
+            complete = False
+            continue
         category = b['community name'] if b['community name'] in ('public', 'private') else 'other'
         # Storage-type read-only describes persistence, never RO/RW permission.
         row = SNMPCommunity(category=category, state=_state(b), acl=_acl(b))
-        complete &= bool(b['community name'] and row.state != 'unknown' and
-                         {'community index', 'community securityname', 'storage-type'} <= b.keys()
+        complete &= bool(row.state != 'unknown' and
+                         all(b.get(key) for key in ('community index', 'community securityname', 'storage-type'))
                          and set(b) <= allowed)
         rows.append(row)
     return _result('communities', rows, complete)
@@ -206,8 +215,8 @@ def _engines(text):
         ObservedField(name='remote_engines', coverage='OBSERVED', value=tuple(rows))))
 
 
-def _agent(text):
-    disabled = text.strip().casefold() == '%snmp agent not enabled'
+def _agent(text, *, exhaustive=True):
+    disabled = text.strip().casefold() == AGENT_DISABLED
     # The documented status display, not a counter value or "logging" alone.
     active = (re.search(r'^Chassis:\s*\S+', text, re.M) and
               re.search(r'^\d+ SNMP packets input\s*$', text, re.M) and
@@ -215,7 +224,7 @@ def _agent(text):
               re.search(r'^SNMP logging:\s*(?:enabled|disabled)\s*$', text, re.M))
     if not disabled and not active:
         return ParserResult(status='PARTIAL')
-    return ParserResult(status='SUCCESS', exhaustive=True, fields=(
+    return ParserResult(status='SUCCESS', exhaustive=exhaustive, fields=(
         ObservedField(name='snmp_agent_enabled', coverage='OBSERVED', value=not disabled),))
 
 

@@ -131,4 +131,10 @@
 - Vérifications techniques réussies. 16 modules, 36 JSON archivés, 44 règles TTP IKEv2 et six endpoints HTTP 200. Prochaine étape par l’équipe sur captures indépendantes, avec contrôle des omissions de projection et des conflits entre sources.
 - Hotfix P0 sur `8edc35d`. Import `vty_bindings` rétabli dans `audit/cis_xe17.py` pour le contrôle Manual 1.2.4. Compilation, imports et recherche de nouveaux noms globaux non résolus sur les 16 modules concernés. Une analyse de XE06 a produit les 84 résultats attendus et le constat technique 1.2.4.
 
+## 19. Décisions IOS XE 17
+
+- Sur `76e20b9d`, `audit/`, `show_parsers/` et `normalizer/` séparent l’état de l’agent SNMP, l’inventaire persistant et la politique de notification. Les prédicats XE 1.5.7 et 1.5.8 suivent les pages 86 et 88. Le profil conserve 84 contrôles, dont 51 Automated et 33 Manual.
+- La planification réserve les places en priorité aux décisions après le prérequis de plateforme. Les besoins différés restent visibles à la limite de 16 captures. Le contrôle 2.2.1 conserve l’ambiguïté normative et présente l’état configuré d’archive. Les sources AAA, Syslog, NTP et TFTP décrivent les relations configurées. Le contrôle 1.1.5 signale l’ambiguïté de l’authentification locale.
+- 106 tests ciblés réussis, 34 analyses synthétiques avec validation du modèle de réponse et 12 modules compilés. L’autorisation des destinataires, les types de traps dont la sélection reste ambiguë et la livraison effective demandent des preuves distinctes. Les variantes de matériel restent à qualifier sur captures indépendantes.
+
 Règle de maintenance : conserver ce fichier court (objectif 80–120 lignes maximum), remplacer les informations obsolètes plutôt qu'ajouter des journaux. Écrire un checkpoint après chaque sous-tâche fonctionnelle, avant une campagne longue et avant de terminer. Réconcilier avec Git et le code ciblé au démarrage. Archiver les rapports détaillés ailleurs et les référencer plutôt que les recopier. Ne pas consigner les secrets ni les sorties CLI brutes. Ne pas démarrer la phase suivante sans demande.

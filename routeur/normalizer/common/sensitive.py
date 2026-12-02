@@ -17,7 +17,8 @@ def community_facts(engine, categories, *, terminal_inventory=False):
         facts['ikev2_issues'] = tuple(issues)
     for suffix,category in [('152','FORBIDDEN_152'),('153','FORBIDDEN_153')]:
         matching={line for line,value in categories.items() if value==category}
-        witnesses=[line for line in matching & active if line>disabled]
+        # XE qualifies persistent declarations separately from the agent state.
+        witnesses=[line for line in matching & active if engine.os_family == 'iosxe' or line>disabled]
         removals=[line for line in matching if line in engine.records and
                   engine.records[line]['rule']=='services_snmp_community_remove' and
                   not engine.records[line]['context_lines'] and engine.validation[line]['valid']]

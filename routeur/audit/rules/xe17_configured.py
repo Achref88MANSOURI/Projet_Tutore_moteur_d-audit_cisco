@@ -313,7 +313,9 @@ def _source_interface(facts, name, path, vrf, families):
         return review('The source interface type is not qualified.', *witnesses, applicable=True)
     if row['kind'] != 'loopback':
         if vrf:
-            return review('A reachable VRF-specific non-loopback source may reflect a local design exception.', *witnesses,
+            return review('The configured source resolves to a non-Loopback interface in the same configured VRF '
+                          'as the service binding. Reachability and actual exchanges remain undetermined. '
+                          'A local design exception requires review.', *witnesses,
                           applicable=True, code='CONTEXT_REQUIRED')
         return verdict(False, 'The configured source is not a Loopback interface.', *witnesses)
     available = {}
@@ -323,7 +325,8 @@ def _source_interface(facts, name, path, vrf, families):
             if not (value.is_unspecified or value.is_multicast or value.is_loopback or value.is_link_local):
                 available.setdefault(value.version, parent + (family, 'addresses', str(n), 'address'))
     if available and families <= available.keys():
-        return verdict(True, 'The source resolves to an addressed Loopback in the represented routing scope.', *witnesses, *available.values())
+        return verdict(True, 'The configured source resolves to an addressed Loopback in the represented routing scope. '
+                       'Reachability and actual exchanges remain undetermined.', *witnesses, *available.values())
     if (row.get('ipv4') or {}).get('assignment_method') in ('dhcp', 'unnumbered', 'other') or len(families) == 2:
         return review('An indirect source address or a destination family is unresolved.', *witnesses, applicable=True)
     return verdict(False, 'The Loopback has no qualified usable address for the required family.', *witnesses)

@@ -413,9 +413,9 @@
       "page": 86,
       "profile_level": "Level 1",
       "page_v2_2_1": 88,
-      "legacy_id": "1.5.7",
-      "strategy": "shared",
-      "predicate": null,
+      "legacy_id": null,
+      "strategy": "native",
+      "predicate": "snmp_notification_hosts",
       "family": "1.5"
     },
     {
@@ -425,9 +425,9 @@
       "page": 88,
       "profile_level": "Level 1",
       "page_v2_2_1": 90,
-      "legacy_id": "1.5.8",
-      "strategy": "shared",
-      "predicate": null,
+      "legacy_id": null,
+      "strategy": "native",
+      "predicate": "snmp_notification_types",
       "family": "1.5"
     },
     {

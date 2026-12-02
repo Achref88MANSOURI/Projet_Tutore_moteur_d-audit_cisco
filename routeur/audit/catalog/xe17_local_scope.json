@@ -882,9 +882,9 @@
       "page": 86,
       "profile_level": "Level 1",
       "page_v2_2_1": 88,
-      "legacy_id": "1.5.7",
-      "strategy": "shared",
-      "predicate": null,
+      "legacy_id": null,
+      "strategy": "native",
+      "predicate": "snmp_notification_hosts",
       "family": "1.5",
       "cis_audit_source": "running_config",
       "cis_audit_commands": [
@@ -896,11 +896,12 @@
         "business_context"
       ],
       "optional_commands": [
+        "show snmp",
         "show snmp host"
       ],
       "context_exception": true,
       "topology_required": false,
-      "observation_needed_for_full_claim": false,
+      "observation_needed_for_full_claim": true,
       "reason": "Need for notifications and authorized receivers is unknown.",
       "policy": "CONTEXTUAL_DEVIATION_REVIEW"
     },
@@ -911,9 +912,9 @@
       "page": 88,
       "profile_level": "Level 1",
       "page_v2_2_1": 90,
-      "legacy_id": "1.5.8",
-      "strategy": "shared",
-      "predicate": null,
+      "legacy_id": null,
+      "strategy": "native",
+      "predicate": "snmp_notification_types",
       "family": "1.5",
       "cis_audit_source": "running_config",
       "cis_audit_commands": [
@@ -921,12 +922,15 @@
       ],
       "dependencies": [
         "configuration",
+        "local_observation",
         "business_context"
       ],
-      "optional_commands": [],
+      "optional_commands": [
+        "show snmp"
+      ],
       "context_exception": true,
       "topology_required": false,
-      "observation_needed_for_full_claim": false,
+      "observation_needed_for_full_claim": true,
       "reason": "Required notification types are unknown.",
       "policy": "CONTEXTUAL_DEVIATION_REVIEW"
     },

@@ -12,6 +12,13 @@ AAA = ('system','aaa')
 SSH = ('system','management','ssh')
 ARCHIVE = ('system','config_archive','config_logging')
 LOG = ('system','logging')
+SNMP = ('system', 'snmp')
+SNMP_AGENT = SNMP + ('enabled',)
+SNMP_HOSTS = SNMP + ('hosts',)
+SNMP_TRAPS = SNMP + ('trap_config',)
+SNMP_TYPES = frozenset({'authentication', 'linkup', 'linkdown', 'coldstart', 'warmstart'})
+HTTP_LOCAL_REVIEW = ('Cisco supports direct local HTTP authentication. '
+                     'The CIS procedure specifies a default or named AAA login list.')
 
 @dataclass(frozen=True)
 class Decision:
@@ -120,8 +127,7 @@ def http_auth(f, assess_aaa=None, *, service_observed=False):
     if method == 'enable':
         return verdict(False, 'Shared enable-password authentication does not establish the local-user or AAA login policy.', *paths)
     if method == 'local':
-        return review('Direct local HTTP authentication is supported by Cisco; the CIS procedure specifies a default or named AAA login list.',
-                      *paths, applicable=True)
+        return review(HTTP_LOCAL_REVIEW, *paths, applicable=True, code='NORMATIVE_AMBIGUITY')
     if method == 'aaa':
         enabled = AAA+('enabled',)
         if not f.observed('aaa_enabled'):
@@ -197,12 +203,92 @@ def ssh_timeout(f, _=None):
     return verdict(compliant, 'The configured SSH authentication timeout was compared with the CIS maximum of 60 seconds.', p)
 
 
+def snmp_agent_setting(f):
+    return f.value(SNMP_AGENT) if f.observed('xe17_snmp_agent_switch') else None
+
+
+def _snmp_agent_state(enabled):
+    return 'enabled' if enabled is True else 'disabled' if enabled is False else 'undetermined'
+
+
+def _snmp_notifications_out_of_scope(f, agent_enabled, hosts, observed_hosts, enabled_types):
+    if (agent_enabled is False and f.complete and f.no_gap('snmp_activity', 'snmp_hosts', 'snmp_notifications')
+            and not hosts and not observed_hosts and not enabled_types):
+        return Decision('NOT_APPLICABLE', 'The observed SNMP agent is disabled. The qualified configuration has no '
+                        'notification destinations or enabled generic SNMP notification types. '
+                        'Business notification need remains undetermined.', applicability='NOT_APPLICABLE')
+    return None
+
+
+def snmp_notification_hosts(f, _=None, *, agent_enabled=None, observed_hosts=()):
+    hosts = f.value(SNMP_HOSTS) or ()
+    paths = tuple(SNMP_HOSTS + (str(i), 'type') for i in range(len(hosts)))
+    if not f.complete or not f.no_gap('snmp_hosts'):
+        return review('Complete configuration coverage is needed to assess SNMP notification destinations.',
+                      code='EVIDENCE_INSUFFICIENT')
+    out_of_scope = _snmp_notifications_out_of_scope(
+        f, agent_enabled, hosts, observed_hosts, f.value(SNMP_TRAPS + ('notification_types',)))
+    if out_of_scope:
+        return out_of_scope
+    traps = sum(row.get('type') == 'traps' for row in hosts)
+    return review(f'Operational agent state: {_snmp_agent_state(agent_enabled)}. '
+                  f'The qualified configuration declares {traps} trap '
+                  f'destination(s) and {len(hosts) - traps} inform destination(s). Notification need and '
+                  'destination authorization require business evidence. Delivery remains undetermined.',
+                  *paths, code='CONTEXT_REQUIRED')
+
+
+def snmp_notification_types(f, _=None, *, agent_enabled=None, observed_hosts=()):
+    hosts = f.value(SNMP_HOSTS) or ()
+    settings = f.value(SNMP_TRAPS) or {}
+    enabled = settings.get('notification_types') or ()
+    disabled = settings.get('disabled_notification_types') or ()
+    paths = tuple(SNMP_TRAPS + (field, str(i)) for field, types in (
+        ('notification_types', enabled), ('disabled_notification_types', disabled)) for i in range(len(types)))
+    if not f.complete or not f.no_gap('snmp_activity', 'snmp_hosts', 'snmp_notifications'):
+        return review('Complete configuration coverage is needed to determine the generic SNMP trap settings.',
+                      code='EVIDENCE_INSUFFICIENT')
+    out_of_scope = _snmp_notifications_out_of_scope(f, agent_enabled, hosts, observed_hosts, enabled)
+    if out_of_scope:
+        return out_of_scope
+    selected = tuple(SNMP_HOSTS + (str(i), 'notification_types', str(j))
+                     for i, row in enumerate(hosts) if row.get('type') == 'traps'
+                     for j, token in enumerate(row.get('notification_types') or ()) if token == 'snmp')
+    summary = (f'Operational agent state: {_snmp_agent_state(agent_enabled)}. The qualified configuration '
+               f'represents {len(enabled)} enabled and {len(disabled)} disabled generic SNMP trap type(s).')
+    if agent_enabled is True and selected:
+        if not enabled:
+            return verdict(False, 'A trap destination explicitly selects SNMP notifications, but no generic SNMP '
+                           'trap type is enabled in the qualified configuration. Delivery remains undetermined.',
+                           *selected, *paths, SNMP_TRAPS + ('enabled',))
+        if set(enabled) < SNMP_TYPES:
+            return verdict(True, 'A trap destination explicitly selects SNMP notifications and the qualified '
+                           'configuration enables a restricted set of named generic SNMP trap types. '
+                           'The approved policy and actual delivery remain undetermined.', *selected, *paths)
+        return review(summary + ' The full set can originate from an unrestricted command. '
+                      'Explicit selection cannot be established from this configuration.',
+                      *selected, *paths, applicable=True, code='EVIDENCE_INSUFFICIENT')
+    return review(summary + ' An enabled agent and an explicit generic SNMP trap destination selection '
+                  'are needed to establish configured applicability. Business notification need and delivery '
+                  'remain undetermined.', *selected, *paths,
+                  code='CONTEXT_REQUIRED' if agent_enabled is not None else 'EVIDENCE_INSUFFICIENT')
+
+
 def archive_logging(f, _=None):
-    p=ARCHIVE+('enabled',); setting=ARCHIVE+('enabled_setting',)
-    # The benchmark audit filters logging host and expects no result; its
-    # remediation enables archive logging. These are different features.
-    return review('CIS 2.2.1 audit and remediation are inconsistent. Archive logging is reported as static evidence; a normative decision is deferred.',
-                  *((p, setting) if f.observed('xe17_archive_logging') else ()), applicable=True, code='NORMATIVE_AMBIGUITY')
+    p, setting = (ARCHIVE + (field,) for field in ('enabled', 'enabled_setting'))
+    known = f.observed('xe17_archive_logging')
+    enabled = f.value(p)
+    if known and type(enabled) is bool and f.value(setting) == 'configured':
+        state = f'Configuration change logging under archive log config is explicitly {"enabled" if enabled else "disabled"}.'
+    elif known and f.value(setting) == 'reset':
+        state = 'The archive configuration logging setting is reset. Its effective default is undetermined.'
+    elif f.complete and f.no_gap('xe17_archive_logging'):
+        state = 'The qualified configuration establishes no explicit archive configuration logging setting.'
+    else:
+        state = 'The archive configuration logging setting is undetermined from the supplied evidence.'
+    return review(state + ' CIS 2.2.1 filters Syslog destinations (logging host) in the audit and configures '
+                  'archive change logging in the remediation. An approved interpretation is required.',
+                  *((p, setting) if known else ()), applicable=True, code='NORMATIVE_AMBIGUITY')
 
 
 def login_logging(f, _=None):
@@ -220,4 +306,5 @@ def login_logging(f, _=None):
         return verdict(True,'Success and failure login logging are both explicitly configured.',*paths)
     return review('Both login logging categories must be established; missing values are not inferred.',*paths,applicable=True)
 
-EVALUATORS={'http_auth':http_auth,'http_connections':http_connections,'http_idle':http_idle,'webauth':webauth,'ssh_timeout':ssh_timeout,'archive_logging':archive_logging,'login_logging':login_logging}
+EVALUATORS={'http_auth':http_auth,'http_connections':http_connections,'http_idle':http_idle,'webauth':webauth,'ssh_timeout':ssh_timeout,'archive_logging':archive_logging,'login_logging':login_logging,
+            'snmp_notification_hosts': snmp_notification_hosts, 'snmp_notification_types': snmp_notification_types}

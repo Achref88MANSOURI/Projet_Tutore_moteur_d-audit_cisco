@@ -139,7 +139,12 @@ def evaluate_forbidden_community(control_id, document, context):
             and evidence[0].valid_for(document, operation_id=evidence[1])):
         return AuditStatus.NEEDS_REVIEW, [], unknown
     suffix = '152' if control_id == '1.5.2' else '153'
-    if getattr(evidence[0].facts, 'forbidden_' + suffix + '_active') is True:
+    configuration = evidence[0]
+    if getattr(configuration.facts, 'forbidden_' + suffix + '_active') is True:
+        if configuration.declared_os_family == 'iosxe':
+            return AuditStatus.FAIL, [], (
+                'A forbidden-community category is present in a validated persistent configuration declaration; '
+                'value withheld')
         return AuditStatus.FAIL, [], (
             'An active forbidden-community category is demonstrated by validated '
             'configuration captures; value withheld')

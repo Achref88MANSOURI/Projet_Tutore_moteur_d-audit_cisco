@@ -48,7 +48,7 @@ SHARED_FAMILIES = {
     '1.3.1': ('banner_exec',),'1.3.2': ('banner_login',),'1.3.3': ('banner_motd',),
     '1.4.1': ('enable_secret',),'1.4.2': ('password_encryption_effective',),'1.4.3': ('local_users',),
     '1.5.2': ('snmp_communities',),'1.5.3': ('snmp_communities',),
-    '1.5.7': ('snmp_hosts','snmp_activity'), '1.5.8': ('snmp_notifications','snmp_activity'), '1.5.9': ('snmp_groups',),
+    '1.5.9': ('snmp_groups',),
     '2.1.1.1.1': ('xe17_hostname',), '2.1.1.1.2': ('domain_name_effective',),
     '2.1.1.1.5': ('ssh_authentication_retries_effective',), '2.1.4': ('dhcp_service_effective',),
     '2.1.5': ('tcp_keepalives_in_effective',), '2.1.6': ('tcp_keepalives_out_effective',),
@@ -72,8 +72,6 @@ EXPLICIT_SCALARS = {
 # Matching audit text does not establish compatibility of the predicate.
 # These cases need additional relationships, runtime facts, or normative decisions.
 SHARED_REVIEW = {
-    '1.5.7': 'SNMP use and the completeness of notification destinations require qualification.',
-    '1.5.8': 'SNMP use and notification scope require qualification.',
     '2.1.1.1.5': 'The configured retries and effective SSH service require a qualified XE decision.',
 }
 
@@ -118,7 +116,8 @@ def native_evidence(facts, paths):
             enums = ('aaa','enable','local','local-case','group','none','configured','reset','removed',
                      'text','file','builtin','password','secret','ro','rw','md5','cmac-aes-128',
                      'hmac-sha1','hmac-sha2-256','sha1','sha2','des','3des','aes128','aes192','aes256',
-                     'ipsec','gre','wireguard','ssl','other','unknown')
+                     'ipsec','gre','wireguard','ssl','other','unknown','traps','informs','snmp',
+                     'authentication','linkup','linkdown','coldstart','warmstart')
             public_path = (path[0] == 'interfaces' and path[-1] in ('name', 'address', 'kind')
                            or path[:3] == ('system', 'management', 'lines') and path[-1] == 'name'
                            or path[:2] == ('security', 'acls') and path[-1] == 'name'
@@ -375,7 +374,7 @@ def _manual_finding(control, facts, previous, qualified):
     elif cid == '2.4.4':
         decision = tftp_source(facts)
         scope = 'Configured TFTP IPv4 source and Loopback relationship'
-        limits += ('TFTP use, policy and the effective source for a transfer require separate evidence.',)
+        limits += ('TFTP use, policy, reachability and actual transfers require separate evidence.',)
     elif cid.startswith(('3.3.1.', '3.3.2.')) or cid == '3.3.3.1':
         witness = previous.get(control['legacy_id'])
         if witness:
@@ -472,13 +471,6 @@ def audit_cis_xe17_normalized(normalized_document, *, profile_level=2, include_l
                 if pools or relays:
                     finding = finding.model_copy(update={'technical_observation':
                         f'Configuration: {pools} DHCP pool(s) and {relays} relay destination(s). Approved need and operational use require review.'})
-            if cid == '1.5.8' and facts.no_gap('snmp_notifications'):
-                trap = facts.value(('system', 'snmp', 'trap_config')) or {}
-                if trap:
-                    enabled, disabled = len(trap.get('notification_types') or ()), len(trap.get('disabled_notification_types') or ())
-                    finding = finding.model_copy(update={'technical_observation':
-                        f'Configuration declares {enabled} enabled and {disabled} disabled SNMP notification type(s). '
-                        'Approved notification scope and effective delivery require review.'})
         else:
             d = EVALUATORS[c['predicate']](facts, _aaa_assessor(raw) if c['predicate'] == 'http_auth' else None)
             if d.status == 'PASS' and not facts.complete:

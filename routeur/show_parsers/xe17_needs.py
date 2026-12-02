@@ -9,6 +9,7 @@ from schemas.operational_evidence_v1 import CommandTarget, EvidenceNeed, MAX_CAP
 DECISION_FIELDS = {
     'show version': ('os_family', 'version', 'hostname'),
     'show ip ssh': ('enabled', 'ssh_version', 'timeout', 'retries'),
+    'show snmp': ('snmp_agent_enabled',),
     'show snmp community': ('communities',),
     'show snmp group': ('groups',),
     'show snmp host': ('hosts',),
@@ -25,7 +26,6 @@ MANUAL_FIELDS = {
     'show snmp user': ('users',),
     'show snmp engineid': ('local_engine', 'remote_engines'),
     'show cdp': ('cdp_enabled',),
-    'show snmp': ('snmp_agent_enabled',),
     'show ip interface': ('interface_identity', 'proxy_arp'),
 }
 
@@ -34,6 +34,7 @@ def evidence_needs(report, gaps, blockers, platform, captures=()):
     """A resolved field doesn't reappear in the queue. A target appears once."""
     by_target = {}
     by_reason = defaultdict(list)
+    automated = set()
     matrix = _matrix()
     for finding in report.findings:
         if finding.status.value != 'NEEDS_REVIEW' or finding.applicability == 'NOT_APPLICABLE':
@@ -47,11 +48,16 @@ def evidence_needs(report, gaps, blockers, platform, captures=()):
         if row['topology_required'] or reason == 'TOPOLOGY_REQUIRED':
             by_reason['TOPOLOGY_REQUIRED', ('topology',)].append(cid)
             continue
-        if reason in ('CONTEXT_REQUIRED', 'NORMATIVE_AMBIGUITY', 'UNSUPPORTED_FORMAT'):
-            fields = ('business_context',) if reason == 'CONTEXT_REQUIRED' else ()
-            by_reason[reason, fields].append(cid)
+        if reason in ('NORMATIVE_AMBIGUITY', 'UNSUPPORTED_FORMAT'):
+            by_reason[reason].append(cid)
             continue
         requests = gaps.get(cid, ())
+        if reason == 'CONTEXT_REQUIRED':
+            by_reason[reason, ('business_context',)].append(cid)
+            if cid in blockers or not requests:
+                continue
+        elif finding.execution_status == 'EXECUTED':
+            automated.add(cid)
         if requests and platform in ('missing', 'qualified'):
             for target, fields, condition in requests:
                 controls, properties, conditions = by_target.setdefault(target, (set(), set(), set()))
@@ -69,7 +75,8 @@ def evidence_needs(report, gaps, blockers, platform, captures=()):
             reason = ('MANUAL_CONTROL' if finding.execution_status == 'MANUAL'
                       else 'INTERNAL_ERROR' if finding.execution_status == 'NO_EVALUATOR'
                       else 'EVIDENCE_INSUFFICIENT')
-        by_reason[reason].append(cid)
+        if reason != 'CONTEXT_REQUIRED':
+            by_reason[reason].append(cid)
 
     if by_target and platform == 'missing':
         controls = set().union(*(controls for controls, _, _ in by_target.values()))
@@ -79,7 +86,8 @@ def evidence_needs(report, gaps, blockers, platform, captures=()):
     remaining = MAX_CAPTURES - len(captures)
     delayed = set()
     for target, (controls, fields, conditions) in sorted(by_target.items(), key=lambda item: (
-            item[0].command != 'show version', bool(item[0].arguments), item[0].command,
+            item[0].command != 'show version', not bool(automated.intersection(item[1][0])),
+            bool(item[0].arguments), item[0].command,
             (int(item[0].arguments[0]),) if item[0].command == 'show line' and item[0].arguments else item[0].arguments)):
         if target not in existing:
             if remaining <= 0:
