@@ -1,5 +1,5 @@
 """Resolve XE assertions from sealed configuration and command-specific observations."""
-from collections import defaultdict
+from collections import Counter, defaultdict
 from ipaddress import ip_address
 import re
 
@@ -519,15 +519,21 @@ class XE17Resolution:
         rows = self.facts.value(('interfaces',)) or ()
         unresolved, observed, enabled = [], [], []
         configured_enabled = False
+        targets = []
         for row in rows:
             # CommandTarget rejects arbitrary CLI tokens or arguments.
             name = ''.join(row['name'].split())
             try:
-                CommandTarget(command=command, arguments=(name,))
+                targets.append(CommandTarget(command=command, arguments=(name,)))
             except ValueError:
+                targets.append(None)
+        target_counts = Counter(targets)
+        for row, target in zip(rows, targets):
+            # A capture cannot identify one row when configuration names share a target.
+            if target is None or target_counts[target] > 1:
                 unresolved.append(None)
                 continue
-            capture = self.capture(command, (name,))
+            capture = self.capture(command, target.arguments)
             value = capture.result.value('proxy_arp') if capture else None
             configured = row.get('proxy_arp') if qualified_settings else None
             if type(value) is bool:
@@ -542,7 +548,7 @@ class XE17Resolution:
                 configured_enabled = True
             if value is None and configured is None:
                 ipv4 = row.get('ipv4') or {}
-                unresolved.append(name if ipv4.get('addresses') or ipv4.get('assignment_method') else None)
+                unresolved.append(target if ipv4.get('addresses') or ipv4.get('assignment_method') else None)
         scope = 'IPv4 Proxy ARP settings by interface'
         if enabled:
             self.update(cid, 'A qualified interface observation explicitly shows Proxy ARP enabled.',
@@ -557,9 +563,9 @@ class XE17Resolution:
             self.update(cid, 'Observed interfaces have Proxy ARP disabled. Some targets remain unqualified.',
                         tuple(observed), technical_scope=scope)
         if not enabled and self.facts.complete:
-            for name in unresolved:
-                if name is not None:
-                    self.need(cid, command, 'interface_identity', 'proxy_arp', arguments=(name,))
+            for target in unresolved:
+                if target is not None:
+                    self.need(cid, command, 'interface_identity', 'proxy_arp', arguments=target.arguments)
 
     def _line_value(self, spans, row, namespace, relative, field, suffix):
         values = set()

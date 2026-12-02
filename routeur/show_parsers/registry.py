@@ -66,8 +66,5 @@ def identify(command: str, *, registry=None) -> tuple[CommandTarget, bool]:
     for length in (len(words), len(words) - 1):
         name = ' '.join(words[:length]).lower()
         if name in registry:
-            arguments = words[length:]
-            if name == 'show ip interface':
-                arguments = [arg.casefold() for arg in arguments]
-            return CommandTarget(command=name, arguments=tuple(arguments)), bool(separator)
+            return CommandTarget(command=name, arguments=tuple(words[length:])), bool(separator)
     raise ValueError('Unsupported command identifier')

@@ -3,7 +3,7 @@ import re
 from types import MappingProxyType
 from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, field_validator, model_validator
 
 from .xe17_show_rows import InterfaceBriefRow, NTPAssociationRow, WebAuthMapRow, ACLRow, InterfaceACLRow
 
@@ -55,6 +55,13 @@ class SecurityContext(StrictModel):
 class CommandTarget(StrictModel):
     command: Command
     arguments: tuple[Identifier, ...] = Field(default=(), max_length=1)
+
+    @field_validator('arguments')
+    @classmethod
+    def canonicalize_interface_argument(cls, arguments, info: ValidationInfo):
+        if info.data.get('command') == 'show ip interface':
+            return tuple(argument.casefold() for argument in arguments)
+        return arguments
 
     @model_validator(mode='after')
     def validate_arguments(self) -> Self:
