@@ -21,6 +21,16 @@ def _normalize_model(text, *, os_family='ios', official=True):
 
 def normalize(text, *, os_family='ios', official=True):
     """Return configured business facts. Parsing state is local to this call."""
+    if os_family in ('junos','auto'):
+        from platforms import identify
+        family=identify(text) if os_family=='auto' else os_family
+        if family=='junos':
+            from juniper.normalize import normalize as normalize_junos
+            return normalize_junos(text).model_dump(mode='json')
+        if family is None:raise ValueError('Unknown configuration platform; specify a supported export')
+        os_family=family
+    from platforms import identify
+    if identify(text)=='junos':raise ValueError('Junos input requires the Juniper pipeline')
     return to_dict(_normalize_model(text,os_family=os_family,official=official))
 
 
@@ -80,6 +90,11 @@ def convert_file(source, output, *, os_family='ios', official=True):
     source,output=Path(source),Path(output)
     if output.resolve()==source.resolve() or output.resolve() in source.resolve().parents:
         raise ValueError('Output must not replace an input file or its parent')
+    if os_family in ('junos','auto'):
+        document=normalize(source.read_text(encoding='utf-8-sig'),os_family=os_family,official=official)
+        output.mkdir(parents=True,exist_ok=True)
+        write_json(output/'normalized.json',document)
+        return document
     model=_normalize_model(source.read_text(encoding='utf-8-sig'),os_family=os_family,official=official)
     output.mkdir(parents=True,exist_ok=True)
     (output/'normalized.json').write_text(to_json(model),encoding='utf-8')
@@ -102,9 +117,9 @@ def analyze_with_evidence(text, *, os_family='ios', official=True, profile_level
 
 
 def main(argv=None):
-    p=argparse.ArgumentParser(description='Cisco IOS/IOS-XE → normalized.json')
+    p=argparse.ArgumentParser(description='Cisco IOS/IOS-XE et Juniper Junos → normalized.json')
     p.add_argument('input',type=Path);p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--os-family',choices=('ios','iosxe'),default='ios')
+    p.add_argument('--os-family',choices=('ios','iosxe','junos','auto'),default='ios')
     args=p.parse_args(argv)
     convert_file(args.input,args.output,os_family=args.os_family)
     print(args.output/'normalized.json')

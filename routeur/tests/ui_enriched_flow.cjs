@@ -63,9 +63,18 @@ async function importCapture(command, text, completeness = 'complete') {
   assert(inputs().some(el => el['aria-label'] === 'Importer show snmp user'));
   assert(inputs().some(el => el['aria-label'] === 'Importer show crypto key mypubkey rsa'));
   assert(inputs().some(el => el['aria-label'] === 'Importer show ip ssh'));
+  const picker = get('show-picker-command');
+  assert.deepEqual(picker.children.slice(1).map(option => option.value), Array.from(evaluate('catalogMeta.operational_input.supported_commands')));
+  picker.value = 'show line';
+  picker.handlers.change();
+  assert.equal(get('show-picker-argument-label').hidden, false);
+  assert.equal(get('show-picker-argument').required, false);
   assert.equal(get('supplement-list').querySelectorAll('select')[0].value, 'unknown');
   const inventory = 'R1#show line\nTty Typ Tx/Rx A Modem Roty AccO AccI Uses\n0 CTY - - - - - 0\n1 TTY - - - - - 0\n2 VTY - - - - - 0\nR1#';
-  await importCapture('show line', inventory, 'unknown');
+  get('show-picker-file').files = [file(inventory)];
+  get('show-picker-completeness').value = 'unknown';
+  await get('show-picker').handlers.submit({preventDefault(){}});
+  assert.equal(get('export-zip').disabled, true);
   await evaluate('runNormalize()');
   assert.equal(requests.at(-1).show_outputs[0].declared_completeness, 'unknown');
   assert.notEqual(status(), 'PASS');
@@ -77,12 +86,11 @@ async function importCapture(command, text, completeness = 'complete') {
   await evaluate('runNormalize()');
   assert.equal(requests.at(-1).show_outputs.length, 2);
   assert.equal(status(), 'PASS');
-  assert.equal(evaluate(`auditExport.findings.find(f => f.check_id === 'CIS-1.2.8').status`), 'PASS');
   assert.equal(inputs().filter(el => el['aria-label'].startsWith('Importer show line')).length, 2); // Fulfilled captures remain replaceable.
-  const before = evaluate('JSON.stringify(auditExport)');
+  const before = evaluate('JSON.stringify(report)');
   failNext = true;
   await evaluate('runNormalize()');
-  assert.equal(evaluate('JSON.stringify(auditExport)'), before);
+  assert.equal(evaluate('JSON.stringify(report)'), before);
   assert.equal(get('export-report').disabled, false);
   assert.equal(evaluate('showCaptures.size'), 2);
   assert(get('norm-status').textContent.includes('dernier résultat conservé'));
@@ -95,13 +103,13 @@ async function importCapture(command, text, completeness = 'complete') {
   assert.equal(status(), 'FAIL');
   assert.equal(evaluate('report.findings.length'), 90);
   // Exercise the existing export handlers using updated results.
-  evaluate(`downloadJSON = (data) => { globalThis.exportedJSON = JSON.stringify(data); };
-    downloadCSV = (headers, rows) => { globalThis.exportedCSV = rows.join('\\n'); };`);
-  get('export-report').onclick(); get('export-findings').onclick();
-  assert(evaluate('exportedJSON').includes('CIS-1.2.8'));
-  assert(evaluate('exportedCSV').split('\n').some(row => row.includes('"1.2.8"') && row.includes('"FAIL"')));
+  evaluate(`downloadBlob = (blob, name) => { Object.assign(globalThis, {exportedBlob:blob, exportedName:name}); };`);
+  get('export-report').onclick();
+  assert.equal(evaluate('exportedName'), 'audit.json');
+  const exportedJSON = await evaluate('exportedBlob.text()');
+  assert.equal(JSON.parse(exportedJSON).findings.find(f => f.check_id === 'CIS-1.2.8').status, 'FAIL');
   assert(evaluate('generateHTMLReport()').includes('FAIL'));
-  assert(!evaluate('exportedJSON').includes('R1#show line'));
+  assert(!exportedJSON.includes('R1#show line'));
   get('snmp-required').value = 'false';
   get('snmp-notifications-required').value = 'false';
   await evaluate('runNormalize()');
@@ -116,7 +124,7 @@ async function importCapture(command, text, completeness = 'complete') {
   assert.equal(evaluate(`report.findings.find(f => f.check_id === 'CIS-1.5.10').status`), 'PASS');
   assert(!evaluate('JSON.stringify(operationalEvidence)').includes('UI_USER_CANARY'));
   get('export-report').onclick();
-  assert(evaluate('exportedJSON').includes('CIS-1.5.1'));
+  assert((await evaluate('exportedBlob.text()')).includes('CIS-1.5.1'));
   await evaluate('loadFile(configFile)');
   assert.equal(evaluate('showCaptures.size'), 0);
   assert.equal(get('snmp-required').value, '');

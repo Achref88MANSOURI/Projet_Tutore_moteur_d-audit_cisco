@@ -1,0 +1,132 @@
+{
+  "scenario": "03_pe_bgp_multi_voisins",
+  "benchmark": "CIS Juniper OS v2.1.0",
+  "facts_semantic_oracle": {
+    "hostname": "LAB-PE-03",
+    "bgp_neighbors": [
+      {
+        "address": "198.51.100.1",
+        "group": "TRANSIT-A",
+        "type": "external",
+        "authentication_key_present": true,
+        "key_source": "group"
+      },
+      {
+        "address": "198.51.100.5",
+        "group": "TRANSIT-A",
+        "type": "external",
+        "authentication_key_present": true,
+        "key_source": "neighbor"
+      },
+      {
+        "address": "198.51.100.9",
+        "group": "TRANSIT-B",
+        "type": "external",
+        "authentication_key_present": false
+      }
+    ],
+    "ntp_servers": [
+      "192.0.2.30",
+      "192.0.2.31",
+      "192.0.2.32"
+    ],
+    "syslog_any_info_hosts": [
+      "192.0.2.20"
+    ],
+    "loopback": {
+      "lo0.0": {
+        "inet": [
+          "192.0.2.103/32"
+        ],
+        "input_filter": null
+      }
+    }
+  },
+  "expected_findings": [
+    {
+      "cis_id": "6.10.1.2",
+      "expected": "PASS",
+      "reason": "SSH explicitement v2",
+      "cis_printed_page_start": 334
+    },
+    {
+      "cis_id": "6.10.1.5",
+      "expected": "PASS",
+      "reason": "root-login deny explicite",
+      "cis_printed_page_start": 340
+    },
+    {
+      "cis_id": "6.10.6",
+      "expected": "PASS",
+      "reason": "Telnet absent de la configuration effective complète",
+      "cis_printed_page_start": 427
+    },
+    {
+      "cis_id": "6.10.8",
+      "expected": "PASS",
+      "reason": "FTP absent de la configuration effective complète",
+      "cis_printed_page_start": 431
+    },
+    {
+      "cis_id": "6.18",
+      "expected": "PASS",
+      "reason": "UTC explicite",
+      "cis_printed_page_start": 476
+    },
+    {
+      "cis_id": "4.1.1",
+      "expected": "FAIL",
+      "reason": "Un des trois voisins eBGP configurés n’a aucune clé; ne pas confondre clé du groupe A et groupe B",
+      "cis_printed_page_start": 102
+    },
+    {
+      "cis_id": "3.4",
+      "expected": "PASS",
+      "reason": "Toutes les unités décrites",
+      "cis_printed_page_start": 86
+    },
+    {
+      "cis_id": "3.8",
+      "expected": "PASS",
+      "reason": "lo0.0 IPv4 présente",
+      "cis_printed_page_start": 94
+    },
+    {
+      "cis_id": "3.9",
+      "expected": "PASS",
+      "reason": "Une adresse IPv4 loopback",
+      "cis_printed_page_start": 96
+    },
+    {
+      "cis_id": "3.10",
+      "expected": "FAIL",
+      "reason": "Aucun filtre loopback",
+      "cis_printed_page_start": 98
+    },
+    {
+      "cis_id": "6.7.2",
+      "expected": "PASS",
+      "reason": "Trois serveurs NTP externes",
+      "cis_printed_page_start": 291
+    },
+    {
+      "cis_id": "6.7.3",
+      "expected": "FAIL",
+      "reason": "Aucun boot-server",
+      "cis_printed_page_start": 294
+    },
+    {
+      "cis_id": "6.12.1",
+      "expected": "PASS",
+      "reason": "Un hôte any/info",
+      "cis_printed_page_start": 449
+    },
+    {
+      "cis_id": "6.12.2",
+      "expected": "FAIL",
+      "reason": "Un seul hôte any/info",
+      "cis_printed_page_start": 452
+    }
+  ],
+  "scope": "Oracle partiel annoté indépendamment. Aucun verdict attendu pour les contrôles non listés. PASS/FAIL supposent les métadonnées de test et une résolution fiable des faits; NEEDS_REVIEW est sûr si une preuve indispensable manque, mais un écart sur un cas conclusif doit être diagnostiqué."
+}

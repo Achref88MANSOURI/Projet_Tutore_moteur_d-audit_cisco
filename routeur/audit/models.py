@@ -73,7 +73,8 @@ class ExcludedControl(AuditModel):
 class CISAuditScope(AuditModel):
     version: Literal['1.0.0'] = '1.0.0'
     scope_id: Literal['CIS_IOS15_V4_1_1_RUNNING_CONFIG', 'CIS_IOS15_V4_1_1_ENRICHED',
-                      'CIS_IOS_XE_17_V2_2_2_RUNNING_CONFIG', 'CIS_IOS_XE_17_V2_2_2_ENRICHED'] = 'CIS_IOS15_V4_1_1_RUNNING_CONFIG'
+                       'CIS_IOS_XE_17_V2_2_2_RUNNING_CONFIG', 'CIS_IOS_XE_17_V2_2_2_ENRICHED',
+                       'CIS_JUNIPER_OS_V2_1_0_CONFIGURATION'] = 'CIS_IOS15_V4_1_1_RUNNING_CONFIG'
     catalog_controls: int
     eligible_controls: int
     evaluator_controls: int
@@ -82,7 +83,7 @@ class CISAuditScope(AuditModel):
     unevaluated_automatic_controls: int = 0
     manual_controls: int = 0
     input_completeness: Literal['complete', 'partial', 'unknown'] = 'unknown'
-    platform_family: Literal['ios', 'iosxe', 'unknown'] = 'unknown'
+    platform_family: Literal['ios', 'iosxe', 'junos', 'unknown'] = 'unknown'
 
 
 class AuditReport(AuditModel):

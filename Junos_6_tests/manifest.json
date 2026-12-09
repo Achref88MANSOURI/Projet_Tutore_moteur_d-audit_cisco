@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "01_baseline_durcie",
+    "format": "hierarchical",
+    "config": "01_baseline_durcie/configuration.conf",
+    "oracle": "01_baseline_durcie/expected.json",
+    "expectations": 14
+  },
+  {
+    "scenario": "02_legacy_non_conforme",
+    "format": "set",
+    "config": "02_legacy_non_conforme/configuration.set",
+    "oracle": "02_legacy_non_conforme/expected.json",
+    "expectations": 17
+  },
+  {
+    "scenario": "03_pe_bgp_multi_voisins",
+    "format": "hierarchical",
+    "config": "03_pe_bgp_multi_voisins/configuration.conf",
+    "oracle": "03_pe_bgp_multi_voisins/expected.json",
+    "expectations": 14
+  },
+  {
+    "scenario": "04_groupes_inactivite",
+    "format": "set",
+    "config": "04_groupes_inactivite/configuration.set",
+    "oracle": "04_groupes_inactivite/expected.json",
+    "expectations": 11
+  },
+  {
+    "scenario": "05_dualstack_routing_instance",
+    "format": "hierarchical",
+    "config": "05_dualstack_routing_instance/configuration.conf",
+    "oracle": "05_dualstack_routing_instance/expected.json",
+    "expectations": 12
+  },
+  {
+    "scenario": "06_supervision_xml",
+    "format": "xml",
+    "config": "06_supervision_xml/configuration.xml",
+    "oracle": "06_supervision_xml/expected.json",
+    "expectations": 17
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-08",
+  "method": "existing docs/phase_show_evidence/compare_labs.py against validated local HTML references",
+  "compared_status_and_applicability_pairs": 528,
+  "differences": [],
+  "labs": {
+    "A": 88,
+    "B": 88,
+    "C": 88,
+    "D": 88,
+    "E": 88,
+    "F": 88
+  },
+  "normalized_and_ntp_diagnostics_match_all_six_labs": true,
+  "csv_sha256": "acde6cc8d65fcf2fbcc4dfb16ca2c6f87a24ff22c27f71b069d8e988738f5827",
+  "source_configurations": "private local files; neither copied into this report nor transmitted",
+  "limitation": "Non-regression against local references is not an independent normative validation"
+}

@@ -1,0 +1,22 @@
+{
+  "scenario": "03_pe_bgp_multi_voisins",
+  "description": "PE eBGP avec trois voisins, deux authentifiés et un non authentifié ; politiques de rejet de laboratoire, aucun trafic de production.",
+  "input_file": "configuration.conf",
+  "vendor": "juniper",
+  "platform_assumed": "vMX",
+  "junos_version_assumed": "18.3R1.9",
+  "configuration_source": "committed",
+  "input_completeness": "complete",
+  "source_format": "hierarchical",
+  "profile_level": 2,
+  "synthetic": true,
+  "not_a_real_capture": true,
+  "business_context": {
+    "device_role": "PE eBGP avec trois voisins, deux authentifiés et un non authentifié ; politiques de rejet de laboratoire, aucun trafic de production.",
+    "management_interface": "fxp0.0",
+    "management_subnet": "192.0.2.0/24",
+    "expected_ntp_and_syslog_hosts_external_to_device": true,
+    "boot_reachability_evidence": null
+  },
+  "note": "Métadonnées de test uniquement, adapter au vrai schéma de contexte; aucune observation opérationnelle authentique."
+}

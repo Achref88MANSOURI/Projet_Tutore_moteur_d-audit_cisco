@@ -1,0 +1,282 @@
+{
+  "method": "Observation-only wrappers, original functions called once with the same paths and return values unchanged",
+  "stage": "audit resolution; not counted as materialized normalization facts",
+  "oracle_supplied_to_engine": false,
+  "records": [
+    {
+      "group": "TRANSIT-A",
+      "address": "198.51.100.1",
+      "candidate_paths": [
+        [
+          "protocols",
+          "bgp",
+          "group",
+          "TRANSIT-A",
+          "neighbor",
+          "198.51.100.1",
+          "authentication-key"
+        ],
+        [
+          "protocols",
+          "bgp",
+          "group",
+          "TRANSIT-A",
+          "authentication-key"
+        ],
+        [
+          "protocols",
+          "bgp",
+          "authentication-key"
+        ]
+      ],
+      "actual_queries": [
+        {
+          "path": [
+            "protocols",
+            "bgp",
+            "group",
+            "TRANSIT-A",
+            "neighbor",
+            "198.51.100.1",
+            "authentication-key"
+          ],
+          "state": false
+        },
+        {
+          "path": [
+            "protocols",
+            "bgp",
+            "group",
+            "TRANSIT-A",
+            "authentication-key"
+          ],
+          "state": true
+        }
+      ],
+      "authentication_key_present": true,
+      "key_source": "group",
+      "type": "external"
+    },
+    {
+      "group": "TRANSIT-A",
+      "address": "198.51.100.5",
+      "candidate_paths": [
+        [
+          "protocols",
+          "bgp",
+          "group",
+          "TRANSIT-A",
+          "neighbor",
+          "198.51.100.5",
+          "authentication-key"
+        ],
+        [
+          "protocols",
+          "bgp",
+          "group",
+          "TRANSIT-A",
+          "authentication-key"
+        ],
+        [
+          "protocols",
+          "bgp",
+          "authentication-key"
+        ]
+      ],
+      "actual_queries": [
+        {
+          "path": [
+            "protocols",
+            "bgp",
+            "group",
+            "TRANSIT-A",
+            "neighbor",
+            "198.51.100.5",
+            "authentication-key"
+          ],
+          "state": true
+        }
+      ],
+      "authentication_key_present": true,
+      "key_source": "neighbor",
+      "type": "external"
+    },
+    {
+      "group": "TRANSIT-B",
+      "address": "198.51.100.9",
+      "candidate_paths": [
+        [
+          "protocols",
+          "bgp",
+          "group",
+          "TRANSIT-B",
+          "neighbor",
+          "198.51.100.9",
+          "authentication-key"
+        ],
+        [
+          "protocols",
+          "bgp",
+          "group",
+          "TRANSIT-B",
+          "authentication-key"
+        ],
+        [
+          "protocols",
+          "bgp",
+          "authentication-key"
+        ]
+      ],
+      "actual_queries": [
+        {
+          "path": [
+            "protocols",
+            "bgp",
+            "group",
+            "TRANSIT-B",
+            "neighbor",
+            "198.51.100.9",
+            "authentication-key"
+          ],
+          "state": false
+        },
+        {
+          "path": [
+            "protocols",
+            "bgp",
+            "group",
+            "TRANSIT-B",
+            "authentication-key"
+          ],
+          "state": false
+        },
+        {
+          "path": [
+            "protocols",
+            "bgp",
+            "authentication-key"
+          ],
+          "state": false
+        }
+      ],
+      "authentication_key_present": false,
+      "key_source": null,
+      "type": "external"
+    }
+  ],
+  "comparisons": [
+    {
+      "group": "TRANSIT-A",
+      "address": "198.51.100.1",
+      "field": "address",
+      "expected": "198.51.100.1",
+      "observed": "198.51.100.1",
+      "correct": true
+    },
+    {
+      "group": "TRANSIT-A",
+      "address": "198.51.100.1",
+      "field": "group",
+      "expected": "TRANSIT-A",
+      "observed": "TRANSIT-A",
+      "correct": true
+    },
+    {
+      "group": "TRANSIT-A",
+      "address": "198.51.100.1",
+      "field": "type",
+      "expected": "external",
+      "observed": "external",
+      "correct": true
+    },
+    {
+      "group": "TRANSIT-A",
+      "address": "198.51.100.1",
+      "field": "authentication_key_present",
+      "expected": true,
+      "observed": true,
+      "correct": true
+    },
+    {
+      "group": "TRANSIT-A",
+      "address": "198.51.100.1",
+      "field": "key_source",
+      "expected": "group",
+      "observed": "group",
+      "correct": true
+    },
+    {
+      "group": "TRANSIT-A",
+      "address": "198.51.100.5",
+      "field": "address",
+      "expected": "198.51.100.5",
+      "observed": "198.51.100.5",
+      "correct": true
+    },
+    {
+      "group": "TRANSIT-A",
+      "address": "198.51.100.5",
+      "field": "group",
+      "expected": "TRANSIT-A",
+      "observed": "TRANSIT-A",
+      "correct": true
+    },
+    {
+      "group": "TRANSIT-A",
+      "address": "198.51.100.5",
+      "field": "type",
+      "expected": "external",
+      "observed": "external",
+      "correct": true
+    },
+    {
+      "group": "TRANSIT-A",
+      "address": "198.51.100.5",
+      "field": "authentication_key_present",
+      "expected": true,
+      "observed": true,
+      "correct": true
+    },
+    {
+      "group": "TRANSIT-A",
+      "address": "198.51.100.5",
+      "field": "key_source",
+      "expected": "neighbor",
+      "observed": "neighbor",
+      "correct": true
+    },
+    {
+      "group": "TRANSIT-B",
+      "address": "198.51.100.9",
+      "field": "address",
+      "expected": "198.51.100.9",
+      "observed": "198.51.100.9",
+      "correct": true
+    },
+    {
+      "group": "TRANSIT-B",
+      "address": "198.51.100.9",
+      "field": "group",
+      "expected": "TRANSIT-B",
+      "observed": "TRANSIT-B",
+      "correct": true
+    },
+    {
+      "group": "TRANSIT-B",
+      "address": "198.51.100.9",
+      "field": "type",
+      "expected": "external",
+      "observed": "external",
+      "correct": true
+    },
+    {
+      "group": "TRANSIT-B",
+      "address": "198.51.100.9",
+      "field": "authentication_key_present",
+      "expected": false,
+      "observed": false,
+      "correct": true
+    }
+  ],
+  "aggregate_4_1_1": "FAIL"
+}

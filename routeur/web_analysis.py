@@ -25,10 +25,15 @@ from audit.resolvers.routing_common import RoutingResolution
 from audit.catalog.xe17_loader import (BENCHMARK_ID, LEGACY_ID, BenchmarkMismatch, CISIOSXE17Catalog,
                                       XE17_PROFILE_NAME, XE17_SCOPE_ID, XE17_ENRICHED_SCOPE_ID)
 from parser.run_all_source import SourceError, prepare
+from juniper import BENCHMARK_ID as JUNIPER_ID
+from juniper.operation import JunosRequest, JunosProvenance
+from juniper.operational import JunosOperationalEvidenceV1
+from juniper.parser import JunosParseError
 
 OUTPUT_LIMIT_EXIT = 3
 BENCHMARK_MISMATCH_EXIT = 4
 SOURCE_INPUT_EXIT = 5
+JUNIPER_INPUT_EXIT = 6
 
 
 class AnalysisInputError(ValueError):
@@ -67,10 +72,10 @@ class AnalysisResponse(BaseModel):
     model_config = ConfigDict(extra='forbid')
     normalized: dict
     audit: AuditReport
-    provenance: PublicProvenance
+    provenance: PublicProvenance | JunosProvenance
     diagnostics: tuple[ConfigurationDiagnostic, ...] = ()
     routing_resolution: RoutingResolution | None = None
-    operational_evidence: OperationalEvidenceV1 | None = Field(default=None, exclude_if=lambda v: v is None)
+    operational_evidence: OperationalEvidenceV1 | JunosOperationalEvidenceV1 | None = Field(default=None, exclude_if=lambda v: v is None)
     configured_audit: AuditReport | None = Field(default=None, exclude_if=lambda v: v is None)
     evidence_needs: tuple[EvidenceNeed, ...] | None = Field(default=None, max_length=128, exclude_if=lambda v: v is None)
     operation_id: StrictStr | None = Field(default=None, pattern=r'^[0-9a-f]{32}$', exclude_if=lambda v: v is None)
@@ -94,6 +99,12 @@ def decode_request(data):
 
 
 def validate_request(payload):
+    if isinstance(payload,dict) and (payload.get('os_family')=='junos' or payload.get('benchmark')==JUNIPER_ID):
+        try:
+            request=JunosRequest.model_validate(payload);request.check_size()
+            return request
+        except Exception:
+            raise AnalysisInputError('Invalid Junos analysis request') from None
     try:
         request_type = XE17AnalysisRequest if isinstance(payload, dict) and payload.get('benchmark') == BENCHMARK_ID else AnalysisRequest
         request = request_type.model_validate(payload)
@@ -112,6 +123,9 @@ def validate_request(payload):
         raise AnalysisInputTooLarge('Analysis input limit exceeded')
     from cis_operation import (CUMULATIVE_INCLUDE_LOWER, CUMULATIVE_PROFILE_LEVEL, check_benchmark_request,
                                resolve_configuration_source)
+    from platforms import identify
+    if identify(request.configuration)=='junos':
+        raise AnalysisInputError('Junos configuration requires the Juniper platform and benchmark')
     check_benchmark_request(request.benchmark, request.os_family, request.audit_mode)
     try:
         source = resolve_configuration_source(request.benchmark, request.configuration_source)
@@ -229,6 +243,9 @@ def _validate_xe17_response(response):
 
 def validate_public_response(response, *, audit_mode=None, benchmark=None):
     """Structural checks on the authorized child's DTO, not MAC rehydration."""
+    if response.audit.profile.get('benchmark_id')==JUNIPER_ID:
+        from juniper.operation import validate_response
+        return validate_response(response,audit_mode=audit_mode,benchmark=benchmark)
     from schemas.router_contract_v1 import RouterContractV1
     from normalizer.common.contexts import at
     from normalizer.provenance import Quality
@@ -341,6 +358,10 @@ def validate_public_response(response, *, audit_mode=None, benchmark=None):
 
 def analyze_request(payload, *, official=True, provenance_limits=None, provenance_max_bytes=None):
     """Internal worker function; test quota overrides are never HTTP options."""
+    if isinstance(payload,dict) and (payload.get('os_family')=='junos' or payload.get('benchmark')==JUNIPER_ID):
+        validate_request(payload)
+        from juniper.operation import analyze_request as analyze_junos
+        return analyze_junos(payload)
     from cli import normalize_with_provenance
     from cis_operation import analyze_transaction
     from audit.resolvers.routing import resolve_routing
@@ -398,6 +419,8 @@ def main():
         return BENCHMARK_MISMATCH_EXIT
     except SourceError:
         return SOURCE_INPUT_EXIT
+    except JunosParseError:
+        return JUNIPER_INPUT_EXIT
     except Exception:
         return 1
 

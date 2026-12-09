@@ -91,6 +91,8 @@ def test_projection_does_not_mutate_dashboard_details_or_existing_exports(detail
 def test_dashboard_payload_keeps_details_and_adds_compatible_export(detailed_report):
     class Response:
         audit = detailed_report
+        coverage_diagnostics = None
+        configured_audit = None
 
         @staticmethod
         def model_dump(*, mode):
@@ -112,13 +114,10 @@ def test_dashboard_payload_keeps_details_and_adds_compatible_export(detailed_rep
     assert list(payload['audit_export']['findings'][0]) == list(AUDIT_EXPORT_FINDING_FIELDS)
 
 
-def test_dashboard_consumes_detailed_report_and_json_button_consumes_projection():
+def test_dashboard_uses_detailed_report_for_json_download():
     index = (Path(__file__).parents[1] / 'web' / 'index.html').read_text(encoding='utf-8')
     assert 'report = payload.audit' in index
-    assert 'auditExport = acceptAuditExport(payload.audit_export, report)' in index
-    assert "downloadJSON(auditExport, artifactName('json'))" in index
-    assert "downloadJSON(report, 'audit-cis-level1-level2.json')" not in index
-    assert "downloadJSON(normalized, normalizedArtifactName())" in index
-    assert "link.download = normalizedArtifactName()" in index
-    assert "function normalizedArtifactName() { return `${artifactBaseName()}-norm.json`; }" in index
+    assert 'acceptAuditExport(payload.audit_export, payload.audit)' in index
+    assert "'export-report': ['audit.json', 'application/json;charset=utf-8', () => auditJson(report)]" in index
+    assert "'export-normalized': ['normalized.json', 'application/json;charset=utf-8', () => auditJson(normalized)]" in index
     assert 'f.reason' in index and 'f.evidence' in index and 'f.execution_status' in index

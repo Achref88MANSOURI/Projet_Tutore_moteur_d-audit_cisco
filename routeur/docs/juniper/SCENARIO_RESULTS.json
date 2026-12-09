@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0.0",
+  "benchmark": "CIS_JUNIPER_OS_V2_1_0",
+  "source": "CIS Juniper OS Benchmark v2.1.0; control pages below are PDF page numbers from CIS_CONTROL_MATRIX.json",
+  "scope_note": "All inputs are synthetic fixtures. Aggregate verdict counts are recorded observations only, not a full normative oracle. The normative checks are limited to the explicitly listed samples.",
+  "scenarios": {
+    "provider_edge": {
+      "fixture": "routeur/tests/juniper_fixtures/scenarios/provider_edge.conf",
+      "configuration_source": "committed",
+      "input_completeness": "complete",
+      "source_format": "hierarchical",
+      "business_context": null,
+      "expected_samples": [
+        {"check_id": "CIS-4.1.1", "status": "PASS", "pdf_pages": [103, 104], "basis": "The synthetic eBGP peer has an explicit authentication key; this sample exercises the benchmark's per-peer MD5 requirement."},
+        {"check_id": "CIS-6.10.6", "status": "PASS", "pdf_pages": [428, 429], "basis": "The fixture explicitly configures the Telnet service as disabled."}
+      ],
+      "observed": {
+        "finding_count": 178,
+        "status_counts": {"PASS": 26, "FAIL": 39, "NEEDS_REVIEW": 51, "NOT_APPLICABLE": 62},
+        "samples": {"CIS-4.1.1": "PASS", "CIS-6.10.6": "PASS"}
+      }
+    },
+    "core": {
+      "fixture": "routeur/tests/juniper_fixtures/scenarios/core.conf",
+      "configuration_source": "committed",
+      "input_completeness": "complete",
+      "source_format": "hierarchical",
+      "business_context": null,
+      "expected_samples": [
+        {"check_id": "CIS-6.10.1.2", "status": "FAIL", "pdf_pages": [335, 336], "basis": "SSH is explicitly configured for protocol version v1, while the recommendation requires v2 exclusively."},
+        {"check_id": "CIS-6.10.1.5", "status": "FAIL", "pdf_pages": [341, 342], "basis": "SSH root-login is explicitly allowed, contrary to the deny requirement."}
+      ],
+      "observed": {
+        "finding_count": 178,
+        "status_counts": {"PASS": 22, "FAIL": 45, "NEEDS_REVIEW": 52, "NOT_APPLICABLE": 59},
+        "samples": {"CIS-6.10.1.2": "FAIL", "CIS-6.10.1.5": "FAIL"}
+      }
+    },
+    "oob": {
+      "fixture": "routeur/tests/juniper_fixtures/scenarios/oob.conf",
+      "configuration_source": "committed",
+      "input_completeness": "complete",
+      "source_format": "hierarchical",
+      "business_context": {"oob_management_interfaces": ["fxp0.0"]},
+      "expected_samples": [
+        {"check_id": "CIS-5.1", "status": "FAIL", "pdf_pages": [186, 187], "basis": "The configured SNMP community is the prohibited common string public; an OOB interface/context declaration does not change that criterion."}
+      ],
+      "observed": {
+        "finding_count": 178,
+        "status_counts": {"PASS": 18, "FAIL": 50, "NEEDS_REVIEW": 47, "NOT_APPLICABLE": 63},
+        "samples": {"CIS-5.1": "FAIL"}
+      }
+    },
+    "partial": {
+      "fixture": "routeur/tests/juniper_fixtures/scenarios/partial.set",
+      "configuration_source": "committed",
+      "input_completeness": "partial",
+      "source_format": "set",
+      "business_context": null,
+      "expected_samples": [
+        {"check_id": "CIS-6.10.6", "status": "NEEDS_REVIEW", "pdf_pages": [428, 429], "basis": "The excerpt does not establish whether Telnet is enabled or disabled; omitted configuration in a partial source cannot prove absence."}
+      ],
+      "observed": {
+        "finding_count": 178,
+        "status_counts": {"PASS": 1, "FAIL": 0, "NEEDS_REVIEW": 177, "NOT_APPLICABLE": 0},
+        "samples": {"CIS-6.10.6": "NEEDS_REVIEW"}
+      }
+    },
+    "enriched": {
+      "fixture": "routeur/tests/juniper_fixtures/scenarios/enriched.conf",
+      "capture_fixture": "routeur/tests/juniper_fixtures/scenarios/enriched_version.json",
+      "configuration_source": "committed",
+      "input_completeness": "complete",
+      "source_format": "hierarchical",
+      "business_context": null,
+      "expected_samples": [
+        {"check_id": "CIS-6.6.1.2", "before": "NEEDS_REVIEW", "after": "PASS", "pdf_pages": [248, 249], "basis": "Without platform/release evidence the historical backoff default is unqualified; the matching show version capture identifies OBS-LAB as Junos vMX 18.3R1.9 and qualifies the documented value for this scenario."}
+      ],
+      "observed": {
+        "finding_count": 178,
+        "before_counts": {"PASS": 15, "FAIL": 34, "NEEDS_REVIEW": 62, "NOT_APPLICABLE": 67},
+        "after_counts": {"PASS": 22, "FAIL": 34, "NEEDS_REVIEW": 52, "NOT_APPLICABLE": 70},
+        "samples": {"CIS-6.6.1.2": {"before": "NEEDS_REVIEW", "after": "PASS"}},
+        "capture": {"status": "SUCCESS", "identity": "MATCHED"}
+      }
+    },
+    "groups_instances": {
+      "fixture": "routeur/tests/juniper_fixtures/scenarios/groups_instances.conf",
+      "configuration_source": "committed",
+      "input_completeness": "complete",
+      "source_format": "hierarchical",
+      "business_context": null,
+      "expected_samples": [
+        {"check_id": "CIS-6.10.1.2", "status": "PASS", "pdf_pages": [335, 336], "basis": "The applicable SSH protocol-version v2 setting is inherited through the applied BASE group."},
+        {"check_id": "CIS-4.1.1", "status": "FAIL", "pdf_pages": [103, 104], "basis": "The EDGE peers are in separate routing instances; RED has a key but BLUE does not, so not every configured BGP peer meets the per-peer requirement."}
+      ],
+      "observed": {
+        "finding_count": 178,
+        "status_counts": {"PASS": 17, "FAIL": 42, "NEEDS_REVIEW": 54, "NOT_APPLICABLE": 65},
+        "samples": {"CIS-6.10.1.2": "PASS", "CIS-4.1.1": "FAIL"}
+      }
+    }
+  }
+}

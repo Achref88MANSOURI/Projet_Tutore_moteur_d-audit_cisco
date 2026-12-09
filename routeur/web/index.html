@@ -76,6 +76,11 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 .evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:10px;margin-top:14px}
 .evidence-card{background:#fff;border:1px solid #d9e5df;border-radius:9px;padding:12px;min-width:0}
 .evidence-card h4{margin:0 0 8px;color:#224e40;font-size:12px}
+.capture-picker{margin-top:14px}
+.capture-picker summary{cursor:pointer;font-weight:600}
+.capture-picker form{margin-top:10px}
+.capture-picker label{display:grid;gap:4px;min-width:0}
+.capture-picker input,.capture-picker select{max-width:100%}
 .evidence-value{padding:7px 0;border-top:1px solid #edf2ef}
 .evidence-value strong{font-size:11px;color:#48645a}
 .evidence-value pre{padding:3px 0;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;color:#172f28}
@@ -99,9 +104,17 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 <div class="panel-head"><h2 id="upload-title">Configuration source</h2></div>
 <div style="padding:18px;display:flex;flex-direction:column;gap:14px">
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-<label for="family" style="font-size:11px;font-weight:600">Système Cisco</label>
-<select id="family"><option value="ios">Cisco IOS 15.x — CIS v4.1.1</option><option value="iosxe">Cisco IOS XE 17.x — CIS v2.2.2</option></select>
+<label for="family" style="font-size:11px;font-weight:600">Système réseau</label>
+<select id="family"><option value="ios">Cisco IOS 15.x — CIS v4.1.1</option><option value="iosxe">Cisco IOS XE 17.x — CIS v2.2.2</option><option value="junos">Juniper MX / vMX — CIS Juniper OS v2.1.0</option></select>
 </div>
+<details id="junos-options" hidden><summary>Options Juniper : source, profil et contexte</summary>
+<p class="proof-note">Pour Junos classique : export hiérarchique, set ou XML. Déclarez la source et la portée ; une capture manuelle ne prouve pas l'origine ni la fraîcheur.</p>
+<label>Source <select id="junos-source"><option value="unknown">Origine inconnue</option><option value="committed">Configuration committed déclarée</option><option value="candidate">Configuration candidate</option></select></label>
+<label>Portée <select id="junos-completeness"><option value="unknown">Inconnue</option><option value="complete">Complète déclarée</option><option value="partial">Extrait</option></select></label>
+<label>Profil <select id="junos-profile"><option value="2">Level 1 + Level 2</option><option value="1">Level 1</option></select></label>
+<label>Hôte déclaré des captures <input id="junos-capture-host" maxlength="120"></label>
+<label style="display:block">Contexte métier et réseau JSON (optionnel)<textarea id="junos-context" rows="4" style="width:100%" placeholder='{"required_management_services":["ssh"],"oob_management_interfaces":["fxp0.0"]}'></textarea></label>
+</details>
 <input type="file" id="file" accept=".cfg,.conf,.config,.txt,text/plain" hidden>
 <div class="drop" id="drop" role="button" tabindex="0" aria-label="Importer une configuration"><span style="font-size:22px;line-height:1;display:block;color:var(--green);margin-bottom:8px">↥</span><strong id="filename">Glissez votre fichier ici ou parcourez les fichiers</strong><small>.cfg, .conf, .config, .txt · UTF-8 · 2 Mio maximum</small></div>
 <div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;flex:1;display:flex;flex-direction:column;min-height:180px">
@@ -197,6 +210,16 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 <label class="proof-note">Notifications SNMP requises
 <select id="snmp-notifications-required"><option value="">Inconnu</option><option value="true">Oui</option><option value="false">Non</option></select></label>
 </div>
+<details class="evidence-card capture-picker">
+<summary>Ajouter une capture parmi les commandes disponibles</summary>
+<form id="show-picker" class="evidence-grid">
+<label>Commande show <select id="show-picker-command" required></select></label>
+<label id="show-picker-argument-label" hidden><span id="show-picker-argument-title">Argument</span><input id="show-picker-argument" type="text" maxlength="80"></label>
+<label>Complétude déclarée <select id="show-picker-completeness"><option value="unknown">Inconnue</option><option value="partial">Partielle</option><option value="complete">Complète</option></select></label>
+<label>Fichier TXT de la capture <input id="show-picker-file" type="file" accept=".txt,text/plain" required></label>
+<button class="secondary" type="submit" id="show-picker-add">Importer la capture</button>
+</form>
+</details>
 <div id="supplement-list" class="evidence-grid"></div>
 </div></section>
 
@@ -224,12 +247,18 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 'use strict';
 const $ = id => document.getElementById(id);
 const source = $('source');
-const benchmarks = Object.freeze({ios:'CIS_IOS15_V4_1_1', iosxe:'CIS_IOS_XE_17_V2_2_2'});
+const benchmarks = Object.freeze({ios:'CIS_IOS15_V4_1_1', iosxe:'CIS_IOS_XE_17_V2_2_2', junos:'CIS_JUNIPER_OS_V2_1_0'});
 const benchmarkLabels = Object.freeze({
   [benchmarks.ios]:'Cisco IOS 15.x — CIS v4.1.1',
-  [benchmarks.iosxe]:'Cisco IOS XE 17.x — CIS v2.2.2'
+  [benchmarks.iosxe]:'Cisco IOS XE 17.x — CIS v2.2.2',
+  [benchmarks.junos]:'Juniper MX / vMX — CIS Juniper OS v2.1.0'
 });
 function configurationSourceNote(profile) {
+  if (profile.os_family === 'junos') {
+    const source = {committed:'Configuration committed déclarée',candidate:'Configuration candidate',unknown:'Origine inconnue'}[profile.configuration_source] || 'Origine inconnue';
+    const completeness = {complete:'portée complète déclarée',partial:'extrait partiel',unknown:'complétude inconnue'}[profile.source_completeness] || 'complétude inconnue';
+    return `${source} · ${completeness}. L’origine des fichiers et captures manuels n’est pas authentifiée. Référentiel de 2020 : les exigences CIS et les recommandations cryptographiques actuelles sont examinées séparément.`;
+  }
   if (profile.configuration_source !== 'running_config_all') {
     return 'L’analyse suppose que la configuration fournie est complète. Une preuve d’absence exige aussi une couverture suffisante.';
   }
@@ -281,6 +310,9 @@ function changed() {
   showCaptures.clear(); pendingShowReads.clear(); operationalEvidence = null;
   evidenceNeeds = []; configuredAudit = null; capturesDirty = false;
   $('snmp-required').value = $('snmp-notifications-required').value = '';
+  $('show-picker-command').value = $('show-picker-file').value = '';
+  $('show-picker-completeness').value = 'unknown';
+  updateShowArgument();
   $('supplement-list').replaceChildren(); $('supplement-panel').hidden = true;
   $('review-list').replaceChildren(); $('review-panel').hidden = true;
   $('supplement-status').textContent = '';
@@ -295,6 +327,7 @@ $('family').addEventListener('change', () => {
   metadataRequest = manifest = catalogMeta = null;
   $('filter-family').replaceChildren(new Option('Toutes les familles', ''));
   resetFindingFilters();
+  $('junos-options').hidden = $('family').value !== 'junos';
   changed();
   loadManifestAndCatalog(benchmarks[$('family').value]);
 });
@@ -400,7 +433,48 @@ for (const name of ['code','tree']) $(name + '-tab').addEventListener('keydown',
 function updateSupplementButtons() {
   $('reaudit').disabled = busy || reading || pendingShowReads.size > 0 || !report;
   $('supplement-list').querySelectorAll('input, select, button').forEach(el => { el.disabled = busy; });
+  const unavailable = $('reaudit').disabled || !catalogMeta?.operational_input?.supported_commands?.length;
+  for (const id of ['show-picker-command','show-picker-argument','show-picker-completeness','show-picker-file','show-picker-add']) {
+    $(id).disabled = unavailable || (id === 'show-picker-add' && !$('show-picker-command').value);
+  }
 }
+
+const showArgumentLabels = {
+  'show line':['Numéro de ligne (facultatif)', '0'],
+  'show ip interface':['Nom complet de l’interface', 'Tunnel41'],
+  'show ip access-lists':['Nom ou numéro d’ACL (facultatif)', 'WAN-IN']
+};
+function updateShowArgument() {
+  const command = $('show-picker-command').value;
+  const rule = catalogMeta?.operational_input?.command_arguments?.[command];
+  const input = $('show-picker-argument');
+  const [label, example] = showArgumentLabels[command] || ['Argument', ''];
+  $('show-picker-argument-label').hidden = !rule;
+  $('show-picker-argument-title').textContent = label;
+  input.value = '';
+  input.placeholder = example;
+  input.required = rule?.required === true;
+  updateSupplementButtons();
+}
+$('show-picker-command').addEventListener('change', updateShowArgument);
+$('show-picker').addEventListener('submit', async event => {
+  event.preventDefault();
+  if ($('show-picker-add').disabled) return;
+  const command = $('show-picker-command').value;
+  const input = $('show-picker-argument');
+  const rule = catalogMeta?.operational_input?.command_arguments?.[command];
+  const argument = rule ? input.value.trim() : '';
+  if (rule && ((rule.required && !argument) ||
+      (argument && !new RegExp('^(?:' + rule.pattern + ')$').test(argument)))) {
+    message('Argument invalide pour cette commande. Exemple · ' + input.placeholder, 'error');
+    input.focus();
+    return;
+  }
+  const target = {command, arguments: argument ? [command === 'show ip interface' ? argument.toLowerCase() : argument] : []};
+  const file = $('show-picker-file');
+  await importShowFile([command, ...target.arguments].join(' '), target, file.files[0], $('show-picker-completeness').value);
+  file.value = '';
+});
 
 const needLabels = {
   CONTEXT_REQUIRED:'Contexte métier ou topologique', MANUAL_CONTROL:'Contrôle manuel',
@@ -439,13 +513,32 @@ function markCapturesDirty() {
 
 function renderSupplement() {
   updateExportButtons();
+  if (report?.profile.benchmark_id === benchmarks.junos) {
+    $('legacy-supplement-context').hidden = true;
+    $('supplement-panel').hidden = false;
+    const list = $('supplement-list'); list.replaceChildren();
+    $('supplement-status').textContent = `${showCaptures.size} capture(s). Importez les sorties XML documentées ; les observations restent distinctes de la configuration.`;
+    for (const [command] of showCaptures) {
+      const card = document.createElement('div'); card.className = 'evidence-card';
+      card.append(span(command, 'proof-note'));
+      const observation = operationalEvidence?.captures.find(c => c.command === command.replace(/ \| display xml$/, ''));
+      if (observation) card.append(span(`${observation.status} · identité ${observation.identity} · ${JSON.stringify(observation.fields)}`, 'proof-note'));
+      const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = 'Retirer'; remove.className = 'secondary';
+      remove.addEventListener('click', () => {showCaptures.delete(command); markCapturesDirty(); renderSupplement();});
+      card.append(remove); list.append(card);
+    }
+    for (const need of operationalEvidence?.needs || []) {
+      const note = document.createElement('p'); note.className = 'proof-note';
+      note.textContent = `${need.control_id} · Données manquantes : ${need.required_fields.join(', ')}${need.suggested_command ? ' · Source suggérée : ' + need.suggested_command : ''}. La collecte peut ne pas suffire à conclure.`;
+      list.append(note);
+    }
+    return;
+  }
   const xe = report?.profile.benchmark_id === benchmarks.iosxe;
   renderDeferredReviews(xe);
   const needs = xe ? evidenceNeeds.filter(need => need.target) : evidenceNeeds;
   $('legacy-supplement-context').hidden = xe;
-  $('supplement-panel').hidden = !report || (xe
-    ? !needs.length && !showCaptures.size && !(capturesDirty && operationalEvidence?.captures.length)
-    : !operationalEvidence);
+  $('supplement-panel').hidden = !report;
   const list = $('supplement-list'); list.replaceChildren();
   if ($('supplement-panel').hidden) return;
   const capabilities = catalogMeta?.operational_input;
@@ -475,7 +568,11 @@ function renderSupplement() {
     groups:'Groupes SNMP', users:'Utilisateurs SNMPv3', http_enabled:'Activation HTTP', https_enabled:'Activation HTTPS',
     http_auth_method:'Méthode d’authentification', http_max_connections:'Connexions maximales',
     http_idle_seconds:'Délai d’inactivité HTTP', ntp_associations:'Associations NTP',
-    hosts:'Destinations SNMP', webauth_maps:'Aperçu des bannières WebAuth'};
+    hosts:'Destinations SNMP', webauth_maps:'Aperçu des bannières WebAuth',
+    https_enabled:'Activation HTTPS', interface_identity:'Interface observée', proxy_arp:'Proxy ARP',
+    local_proxy_arp:'Proxy ARP local', urpf:'Mode uRPF', interface_brief:'Inventaire des interfaces',
+    acl_identity:'ACL observée', ordered_entries:'Entrées ACL', local_engine:'Moteur SNMP local',
+    remote_engines:'Moteurs SNMP distants', snmp_agent_enabled:'État de l’agent SNMP'};
   for (const item of requests.values()) {
     const card = document.createElement('div'); card.className = 'evidence-card';
     const title = document.createElement('h4'); title.textContent = item.command || needLabels[item.reason] || item.reason; card.append(title);
@@ -576,6 +673,8 @@ async function importShowFile(command, target, file, completeness) {
 }
 $('reaudit').addEventListener('click', () => runNormalize(true));
 for (const id of ['snmp-required','snmp-notifications-required']) $(id).addEventListener('change', markCapturesDirty);
+for (const id of ['junos-source','junos-completeness','junos-profile','junos-context','junos-capture-host']) $(id).addEventListener('change', () => {if ($('family').value === 'junos') markCapturesDirty();});
+$('junos-options').hidden = $('family').value !== 'junos';
 
 async function runNormalize(refresh = false) {
   if (busy || reading || pendingShowReads.size || !source.value.trim()) return;
@@ -594,11 +693,18 @@ async function runNormalize(refresh = false) {
   $('norm-empty-desc').textContent = 'Lecture des commandes et construction du modèle JSON.';
   $('norm-status').textContent = 'Traitement en cours…';
   try {
-    const show_outputs = enriched ? [...showCaptures.values()].map(({command, output, declared_completeness}) => ({command, output, declared_completeness})) : [];
+    const show_outputs = enriched ? [...showCaptures.values()].map(({command, output, declared_completeness}) => family === 'junos' ? {command, output, device_hostname:$('junos-capture-host').value || null} : {command, output, declared_completeness}) : [];
     const contextValue = id => $(id).value === '' ? null : $(id).value === 'true';
     const security_context = family === 'ios' ? {snmp_required:contextValue('snmp-required'), snmp_notifications_required:contextValue('snmp-notifications-required')} : null;
     const request = {configuration, os_family:family, benchmark, profile_level:2, include_lower:true, input_completeness:inputCompleteness,
       audit_mode:enriched ? 'enriched' : 'configuration_only', show_outputs, security_context, configuration_source:family === 'iosxe' ? 'running_config_all' : 'unknown'};
+    if (family === 'junos') {
+      request.configuration_source = $('junos-source').value;
+      request.input_completeness = $('junos-completeness').value;
+      request.profile_level = Number($('junos-profile').value);
+      try { request.business_context = $('junos-context').value.trim() ? JSON.parse($('junos-context').value) : null; }
+      catch { throw new UserMessage('Le contexte Juniper doit être un objet JSON valide.'); }
+    }
     const [payload, metadataReady] = await Promise.all([fetchJson('/api/analyze', {method:'POST', signal:controller.signal, headers:{'Content-Type':'application/json'}, body:JSON.stringify(request)}), loadManifestAndCatalog(benchmark)]);
     if (currentVersion !== version || run !== auditRun) return;
     if (!metadataReady) throw new UserMessage('Le catalogue CIS du système sélectionné est indisponible. Relancez l’analyse.');
@@ -623,9 +729,9 @@ async function runNormalize(refresh = false) {
     $('norm-empty').hidden = true; switchView(view);
     $('norm-status').textContent = 'V1 · Terminé · ' + (payload.duration_ms / 1000).toLocaleString('fr-FR', {maximumFractionDigits:2}) + ' s';
     $('norm-size').textContent = new TextEncoder().encode(JSON.stringify(normalized, null, 2)).length.toLocaleString('fr-FR') + ' octets';
-    const softwareVersion = normalized.device?.software_version;
-    $('analysis-family').textContent = benchmarkLabels[benchmark] + (softwareVersion ? ` · IOS ${softwareVersion}` : '');
-    $('analysis-profile').textContent = 'CIS Level 1 + Level 2 · ' + (enriched ? 'Audit enrichi' : 'Configuration seule');
+    const softwareVersion = normalized.device?.software_version || normalized.software_version;
+    $('analysis-family').textContent = benchmarkLabels[benchmark] + (softwareVersion ? ` · ${family === 'junos' ? 'Junos' : 'IOS'} ${softwareVersion}` : '');
+    $('analysis-profile').textContent = (family === 'junos' && request.profile_level === 1 ? 'CIS Level 1 · ' : 'CIS Level 1 + Level 2 · ') + (enriched ? 'Audit enrichi' : 'Configuration seule');
     $('analysis-source-note').textContent = configurationSourceNote(report.profile);
     $('analysis-controls').textContent = report.scope ? `${report.findings.length} contrôles du périmètre / ${report.scope.catalog_controls} au catalogue · ${report.scope.excluded_controls.length} exclus` : report.findings.length + ' contrôles du profil';
     $('analysis-duration').textContent = (payload.duration_ms / 1000).toLocaleString('fr-FR', {maximumFractionDigits:2}) + ' s';
@@ -661,6 +767,11 @@ function loadManifestAndCatalog(benchmark) {
       throw new Error('Inconsistent CIS metadata');
     }
     manifest = m; catalogMeta = c;
+    const commands = c.operational_input?.supported_commands || [];
+    const picker = $('show-picker-command');
+    picker.replaceChildren(new Option('Sélectionner une commande', ''), ...commands.map(command => new Option(command, command)));
+    picker.value = '';
+    updateShowArgument();
     const famSel = $('filter-family');
     const families = Object.keys(c.families || {}).sort();
     famSel.replaceChildren(new Option('Toutes les familles', ''), ...families.map(family => new Option(family, family)));
@@ -721,6 +832,18 @@ function renderDiagnostics() {
 }
 
 function acceptProvenance(p) {
+  if (p?.version === 'junos-1.0.0' && Array.isArray(p.findings) && normalized?.os_family === 'junos') {
+    // Display reconstructed normalized paths as PARTIAL provenance, never as raw CLI.
+    const declarations = normalized.declarations || [], facts = normalized.facts || [];
+    const maxLine = Math.min(20000, declarations.reduce((highest, f) => (f.source?.source_lines || []).reduce((n, line) => Math.max(n,line), highest), 0));
+    const lines = Array.from({length:maxLine}, (_, i) => ({number:i+1,text:'',masked:false,ending:'\n'}));
+    for (const fact of declarations) for (const n of fact.source?.source_lines || []) if (lines[n-1]) {
+      lines[n-1].text = ('Chemin normalisé : ' + fact.path.join(' ')).slice(0,512);
+    }
+    const traces = p.findings.map((trace, n) => ({check_id:trace.check_id,quality:trace.sources.length ? 'PARTIAL' : 'UNAVAILABLE',limitations:['REDACTED_OR_INCOMPLETE_SOURCE'],
+      evidence:(report.findings[n]?.evidence || []).map((item, i) => ({evidence_index:i,json_pointer:item.json_pointer,quality:'PARTIAL',claim:'INCOMPLETE_ORIGIN',failure_responsibility:'NOT_INFERRED',limitations:['REDACTED_OR_INCOMPLETE_SOURCE'],related:[],commands:(trace.sources[i]?.source?.source_lines || []).filter(n => lines[n-1]).map(n => ({source_line:n,context_lines:[],redacted:false}))}))}));
+    return acceptProvenance({version:'0.1.0',state:'AVAILABLE',document_id:p.operation_id,source_lines:lines,findings:traces});
+  }
   // The worker authenticates the association. The browser only checks the DTO
   // received from this operation and never imports or reconstructs a sidecar.
   if (p?.version !== '0.1.0' || p.state !== 'AVAILABLE' || !/^[a-f0-9]{32}$/.test(p.document_id || '') || !Array.isArray(p.source_lines) || p.source_lines.length > 20000 || !Array.isArray(p.findings) || p.findings.length !== report.findings.length) return null;
@@ -864,7 +987,7 @@ function operationalDetails(finding) {
   if (configuredAudit && finding.operational_sources?.length) {
     const sources = operationalEvidence.captures
       .filter(c => finding.operational_sources.includes(c.capture_id))
-      .map(c => [c.target.command, ...c.target.arguments].join(' '));
+      .map(c => c.target ? [c.target.command, ...c.target.arguments].join(' ') : c.command);
     details.push('Captures utilisées : ' + sources.join(', '));
   }
   return details;
@@ -1015,7 +1138,7 @@ function escapeHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&l
 
 // This boundary also lets the publication renderer extract escapeHtml alone.
 function artifactBaseName() {
-  const host = (normalized.system?.identity?.hostname || '').trim()
+  const host = (normalized.system?.identity?.hostname || normalized.common?.system?.identity?.hostname || '').trim()
     .replace(/[^A-Za-z0-9_.-]/g, '_').slice(0, 120).replace(/\.+$/g, '');
   return `Audit_${host || 'equipement'}`;
 }
@@ -1239,8 +1362,15 @@ function reportModel() {
   const profile = report.profile;
   const catalogue = new Map((catalogMeta?.controls || []).map(control => [control.id, control]));
   const rules = new Map((manifest?.rules || []).map(rule => [rule.control_id, rule]));
-  const captures = new Map((operationalEvidence?.captures || []).map((capture, index) =>
-    [capture.capture_id, {capture, anchor:'capture-' + (index + 1)}]));
+  const captures = new Map((operationalEvidence?.captures || []).map((capture, index) => {
+    if (!capture.target && capture.command) capture = {...capture,
+      target:{command:capture.command,arguments:[]},
+      result:{status:capture.status,diagnostics:[],fields:Object.entries(capture.fields || {}).map(([name,value]) => ({name,value,coverage:'OBSERVED'}))},
+      qualified_completeness:capture.exhaustive ? 'complete' : 'partial',collected_at:capture.captured_at,
+      identity:({MATCHED:'hostname_matches',CONFLICT:'mismatch',UNVERIFIED:'unverified'})[capture.identity] || 'unverified',
+      diagnostics:[...(capture.diagnostics || []),'Capture manuelle : origine et fraîcheur non authentifiées.']};
+    return [capture.capture_id, {capture, anchor:'capture-' + (index + 1)}];
+  }));
   const usedCaptures = new Set();
   const families = new Map();
   const followups = new Set((evidenceNeeds || [])
@@ -1283,19 +1413,19 @@ function reportCommand(target) {
 function reportMetadata(model, hostname) {
   const {scope, profile} = model;
   const xe17 = profile.benchmark_id === benchmarks.iosxe;
-  const family = reportLabel({ios:'Cisco IOS 15', iosxe:'Cisco IOS XE 17', unknown:'Inconnue'}, scope.platform_family);
+  const family = reportLabel({ios:'Cisco IOS 15', iosxe:'Cisco IOS XE 17', junos:'Juniper Junos OS', unknown:'Inconnue'}, scope.platform_family);
   const benchmark = catalogMeta?.catalog_metadata?.title || (xe17 ? 'CIS Cisco IOS XE 17 Benchmark' : 'CIS Cisco IOS 15 Benchmark');
   const date = new Date();
   return `<header class="masthead"><div class="eyebrow">CONFIG STUDIO · AUDIT CIS</div>
     <h1>Rapport d’audit CIS</h1><p class="device">${escapeHtml(hostname)}</p>
     ${reportProperties([
-      ['Plateforme', escapeHtml([family, normalized?.device?.software_version].filter(Boolean).join(' · '))],
+      ['Plateforme', escapeHtml([family, normalized?.device?.software_version || normalized?.software_version].filter(Boolean).join(' · '))],
       ['Référentiel', escapeHtml([benchmark, profile.benchmark_version ?? catalogMeta?.audit_profile?.benchmark_version].filter(Boolean).join(' · '))],
-      ['Profil', escapeHtml(profile.cumulative ? 'Level 1 + Level 2' : profile.name ?? 'Non renseigné')],
+      ['Profil', escapeHtml(profile.benchmark_id === benchmarks.junos ? (profile.profile_level === 2 && profile.include_lower ? 'Level 1 + Level 2' : 'Level ' + profile.profile_level) : profile.cumulative ? 'Level 1 + Level 2' : profile.name ?? 'Non renseigné')],
       ['Mode', hasExportableEvidence() ? 'Audit enrichi' : 'Configuration seule'],
       ['Source de configuration', profile.configuration_source === 'running_config_all'
         ? (profile.source_origin === 'command_echo' ? 'Running-config all · commande visible dans la capture' : 'Running-config all · origine déclarée')
-        : null],
+        : profile.os_family === 'junos' ? escapeHtml(configurationSourceNote(profile)) : null],
       ['Complétude de la configuration', escapeHtml(profile.source_completeness
         ? reportLabel(reportCompleteness, profile.source_completeness)
         : scope.input_completeness === 'complete' ? 'Complète par hypothèse' :
@@ -1321,9 +1451,14 @@ function reportExecutive(model) {
     ${total ? `<div class="distribution" role="img" aria-label="${counts.map(([status, count]) => `${status} ${count}/${total}`).join(', ')}">${bar}</div>` : ''}
     <p class="summary-note"><strong>${scope.eligible_controls ?? controls.length} contrôles</strong> ·
       Compteurs des verdicts CIS officiels · Conformité parmi les PASS et FAIL <strong>${reportRatio(pass, pass + fail)}</strong></p>
+    ${profileNotice(model.profile)}
     ${excluded.length ? `<details><summary>Contrôles exclus du périmètre · ${excluded.length}</summary>
       ${reportList(excluded.map(item => `<strong>${escapeHtml(item.control_id)} · ${escapeHtml(item.title)}</strong><br>
         ${escapeHtml(item.reason)}`))}</details>` : ''}`;
+}
+
+function profileNotice(profile) {
+  return profile.benchmark_id === benchmarks.junos ? `<p class="summary-note">Les contrôles manuels ou indéterminés ne sont pas des contrôles automatisés validés. ${escapeHtml(profile.modern_security_notice || '')}</p>` : '';
 }
 
 function reportFamilies(model) {
@@ -1694,7 +1829,7 @@ button:hover{background:#e8f1fb}
 
 function generateHTMLReport() {
   const model = reportModel();
-  const hostname = normalized?.system?.identity?.hostname || 'Équipement sans nom';
+  const hostname = normalized?.system?.identity?.hostname || normalized?.common?.system?.identity?.hostname || 'Équipement sans nom';
   const sections = [
     ['synthese', 'Synthèse exécutive', reportExecutive(model)],
     ['familles', 'Verdicts CIS par famille', reportFamilies(model)],

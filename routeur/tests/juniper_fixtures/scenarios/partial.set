@@ -1,0 +1,3 @@
+# Synthetic filtered excerpt: no absence may be inferred from this file.
+set system host-name PARTIAL-LAB
+set system services ssh root-login deny

@@ -1,0 +1,10 @@
+{
+  "protected_original_files": 1439,
+  "protected_corpus_files": 21,
+  "protected_routeur_files": 461,
+  "changed_or_missing_original_files": [],
+  "unexpected_new_files_outside_results": [],
+  "artifact_files_with_unmasked_nontrivial_corpus_credentials": [],
+  "scope": "Byte hashes, including preexisting modified/untracked source, tests, catalogs and corpus; no git reset used.",
+  "credential_scan_limitation": "Checks the actual synthetic literals identified in this corpus; not a universal secret detector."
+}

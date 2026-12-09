@@ -117,6 +117,13 @@ def analyze_transaction(result, facts, *, os_family, input_completeness, supplem
 def analyze(text, *, os_family='ios', official=True, profile_level=2, include_lower=True,
             input_completeness='unknown', audit_mode='configuration_only', show_outputs=(), security_context=None,
             benchmark=None, configuration_source='unknown', include_coverage_diagnostics=False):
+    from juniper import BENCHMARK_ID as JUNIPER_ID
+    if os_family=='junos' or benchmark==JUNIPER_ID:
+        from juniper.operation import analyze_request
+        return analyze_request(dict(configuration=text,os_family=os_family,benchmark=benchmark,
+            profile_level=profile_level,include_lower=include_lower,input_completeness=input_completeness,
+            audit_mode=audit_mode,show_outputs=show_outputs,security_context=security_context,
+            configuration_source=configuration_source))
     if (type(profile_level) is not int or profile_level not in (1, 2) or type(include_lower) is not bool
             or input_completeness not in ('complete', 'partial', 'unknown')):
         raise ValueError('Invalid audit profile')

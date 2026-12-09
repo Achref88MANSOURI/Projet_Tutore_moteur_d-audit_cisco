@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
 from cis_operation import analyze
 from audit.catalog.xe17_loader import BENCHMARK_ID, LEGACY_ID, BenchmarkMismatch
+from juniper import BENCHMARK_ID as JUNIPER_ID
 
 
 def _finding_html(finding):
@@ -46,7 +47,9 @@ def _finding_html(finding):
 def _report_html(hostname, normalized, audit):
     title = f'Rapport d’audit CIS · {escape(hostname)}'
     profile = escape(audit['profile']['name'])
-    version = escape(normalized.get('device', {}).get('software_version') or 'Version non renseignée')
+    configured = normalized.get('common', normalized)
+    version = escape(configured.get('device', {}).get('software_version') or 'Version non renseignée')
+    mode = 'Audit enrichi' if audit['profile'].get('audit_mode') == 'enriched' else 'Configuration seule'
     counts = ''.join(f'<li>{escape(status)} <strong>{count}</strong></li>' for status, count in audit['counts'].items())
     findings = ''.join(_finding_html(finding) for finding in audit['findings'])
     return f"""<!doctype html>
@@ -60,14 +63,15 @@ details{{border:1px solid #d4dee8;border-radius:6px;margin-block:8px;padding:10p
 dd{{white-space:pre-wrap}} h3{{font-size:1rem}} @page{{size:A4;margin:13mm}}
 @media print{{header{{background:white;color:#111;padding:0}}summary,h2,h3{{break-after:avoid}}}}
 </style></head><body><main>
-<header><h1>{title}</h1><p>{profile} · {version} · Configuration seule</p></header>
+<header><h1>{title}</h1><p>{profile} · {version} · {mode}</p></header>
 <section><h2>Synthèse des verdicts CIS</h2><ul>{counts}</ul></section>
 <section><h2>Résultats détaillés</h2>{findings}</section></main></body></html>
 """
 
 
-def _write_archive(output, normalized, audit):
-    hostname = normalized.get('system', {}).get('identity', {}).get('hostname') or 'equipement'
+def _write_archive(output, normalized, audit, *, operational_evidence=None):
+    configured = normalized.get('common', normalized)
+    hostname = configured.get('system', {}).get('identity', {}).get('hostname') or 'equipement'
     slug = re.sub(r'[^A-Za-z0-9_.-]', '_', hostname.strip())[:120].rstrip('.') or 'equipement'
     name = f'Audit_{slug}.zip'
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -75,6 +79,8 @@ def _write_archive(output, normalized, audit):
         staged = Path(staging) / name
         with ZipFile(staged, 'w', compression=ZIP_DEFLATED) as archive:
             archive.writestr('report.html', _report_html(hostname, normalized, audit))
+            if operational_evidence is not None:
+                archive.writestr('operational_evidence.json',json.dumps(operational_evidence,ensure_ascii=False,indent=2))
             for filename, value in (('normalized.json', normalized), ('audit.json', audit)):
                 archive.writestr(filename, json.dumps(value, ensure_ascii=False, indent=2) + '\n')
         output.mkdir(exist_ok=False)
@@ -85,8 +91,12 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('input', type=Path)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--benchmark', choices=(BENCHMARK_ID, LEGACY_ID), required=True)
-    parser.add_argument('--os-family', choices=('ios', 'iosxe'), required=True)
+    parser.add_argument('--benchmark', choices=(BENCHMARK_ID, LEGACY_ID, JUNIPER_ID), required=True)
+    parser.add_argument('--os-family', choices=('ios', 'iosxe', 'junos'), required=True)
+    parser.add_argument('--configuration-source',choices=('unknown','committed','candidate'),default='unknown')
+    parser.add_argument('--source-format',choices=('hierarchical','set','xml'))
+    parser.add_argument('--context',type=Path,help='Local JSON business/network context')
+    parser.add_argument('--observations',type=Path,help='Local JSON array of raw manual captures')
     parser.add_argument('--input-completeness', choices=('complete', 'partial', 'unknown'), default='unknown')
     parser.add_argument('--profile-level', choices=(1, 2), type=int, default=2)
     parser.add_argument('--only-level', action='store_true')
@@ -97,10 +107,20 @@ def main(argv=None) -> int:
     if output.exists() or output == source or output in source.parents:
         parser.error('Output must be a new directory separate from input')
     try:
-        result = analyze(source.read_text(encoding='utf-8-sig'), os_family=args.os_family,
-                         input_completeness=args.input_completeness, profile_level=args.profile_level,
-                         include_lower=not args.only_level, benchmark=args.benchmark)
-        archive = _write_archive(output, result.normalized, result.audit.model_dump(mode='json'))
+        if args.os_family=='junos' or args.benchmark==JUNIPER_ID:
+            from juniper.operation import analyze_request
+            result=analyze_request(dict(configuration=source.read_text(encoding='utf-8-sig'),os_family=args.os_family,
+                input_completeness=args.input_completeness,profile_level=args.profile_level,include_lower=not args.only_level,
+                benchmark=args.benchmark,configuration_source=args.configuration_source,source_format=args.source_format,
+                business_context=json.loads(args.context.read_text(encoding='utf-8-sig')) if args.context else None,
+                show_outputs=json.loads(args.observations.read_text(encoding='utf-8-sig')) if args.observations else (),
+                audit_mode='enriched' if args.observations else 'configuration_only'))
+        else:
+            result = analyze(source.read_text(encoding='utf-8-sig'), os_family=args.os_family,
+                             input_completeness=args.input_completeness, profile_level=args.profile_level,
+                             include_lower=not args.only_level, benchmark=args.benchmark)
+        observations = result.operational_evidence.model_dump(mode='json') if args.os_family=='junos' and result.operational_evidence is not None else None
+        archive = _write_archive(output, result.normalized, result.audit.model_dump(mode='json'),operational_evidence=observations)
     except BenchmarkMismatch as exc:
         parser.error(str(exc))
     except Exception:

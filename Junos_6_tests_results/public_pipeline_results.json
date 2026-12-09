@@ -1,0 +1,2011 @@
+[
+  {
+    "lab": "LAB-01",
+    "scenario": "01_baseline_durcie",
+    "seconds_single_observation": 0.6871734000160359,
+    "counts": {
+      "PASS": 33,
+      "FAIL": 39,
+      "NEEDS_REVIEW": 43,
+      "NOT_APPLICABLE": 63
+    },
+    "comparisons": [
+      {
+        "cis_id": "6.10.1.2",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "SSH accepts only protocol version 2",
+        "evidence": [
+          {
+            "json_pointer": "/facts/6/path",
+            "observed_value": "system services ssh protocol-version v2"
+          },
+          {
+            "json_pointer": "/facts/7/path",
+            "observed_value": "system services ssh root-login deny"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.10.1.5",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "Effective value must be deny Missing evidence: system/services/ssh/root-login",
+        "evidence": [
+          {
+            "json_pointer": "/facts/6/path",
+            "observed_value": "system services ssh protocol-version v2"
+          },
+          {
+            "json_pointer": "/facts/7/path",
+            "observed_value": "system services ssh root-login deny"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.10.6",
+        "expected": "PASS",
+        "observed": "NEEDS_REVIEW",
+        "reason": "The prohibited management listener must be effectively disabled Missing evidence: effective listener or qualified service default",
+        "evidence": []
+      },
+      {
+        "cis_id": "6.10.8",
+        "expected": "PASS",
+        "observed": "NEEDS_REVIEW",
+        "reason": "The prohibited management listener must be effectively disabled Missing evidence: effective listener or qualified service default",
+        "evidence": []
+      },
+      {
+        "cis_id": "6.18",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "Effective time zone is UTC or GMT with zero offset",
+        "evidence": [
+          {
+            "json_pointer": "/facts/5/path",
+            "observed_value": "system time-zone UTC"
+          }
+        ]
+      },
+      {
+        "cis_id": "3.4",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "Every configured interface unit has a description",
+        "evidence": [
+          {
+            "json_pointer": "/facts/16/path",
+            "observed_value": "interfaces fxp0 unit 0 description OOB management"
+          },
+          {
+            "json_pointer": "/facts/17/path",
+            "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.11/24"
+          },
+          {
+            "json_pointer": "/facts/18/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 description Transit uplink"
+          },
+          {
+            "json_pointer": "/facts/19/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.2/30"
+          },
+          {
+            "json_pointer": "/facts/20/path",
+            "observed_value": "interfaces ge-0/0/1 unit 0 description Customer LAN"
+          },
+          {
+            "json_pointer": "/facts/21/path",
+            "observed_value": "interfaces ge-0/0/1 unit 0 family inet address 203.0.113.1/24"
+          },
+          {
+            "json_pointer": "/facts/22/path",
+            "observed_value": "interfaces lo0 unit 0 description Router ID"
+          },
+          {
+            "json_pointer": "/facts/23/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.101/32"
+          },
+          {
+            "json_pointer": "/facts/24/path",
+            "observed_value": "interfaces lo0 unit 0 family inet filter input RE-V4"
+          }
+        ]
+      },
+      {
+        "cis_id": "3.8",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "lo0.0 has an IPv4 address",
+        "evidence": [
+          {
+            "json_pointer": "/facts/23/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.101/32"
+          }
+        ]
+      },
+      {
+        "cis_id": "3.9",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "Loopback addresses or inbound filtering",
+        "evidence": [
+          {
+            "json_pointer": "/facts/22/path",
+            "observed_value": "interfaces lo0 unit 0 description Router ID"
+          },
+          {
+            "json_pointer": "/facts/23/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.101/32"
+          },
+          {
+            "json_pointer": "/facts/24/path",
+            "observed_value": "interfaces lo0 unit 0 family inet filter input RE-V4"
+          }
+        ]
+      },
+      {
+        "cis_id": "3.10",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "Loopback addresses or inbound filtering",
+        "evidence": [
+          {
+            "json_pointer": "/facts/22/path",
+            "observed_value": "interfaces lo0 unit 0 description Router ID"
+          },
+          {
+            "json_pointer": "/facts/23/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.101/32"
+          },
+          {
+            "json_pointer": "/facts/24/path",
+            "observed_value": "interfaces lo0 unit 0 family inet filter input RE-V4"
+          },
+          {
+            "json_pointer": "/facts/26/path",
+            "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from source-address 192.0.2.0/24"
+          },
+          {
+            "json_pointer": "/facts/27/path",
+            "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from protocol tcp"
+          },
+          {
+            "json_pointer": "/facts/28/path",
+            "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from destination-port ssh"
+          },
+          {
+            "json_pointer": "/facts/29/path",
+            "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT then accept"
+          },
+          {
+            "json_pointer": "/facts/30/path",
+            "observed_value": "firewall family inet filter RE-V4 term NTP from source-address 192.0.2.30/32"
+          },
+          {
+            "json_pointer": "/facts/31/path",
+            "observed_value": "firewall family inet filter RE-V4 term NTP from source-address 192.0.2.31/32"
+          },
+          {
+            "json_pointer": "/facts/32/path",
+            "observed_value": "firewall family inet filter RE-V4 term NTP from source-address 192.0.2.32/32"
+          },
+          {
+            "json_pointer": "/facts/33/path",
+            "observed_value": "firewall family inet filter RE-V4 term NTP from protocol udp"
+          },
+          {
+            "json_pointer": "/facts/34/path",
+            "observed_value": "firewall family inet filter RE-V4 term NTP from source-port ntp"
+          },
+          {
+            "json_pointer": "/facts/35/path",
+            "observed_value": "firewall family inet filter RE-V4 term NTP then accept"
+          },
+          {
+            "json_pointer": "/facts/36/path",
+            "observed_value": "firewall family inet filter RE-V4 term ICMP from protocol icmp"
+          },
+          {
+            "json_pointer": "/facts/37/path",
+            "observed_value": "firewall family inet filter RE-V4 term ICMP then accept"
+          },
+          {
+            "json_pointer": "/facts/38/path",
+            "observed_value": "firewall family inet filter RE-V4 term DENY then log"
+          },
+          {
+            "json_pointer": "/facts/39/path",
+            "observed_value": "firewall family inet filter RE-V4 term DENY then discard"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.7.1",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "At least 1 distinct external NTP servers",
+        "evidence": [
+          {
+            "json_pointer": "/facts/16/path",
+            "observed_value": "interfaces fxp0 unit 0 description OOB management"
+          },
+          {
+            "json_pointer": "/facts/17/path",
+            "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.11/24"
+          },
+          {
+            "json_pointer": "/facts/18/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 description Transit uplink"
+          },
+          {
+            "json_pointer": "/facts/19/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.2/30"
+          },
+          {
+            "json_pointer": "/facts/20/path",
+            "observed_value": "interfaces ge-0/0/1 unit 0 description Customer LAN"
+          },
+          {
+            "json_pointer": "/facts/21/path",
+            "observed_value": "interfaces ge-0/0/1 unit 0 family inet address 203.0.113.1/24"
+          },
+          {
+            "json_pointer": "/facts/22/path",
+            "observed_value": "interfaces lo0 unit 0 description Router ID"
+          },
+          {
+            "json_pointer": "/facts/23/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.101/32"
+          },
+          {
+            "json_pointer": "/facts/24/path",
+            "observed_value": "interfaces lo0 unit 0 family inet filter input RE-V4"
+          },
+          {
+            "json_pointer": "/facts/1/path",
+            "observed_value": "system host-name LAB-EDGE-01"
+          },
+          {
+            "json_pointer": "/facts/12/path",
+            "observed_value": "system ntp server 192.0.2.30"
+          },
+          {
+            "json_pointer": "/facts/13/path",
+            "observed_value": "system ntp server 192.0.2.31"
+          },
+          {
+            "json_pointer": "/facts/14/path",
+            "observed_value": "system ntp server 192.0.2.32"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.7.2",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "At least 3 distinct external NTP servers",
+        "evidence": [
+          {
+            "json_pointer": "/facts/16/path",
+            "observed_value": "interfaces fxp0 unit 0 description OOB management"
+          },
+          {
+            "json_pointer": "/facts/17/path",
+            "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.11/24"
+          },
+          {
+            "json_pointer": "/facts/18/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 description Transit uplink"
+          },
+          {
+            "json_pointer": "/facts/19/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.2/30"
+          },
+          {
+            "json_pointer": "/facts/20/path",
+            "observed_value": "interfaces ge-0/0/1 unit 0 description Customer LAN"
+          },
+          {
+            "json_pointer": "/facts/21/path",
+            "observed_value": "interfaces ge-0/0/1 unit 0 family inet address 203.0.113.1/24"
+          },
+          {
+            "json_pointer": "/facts/22/path",
+            "observed_value": "interfaces lo0 unit 0 description Router ID"
+          },
+          {
+            "json_pointer": "/facts/23/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.101/32"
+          },
+          {
+            "json_pointer": "/facts/24/path",
+            "observed_value": "interfaces lo0 unit 0 family inet filter input RE-V4"
+          },
+          {
+            "json_pointer": "/facts/1/path",
+            "observed_value": "system host-name LAB-EDGE-01"
+          },
+          {
+            "json_pointer": "/facts/12/path",
+            "observed_value": "system ntp server 192.0.2.30"
+          },
+          {
+            "json_pointer": "/facts/13/path",
+            "observed_value": "system ntp server 192.0.2.31"
+          },
+          {
+            "json_pointer": "/facts/14/path",
+            "observed_value": "system ntp server 192.0.2.32"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.7.3",
+        "expected": "NEEDS_REVIEW",
+        "observed": "NEEDS_REVIEW",
+        "reason": "Boot-server is configured; boot-time connectivity is unproven Missing evidence: boot-time routing, OOB reachability and DNS resolution",
+        "evidence": [
+          {
+            "json_pointer": "/facts/15/path",
+            "observed_value": "system ntp boot-server 192.0.2.30"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.12.1",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "Distinct external syslog hosts use any/info or any/any selectors",
+        "evidence": [
+          {
+            "json_pointer": "/facts/8/path",
+            "observed_value": "system syslog host 192.0.2.20 any info"
+          },
+          {
+            "json_pointer": "/facts/9/path",
+            "observed_value": "system syslog host 192.0.2.21 any info"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.12.2",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "Distinct external syslog hosts use any/info or any/any selectors",
+        "evidence": [
+          {
+            "json_pointer": "/facts/8/path",
+            "observed_value": "system syslog host 192.0.2.20 any info"
+          },
+          {
+            "json_pointer": "/facts/9/path",
+            "observed_value": "system syslog host 192.0.2.21 any info"
+          }
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "lab": "LAB-02",
+    "scenario": "02_legacy_non_conforme",
+    "seconds_single_observation": 0.16711270000087097,
+    "counts": {
+      "PASS": 23,
+      "FAIL": 56,
+      "NEEDS_REVIEW": 40,
+      "NOT_APPLICABLE": 59
+    },
+    "comparisons": [
+      {
+        "cis_id": "6.10.1.2",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "SSH accepts only protocol version 2",
+        "evidence": [
+          {
+            "json_pointer": "/facts/6/path",
+            "observed_value": "system services ssh protocol-version v2"
+          },
+          {
+            "json_pointer": "/facts/7/path",
+            "observed_value": "system services ssh root-login allow"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.10.1.5",
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "reason": "Effective value must be deny Missing evidence: system/services/ssh/root-login",
+        "evidence": [
+          {
+            "json_pointer": "/facts/6/path",
+            "observed_value": "system services ssh protocol-version v2"
+          },
+          {
+            "json_pointer": "/facts/7/path",
+            "observed_value": "system services ssh root-login allow"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.10.6",
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "reason": "The prohibited management listener must be effectively disabled Missing evidence: effective listener or qualified service default",
+        "evidence": [
+          {
+            "json_pointer": "/facts/8/path",
+            "observed_value": "system services telnet"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.10.8",
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "reason": "The prohibited management listener must be effectively disabled Missing evidence: effective listener or qualified service default",
+        "evidence": [
+          {
+            "json_pointer": "/facts/9/path",
+            "observed_value": "system services ftp"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.18",
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "reason": "Effective time zone is UTC or GMT with zero offset",
+        "evidence": [
+          {
+            "json_pointer": "/facts/5/path",
+            "observed_value": "system time-zone Europe/Paris"
+          }
+        ]
+      },
+      {
+        "cis_id": "3.4",
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "reason": "Every configured interface unit has a description",
+        "evidence": [
+          {
+            "json_pointer": "/facts/13/path",
+            "observed_value": "interfaces fxp0 unit 0 description OOB management"
+          },
+          {
+            "json_pointer": "/facts/14/path",
+            "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.12/24"
+          },
+          {
+            "json_pointer": "/facts/15/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.6/30"
+          },
+          {
+            "json_pointer": "/facts/16/path",
+            "observed_value": "interfaces ge-0/0/1 unit 0 description Customer LAN"
+          },
+          {
+            "json_pointer": "/facts/17/path",
+            "observed_value": "interfaces ge-0/0/1 unit 0 family inet address 203.0.113.1/24"
+          },
+          {
+            "json_pointer": "/facts/18/path",
+            "observed_value": "interfaces lo0 unit 0 description Router ID"
+          },
+          {
+            "json_pointer": "/facts/19/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.102/32"
+          },
+          {
+            "json_pointer": "/facts/20/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.202/32"
+          }
+        ]
+      },
+      {
+        "cis_id": "3.8",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "lo0.0 has an IPv4 address",
+        "evidence": [
+          {
+            "json_pointer": "/facts/19/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.102/32"
+          },
+          {
+            "json_pointer": "/facts/20/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.202/32"
+          }
+        ]
+      },
+      {
+        "cis_id": "3.9",
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "reason": "Loopback addresses or inbound filtering",
+        "evidence": [
+          {
+            "json_pointer": "/facts/18/path",
+            "observed_value": "interfaces lo0 unit 0 description Router ID"
+          },
+          {
+            "json_pointer": "/facts/19/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.102/32"
+          },
+          {
+            "json_pointer": "/facts/20/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.202/32"
+          }
+        ]
+      },
+      {
+        "cis_id": "3.10",
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "reason": "Loopback addresses or inbound filtering",
+        "evidence": [
+          {
+            "json_pointer": "/facts/18/path",
+            "observed_value": "interfaces lo0 unit 0 description Router ID"
+          },
+          {
+            "json_pointer": "/facts/19/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.102/32"
+          },
+          {
+            "json_pointer": "/facts/20/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.202/32"
+          }
+        ]
+      },
+      {
+        "cis_id": "5.1",
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "reason": "A common SNMP community name is configured",
+        "evidence": [
+          {
+            "json_pointer": "/facts/22/path",
+            "observed_value": "snmp community community-efa1f375d761 authorization read-write"
+          },
+          {
+            "json_pointer": "/facts/23/path",
+            "observed_value": "snmp community community-e44b3042fcf5 authorization read-only"
+          },
+          {
+            "json_pointer": "/facts/26/path",
+            "observed_value": "snmp community community-e44b3042fcf5 client-list-name NMS"
+          }
+        ]
+      },
+      {
+        "cis_id": "5.2",
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "reason": "SNMPv1/v2 community writes are prohibited Missing evidence: snmp/community/*/authorization/read-write",
+        "evidence": [
+          {
+            "json_pointer": "/facts/22/path",
+            "observed_value": "snmp community community-efa1f375d761 authorization read-write"
+          }
+        ]
+      },
+      {
+        "cis_id": "5.3",
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "reason": "Every community references an existing client list",
+        "evidence": [
+          {
+            "json_pointer": "/facts/22/path",
+            "observed_value": "snmp community community-efa1f375d761 authorization read-write"
+          },
+          {
+            "json_pointer": "/facts/23/path",
+            "observed_value": "snmp community community-e44b3042fcf5 authorization read-only"
+          },
+          {
+            "json_pointer": "/facts/26/path",
+            "observed_value": "snmp community community-e44b3042fcf5 client-list-name NMS"
+          },
+          {
+            "json_pointer": "/facts/24/path",
+            "observed_value": "snmp client-list NMS default restrict"
+          },
+          {
+            "json_pointer": "/facts/25/path",
+            "observed_value": "snmp client-list NMS 192.0.2.40/32"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.7.1",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "At least 1 distinct external NTP servers",
+        "evidence": [
+          {
+            "json_pointer": "/facts/13/path",
+            "observed_value": "interfaces fxp0 unit 0 description OOB management"
+          },
+          {
+            "json_pointer": "/facts/14/path",
+            "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.12/24"
+          },
+          {
+            "json_pointer": "/facts/15/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.6/30"
+          },
+          {
+            "json_pointer": "/facts/16/path",
+            "observed_value": "interfaces ge-0/0/1 unit 0 description Customer LAN"
+          },
+          {
+            "json_pointer": "/facts/17/path",
+            "observed_value": "interfaces ge-0/0/1 unit 0 family inet address 203.0.113.1/24"
+          },
+          {
+            "json_pointer": "/facts/18/path",
+            "observed_value": "interfaces lo0 unit 0 description Router ID"
+          },
+          {
+            "json_pointer": "/facts/19/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.102/32"
+          },
+          {
+            "json_pointer": "/facts/20/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.202/32"
+          },
+          {
+            "json_pointer": "/facts/1/path",
+            "observed_value": "system host-name LAB-LEGACY-02"
+          },
+          {
+            "json_pointer": "/facts/12/path",
+            "observed_value": "system ntp server 192.0.2.30"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.7.2",
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "reason": "At least 3 distinct external NTP servers Missing evidence: effective server identities and complete local interface addresses",
+        "evidence": [
+          {
+            "json_pointer": "/facts/13/path",
+            "observed_value": "interfaces fxp0 unit 0 description OOB management"
+          },
+          {
+            "json_pointer": "/facts/14/path",
+            "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.12/24"
+          },
+          {
+            "json_pointer": "/facts/15/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.6/30"
+          },
+          {
+            "json_pointer": "/facts/16/path",
+            "observed_value": "interfaces ge-0/0/1 unit 0 description Customer LAN"
+          },
+          {
+            "json_pointer": "/facts/17/path",
+            "observed_value": "interfaces ge-0/0/1 unit 0 family inet address 203.0.113.1/24"
+          },
+          {
+            "json_pointer": "/facts/18/path",
+            "observed_value": "interfaces lo0 unit 0 description Router ID"
+          },
+          {
+            "json_pointer": "/facts/19/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.102/32"
+          },
+          {
+            "json_pointer": "/facts/20/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.202/32"
+          },
+          {
+            "json_pointer": "/facts/1/path",
+            "observed_value": "system host-name LAB-LEGACY-02"
+          },
+          {
+            "json_pointer": "/facts/12/path",
+            "observed_value": "system ntp server 192.0.2.30"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.7.3",
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "reason": "NTP boot-server must be configured",
+        "evidence": []
+      },
+      {
+        "cis_id": "6.12.1",
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "reason": "At least 1 qualifying external syslog host(s)",
+        "evidence": [
+          {
+            "json_pointer": "/facts/10/path",
+            "observed_value": "system syslog host 192.0.2.20 any warning"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.12.2",
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "reason": "At least 2 qualifying external syslog host(s)",
+        "evidence": [
+          {
+            "json_pointer": "/facts/10/path",
+            "observed_value": "system syslog host 192.0.2.20 any warning"
+          }
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "lab": "LAB-03",
+    "scenario": "03_pe_bgp_multi_voisins",
+    "seconds_single_observation": 0.23341790001722984,
+    "counts": {
+      "PASS": 33,
+      "FAIL": 42,
+      "NEEDS_REVIEW": 42,
+      "NOT_APPLICABLE": 61
+    },
+    "comparisons": [
+      {
+        "cis_id": "6.10.1.2",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "SSH accepts only protocol version 2",
+        "evidence": [
+          {
+            "json_pointer": "/facts/6/path",
+            "observed_value": "system services ssh protocol-version v2"
+          },
+          {
+            "json_pointer": "/facts/7/path",
+            "observed_value": "system services ssh root-login deny"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.10.1.5",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "Effective value must be deny Missing evidence: system/services/ssh/root-login",
+        "evidence": [
+          {
+            "json_pointer": "/facts/6/path",
+            "observed_value": "system services ssh protocol-version v2"
+          },
+          {
+            "json_pointer": "/facts/7/path",
+            "observed_value": "system services ssh root-login deny"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.10.6",
+        "expected": "PASS",
+        "observed": "NEEDS_REVIEW",
+        "reason": "The prohibited management listener must be effectively disabled Missing evidence: effective listener or qualified service default",
+        "evidence": []
+      },
+      {
+        "cis_id": "6.10.8",
+        "expected": "PASS",
+        "observed": "NEEDS_REVIEW",
+        "reason": "The prohibited management listener must be effectively disabled Missing evidence: effective listener or qualified service default",
+        "evidence": []
+      },
+      {
+        "cis_id": "6.18",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "Effective time zone is UTC or GMT with zero offset",
+        "evidence": [
+          {
+            "json_pointer": "/facts/5/path",
+            "observed_value": "system time-zone UTC"
+          }
+        ]
+      },
+      {
+        "cis_id": "4.1.1",
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "reason": "Evaluate all effective BGP neighbors",
+        "evidence": [
+          {
+            "json_pointer": "/facts/26/path",
+            "observed_value": "protocols bgp group TRANSIT-A type external"
+          },
+          {
+            "json_pointer": "/facts/27/path",
+            "observed_value": "protocols bgp group TRANSIT-A peer-as 64513"
+          },
+          {
+            "json_pointer": "/facts/28/path",
+            "observed_value": "protocols bgp group TRANSIT-A authentication-key [configured]"
+          },
+          {
+            "json_pointer": "/facts/29/path",
+            "observed_value": "protocols bgp group TRANSIT-A import IMPORT-NONE"
+          },
+          {
+            "json_pointer": "/facts/30/path",
+            "observed_value": "protocols bgp group TRANSIT-A export EXPORT-NONE"
+          },
+          {
+            "json_pointer": "/facts/31/path",
+            "observed_value": "protocols bgp group TRANSIT-A neighbor 198.51.100.1"
+          },
+          {
+            "json_pointer": "/facts/32/path",
+            "observed_value": "protocols bgp group TRANSIT-A neighbor 198.51.100.5 authentication-key [configured]"
+          },
+          {
+            "json_pointer": "/facts/33/path",
+            "observed_value": "protocols bgp group TRANSIT-B type external"
+          },
+          {
+            "json_pointer": "/facts/34/path",
+            "observed_value": "protocols bgp group TRANSIT-B peer-as 64514"
+          },
+          {
+            "json_pointer": "/facts/35/path",
+            "observed_value": "protocols bgp group TRANSIT-B import IMPORT-NONE"
+          },
+          {
+            "json_pointer": "/facts/36/path",
+            "observed_value": "protocols bgp group TRANSIT-B export EXPORT-NONE"
+          },
+          {
+            "json_pointer": "/facts/37/path",
+            "observed_value": "protocols bgp group TRANSIT-B neighbor 198.51.100.9"
+          }
+        ]
+      },
+      {
+        "cis_id": "3.4",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "Every configured interface unit has a description",
+        "evidence": [
+          {
+            "json_pointer": "/facts/12/path",
+            "observed_value": "interfaces fxp0 unit 0 description OOB"
+          },
+          {
+            "json_pointer": "/facts/13/path",
+            "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.13/24"
+          },
+          {
+            "json_pointer": "/facts/14/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 description Upstream A"
+          },
+          {
+            "json_pointer": "/facts/15/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.2/30"
+          },
+          {
+            "json_pointer": "/facts/16/path",
+            "observed_value": "interfaces ge-0/0/1 unit 0 description Upstream B"
+          },
+          {
+            "json_pointer": "/facts/17/path",
+            "observed_value": "interfaces ge-0/0/1 unit 0 family inet address 198.51.100.6/30"
+          },
+          {
+            "json_pointer": "/facts/18/path",
+            "observed_value": "interfaces ge-0/0/2 unit 0 description Upstream C"
+          },
+          {
+            "json_pointer": "/facts/19/path",
+            "observed_value": "interfaces ge-0/0/2 unit 0 family inet address 198.51.100.10/30"
+          },
+          {
+            "json_pointer": "/facts/20/path",
+            "observed_value": "interfaces lo0 unit 0 description PE router ID"
+          },
+          {
+            "json_pointer": "/facts/21/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.103/32"
+          }
+        ]
+      },
+      {
+        "cis_id": "3.8",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "lo0.0 has an IPv4 address",
+        "evidence": [
+          {
+            "json_pointer": "/facts/21/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.103/32"
+          }
+        ]
+      },
+      {
+        "cis_id": "3.9",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "Loopback addresses or inbound filtering",
+        "evidence": [
+          {
+            "json_pointer": "/facts/20/path",
+            "observed_value": "interfaces lo0 unit 0 description PE router ID"
+          },
+          {
+            "json_pointer": "/facts/21/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.103/32"
+          }
+        ]
+      },
+      {
+        "cis_id": "3.10",
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "reason": "Loopback addresses or inbound filtering",
+        "evidence": [
+          {
+            "json_pointer": "/facts/20/path",
+            "observed_value": "interfaces lo0 unit 0 description PE router ID"
+          },
+          {
+            "json_pointer": "/facts/21/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.103/32"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.7.2",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "At least 3 distinct external NTP servers",
+        "evidence": [
+          {
+            "json_pointer": "/facts/12/path",
+            "observed_value": "interfaces fxp0 unit 0 description OOB"
+          },
+          {
+            "json_pointer": "/facts/13/path",
+            "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.13/24"
+          },
+          {
+            "json_pointer": "/facts/14/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 description Upstream A"
+          },
+          {
+            "json_pointer": "/facts/15/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.2/30"
+          },
+          {
+            "json_pointer": "/facts/16/path",
+            "observed_value": "interfaces ge-0/0/1 unit 0 description Upstream B"
+          },
+          {
+            "json_pointer": "/facts/17/path",
+            "observed_value": "interfaces ge-0/0/1 unit 0 family inet address 198.51.100.6/30"
+          },
+          {
+            "json_pointer": "/facts/18/path",
+            "observed_value": "interfaces ge-0/0/2 unit 0 description Upstream C"
+          },
+          {
+            "json_pointer": "/facts/19/path",
+            "observed_value": "interfaces ge-0/0/2 unit 0 family inet address 198.51.100.10/30"
+          },
+          {
+            "json_pointer": "/facts/20/path",
+            "observed_value": "interfaces lo0 unit 0 description PE router ID"
+          },
+          {
+            "json_pointer": "/facts/21/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.103/32"
+          },
+          {
+            "json_pointer": "/facts/1/path",
+            "observed_value": "system host-name LAB-PE-03"
+          },
+          {
+            "json_pointer": "/facts/9/path",
+            "observed_value": "system ntp server 192.0.2.30"
+          },
+          {
+            "json_pointer": "/facts/10/path",
+            "observed_value": "system ntp server 192.0.2.31"
+          },
+          {
+            "json_pointer": "/facts/11/path",
+            "observed_value": "system ntp server 192.0.2.32"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.7.3",
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "reason": "NTP boot-server must be configured",
+        "evidence": []
+      },
+      {
+        "cis_id": "6.12.1",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "Distinct external syslog hosts use any/info or any/any selectors",
+        "evidence": [
+          {
+            "json_pointer": "/facts/8/path",
+            "observed_value": "system syslog host 192.0.2.20 any info"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.12.2",
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "reason": "At least 2 qualifying external syslog host(s)",
+        "evidence": [
+          {
+            "json_pointer": "/facts/8/path",
+            "observed_value": "system syslog host 192.0.2.20 any info"
+          }
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "lab": "LAB-04",
+    "scenario": "04_groupes_inactivite",
+    "seconds_single_observation": 0.1542965000262484,
+    "counts": {
+      "PASS": 32,
+      "FAIL": 41,
+      "NEEDS_REVIEW": 42,
+      "NOT_APPLICABLE": 63
+    },
+    "comparisons": [
+      {
+        "cis_id": "6.10.1.2",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "SSH accepts only protocol version 2",
+        "evidence": [
+          {
+            "json_pointer": "/facts/5/path",
+            "observed_value": "system services ssh root-login allow"
+          },
+          {
+            "json_pointer": "/facts/19/path",
+            "observed_value": "system services ssh protocol-version v2"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.10.1.5",
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "reason": "Effective value must be deny Missing evidence: system/services/ssh/root-login",
+        "evidence": [
+          {
+            "json_pointer": "/facts/5/path",
+            "observed_value": "system services ssh root-login allow"
+          },
+          {
+            "json_pointer": "/facts/19/path",
+            "observed_value": "system services ssh protocol-version v2"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.10.6",
+        "expected": "PASS",
+        "observed": "NEEDS_REVIEW",
+        "reason": "The prohibited management listener must be effectively disabled Missing evidence: effective listener or qualified service default",
+        "evidence": []
+      },
+      {
+        "cis_id": "6.10.8",
+        "expected": "PASS",
+        "observed": "NEEDS_REVIEW",
+        "reason": "The prohibited management listener must be effectively disabled Missing evidence: effective listener or qualified service default",
+        "evidence": []
+      },
+      {
+        "cis_id": "6.18",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "Effective time zone is UTC or GMT with zero offset",
+        "evidence": [
+          {
+            "json_pointer": "/facts/20/path",
+            "observed_value": "system time-zone UTC"
+          }
+        ]
+      },
+      {
+        "cis_id": "3.4",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "Every configured interface unit has a description",
+        "evidence": [
+          {
+            "json_pointer": "/facts/12/path",
+            "observed_value": "interfaces fxp0 unit 0 description OOB"
+          },
+          {
+            "json_pointer": "/facts/13/path",
+            "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.14/24"
+          },
+          {
+            "json_pointer": "/facts/14/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 description WAN"
+          },
+          {
+            "json_pointer": "/facts/15/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.14/30"
+          },
+          {
+            "json_pointer": "/facts/16/path",
+            "observed_value": "interfaces lo0 unit 0 description Router ID"
+          },
+          {
+            "json_pointer": "/facts/17/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.104/32"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.7.1",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "At least 1 distinct external NTP servers",
+        "evidence": [
+          {
+            "json_pointer": "/facts/12/path",
+            "observed_value": "interfaces fxp0 unit 0 description OOB"
+          },
+          {
+            "json_pointer": "/facts/13/path",
+            "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.14/24"
+          },
+          {
+            "json_pointer": "/facts/14/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 description WAN"
+          },
+          {
+            "json_pointer": "/facts/15/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.14/30"
+          },
+          {
+            "json_pointer": "/facts/16/path",
+            "observed_value": "interfaces lo0 unit 0 description Router ID"
+          },
+          {
+            "json_pointer": "/facts/17/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.104/32"
+          },
+          {
+            "json_pointer": "/facts/1/path",
+            "observed_value": "system host-name LAB-GROUPS-04"
+          },
+          {
+            "json_pointer": "/facts/9/path",
+            "observed_value": "system ntp server 192.0.2.30"
+          },
+          {
+            "json_pointer": "/facts/10/path",
+            "observed_value": "system ntp server 192.0.2.31"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.7.2",
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "reason": "At least 3 distinct external NTP servers Missing evidence: effective server identities and complete local interface addresses",
+        "evidence": [
+          {
+            "json_pointer": "/facts/12/path",
+            "observed_value": "interfaces fxp0 unit 0 description OOB"
+          },
+          {
+            "json_pointer": "/facts/13/path",
+            "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.14/24"
+          },
+          {
+            "json_pointer": "/facts/14/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 description WAN"
+          },
+          {
+            "json_pointer": "/facts/15/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.14/30"
+          },
+          {
+            "json_pointer": "/facts/16/path",
+            "observed_value": "interfaces lo0 unit 0 description Router ID"
+          },
+          {
+            "json_pointer": "/facts/17/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.104/32"
+          },
+          {
+            "json_pointer": "/facts/1/path",
+            "observed_value": "system host-name LAB-GROUPS-04"
+          },
+          {
+            "json_pointer": "/facts/9/path",
+            "observed_value": "system ntp server 192.0.2.30"
+          },
+          {
+            "json_pointer": "/facts/10/path",
+            "observed_value": "system ntp server 192.0.2.31"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.7.3",
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "reason": "NTP boot-server must be configured",
+        "evidence": []
+      },
+      {
+        "cis_id": "6.12.1",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "Distinct external syslog hosts use any/info or any/any selectors",
+        "evidence": [
+          {
+            "json_pointer": "/facts/8/path",
+            "observed_value": "system syslog host 192.0.2.21 any info"
+          },
+          {
+            "json_pointer": "/facts/21/path",
+            "observed_value": "system syslog host 192.0.2.20 any info"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.12.2",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "Distinct external syslog hosts use any/info or any/any selectors",
+        "evidence": [
+          {
+            "json_pointer": "/facts/8/path",
+            "observed_value": "system syslog host 192.0.2.21 any info"
+          },
+          {
+            "json_pointer": "/facts/21/path",
+            "observed_value": "system syslog host 192.0.2.20 any info"
+          }
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "lab": "LAB-05",
+    "scenario": "05_dualstack_routing_instance",
+    "seconds_single_observation": 0.3042507999925874,
+    "counts": {
+      "PASS": 31,
+      "FAIL": 45,
+      "NEEDS_REVIEW": 42,
+      "NOT_APPLICABLE": 60
+    },
+    "comparisons": [
+      {
+        "cis_id": "6.10.1.2",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "SSH accepts only protocol version 2",
+        "evidence": [
+          {
+            "json_pointer": "/facts/6/path",
+            "observed_value": "system services ssh protocol-version v2"
+          },
+          {
+            "json_pointer": "/facts/7/path",
+            "observed_value": "system services ssh root-login deny"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.10.1.5",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "Effective value must be deny Missing evidence: system/services/ssh/root-login",
+        "evidence": [
+          {
+            "json_pointer": "/facts/6/path",
+            "observed_value": "system services ssh protocol-version v2"
+          },
+          {
+            "json_pointer": "/facts/7/path",
+            "observed_value": "system services ssh root-login deny"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.10.6",
+        "expected": "PASS",
+        "observed": "NEEDS_REVIEW",
+        "reason": "The prohibited management listener must be effectively disabled Missing evidence: effective listener or qualified service default",
+        "evidence": []
+      },
+      {
+        "cis_id": "6.10.8",
+        "expected": "PASS",
+        "observed": "NEEDS_REVIEW",
+        "reason": "The prohibited management listener must be effectively disabled Missing evidence: effective listener or qualified service default",
+        "evidence": []
+      },
+      {
+        "cis_id": "6.18",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "Effective time zone is UTC or GMT with zero offset",
+        "evidence": [
+          {
+            "json_pointer": "/facts/5/path",
+            "observed_value": "system time-zone UTC"
+          }
+        ]
+      },
+      {
+        "cis_id": "3.4",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "Every configured interface unit has a description",
+        "evidence": [
+          {
+            "json_pointer": "/facts/24/path",
+            "observed_value": "routing-instances BLUE instance-type virtual-router"
+          },
+          {
+            "json_pointer": "/facts/25/path",
+            "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+          },
+          {
+            "json_pointer": "/facts/26/path",
+            "observed_value": "routing-instances BLUE interface lo0.1"
+          },
+          {
+            "json_pointer": "/facts/10/path",
+            "observed_value": "interfaces fxp0 unit 0 description OOB"
+          },
+          {
+            "json_pointer": "/facts/11/path",
+            "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.15/24"
+          },
+          {
+            "json_pointer": "/facts/12/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 description Dual stack core"
+          },
+          {
+            "json_pointer": "/facts/13/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.18/30"
+          },
+          {
+            "json_pointer": "/facts/14/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 family inet6 address 2001:db8:5:1::2/64"
+          },
+          {
+            "json_pointer": "/facts/15/path",
+            "observed_value": "interfaces ge-0/0/1 unit 0 description BLUE customer"
+          },
+          {
+            "json_pointer": "/facts/16/path",
+            "observed_value": "interfaces ge-0/0/1 unit 0 family inet address 203.0.113.1/24"
+          },
+          {
+            "json_pointer": "/facts/17/path",
+            "observed_value": "interfaces lo0 unit 0 description Global RE"
+          },
+          {
+            "json_pointer": "/facts/18/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.105/32"
+          },
+          {
+            "json_pointer": "/facts/19/path",
+            "observed_value": "interfaces lo0 unit 0 family inet filter input RE-V4"
+          },
+          {
+            "json_pointer": "/facts/20/path",
+            "observed_value": "interfaces lo0 unit 0 family inet6 address 2001:db8:5::1/128"
+          },
+          {
+            "json_pointer": "/facts/21/path",
+            "observed_value": "interfaces lo0 unit 1 description BLUE loopback"
+          },
+          {
+            "json_pointer": "/facts/22/path",
+            "observed_value": "interfaces lo0 unit 1 family inet address 192.0.2.205/32"
+          },
+          {
+            "json_pointer": "/facts/23/path",
+            "observed_value": "interfaces lo0 unit 1 family inet filter input RE-V4"
+          }
+        ]
+      },
+      {
+        "cis_id": "3.8",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "lo0.0 has an IPv4 address",
+        "evidence": [
+          {
+            "json_pointer": "/facts/18/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.105/32"
+          }
+        ]
+      },
+      {
+        "cis_id": "3.9",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "Loopback addresses or inbound filtering",
+        "evidence": [
+          {
+            "json_pointer": "/facts/24/path",
+            "observed_value": "routing-instances BLUE instance-type virtual-router"
+          },
+          {
+            "json_pointer": "/facts/25/path",
+            "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+          },
+          {
+            "json_pointer": "/facts/26/path",
+            "observed_value": "routing-instances BLUE interface lo0.1"
+          },
+          {
+            "json_pointer": "/facts/17/path",
+            "observed_value": "interfaces lo0 unit 0 description Global RE"
+          },
+          {
+            "json_pointer": "/facts/18/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.105/32"
+          },
+          {
+            "json_pointer": "/facts/19/path",
+            "observed_value": "interfaces lo0 unit 0 family inet filter input RE-V4"
+          },
+          {
+            "json_pointer": "/facts/20/path",
+            "observed_value": "interfaces lo0 unit 0 family inet6 address 2001:db8:5::1/128"
+          },
+          {
+            "json_pointer": "/facts/21/path",
+            "observed_value": "interfaces lo0 unit 1 description BLUE loopback"
+          },
+          {
+            "json_pointer": "/facts/22/path",
+            "observed_value": "interfaces lo0 unit 1 family inet address 192.0.2.205/32"
+          },
+          {
+            "json_pointer": "/facts/23/path",
+            "observed_value": "interfaces lo0 unit 1 family inet filter input RE-V4"
+          }
+        ]
+      },
+      {
+        "cis_id": "3.10",
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "reason": "Loopback addresses or inbound filtering",
+        "evidence": [
+          {
+            "json_pointer": "/facts/24/path",
+            "observed_value": "routing-instances BLUE instance-type virtual-router"
+          },
+          {
+            "json_pointer": "/facts/25/path",
+            "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+          },
+          {
+            "json_pointer": "/facts/26/path",
+            "observed_value": "routing-instances BLUE interface lo0.1"
+          },
+          {
+            "json_pointer": "/facts/17/path",
+            "observed_value": "interfaces lo0 unit 0 description Global RE"
+          },
+          {
+            "json_pointer": "/facts/18/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.105/32"
+          },
+          {
+            "json_pointer": "/facts/19/path",
+            "observed_value": "interfaces lo0 unit 0 family inet filter input RE-V4"
+          },
+          {
+            "json_pointer": "/facts/20/path",
+            "observed_value": "interfaces lo0 unit 0 family inet6 address 2001:db8:5::1/128"
+          },
+          {
+            "json_pointer": "/facts/21/path",
+            "observed_value": "interfaces lo0 unit 1 description BLUE loopback"
+          },
+          {
+            "json_pointer": "/facts/22/path",
+            "observed_value": "interfaces lo0 unit 1 family inet address 192.0.2.205/32"
+          },
+          {
+            "json_pointer": "/facts/23/path",
+            "observed_value": "interfaces lo0 unit 1 family inet filter input RE-V4"
+          },
+          {
+            "json_pointer": "/facts/28/path",
+            "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from source-address 192.0.2.0/24"
+          },
+          {
+            "json_pointer": "/facts/29/path",
+            "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from protocol tcp"
+          },
+          {
+            "json_pointer": "/facts/30/path",
+            "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from destination-port ssh"
+          },
+          {
+            "json_pointer": "/facts/31/path",
+            "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT then accept"
+          },
+          {
+            "json_pointer": "/facts/32/path",
+            "observed_value": "firewall family inet filter RE-V4 term ICMP from protocol icmp"
+          },
+          {
+            "json_pointer": "/facts/33/path",
+            "observed_value": "firewall family inet filter RE-V4 term ICMP then accept"
+          },
+          {
+            "json_pointer": "/facts/34/path",
+            "observed_value": "firewall family inet filter RE-V4 term DENY then log"
+          },
+          {
+            "json_pointer": "/facts/35/path",
+            "observed_value": "firewall family inet filter RE-V4 term DENY then discard"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.7.2",
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "reason": "At least 3 distinct external NTP servers Missing evidence: effective server identities and complete local interface addresses",
+        "evidence": [
+          {
+            "json_pointer": "/facts/24/path",
+            "observed_value": "routing-instances BLUE instance-type virtual-router"
+          },
+          {
+            "json_pointer": "/facts/25/path",
+            "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+          },
+          {
+            "json_pointer": "/facts/26/path",
+            "observed_value": "routing-instances BLUE interface lo0.1"
+          },
+          {
+            "json_pointer": "/facts/10/path",
+            "observed_value": "interfaces fxp0 unit 0 description OOB"
+          },
+          {
+            "json_pointer": "/facts/11/path",
+            "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.15/24"
+          },
+          {
+            "json_pointer": "/facts/12/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 description Dual stack core"
+          },
+          {
+            "json_pointer": "/facts/13/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.18/30"
+          },
+          {
+            "json_pointer": "/facts/14/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 family inet6 address 2001:db8:5:1::2/64"
+          },
+          {
+            "json_pointer": "/facts/15/path",
+            "observed_value": "interfaces ge-0/0/1 unit 0 description BLUE customer"
+          },
+          {
+            "json_pointer": "/facts/16/path",
+            "observed_value": "interfaces ge-0/0/1 unit 0 family inet address 203.0.113.1/24"
+          },
+          {
+            "json_pointer": "/facts/17/path",
+            "observed_value": "interfaces lo0 unit 0 description Global RE"
+          },
+          {
+            "json_pointer": "/facts/18/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.105/32"
+          },
+          {
+            "json_pointer": "/facts/19/path",
+            "observed_value": "interfaces lo0 unit 0 family inet filter input RE-V4"
+          },
+          {
+            "json_pointer": "/facts/20/path",
+            "observed_value": "interfaces lo0 unit 0 family inet6 address 2001:db8:5::1/128"
+          },
+          {
+            "json_pointer": "/facts/21/path",
+            "observed_value": "interfaces lo0 unit 1 description BLUE loopback"
+          },
+          {
+            "json_pointer": "/facts/22/path",
+            "observed_value": "interfaces lo0 unit 1 family inet address 192.0.2.205/32"
+          },
+          {
+            "json_pointer": "/facts/23/path",
+            "observed_value": "interfaces lo0 unit 1 family inet filter input RE-V4"
+          },
+          {
+            "json_pointer": "/facts/1/path",
+            "observed_value": "system host-name LAB-DUAL-05"
+          },
+          {
+            "json_pointer": "/facts/9/path",
+            "observed_value": "system ntp server 192.0.2.30"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.7.3",
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "reason": "NTP boot-server must be configured",
+        "evidence": []
+      },
+      {
+        "cis_id": "6.12.2",
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "reason": "At least 2 qualifying external syslog host(s)",
+        "evidence": [
+          {
+            "json_pointer": "/facts/8/path",
+            "observed_value": "system syslog host 192.0.2.20 any info"
+          }
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "lab": "LAB-06",
+    "scenario": "06_supervision_xml",
+    "seconds_single_observation": 0.1597116999910213,
+    "counts": {
+      "PASS": 30,
+      "FAIL": 46,
+      "NEEDS_REVIEW": 43,
+      "NOT_APPLICABLE": 59
+    },
+    "comparisons": [
+      {
+        "cis_id": "6.10.1.2",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "SSH accepts only protocol version 2",
+        "evidence": [
+          {
+            "json_pointer": "/facts/6/path",
+            "observed_value": "system services ssh protocol-version v2"
+          },
+          {
+            "json_pointer": "/facts/7/path",
+            "observed_value": "system services ssh root-login deny"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.10.1.5",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "Effective value must be deny Missing evidence: system/services/ssh/root-login",
+        "evidence": [
+          {
+            "json_pointer": "/facts/6/path",
+            "observed_value": "system services ssh protocol-version v2"
+          },
+          {
+            "json_pointer": "/facts/7/path",
+            "observed_value": "system services ssh root-login deny"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.10.6",
+        "expected": "PASS",
+        "observed": "NEEDS_REVIEW",
+        "reason": "The prohibited management listener must be effectively disabled Missing evidence: effective listener or qualified service default",
+        "evidence": []
+      },
+      {
+        "cis_id": "6.10.8",
+        "expected": "PASS",
+        "observed": "NEEDS_REVIEW",
+        "reason": "The prohibited management listener must be effectively disabled Missing evidence: effective listener or qualified service default",
+        "evidence": []
+      },
+      {
+        "cis_id": "6.18",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "Effective time zone is UTC or GMT with zero offset",
+        "evidence": [
+          {
+            "json_pointer": "/facts/5/path",
+            "observed_value": "system time-zone UTC"
+          }
+        ]
+      },
+      {
+        "cis_id": "3.4",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "Every configured interface unit has a description",
+        "evidence": [
+          {
+            "json_pointer": "/facts/13/path",
+            "observed_value": "interfaces fxp0 unit 0 description OOB"
+          },
+          {
+            "json_pointer": "/facts/14/path",
+            "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.16/24"
+          },
+          {
+            "json_pointer": "/facts/15/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 description WAN"
+          },
+          {
+            "json_pointer": "/facts/16/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.22/30"
+          },
+          {
+            "json_pointer": "/facts/17/path",
+            "observed_value": "interfaces lo0 unit 0 description Router ID"
+          },
+          {
+            "json_pointer": "/facts/18/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.106/32"
+          }
+        ]
+      },
+      {
+        "cis_id": "3.8",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "lo0.0 has an IPv4 address",
+        "evidence": [
+          {
+            "json_pointer": "/facts/18/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.106/32"
+          }
+        ]
+      },
+      {
+        "cis_id": "3.9",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "Loopback addresses or inbound filtering",
+        "evidence": [
+          {
+            "json_pointer": "/facts/17/path",
+            "observed_value": "interfaces lo0 unit 0 description Router ID"
+          },
+          {
+            "json_pointer": "/facts/18/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.106/32"
+          }
+        ]
+      },
+      {
+        "cis_id": "3.10",
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "reason": "Loopback addresses or inbound filtering",
+        "evidence": [
+          {
+            "json_pointer": "/facts/17/path",
+            "observed_value": "interfaces lo0 unit 0 description Router ID"
+          },
+          {
+            "json_pointer": "/facts/18/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.106/32"
+          }
+        ]
+      },
+      {
+        "cis_id": "5.1",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "No prohibited common SNMP community name",
+        "evidence": [
+          {
+            "json_pointer": "/facts/19/path",
+            "observed_value": "snmp community community-cdc36557b712 authorization read-only"
+          },
+          {
+            "json_pointer": "/facts/20/path",
+            "observed_value": "snmp community community-cdc36557b712 client-list-name NMS"
+          }
+        ]
+      },
+      {
+        "cis_id": "5.2",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "SNMPv1/v2 community writes are prohibited Missing evidence: snmp/community/*/authorization/read-write",
+        "evidence": []
+      },
+      {
+        "cis_id": "5.3",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "Every community references an existing client list",
+        "evidence": [
+          {
+            "json_pointer": "/facts/19/path",
+            "observed_value": "snmp community community-cdc36557b712 authorization read-only"
+          },
+          {
+            "json_pointer": "/facts/20/path",
+            "observed_value": "snmp community community-cdc36557b712 client-list-name NMS"
+          },
+          {
+            "json_pointer": "/facts/21/path",
+            "observed_value": "snmp client-list NMS client-address-list default restrict"
+          },
+          {
+            "json_pointer": "/facts/22/path",
+            "observed_value": "snmp client-list NMS client-address-list 192.0.2.40/32"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.7.1",
+        "expected": "PASS",
+        "observed": "PASS",
+        "reason": "At least 1 distinct external NTP servers",
+        "evidence": [
+          {
+            "json_pointer": "/facts/13/path",
+            "observed_value": "interfaces fxp0 unit 0 description OOB"
+          },
+          {
+            "json_pointer": "/facts/14/path",
+            "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.16/24"
+          },
+          {
+            "json_pointer": "/facts/15/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 description WAN"
+          },
+          {
+            "json_pointer": "/facts/16/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.22/30"
+          },
+          {
+            "json_pointer": "/facts/17/path",
+            "observed_value": "interfaces lo0 unit 0 description Router ID"
+          },
+          {
+            "json_pointer": "/facts/18/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.106/32"
+          },
+          {
+            "json_pointer": "/facts/1/path",
+            "observed_value": "system host-name community-cdc36557b712"
+          },
+          {
+            "json_pointer": "/facts/11/path",
+            "observed_value": "system ntp server 192.0.2.30"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.7.2",
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "reason": "At least 3 distinct external NTP servers Missing evidence: effective server identities and complete local interface addresses",
+        "evidence": [
+          {
+            "json_pointer": "/facts/13/path",
+            "observed_value": "interfaces fxp0 unit 0 description OOB"
+          },
+          {
+            "json_pointer": "/facts/14/path",
+            "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.16/24"
+          },
+          {
+            "json_pointer": "/facts/15/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 description WAN"
+          },
+          {
+            "json_pointer": "/facts/16/path",
+            "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.22/30"
+          },
+          {
+            "json_pointer": "/facts/17/path",
+            "observed_value": "interfaces lo0 unit 0 description Router ID"
+          },
+          {
+            "json_pointer": "/facts/18/path",
+            "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.106/32"
+          },
+          {
+            "json_pointer": "/facts/1/path",
+            "observed_value": "system host-name community-cdc36557b712"
+          },
+          {
+            "json_pointer": "/facts/11/path",
+            "observed_value": "system ntp server 192.0.2.30"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.7.3",
+        "expected": "NEEDS_REVIEW",
+        "observed": "NEEDS_REVIEW",
+        "reason": "Boot-server is configured; boot-time connectivity is unproven Missing evidence: boot-time routing, OOB reachability and DNS resolution",
+        "evidence": [
+          {
+            "json_pointer": "/facts/12/path",
+            "observed_value": "system ntp boot-server 192.0.2.30"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.12.1",
+        "expected": "PASS",
+        "observed": "FAIL",
+        "reason": "At least 1 qualifying external syslog host(s)",
+        "evidence": [
+          {
+            "json_pointer": "/facts/8/path",
+            "observed_value": "system syslog host 192.0.2.20 contents any info"
+          },
+          {
+            "json_pointer": "/facts/9/path",
+            "observed_value": "system syslog host 192.0.2.21 contents any warning"
+          }
+        ]
+      },
+      {
+        "cis_id": "6.12.2",
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "reason": "At least 2 qualifying external syslog host(s)",
+        "evidence": [
+          {
+            "json_pointer": "/facts/8/path",
+            "observed_value": "system syslog host 192.0.2.20 contents any info"
+          },
+          {
+            "json_pointer": "/facts/9/path",
+            "observed_value": "system syslog host 192.0.2.21 contents any warning"
+          }
+        ]
+      }
+    ],
+    "issues": []
+  }
+]

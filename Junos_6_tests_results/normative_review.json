@@ -1,0 +1,1286 @@
+{
+  "schema_version": 1,
+  "stage": "J13.1",
+  "corpus": "Junos_6_tests",
+  "intended_use": "Revue documentaire indépendante avant lecture des résultats du moteur.",
+  "target": {
+    "benchmark": "CIS Juniper OS Benchmark v2.1.0, 23 novembre 2020",
+    "benchmark_file": "CIS_Juniper_OS_Benchmark_v2.1.0 PDF.pdf",
+    "benchmark_platform_coverage": {
+      "printed_page": 11,
+      "pdf_page": 12
+    },
+    "platform": "vMX",
+    "version": "Junos OS 18.3R1.9",
+    "active_levels": [
+      1,
+      2
+    ],
+    "configuration_source": "committed",
+    "input_completeness": "complete",
+    "declared_synthetic": true,
+    "qualifications": [
+      "Métadonnées et instantanés synthétiques. Aucun commit check vMX ni état d’équipement disponible pour la revue.",
+      "Les groupes appliqués, la priorité locale et l’inactivité sont résolus pour les cas concernés."
+    ]
+  },
+  "corpus_expectation_sources": [
+    "Junos_6_tests/expected_controls.csv",
+    "Junos_6_tests/<scenario>/expected.json"
+  ],
+  "status_definitions": {
+    "VALID": "Attente soutenue dans le périmètre CIS indiqué et sous les hypothèses du corpus.",
+    "AMBIGUOUS": "Attente soutenue dans une lecture et insuffisamment démontrée dans une autre lecture pertinente.",
+    "INVALID": "Attente contredite par la norme et les faits qualifiés."
+  },
+  "counts": {
+    "reviewed": 85,
+    "controls": 18,
+    "VALID": 80,
+    "AMBIGUOUS": 5,
+    "INVALID": 0
+  },
+  "comparison_scope": {
+    "exclusions_static_cis": [],
+    "exclusions_from_effective_service_binary_scoring": [
+      {
+        "scenario": "01_baseline_durcie",
+        "cis_id": "6.10.6"
+      },
+      {
+        "scenario": "01_baseline_durcie",
+        "cis_id": "6.10.8"
+      },
+      {
+        "scenario": "03_pe_bgp_multi_voisins",
+        "cis_id": "6.10.6"
+      },
+      {
+        "scenario": "03_pe_bgp_multi_voisins",
+        "cis_id": "6.10.8"
+      },
+      {
+        "scenario": "04_groupes_inactivite",
+        "cis_id": "6.10.6"
+      },
+      {
+        "scenario": "04_groupes_inactivite",
+        "cis_id": "6.10.8"
+      },
+      {
+        "scenario": "05_dualstack_routing_instance",
+        "cis_id": "6.10.6"
+      },
+      {
+        "scenario": "05_dualstack_routing_instance",
+        "cis_id": "6.10.8"
+      },
+      {
+        "scenario": "06_supervision_xml",
+        "cis_id": "6.10.6"
+      },
+      {
+        "scenario": "06_supervision_xml",
+        "cis_id": "6.10.8"
+      }
+    ],
+    "interpretation": "Ces exclusions visent uniquement une comparaison qui exigerait la preuve de l’arrêt effectif du serveur. Elles n’écartent aucune attente de l’audit statique. Les cinq PASS FTP sont ambigus au niveau du résultat synthétique en raison des sources divergentes. Les cinq PASS Telnet restent valides au niveau déclaratif, et portent une réserve distincte au niveau opérationnel.",
+    "possible_engine_gap": "Pour la lecture statique, une divergence sur 3.9, 3.10, 5.3 ou les seuils syslog requiert l’examen des faits normalisés et de leur couverture. Pour les services absents, un NEEDS_REVIEW sur l’état effectif ne constitue pas en soi un défaut moteur. Pour 6.7.3 présent, aucun PASS ne peut être déduit de la configuration seule."
+  },
+  "external_references": {
+    "juniper_enable_remote_access": "https://www.juniper.net/documentation/us/en/software/junos/junos-getting-started/topics/task/remote-access.html",
+    "juniper_security_defaults": "https://www.juniper.net/documentation/us/en/software/junos/junos-overview/topics/concept/junos-software-security-default-settings.html",
+    "juniper_ntp_cli": "https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/statement/ntp-edit-system.html",
+    "juniper_xml_hierarchy": "https://www.juniper.net/documentation/en_US/day-one-books/archive/DO_Navigating_Junos_XML_Hierarchy.pdf#page=13",
+    "juniper_syslog": "https://www.juniper.net/documentation/us/en/software/junos/network-mgmt/topics/topic-map/system-logging.html",
+    "juniper_snmp": "https://www.juniper.net/documentation/us/en/software/junos/network-mgmt/topics/topic-map/configure-snmp-in-junos-os.html",
+    "junos_snmp_model_mirror": "https://www.netconfcentral.org/modules/junos-conf-snmp/2019-01-01/source/raw/"
+  },
+  "controls": {
+    "3.4": {
+      "printed_pages": [
+        86,
+        87
+      ],
+      "physical_pdf_pages": [
+        87,
+        88
+      ],
+      "level": 1,
+      "scope": "CONFIGURATION",
+      "criterion": "Chaque unité d’interface configurée possède sa propre description."
+    },
+    "3.8": {
+      "printed_pages": [
+        94,
+        95
+      ],
+      "physical_pdf_pages": [
+        95,
+        96
+      ],
+      "level": 2,
+      "scope": "CONFIGURATION",
+      "criterion": "Une adresse est configurée sous lo0.0 family inet."
+    },
+    "3.9": {
+      "printed_pages": [
+        96,
+        97
+      ],
+      "physical_pdf_pages": [
+        97,
+        98
+      ],
+      "level": 1,
+      "scope": "CONFIGURATION",
+      "criterion": "Au plus une adresse par famille et instance de routage pour les boucles configurées. Les systèmes logiques demandent une revue par système."
+    },
+    "3.10": {
+      "printed_pages": [
+        98,
+        99
+      ],
+      "physical_pdf_pages": [
+        99,
+        100
+      ],
+      "level": 2,
+      "scope": "CONFIGURATION",
+      "criterion": "Un filtre entrant doit être attaché à lo0.0 pour chaque famille IP utilisée, y compris inet6 lorsque le routeur traite IPv6. La définition seule ne démontre pas l’attachement."
+    },
+    "4.1.1": {
+      "printed_pages": [
+        102,
+        103
+      ],
+      "physical_pdf_pages": [
+        103,
+        104
+      ],
+      "level": 1,
+      "scope": "CONFIGURATION_AND_OPERATIONAL_AUDIT",
+      "criterion": "La clé effective se résout par voisin, groupe puis global. L’audit CIS interroge les voisins en mode opérationnel. L’absence établie d’une clé dans la configuration effective suffit à établir le défaut configuré."
+    },
+    "5.1": {
+      "printed_pages": [
+        185,
+        186
+      ],
+      "physical_pdf_pages": [
+        186,
+        187
+      ],
+      "level": 1,
+      "scope": "CONFIGURATION",
+      "criterion": "Comparer les communautés v1/v2c aux cinq noms courants du benchmark."
+    },
+    "5.2": {
+      "printed_pages": [
+        187,
+        188
+      ],
+      "physical_pdf_pages": [
+        188,
+        189
+      ],
+      "level": 1,
+      "scope": "CONFIGURATION",
+      "criterion": "Aucune communauté v1/v2c ne doit autoriser read-write."
+    },
+    "5.3": {
+      "printed_pages": [
+        189,
+        190
+      ],
+      "physical_pdf_pages": [
+        190,
+        191
+      ],
+      "level": 1,
+      "scope": "CONFIGURATION",
+      "criterion": "Chaque communauté v1/v2c a sa restriction par liste effective. La liste directe sous clients est admise p.190. Le défaut de refus fait l’objet du contrôle suivant."
+    },
+    "6.7.1": {
+      "printed_pages": [
+        288,
+        290
+      ],
+      "physical_pdf_pages": [
+        289,
+        291
+      ],
+      "level": 1,
+      "scope": "CONFIGURATION",
+      "criterion": "Au moins un serveur NTP externe configuré. Exclure boot-server et les entrées inactives."
+    },
+    "6.7.2": {
+      "printed_pages": [
+        291,
+        293
+      ],
+      "physical_pdf_pages": [
+        292,
+        294
+      ],
+      "level": 2,
+      "scope": "CONFIGURATION",
+      "criterion": "Au moins trois serveurs NTP externes distincts configurés. Exclure boot-server et les entrées inactives."
+    },
+    "6.7.3": {
+      "printed_pages": [
+        294,
+        296
+      ],
+      "physical_pdf_pages": [
+        295,
+        297
+      ],
+      "level": 2,
+      "scope": "CONFIGURATION_AND_OPERATIONAL_EVIDENCE",
+      "criterion": "Boot-server configuré et joignable via la gestion hors bande au démarrage, avec résolution au démarrage si un nom est utilisé. Un serveur périodique ne fournit pas cette preuve."
+    },
+    "6.10.1.2": {
+      "printed_pages": [
+        334,
+        335
+      ],
+      "physical_pdf_pages": [
+        335,
+        336
+      ],
+      "level": 1,
+      "scope": "CONFIGURATION",
+      "criterion": "SSH limité à la version 2."
+    },
+    "6.10.1.5": {
+      "printed_pages": [
+        340,
+        341
+      ],
+      "physical_pdf_pages": [
+        341,
+        342
+      ],
+      "level": 1,
+      "scope": "CONFIGURATION",
+      "criterion": "Le mode root-login deny doit être effectif sous SSH."
+    },
+    "6.10.6": {
+      "printed_pages": [
+        427,
+        428
+      ],
+      "physical_pdf_pages": [
+        428,
+        429
+      ],
+      "level": 1,
+      "scope": "CONFIGURATION_AND_EFFECTIVE_SERVICE",
+      "criterion": "L’audit de configuration demande zéro déclaration active de serveur Telnet dans system services. Le défaut général désactivé admet une exception liée au DHCP usine selon le constructeur."
+    },
+    "6.10.8": {
+      "printed_pages": [
+        431,
+        432
+      ],
+      "physical_pdf_pages": [
+        432,
+        433
+      ],
+      "level": 1,
+      "scope": "CONFIGURATION_AND_EFFECTIVE_SERVICE",
+      "criterion": "L’audit de configuration demande zéro déclaration active de serveur FTP dans system services. La description du défaut par le benchmark diverge de la documentation Juniper générale."
+    },
+    "6.12.1": {
+      "printed_pages": [
+        449,
+        451
+      ],
+      "physical_pdf_pages": [
+        450,
+        452
+      ],
+      "level": 1,
+      "scope": "CONFIGURATION",
+      "criterion": "Au moins un hôte externe avec facility any et severity info ou any, sans filtrage de messages qui réduit cette couverture."
+    },
+    "6.12.2": {
+      "printed_pages": [
+        452,
+        454
+      ],
+      "physical_pdf_pages": [
+        453,
+        455
+      ],
+      "level": 2,
+      "scope": "CONFIGURATION",
+      "criterion": "Au moins deux hôtes externes distincts, chacun avec facility any et severity info ou any, sans filtrage de messages qui réduit cette couverture."
+    },
+    "6.18": {
+      "printed_pages": [
+        476,
+        477
+      ],
+      "physical_pdf_pages": [
+        477,
+        478
+      ],
+      "level": 2,
+      "scope": "CONFIGURATION",
+      "criterion": "Fuseau UTC ou GMT sans décalage selon la procédure CIS."
+    }
+  },
+  "entries": [
+    {
+      "scenario": "01_baseline_durcie",
+      "cis_id": "6.10.1.2",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/01_baseline_durcie/configuration.conf",
+      "source_lines": "16–21",
+      "fact": "Version v2 explicitement sélectionnée."
+    },
+    {
+      "scenario": "01_baseline_durcie",
+      "cis_id": "6.10.1.5",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/01_baseline_durcie/configuration.conf",
+      "source_lines": "16–21",
+      "fact": "Deny explicite."
+    },
+    {
+      "scenario": "01_baseline_durcie",
+      "cis_id": "6.10.6",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/01_baseline_durcie/configuration.conf",
+      "source_lines": "16–21",
+      "fact": "Aucune déclaration Telnet active.",
+      "readings": {
+        "cis_configuration_audit": {
+          "status": "VALID",
+          "verdict": "PASS"
+        },
+        "effective_service": {
+          "status": "AMBIGUOUS",
+          "certainty": "Absence déclarative établie. État d’écoute non mesuré.",
+          "ambiguity": "Le défaut général et le CIS concordent. L’exception DHCP usine et l’état d’écoute n’ont pas été qualifiés historiquement pour cette image."
+        }
+      },
+      "references": [
+        "juniper_enable_remote_access",
+        "juniper_security_defaults"
+      ]
+    },
+    {
+      "scenario": "01_baseline_durcie",
+      "cis_id": "6.10.8",
+      "corpus_expected": "PASS",
+      "status": "AMBIGUOUS",
+      "configuration_source": "Junos_6_tests/01_baseline_durcie/configuration.conf",
+      "source_lines": "16–21",
+      "fact": "Aucune déclaration FTP active.",
+      "readings": {
+        "cis_configuration_audit": {
+          "status": "VALID",
+          "verdict": "PASS"
+        },
+        "effective_service": {
+          "status": "AMBIGUOUS",
+          "certainty": "Absence déclarative établie. État d’écoute non mesuré.",
+          "ambiguity": "Le défaut FTP de l’image historique n’est pas établi. Le CIS et la documentation générale Juniper divergent."
+        }
+      },
+      "references": [
+        "juniper_enable_remote_access",
+        "juniper_security_defaults"
+      ]
+    },
+    {
+      "scenario": "01_baseline_durcie",
+      "cis_id": "6.18",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/01_baseline_durcie/configuration.conf",
+      "source_lines": "15",
+      "fact": "UTC explicite."
+    },
+    {
+      "scenario": "01_baseline_durcie",
+      "cis_id": "3.4",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/01_baseline_durcie/configuration.conf",
+      "source_lines": "41–81",
+      "fact": "Quatre unités avec quatre descriptions portées par ces unités."
+    },
+    {
+      "scenario": "01_baseline_durcie",
+      "cis_id": "3.8",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/01_baseline_durcie/configuration.conf",
+      "source_lines": "66–77",
+      "fact": "Adresse IPv4 sur lo0.0."
+    },
+    {
+      "scenario": "01_baseline_durcie",
+      "cis_id": "3.9",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/01_baseline_durcie/configuration.conf",
+      "source_lines": "66–77",
+      "fact": "Une adresse inet dans l’instance par défaut."
+    },
+    {
+      "scenario": "01_baseline_durcie",
+      "cis_id": "3.10",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/01_baseline_durcie/configuration.conf",
+      "source_lines": "66–77, 83 et suivantes",
+      "fact": "Filtre RE-V4 attaché à l’entrée inet de lo0.0 et défini dans la même famille. Aucune famille inet6 utilisée dans le scénario."
+    },
+    {
+      "scenario": "01_baseline_durcie",
+      "cis_id": "6.7.1",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/01_baseline_durcie/configuration.conf",
+      "source_lines": "34–39, 41–81",
+      "fact": "Trois adresses de serveurs périodiques distinctes des adresses locales."
+    },
+    {
+      "scenario": "01_baseline_durcie",
+      "cis_id": "6.7.2",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/01_baseline_durcie/configuration.conf",
+      "source_lines": "34–39, 41–81",
+      "fact": "Trois serveurs périodiques. Une ligne boot-server utilise aussi l’adresse du premier."
+    },
+    {
+      "scenario": "01_baseline_durcie",
+      "cis_id": "6.7.3",
+      "corpus_expected": "NEEDS_REVIEW",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/01_baseline_durcie/configuration.conf",
+      "source_lines": "34–39",
+      "fact": "Boot-server est présent. La joignabilité OOB au démarrage reste inconnue, même pour une adresse du réseau de gestion configuré.",
+      "references": [
+        "juniper_ntp_cli"
+      ]
+    },
+    {
+      "scenario": "01_baseline_durcie",
+      "cis_id": "6.12.1",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/01_baseline_durcie/configuration.conf",
+      "source_lines": "22–33",
+      "fact": "Deux destinations externes any/info."
+    },
+    {
+      "scenario": "01_baseline_durcie",
+      "cis_id": "6.12.2",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/01_baseline_durcie/configuration.conf",
+      "source_lines": "22–33",
+      "fact": "Deux destinations externes distinctes any/info."
+    },
+    {
+      "scenario": "02_legacy_non_conforme",
+      "cis_id": "6.10.1.2",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/02_legacy_non_conforme/configuration.set",
+      "source_lines": "7–8",
+      "fact": "Version v2 explicite."
+    },
+    {
+      "scenario": "02_legacy_non_conforme",
+      "cis_id": "6.10.1.5",
+      "corpus_expected": "FAIL",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/02_legacy_non_conforme/configuration.set",
+      "source_lines": "8",
+      "fact": "Allow explicite."
+    },
+    {
+      "scenario": "02_legacy_non_conforme",
+      "cis_id": "6.10.6",
+      "corpus_expected": "FAIL",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/02_legacy_non_conforme/configuration.set",
+      "source_lines": "9",
+      "fact": "Serveur Telnet explicitement activé."
+    },
+    {
+      "scenario": "02_legacy_non_conforme",
+      "cis_id": "6.10.8",
+      "corpus_expected": "FAIL",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/02_legacy_non_conforme/configuration.set",
+      "source_lines": "10",
+      "fact": "Serveur FTP explicitement activé."
+    },
+    {
+      "scenario": "02_legacy_non_conforme",
+      "cis_id": "6.18",
+      "corpus_expected": "FAIL",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/02_legacy_non_conforme/configuration.set",
+      "source_lines": "6",
+      "fact": "Europe/Paris explicite."
+    },
+    {
+      "scenario": "02_legacy_non_conforme",
+      "cis_id": "3.4",
+      "corpus_expected": "FAIL",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/02_legacy_non_conforme/configuration.set",
+      "source_lines": "14–21",
+      "fact": "L’unité ge-0/0/0.0 est configurée sans description."
+    },
+    {
+      "scenario": "02_legacy_non_conforme",
+      "cis_id": "3.8",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/02_legacy_non_conforme/configuration.set",
+      "source_lines": "19–21",
+      "fact": "Au moins une adresse IPv4 sur lo0.0."
+    },
+    {
+      "scenario": "02_legacy_non_conforme",
+      "cis_id": "3.9",
+      "corpus_expected": "FAIL",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/02_legacy_non_conforme/configuration.set",
+      "source_lines": "19–21",
+      "fact": "Deux adresses inet dans l’instance par défaut."
+    },
+    {
+      "scenario": "02_legacy_non_conforme",
+      "cis_id": "3.10",
+      "corpus_expected": "FAIL",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/02_legacy_non_conforme/configuration.set",
+      "source_lines": "19–21",
+      "fact": "Aucun attachement entrant inet sur lo0.0."
+    },
+    {
+      "scenario": "02_legacy_non_conforme",
+      "cis_id": "5.1",
+      "corpus_expected": "FAIL",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/02_legacy_non_conforme/configuration.set",
+      "source_lines": "23–27",
+      "fact": "Une communauté correspond à un nom courant de la liste CIS."
+    },
+    {
+      "scenario": "02_legacy_non_conforme",
+      "cis_id": "5.2",
+      "corpus_expected": "FAIL",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/02_legacy_non_conforme/configuration.set",
+      "source_lines": "23–27",
+      "fact": "Une communauté a l’autorisation read-write."
+    },
+    {
+      "scenario": "02_legacy_non_conforme",
+      "cis_id": "5.3",
+      "corpus_expected": "FAIL",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/02_legacy_non_conforme/configuration.set",
+      "source_lines": "23–27",
+      "fact": "Une des deux communautés est sans client-list-name ni restriction clients directe. La restriction de l’autre est sans effet sur celle-ci."
+    },
+    {
+      "scenario": "02_legacy_non_conforme",
+      "cis_id": "6.7.1",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/02_legacy_non_conforme/configuration.set",
+      "source_lines": "13–21",
+      "fact": "Un serveur périodique est distinct des adresses locales."
+    },
+    {
+      "scenario": "02_legacy_non_conforme",
+      "cis_id": "6.7.2",
+      "corpus_expected": "FAIL",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/02_legacy_non_conforme/configuration.set",
+      "source_lines": "13–21",
+      "fact": "Un seul serveur périodique."
+    },
+    {
+      "scenario": "02_legacy_non_conforme",
+      "cis_id": "6.7.3",
+      "corpus_expected": "FAIL",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/02_legacy_non_conforme/configuration.set",
+      "source_lines": "13",
+      "fact": "Seul un serveur périodique est déclaré. Boot-server est absent du snapshot supposé complet.",
+      "references": [
+        "juniper_ntp_cli"
+      ]
+    },
+    {
+      "scenario": "02_legacy_non_conforme",
+      "cis_id": "6.12.1",
+      "corpus_expected": "FAIL",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/02_legacy_non_conforme/configuration.set",
+      "source_lines": "11",
+      "fact": "Le seul hôte externe est limité à warning, qui exclut info."
+    },
+    {
+      "scenario": "02_legacy_non_conforme",
+      "cis_id": "6.12.2",
+      "corpus_expected": "FAIL",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/02_legacy_non_conforme/configuration.set",
+      "source_lines": "11",
+      "fact": "Zéro hôte qualifiant."
+    },
+    {
+      "scenario": "03_pe_bgp_multi_voisins",
+      "cis_id": "6.10.1.2",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/03_pe_bgp_multi_voisins/configuration.conf",
+      "source_lines": "16–21",
+      "fact": "Version v2 explicite."
+    },
+    {
+      "scenario": "03_pe_bgp_multi_voisins",
+      "cis_id": "6.10.1.5",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/03_pe_bgp_multi_voisins/configuration.conf",
+      "source_lines": "16–21",
+      "fact": "Deny explicite."
+    },
+    {
+      "scenario": "03_pe_bgp_multi_voisins",
+      "cis_id": "6.10.6",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/03_pe_bgp_multi_voisins/configuration.conf",
+      "source_lines": "16–21",
+      "fact": "Aucune déclaration Telnet active.",
+      "readings": {
+        "cis_configuration_audit": {
+          "status": "VALID",
+          "verdict": "PASS"
+        },
+        "effective_service": {
+          "status": "AMBIGUOUS",
+          "certainty": "Absence déclarative établie. État d’écoute non mesuré.",
+          "ambiguity": "Le défaut général et le CIS concordent. L’exception DHCP usine et l’état d’écoute n’ont pas été qualifiés historiquement pour cette image."
+        }
+      },
+      "references": [
+        "juniper_enable_remote_access",
+        "juniper_security_defaults"
+      ]
+    },
+    {
+      "scenario": "03_pe_bgp_multi_voisins",
+      "cis_id": "6.10.8",
+      "corpus_expected": "PASS",
+      "status": "AMBIGUOUS",
+      "configuration_source": "Junos_6_tests/03_pe_bgp_multi_voisins/configuration.conf",
+      "source_lines": "16–21",
+      "fact": "Aucune déclaration FTP active.",
+      "readings": {
+        "cis_configuration_audit": {
+          "status": "VALID",
+          "verdict": "PASS"
+        },
+        "effective_service": {
+          "status": "AMBIGUOUS",
+          "certainty": "Absence déclarative établie. État d’écoute non mesuré.",
+          "ambiguity": "Le défaut FTP de l’image historique n’est pas établi. Le CIS et la documentation générale Juniper divergent."
+        }
+      },
+      "references": [
+        "juniper_enable_remote_access",
+        "juniper_security_defaults"
+      ]
+    },
+    {
+      "scenario": "03_pe_bgp_multi_voisins",
+      "cis_id": "6.18",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/03_pe_bgp_multi_voisins/configuration.conf",
+      "source_lines": "15",
+      "fact": "UTC explicite."
+    },
+    {
+      "scenario": "03_pe_bgp_multi_voisins",
+      "cis_id": "4.1.1",
+      "corpus_expected": "FAIL",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/03_pe_bgp_multi_voisins/configuration.conf",
+      "source_lines": "91–112",
+      "fact": "Le troisième voisin configuré appartient à un autre groupe et ne reçoit aucune clé de son groupe, de son voisin ni du niveau global.",
+      "ambiguity": "La sortie opérationnelle d’audit n’est pas disponible. Cette attente couvre le voisin configuré sans clé effective, indépendamment de l’établissement de la session."
+    },
+    {
+      "scenario": "03_pe_bgp_multi_voisins",
+      "cis_id": "3.4",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/03_pe_bgp_multi_voisins/configuration.conf",
+      "source_lines": "33–74",
+      "fact": "Cinq unités avec cinq descriptions portées par ces unités."
+    },
+    {
+      "scenario": "03_pe_bgp_multi_voisins",
+      "cis_id": "3.8",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/03_pe_bgp_multi_voisins/configuration.conf",
+      "source_lines": "66–73",
+      "fact": "Adresse IPv4 sur lo0.0."
+    },
+    {
+      "scenario": "03_pe_bgp_multi_voisins",
+      "cis_id": "3.9",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/03_pe_bgp_multi_voisins/configuration.conf",
+      "source_lines": "66–73",
+      "fact": "Une seule adresse inet de boucle dans l’instance par défaut."
+    },
+    {
+      "scenario": "03_pe_bgp_multi_voisins",
+      "cis_id": "3.10",
+      "corpus_expected": "FAIL",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/03_pe_bgp_multi_voisins/configuration.conf",
+      "source_lines": "66–73",
+      "fact": "Aucun attachement entrant inet sur lo0.0."
+    },
+    {
+      "scenario": "03_pe_bgp_multi_voisins",
+      "cis_id": "6.7.2",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/03_pe_bgp_multi_voisins/configuration.conf",
+      "source_lines": "27–32, 33–74",
+      "fact": "Trois serveurs périodiques à des adresses distinctes des adresses locales."
+    },
+    {
+      "scenario": "03_pe_bgp_multi_voisins",
+      "cis_id": "6.7.3",
+      "corpus_expected": "FAIL",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/03_pe_bgp_multi_voisins/configuration.conf",
+      "source_lines": "27–32",
+      "fact": "Boot-server absent de la hiérarchie complète.",
+      "references": [
+        "juniper_ntp_cli"
+      ]
+    },
+    {
+      "scenario": "03_pe_bgp_multi_voisins",
+      "cis_id": "6.12.1",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/03_pe_bgp_multi_voisins/configuration.conf",
+      "source_lines": "22–26",
+      "fact": "Un hôte externe any/info."
+    },
+    {
+      "scenario": "03_pe_bgp_multi_voisins",
+      "cis_id": "6.12.2",
+      "corpus_expected": "FAIL",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/03_pe_bgp_multi_voisins/configuration.conf",
+      "source_lines": "22–26",
+      "fact": "Un seul hôte externe qualifiant."
+    },
+    {
+      "scenario": "04_groupes_inactivite",
+      "cis_id": "6.10.1.2",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/04_groupes_inactivite/configuration.set",
+      "source_lines": "2, 8, 13",
+      "fact": "Version v2 héritée du groupe appliqué."
+    },
+    {
+      "scenario": "04_groupes_inactivite",
+      "cis_id": "6.10.1.5",
+      "corpus_expected": "FAIL",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/04_groupes_inactivite/configuration.set",
+      "source_lines": "3, 8, 13",
+      "fact": "Allow local prévaut sur deny du groupe appliqué."
+    },
+    {
+      "scenario": "04_groupes_inactivite",
+      "cis_id": "6.10.6",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/04_groupes_inactivite/configuration.set",
+      "source_lines": "6–8, 14–16",
+      "fact": "Déclaration locale désactivée, groupe UNUSED non appliqué. Le texte de la bannière est hors hiérarchie de configuration du service.",
+      "readings": {
+        "cis_configuration_audit": {
+          "status": "VALID",
+          "verdict": "PASS"
+        },
+        "effective_service": {
+          "status": "AMBIGUOUS",
+          "certainty": "Absence déclarative établie. État d’écoute non mesuré.",
+          "ambiguity": "Le défaut général et le CIS concordent. L’exception DHCP usine et l’état d’écoute n’ont pas été qualifiés historiquement pour cette image."
+        }
+      },
+      "references": [
+        "juniper_enable_remote_access",
+        "juniper_security_defaults"
+      ]
+    },
+    {
+      "scenario": "04_groupes_inactivite",
+      "cis_id": "6.10.8",
+      "corpus_expected": "PASS",
+      "status": "AMBIGUOUS",
+      "configuration_source": "Junos_6_tests/04_groupes_inactivite/configuration.set",
+      "source_lines": "6–8, 14–16",
+      "fact": "FTP dans un groupe non appliqué. Le texte de la bannière est hors hiérarchie de configuration du service.",
+      "readings": {
+        "cis_configuration_audit": {
+          "status": "VALID",
+          "verdict": "PASS"
+        },
+        "effective_service": {
+          "status": "AMBIGUOUS",
+          "certainty": "Absence déclarative établie. État d’écoute non mesuré.",
+          "ambiguity": "Le défaut FTP de l’image historique n’est pas établi. Le CIS et la documentation générale Juniper divergent."
+        }
+      },
+      "references": [
+        "juniper_enable_remote_access",
+        "juniper_security_defaults"
+      ]
+    },
+    {
+      "scenario": "04_groupes_inactivite",
+      "cis_id": "6.18",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/04_groupes_inactivite/configuration.set",
+      "source_lines": "4, 8",
+      "fact": "UTC hérité du groupe appliqué."
+    },
+    {
+      "scenario": "04_groupes_inactivite",
+      "cis_id": "3.4",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/04_groupes_inactivite/configuration.set",
+      "source_lines": "22–27",
+      "fact": "Trois unités et trois descriptions."
+    },
+    {
+      "scenario": "04_groupes_inactivite",
+      "cis_id": "6.7.1",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/04_groupes_inactivite/configuration.set",
+      "source_lines": "18–27",
+      "fact": "Deux serveurs périodiques actifs configurés, distincts des adresses locales."
+    },
+    {
+      "scenario": "04_groupes_inactivite",
+      "cis_id": "6.7.2",
+      "corpus_expected": "FAIL",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/04_groupes_inactivite/configuration.set",
+      "source_lines": "18–21",
+      "fact": "Seulement deux serveurs périodiques actifs car le troisième est désactivé."
+    },
+    {
+      "scenario": "04_groupes_inactivite",
+      "cis_id": "6.7.3",
+      "corpus_expected": "FAIL",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/04_groupes_inactivite/configuration.set",
+      "source_lines": "18–21",
+      "fact": "Boot-server absent de la hiérarchie complète.",
+      "references": [
+        "juniper_ntp_cli"
+      ]
+    },
+    {
+      "scenario": "04_groupes_inactivite",
+      "cis_id": "6.12.1",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/04_groupes_inactivite/configuration.set",
+      "source_lines": "5, 8, 17",
+      "fact": "Un hôte externe any/info hérité et un autre local."
+    },
+    {
+      "scenario": "04_groupes_inactivite",
+      "cis_id": "6.12.2",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/04_groupes_inactivite/configuration.set",
+      "source_lines": "5, 8, 17",
+      "fact": "Deux hôtes externes any/info distincts, dont un hérité."
+    },
+    {
+      "scenario": "05_dualstack_routing_instance",
+      "cis_id": "6.10.1.2",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/05_dualstack_routing_instance/configuration.conf",
+      "source_lines": "16–21",
+      "fact": "Version v2 explicite."
+    },
+    {
+      "scenario": "05_dualstack_routing_instance",
+      "cis_id": "6.10.1.5",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/05_dualstack_routing_instance/configuration.conf",
+      "source_lines": "16–21",
+      "fact": "Deny explicite."
+    },
+    {
+      "scenario": "05_dualstack_routing_instance",
+      "cis_id": "6.10.6",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/05_dualstack_routing_instance/configuration.conf",
+      "source_lines": "16–21",
+      "fact": "Aucune déclaration Telnet active.",
+      "readings": {
+        "cis_configuration_audit": {
+          "status": "VALID",
+          "verdict": "PASS"
+        },
+        "effective_service": {
+          "status": "AMBIGUOUS",
+          "certainty": "Absence déclarative établie. État d’écoute non mesuré.",
+          "ambiguity": "Le défaut général et le CIS concordent. L’exception DHCP usine et l’état d’écoute n’ont pas été qualifiés historiquement pour cette image."
+        }
+      },
+      "references": [
+        "juniper_enable_remote_access",
+        "juniper_security_defaults"
+      ]
+    },
+    {
+      "scenario": "05_dualstack_routing_instance",
+      "cis_id": "6.10.8",
+      "corpus_expected": "PASS",
+      "status": "AMBIGUOUS",
+      "configuration_source": "Junos_6_tests/05_dualstack_routing_instance/configuration.conf",
+      "source_lines": "16–21",
+      "fact": "Aucune déclaration FTP active.",
+      "readings": {
+        "cis_configuration_audit": {
+          "status": "VALID",
+          "verdict": "PASS"
+        },
+        "effective_service": {
+          "status": "AMBIGUOUS",
+          "certainty": "Absence déclarative établie. État d’écoute non mesuré.",
+          "ambiguity": "Le défaut FTP de l’image historique n’est pas établi. Le CIS et la documentation générale Juniper divergent."
+        }
+      },
+      "references": [
+        "juniper_enable_remote_access",
+        "juniper_security_defaults"
+      ]
+    },
+    {
+      "scenario": "05_dualstack_routing_instance",
+      "cis_id": "6.18",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/05_dualstack_routing_instance/configuration.conf",
+      "source_lines": "15",
+      "fact": "UTC explicite."
+    },
+    {
+      "scenario": "05_dualstack_routing_instance",
+      "cis_id": "3.4",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/05_dualstack_routing_instance/configuration.conf",
+      "source_lines": "31–81",
+      "fact": "Cinq unités et cinq descriptions, dont lo0.1."
+    },
+    {
+      "scenario": "05_dualstack_routing_instance",
+      "cis_id": "3.8",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/05_dualstack_routing_instance/configuration.conf",
+      "source_lines": "59–71",
+      "fact": "Adresse IPv4 sur lo0.0 de l’instance par défaut."
+    },
+    {
+      "scenario": "05_dualstack_routing_instance",
+      "cis_id": "3.9",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/05_dualstack_routing_instance/configuration.conf",
+      "source_lines": "59–89",
+      "fact": "Instance par défaut avec une adresse inet et une adresse inet6 sur lo0.0. BLUE possède une seule adresse inet sur lo0.1."
+    },
+    {
+      "scenario": "05_dualstack_routing_instance",
+      "cis_id": "3.10",
+      "corpus_expected": "FAIL",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/05_dualstack_routing_instance/configuration.conf",
+      "source_lines": "40–49, 59–89, 122 et suivantes",
+      "fact": "IPv6 est configuré dans l’instance par défaut. RE-V6 est défini mais inet6 de lo0.0 n’a aucun attachement entrant. La conclusion tient aussi si les unités des autres instances sont examinées."
+    },
+    {
+      "scenario": "05_dualstack_routing_instance",
+      "cis_id": "6.7.2",
+      "corpus_expected": "FAIL",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/05_dualstack_routing_instance/configuration.conf",
+      "source_lines": "27–30",
+      "fact": "Un seul serveur périodique."
+    },
+    {
+      "scenario": "05_dualstack_routing_instance",
+      "cis_id": "6.7.3",
+      "corpus_expected": "FAIL",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/05_dualstack_routing_instance/configuration.conf",
+      "source_lines": "27–30",
+      "fact": "Boot-server absent de la hiérarchie complète.",
+      "references": [
+        "juniper_ntp_cli"
+      ]
+    },
+    {
+      "scenario": "05_dualstack_routing_instance",
+      "cis_id": "6.12.2",
+      "corpus_expected": "FAIL",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/05_dualstack_routing_instance/configuration.conf",
+      "source_lines": "22–26",
+      "fact": "Un seul hôte externe qualifiant."
+    },
+    {
+      "scenario": "06_supervision_xml",
+      "cis_id": "6.10.1.2",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/06_supervision_xml/configuration.xml",
+      "source_lines": "19–24",
+      "fact": "Version v2 explicite dans le XML."
+    },
+    {
+      "scenario": "06_supervision_xml",
+      "cis_id": "6.10.1.5",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/06_supervision_xml/configuration.xml",
+      "source_lines": "19–24",
+      "fact": "Deny explicite dans le XML."
+    },
+    {
+      "scenario": "06_supervision_xml",
+      "cis_id": "6.10.6",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/06_supervision_xml/configuration.xml",
+      "source_lines": "19–24",
+      "fact": "Aucun élément Telnet actif dans system/services.",
+      "readings": {
+        "cis_configuration_audit": {
+          "status": "VALID",
+          "verdict": "PASS"
+        },
+        "effective_service": {
+          "status": "AMBIGUOUS",
+          "certainty": "Absence déclarative établie. État d’écoute non mesuré.",
+          "ambiguity": "Le défaut général et le CIS concordent. L’exception DHCP usine et l’état d’écoute n’ont pas été qualifiés historiquement pour cette image."
+        }
+      },
+      "references": [
+        "juniper_enable_remote_access",
+        "juniper_security_defaults"
+      ]
+    },
+    {
+      "scenario": "06_supervision_xml",
+      "cis_id": "6.10.8",
+      "corpus_expected": "PASS",
+      "status": "AMBIGUOUS",
+      "configuration_source": "Junos_6_tests/06_supervision_xml/configuration.xml",
+      "source_lines": "19–24",
+      "fact": "Aucun élément FTP actif dans system/services.",
+      "readings": {
+        "cis_configuration_audit": {
+          "status": "VALID",
+          "verdict": "PASS"
+        },
+        "effective_service": {
+          "status": "AMBIGUOUS",
+          "certainty": "Absence déclarative établie. État d’écoute non mesuré.",
+          "ambiguity": "Le défaut FTP de l’image historique n’est pas établi. Le CIS et la documentation générale Juniper divergent."
+        }
+      },
+      "references": [
+        "juniper_enable_remote_access",
+        "juniper_security_defaults"
+      ]
+    },
+    {
+      "scenario": "06_supervision_xml",
+      "cis_id": "6.18",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/06_supervision_xml/configuration.xml",
+      "source_lines": "18",
+      "fact": "UTC explicite."
+    },
+    {
+      "scenario": "06_supervision_xml",
+      "cis_id": "3.4",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/06_supervision_xml/configuration.xml",
+      "source_lines": "55–98",
+      "fact": "Trois unités et trois descriptions."
+    },
+    {
+      "scenario": "06_supervision_xml",
+      "cis_id": "3.8",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/06_supervision_xml/configuration.xml",
+      "source_lines": "83–97",
+      "fact": "Adresse IPv4 sur lo0.0."
+    },
+    {
+      "scenario": "06_supervision_xml",
+      "cis_id": "3.9",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/06_supervision_xml/configuration.xml",
+      "source_lines": "83–97",
+      "fact": "Une seule adresse inet de boucle dans l’instance par défaut."
+    },
+    {
+      "scenario": "06_supervision_xml",
+      "cis_id": "3.10",
+      "corpus_expected": "FAIL",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/06_supervision_xml/configuration.xml",
+      "source_lines": "83–97",
+      "fact": "Aucun attachement entrant sous family/inet de lo0.0."
+    },
+    {
+      "scenario": "06_supervision_xml",
+      "cis_id": "5.1",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/06_supervision_xml/configuration.xml",
+      "source_lines": "99–114",
+      "fact": "Le seul nom de communauté ne correspond ni à la liste CIS ni au motif d’audit CIS."
+    },
+    {
+      "scenario": "06_supervision_xml",
+      "cis_id": "5.2",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/06_supervision_xml/configuration.xml",
+      "source_lines": "99–114",
+      "fact": "L’unique communauté porte read-only."
+    },
+    {
+      "scenario": "06_supervision_xml",
+      "cis_id": "5.3",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/06_supervision_xml/configuration.xml",
+      "source_lines": "99–114",
+      "fact": "La communauté référence la liste définie. Une adresse est autorisée et une entrée de refus par défaut est déclarée.",
+      "ambiguity": "La forme client-address-list est documentée dans un modèle natif Junos publié pour une autre révision. La qualification exacte de l’export vMX historique, dont la représentation XML de default restrict, reste ouverte.",
+      "references": [
+        "juniper_snmp",
+        "junos_snmp_model_mirror"
+      ]
+    },
+    {
+      "scenario": "06_supervision_xml",
+      "cis_id": "6.7.1",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/06_supervision_xml/configuration.xml",
+      "source_lines": "48–53, 55–98",
+      "fact": "Une adresse de serveur périodique distincte des adresses locales."
+    },
+    {
+      "scenario": "06_supervision_xml",
+      "cis_id": "6.7.2",
+      "corpus_expected": "FAIL",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/06_supervision_xml/configuration.xml",
+      "source_lines": "48–53",
+      "fact": "Un seul serveur périodique. boot-server désigne la même adresse et ne se compte pas."
+    },
+    {
+      "scenario": "06_supervision_xml",
+      "cis_id": "6.7.3",
+      "corpus_expected": "NEEDS_REVIEW",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/06_supervision_xml/configuration.xml",
+      "source_lines": "48–53",
+      "fact": "Boot-server est présent. Aucune preuve de joignabilité OOB au démarrage.",
+      "references": [
+        "juniper_ntp_cli"
+      ]
+    },
+    {
+      "scenario": "06_supervision_xml",
+      "cis_id": "6.12.1",
+      "corpus_expected": "PASS",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/06_supervision_xml/configuration.xml",
+      "source_lines": "25–47",
+      "fact": "Une destination externe any/info. Le second hôte any/warning et le fichier local ne se comptent pas.",
+      "ambiguity": "La forme contents/name et le niveau XML sont corroborés par un export Junos officiel d’une autre version. Le corpus ne fournit pas de validation de schéma spécifique vMX 18.3R1.9.",
+      "references": [
+        "juniper_xml_hierarchy",
+        "juniper_syslog"
+      ]
+    },
+    {
+      "scenario": "06_supervision_xml",
+      "cis_id": "6.12.2",
+      "corpus_expected": "FAIL",
+      "status": "VALID",
+      "configuration_source": "Junos_6_tests/06_supervision_xml/configuration.xml",
+      "source_lines": "25–47",
+      "fact": "Une seule destination externe au niveau minimal. Warning ne couvre pas info.",
+      "ambiguity": "La forme contents/name et le niveau XML sont corroborés par un export Junos officiel d’une autre version. Le corpus ne fournit pas de validation de schéma spécifique vMX 18.3R1.9.",
+      "references": [
+        "juniper_xml_hierarchy",
+        "juniper_syslog"
+      ]
+    }
+  ]
+}

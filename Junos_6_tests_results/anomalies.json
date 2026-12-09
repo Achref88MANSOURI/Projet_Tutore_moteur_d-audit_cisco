@@ -1,0 +1,189 @@
+{
+  "confirmed_root_causes": [
+    {
+      "id": "J13-001",
+      "priority": "P0",
+      "severity": "high confidentiality impact",
+      "labs": [
+        "LAB-06"
+      ],
+      "category": "EVIDENCE_ERROR",
+      "secondary_categories": [
+        "NORMALIZATION_ERROR"
+      ],
+      "cis_controls_affected": [],
+      "outside_verdict_accuracy": true,
+      "expected": "No credential literal in any exported response field",
+      "observed": "Community is pseudonymized in its SNMP path but its literal survives as hostname and in derived evidence",
+      "configuration_lines": {
+        "LAB-06": [
+          5,
+          101
+        ]
+      },
+      "responsible": [
+        {
+          "file": "routeur/juniper/normalize.py",
+          "symbol": "_redact",
+          "line": 52
+        },
+        {
+          "file": "routeur/juniper/operation.py",
+          "symbol": "analyze_request",
+          "line": 42
+        }
+      ],
+      "root_cause": "Redaction follows the semantic location only; a credential repeated in a different field is not masked there.",
+      "evidence": "secret_masking_diagnosis.json",
+      "raw_secret_in_report": false,
+      "technical_reference": "Reproduced on the unmodified public transaction; input hostname and community are equal in memory.",
+      "proposed_correction": "Mask exports across fields after internal identity/evaluation resolution, with consistent aliases and proof references; retain useful nonsecret classifications.",
+      "recommended_regression": "Reuse a credential in hostname, description and banner; assert absence of its literal across the full public response without altering audit decisions.",
+      "implemented": false
+    },
+    {
+      "id": "J13-002",
+      "priority": "P1",
+      "severity": "cross-format normalization and evidence defect",
+      "labs": [
+        "LAB-06"
+      ],
+      "category": "NORMALIZATION_ERROR",
+      "secondary_categories": [
+        "EVIDENCE_ERROR"
+      ],
+      "cis_controls_affected": [
+        "6.12.1",
+        "6.12.2"
+      ],
+      "additional_observed_control_outside_oracle": "5.4 (excluded from accuracy)",
+      "expected": "One any/info host, second host any/warning; native XML list values usable by canonical audit consumers",
+      "observed": "Native contents/client-address-list wrappers survive without compatibility issues; consumer sees zero qualifying syslog hosts",
+      "configuration_lines": {
+        "LAB-06": [
+          25,
+          30,
+          37,
+          44,
+          105,
+          109,
+          111,
+          112,
+          113
+        ]
+      },
+      "responsible": [
+        {
+          "file": "routeur/juniper/parser.py",
+          "symbol": "_xml.visit",
+          "line": 168
+        },
+        {
+          "file": "routeur/juniper/normalize.py",
+          "symbol": "normalize",
+          "line": 129
+        },
+        {
+          "file": "routeur/juniper/rules.py",
+          "symbol": "_syslog_hosts",
+          "line": 1158
+        }
+      ],
+      "root_cause": "The XML structural representation and rule path contract are not projected into a common semantic path vocabulary.",
+      "evidence": "xml_diagnosis.json; LAB-06/diagnostics.json; original configuration lines",
+      "technical_reference": "Official Juniper contents/name XML examples and Juniper-authored SNMP YANG; exact historical schema qualification remains open.",
+      "proposed_correction": "Project recognized XML containers during normalization, preserve declarations and provenance; unsupported shapes must disqualify absence-based decisions.",
+      "recommended_regression": "XML/set parity for syslog selectors and client lists, actual qualifying count 1, inactive entries, namespace and instance scope; preserve physical lines.",
+      "implemented": false
+    },
+    {
+      "id": "J13-003",
+      "priority": "P2",
+      "severity": "overconservative verdict in declared static scope",
+      "labs": [
+        "LAB-01",
+        "LAB-03",
+        "LAB-04",
+        "LAB-05",
+        "LAB-06"
+      ],
+      "category": "SCOPE_ERROR",
+      "secondary_categories": [
+        "AUDIT_RULE_ERROR",
+        "DEFAULT_VALUE_ERROR"
+      ],
+      "cis_controls_affected": [
+        "6.10.6",
+        "6.10.8"
+      ],
+      "divergence_count": 10,
+      "expected": "PASS in the CIS configuration-only absence test under complete committed coverage and resolved inheritance",
+      "observed": "NEEDS_REVIEW because the helper requests an effective listener state/default",
+      "configuration_lines": {
+        "LAB-01": [
+          16,
+          21
+        ],
+        "LAB-03": [
+          16,
+          21
+        ],
+        "LAB-04": [
+          2,
+          8,
+          13,
+          14,
+          15,
+          16
+        ],
+        "LAB-05": [
+          16,
+          21
+        ],
+        "LAB-06": [
+          19,
+          24
+        ]
+      },
+      "responsible": [
+        {
+          "file": "routeur/juniper/rules.py",
+          "symbol": "_listener_state",
+          "line": 124
+        },
+        {
+          "file": "routeur/juniper/rules.py",
+          "symbol": "_listener_prohibited",
+          "line": 134
+        },
+        {
+          "file": "routeur/juniper/rules.py",
+          "symbol": "AUTOMATED_RULES",
+          "line": 1378
+        }
+      ],
+      "root_cause": "A static declaration audit is coupled to a stronger operational listener-state requirement.",
+      "evidence": "normative_review.json; adjudication.json; per-LAB comparisons",
+      "technical_reference": "CIS printed pp.427/431; FTP default conflict p.432 versus general Juniper defaults; factory DHCP exception.",
+      "proposed_correction": "Explicitly separate the CIS static scope from effective state; use covered active configuration for the former and retain operational uncertainty for the latter. Do not inject an unqualified FTP default.",
+      "recommended_regression": "Complete/incomplete/candidate snapshots, active service FAIL, local deactivate, applied/unapplied groups and banner words; keep effective-state uncertainty distinct.",
+      "implemented": false
+    }
+  ],
+  "corpus_errors_confirmed": [],
+  "conditional_corpus_ambiguities": [
+    "Five absent-FTP PASS expectations when interpreted as effective listener-state proof"
+  ],
+  "legitimate_unknowns": [
+    {
+      "lab": "LAB-01",
+      "cis_id": "6.7.3",
+      "reason": "No boot-time OOB reachability/DNS observation"
+    },
+    {
+      "lab": "LAB-06",
+      "cis_id": "6.7.3",
+      "reason": "No boot-time OOB reachability/DNS observation"
+    }
+  ]
+}

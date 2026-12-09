@@ -165,7 +165,7 @@ Ouvrir [http://127.0.0.1:8000](http://127.0.0.1:8000). Le serveur écoute sur `1
 
 ## Collecte des observations
 
-Collecter les sorties sur le même équipement que la configuration et à un moment représentatif de son état. Enregistrer un fichier TXT par commande, avec son invite et son écho. Éviter les filtres et la pagination, puis déclarer la complétude réelle. Utiliser les commandes et arguments demandés par le moteur. Les crochets signalent un argument facultatif.
+Collecter les sorties sur le même équipement que la configuration et à un moment représentatif de son état. Enregistrer un fichier TXT par commande, avec son invite et son écho. Éviter les filtres et la pagination, puis déclarer la complétude réelle. Dans **Compléter l’audit**, suivre les demandes du moteur ou ouvrir **Ajouter une capture parmi les commandes disponibles**. Le sélecteur affiche les commandes prises en charge pour le référentiel courant. Les crochets signalent un argument facultatif.
 
 | Registre | Domaine | Commandes disposant d’un adaptateur |
 | --- | --- | --- |
@@ -212,7 +212,7 @@ Le dossier de sortie doit être nouveau et distinct du fichier d’entrée. Il r
 | Méthode | Route | Rôle |
 | --- | --- | --- |
 | `GET` | `/api/health` | Indique l’état du serveur, le contrat et la disponibilité du point d’entrée. |
-| `GET` | `/api/catalog` | Expose le catalogue, le périmètre, les familles et les capacités opérationnelles. |
+| `GET` | `/api/catalog` | Expose le catalogue, le périmètre, les familles et les commandes opérationnelles avec leurs arguments. |
 | `GET` | `/api/manifest` | Expose le manifeste des contrôles et les métadonnées de leurs règles. |
 | `POST` | `/api/normalize` | Normalise la CLI et retourne `normalized` et `duration_ms`. |
 | `POST` | `/api/audit` | Valide un `normalized` importé et retourne une projection JSON de l’audit avec les diagnostics. |
@@ -454,3 +454,26 @@ Les [chiffres des catalogues](#référentiels-et-périmètre) décrivent le pér
 Ce travail s’inscrit dans un projet tutoré de **SUP’COM** consacré à l’audit et à l’analyse des configurations de routeurs, proxys et SD-WAN. Le dépôt réalise la chaîne d’analyse des configurations de routeurs Cisco.
 
 **Auteurs** · Achref Mansouri et Mohamed Amine Ouni.
+
+## Juniper Junos OS — MX/vMX
+
+Le pipeline Junos accepte les configurations hiérarchiques, `display set` et XML. Il conserve les faits natifs et leur provenance dans une enveloppe versionnée autour de `RouterContractV1`. Le catalogue CIS Juniper OS v2.1.0 contient 178 recommandations : 148 évaluateurs et 30 revues manuelles. Un évaluateur peut conclure `NEEDS_REVIEW`; ce nombre ne signifie pas 148 contrôles automatiquement validés. Voir la [couverture et ses limites](docs/juniper/COVERAGE_REPORT.md) et les [validations](docs/juniper/VALIDATION_REPORT.md).
+
+Exemple complet, depuis la racine du dépôt, avec une configuration **synthétique**. Le dossier de sortie doit être nouveau :
+
+```powershell
+.\.venv\Scripts\python.exe routeur/audit_cli.py routeur/tests/juniper_fixtures/scenarios/provider_edge.conf --output tmp/junos-example --benchmark CIS_JUNIPER_OS_V2_1_0 --os-family junos --configuration-source committed --input-completeness complete --source-format hierarchical --profile-level 2
+```
+
+L'archive contient `normalized.json`, `audit.json` et `report.html`. Pour une analyse enrichie, utiliser `scenarios/enriched.conf` et ajouter `--observations routeur/tests/juniper_fixtures/scenarios/enriched_version.json`; l'archive contient alors aussi `operational_evidence.json`. Un contexte métier local peut être fourni avec `--context chemin/context.json`, par exemple `{"required_management_services":["ssh"]}`. N'indiquer `complete` et `committed` que si la provenance et la portée de l'entrée le justifient.
+
+Pour la normalisation seule :
+
+```powershell
+.\.venv\Scripts\python.exe routeur/cli.py routeur/tests/juniper_fixtures/scenarios/provider_edge.conf --output tmp/junos-normalized --os-family junos
+.\.venv\Scripts\python.exe routeur/webapp.py
+```
+
+Dans le dashboard local, choisir Juniper Junos, la source et sa complétude, puis le profil CIS. Le contexte JSON et les captures manuelles restent séparés. Le serveur écoute sur `127.0.0.1:8000`; aucun accès à un routeur ni aucune remédiation ne sont exécutés. L'API `/api/analyze` utilise les mêmes champs, avec `os_family: "junos"` et `benchmark: "CIS_JUNIPER_OS_V2_1_0"`.
+
+Documentation : [architecture](docs/juniper/ARCHITECTURE_DECISION.md), [mapping](docs/juniper/NORMALIZATION_MAPPING.md), [preuves opérationnelles](docs/juniper/OPERATIONAL_EVIDENCE.md), [matrice CIS](docs/juniper/CIS_CONTROL_MATRIX.json), [sources](docs/juniper/SOURCES.md), [checkpoint](docs/juniper/PROGRESS.md). Les versions historiques du benchmark ne constituent pas une validation de toutes les versions Junos; les exigences cryptographiques de 2020 sont signalées séparément d'une politique moderne.

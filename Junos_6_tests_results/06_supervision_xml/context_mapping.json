@@ -1,0 +1,37 @@
+{
+  "source": {
+    "device_role": "Export XML de style natif, SNMP lecture seule avec liste client, NTP boot déclaré mais preuve opérationnelle absente.",
+    "management_interface": "fxp0.0",
+    "management_subnet": "192.0.2.0/24",
+    "expected_ntp_and_syslog_hosts_external_to_device": true,
+    "boot_reachability_evidence": null
+  },
+  "mapped": {
+    "role": "Export XML de style natif, SNMP lecture seule avec liste client, NTP boot déclaré mais preuve opérationnelle absente.",
+    "required_management_services": null,
+    "approved_management_networks": [
+      "192.0.2.0/24"
+    ],
+    "expected_routing_protocols": null,
+    "expected_external_aaa": null,
+    "required_dhcp_service": null,
+    "required_lldp": null,
+    "unused_interfaces": null,
+    "external_interfaces": null,
+    "internal_prefixes": null,
+    "oob_management_interfaces": [
+      "fxp0.0"
+    ],
+    "firewall_filter_purposes": {},
+    "approved_exceptions": [],
+    "automation_accounts": null,
+    "emergency_account": null,
+    "non_auth_vrrp_protected": null,
+    "bgp_peer_hop_limits": {},
+    "approved_ca_fingerprints": null
+  },
+  "notes": [
+    "platform is scenario.platform_assumed (declared test hypothesis)",
+    "junos_version_assumed is not injected; software version comes only from config"
+  ]
+}

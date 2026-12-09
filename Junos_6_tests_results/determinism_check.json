@@ -1,0 +1,13 @@
+{
+  "identical_comparison_csvs_across_two_runs": true,
+  "sha256": {
+    "parsing_comparison.csv": "59977b9d670e1e3199d8a2546dfcbf5465fa00a83873479bda9f1fe32f0033e9",
+    "normalization_comparison.csv": "965a3088c4ab595eae55adab5f427cef7e5762547ae761fbcdd0cd5ed7aa37ee",
+    "audit_comparison.csv": "e36009f30b57818903a2801b37a06569a8f59f5d031161914ec8a88eb07cb8c6"
+  },
+  "excluded_from_byte_comparison": [
+    "timings",
+    "public operation UUIDs"
+  ],
+  "source_file_note": "Public API uses input; direct stages use the basename. This declared label difference does not change data."
+}

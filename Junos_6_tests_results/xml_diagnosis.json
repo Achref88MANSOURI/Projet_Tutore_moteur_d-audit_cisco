@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "phase": "J13.1",
+  "lab": "LAB-06",
+  "scenario": "06_supervision_xml",
+  "classification": "XML_SEMANTIC_NORMALIZATION_DEFECT",
+  "severity": {
+    "level": "high",
+    "basis": "Un défaut de parité entre formats produit un faux FAIL sur un contrôle automatisé applicable et compte mal les destinations pour le seuil suivant. Gravité proposée pour le défaut logiciel."
+  },
+  "artifacts": {
+    "configuration": "Junos_6_tests/06_supervision_xml/configuration.xml",
+    "oracle": "Junos_6_tests/06_supervision_xml/expected.json",
+    "public_response": "Junos_6_tests_results/LAB-06/public_response.json",
+    "corpus_review": "Junos_6_tests_results/corpus_review.json",
+    "normative_review": "Junos_6_tests_results/normative_review.json"
+  },
+  "provenance": {
+    "raw_sha256_matches_corpus_and_public_document_ids": true,
+    "public_operation_id_matches_provenance": true,
+    "source_kind": "committed",
+    "input_completeness": "complete",
+    "source_format": "xml",
+    "platform_assumption": "vmx",
+    "declared_version": "18.3R1.9",
+    "fact_source_file": "input",
+    "finding_source_lines": {
+      "6.12.1": [[30], [37]],
+      "6.12.2": [[30], [37]],
+      "5.4": [[109], [111, 112, 113]]
+    }
+  },
+  "syslog": {
+    "configuration_lines": [25, 47],
+    "expected_qualifying_external_hosts": ["192.0.2.20"],
+    "observed_qualifying_external_hosts": [],
+    "observed_external_host_inventory": ["192.0.2.20", "192.0.2.21"],
+    "reason": "Le bloc XML contents regroupe la facility name=any et la sévérité. Le second hôte utilise warning et messages est un fichier local.",
+    "path_comparisons": [
+      {
+        "observed_xml": ["system", "syslog", "host", "192.0.2.20", "contents", "any", "info"],
+        "semantic_path_used_by_evaluator": ["system", "syslog", "host", "192.0.2.20", "any", "info"],
+        "source_lines": [30]
+      },
+      {
+        "observed_xml": ["system", "syslog", "host", "192.0.2.21", "contents", "any", "warning"],
+        "equivalent_set_path": ["system", "syslog", "host", "192.0.2.21", "any", "warning"],
+        "source_lines": [37]
+      },
+      {
+        "observed_xml": ["system", "syslog", "file", "messages", "contents", "any", "notice"],
+        "equivalent_set_path": ["system", "syslog", "file", "messages", "any", "notice"],
+        "source_lines": [44]
+      }
+    ],
+    "findings": [
+      {
+        "cis_id": "6.12.1",
+        "expected": "PASS",
+        "observed": "FAIL",
+        "applicability": "APPLICABLE",
+        "score": "MISMATCH",
+        "classification": "FALSE_FAIL"
+      },
+      {
+        "cis_id": "6.12.2",
+        "expected": "FAIL",
+        "observed": "FAIL",
+        "applicability": "APPLICABLE",
+        "score": "MATCH",
+        "classification": "MATCH_WITH_INCORRECT_QUALIFYING_COUNT"
+      }
+    ]
+  },
+  "snmp": {
+    "classification": "ADDITIONAL_XML_PATH_MISMATCH",
+    "paths": [
+      {
+        "observed_xml": ["snmp", "client-list", "NMS", "client-address-list", "default", "restrict"],
+        "equivalent_set_path": ["snmp", "client-list", "NMS", "default", "restrict"],
+        "source_lines": [109]
+      },
+      {
+        "observed_xml": ["snmp", "client-list", "NMS", "client-address-list", "192.0.2.40/32"],
+        "equivalent_set_path": ["snmp", "client-list", "NMS", "192.0.2.40/32"],
+        "source_lines": [111, 112, 113]
+      }
+    ],
+    "findings": [
+      {
+        "cis_id": "5.3",
+        "expected": "PASS",
+        "observed": "PASS",
+        "score": "MATCH",
+        "reason": "Le contrôle vérifie que la liste référencée existe. Le chemin de la liste parente est conservé."
+      },
+      {
+        "cis_id": "5.4",
+        "expected": null,
+        "observed": "FAIL",
+        "applicability": "APPLICABLE",
+        "score": "OUT_OF_SCOPE_NO_ORACLE",
+        "reason": "Le contrôle recherche directement default/restrict sous la liste. Le verdict set sert à isoler la différence de représentation."
+      }
+    ]
+  },
+  "code_path": [
+    {"file": "routeur/juniper/parser.py", "symbol": "_xml.visit", "lines": [168, 188], "observation": "La visite générique ajoute le tag puis le texte de name, propage l'activité et attribue les lignes du nœud terminal."},
+    {"file": "routeur/juniper/normalize.py", "symbol": "normalize / _expand_compounds", "lines": [19, 41, 129, 132, 186], "observation": "Aucun des deux chemins XML concernés ne reçoit de projection sémantique. Les segments restent présents dans les faits et déclarations publics."},
+    {"file": "routeur/juniper/evaluation.py", "symbol": "View.children / View.has", "lines": [64, 68], "observation": "La lecture retrouve les noms d'hôtes puis teste les préfixes des faits actifs."},
+    {"file": "routeur/juniper/rules.py", "symbol": "_syslog_hosts", "lines": [1158, 1166], "observation": "La règle compte les hôtes distincts où any/info ou any/any apparaît directement sous l'hôte. Sur la portée complète, zéro résultat produit FAIL."},
+    {"file": "routeur/juniper/rules.py", "symbol": "_syslog_files / _snmp_client_lists / AUTOMATED_RULES[5.4]", "lines": [628, 638, 1169, 1176, 1291], "observation": "Les sélecteurs des fichiers locaux utilisent aussi des chemins directs. 5.3 examine le lien vers la liste et 5.4 cherche sa restriction par défaut."}
+  ],
+  "in_memory_reproduction": {
+    "interfaces": ["juniper.parser.parse", "juniper.normalize.normalize", "juniper.evaluation.View", "juniper.audit.audit_configuration"],
+    "parameters": {"input_completeness": "complete", "source_kind": "committed", "platform": "vmx"},
+    "minimal_cases": [
+      {"format": "xml", "controls": {"6.12.1": "FAIL", "6.12.2": "FAIL", "5.4": "FAIL"}},
+      {"format": "set", "controls": {"6.12.1": "PASS", "6.12.2": "FAIL", "5.4": "PASS"}}
+    ],
+    "observations": [
+      "Les deux entrées contiennent un hôte any/info, un hôte any/warning et la même liste SNMP avec une restriction par défaut et un préfixe autorisé.",
+      "Le fichier LAB-06 relu en mémoire reproduit les verdicts de la réponse publique.",
+      "Les chemins syslog de parse, facts et declarations concordent pour chaque entrée."
+    ]
+  },
+  "future_correction": {
+    "proposal": "Projeter les formes XML reconnues vers les chemins sémantiques en normalisation Junos, avant la résolution. Restreindre contents aux sélecteurs de system/syslog/host et system/syslog/file. Qualifier les formes de client-address-list avant de projeter les entrées SNMP. Garder la déclaration XML, son activité, ses lignes et sa portée. Recalculer les indices littéraux du chemin projeté. Les formes inconnues susceptibles de modifier un résultat doivent laisser la preuve indéterminée pour leur portée.",
+    "regression_tests": [
+      "Parité des faits XML, set et hiérarchiques et vérification des lignes de preuve de LAB-06.",
+      "Syslog à zéro, une ou deux destinations valides, variantes any/any et any/warning, répétition du même hôte, fichier local exclu du comptage et sélecteurs locaux positifs.",
+      "Collections SNMP avec restriction explicite, entrée par adresse, absence de restriction et forme inconnue. Conserver 5.4 hors du score LAB-06.",
+      "Désactivation sur le conteneur, le sélecteur et le nœud terminal, application de groupe qualifiée, héritage non résolu et balise homonyme hors de la portée attendue."
+    ]
+  },
+  "references": [
+    {"url": "https://www.juniper.net/documentation/en_US/day-one-books/archive/DO_Navigating_Junos_XML_Hierarchy.pdf#page=13", "scope": "Export Junos officiel d'une autre version. L'exemple syslog file corrobore contents/name et le niveau XML. La revue normative locale couvre l'application à LAB-06."},
+    {"url": "https://www.juniper.net/documentation/us/en/software/junos/network-mgmt/topics/topic-map/system-logging.html", "scope": "Sémantique Junos des niveaux de syslog."},
+    {"url": "https://www.netconfcentral.org/modules/junos-conf-snmp/2019-01-01/source/raw/", "scope": "Modèle d'auteur Juniper pour 21.3R1.9. Les sections client-address-list et client-address-object corroborent l'enveloppe, la clé name et restrict. Le type ipprefix de name ne qualifie pas la représentation spéciale de default dans le corpus historique."}
+  ],
+  "limitations": [
+    "Schéma XML exact vMX 18.3R1.9, commit check et comportement sur équipement non validés.",
+    "Configuration de laboratoire synthétique. Le type de source est une métadonnée d'entrée, sans attestation d'équipement.",
+    "L'impact sur 6.12.3 à 6.12.6 est plausible par inspection de _syslog_files et reste hors oracle pour LAB-06."
+  ]
+}

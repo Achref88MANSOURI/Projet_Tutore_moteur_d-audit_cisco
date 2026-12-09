@@ -1,0 +1,151 @@
+{
+  "scenario": "06_supervision_xml",
+  "benchmark": "CIS Juniper OS v2.1.0",
+  "facts_semantic_oracle": {
+    "hostname": "LAB-NMS-06",
+    "ssh": {
+      "enabled": true,
+      "version": "v2",
+      "root_login": "deny"
+    },
+    "snmp_communities": [
+      {
+        "label": "communauté fictive non commune",
+        "authorization": "read-only",
+        "client_list": "NMS"
+      }
+    ],
+    "snmp_client_lists": {
+      "NMS": {
+        "default": "restrict",
+        "allowed": [
+          "192.0.2.40/32"
+        ]
+      }
+    },
+    "ntp_servers": [
+      "192.0.2.30"
+    ],
+    "ntp_boot_server": "192.0.2.30",
+    "syslog_any_info_hosts": [
+      "192.0.2.20"
+    ],
+    "syslog_hosts": {
+      "192.0.2.20": "info",
+      "192.0.2.21": "warning"
+    },
+    "loopback": {
+      "lo0.0": {
+        "inet": [
+          "192.0.2.106/32"
+        ],
+        "input_filter": null
+      }
+    }
+  },
+  "expected_findings": [
+    {
+      "cis_id": "6.10.1.2",
+      "expected": "PASS",
+      "reason": "SSH explicitement v2",
+      "cis_printed_page_start": 334
+    },
+    {
+      "cis_id": "6.10.1.5",
+      "expected": "PASS",
+      "reason": "root-login deny explicite",
+      "cis_printed_page_start": 340
+    },
+    {
+      "cis_id": "6.10.6",
+      "expected": "PASS",
+      "reason": "Telnet absent de la configuration effective complète",
+      "cis_printed_page_start": 427
+    },
+    {
+      "cis_id": "6.10.8",
+      "expected": "PASS",
+      "reason": "FTP absent de la configuration effective complète",
+      "cis_printed_page_start": 431
+    },
+    {
+      "cis_id": "6.18",
+      "expected": "PASS",
+      "reason": "UTC explicite",
+      "cis_printed_page_start": 476
+    },
+    {
+      "cis_id": "3.4",
+      "expected": "PASS",
+      "reason": "Toutes les unités décrites",
+      "cis_printed_page_start": 86
+    },
+    {
+      "cis_id": "3.8",
+      "expected": "PASS",
+      "reason": "Adresse IPv4 lo0.0",
+      "cis_printed_page_start": 94
+    },
+    {
+      "cis_id": "3.9",
+      "expected": "PASS",
+      "reason": "Une adresse IPv4 loopback",
+      "cis_printed_page_start": 96
+    },
+    {
+      "cis_id": "3.10",
+      "expected": "FAIL",
+      "reason": "Pas de filtre entrant lo0",
+      "cis_printed_page_start": 98
+    },
+    {
+      "cis_id": "5.1",
+      "expected": "PASS",
+      "reason": "Aucune communauté de la liste CIS des noms courants",
+      "cis_printed_page_start": 185
+    },
+    {
+      "cis_id": "5.2",
+      "expected": "PASS",
+      "reason": "Communauté read-only",
+      "cis_printed_page_start": 187
+    },
+    {
+      "cis_id": "5.3",
+      "expected": "PASS",
+      "reason": "Communauté associée à la liste NMS définie",
+      "cis_printed_page_start": 189
+    },
+    {
+      "cis_id": "6.7.1",
+      "expected": "PASS",
+      "reason": "Un serveur externe distinct du routeur",
+      "cis_printed_page_start": 288
+    },
+    {
+      "cis_id": "6.7.2",
+      "expected": "FAIL",
+      "reason": "Un serveur externe (boot-server ne compte pas)",
+      "cis_printed_page_start": 291
+    },
+    {
+      "cis_id": "6.7.3",
+      "expected": "NEEDS_REVIEW",
+      "reason": "Aucune preuve de joignabilité OOB au boot",
+      "cis_printed_page_start": 294
+    },
+    {
+      "cis_id": "6.12.1",
+      "expected": "PASS",
+      "reason": "Un hôte any/info",
+      "cis_printed_page_start": 449
+    },
+    {
+      "cis_id": "6.12.2",
+      "expected": "FAIL",
+      "reason": "Second hôte seulement warning",
+      "cis_printed_page_start": 452
+    }
+  ],
+  "scope": "Oracle partiel annoté indépendamment. Aucun verdict attendu pour les contrôles non listés. PASS/FAIL supposent les métadonnées de test et une résolution fiable des faits; NEEDS_REVIEW est sûr si une preuve indispensable manque, mais un écart sur un cas conclusif doit être diagnostiqué."
+}

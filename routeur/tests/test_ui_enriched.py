@@ -11,8 +11,9 @@ from webapp import Handler, LocalServer, get_catalog_metadata
 
 
 def test_capabilities_follow_live_parser_registry():
-    from show_parsers.registry import REGISTRY
-    from schemas.operational_evidence_v1 import MAX_CAPTURES, MAX_CAPTURE_BYTES, MAX_TOTAL_BYTES
+    from audit.catalog.xe17_loader import BENCHMARK_ID
+    from show_parsers.registry import REGISTRY, XE17_REGISTRY
+    from schemas.operational_evidence_v1 import COMMAND_ARGUMENT_PATTERNS, MAX_CAPTURES, MAX_CAPTURE_BYTES, MAX_TOTAL_BYTES
 
     metadata = get_catalog_metadata()
     assert metadata['audit_profile']['eligible_controls'] == 88
@@ -23,6 +24,13 @@ def test_capabilities_follow_live_parser_registry():
         'max_captures': MAX_CAPTURES,
         'max_capture_bytes': MAX_CAPTURE_BYTES,
         'max_total_bytes': MAX_TOTAL_BYTES,
+        'command_arguments': {'show line': {'pattern': COMMAND_ARGUMENT_PATTERNS['show line'], 'required': False}},
+    }
+    xe = get_catalog_metadata(BENCHMARK_ID)['operational_input']
+    assert xe['supported_commands'] == [name for name, adapter in XE17_REGISTRY.items() if adapter is not None]
+    assert xe['command_arguments'] == {
+        name: {'pattern': pattern, 'required': name == 'show ip interface'}
+        for name, pattern in COMMAND_ARGUMENT_PATTERNS.items()
     }
 
 

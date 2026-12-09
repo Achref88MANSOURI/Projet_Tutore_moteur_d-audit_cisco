@@ -1,0 +1,331 @@
+{
+  "status": "J13_VALIDATION_COMPLETE",
+  "labs": [
+    {
+      "lab": "LAB-01",
+      "scenario": "01_baseline_durcie",
+      "format": "hierarchical",
+      "parsed_fact_count": 40,
+      "normalized_fact_count": 40,
+      "expected_facts": 12,
+      "parse_counts": {
+        "CORRECT": 12
+      },
+      "normalization_counts": {
+        "CORRECT": 12
+      },
+      "normalization_information_losses": 0,
+      "consumer_path_incompatibilities": 0,
+      "catalog_findings": 178,
+      "audit_counts": {
+        "PASS": 33,
+        "FAIL": 39,
+        "NEEDS_REVIEW": 43,
+        "NOT_APPLICABLE": 63
+      },
+      "verdict_comparisons": {
+        "MATCH": 12,
+        "INDETERMINATE": 2
+      },
+      "timings_seconds": {
+        "parse": 0.004356899997219443,
+        "normalization_net": 0.010837199981324375,
+        "normalizer_internal_parse": 0.0020973000209778547,
+        "normalization_wall_including_reparse": 0.01293450000230223,
+        "audit": 0.17570610000984743,
+        "total_measured_stage_calls": 0.1929975000093691,
+        "deduplicated_stage_sum_calculated": 0.19090019998839125
+      }
+    },
+    {
+      "lab": "LAB-02",
+      "scenario": "02_legacy_non_conforme",
+      "format": "set",
+      "parsed_fact_count": 27,
+      "normalized_fact_count": 27,
+      "expected_facts": 19,
+      "parse_counts": {
+        "CORRECT": 17,
+        "NOT_COMPARABLE": 2
+      },
+      "normalization_counts": {
+        "CORRECT": 17,
+        "NOT_COMPARABLE": 2
+      },
+      "normalization_information_losses": 0,
+      "consumer_path_incompatibilities": 0,
+      "catalog_findings": 178,
+      "audit_counts": {
+        "PASS": 23,
+        "FAIL": 56,
+        "NEEDS_REVIEW": 40,
+        "NOT_APPLICABLE": 59
+      },
+      "verdict_comparisons": {
+        "MATCH": 17
+      },
+      "timings_seconds": {
+        "parse": 0.0022905000078026205,
+        "normalization_net": 0.00355429996852763,
+        "normalizer_internal_parse": 0.0012894000101368874,
+        "normalization_wall_including_reparse": 0.004843699978664517,
+        "audit": 0.10605440000654198,
+        "total_measured_stage_calls": 0.11318859999300912,
+        "deduplicated_stage_sum_calculated": 0.11189919998287223
+      }
+    },
+    {
+      "lab": "LAB-03",
+      "scenario": "03_pe_bgp_multi_voisins",
+      "format": "hierarchical",
+      "parsed_fact_count": 38,
+      "normalized_fact_count": 38,
+      "expected_facts": 19,
+      "parse_counts": {
+        "CORRECT": 13,
+        "UNRESOLVED": 6
+      },
+      "normalization_counts": {
+        "CORRECT": 13,
+        "UNRESOLVED": 6
+      },
+      "normalization_information_losses": 0,
+      "consumer_path_incompatibilities": 0,
+      "catalog_findings": 178,
+      "audit_counts": {
+        "PASS": 33,
+        "FAIL": 42,
+        "NEEDS_REVIEW": 42,
+        "NOT_APPLICABLE": 61
+      },
+      "verdict_comparisons": {
+        "MATCH": 12,
+        "INDETERMINATE": 2
+      },
+      "timings_seconds": {
+        "parse": 0.0039049000188242644,
+        "normalization_net": 0.00408480002079159,
+        "normalizer_internal_parse": 0.0017723999917507172,
+        "normalization_wall_including_reparse": 0.005857200012542307,
+        "audit": 0.13879309999174438,
+        "total_measured_stage_calls": 0.14855520002311096,
+        "deduplicated_stage_sum_calculated": 0.14678280003136024
+      }
+    },
+    {
+      "lab": "LAB-04",
+      "scenario": "04_groupes_inactivite",
+      "format": "set",
+      "parsed_fact_count": 26,
+      "normalized_fact_count": 22,
+      "expected_facts": 15,
+      "parse_counts": {
+        "CORRECT": 10,
+        "UNRESOLVED": 5
+      },
+      "normalization_counts": {
+        "CORRECT": 15
+      },
+      "normalization_information_losses": 0,
+      "consumer_path_incompatibilities": 0,
+      "catalog_findings": 178,
+      "audit_counts": {
+        "PASS": 32,
+        "FAIL": 41,
+        "NEEDS_REVIEW": 42,
+        "NOT_APPLICABLE": 63
+      },
+      "verdict_comparisons": {
+        "MATCH": 9,
+        "INDETERMINATE": 2
+      },
+      "timings_seconds": {
+        "parse": 0.0022533000155817717,
+        "normalization_net": 0.003522100014379248,
+        "normalizer_internal_parse": 0.001278299983823672,
+        "normalization_wall_including_reparse": 0.00480039999820292,
+        "audit": 0.09695180002017878,
+        "total_measured_stage_calls": 0.10400550003396347,
+        "deduplicated_stage_sum_calculated": 0.1027272000501398
+      }
+    },
+    {
+      "lab": "LAB-05",
+      "scenario": "05_dualstack_routing_instance",
+      "format": "hierarchical",
+      "parsed_fact_count": 40,
+      "normalized_fact_count": 40,
+      "expected_facts": 15,
+      "parse_counts": {
+        "CORRECT": 15
+      },
+      "normalization_counts": {
+        "CORRECT": 15
+      },
+      "normalization_information_losses": 0,
+      "consumer_path_incompatibilities": 0,
+      "catalog_findings": 178,
+      "audit_counts": {
+        "PASS": 31,
+        "FAIL": 45,
+        "NEEDS_REVIEW": 42,
+        "NOT_APPLICABLE": 60
+      },
+      "verdict_comparisons": {
+        "MATCH": 10,
+        "INDETERMINATE": 2
+      },
+      "timings_seconds": {
+        "parse": 0.0033377000072505325,
+        "normalization_net": 0.005023300007451326,
+        "normalizer_internal_parse": 0.0020506999862845987,
+        "normalization_wall_including_reparse": 0.007073999993735924,
+        "audit": 0.20995899999979883,
+        "total_measured_stage_calls": 0.2203707000007853,
+        "deduplicated_stage_sum_calculated": 0.2183200000145007
+      }
+    },
+    {
+      "lab": "LAB-06",
+      "scenario": "06_supervision_xml",
+      "format": "xml",
+      "parsed_fact_count": 24,
+      "normalized_fact_count": 24,
+      "expected_facts": 15,
+      "parse_counts": {
+        "CORRECT": 14,
+        "NOT_COMPARABLE": 1
+      },
+      "normalization_counts": {
+        "CORRECT": 14,
+        "NOT_COMPARABLE": 1
+      },
+      "normalization_information_losses": 0,
+      "consumer_path_incompatibilities": 5,
+      "catalog_findings": 178,
+      "audit_counts": {
+        "PASS": 30,
+        "FAIL": 46,
+        "NEEDS_REVIEW": 43,
+        "NOT_APPLICABLE": 59
+      },
+      "verdict_comparisons": {
+        "MATCH": 14,
+        "INDETERMINATE": 2,
+        "FALSE_FAIL": 1
+      },
+      "timings_seconds": {
+        "parse": 0.0013869999966118485,
+        "normalization_net": 0.0030433000065386295,
+        "normalizer_internal_parse": 0.0006600999913644046,
+        "normalization_wall_including_reparse": 0.003703399997903034,
+        "audit": 0.09655499999644235,
+        "total_measured_stage_calls": 0.10164539999095723,
+        "deduplicated_stage_sum_calculated": 0.10098529999959283
+      }
+    }
+  ],
+  "independent_verdict_expectations": 85,
+  "distinct_controls": 18,
+  "unannotated_catalog_results_excluded_from_accuracy": 983,
+  "expected_semantic_facts": 95,
+  "parse_counts": {
+    "CORRECT": 81,
+    "NOT_COMPARABLE": 3,
+    "UNRESOLVED": 11
+  },
+  "normalization_counts": {
+    "CORRECT": 86,
+    "NOT_COMPARABLE": 3,
+    "UNRESOLVED": 6
+  },
+  "audit_raw_comparisons": {
+    "MATCH": 74,
+    "INDETERMINATE": 10,
+    "FALSE_FAIL": 1
+  },
+  "confusion_matrix_rows_expected_columns_observed": {
+    "PASS": {
+      "PASS": 44,
+      "FAIL": 1,
+      "NEEDS_REVIEW": 10,
+      "NOT_APPLICABLE": 0
+    },
+    "FAIL": {
+      "PASS": 0,
+      "FAIL": 28,
+      "NEEDS_REVIEW": 0,
+      "NOT_APPLICABLE": 0
+    },
+    "NEEDS_REVIEW": {
+      "PASS": 0,
+      "FAIL": 0,
+      "NEEDS_REVIEW": 2,
+      "NOT_APPLICABLE": 0
+    },
+    "NOT_APPLICABLE": {
+      "PASS": 0,
+      "FAIL": 0,
+      "NEEDS_REVIEW": 0,
+      "NOT_APPLICABLE": 0
+    }
+  },
+  "notes": [
+    "Raw verdict-label comparisons pending normative/evidence adjudication.",
+    "No expected file was supplied to a producer.",
+    "No inheritance is reimplemented by the comparison adapter.",
+    "Single observations; not a statistical performance benchmark.",
+    "Native values and audit-consumer compatibility are separate checks.",
+    "Normalization reparses unchanged raw input; the wrapper times and returns the genuine result."
+  ],
+  "adjudicated_audit": {
+    "primary_scope": "CIS static configuration audit",
+    "valid_comparable_expectations": 85,
+    "primary_exclusions": [],
+    "label_matches": 74,
+    "label_accuracy_percent": 87.0588,
+    "false_pass": 0,
+    "false_fail": 1,
+    "unexpected_needs_review_static_scope": 10,
+    "legitimate_needs_review": 2,
+    "applicability_errors_observed": 0,
+    "applicability_expectations_explicitly_documented": 0,
+    "unjustified_binary_conclusions_for_expected_unknown": 0,
+    "matching_labels_with_incorrect_computation": 1,
+    "matches_without_identified_reasoning_anomaly": 73,
+    "rate_without_identified_reasoning_anomaly_percent": 85.8824,
+    "sensitivity_excluding_five_ambiguous_ftp_expectations": {
+      "valid_comparable": 80,
+      "label_matches": 74,
+      "label_accuracy_percent": 92.5
+    },
+    "note": "No expected applicability field exists, and no NOT_APPLICABLE verdict occurs in the targeted 85. This is not exhaustive applicability validation."
+  },
+  "fact_comparability": {
+    "unit": "A scalar or identity-bound collection/property, as defined in semantic_adapter.py",
+    "expected": 95,
+    "descriptive_label_exclusions": 3,
+    "comparable_in_principle": 92,
+    "parse_determinate_correct": 81,
+    "parse_unresolved": 11,
+    "normalized_determinate_correct": 86,
+    "normalized_unresolved": 6,
+    "missing": 0,
+    "incorrect": 0,
+    "extraction_false_positives": 0,
+    "information_losses_on_compared_expected_facts": 0,
+    "normalization_consumer_path_incompatibilities": 5,
+    "audit_stage_bgp_attributes_observed_correct": 14,
+    "note": "The six BGP effective properties remain unresolved at the normalization stage; they are not filled by the adapter. Existing audit resolver calls supply the separate observed trace."
+  },
+  "confirmed_anomalies_by_priority": {
+    "P0": 1,
+    "P1": 1,
+    "P2": 1,
+    "P3": 0
+  },
+  "original_files_modified": false,
+  "existing_tests_or_cisco_suite_rerun": false,
+  "validation_harness_self_checks_passed": 6,
+  "deterministic_comparison_csvs": true
+}

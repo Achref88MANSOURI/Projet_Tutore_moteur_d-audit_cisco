@@ -1,0 +1,86 @@
+﻿scenario,cis_id,expected,justification,cis_printed_page_start
+01_baseline_durcie,6.10.1.2,PASS,SSH explicitement v2,334
+01_baseline_durcie,6.10.1.5,PASS,root-login deny explicite,340
+01_baseline_durcie,6.10.6,PASS,Telnet absent de la configuration effective complète,427
+01_baseline_durcie,6.10.8,PASS,FTP absent de la configuration effective complète,431
+01_baseline_durcie,6.18,PASS,UTC explicite,476
+01_baseline_durcie,3.4,PASS,Chaque unité configurée a une description,86
+01_baseline_durcie,3.8,PASS,Adresse IPv4 sur lo0.0,94
+01_baseline_durcie,3.9,PASS,Une adresse par famille/instance,96
+01_baseline_durcie,3.10,PASS,RE-V4 défini et attaché à lo0.0 inet,98
+01_baseline_durcie,6.7.1,PASS,Trois serveurs distincts externes au routeur,288
+01_baseline_durcie,6.7.2,PASS,Trois serveurs NTP hors boot-server,291
+01_baseline_durcie,6.7.3,NEEDS_REVIEW,"Boot-server présent, aucune preuve de joignabilité OOB au démarrage",294
+01_baseline_durcie,6.12.1,PASS,Deux hôtes any/info,449
+01_baseline_durcie,6.12.2,PASS,Deux hôtes distincts any/info,452
+02_legacy_non_conforme,6.10.1.2,PASS,SSH v2 malgré les autres défauts,334
+02_legacy_non_conforme,6.10.1.5,FAIL,root-login allow,340
+02_legacy_non_conforme,6.10.6,FAIL,Telnet actif,427
+02_legacy_non_conforme,6.10.8,FAIL,FTP actif,431
+02_legacy_non_conforme,6.18,FAIL,Fuseau Europe/Paris,476
+02_legacy_non_conforme,3.4,FAIL,ge-0/0/0.0 sans description,86
+02_legacy_non_conforme,3.8,PASS,lo0.0 IPv4 existe,94
+02_legacy_non_conforme,3.9,FAIL,Deux adresses IPv4 dans la même instance,96
+02_legacy_non_conforme,3.10,FAIL,Pas de filtre entrant sur lo0,98
+02_legacy_non_conforme,5.1,FAIL,Communauté public,185
+02_legacy_non_conforme,5.2,FAIL,Une communauté read-write,187
+02_legacy_non_conforme,5.3,FAIL,Une communauté sans restriction client,189
+02_legacy_non_conforme,6.7.1,PASS,Un serveur NTP externe,288
+02_legacy_non_conforme,6.7.2,FAIL,Un seul serveur externe,291
+02_legacy_non_conforme,6.7.3,FAIL,Boot-server absent,294
+02_legacy_non_conforme,6.12.1,FAIL,warning ne couvre pas info,449
+02_legacy_non_conforme,6.12.2,FAIL,Aucun hôte any/info,452
+03_pe_bgp_multi_voisins,6.10.1.2,PASS,SSH explicitement v2,334
+03_pe_bgp_multi_voisins,6.10.1.5,PASS,root-login deny explicite,340
+03_pe_bgp_multi_voisins,6.10.6,PASS,Telnet absent de la configuration effective complète,427
+03_pe_bgp_multi_voisins,6.10.8,PASS,FTP absent de la configuration effective complète,431
+03_pe_bgp_multi_voisins,6.18,PASS,UTC explicite,476
+03_pe_bgp_multi_voisins,4.1.1,FAIL,Un des trois voisins eBGP configurés n’a aucune clé; ne pas confondre clé du groupe A et groupe B,102
+03_pe_bgp_multi_voisins,3.4,PASS,Toutes les unités décrites,86
+03_pe_bgp_multi_voisins,3.8,PASS,lo0.0 IPv4 présente,94
+03_pe_bgp_multi_voisins,3.9,PASS,Une adresse IPv4 loopback,96
+03_pe_bgp_multi_voisins,3.10,FAIL,Aucun filtre loopback,98
+03_pe_bgp_multi_voisins,6.7.2,PASS,Trois serveurs NTP externes,291
+03_pe_bgp_multi_voisins,6.7.3,FAIL,Aucun boot-server,294
+03_pe_bgp_multi_voisins,6.12.1,PASS,Un hôte any/info,449
+03_pe_bgp_multi_voisins,6.12.2,FAIL,Un seul hôte any/info,452
+04_groupes_inactivite,6.10.1.2,PASS,SSH v2 hérité du groupe appliqué,334
+04_groupes_inactivite,6.10.1.5,FAIL,Valeur locale allow remplace deny hérité,340
+04_groupes_inactivite,6.10.6,PASS,"Telnet désactivé, groupe UNUSED non appliqué et bannière sans effet",427
+04_groupes_inactivite,6.10.8,PASS,FTP uniquement dans groupe non appliqué et bannière,431
+04_groupes_inactivite,6.18,PASS,UTC hérité,476
+04_groupes_inactivite,3.4,PASS,Toutes les unités décrites,86
+04_groupes_inactivite,6.7.1,PASS,Deux serveurs NTP actifs,288
+04_groupes_inactivite,6.7.2,FAIL,Troisième serveur inactif,291
+04_groupes_inactivite,6.7.3,FAIL,Boot-server absent,294
+04_groupes_inactivite,6.12.1,PASS,Hôte hérité et hôte local,449
+04_groupes_inactivite,6.12.2,PASS,Deux hôtes distincts any/info,452
+05_dualstack_routing_instance,6.10.1.2,PASS,SSH explicitement v2,334
+05_dualstack_routing_instance,6.10.1.5,PASS,root-login deny explicite,340
+05_dualstack_routing_instance,6.10.6,PASS,Telnet absent de la configuration effective complète,427
+05_dualstack_routing_instance,6.10.8,PASS,FTP absent de la configuration effective complète,431
+05_dualstack_routing_instance,6.18,PASS,UTC explicite,476
+05_dualstack_routing_instance,3.4,PASS,Toutes les unités décrites,86
+05_dualstack_routing_instance,3.8,PASS,Adresse IPv4 sur lo0.0,94
+05_dualstack_routing_instance,3.9,PASS,Une adresse par famille dans chaque instance; ne pas compter les trois globalement,96
+05_dualstack_routing_instance,3.10,FAIL,"IPv6 actif, filtre RE-V6 défini mais pas attaché à lo0.0",98
+05_dualstack_routing_instance,6.7.2,FAIL,Un serveur NTP,291
+05_dualstack_routing_instance,6.7.3,FAIL,Boot-server absent,294
+05_dualstack_routing_instance,6.12.2,FAIL,Un seul hôte any/info,452
+06_supervision_xml,6.10.1.2,PASS,SSH explicitement v2,334
+06_supervision_xml,6.10.1.5,PASS,root-login deny explicite,340
+06_supervision_xml,6.10.6,PASS,Telnet absent de la configuration effective complète,427
+06_supervision_xml,6.10.8,PASS,FTP absent de la configuration effective complète,431
+06_supervision_xml,6.18,PASS,UTC explicite,476
+06_supervision_xml,3.4,PASS,Toutes les unités décrites,86
+06_supervision_xml,3.8,PASS,Adresse IPv4 lo0.0,94
+06_supervision_xml,3.9,PASS,Une adresse IPv4 loopback,96
+06_supervision_xml,3.10,FAIL,Pas de filtre entrant lo0,98
+06_supervision_xml,5.1,PASS,Aucune communauté de la liste CIS des noms courants,185
+06_supervision_xml,5.2,PASS,Communauté read-only,187
+06_supervision_xml,5.3,PASS,Communauté associée à la liste NMS définie,189
+06_supervision_xml,6.7.1,PASS,Un serveur externe distinct du routeur,288
+06_supervision_xml,6.7.2,FAIL,Un serveur externe (boot-server ne compte pas),291
+06_supervision_xml,6.7.3,NEEDS_REVIEW,Aucune preuve de joignabilité OOB au boot,294
+06_supervision_xml,6.12.1,PASS,Un hôte any/info,449
+06_supervision_xml,6.12.2,FAIL,Second hôte seulement warning,452

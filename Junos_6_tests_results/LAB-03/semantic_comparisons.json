@@ -1,0 +1,1294 @@
+{
+  "parse": [
+    {
+      "oracle_key": "hostname",
+      "expected": "LAB-PE-03",
+      "observed": "LAB-PE-03",
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "host-name",
+            "LAB-PE-03"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              3
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "parse",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "bgp_neighbors[TRANSIT-A/198.51.100.1].address",
+      "expected": "198.51.100.1",
+      "observed": "198.51.100.1",
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [
+        {
+          "path": [
+            "protocols",
+            "bgp",
+            "group",
+            "TRANSIT-A",
+            "neighbor",
+            "198.51.100.1"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              99
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "parse",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "bgp_neighbors[TRANSIT-A/198.51.100.1].group",
+      "expected": "TRANSIT-A",
+      "observed": "TRANSIT-A",
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [
+        {
+          "path": [
+            "protocols",
+            "bgp",
+            "group",
+            "TRANSIT-A",
+            "neighbor",
+            "198.51.100.1"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              99
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "parse",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "bgp_neighbors[TRANSIT-A/198.51.100.1].type",
+      "expected": "external",
+      "observed": null,
+      "status": "UNRESOLVED",
+      "rationale": "Group-to-peer inheritance is not materialized at this stage; adapter does not resolve it",
+      "fact_refs": [],
+      "provenance_available": false,
+      "absence_basis": {
+        "complete_committed": true
+      },
+      "lab": "LAB-03",
+      "stage": "parse",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "bgp_neighbors[TRANSIT-A/198.51.100.1].authentication_key_present",
+      "expected": true,
+      "observed": null,
+      "status": "UNRESOLVED",
+      "rationale": "Effective group/protocol key resolution belongs to audit; not synthesized here",
+      "fact_refs": [
+        {
+          "path": [
+            "protocols",
+            "bgp",
+            "group",
+            "TRANSIT-A",
+            "neighbor",
+            "198.51.100.1"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              99
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "parse",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "bgp_neighbors[TRANSIT-A/198.51.100.1].key_source",
+      "expected": "group",
+      "observed": null,
+      "status": "UNRESOLVED",
+      "rationale": "Effective group/protocol key resolution belongs to audit; not synthesized here",
+      "fact_refs": [
+        {
+          "path": [
+            "protocols",
+            "bgp",
+            "group",
+            "TRANSIT-A",
+            "neighbor",
+            "198.51.100.1"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              99
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "parse",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "bgp_neighbors[TRANSIT-A/198.51.100.5].address",
+      "expected": "198.51.100.5",
+      "observed": "198.51.100.5",
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [
+        {
+          "path": [
+            "protocols",
+            "bgp",
+            "group",
+            "TRANSIT-A",
+            "neighbor",
+            "198.51.100.5",
+            "authentication-key",
+            "[REDACTED]"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              101
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "parse",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "bgp_neighbors[TRANSIT-A/198.51.100.5].group",
+      "expected": "TRANSIT-A",
+      "observed": "TRANSIT-A",
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [
+        {
+          "path": [
+            "protocols",
+            "bgp",
+            "group",
+            "TRANSIT-A",
+            "neighbor",
+            "198.51.100.5",
+            "authentication-key",
+            "[REDACTED]"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              101
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "parse",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "bgp_neighbors[TRANSIT-A/198.51.100.5].type",
+      "expected": "external",
+      "observed": null,
+      "status": "UNRESOLVED",
+      "rationale": "Group-to-peer inheritance is not materialized at this stage; adapter does not resolve it",
+      "fact_refs": [],
+      "provenance_available": false,
+      "absence_basis": {
+        "complete_committed": true
+      },
+      "lab": "LAB-03",
+      "stage": "parse",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "bgp_neighbors[TRANSIT-A/198.51.100.5].authentication_key_present",
+      "expected": true,
+      "observed": true,
+      "status": "CORRECT",
+      "rationale": "Direct neighbor key declaration only",
+      "fact_refs": [
+        {
+          "path": [
+            "protocols",
+            "bgp",
+            "group",
+            "TRANSIT-A",
+            "neighbor",
+            "198.51.100.5",
+            "authentication-key",
+            "[REDACTED]"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              101
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "parse",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "bgp_neighbors[TRANSIT-A/198.51.100.5].key_source",
+      "expected": "neighbor",
+      "observed": "neighbor",
+      "status": "CORRECT",
+      "rationale": "Direct neighbor key declaration only",
+      "fact_refs": [
+        {
+          "path": [
+            "protocols",
+            "bgp",
+            "group",
+            "TRANSIT-A",
+            "neighbor",
+            "198.51.100.5",
+            "authentication-key",
+            "[REDACTED]"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              101
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "parse",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "bgp_neighbors[TRANSIT-B/198.51.100.9].address",
+      "expected": "198.51.100.9",
+      "observed": "198.51.100.9",
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [
+        {
+          "path": [
+            "protocols",
+            "bgp",
+            "group",
+            "TRANSIT-B",
+            "neighbor",
+            "198.51.100.9"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              109
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "parse",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "bgp_neighbors[TRANSIT-B/198.51.100.9].group",
+      "expected": "TRANSIT-B",
+      "observed": "TRANSIT-B",
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [
+        {
+          "path": [
+            "protocols",
+            "bgp",
+            "group",
+            "TRANSIT-B",
+            "neighbor",
+            "198.51.100.9"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              109
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "parse",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "bgp_neighbors[TRANSIT-B/198.51.100.9].type",
+      "expected": "external",
+      "observed": null,
+      "status": "UNRESOLVED",
+      "rationale": "Group-to-peer inheritance is not materialized at this stage; adapter does not resolve it",
+      "fact_refs": [],
+      "provenance_available": false,
+      "absence_basis": {
+        "complete_committed": true
+      },
+      "lab": "LAB-03",
+      "stage": "parse",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "bgp_neighbors[TRANSIT-B/198.51.100.9].authentication_key_present",
+      "expected": false,
+      "observed": null,
+      "status": "UNRESOLVED",
+      "rationale": "Effective group/protocol key resolution belongs to audit; not synthesized here",
+      "fact_refs": [
+        {
+          "path": [
+            "protocols",
+            "bgp",
+            "group",
+            "TRANSIT-B",
+            "neighbor",
+            "198.51.100.9"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              109
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "parse",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "ntp_servers",
+      "expected": [
+        "192.0.2.30",
+        "192.0.2.31",
+        "192.0.2.32"
+      ],
+      "observed": [
+        "192.0.2.30",
+        "192.0.2.31",
+        "192.0.2.32"
+      ],
+      "status": "CORRECT",
+      "rationale": "Address identities and activity preserved",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "ntp",
+            "server",
+            "192.0.2.30"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              28
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "system",
+            "ntp",
+            "server",
+            "192.0.2.31"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              29
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "system",
+            "ntp",
+            "server",
+            "192.0.2.32"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              30
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "parse",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "syslog_any_info_hosts",
+      "expected": [
+        "192.0.2.20"
+      ],
+      "observed": [
+        "192.0.2.20"
+      ],
+      "status": "CORRECT",
+      "rationale": "Explicit facility/severity paths",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "syslog",
+            "host",
+            "192.0.2.20",
+            "any",
+            "info"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              24
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "parse",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "loopback.lo0.0.inet",
+      "expected": [
+        "192.0.2.103/32"
+      ],
+      "observed": [
+        "192.0.2.103/32"
+      ],
+      "status": "CORRECT",
+      "rationale": "Physical interface/unit/family/address identities",
+      "fact_refs": [
+        {
+          "path": [
+            "interfaces",
+            "lo0",
+            "unit",
+            "0",
+            "family",
+            "inet",
+            "address",
+            "192.0.2.103/32"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              70
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "parse",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "loopback.lo0.0.input_filter",
+      "expected": null,
+      "observed": null,
+      "status": "CORRECT",
+      "rationale": "Only an actual attachment path establishes a binding",
+      "fact_refs": [],
+      "provenance_available": false,
+      "absence_basis": {
+        "complete_committed": true
+      },
+      "lab": "LAB-03",
+      "stage": "parse",
+      "scenario": "03_pe_bgp_multi_voisins"
+    }
+  ],
+  "normalization": [
+    {
+      "oracle_key": "hostname",
+      "expected": "LAB-PE-03",
+      "observed": "LAB-PE-03",
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "host-name",
+            "LAB-PE-03"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              3
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "normalize",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "bgp_neighbors[TRANSIT-A/198.51.100.1].address",
+      "expected": "198.51.100.1",
+      "observed": "198.51.100.1",
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [
+        {
+          "path": [
+            "protocols",
+            "bgp",
+            "group",
+            "TRANSIT-A",
+            "neighbor",
+            "198.51.100.1"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              99
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "normalize",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "bgp_neighbors[TRANSIT-A/198.51.100.1].group",
+      "expected": "TRANSIT-A",
+      "observed": "TRANSIT-A",
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [
+        {
+          "path": [
+            "protocols",
+            "bgp",
+            "group",
+            "TRANSIT-A",
+            "neighbor",
+            "198.51.100.1"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              99
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "normalize",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "bgp_neighbors[TRANSIT-A/198.51.100.1].type",
+      "expected": "external",
+      "observed": null,
+      "status": "UNRESOLVED",
+      "rationale": "Group-to-peer inheritance is not materialized at this stage; adapter does not resolve it",
+      "fact_refs": [],
+      "provenance_available": false,
+      "absence_basis": {
+        "complete_committed": true
+      },
+      "lab": "LAB-03",
+      "stage": "normalize",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "bgp_neighbors[TRANSIT-A/198.51.100.1].authentication_key_present",
+      "expected": true,
+      "observed": null,
+      "status": "UNRESOLVED",
+      "rationale": "Effective group/protocol key resolution belongs to audit; not synthesized here",
+      "fact_refs": [
+        {
+          "path": [
+            "protocols",
+            "bgp",
+            "group",
+            "TRANSIT-A",
+            "neighbor",
+            "198.51.100.1"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              99
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "normalize",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "bgp_neighbors[TRANSIT-A/198.51.100.1].key_source",
+      "expected": "group",
+      "observed": null,
+      "status": "UNRESOLVED",
+      "rationale": "Effective group/protocol key resolution belongs to audit; not synthesized here",
+      "fact_refs": [
+        {
+          "path": [
+            "protocols",
+            "bgp",
+            "group",
+            "TRANSIT-A",
+            "neighbor",
+            "198.51.100.1"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              99
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "normalize",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "bgp_neighbors[TRANSIT-A/198.51.100.5].address",
+      "expected": "198.51.100.5",
+      "observed": "198.51.100.5",
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [
+        {
+          "path": [
+            "protocols",
+            "bgp",
+            "group",
+            "TRANSIT-A",
+            "neighbor",
+            "198.51.100.5",
+            "authentication-key",
+            "[configured]"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              101
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "normalize",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "bgp_neighbors[TRANSIT-A/198.51.100.5].group",
+      "expected": "TRANSIT-A",
+      "observed": "TRANSIT-A",
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [
+        {
+          "path": [
+            "protocols",
+            "bgp",
+            "group",
+            "TRANSIT-A",
+            "neighbor",
+            "198.51.100.5",
+            "authentication-key",
+            "[configured]"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              101
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "normalize",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "bgp_neighbors[TRANSIT-A/198.51.100.5].type",
+      "expected": "external",
+      "observed": null,
+      "status": "UNRESOLVED",
+      "rationale": "Group-to-peer inheritance is not materialized at this stage; adapter does not resolve it",
+      "fact_refs": [],
+      "provenance_available": false,
+      "absence_basis": {
+        "complete_committed": true
+      },
+      "lab": "LAB-03",
+      "stage": "normalize",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "bgp_neighbors[TRANSIT-A/198.51.100.5].authentication_key_present",
+      "expected": true,
+      "observed": true,
+      "status": "CORRECT",
+      "rationale": "Direct neighbor key declaration only",
+      "fact_refs": [
+        {
+          "path": [
+            "protocols",
+            "bgp",
+            "group",
+            "TRANSIT-A",
+            "neighbor",
+            "198.51.100.5",
+            "authentication-key",
+            "[configured]"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              101
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "normalize",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "bgp_neighbors[TRANSIT-A/198.51.100.5].key_source",
+      "expected": "neighbor",
+      "observed": "neighbor",
+      "status": "CORRECT",
+      "rationale": "Direct neighbor key declaration only",
+      "fact_refs": [
+        {
+          "path": [
+            "protocols",
+            "bgp",
+            "group",
+            "TRANSIT-A",
+            "neighbor",
+            "198.51.100.5",
+            "authentication-key",
+            "[configured]"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              101
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "normalize",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "bgp_neighbors[TRANSIT-B/198.51.100.9].address",
+      "expected": "198.51.100.9",
+      "observed": "198.51.100.9",
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [
+        {
+          "path": [
+            "protocols",
+            "bgp",
+            "group",
+            "TRANSIT-B",
+            "neighbor",
+            "198.51.100.9"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              109
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "normalize",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "bgp_neighbors[TRANSIT-B/198.51.100.9].group",
+      "expected": "TRANSIT-B",
+      "observed": "TRANSIT-B",
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [
+        {
+          "path": [
+            "protocols",
+            "bgp",
+            "group",
+            "TRANSIT-B",
+            "neighbor",
+            "198.51.100.9"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              109
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "normalize",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "bgp_neighbors[TRANSIT-B/198.51.100.9].type",
+      "expected": "external",
+      "observed": null,
+      "status": "UNRESOLVED",
+      "rationale": "Group-to-peer inheritance is not materialized at this stage; adapter does not resolve it",
+      "fact_refs": [],
+      "provenance_available": false,
+      "absence_basis": {
+        "complete_committed": true
+      },
+      "lab": "LAB-03",
+      "stage": "normalize",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "bgp_neighbors[TRANSIT-B/198.51.100.9].authentication_key_present",
+      "expected": false,
+      "observed": null,
+      "status": "UNRESOLVED",
+      "rationale": "Effective group/protocol key resolution belongs to audit; not synthesized here",
+      "fact_refs": [
+        {
+          "path": [
+            "protocols",
+            "bgp",
+            "group",
+            "TRANSIT-B",
+            "neighbor",
+            "198.51.100.9"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              109
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "normalize",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "ntp_servers",
+      "expected": [
+        "192.0.2.30",
+        "192.0.2.31",
+        "192.0.2.32"
+      ],
+      "observed": [
+        "192.0.2.30",
+        "192.0.2.31",
+        "192.0.2.32"
+      ],
+      "status": "CORRECT",
+      "rationale": "Address identities and activity preserved",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "ntp",
+            "server",
+            "192.0.2.30"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              28
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "system",
+            "ntp",
+            "server",
+            "192.0.2.31"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              29
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "system",
+            "ntp",
+            "server",
+            "192.0.2.32"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              30
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "normalize",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "syslog_any_info_hosts",
+      "expected": [
+        "192.0.2.20"
+      ],
+      "observed": [
+        "192.0.2.20"
+      ],
+      "status": "CORRECT",
+      "rationale": "Explicit facility/severity paths",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "syslog",
+            "host",
+            "192.0.2.20",
+            "any",
+            "info"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              24
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "normalize",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "loopback.lo0.0.inet",
+      "expected": [
+        "192.0.2.103/32"
+      ],
+      "observed": [
+        "192.0.2.103/32"
+      ],
+      "status": "CORRECT",
+      "rationale": "Physical interface/unit/family/address identities",
+      "fact_refs": [
+        {
+          "path": [
+            "interfaces",
+            "lo0",
+            "unit",
+            "0",
+            "family",
+            "inet",
+            "address",
+            "192.0.2.103/32"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.conf",
+            "source_lines": [
+              70
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-03",
+      "stage": "normalize",
+      "scenario": "03_pe_bgp_multi_voisins"
+    },
+    {
+      "oracle_key": "loopback.lo0.0.input_filter",
+      "expected": null,
+      "observed": null,
+      "status": "CORRECT",
+      "rationale": "Only an actual attachment path establishes a binding",
+      "fact_refs": [],
+      "provenance_available": false,
+      "absence_basis": {
+        "complete_committed": true
+      },
+      "lab": "LAB-03",
+      "stage": "normalize",
+      "scenario": "03_pe_bgp_multi_voisins"
+    }
+  ]
+}

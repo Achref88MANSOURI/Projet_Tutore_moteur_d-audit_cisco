@@ -17,6 +17,11 @@ Command = Literal['show version', 'show line', 'show snmp user', 'show snmp engi
                    'show ip admission status banners']
 Identifier = Annotated[str, Field(pattern=r'^[A-Za-z0-9_][A-Za-z0-9_./:-]{0,79}$')]
 InterfaceName = Annotated[str, Field(pattern=r'^[A-Za-z][A-Za-z-]*[0-9][A-Za-z0-9./:-]{0,60}$')]
+COMMAND_ARGUMENT_PATTERNS = MappingProxyType({
+    'show line': r'(0|[1-9][0-9]{0,4})',
+    'show ip interface': r'[A-Za-z][A-Za-z-]*[0-9][A-Za-z0-9./:-]{0,60}',
+    'show ip access-lists': r'[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}',
+})
 CaptureId = Annotated[str, Field(pattern=r'^capture-[1-9][0-9]?$')]
 ControlId = Annotated[str, Field(pattern=r'^[1-3](\.[0-9]{1,2}){2,4}$')]
 Timestamp = Annotated[str, Field(max_length=35, pattern=r'^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d{1,6})?(Z|[+-]([01]\d|2[0-3]):[0-5]\d)$')]
@@ -67,12 +72,7 @@ class CommandTarget(StrictModel):
     def validate_arguments(self) -> Self:
         if not self.arguments:
             return self
-        patterns = {
-            'show line': r'(0|[1-9][0-9]{0,4})',
-            'show ip interface': r'[A-Za-z][A-Za-z-]*[0-9][A-Za-z0-9./:-]{0,60}',
-            'show ip access-lists': r'[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}',
-        }
-        if not re.fullmatch(patterns.get(self.command, r'(?!)'), self.arguments[0]):
+        if not re.fullmatch(COMMAND_ARGUMENT_PATTERNS.get(self.command, r'(?!)'), self.arguments[0]):
             raise ValueError('Invalid command target')
         return self
 

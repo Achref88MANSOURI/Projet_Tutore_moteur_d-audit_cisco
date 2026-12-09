@@ -1,0 +1,136 @@
+{
+  "scenario": "05_dualstack_routing_instance",
+  "benchmark": "CIS Juniper OS v2.1.0",
+  "facts_semantic_oracle": {
+    "hostname": "LAB-DUAL-05",
+    "routing_instances": {
+      "BLUE": {
+        "type": "virtual-router",
+        "interfaces": [
+          "ge-0/0/1.0",
+          "lo0.1"
+        ]
+      }
+    },
+    "loopback": {
+      "lo0.0": {
+        "scope": "default",
+        "inet": [
+          "192.0.2.105/32"
+        ],
+        "inet6": [
+          "2001:db8:5::1/128"
+        ],
+        "input_filters": {
+          "inet": "RE-V4",
+          "inet6": null
+        }
+      },
+      "lo0.1": {
+        "scope": "BLUE",
+        "inet": [
+          "192.0.2.205/32"
+        ],
+        "input_filters": {
+          "inet": "RE-V4"
+        }
+      }
+    },
+    "firewall_filters": {
+      "inet": {
+        "RE-V4": [
+          "MANAGEMENT",
+          "ICMP",
+          "DENY"
+        ]
+      },
+      "inet6": {
+        "RE-V6": [
+          "ICMP6",
+          "DENY"
+        ]
+      }
+    },
+    "ntp_servers": [
+      "192.0.2.30"
+    ],
+    "syslog_any_info_hosts": [
+      "192.0.2.20"
+    ]
+  },
+  "expected_findings": [
+    {
+      "cis_id": "6.10.1.2",
+      "expected": "PASS",
+      "reason": "SSH explicitement v2",
+      "cis_printed_page_start": 334
+    },
+    {
+      "cis_id": "6.10.1.5",
+      "expected": "PASS",
+      "reason": "root-login deny explicite",
+      "cis_printed_page_start": 340
+    },
+    {
+      "cis_id": "6.10.6",
+      "expected": "PASS",
+      "reason": "Telnet absent de la configuration effective complète",
+      "cis_printed_page_start": 427
+    },
+    {
+      "cis_id": "6.10.8",
+      "expected": "PASS",
+      "reason": "FTP absent de la configuration effective complète",
+      "cis_printed_page_start": 431
+    },
+    {
+      "cis_id": "6.18",
+      "expected": "PASS",
+      "reason": "UTC explicite",
+      "cis_printed_page_start": 476
+    },
+    {
+      "cis_id": "3.4",
+      "expected": "PASS",
+      "reason": "Toutes les unités décrites",
+      "cis_printed_page_start": 86
+    },
+    {
+      "cis_id": "3.8",
+      "expected": "PASS",
+      "reason": "Adresse IPv4 sur lo0.0",
+      "cis_printed_page_start": 94
+    },
+    {
+      "cis_id": "3.9",
+      "expected": "PASS",
+      "reason": "Une adresse par famille dans chaque instance; ne pas compter les trois globalement",
+      "cis_printed_page_start": 96
+    },
+    {
+      "cis_id": "3.10",
+      "expected": "FAIL",
+      "reason": "IPv6 actif, filtre RE-V6 défini mais pas attaché à lo0.0",
+      "cis_printed_page_start": 98
+    },
+    {
+      "cis_id": "6.7.2",
+      "expected": "FAIL",
+      "reason": "Un serveur NTP",
+      "cis_printed_page_start": 291
+    },
+    {
+      "cis_id": "6.7.3",
+      "expected": "FAIL",
+      "reason": "Boot-server absent",
+      "cis_printed_page_start": 294
+    },
+    {
+      "cis_id": "6.12.2",
+      "expected": "FAIL",
+      "reason": "Un seul hôte any/info",
+      "cis_printed_page_start": 452
+    }
+  ],
+  "scope": "Oracle partiel annoté indépendamment. Aucun verdict attendu pour les contrôles non listés. PASS/FAIL supposent les métadonnées de test et une résolution fiable des faits; NEEDS_REVIEW est sûr si une preuve indispensable manque, mais un écart sur un cas conclusif doit être diagnostiqué."
+}

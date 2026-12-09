@@ -1,0 +1,123 @@
+{
+  "phase": "A",
+  "application_executed": false,
+  "scenario_count": 6,
+  "verdict_expectations": 85,
+  "distinct_controls": 18,
+  "labs": [
+    {
+      "lab": "LAB-01",
+      "scenario": "01_baseline_durcie",
+      "format": "hierarchical",
+      "configuration_sha256": "00e1d638ba656bce3536cd0618e195e131623c2f5f4bc8a4ca1e508af7542faa",
+      "line_count": 122,
+      "syntax_check": "independent brace/bracket/quote balance; manual statement inspection",
+      "ip_literals_checked": 16,
+      "expectations": 14,
+      "metadata_mapping_review": "source/complete/profile/format explicit; vMX is a declared synthetic assumption",
+      "manual_structure_review": "interface units, next-hop subnets and references inspected; negative cases intentional",
+      "limitations": [
+        "No Junos commit check or hardware validation",
+        "Synthetic credentials are not validated authentication material",
+        "Expected oracle remains subject to targeted normative review"
+      ]
+    },
+    {
+      "lab": "LAB-02",
+      "scenario": "02_legacy_non_conforme",
+      "format": "set",
+      "configuration_sha256": "e45a44c7f682b14298d6768eb5fe3ac20c960016a1b063d4bba8959da2d34c8d",
+      "line_count": 27,
+      "syntax_check": "set/deactivate records tokenized independently; balanced quoting",
+      "ip_literals_checked": 10,
+      "expectations": 17,
+      "metadata_mapping_review": "source/complete/profile/format explicit; vMX is a declared synthetic assumption",
+      "manual_structure_review": "interface units, next-hop subnets and references inspected; negative cases intentional",
+      "limitations": [
+        "No Junos commit check or hardware validation",
+        "Synthetic credentials are not validated authentication material",
+        "Expected oracle remains subject to targeted normative review"
+      ]
+    },
+    {
+      "lab": "LAB-03",
+      "scenario": "03_pe_bgp_multi_voisins",
+      "format": "hierarchical",
+      "configuration_sha256": "d34ec6556f3b0147ddf948c88aa643701fdac597ab9f5eccaf1191098b83f0a1",
+      "line_count": 112,
+      "syntax_check": "independent brace/bracket/quote balance; manual statement inspection",
+      "ip_literals_checked": 13,
+      "expectations": 14,
+      "metadata_mapping_review": "source/complete/profile/format explicit; vMX is a declared synthetic assumption",
+      "manual_structure_review": "interface units, next-hop subnets and references inspected; negative cases intentional",
+      "limitations": [
+        "No Junos commit check or hardware validation",
+        "Synthetic credentials are not validated authentication material",
+        "Expected oracle remains subject to targeted normative review"
+      ]
+    },
+    {
+      "lab": "LAB-04",
+      "scenario": "04_groupes_inactivite",
+      "format": "set",
+      "configuration_sha256": "f09d046fd3c1de337a8760c68d3fd69201d351b6bd0828d840b162f947bce641",
+      "line_count": 28,
+      "syntax_check": "set/deactivate records tokenized independently; balanced quoting",
+      "ip_literals_checked": 11,
+      "expectations": 11,
+      "metadata_mapping_review": "source/complete/profile/format explicit; vMX is a declared synthetic assumption",
+      "manual_structure_review": "interface units, next-hop subnets and references inspected; negative cases intentional",
+      "limitations": [
+        "No Junos commit check or hardware validation",
+        "Synthetic credentials are not validated authentication material",
+        "Expected oracle remains subject to targeted normative review"
+      ]
+    },
+    {
+      "lab": "LAB-05",
+      "scenario": "05_dualstack_routing_instance",
+      "format": "hierarchical",
+      "configuration_sha256": "f3b652ce15d736b01c227fbab66fc6e212057b5ecf340111adcf6de7164e351e",
+      "line_count": 138,
+      "syntax_check": "independent brace/bracket/quote balance; manual statement inspection",
+      "ip_literals_checked": 10,
+      "expectations": 12,
+      "metadata_mapping_review": "source/complete/profile/format explicit; vMX is a declared synthetic assumption",
+      "manual_structure_review": "interface units, next-hop subnets and references inspected; negative cases intentional",
+      "limitations": [
+        "No Junos commit check or hardware validation",
+        "Synthetic credentials are not validated authentication material",
+        "Expected oracle remains subject to targeted normative review"
+      ]
+    },
+    {
+      "lab": "LAB-06",
+      "scenario": "06_supervision_xml",
+      "format": "xml",
+      "configuration_sha256": "ee5f05d653705ce67e545a3cdbe33e4be13ae66962ec647130b90fcf8975b5c3",
+      "line_count": 124,
+      "syntax_check": "XML well-formed by independent stdlib parser",
+      "ip_literals_checked": 10,
+      "expectations": 17,
+      "metadata_mapping_review": "source/complete/profile/format explicit; vMX is a declared synthetic assumption",
+      "manual_structure_review": "interface units, next-hop subnets and references inspected; negative cases intentional",
+      "limitations": [
+        "No Junos commit check or hardware validation",
+        "Synthetic credentials are not validated authentication material",
+        "Expected oracle remains subject to targeted normative review"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "subject": "XML syslog contents/facility and severity",
+      "url": "https://www.juniper.net/documentation/en_US/day-one-books/archive/DO_Navigating_Junos_XML_Hierarchy.pdf",
+      "scope": "Official XML hierarchy examples; no general version qualification"
+    },
+    {
+      "subject": "SNMP XML client-address-list structure",
+      "url": "https://www.netconfcentral.org/modules/junos-conf-snmp/2019-01-01/source/raw/",
+      "scope": "Juniper-authored YANG mirror, revision description 21.3R1.9; not a schema validation of 18.3R1.9"
+    }
+  ]
+}

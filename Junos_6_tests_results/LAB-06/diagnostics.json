@@ -1,0 +1,129 @@
+{
+  "format_detected": "xml",
+  "format_declared": "xml",
+  "actual_normalizer_parser_matches_captured_output": true,
+  "normalization_issues": [],
+  "consumer_path_incompatibilities": [
+    {
+      "json_pointer": "/facts/8/path",
+      "path": [
+        "system",
+        "syslog",
+        "host",
+        "192.0.2.20",
+        "contents",
+        "any",
+        "info"
+      ],
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.xml",
+        "source_lines": [
+          30
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "status": "NONCANONICAL_FOR_AUDIT_CONSUMER",
+      "note": "Native XML wrapper retained; consumer queries use a different path. No conversion performed."
+    },
+    {
+      "json_pointer": "/facts/9/path",
+      "path": [
+        "system",
+        "syslog",
+        "host",
+        "192.0.2.21",
+        "contents",
+        "any",
+        "warning"
+      ],
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.xml",
+        "source_lines": [
+          37
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "status": "NONCANONICAL_FOR_AUDIT_CONSUMER",
+      "note": "Native XML wrapper retained; consumer queries use a different path. No conversion performed."
+    },
+    {
+      "json_pointer": "/facts/10/path",
+      "path": [
+        "system",
+        "syslog",
+        "file",
+        "messages",
+        "contents",
+        "any",
+        "notice"
+      ],
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.xml",
+        "source_lines": [
+          44
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "status": "NONCANONICAL_FOR_AUDIT_CONSUMER",
+      "note": "Native XML wrapper retained; consumer queries use a different path. No conversion performed."
+    },
+    {
+      "json_pointer": "/facts/21/path",
+      "path": [
+        "snmp",
+        "client-list",
+        "NMS",
+        "client-address-list",
+        "default",
+        "restrict"
+      ],
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.xml",
+        "source_lines": [
+          109
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "status": "NONCANONICAL_FOR_AUDIT_CONSUMER",
+      "note": "Native XML wrapper retained; consumer queries use a different path. No conversion performed."
+    },
+    {
+      "json_pointer": "/facts/22/path",
+      "path": [
+        "snmp",
+        "client-list",
+        "NMS",
+        "client-address-list",
+        "192.0.2.40/32"
+      ],
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.xml",
+        "source_lines": [
+          111,
+          112,
+          113
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "status": "NONCANONICAL_FOR_AUDIT_CONSUMER",
+      "note": "Native XML wrapper retained; consumer queries use a different path. No conversion performed."
+    }
+  ],
+  "information_losses": [],
+  "interpretation": "Native XML values may be semantically present while incompatible with the existing audit consumer."
+}

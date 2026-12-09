@@ -1,0 +1,28 @@
+set version 18.3R1.9
+set groups HARDENING system services ssh protocol-version v2
+set groups HARDENING system services ssh root-login deny
+set groups HARDENING system time-zone UTC
+set groups HARDENING system syslog host 192.0.2.20 any info
+set groups UNUSED system services ftp
+set groups UNUSED system services telnet
+set apply-groups HARDENING
+set system host-name LAB-GROUPS-04
+set system root-authentication encrypted-password "$6$LabOnly2026$qgS/7aJM9.YEt5HJBfwp1SxLQipjEgWGjX6Mqja4L9jQLaBOu9M.j3JBeMpMSyClzp2luLeKr9qSF8SLmsxcq."
+set system login user labadmin class super-user
+set system login user labadmin authentication encrypted-password "$6$LabOnly2026$qgS/7aJM9.YEt5HJBfwp1SxLQipjEgWGjX6Mqja4L9jQLaBOu9M.j3JBeMpMSyClzp2luLeKr9qSF8SLmsxcq."
+set system services ssh root-login allow
+set system services telnet
+deactivate system services telnet
+set system login message "Authorized access only; text says telnet and ftp but is not a service"
+set system syslog host 192.0.2.21 any info
+set system ntp server 192.0.2.30
+set system ntp server 192.0.2.31
+set system ntp server 192.0.2.32
+deactivate system ntp server 192.0.2.32
+set interfaces fxp0 unit 0 description "OOB"
+set interfaces fxp0 unit 0 family inet address 192.0.2.14/24
+set interfaces ge-0/0/0 unit 0 description "WAN"
+set interfaces ge-0/0/0 unit 0 family inet address 198.51.100.14/30
+set interfaces lo0 unit 0 description "Router ID"
+set interfaces lo0 unit 0 family inet address 192.0.2.104/32
+set routing-options static route 0.0.0.0/0 next-hop 198.51.100.13

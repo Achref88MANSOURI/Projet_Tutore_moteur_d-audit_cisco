@@ -27,6 +27,7 @@ from audit.catalog.xe17_loader import (
 from audit.diagnostics import evaluate_configuration_diagnostics
 from schemas.router_contract_v1 import RouterContractV1
 from web_analysis_limits import MAX_CONFIG_BYTES, MAX_REQUEST_BYTES, TIMEOUT_SECONDS
+from juniper import BENCHMARK_ID as JUNIPER_ID
 from cis_operation import (
     CUMULATIVE_INCLUDE_LOWER, CUMULATIVE_PROFILE_LEVEL,
     CUMULATIVE_PROFILE_NAME,
@@ -72,7 +73,8 @@ def _validate_legacy_profile_parameters(profile_level: int, include_lower: bool)
 
 def analyze(configuration: str, *, os_family='ios', profile_level=2, include_lower=True,
             input_completeness='unknown', audit_mode='configuration_only', show_outputs=(), security_context=None,
-            benchmark=None, configuration_source='unknown', include_coverage_diagnostics=False) -> dict:
+            benchmark=None, configuration_source='unknown', include_coverage_diagnostics=False,
+            business_context=None, source_format=None, platform=None) -> dict:
     """One isolated producer verifies seals before emitting public evidence.
 
     The pipe carries a trusted worker's public response, never an imported
@@ -80,16 +82,18 @@ def analyze(configuration: str, *, os_family='ios', profile_level=2, include_low
     """
     from web_analysis import (AnalysisInputError, AnalysisResponse, AnalysisOutputTooLarge, validate_public_response,
                               OUTPUT_LIMIT_EXIT, BENCHMARK_MISMATCH_EXIT, SOURCE_INPUT_EXIT)
-    _validate_legacy_profile_parameters(profile_level, include_lower)
+    junos=os_family=='junos' or benchmark==JUNIPER_ID
+    if not junos:_validate_legacy_profile_parameters(profile_level, include_lower)
+    payload=dict(configuration=configuration, os_family=os_family,
+        profile_level=profile_level if junos else CUMULATIVE_PROFILE_LEVEL,
+        include_lower=include_lower if junos else CUMULATIVE_INCLUDE_LOWER,
+        input_completeness=input_completeness,audit_mode=audit_mode,show_outputs=show_outputs,
+        security_context=security_context,benchmark=benchmark,configuration_source=configuration_source,
+        include_coverage_diagnostics=include_coverage_diagnostics)
+    if junos:payload.update(business_context=business_context,source_format=source_format,platform=platform)
     process = subprocess.run(
         [sys.executable, '-m', 'web_analysis'],
-        input=json.dumps(dict(configuration=configuration, os_family=os_family,
-                              profile_level=CUMULATIVE_PROFILE_LEVEL,
-                              include_lower=CUMULATIVE_INCLUDE_LOWER,
-                              input_completeness=input_completeness, audit_mode=audit_mode,
-                              show_outputs=show_outputs, security_context=security_context,
-                              benchmark=benchmark, configuration_source=configuration_source,
-                              include_coverage_diagnostics=include_coverage_diagnostics), ensure_ascii=False).encode('utf-8'),
+        input=json.dumps(payload,ensure_ascii=False).encode('utf-8'),
         cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=TIMEOUT_SECONDS,
     )
     if process.returncode == OUTPUT_LIMIT_EXIT or len(process.stdout) > MAX_ANALYSIS_RESPONSE_BYTES:
@@ -98,10 +102,12 @@ def analyze(configuration: str, *, os_family='ios', profile_level=2, include_low
         raise BenchmarkMismatch('La version de la configuration ne correspond pas au référentiel sélectionné.')
     if process.returncode == SOURCE_INPUT_EXIT:
         raise AnalysisInputError('Importez la sortie texte non filtrée de show running-config all.')
+    if process.returncode == 6:
+        raise AnalysisInputError('Configuration Junos invalide, tronquée ou syntaxe non prise en charge.')
     if process.returncode != 0:
         raise RuntimeError('Analysis worker failed')
     response = AnalysisResponse.model_validate_json(process.stdout)
-    validate_public_response(response, audit_mode=audit_mode, benchmark=benchmark or LEGACY_ID)
+    validate_public_response(response, audit_mode=audit_mode, benchmark=benchmark or (JUNIPER_ID if junos else LEGACY_ID))
     return _analysis_payload(response)
 
 
@@ -121,6 +127,9 @@ def normalize(configuration: str, *, os_family: str = 'ios') -> dict:
     if process.returncode != 0:
         raise RuntimeError('CLI normalization failed')
     document = json.loads(process.stdout)
+    if os_family in ('junos','auto') and document.get('os_family')=='junos':
+        from juniper.models import JunosConfiguration
+        return JunosConfiguration.model_validate(document).model_dump(mode='json')
     return RouterContractV1.model_validate(document).model_dump(mode='json')
 
 
@@ -156,8 +165,22 @@ def audit_cis(normalized_document: dict, *, profile_level: int = 2, include_lowe
     return json.loads(process.stdout)
 
 
+def _operational_input(registry):
+    from schemas.operational_evidence_v1 import COMMAND_ARGUMENT_PATTERNS, MAX_CAPTURES, MAX_CAPTURE_BYTES, MAX_TOTAL_BYTES
+
+    supported = [name for name, adapter in registry.items() if adapter is not None]
+    return {
+        'supported_commands': supported,
+        'max_captures': MAX_CAPTURES, 'max_capture_bytes': MAX_CAPTURE_BYTES, 'max_total_bytes': MAX_TOTAL_BYTES,
+        'command_arguments': {
+            name: {'pattern': pattern, 'required': name == 'show ip interface'}
+            for name, pattern in COMMAND_ARGUMENT_PATTERNS.items() if name in supported
+        },
+    }
+
+
 def _xe17_catalog_metadata():
-    from schemas.operational_evidence_v1 import MAX_CAPTURES, MAX_CAPTURE_BYTES, MAX_TOTAL_BYTES, RELEVANT_FIELDS
+    from schemas.operational_evidence_v1 import RELEVANT_FIELDS
     from show_parsers.registry import XE17_REGISTRY
     from show_parsers.xe17_needs import DECISION_FIELDS, MANUAL_FIELDS
     from audit.cis_xe17 import verify_registry
@@ -182,8 +205,7 @@ def _xe17_catalog_metadata():
             'audit_modes': ['configuration_only', 'enriched'],
         },
         'operational_input': {
-            'supported_commands': [name for name, adapter in XE17_REGISTRY.items() if adapter is not None],
-            'max_captures': MAX_CAPTURES, 'max_capture_bytes': MAX_CAPTURE_BYTES, 'max_total_bytes': MAX_TOTAL_BYTES,
+            **_operational_input(XE17_REGISTRY),
             'commands': {
                 name: {
                     'observed_fields': RELEVANT_FIELDS[name],
@@ -206,13 +228,26 @@ def _xe17_catalog_metadata():
 
 def _query_benchmark(path):
     values = parse_qs(urlsplit(path).query, keep_blank_values=True).get('benchmark', [LEGACY_ID])
-    if len(values) != 1 or values[0] not in (LEGACY_ID, BENCHMARK_ID):
+    if len(values) != 1 or values[0] not in (LEGACY_ID, BENCHMARK_ID, JUNIPER_ID):
         raise ValueError('Référentiel CIS invalide.')
     return values[0]
 
 
 def get_catalog_metadata(benchmark=LEGACY_ID) -> dict:
     """Get CIS catalog metadata for dashboard."""
+    if benchmark==JUNIPER_ID:
+        from juniper.catalog import metadata,controls
+        from juniper.rules import AUTOMATED_RULES
+        from juniper.operational import COMMANDS
+        rows=controls();manual=[c['id'] for c in rows if c['cis_assessment_type']=='Manual']
+        missing=[c['id'] for c in rows if c['cis_assessment_type']=='Automated' and c['id'] not in AUTOMATED_RULES]
+        return {'audit_profile':{**metadata(),'name':'CIS Juniper OS v2.1.0','profile_level':2,'include_lower':True,'catalog_controls':178,'eligible_controls':178},
+            'total_controls':178,'families':{d:{'count':sum(c['id'].startswith(d+'.') for c in rows),'level1':sum(c['id'].startswith(d+'.') and c['profile']=='Level 1' for c in rows),'level2':sum(c['id'].startswith(d+'.') for c in rows)} for d in '123456'},
+            'catalog_metadata':metadata(),'controls':[{**c,'family':c['id'].split('.')[0],'profile_level':c['profile'],'assessment':c['cis_assessment_type']} for c in rows],'registered_evaluator_ids':list(AUTOMATED_RULES),'evaluator_count':len(AUTOMATED_RULES),
+            'automatic_evaluator_ids':list(AUTOMATED_RULES),'automatic_evaluator_count':len(AUTOMATED_RULES),'manual_control_ids':manual,'manual_control_count':len(manual),
+            'automatic_without_evaluator_ids':missing,'automatic_without_evaluator_count':len(missing),'excluded_controls':[],
+            'operational_input':{'supported_commands':['show version']+[c+' | display xml' for c in COMMANDS], 'command_arguments':{},
+                'max_captures':16,'max_capture_bytes':256*1024,'max_total_bytes':1024*1024}}
     if benchmark == BENCHMARK_ID:
         return _xe17_catalog_metadata()
     if benchmark != LEGACY_ID:
@@ -221,7 +256,6 @@ def get_catalog_metadata(benchmark=LEGACY_ID) -> dict:
     from audit.cis import _build_evaluator_registry
     from audit.catalog.execution_scope import automatic_controls, exclusions
     from show_parsers.registry import REGISTRY
-    from schemas.operational_evidence_v1 import MAX_CAPTURES, MAX_CAPTURE_BYTES, MAX_TOTAL_BYTES
 
     catalog = CISIOS15Catalog()
     controls = catalog.controls_for_profile(2)
@@ -274,12 +308,7 @@ def get_catalog_metadata(benchmark=LEGACY_ID) -> dict:
                                                for c in automatic_controls(controls, enriched=True)),
         },
         "total_controls": len(controls),
-        "operational_input": {
-            "supported_commands": [command for command, adapter in REGISTRY.items() if adapter is not None],
-            "max_captures": MAX_CAPTURES,
-            "max_capture_bytes": MAX_CAPTURE_BYTES,
-            "max_total_bytes": MAX_TOTAL_BYTES,
-        },
+        "operational_input": _operational_input(REGISTRY),
         "families": families,
         "catalog_metadata": catalog.metadata,
         "controls": [{**{key: item.get(key) for key in (
@@ -301,6 +330,9 @@ def get_catalog_metadata(benchmark=LEGACY_ID) -> dict:
 
 def get_manifest(benchmark=LEGACY_ID) -> dict:
     """Get the CIS rule manifest."""
+    if benchmark==JUNIPER_ID:
+        from juniper.catalog import metadata,controls
+        return {'metadata':metadata(),'rules':[{**c,'control_id':c['id'],'check_id':'CIS-'+c['id'],'family':c['id'].split('.')[0],'profile_level':c['profile'],'benchmark_assessment':c['cis_assessment_type']} for c in controls()]}
     if benchmark == BENCHMARK_ID:
         catalogue = CISIOSXE17Catalog()
         return {'metadata': catalogue.metadata, 'rules': [
@@ -445,7 +477,7 @@ class Handler(BaseHTTPRequestHandler):
         except (UnicodeError, AnalysisInputError):
             self.send_json(400, {'error': 'Paramètres d’analyse invalides.'})
             return
-        if unsupported_platform(request.configuration):
+        if request.os_family!='junos' and unsupported_platform(request.configuration):
             self.send_json(422, {'error': 'Plateforme Cisco IOS/IOS-XE requise.'})
             return
         if not CLI.is_file():
@@ -509,8 +541,8 @@ class Handler(BaseHTTPRequestHandler):
             if len(configuration.encode("utf-8")) > MAX_CONFIG_BYTES:
                 self.send_json(413, {"error": "La configuration dépasse 2 Mio."})
                 return
-            if os_family not in ("ios", "iosxe"):
-                raise ValueError("os_family doit être 'ios' ou 'iosxe'.")
+            if os_family not in ("ios", "iosxe", "junos", "auto"):
+                raise ValueError("Famille de configuration non prise en charge.")
         except UnicodeError:
             self.send_json(400, {"error": "La configuration doit être du texte UTF-8 valide."})
             return
