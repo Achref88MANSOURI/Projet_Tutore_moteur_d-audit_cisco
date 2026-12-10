@@ -1,0 +1,9 @@
+# J14 — Corpus externe vMX / Juniper-SR-PCE
+
+Sept fichiers originaux SET du laboratoire EVE-NG SR-PCE. Archive source fournie par l’utilisateur, commit GitHub `ae545a00ca54f8357e03620b8f0855813f6c21e1`. Identité octet pour octet vérifiée par SHA Git des sept blobs récupérés sur GitHub. Les fichiers sont inchangés. `manifest.json` contient provenance, SHA-256, nombre de lignes et références. `oracles/` contient des faits déclaratifs extraits séparément du moteur par lecture lexicale, pas des verdicts CIS.
+
+Le README amont annonce six routeurs mais la topologie contient sept paires vMX VCP/VFP et sept fichiers vMX. L’image de topologie est 19.1R1.6 ; les fichiers déclarent un build de mars 2019. Aucune capture `show version`, preuve de commit, complétude ou état opérationnel n'est fournie. Ne pas remplacer le build par la version de l'image. La source est un laboratoire, pas un réseau de production. Le corpus exclut le routeur auxiliaire de type incertain.
+
+Les fichiers contiennent des identifiants et du matériel d'authentification de laboratoire publiés à l'origine. Ne pas réutiliser ces valeurs. Aucune licence explicite n'a été identifiée dans l'archive. Garder les originaux et les résultats sensibles localement, hors Git ; `.gitignore` fourni à titre préventif, vérifier aussi `git status` et les fichiers déjà suivis. Les empreintes et références permettent de retrouver les sources. Aucun moteur ni commit check n'a été exécuté lors de la préparation. Les listes vides des oracles signifient seulement « aucune directive correspondante dans le fichier ». Les verdicts doivent être établis indépendamment selon CIS et les hypothèses de portée. Les sept fichiers ne sont pas sept topologies indépendantes.
+
+Extraire ce dossier à la racine du workspace, puis transmettre `PROMPT_CODEX.md` à Codex. Ne pas modifier les originaux.
