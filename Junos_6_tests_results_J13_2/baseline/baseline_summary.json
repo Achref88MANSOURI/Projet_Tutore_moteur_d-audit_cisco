@@ -1,0 +1,123 @@
+{
+  "status": "PRE_CORRECTION_BASELINE_REPRODUCED",
+  "head": "1712ffc7aeaf8ddc98de827650a086b76a7dce62",
+  "branch": "main",
+  "workspace_clean_before_snapshot": true,
+  "snapshot": "tmp/j132-baseline/source",
+  "corpus_file_count": 21,
+  "corpus_sha256_by_relative_path": {
+    "01_baseline_durcie/configuration.conf": "00e1d638ba656bce3536cd0618e195e131623c2f5f4bc8a4ca1e508af7542faa",
+    "01_baseline_durcie/expected.json": "1f706f1ef49e64d90e5f6a8dd029d34007b5e33a388f39db489e051eb59d161a",
+    "01_baseline_durcie/scenario.json": "72c5f97c7938d9bb50561340cb478c21887bb77f09d28bbc19a3482daf9cc883",
+    "02_legacy_non_conforme/configuration.set": "e45a44c7f682b14298d6768eb5fe3ac20c960016a1b063d4bba8959da2d34c8d",
+    "02_legacy_non_conforme/expected.json": "15a7702b3cd570e86e26bb8e84ea262e267dc3d6ef068e54ab2d43deb9d43198",
+    "02_legacy_non_conforme/scenario.json": "4f8844da31ad3f83be4d1a26d7b79f45cdb78559080a1d65a477507182bfed08",
+    "03_pe_bgp_multi_voisins/configuration.conf": "d34ec6556f3b0147ddf948c88aa643701fdac597ab9f5eccaf1191098b83f0a1",
+    "03_pe_bgp_multi_voisins/expected.json": "4584106c647fdab27bdc3e7174a2f985b44f54eb78efe1b4a71a2c20ccfa8f56",
+    "03_pe_bgp_multi_voisins/scenario.json": "28b25cc7d9fa5ce159ff1e2002243a620ecd2f1ad2cc19fb8762551015a93ab6",
+    "04_groupes_inactivite/configuration.set": "f09d046fd3c1de337a8760c68d3fd69201d351b6bd0828d840b162f947bce641",
+    "04_groupes_inactivite/expected.json": "ae5f29985117ebc65a9ecbc639f651a81b14d38c159d65ad1ceec4069c7f7f5c",
+    "04_groupes_inactivite/scenario.json": "de527a4ede02f273f64609e8fe9b3bf71e5283717303f508a6ce541e3e816af7",
+    "05_dualstack_routing_instance/configuration.conf": "f3b652ce15d736b01c227fbab66fc6e212057b5ecf340111adcf6de7164e351e",
+    "05_dualstack_routing_instance/expected.json": "07ee248372f0cfb3f120aa02a7818a59641feceef24b626991a4c0a8b365a897",
+    "05_dualstack_routing_instance/scenario.json": "c6d5203f885de868ce140e06f6f1b9027f0283737daaf137b020ab24737a6c18",
+    "06_supervision_xml/configuration.xml": "ee5f05d653705ce67e545a3cdbe33e4be13ae66962ec647130b90fcf8975b5c3",
+    "06_supervision_xml/expected.json": "a8382e9a4bfa85f6a9bdc7108d24424dcac40d0290b5ef2ab20a237994cddb22",
+    "06_supervision_xml/scenario.json": "404fbd4bad2b76bea9006e02bd4994d728f8b5ae4401a249e877b1b76dc73d76",
+    "expected_controls.csv": "270973bcc05c700535eaef18f028cbdfe5da82334d582d412cd9432098583bc6",
+    "manifest.json": "712c362e69801469c1dcb5154f38d64f740b728148797d5f6ec475e4d5b8dbd6",
+    "README.md": "fcb669c304ee06b27aaf66d0281e6c37c862f1904e4876428157e69981e2c959"
+  },
+  "j13_1_history_sha256": {
+    "summary.json": "ea83bbe87a30554cc6d603904fdaa055104b67b500fb75b0a5d3623c7090777e",
+    "VALIDATION_REPORT.md": "54e2eb377739db693b33e49a4655943b52d50cbdab53b3edc3fa1da53e976330",
+    "ROOT_CAUSE_ANALYSIS.md": "f4927bf3f62260a303cbe8713aebf8878d5a15211eb68f64fe646ee6501c00f7",
+    "validation_runner.py": "1a5474a76e77a7d4b9995a303287de030cc4fe38342a7153b2474858df10b813",
+    "semantic_adapter.py": "1f4b22e3310cd82f97d5abd1a94c5f1a931d4567f6b97f9a770e944000a125bc",
+    "secret_masking_diagnosis.json": "8d94954f01a97e111f58d4969ec928f9e78b1f91311e56640f8de66580e80742"
+  },
+  "staging": {
+    "labs": 6,
+    "expectations": 85,
+    "comparison_counts": {
+      "MATCH": 74,
+      "INDETERMINATE": 10,
+      "FALSE_FAIL": 1
+    },
+    "label_matches": 74,
+    "false_pass": 0,
+    "false_fail": 1,
+    "indeterminate": 10,
+    "parse_units": 95,
+    "normalization_units": 95,
+    "reported_parse_correct": "81/92",
+    "reported_normalization_correct": "86/92",
+    "concordances_without_reasoning_anomaly": "73/85"
+  },
+  "public_transaction": {
+    "labs": 6,
+    "findings_each": 178,
+    "unmasked_occurrences_lab06": 21,
+    "secret_literal_persisted_in_this_summary": false,
+    "staged_public_status_applicability_pairs": {
+      "compared": 1068,
+      "equal": 1068
+    },
+    "synthetic_secret_absent_from_baseline_exports": true,
+    "secret_literal_occurrences_found_in_baseline_exports": 0
+  },
+  "pytest_command": "python -m pytest -q --tb=short --junitxml=<Junos_6_tests_results_J13_2/baseline/baseline_tests.xml> tests",
+  "pytest": {
+    "tests": 716,
+    "failures": 10,
+    "errors": 0,
+    "skipped": 5
+  },
+  "pytest_failures": [
+    {
+      "id": "tests.test_aaa_ntp_lab_reliability::test_group_source_overrides_global_and_missing_interface_fails[iosxe]",
+      "message": "AssertionError: assert 'PASS' == 'NEEDS_REVIEW'\n  \n  - NEEDS_REVIEW\n  + PASS"
+    },
+    {
+      "id": "tests.test_audit_evidence_extensions::test_html_export_contains_escaped_manual_evidence",
+      "message": "subprocess.CalledProcessError: Command '['C:\\\\Program Files\\\\nodejs\\\\node.EXE', '-e', \"\\nconst fs = require('fs'), vm = require('vm');\\nconst page = fs.readFileSync('web/index.html', 'utf8');\\nconst data = JSON.parse(fs.readFileSync(0, 'utf"
+    },
+    {
+      "id": "tests.test_audit_evidence_extensions::test_frontend_submits_complete_configuration_and_displays_manual_counts",
+      "message": "subprocess.CalledProcessError: Command '['C:\\\\Program Files\\\\nodejs\\\\node.EXE', '-e', \"\\nconst fs = require('fs'), vm = require('vm');\\nconst page = fs.readFileSync('web/index.html', 'utf8');\\nconst payload = JSON.parse(fs.readFileSync(0, '"
+    },
+    {
+      "id": "tests.test_cis_targeted_reliability::test_ios_specific_syslog_default_requires_a_qualified_release_and_inventory",
+      "message": "audit.catalog.xe17_loader.BenchmarkMismatch: Le référentiel sélectionné exige une version 17.x."
+    },
+    {
+      "id": "tests.test_operational_evidence::test_unqualified_inputs[input_data10-NO_ADAPTER]",
+      "message": "AssertionError: assert 'NO_ADAPTER' in ()\n +  where () = Capture(capture_id='capture-1', target=CommandTarget(command='show snmp', arguments=()), scope='global', collected_at=...ent_enabled', state='OBSERVED'),), declared_completeness='comp"
+    },
+    {
+      "id": "tests.test_operational_evidence::test_configuration_only_and_enriched_public_results",
+      "message": "AssertionError: assert (AuditReport(e...family='ios')) == AuditReport(e...family='ios'))\n  \n  Use -v to get more diff)"
+    },
+    {
+      "id": "tests.test_operational_ios_services::test_trap_reset_guards_and_conflicting_severity",
+      "message": "audit.catalog.xe17_loader.BenchmarkMismatch: Le référentiel sélectionné exige une version 17.x."
+    },
+    {
+      "id": "tests.test_operational_ios_services::test_unqualified_defaults_and_partial_negative_witness",
+      "message": "audit.catalog.xe17_loader.BenchmarkMismatch: Le référentiel sélectionné exige une version 17.x."
+    },
+    {
+      "id": "tests.test_operational_tty::test_complete_transaction_and_configuration_only",
+      "message": "KeyError: 'CIS-1.5.1'"
+    },
+    {
+      "id": "tests.test_phase6_audit_reliability::test_dashboard_uses_text_content_and_html_export_escapes_diagnostics",
+      "message": "assert 'escapeHtml(item.summary)' in '<!doctype html>\\n<html lang=\"fr\">\\n<head>\\n<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, i...e indisponible. Téléchargez la configuration JSON depuis Exports.\\', \\'warning\\');"
+    }
+  ],
+  "root_collection_attempt": {
+    "command": "python -m pytest -q --tb=short",
+    "collection_errors": 2,
+    "report": "baseline_tests_full_collection_attempt.xml"
+  }
+}

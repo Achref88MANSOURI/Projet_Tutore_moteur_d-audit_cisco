@@ -1,6 +1,6 @@
 """Junos facts are separate from the historical configured RouterContractV1."""
 from typing import Literal
-from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, StrictBool, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, StrictBool, StrictInt, StrictStr, model_serializer
 
 
 class Model(BaseModel):
@@ -18,6 +18,8 @@ class Source(Model):
 
 class Fact(Model):
     path: tuple[StrictStr, ...]
+    native_path: tuple[StrictStr, ...] | None = None
+    native_literal_positions: tuple[StrictInt, ...] = ()
     literal_positions: tuple[StrictInt, ...] = ()
     active: StrictBool = True
     source: Source
@@ -34,7 +36,7 @@ class Issue(Model):
 
 class ParsedConfiguration(Model):
     format: Literal['hierarchical', 'set', 'xml']
-    facts: tuple[Fact, ...]
+    facts: tuple[Fact, ...] = Field(repr=False)
     issues: tuple[Issue, ...] = ()
 
 
@@ -61,19 +63,28 @@ class BusinessContext(Model):
 
 class JunosConfiguration(Model):
     _producer_seal: str | None = PrivateAttr(default=None)
+    _export_policy: object = PrivateAttr(default=None)
     envelope_version: Literal['1.0.0'] = '1.0.0'
     vendor: Literal['juniper'] = 'juniper'
     os_family: Literal['junos'] = 'junos'
-    platform: StrictStr | None = None
-    software_version: StrictStr | None = None
+    platform: StrictStr | None = Field(default=None,repr=False)
+    software_version: StrictStr | None = Field(default=None,repr=False)
     source_format: Literal['hierarchical', 'set', 'xml']
     source_kind: Literal['committed', 'candidate', 'unknown'] = 'unknown'
     input_completeness: Literal['complete', 'partial', 'unknown'] = 'unknown'
     document_id: StrictStr
-    common: dict
-    facts: tuple[Fact, ...]
-    declarations: tuple[Fact, ...] = ()
-    issues: tuple[Issue, ...] = ()
+    common: dict = Field(repr=False)
+    facts: tuple[Fact, ...] = Field(repr=False)
+    declarations: tuple[Fact, ...] = Field(default=(),repr=False)
+    issues: tuple[Issue, ...] = Field(default=(),repr=False)
+    effective_bgp: tuple[dict, ...] = Field(default=(),repr=False)
+
+    @model_serializer(mode='wrap')
+    def public_document(self, handler, info):
+        data = handler(self)
+        if self._export_policy is None or (info.context or {}).get('_junos_internal'):
+            return data
+        return self._export_policy.document(data)
 
     def under(self, *prefix, active=True):
         prefix = tuple(prefix)

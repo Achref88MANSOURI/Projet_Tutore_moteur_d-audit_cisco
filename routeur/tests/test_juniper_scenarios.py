@@ -19,6 +19,24 @@ SCENARIOS = ROOT / 'tests' / 'juniper_fixtures' / 'scenarios'
 RESULTS_PATH = ROOT / 'docs' / 'juniper' / 'SCENARIO_RESULTS.json'
 RESULTS = json.loads(RESULTS_PATH.read_text(encoding='utf-8'))
 
+# J13.2: keep J12's recorded document intact. These are reviewed semantic
+# transitions, not newly generated expectations. CIS static procedures printed
+# pp.427/431/433 require removal of active directives; pp.461-463 do not accept
+# a platform default in lieu of the active messages configuration.
+def normative_transitions(name, mode='configuration_only'):
+    if name=='partial':return {}
+    changes={cid:('NEEDS_REVIEW','PASS') for cid in ('CIS-6.10.6','CIS-6.10.8','CIS-6.10.9')}
+    if name=='provider_edge':changes['CIS-6.10.6']=('PASS','FAIL')
+    if name=='enriched' and mode=='enriched':changes['CIS-6.12.6']=('PASS','FAIL')
+    return changes
+
+
+def migrated_counts(counts, transitions):
+    counts=dict(counts)
+    for before,after in transitions.values():
+        counts[before]-=1;counts[after]+=1
+    return counts
+
 
 def analyze_scenario(scenario):
     fixture = SCENARIOS / Path(scenario['fixture']).name
@@ -46,15 +64,18 @@ def test_scenario_normative_samples_and_recorded_observations(scenario_name):
     assert len(audit['findings']) == 178
     observed = scenario['observed']
     assert len(audit['findings']) == observed['finding_count']
-    assert audit['counts'] == observed['status_counts']
+    transitions=normative_transitions(scenario_name)
+    assert audit['counts'] == migrated_counts(observed['status_counts'],transitions)
+    for cid,(_,after) in transitions.items():assert audit_finding(audit,cid)['status']==after
 
     for expected in scenario['expected_samples']:
         actual = audit_finding(audit, expected['check_id'])['status']
-        assert actual == expected['status'], (
+        target=transitions.get(expected['check_id'],(expected['status'],expected['status']))[1]
+        assert actual == target, (
             f"{scenario_name} {expected['check_id']} (CIS PDF pages {expected['pdf_pages']}): "
             f"{expected['basis']}"
         )
-        assert observed['samples'][expected['check_id']] == actual
+        assert observed['samples'][expected['check_id']] == expected['status']
 
     if scenario_name == 'groups_instances':
         instance_names = {
@@ -93,8 +114,8 @@ def test_enriched_scenario_compares_configuration_only_with_matching_capture():
 
     observed = scenario['observed']
     assert len(before['audit']['findings']) == observed['finding_count']
-    assert before['audit']['counts'] == observed['before_counts']
-    assert after['audit']['counts'] == observed['after_counts']
+    assert before['audit']['counts'] == migrated_counts(observed['before_counts'],normative_transitions('enriched'))
+    assert after['audit']['counts'] == migrated_counts(observed['after_counts'],normative_transitions('enriched','enriched'))
     assert observed['samples'][control['check_id']] == {'before': before_status, 'after': after_status}
     capture = after['operational_evidence']['captures'][0]
     assert (capture['status'], capture['identity']) == (

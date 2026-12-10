@@ -1,0 +1,1247 @@
+[
+  {
+    "lab": "LAB-06",
+    "scenario": "06_supervision_xml",
+    "cis_id": "6.10.1.2",
+    "profile_selected": "Level 2 including Level 1",
+    "expected_applicability": null,
+    "observed_applicability": "APPLICABLE",
+    "expected": "PASS",
+    "observed": "PASS",
+    "comparison": "MATCH",
+    "expected_reason": "SSH explicitement v2",
+    "cis_printed_page_start": 334,
+    "engine_reason": "SSH accepts only protocol version 2",
+    "execution_status": "EXECUTED",
+    "expected_data_reference": "LAB-06/semantic_comparisons.json",
+    "actual_data_used": [
+      {
+        "json_pointer": "/facts/6/path",
+        "observed_value": "system services ssh protocol-version v2",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            21
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/7/path",
+        "observed_value": "system services ssh root-login deny",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            22
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      }
+    ],
+    "evidence_pointer_validation": "VALID",
+    "absence_coverage": {
+      "source": "committed",
+      "completeness": "complete",
+      "issues": []
+    }
+  },
+  {
+    "lab": "LAB-06",
+    "scenario": "06_supervision_xml",
+    "cis_id": "6.10.1.5",
+    "profile_selected": "Level 2 including Level 1",
+    "expected_applicability": null,
+    "observed_applicability": "APPLICABLE",
+    "expected": "PASS",
+    "observed": "PASS",
+    "comparison": "MATCH",
+    "expected_reason": "root-login deny explicite",
+    "cis_printed_page_start": 340,
+    "engine_reason": "Effective value must be deny Missing evidence: system/services/ssh/root-login",
+    "execution_status": "EXECUTED",
+    "expected_data_reference": "LAB-06/semantic_comparisons.json",
+    "actual_data_used": [
+      {
+        "json_pointer": "/facts/6/path",
+        "observed_value": "system services ssh protocol-version v2",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            21
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/7/path",
+        "observed_value": "system services ssh root-login deny",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            22
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      }
+    ],
+    "evidence_pointer_validation": "VALID",
+    "absence_coverage": {
+      "source": "committed",
+      "completeness": "complete",
+      "issues": []
+    }
+  },
+  {
+    "lab": "LAB-06",
+    "scenario": "06_supervision_xml",
+    "cis_id": "6.10.6",
+    "profile_selected": "Level 2 including Level 1",
+    "expected_applicability": null,
+    "observed_applicability": "APPLICABLE",
+    "expected": "PASS",
+    "observed": "PASS",
+    "comparison": "MATCH",
+    "expected_reason": "Telnet absent de la configuration effective complète",
+    "cis_printed_page_start": 427,
+    "engine_reason": "CIS static configuration procedure: no active service directive in the resolved committed snapshot; runtime listener state is not established Missing evidence: complete committed configuration and resolved inheritance",
+    "execution_status": "EXECUTED",
+    "expected_data_reference": "LAB-06/semantic_comparisons.json",
+    "actual_data_used": [],
+    "evidence_pointer_validation": "VALID",
+    "absence_coverage": {
+      "source": "committed",
+      "completeness": "complete",
+      "issues": []
+    }
+  },
+  {
+    "lab": "LAB-06",
+    "scenario": "06_supervision_xml",
+    "cis_id": "6.10.8",
+    "profile_selected": "Level 2 including Level 1",
+    "expected_applicability": null,
+    "observed_applicability": "APPLICABLE",
+    "expected": "PASS",
+    "observed": "PASS",
+    "comparison": "MATCH",
+    "expected_reason": "FTP absent de la configuration effective complète",
+    "cis_printed_page_start": 431,
+    "engine_reason": "CIS static configuration procedure: no active service directive in the resolved committed snapshot; runtime listener state is not established Missing evidence: complete committed configuration and resolved inheritance",
+    "execution_status": "EXECUTED",
+    "expected_data_reference": "LAB-06/semantic_comparisons.json",
+    "actual_data_used": [],
+    "evidence_pointer_validation": "VALID",
+    "absence_coverage": {
+      "source": "committed",
+      "completeness": "complete",
+      "issues": []
+    }
+  },
+  {
+    "lab": "LAB-06",
+    "scenario": "06_supervision_xml",
+    "cis_id": "6.18",
+    "profile_selected": "Level 2 including Level 1",
+    "expected_applicability": null,
+    "observed_applicability": "APPLICABLE",
+    "expected": "PASS",
+    "observed": "PASS",
+    "comparison": "MATCH",
+    "expected_reason": "UTC explicite",
+    "cis_printed_page_start": 476,
+    "engine_reason": "Effective time zone is UTC or GMT with zero offset",
+    "execution_status": "EXECUTED",
+    "expected_data_reference": "LAB-06/semantic_comparisons.json",
+    "actual_data_used": [
+      {
+        "json_pointer": "/facts/5/path",
+        "observed_value": "system time-zone UTC",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            18
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      }
+    ],
+    "evidence_pointer_validation": "VALID",
+    "absence_coverage": {
+      "source": "committed",
+      "completeness": "complete",
+      "issues": []
+    }
+  },
+  {
+    "lab": "LAB-06",
+    "scenario": "06_supervision_xml",
+    "cis_id": "3.4",
+    "profile_selected": "Level 2 including Level 1",
+    "expected_applicability": null,
+    "observed_applicability": "APPLICABLE",
+    "expected": "PASS",
+    "observed": "PASS",
+    "comparison": "MATCH",
+    "expected_reason": "Toutes les unités décrites",
+    "cis_printed_page_start": 86,
+    "engine_reason": "Every configured interface unit has a description",
+    "execution_status": "EXECUTED",
+    "expected_data_reference": "LAB-06/semantic_comparisons.json",
+    "actual_data_used": [
+      {
+        "json_pointer": "/facts/13/path",
+        "observed_value": "interfaces fxp0 unit 0 description OOB",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            60
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/14/path",
+        "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.16/24",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            63,
+            64,
+            65
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/15/path",
+        "observed_value": "interfaces ge-0/0/0 unit 0 description WAN",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            74
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/16/path",
+        "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.22/30",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            77,
+            78,
+            79
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/17/path",
+        "observed_value": "interfaces lo0 unit 0 description Router ID",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            88
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/18/path",
+        "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.106/32",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            91,
+            92,
+            93
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      }
+    ],
+    "evidence_pointer_validation": "VALID",
+    "absence_coverage": {
+      "source": "committed",
+      "completeness": "complete",
+      "issues": []
+    }
+  },
+  {
+    "lab": "LAB-06",
+    "scenario": "06_supervision_xml",
+    "cis_id": "3.8",
+    "profile_selected": "Level 2 including Level 1",
+    "expected_applicability": null,
+    "observed_applicability": "APPLICABLE",
+    "expected": "PASS",
+    "observed": "PASS",
+    "comparison": "MATCH",
+    "expected_reason": "Adresse IPv4 lo0.0",
+    "cis_printed_page_start": 94,
+    "engine_reason": "lo0.0 has an IPv4 address",
+    "execution_status": "EXECUTED",
+    "expected_data_reference": "LAB-06/semantic_comparisons.json",
+    "actual_data_used": [
+      {
+        "json_pointer": "/facts/18/path",
+        "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.106/32",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            91,
+            92,
+            93
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      }
+    ],
+    "evidence_pointer_validation": "VALID",
+    "absence_coverage": {
+      "source": "committed",
+      "completeness": "complete",
+      "issues": []
+    }
+  },
+  {
+    "lab": "LAB-06",
+    "scenario": "06_supervision_xml",
+    "cis_id": "3.9",
+    "profile_selected": "Level 2 including Level 1",
+    "expected_applicability": null,
+    "observed_applicability": "APPLICABLE",
+    "expected": "PASS",
+    "observed": "PASS",
+    "comparison": "MATCH",
+    "expected_reason": "Une adresse IPv4 loopback",
+    "cis_printed_page_start": 96,
+    "engine_reason": "Loopback addresses or inbound filtering",
+    "execution_status": "EXECUTED",
+    "expected_data_reference": "LAB-06/semantic_comparisons.json",
+    "actual_data_used": [
+      {
+        "json_pointer": "/facts/17/path",
+        "observed_value": "interfaces lo0 unit 0 description Router ID",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            88
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/18/path",
+        "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.106/32",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            91,
+            92,
+            93
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      }
+    ],
+    "evidence_pointer_validation": "VALID",
+    "absence_coverage": {
+      "source": "committed",
+      "completeness": "complete",
+      "issues": []
+    }
+  },
+  {
+    "lab": "LAB-06",
+    "scenario": "06_supervision_xml",
+    "cis_id": "3.10",
+    "profile_selected": "Level 2 including Level 1",
+    "expected_applicability": null,
+    "observed_applicability": "APPLICABLE",
+    "expected": "FAIL",
+    "observed": "FAIL",
+    "comparison": "MATCH",
+    "expected_reason": "Pas de filtre entrant lo0",
+    "cis_printed_page_start": 98,
+    "engine_reason": "Loopback addresses or inbound filtering",
+    "execution_status": "EXECUTED",
+    "expected_data_reference": "LAB-06/semantic_comparisons.json",
+    "actual_data_used": [
+      {
+        "json_pointer": "/facts/17/path",
+        "observed_value": "interfaces lo0 unit 0 description Router ID",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            88
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/18/path",
+        "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.106/32",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            91,
+            92,
+            93
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      }
+    ],
+    "evidence_pointer_validation": "VALID",
+    "absence_coverage": {
+      "source": "committed",
+      "completeness": "complete",
+      "issues": []
+    }
+  },
+  {
+    "lab": "LAB-06",
+    "scenario": "06_supervision_xml",
+    "cis_id": "5.1",
+    "profile_selected": "Level 2 including Level 1",
+    "expected_applicability": null,
+    "observed_applicability": "APPLICABLE",
+    "expected": "PASS",
+    "observed": "PASS",
+    "comparison": "MATCH",
+    "expected_reason": "Aucune communauté de la liste CIS des noms courants",
+    "cis_printed_page_start": 185,
+    "engine_reason": "No prohibited common SNMP community name",
+    "execution_status": "EXECUTED",
+    "expected_data_reference": "LAB-06/semantic_comparisons.json",
+    "actual_data_used": [
+      {
+        "json_pointer": "/facts/19/path",
+        "observed_value": "snmp community community-451a9dc7e1ffec166effb8d7 authorization read-only",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            102
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/20/path",
+        "observed_value": "snmp community community-451a9dc7e1ffec166effb8d7 client-list-name NMS",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            103
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      }
+    ],
+    "evidence_pointer_validation": "VALID",
+    "absence_coverage": {
+      "source": "committed",
+      "completeness": "complete",
+      "issues": []
+    }
+  },
+  {
+    "lab": "LAB-06",
+    "scenario": "06_supervision_xml",
+    "cis_id": "5.2",
+    "profile_selected": "Level 2 including Level 1",
+    "expected_applicability": null,
+    "observed_applicability": "APPLICABLE",
+    "expected": "PASS",
+    "observed": "PASS",
+    "comparison": "MATCH",
+    "expected_reason": "Communauté read-only",
+    "cis_printed_page_start": 187,
+    "engine_reason": "SNMPv1/v2 community writes are prohibited Missing evidence: snmp/community/*/authorization/read-write",
+    "execution_status": "EXECUTED",
+    "expected_data_reference": "LAB-06/semantic_comparisons.json",
+    "actual_data_used": [],
+    "evidence_pointer_validation": "VALID",
+    "absence_coverage": {
+      "source": "committed",
+      "completeness": "complete",
+      "issues": []
+    }
+  },
+  {
+    "lab": "LAB-06",
+    "scenario": "06_supervision_xml",
+    "cis_id": "5.3",
+    "profile_selected": "Level 2 including Level 1",
+    "expected_applicability": null,
+    "observed_applicability": "APPLICABLE",
+    "expected": "PASS",
+    "observed": "PASS",
+    "comparison": "MATCH",
+    "expected_reason": "Communauté associée à la liste NMS définie",
+    "cis_printed_page_start": 189,
+    "engine_reason": "Every community references an existing client list",
+    "execution_status": "EXECUTED",
+    "expected_data_reference": "LAB-06/semantic_comparisons.json",
+    "actual_data_used": [
+      {
+        "json_pointer": "/facts/19/path",
+        "observed_value": "snmp community community-451a9dc7e1ffec166effb8d7 authorization read-only",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            102
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/20/path",
+        "observed_value": "snmp community community-451a9dc7e1ffec166effb8d7 client-list-name NMS",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            103
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/21/path",
+        "observed_value": "snmp client-list NMS default restrict",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            109
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/22/path",
+        "observed_value": "snmp client-list NMS 192.0.2.40/32",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            111,
+            112,
+            113
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      }
+    ],
+    "evidence_pointer_validation": "VALID",
+    "absence_coverage": {
+      "source": "committed",
+      "completeness": "complete",
+      "issues": []
+    }
+  },
+  {
+    "lab": "LAB-06",
+    "scenario": "06_supervision_xml",
+    "cis_id": "6.7.1",
+    "profile_selected": "Level 2 including Level 1",
+    "expected_applicability": null,
+    "observed_applicability": "APPLICABLE",
+    "expected": "PASS",
+    "observed": "PASS",
+    "comparison": "MATCH",
+    "expected_reason": "Un serveur externe distinct du routeur",
+    "cis_printed_page_start": 288,
+    "engine_reason": "At least 1 distinct external NTP servers",
+    "execution_status": "EXECUTED",
+    "expected_data_reference": "LAB-06/semantic_comparisons.json",
+    "actual_data_used": [
+      {
+        "json_pointer": "/facts/13/path",
+        "observed_value": "interfaces fxp0 unit 0 description OOB",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            60
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/14/path",
+        "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.16/24",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            63,
+            64,
+            65
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/15/path",
+        "observed_value": "interfaces ge-0/0/0 unit 0 description WAN",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            74
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/16/path",
+        "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.22/30",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            77,
+            78,
+            79
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/17/path",
+        "observed_value": "interfaces lo0 unit 0 description Router ID",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            88
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/18/path",
+        "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.106/32",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            91,
+            92,
+            93
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/1/path",
+        "observed_value": "system host-name community-451a9dc7e1ffec166effb8d7",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            5
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/11/path",
+        "observed_value": "system ntp server 192.0.2.30",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            49,
+            50,
+            51
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      }
+    ],
+    "evidence_pointer_validation": "VALID",
+    "absence_coverage": {
+      "source": "committed",
+      "completeness": "complete",
+      "issues": []
+    }
+  },
+  {
+    "lab": "LAB-06",
+    "scenario": "06_supervision_xml",
+    "cis_id": "6.7.2",
+    "profile_selected": "Level 2 including Level 1",
+    "expected_applicability": null,
+    "observed_applicability": "APPLICABLE",
+    "expected": "FAIL",
+    "observed": "FAIL",
+    "comparison": "MATCH",
+    "expected_reason": "Un serveur externe (boot-server ne compte pas)",
+    "cis_printed_page_start": 291,
+    "engine_reason": "At least 3 distinct external NTP servers Missing evidence: effective server identities and complete local interface addresses",
+    "execution_status": "EXECUTED",
+    "expected_data_reference": "LAB-06/semantic_comparisons.json",
+    "actual_data_used": [
+      {
+        "json_pointer": "/facts/13/path",
+        "observed_value": "interfaces fxp0 unit 0 description OOB",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            60
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/14/path",
+        "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.16/24",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            63,
+            64,
+            65
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/15/path",
+        "observed_value": "interfaces ge-0/0/0 unit 0 description WAN",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            74
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/16/path",
+        "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.22/30",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            77,
+            78,
+            79
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/17/path",
+        "observed_value": "interfaces lo0 unit 0 description Router ID",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            88
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/18/path",
+        "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.106/32",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            91,
+            92,
+            93
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/1/path",
+        "observed_value": "system host-name community-451a9dc7e1ffec166effb8d7",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            5
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/11/path",
+        "observed_value": "system ntp server 192.0.2.30",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            49,
+            50,
+            51
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      }
+    ],
+    "evidence_pointer_validation": "VALID",
+    "absence_coverage": {
+      "source": "committed",
+      "completeness": "complete",
+      "issues": []
+    }
+  },
+  {
+    "lab": "LAB-06",
+    "scenario": "06_supervision_xml",
+    "cis_id": "6.7.3",
+    "profile_selected": "Level 2 including Level 1",
+    "expected_applicability": null,
+    "observed_applicability": "APPLICABLE",
+    "expected": "NEEDS_REVIEW",
+    "observed": "NEEDS_REVIEW",
+    "comparison": "MATCH",
+    "expected_reason": "Aucune preuve de joignabilité OOB au boot",
+    "cis_printed_page_start": 294,
+    "engine_reason": "Boot-server is configured; boot-time connectivity is unproven Missing evidence: boot-time routing, OOB reachability and DNS resolution",
+    "execution_status": "EXECUTED",
+    "expected_data_reference": "LAB-06/semantic_comparisons.json",
+    "actual_data_used": [
+      {
+        "json_pointer": "/facts/12/path",
+        "observed_value": "system ntp boot-server 192.0.2.30",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            52
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      }
+    ],
+    "evidence_pointer_validation": "VALID",
+    "absence_coverage": {
+      "source": "committed",
+      "completeness": "complete",
+      "issues": []
+    }
+  },
+  {
+    "lab": "LAB-06",
+    "scenario": "06_supervision_xml",
+    "cis_id": "6.12.1",
+    "profile_selected": "Level 2 including Level 1",
+    "expected_applicability": null,
+    "observed_applicability": "APPLICABLE",
+    "expected": "PASS",
+    "observed": "PASS",
+    "comparison": "MATCH",
+    "expected_reason": "Un hôte any/info",
+    "cis_printed_page_start": 449,
+    "engine_reason": "At least 1 distinct external syslog host(s) cover every facility through info without selective filters; reception is not measured",
+    "execution_status": "EXECUTED",
+    "expected_data_reference": "LAB-06/semantic_comparisons.json",
+    "actual_data_used": [
+      {
+        "json_pointer": "/facts/13/path",
+        "observed_value": "interfaces fxp0 unit 0 description OOB",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            60
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/14/path",
+        "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.16/24",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            63,
+            64,
+            65
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/15/path",
+        "observed_value": "interfaces ge-0/0/0 unit 0 description WAN",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            74
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/16/path",
+        "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.22/30",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            77,
+            78,
+            79
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/17/path",
+        "observed_value": "interfaces lo0 unit 0 description Router ID",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            88
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/18/path",
+        "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.106/32",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            91,
+            92,
+            93
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/1/path",
+        "observed_value": "system host-name community-451a9dc7e1ffec166effb8d7",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            5
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/8/path",
+        "observed_value": "system syslog host 192.0.2.20 any info",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            30
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/9/path",
+        "observed_value": "system syslog host 192.0.2.21 any warning",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            37
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      }
+    ],
+    "evidence_pointer_validation": "VALID",
+    "absence_coverage": {
+      "source": "committed",
+      "completeness": "complete",
+      "issues": []
+    }
+  },
+  {
+    "lab": "LAB-06",
+    "scenario": "06_supervision_xml",
+    "cis_id": "6.12.2",
+    "profile_selected": "Level 2 including Level 1",
+    "expected_applicability": null,
+    "observed_applicability": "APPLICABLE",
+    "expected": "FAIL",
+    "observed": "FAIL",
+    "comparison": "MATCH",
+    "expected_reason": "Second hôte seulement warning",
+    "cis_printed_page_start": 452,
+    "engine_reason": "At least 2 distinct external syslog host(s) cover every facility through info without selective filters; reception is not measured",
+    "execution_status": "EXECUTED",
+    "expected_data_reference": "LAB-06/semantic_comparisons.json",
+    "actual_data_used": [
+      {
+        "json_pointer": "/facts/13/path",
+        "observed_value": "interfaces fxp0 unit 0 description OOB",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            60
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/14/path",
+        "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.16/24",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            63,
+            64,
+            65
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/15/path",
+        "observed_value": "interfaces ge-0/0/0 unit 0 description WAN",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            74
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/16/path",
+        "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.22/30",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            77,
+            78,
+            79
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/17/path",
+        "observed_value": "interfaces lo0 unit 0 description Router ID",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            88
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/18/path",
+        "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.106/32",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            91,
+            92,
+            93
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/1/path",
+        "observed_value": "system host-name community-451a9dc7e1ffec166effb8d7",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            5
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/8/path",
+        "observed_value": "system syslog host 192.0.2.20 any info",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            30
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "json_pointer": "/facts/9/path",
+        "observed_value": "system syslog host 192.0.2.21 any warning",
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.xml",
+          "source_lines": [
+            37
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      }
+    ],
+    "evidence_pointer_validation": "VALID",
+    "absence_coverage": {
+      "source": "committed",
+      "completeness": "complete",
+      "issues": []
+    }
+  }
+]

@@ -1,0 +1,310 @@
+{
+  "provider_edge/configuration_only": {
+    "pairs": 178,
+    "before_counts": {
+      "PASS": 26,
+      "FAIL": 39,
+      "NEEDS_REVIEW": 51,
+      "NOT_APPLICABLE": 62
+    },
+    "after_counts": {
+      "PASS": 27,
+      "FAIL": 40,
+      "NEEDS_REVIEW": 49,
+      "NOT_APPLICABLE": 62
+    },
+    "changes": {
+      "CIS-6.10.6": {
+        "before": [
+          "PASS",
+          "APPLICABLE"
+        ],
+        "after": [
+          "FAIL",
+          "APPLICABLE"
+        ]
+      },
+      "CIS-6.10.8": {
+        "before": [
+          "NEEDS_REVIEW",
+          "APPLICABILITY_UNKNOWN"
+        ],
+        "after": [
+          "PASS",
+          "APPLICABLE"
+        ]
+      },
+      "CIS-6.10.9": {
+        "before": [
+          "NEEDS_REVIEW",
+          "APPLICABILITY_UNKNOWN"
+        ],
+        "after": [
+          "PASS",
+          "APPLICABLE"
+        ]
+      }
+    }
+  },
+  "core/configuration_only": {
+    "pairs": 178,
+    "before_counts": {
+      "PASS": 22,
+      "FAIL": 45,
+      "NEEDS_REVIEW": 52,
+      "NOT_APPLICABLE": 59
+    },
+    "after_counts": {
+      "PASS": 25,
+      "FAIL": 45,
+      "NEEDS_REVIEW": 49,
+      "NOT_APPLICABLE": 59
+    },
+    "changes": {
+      "CIS-6.10.6": {
+        "before": [
+          "NEEDS_REVIEW",
+          "APPLICABILITY_UNKNOWN"
+        ],
+        "after": [
+          "PASS",
+          "APPLICABLE"
+        ]
+      },
+      "CIS-6.10.8": {
+        "before": [
+          "NEEDS_REVIEW",
+          "APPLICABILITY_UNKNOWN"
+        ],
+        "after": [
+          "PASS",
+          "APPLICABLE"
+        ]
+      },
+      "CIS-6.10.9": {
+        "before": [
+          "NEEDS_REVIEW",
+          "APPLICABILITY_UNKNOWN"
+        ],
+        "after": [
+          "PASS",
+          "APPLICABLE"
+        ]
+      }
+    }
+  },
+  "oob/configuration_only": {
+    "pairs": 178,
+    "before_counts": {
+      "PASS": 18,
+      "FAIL": 50,
+      "NEEDS_REVIEW": 47,
+      "NOT_APPLICABLE": 63
+    },
+    "after_counts": {
+      "PASS": 21,
+      "FAIL": 50,
+      "NEEDS_REVIEW": 44,
+      "NOT_APPLICABLE": 63
+    },
+    "changes": {
+      "CIS-6.10.6": {
+        "before": [
+          "NEEDS_REVIEW",
+          "APPLICABILITY_UNKNOWN"
+        ],
+        "after": [
+          "PASS",
+          "APPLICABLE"
+        ]
+      },
+      "CIS-6.10.8": {
+        "before": [
+          "NEEDS_REVIEW",
+          "APPLICABILITY_UNKNOWN"
+        ],
+        "after": [
+          "PASS",
+          "APPLICABLE"
+        ]
+      },
+      "CIS-6.10.9": {
+        "before": [
+          "NEEDS_REVIEW",
+          "APPLICABILITY_UNKNOWN"
+        ],
+        "after": [
+          "PASS",
+          "APPLICABLE"
+        ]
+      }
+    }
+  },
+  "partial/configuration_only": {
+    "pairs": 178,
+    "before_counts": {
+      "PASS": 1,
+      "FAIL": 0,
+      "NEEDS_REVIEW": 177,
+      "NOT_APPLICABLE": 0
+    },
+    "after_counts": {
+      "PASS": 1,
+      "FAIL": 0,
+      "NEEDS_REVIEW": 177,
+      "NOT_APPLICABLE": 0
+    },
+    "changes": {}
+  },
+  "enriched/configuration_only": {
+    "pairs": 178,
+    "before_counts": {
+      "PASS": 15,
+      "FAIL": 34,
+      "NEEDS_REVIEW": 62,
+      "NOT_APPLICABLE": 67
+    },
+    "after_counts": {
+      "PASS": 18,
+      "FAIL": 34,
+      "NEEDS_REVIEW": 59,
+      "NOT_APPLICABLE": 67
+    },
+    "changes": {
+      "CIS-6.10.6": {
+        "before": [
+          "NEEDS_REVIEW",
+          "APPLICABILITY_UNKNOWN"
+        ],
+        "after": [
+          "PASS",
+          "APPLICABLE"
+        ]
+      },
+      "CIS-6.10.8": {
+        "before": [
+          "NEEDS_REVIEW",
+          "APPLICABILITY_UNKNOWN"
+        ],
+        "after": [
+          "PASS",
+          "APPLICABLE"
+        ]
+      },
+      "CIS-6.10.9": {
+        "before": [
+          "NEEDS_REVIEW",
+          "APPLICABILITY_UNKNOWN"
+        ],
+        "after": [
+          "PASS",
+          "APPLICABLE"
+        ]
+      }
+    }
+  },
+  "enriched/enriched": {
+    "pairs": 178,
+    "before_counts": {
+      "PASS": 22,
+      "FAIL": 34,
+      "NEEDS_REVIEW": 52,
+      "NOT_APPLICABLE": 70
+    },
+    "after_counts": {
+      "PASS": 24,
+      "FAIL": 35,
+      "NEEDS_REVIEW": 49,
+      "NOT_APPLICABLE": 70
+    },
+    "changes": {
+      "CIS-6.10.6": {
+        "before": [
+          "NEEDS_REVIEW",
+          "APPLICABILITY_UNKNOWN"
+        ],
+        "after": [
+          "PASS",
+          "APPLICABLE"
+        ]
+      },
+      "CIS-6.10.8": {
+        "before": [
+          "NEEDS_REVIEW",
+          "APPLICABILITY_UNKNOWN"
+        ],
+        "after": [
+          "PASS",
+          "APPLICABLE"
+        ]
+      },
+      "CIS-6.10.9": {
+        "before": [
+          "NEEDS_REVIEW",
+          "APPLICABILITY_UNKNOWN"
+        ],
+        "after": [
+          "PASS",
+          "APPLICABLE"
+        ]
+      },
+      "CIS-6.12.6": {
+        "before": [
+          "PASS",
+          "APPLICABLE"
+        ],
+        "after": [
+          "FAIL",
+          "APPLICABLE"
+        ]
+      }
+    }
+  },
+  "groups_instances/configuration_only": {
+    "pairs": 178,
+    "before_counts": {
+      "PASS": 17,
+      "FAIL": 42,
+      "NEEDS_REVIEW": 54,
+      "NOT_APPLICABLE": 65
+    },
+    "after_counts": {
+      "PASS": 20,
+      "FAIL": 42,
+      "NEEDS_REVIEW": 51,
+      "NOT_APPLICABLE": 65
+    },
+    "changes": {
+      "CIS-6.10.6": {
+        "before": [
+          "NEEDS_REVIEW",
+          "APPLICABILITY_UNKNOWN"
+        ],
+        "after": [
+          "PASS",
+          "APPLICABLE"
+        ]
+      },
+      "CIS-6.10.8": {
+        "before": [
+          "NEEDS_REVIEW",
+          "APPLICABILITY_UNKNOWN"
+        ],
+        "after": [
+          "PASS",
+          "APPLICABLE"
+        ]
+      },
+      "CIS-6.10.9": {
+        "before": [
+          "NEEDS_REVIEW",
+          "APPLICABILITY_UNKNOWN"
+        ],
+        "after": [
+          "PASS",
+          "APPLICABLE"
+        ]
+      }
+    }
+  }
+}

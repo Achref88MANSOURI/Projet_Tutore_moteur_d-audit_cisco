@@ -5,14 +5,20 @@ import secrets
 from ipaddress import ip_interface
 from .models import Fact, Source, Issue, JunosConfiguration
 from .parser import parse
+from .privacy import SENSITIVE, ExportPolicy, alias, credential_index, value_positions
 
-SENSITIVE = frozenset({'encrypted-password','plain-text-password','authentication-key','secret','password','chap-secret','pap-password','key-string','auth-secret','shared-secret','ascii-text','hexadecimal','key','authentication-password','privacy-password','privacy-key','pre-shared-key','private-key','ssh-rsa','ssh-dsa','ssh-ed25519','ecdsa-sha2-nistp256','ecdsa-sha2-nistp384','ecdsa-sha2-nistp521'})
 _PROCESS_KEY=secrets.token_bytes(32)
 SCALAR_KEYS=frozenset({'version','host-name','domain-name','root-login','protocol-version','idle-timeout','connection-limit','rate-limit','retry-options','tries-before-disconnect','backoff-threshold','backoff-factor','minimum-time','maximum-time','lockout-period','authentication-order','authentication-key','authentication-key-chain','authentication-type','authentication-algorithm','authentication-keychain','key-chain','algorithm','key','secret','encrypted-password','mtu','description','hold-time','minimum-length','maximum-length','minimum-uppercase','minimum-lowercase','minimum-numerics','minimum-punctuations','format','time-zone','source-address','port','service-filter','maximum-sessions-per-connection'})
 LIST_KEYS=frozenset({'ciphers','macs','key-exchange','hostkey-algorithm','permissions','apply-groups','apply-groups-except','client-list','client-list-name'})
 
 
 def _same_property(left,right):
+    # A facility has one effective severity per destination. Local selectors
+    # override inherited selectors; contradictory local leaves stay ambiguous.
+    from .projection import FACILITIES
+    if len(left)==len(right) and left[:-1]==right[:-1] and left[-2] in FACILITIES:
+        if any(left[i:i+2]==('system','syslog') and left[i+2] in ('host','file') and len(left)==i+6 for i in range(len(left)-5)):
+            return True
     return left==right or len(left)==len(right) and len(left)>1 and left[:-1]==right[:-1] and left[-2] in SCALAR_KEYS|LIST_KEYS
 
 
@@ -42,31 +48,32 @@ def _expand_compounds(parsed):
 
 
 def _seal(document):
-    return hmac.new(_PROCESS_KEY,document.model_dump_json().encode(),sha256).hexdigest()
+    import json
+    policy=document._export_policy
+    private=json.dumps(policy.replacements,sort_keys=True) if isinstance(policy,ExportPolicy) else 'NO_POLICY'
+    return hmac.new(_PROCESS_KEY,(document.model_dump_json(context={'_junos_internal':True})+private).encode(),sha256).hexdigest()
 
 
 def trusted(document):
-    return type(document) is JunosConfiguration and isinstance(document._producer_seal,str) and hmac.compare_digest(document._producer_seal,_seal(document))
+    return type(document) is JunosConfiguration and isinstance(document._export_policy,ExportPolicy) and isinstance(document._producer_seal,str) and hmac.compare_digest(document._producer_seal,_seal(document))
 
 
 def _redact(fact):
-    path=list(fact.path);kind=None;annotations={}
+    path=list(fact.path);kind=None;annotations=dict(fact.annotations)
+    positions=value_positions(fact)
+    secret_index=credential_index(fact)
     for i,part in enumerate(path):
-        sensitive=part in SENSITIVE
-        if part=='password' and path[:3]==['system','login','password']:sensitive=False
-        if part=='key' and ('ntp' in path[:i] or 'key-chain' in path[:i]):sensitive=False
-        if part=='authentication-key' and 'ntp' in path[:i]:sensitive=False
-        if part=='value' and 'ntp' in path[:i] and 'authentication-key' in path[:i]:sensitive=True
-        if sensitive and i+1<len(path):
+        if i in positions:continue
+        if i+1==secret_index:
             raw=path[i+1]
             kind=('sha512' if raw.startswith('$6$') else 'sha256' if raw.startswith('$5$') else 'md5' if raw.startswith('$1$') else 'configured')
             path[i+1:]=['[configured]'];break
         if part=='community' and i+1<len(path):
             annotations['common_name_match']=path[i+1].lower() in ('public','private','admin','monitor','security')
-            path[i+1]='community-'+sha256(path[i+1].encode()).hexdigest()[:12]
+            path[i+1]=alias(path[i+1], 'community')
         if part=='user' and i+1<len(path):
             annotations['reserved_remote_template']=path[i+1]=='remote'
-            path[i+1]='user-'+sha256(path[i+1].encode()).hexdigest()[:12]
+            path[i+1]=alias(path[i+1],'user')
         if part in ('host-name','message','announcement','description') and i+1<len(path):
             # Values can contain credentials embedded in prose. Keep only presence.
             if part in ('message','announcement'):path[i+1:]=['[present]'];break
@@ -76,8 +83,11 @@ def _redact(fact):
     for i,part in enumerate(path):
         if '://' in part:
             scheme=part.partition('://')[0].lower();annotations['uri_scheme']=scheme
-            path[i]=scheme+'://[redacted-'+sha256(part.encode()).hexdigest()[:12]+']'
-    return fact.model_copy(update={'path':tuple(path),'literal_positions':tuple(i for i in fact.literal_positions if i<len(path)),'secret_kind':kind,'annotations':annotations,'source':fact.source.model_copy(update={'device_scope':scope})})
+            path[i]=scheme+'://['+alias(part)+']'
+    native=fact.native_path
+    if native is not None:
+        native=_redact(fact.model_copy(update={'path':native,'literal_positions':fact.native_literal_positions,'native_path':None})).path
+    return fact.model_copy(update={'path':tuple(path),'native_path':native,'literal_positions':tuple(sorted(i for i in positions if i<len(path))),'secret_kind':kind,'annotations':annotations,'source':fact.source.model_copy(update={'device_scope':scope})})
 
 
 def resolve(parsed):
@@ -129,7 +139,10 @@ def resolve(parsed):
 def normalize(text, *, input_completeness='unknown', source_kind='unknown', source_file='input', format=None, platform=None):
     from schemas.router_contract_v1 import RouterContractV1
     parsed=parse(text,source_file=source_file,format=format)
-    facts,issues=resolve(_expand_compounds(parsed))
+    from .projection import canonicalize
+    canonical=_expand_compounds(canonicalize(parsed))
+    policy=ExportPolicy(canonical.facts)
+    facts,issues=resolve(canonical)
     # Unknown service/SSH syntax can change effective management security.
     # Keep the facts for inspection but disqualify conclusions in that scope.
     known_services={'ssh','telnet','reverse','reverse-telnet','ftp','finger','web-management','netconf','rest','xnm-clear-text','xnm-ssl','dhcp','dhcp-local-server','subscriber-management','extension-service','outbound-ssh','r2cp','service-deployment','flow-tap-dtcp','subscriber-management','analytics','streaming-server'}
@@ -184,5 +197,12 @@ def normalize(text, *, input_completeness='unknown', source_kind='unknown', sour
             valid.append(Interface(**item))
         common.interfaces=valid
     result=JunosConfiguration(platform=platform,software_version=version,source_format=parsed.format,source_kind=source_kind,input_completeness=input_completeness,document_id=sha256(text.encode()).hexdigest(),common=common.model_dump(mode='json'),facts=facts,declarations=tuple(_redact(f) for f in parsed.facts),issues=issues)
+    result._export_policy=policy
+    result._producer_seal=_seal(result)
+    from .semantics import materialize_bgp
+    from .common_projection import project_common
+    effective=materialize_bgp(result)
+    common=project_common(result,effective)
+    result=result.model_copy(update={'effective_bgp':effective,'common':common})
     result._producer_seal=_seal(result)
     return result

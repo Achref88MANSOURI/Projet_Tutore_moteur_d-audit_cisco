@@ -1,0 +1,1252 @@
+{
+  "parse": [
+    {
+      "oracle_key": "hostname",
+      "expected": "LAB-LEGACY-02",
+      "observed": "LAB-LEGACY-02",
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "host-name",
+            "LAB-LEGACY-02"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              2
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "parse",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "ssh.enabled",
+      "expected": true,
+      "observed": true,
+      "status": "CORRECT",
+      "rationale": "Configured activity, not observed listener state",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "services",
+            "ssh",
+            "protocol-version",
+            "v2"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              7
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "system",
+            "services",
+            "ssh",
+            "root-login",
+            "allow"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              8
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "parse",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "ssh.version",
+      "expected": "v2",
+      "observed": "v2",
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "services",
+            "ssh",
+            "protocol-version",
+            "v2"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              7
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "parse",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "ssh.root_login",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "services",
+            "ssh",
+            "root-login",
+            "allow"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              8
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "parse",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "telnet_active",
+      "expected": true,
+      "observed": true,
+      "status": "CORRECT",
+      "rationale": "Configured active/inactive declaration; no operational inference",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "services",
+            "telnet"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              9
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "parse",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "ftp_active",
+      "expected": true,
+      "observed": true,
+      "status": "CORRECT",
+      "rationale": "Configured active/inactive declaration; no operational inference",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "services",
+            "ftp"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              10
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "parse",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "ntp_servers",
+      "expected": [
+        "192.0.2.30"
+      ],
+      "observed": [
+        "192.0.2.30"
+      ],
+      "status": "CORRECT",
+      "rationale": "Address identities and activity preserved",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "ntp",
+            "server",
+            "192.0.2.30"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              13
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "parse",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "ntp_boot_server",
+      "expected": null,
+      "observed": null,
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [],
+      "provenance_available": false,
+      "absence_basis": {
+        "complete_committed": true
+      },
+      "lab": "LAB-02",
+      "stage": "parse",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "syslog_any_info_hosts",
+      "expected": [],
+      "observed": [],
+      "status": "CORRECT",
+      "rationale": "Explicit facility/severity paths",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "syslog",
+            "host",
+            "192.0.2.20",
+            "any",
+            "warning"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              11
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "parse",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "syslog_hosts",
+      "expected": {
+        "192.0.2.20": "warning"
+      },
+      "observed": {
+        "192.0.2.20": "warning"
+      },
+      "status": "CORRECT",
+      "rationale": "Explicit facility/severity paths",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "syslog",
+            "host",
+            "192.0.2.20",
+            "any",
+            "warning"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              11
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "parse",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "loopback.lo0.0.inet",
+      "expected": [
+        "192.0.2.102/32",
+        "192.0.2.202/32"
+      ],
+      "observed": [
+        "192.0.2.102/32",
+        "192.0.2.202/32"
+      ],
+      "status": "CORRECT",
+      "rationale": "Physical interface/unit/family/address identities",
+      "fact_refs": [
+        {
+          "path": [
+            "interfaces",
+            "lo0",
+            "unit",
+            "0",
+            "family",
+            "inet",
+            "address",
+            "192.0.2.102/32"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              20
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "interfaces",
+            "lo0",
+            "unit",
+            "0",
+            "family",
+            "inet",
+            "address",
+            "192.0.2.202/32"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              21
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "parse",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "loopback.lo0.0.input_filter",
+      "expected": null,
+      "observed": null,
+      "status": "CORRECT",
+      "rationale": "Only an actual attachment path establishes a binding",
+      "fact_refs": [],
+      "provenance_available": false,
+      "absence_basis": {
+        "complete_committed": true
+      },
+      "lab": "LAB-02",
+      "stage": "parse",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "snmp_communities[0].label",
+      "expected": "community-efa1f375d761 (valeur synthétique)",
+      "observed": null,
+      "status": "NOT_COMPARABLE",
+      "rationale": "Descriptive oracle label is not an exact object name",
+      "fact_refs": [],
+      "provenance_available": false,
+      "absence_basis": {
+        "complete_committed": true
+      },
+      "lab": "LAB-02",
+      "stage": "parse",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "snmp_communities[0].authorization",
+      "expected": "read-write",
+      "observed": "read-write",
+      "status": "CORRECT",
+      "rationale": "Unique common/other object class; no positional or value-based matching",
+      "fact_refs": [
+        {
+          "path": [
+            "snmp",
+            "community",
+            "community-efa1f375d761",
+            "authorization",
+            "read-write"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              23
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "parse",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "snmp_communities[0].client_list",
+      "expected": null,
+      "observed": null,
+      "status": "CORRECT",
+      "rationale": "Unique common/other object class; no positional or value-based matching",
+      "fact_refs": [
+        {
+          "path": [
+            "snmp",
+            "community",
+            "community-efa1f375d761",
+            "authorization",
+            "read-write"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              23
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "parse",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "snmp_communities[1].label",
+      "expected": "autre communauté fictive",
+      "observed": null,
+      "status": "NOT_COMPARABLE",
+      "rationale": "Descriptive oracle label is not an exact object name",
+      "fact_refs": [],
+      "provenance_available": false,
+      "absence_basis": {
+        "complete_committed": true
+      },
+      "lab": "LAB-02",
+      "stage": "parse",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "snmp_communities[1].authorization",
+      "expected": "read-only",
+      "observed": "read-only",
+      "status": "CORRECT",
+      "rationale": "Unique common/other object class; no positional or value-based matching",
+      "fact_refs": [
+        {
+          "path": [
+            "snmp",
+            "community",
+            "community-e44b3042fcf5",
+            "authorization",
+            "read-only"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              24
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "parse",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "snmp_communities[1].client_list",
+      "expected": "NMS",
+      "observed": "NMS",
+      "status": "CORRECT",
+      "rationale": "Unique common/other object class; no positional or value-based matching",
+      "fact_refs": [
+        {
+          "path": [
+            "snmp",
+            "community",
+            "community-e44b3042fcf5",
+            "client-list-name",
+            "NMS"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              27
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "parse",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "timezone",
+      "expected": "Europe/Paris",
+      "observed": "Europe/Paris",
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "time-zone",
+            "Europe/Paris"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              6
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "parse",
+      "scenario": "02_legacy_non_conforme"
+    }
+  ],
+  "normalization": [
+    {
+      "oracle_key": "hostname",
+      "expected": "LAB-LEGACY-02",
+      "observed": "LAB-LEGACY-02",
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "host-name",
+            "LAB-LEGACY-02"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              2
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "normalize",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "ssh.enabled",
+      "expected": true,
+      "observed": true,
+      "status": "CORRECT",
+      "rationale": "Configured activity, not observed listener state",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "services",
+            "ssh",
+            "protocol-version",
+            "v2"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              7
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "system",
+            "services",
+            "ssh",
+            "root-login",
+            "allow"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              8
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "normalize",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "ssh.version",
+      "expected": "v2",
+      "observed": "v2",
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "services",
+            "ssh",
+            "protocol-version",
+            "v2"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              7
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "normalize",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "ssh.root_login",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "services",
+            "ssh",
+            "root-login",
+            "allow"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              8
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "normalize",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "telnet_active",
+      "expected": true,
+      "observed": true,
+      "status": "CORRECT",
+      "rationale": "Configured active/inactive declaration; no operational inference",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "services",
+            "telnet"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              9
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "normalize",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "ftp_active",
+      "expected": true,
+      "observed": true,
+      "status": "CORRECT",
+      "rationale": "Configured active/inactive declaration; no operational inference",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "services",
+            "ftp"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              10
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "normalize",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "ntp_servers",
+      "expected": [
+        "192.0.2.30"
+      ],
+      "observed": [
+        "192.0.2.30"
+      ],
+      "status": "CORRECT",
+      "rationale": "Address identities and activity preserved",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "ntp",
+            "server",
+            "192.0.2.30"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              13
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "normalize",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "ntp_boot_server",
+      "expected": null,
+      "observed": null,
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [],
+      "provenance_available": false,
+      "absence_basis": {
+        "complete_committed": true
+      },
+      "lab": "LAB-02",
+      "stage": "normalize",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "syslog_any_info_hosts",
+      "expected": [],
+      "observed": [],
+      "status": "CORRECT",
+      "rationale": "Explicit facility/severity paths",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "syslog",
+            "host",
+            "192.0.2.20",
+            "any",
+            "warning"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              11
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "normalize",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "syslog_hosts",
+      "expected": {
+        "192.0.2.20": "warning"
+      },
+      "observed": {
+        "192.0.2.20": "warning"
+      },
+      "status": "CORRECT",
+      "rationale": "Explicit facility/severity paths",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "syslog",
+            "host",
+            "192.0.2.20",
+            "any",
+            "warning"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              11
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "normalize",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "loopback.lo0.0.inet",
+      "expected": [
+        "192.0.2.102/32",
+        "192.0.2.202/32"
+      ],
+      "observed": [
+        "192.0.2.102/32",
+        "192.0.2.202/32"
+      ],
+      "status": "CORRECT",
+      "rationale": "Physical interface/unit/family/address identities",
+      "fact_refs": [
+        {
+          "path": [
+            "interfaces",
+            "lo0",
+            "unit",
+            "0",
+            "family",
+            "inet",
+            "address",
+            "192.0.2.102/32"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              20
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "interfaces",
+            "lo0",
+            "unit",
+            "0",
+            "family",
+            "inet",
+            "address",
+            "192.0.2.202/32"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              21
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "normalize",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "loopback.lo0.0.input_filter",
+      "expected": null,
+      "observed": null,
+      "status": "CORRECT",
+      "rationale": "Only an actual attachment path establishes a binding",
+      "fact_refs": [],
+      "provenance_available": false,
+      "absence_basis": {
+        "complete_committed": true
+      },
+      "lab": "LAB-02",
+      "stage": "normalize",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "snmp_communities[0].label",
+      "expected": "community-efa1f375d761 (valeur synthétique)",
+      "observed": null,
+      "status": "NOT_COMPARABLE",
+      "rationale": "Descriptive oracle label is not an exact object name",
+      "fact_refs": [],
+      "provenance_available": false,
+      "absence_basis": {
+        "complete_committed": true
+      },
+      "lab": "LAB-02",
+      "stage": "normalize",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "snmp_communities[0].authorization",
+      "expected": "read-write",
+      "observed": "read-write",
+      "status": "CORRECT",
+      "rationale": "Unique common/other object class; no positional or value-based matching",
+      "fact_refs": [
+        {
+          "path": [
+            "snmp",
+            "community",
+            "community-6ba38bec12b0b32f0d94c6ee",
+            "authorization",
+            "read-write"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              23
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "normalize",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "snmp_communities[0].client_list",
+      "expected": null,
+      "observed": null,
+      "status": "CORRECT",
+      "rationale": "Unique common/other object class; no positional or value-based matching",
+      "fact_refs": [
+        {
+          "path": [
+            "snmp",
+            "community",
+            "community-6ba38bec12b0b32f0d94c6ee",
+            "authorization",
+            "read-write"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              23
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "normalize",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "snmp_communities[1].label",
+      "expected": "autre communauté fictive",
+      "observed": null,
+      "status": "NOT_COMPARABLE",
+      "rationale": "Descriptive oracle label is not an exact object name",
+      "fact_refs": [],
+      "provenance_available": false,
+      "absence_basis": {
+        "complete_committed": true
+      },
+      "lab": "LAB-02",
+      "stage": "normalize",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "snmp_communities[1].authorization",
+      "expected": "read-only",
+      "observed": "read-only",
+      "status": "CORRECT",
+      "rationale": "Unique common/other object class; no positional or value-based matching",
+      "fact_refs": [
+        {
+          "path": [
+            "snmp",
+            "community",
+            "community-dd2c9867dd77543c30d84688",
+            "authorization",
+            "read-only"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              24
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "normalize",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "snmp_communities[1].client_list",
+      "expected": "NMS",
+      "observed": "NMS",
+      "status": "CORRECT",
+      "rationale": "Unique common/other object class; no positional or value-based matching",
+      "fact_refs": [
+        {
+          "path": [
+            "snmp",
+            "community",
+            "community-dd2c9867dd77543c30d84688",
+            "client-list-name",
+            "NMS"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              27
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "normalize",
+      "scenario": "02_legacy_non_conforme"
+    },
+    {
+      "oracle_key": "timezone",
+      "expected": "Europe/Paris",
+      "observed": "Europe/Paris",
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "time-zone",
+            "Europe/Paris"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              6
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-02",
+      "stage": "normalize",
+      "scenario": "02_legacy_non_conforme"
+    }
+  ]
+}

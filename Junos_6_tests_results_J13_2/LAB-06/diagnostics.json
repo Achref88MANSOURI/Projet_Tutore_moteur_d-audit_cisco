@@ -1,0 +1,9 @@
+{
+  "format_detected": "xml",
+  "format_declared": "xml",
+  "actual_normalizer_parser_matches_captured_output": true,
+  "normalization_issues": [],
+  "consumer_path_incompatibilities": [],
+  "information_losses": [],
+  "interpretation": "Native XML values may be semantically present while incompatible with the existing audit consumer."
+}

@@ -1,0 +1,8 @@
+{
+  "json_files_valid": 109,
+  "persisted_public_responses_valid": 6,
+  "artifact_files_scanned": 170,
+  "scope": "Nontrivial corpus credential literals of length >=8, plus the separate complete LAB-06 probe; not a universal secret detector",
+  "credential_occurrences": 0,
+  "violations": []
+}

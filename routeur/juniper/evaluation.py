@@ -1,9 +1,10 @@
 """Shared evidence-aware predicates over normalized facts, never raw CLI."""
 from dataclasses import dataclass
+import re
 from audit.models import AuditStatus, Evidence
 from .models import BusinessContext
 from .normalize import trusted
-from hashlib import sha256
+from .privacy import alias
 
 
 @dataclass(frozen=True)
@@ -34,7 +35,7 @@ class View:
         self.context=BusinessContext() if context is None else BusinessContext.model_validate(context)
         aliases={}
         def account_alias(value):
-            return value if value.startswith('user-') else 'user-'+sha256(value.encode()).hexdigest()[:12]
+            return value if re.fullmatch(r'user-[a-f0-9]{24}',value) else alias(value,'user')
         if self.context.automation_accounts is not None:aliases['automation_accounts']=tuple(account_alias(v) for v in self.context.automation_accounts)
         if self.context.emergency_account is not None:aliases['emergency_account']=account_alias(self.context.emergency_account)
         if aliases:self.context=self.context.model_copy(update=aliases)
@@ -54,7 +55,8 @@ class View:
         for i,fact in enumerate(self.document.facts):
             if fact.active and len(fact.path)>=len(prefix) and all(a=='*' or a==b for a,b in zip(prefix,fact.path)):
                 found.append(fact)
-                evidence=Evidence(json_pointer=f'/facts/{i}/path',observed_value=' '.join(fact.path))
+                exported=self.document._export_policy.path(fact.path, fact.literal_positions) if self.document._export_policy else fact.path
+                evidence=Evidence(json_pointer=f'/facts/{i}/path',observed_value=' '.join(exported))
                 if evidence not in self.evidence:self.evidence.append(evidence)
         return tuple(found)
 

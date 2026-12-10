@@ -1,5 +1,28 @@
 # Intégration Juniper — checkpoint actif
 
+## Mise à jour J13.2 — 10 décembre 2026
+
+**J13_2_CONSOLIDATION_COMPLETE**. Référence de départ propre `main/1712ffc7`.
+Les correctifs confidentialité/HMAC, XML canonique, portée statique des services,
+Syslog et résolution BGP mutualisée sont livrés; mapping commun borné sans
+changement de RouterContractV1. Détails et limites :
+[rapport J13.2](../../../Junos_6_tests_results_J13_2/VALIDATION_REPORT.md).
+
+- Corpus original préservé : 85/85 verdicts ciblés, zéro faux PASS/FAIL, deux
+  NEEDS_REVIEW légitimes; LAB-06 : 21 → 0 occurrences dans le DTO réel.
+- Parsing 81/92; normalisation 86/92 selon méthode J13.1, 92/92 avec paramètres
+  BGP nouvellement matérialisés, mêmes unités. Deux triplets de formats validés.
+- Référence réelle initiale : 701 passed, 10 failed, 5 skipped. Final :
+  **781 passed, 10 failed préexistants, 5 skipped**, 796 cas en 662,48 s;
+  **340 cas Juniper réussis**. Aucun nouvel échec, migrations normatives des
+  anciens tests documentées; aucun oracle J13.1 changé.
+- 528 couples Cisco et normalisations/diagnostics identiques; 1 246 couples de
+  scénarios Juniper historiques comparés; douze mutants détectés.
+- 6.7.3 reste partiellement automatisé faute de preuve temporelle OOB/DNS fiable
+  au boot. Pas de commit check ni de contrôle visuel réel. Aucun commit/push.
+
+Les sections suivantes conservent le checkpoint historique J1–J12.
+
 Mission J1–J12 autorisée le 8 décembre 2026. Pas de commit, push, publication ou remédiation. Préserver les modifications utilisateur initiales.
 
 ## Réalisé

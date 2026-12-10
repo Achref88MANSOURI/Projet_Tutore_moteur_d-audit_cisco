@@ -40,7 +40,7 @@ def audit_configuration(document,*,profile_level=2,include_lower=True,context=No
     eligible=sum(c['cis_assessment_type']=='Automated' for c in selected)
     return AuditReport(profile={'name':'CIS Juniper OS v2.1.0','benchmark_id':BENCHMARK_ID,'benchmark_version':'2.1.0','profile_level':profile_level,'include_lower':include_lower,
             'vendor':'juniper','os_family':'junos','configuration_source':document.source_kind,'source_completeness':document.input_completeness,
-            'source_origin':'manually_supplied_unverified','software_version':document.software_version or 'unknown',
+            'source_origin':'manually_supplied_unverified','software_version':document._export_policy.literal(document.software_version) or 'unknown',
             'modern_security_notice':'CIS 2020 requirements are distinct from current cryptographic policy; MD5/SHA-1/Suite B must be reviewed separately.'},
         findings=findings,counts={s:counts[s] for s in ('PASS','FAIL','NEEDS_REVIEW','NOT_APPLICABLE')},execution_counts=dict(execution_counts),
         scope=CISAuditScope(scope_id='CIS_JUNIPER_OS_V2_1_0_CONFIGURATION',catalog_controls=178,eligible_controls=len(selected),

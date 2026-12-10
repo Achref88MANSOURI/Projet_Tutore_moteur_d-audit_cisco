@@ -1,0 +1,43 @@
+{
+  "mapped": {
+    "role": "Héritage de groupe littéral, priorité locale, groupe non appliqué et commandes désactivées; piège sur le texte de bannière.",
+    "required_management_services": null,
+    "approved_management_networks": [
+      "192.0.2.0/24"
+    ],
+    "expected_routing_protocols": null,
+    "expected_external_aaa": null,
+    "required_dhcp_service": null,
+    "required_lldp": null,
+    "unused_interfaces": null,
+    "external_interfaces": null,
+    "internal_prefixes": null,
+    "oob_management_interfaces": [
+      "fxp0.0"
+    ],
+    "firewall_filter_purposes": {},
+    "approved_exceptions": [],
+    "automation_accounts": null,
+    "emergency_account": null,
+    "non_auth_vrrp_protected": null,
+    "bgp_peer_hop_limits": {},
+    "approved_ca_fingerprints": null
+  },
+  "parameters": {
+    "platform": "vmx",
+    "source": "committed",
+    "completeness": "complete",
+    "format": "set",
+    "profile_level": 2,
+    "include_lower": true
+  },
+  "unmapped": {
+    "expected_ntp_and_syslog_hosts_external_to_device": true,
+    "boot_reachability_evidence": null
+  },
+  "notes": [
+    "No equivalent host-external boolean exists in BusinessContext; configured addresses remain the source.",
+    "No observation, boot evidence or assumed software version is manufactured.",
+    "OOB interface and approved subnet are scenario declarations, not measured network isolation."
+  ]
+}

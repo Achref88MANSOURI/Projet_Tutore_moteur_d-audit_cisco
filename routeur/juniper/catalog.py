@@ -17,7 +17,10 @@ def controls(profile_level=2,include_lower=True):
     if Counter(r['cis_assessment_type'] for r in rows)!={'Automated':148,'Manual':30}:
         raise ValueError('CIS assessment classification mismatch')
     if any(r['benchmark_version']!='2.1.0' or not r['pdf_pages'] for r in rows):raise ValueError('Untraceable catalogue')
-    return tuple(r for r in rows if int(r['profile'][-1])==profile_level or include_lower and int(r['profile'][-1])<profile_level)
+    selected=tuple(r for r in rows if int(r['profile'][-1])==profile_level or include_lower and int(r['profile'][-1])<profile_level)
+    return tuple({**r,'implementation_automation':'PARTIAL',
+                  'automation_limitation':'No qualified boot-time OOB/DNS evidence adapter; configured boot-server remains NEEDS_REVIEW'}
+                 if r['id']=='6.7.3' else r for r in selected)
 
 
 def metadata():

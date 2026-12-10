@@ -1,0 +1,1542 @@
+{
+  "parse": [
+    {
+      "oracle_key": "hostname",
+      "expected": "LAB-GROUPS-04",
+      "observed": "LAB-GROUPS-04",
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "host-name",
+            "LAB-GROUPS-04"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              9
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-04",
+      "stage": "parse",
+      "scenario": "04_groupes_inactivite"
+    },
+    {
+      "oracle_key": "applied_groups",
+      "expected": [
+        "HARDENING"
+      ],
+      "observed": [
+        "HARDENING"
+      ],
+      "status": "CORRECT",
+      "rationale": "Group metadata retained in declarations; no new expansion",
+      "fact_refs": [
+        {
+          "path": [
+            "groups",
+            "HARDENING",
+            "system",
+            "services",
+            "ssh",
+            "protocol-version",
+            "v2"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              2
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "groups",
+            "HARDENING",
+            "system",
+            "services",
+            "ssh",
+            "root-login",
+            "deny"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              3
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "groups",
+            "HARDENING",
+            "system",
+            "time-zone",
+            "UTC"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              4
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "groups",
+            "HARDENING",
+            "system",
+            "syslog",
+            "host",
+            "192.0.2.20",
+            "any",
+            "info"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              5
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "groups",
+            "UNUSED",
+            "system",
+            "services",
+            "ftp"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              6
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "groups",
+            "UNUSED",
+            "system",
+            "services",
+            "telnet"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              7
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "apply-groups",
+            "HARDENING"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              8
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-04",
+      "stage": "parse",
+      "scenario": "04_groupes_inactivite"
+    },
+    {
+      "oracle_key": "unapplied_groups",
+      "expected": [
+        "UNUSED"
+      ],
+      "observed": [
+        "UNUSED"
+      ],
+      "status": "CORRECT",
+      "rationale": "Group metadata retained in declarations; no new expansion",
+      "fact_refs": [
+        {
+          "path": [
+            "groups",
+            "HARDENING",
+            "system",
+            "services",
+            "ssh",
+            "protocol-version",
+            "v2"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              2
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "groups",
+            "HARDENING",
+            "system",
+            "services",
+            "ssh",
+            "root-login",
+            "deny"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              3
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "groups",
+            "HARDENING",
+            "system",
+            "time-zone",
+            "UTC"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              4
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "groups",
+            "HARDENING",
+            "system",
+            "syslog",
+            "host",
+            "192.0.2.20",
+            "any",
+            "info"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              5
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "groups",
+            "UNUSED",
+            "system",
+            "services",
+            "ftp"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              6
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "groups",
+            "UNUSED",
+            "system",
+            "services",
+            "telnet"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              7
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "apply-groups",
+            "HARDENING"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              8
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-04",
+      "stage": "parse",
+      "scenario": "04_groupes_inactivite"
+    },
+    {
+      "oracle_key": "ssh.enabled",
+      "expected": true,
+      "observed": true,
+      "status": "CORRECT",
+      "rationale": "Configured activity, not observed listener state",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "services",
+            "ssh",
+            "root-login",
+            "allow"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              13
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-04",
+      "stage": "parse",
+      "scenario": "04_groupes_inactivite"
+    },
+    {
+      "oracle_key": "ssh.version",
+      "expected": "v2",
+      "observed": null,
+      "status": "UNRESOLVED",
+      "rationale": "A missing inherited value remains unresolved before the resolver",
+      "fact_refs": [],
+      "provenance_available": false,
+      "absence_basis": {
+        "complete_committed": true
+      },
+      "lab": "LAB-04",
+      "stage": "parse",
+      "scenario": "04_groupes_inactivite"
+    },
+    {
+      "oracle_key": "ssh.version_source",
+      "expected": "HARDENING",
+      "observed": null,
+      "status": "UNRESOLVED",
+      "rationale": "Source marker produced by the resolver",
+      "fact_refs": [],
+      "provenance_available": false,
+      "absence_basis": {
+        "complete_committed": true
+      },
+      "lab": "LAB-04",
+      "stage": "parse",
+      "scenario": "04_groupes_inactivite"
+    },
+    {
+      "oracle_key": "ssh.root_login",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "services",
+            "ssh",
+            "root-login",
+            "allow"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              13
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-04",
+      "stage": "parse",
+      "scenario": "04_groupes_inactivite"
+    },
+    {
+      "oracle_key": "ssh.root_login_source",
+      "expected": "local",
+      "observed": "local",
+      "status": "CORRECT",
+      "rationale": "Source marker produced by the resolver",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "services",
+            "ssh",
+            "root-login",
+            "allow"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              13
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-04",
+      "stage": "parse",
+      "scenario": "04_groupes_inactivite"
+    },
+    {
+      "oracle_key": "telnet_active",
+      "expected": false,
+      "observed": false,
+      "status": "CORRECT",
+      "rationale": "Configured active/inactive declaration; no operational inference",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "services",
+            "telnet"
+          ],
+          "active": false,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              14
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-04",
+      "stage": "parse",
+      "scenario": "04_groupes_inactivite"
+    },
+    {
+      "oracle_key": "telnet_declared_inactive",
+      "expected": true,
+      "observed": true,
+      "status": "CORRECT",
+      "rationale": "Configured active/inactive declaration; no operational inference",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "services",
+            "telnet"
+          ],
+          "active": false,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              14
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-04",
+      "stage": "parse",
+      "scenario": "04_groupes_inactivite"
+    },
+    {
+      "oracle_key": "ftp_active",
+      "expected": false,
+      "observed": false,
+      "status": "UNRESOLVED",
+      "rationale": "Configured active/inactive declaration; no operational inference",
+      "fact_refs": [],
+      "provenance_available": false,
+      "absence_basis": {
+        "complete_committed": true
+      },
+      "lab": "LAB-04",
+      "stage": "parse",
+      "scenario": "04_groupes_inactivite"
+    },
+    {
+      "oracle_key": "ntp_servers",
+      "expected": [
+        "192.0.2.30",
+        "192.0.2.31"
+      ],
+      "observed": [
+        "192.0.2.30",
+        "192.0.2.31"
+      ],
+      "status": "CORRECT",
+      "rationale": "Address identities and activity preserved",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "ntp",
+            "server",
+            "192.0.2.30"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              18
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "system",
+            "ntp",
+            "server",
+            "192.0.2.31"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              19
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-04",
+      "stage": "parse",
+      "scenario": "04_groupes_inactivite"
+    },
+    {
+      "oracle_key": "inactive_ntp_servers",
+      "expected": [
+        "192.0.2.32"
+      ],
+      "observed": [
+        "192.0.2.32"
+      ],
+      "status": "CORRECT",
+      "rationale": "Address identities and activity preserved",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "ntp",
+            "server",
+            "192.0.2.32"
+          ],
+          "active": false,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              20
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-04",
+      "stage": "parse",
+      "scenario": "04_groupes_inactivite"
+    },
+    {
+      "oracle_key": "syslog_any_info_hosts",
+      "expected": [
+        "192.0.2.20",
+        "192.0.2.21"
+      ],
+      "observed": [
+        "192.0.2.21"
+      ],
+      "status": "UNRESOLVED",
+      "rationale": "Explicit facility/severity paths",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "syslog",
+            "host",
+            "192.0.2.21",
+            "any",
+            "info"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              17
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-04",
+      "stage": "parse",
+      "scenario": "04_groupes_inactivite"
+    },
+    {
+      "oracle_key": "timezone",
+      "expected": "UTC",
+      "observed": null,
+      "status": "UNRESOLVED",
+      "rationale": "A missing inherited value remains unresolved before the resolver",
+      "fact_refs": [],
+      "provenance_available": false,
+      "absence_basis": {
+        "complete_committed": true
+      },
+      "lab": "LAB-04",
+      "stage": "parse",
+      "scenario": "04_groupes_inactivite"
+    }
+  ],
+  "normalization": [
+    {
+      "oracle_key": "hostname",
+      "expected": "LAB-GROUPS-04",
+      "observed": "LAB-GROUPS-04",
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "host-name",
+            "LAB-GROUPS-04"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              9
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-04",
+      "stage": "normalize",
+      "scenario": "04_groupes_inactivite"
+    },
+    {
+      "oracle_key": "applied_groups",
+      "expected": [
+        "HARDENING"
+      ],
+      "observed": [
+        "HARDENING"
+      ],
+      "status": "CORRECT",
+      "rationale": "Group metadata retained in declarations; no new expansion",
+      "fact_refs": [
+        {
+          "path": [
+            "groups",
+            "HARDENING",
+            "system",
+            "services",
+            "ssh",
+            "protocol-version",
+            "v2"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              2
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "groups",
+            "HARDENING",
+            "system",
+            "services",
+            "ssh",
+            "root-login",
+            "deny"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              3
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "groups",
+            "HARDENING",
+            "system",
+            "time-zone",
+            "UTC"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              4
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "groups",
+            "HARDENING",
+            "system",
+            "syslog",
+            "host",
+            "192.0.2.20",
+            "any",
+            "info"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              5
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "groups",
+            "UNUSED",
+            "system",
+            "services",
+            "ftp"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              6
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "groups",
+            "UNUSED",
+            "system",
+            "services",
+            "telnet"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              7
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "apply-groups",
+            "HARDENING"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              8
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-04",
+      "stage": "normalize",
+      "scenario": "04_groupes_inactivite"
+    },
+    {
+      "oracle_key": "unapplied_groups",
+      "expected": [
+        "UNUSED"
+      ],
+      "observed": [
+        "UNUSED"
+      ],
+      "status": "CORRECT",
+      "rationale": "Group metadata retained in declarations; no new expansion",
+      "fact_refs": [
+        {
+          "path": [
+            "groups",
+            "HARDENING",
+            "system",
+            "services",
+            "ssh",
+            "protocol-version",
+            "v2"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              2
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "groups",
+            "HARDENING",
+            "system",
+            "services",
+            "ssh",
+            "root-login",
+            "deny"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              3
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "groups",
+            "HARDENING",
+            "system",
+            "time-zone",
+            "UTC"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              4
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "groups",
+            "HARDENING",
+            "system",
+            "syslog",
+            "host",
+            "192.0.2.20",
+            "any",
+            "info"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              5
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "groups",
+            "UNUSED",
+            "system",
+            "services",
+            "ftp"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              6
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "groups",
+            "UNUSED",
+            "system",
+            "services",
+            "telnet"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              7
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "apply-groups",
+            "HARDENING"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              8
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-04",
+      "stage": "normalize",
+      "scenario": "04_groupes_inactivite"
+    },
+    {
+      "oracle_key": "ssh.enabled",
+      "expected": true,
+      "observed": true,
+      "status": "CORRECT",
+      "rationale": "Configured activity, not observed listener state",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "services",
+            "ssh",
+            "root-login",
+            "allow"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              13
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "system",
+            "services",
+            "ssh",
+            "protocol-version",
+            "v2"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "inherited",
+            "source_file": "configuration.set",
+            "source_lines": [
+              2,
+              8
+            ],
+            "inherited_from": "HARDENING",
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-04",
+      "stage": "normalize",
+      "scenario": "04_groupes_inactivite"
+    },
+    {
+      "oracle_key": "ssh.version",
+      "expected": "v2",
+      "observed": "v2",
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "services",
+            "ssh",
+            "protocol-version",
+            "v2"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "inherited",
+            "source_file": "configuration.set",
+            "source_lines": [
+              2,
+              8
+            ],
+            "inherited_from": "HARDENING",
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-04",
+      "stage": "normalize",
+      "scenario": "04_groupes_inactivite"
+    },
+    {
+      "oracle_key": "ssh.version_source",
+      "expected": "HARDENING",
+      "observed": "HARDENING",
+      "status": "CORRECT",
+      "rationale": "Source marker produced by the resolver",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "services",
+            "ssh",
+            "protocol-version",
+            "v2"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "inherited",
+            "source_file": "configuration.set",
+            "source_lines": [
+              2,
+              8
+            ],
+            "inherited_from": "HARDENING",
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-04",
+      "stage": "normalize",
+      "scenario": "04_groupes_inactivite"
+    },
+    {
+      "oracle_key": "ssh.root_login",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "services",
+            "ssh",
+            "root-login",
+            "allow"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              13
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-04",
+      "stage": "normalize",
+      "scenario": "04_groupes_inactivite"
+    },
+    {
+      "oracle_key": "ssh.root_login_source",
+      "expected": "local",
+      "observed": "local",
+      "status": "CORRECT",
+      "rationale": "Source marker produced by the resolver",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "services",
+            "ssh",
+            "root-login",
+            "allow"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              13
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-04",
+      "stage": "normalize",
+      "scenario": "04_groupes_inactivite"
+    },
+    {
+      "oracle_key": "telnet_active",
+      "expected": false,
+      "observed": false,
+      "status": "CORRECT",
+      "rationale": "Configured active/inactive declaration; no operational inference",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "services",
+            "telnet"
+          ],
+          "active": false,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              14
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-04",
+      "stage": "normalize",
+      "scenario": "04_groupes_inactivite"
+    },
+    {
+      "oracle_key": "telnet_declared_inactive",
+      "expected": true,
+      "observed": true,
+      "status": "CORRECT",
+      "rationale": "Configured active/inactive declaration; no operational inference",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "services",
+            "telnet"
+          ],
+          "active": false,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              14
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-04",
+      "stage": "normalize",
+      "scenario": "04_groupes_inactivite"
+    },
+    {
+      "oracle_key": "ftp_active",
+      "expected": false,
+      "observed": false,
+      "status": "CORRECT",
+      "rationale": "Configured active/inactive declaration; no operational inference",
+      "fact_refs": [],
+      "provenance_available": false,
+      "absence_basis": {
+        "complete_committed": true
+      },
+      "lab": "LAB-04",
+      "stage": "normalize",
+      "scenario": "04_groupes_inactivite"
+    },
+    {
+      "oracle_key": "ntp_servers",
+      "expected": [
+        "192.0.2.30",
+        "192.0.2.31"
+      ],
+      "observed": [
+        "192.0.2.30",
+        "192.0.2.31"
+      ],
+      "status": "CORRECT",
+      "rationale": "Address identities and activity preserved",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "ntp",
+            "server",
+            "192.0.2.30"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              18
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "system",
+            "ntp",
+            "server",
+            "192.0.2.31"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              19
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-04",
+      "stage": "normalize",
+      "scenario": "04_groupes_inactivite"
+    },
+    {
+      "oracle_key": "inactive_ntp_servers",
+      "expected": [
+        "192.0.2.32"
+      ],
+      "observed": [
+        "192.0.2.32"
+      ],
+      "status": "CORRECT",
+      "rationale": "Address identities and activity preserved",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "ntp",
+            "server",
+            "192.0.2.32"
+          ],
+          "active": false,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              20
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-04",
+      "stage": "normalize",
+      "scenario": "04_groupes_inactivite"
+    },
+    {
+      "oracle_key": "syslog_any_info_hosts",
+      "expected": [
+        "192.0.2.20",
+        "192.0.2.21"
+      ],
+      "observed": [
+        "192.0.2.20",
+        "192.0.2.21"
+      ],
+      "status": "CORRECT",
+      "rationale": "Explicit facility/severity paths",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "syslog",
+            "host",
+            "192.0.2.21",
+            "any",
+            "info"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "configuration",
+            "source_file": "configuration.set",
+            "source_lines": [
+              17
+            ],
+            "inherited_from": null,
+            "device_scope": [],
+            "capture_time": null
+          }
+        },
+        {
+          "path": [
+            "system",
+            "syslog",
+            "host",
+            "192.0.2.20",
+            "any",
+            "info"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "inherited",
+            "source_file": "configuration.set",
+            "source_lines": [
+              5,
+              8
+            ],
+            "inherited_from": "HARDENING",
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-04",
+      "stage": "normalize",
+      "scenario": "04_groupes_inactivite"
+    },
+    {
+      "oracle_key": "timezone",
+      "expected": "UTC",
+      "observed": "UTC",
+      "status": "CORRECT",
+      "rationale": "Compared explicit native facts and object identity",
+      "fact_refs": [
+        {
+          "path": [
+            "system",
+            "time-zone",
+            "UTC"
+          ],
+          "active": true,
+          "source": {
+            "source_kind": "inherited",
+            "source_file": "configuration.set",
+            "source_lines": [
+              4,
+              8
+            ],
+            "inherited_from": "HARDENING",
+            "device_scope": [],
+            "capture_time": null
+          }
+        }
+      ],
+      "provenance_available": true,
+      "absence_basis": null,
+      "lab": "LAB-04",
+      "stage": "normalize",
+      "scenario": "04_groupes_inactivite"
+    }
+  ]
+}

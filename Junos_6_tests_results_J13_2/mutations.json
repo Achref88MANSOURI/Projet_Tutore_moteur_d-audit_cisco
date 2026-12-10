@@ -1,0 +1,30 @@
+[
+  {
+    "mutation": "transverse masking disabled",
+    "killed": true
+  },
+  {
+    "mutation": "canonical XML projection disabled",
+    "killed": true
+  },
+  {
+    "mutation": "syslog facility exclusions ignored",
+    "killed": true
+  },
+  {
+    "mutation": "BGP key borrowed across groups",
+    "killed": true
+  },
+  {
+    "mutation": "unknown converted to false",
+    "killed": true
+  },
+  {
+    "mutation": "unjustified completeness",
+    "killed": true
+  },
+  {
+    "mutation": "observation qualification bypassed",
+    "killed": true
+  }
+]

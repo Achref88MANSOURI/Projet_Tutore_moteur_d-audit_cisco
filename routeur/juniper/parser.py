@@ -164,10 +164,17 @@ def _xml(text, source_file):
             for child in node['children']:locate(child)
     for root in roots:locate(root)
     if len(configs)!=1:raise JunosParseError('Expected one XML configuration, not operational RPC output')
+    def rejected(node, in_config=False):
+        in_config=in_config or node in configs
+        return (node['tag']=='rpc-error' or node['tag']=='error' and not in_config and
+                any(c['tag'] in ('message','error-message') for c in node['children']) or
+                any(rejected(c,in_config) for c in node['children']))
+    if any(rejected(root) for root in roots):raise JunosParseError('Rejected XML configuration response')
     facts=[]
     def visit(node,prefix=(),active=True,literals=()):
         tag=node['tag'];active=active and 'inactive' not in node['attrs']
         children=node['children']; names=[c for c in children if c['tag']=='name']
+        if len(names)>1:raise JunosParseError('Ambiguous XML object identity')
         segment=() if tag=='configuration' else (tag,)
         if names:
             value=names[0]['text'].strip()
@@ -186,7 +193,9 @@ def _xml(text, source_file):
             if value:
                 literals=tuple(literals)+(len(path),);path+=(value,)
             facts.append(_fact(path,range(node['line'],node['end']+1),active,source_file,literals))
-    visit(configs[0]);return facts
+    visit(configs[0])
+    if not facts:raise JunosParseError('Empty XML configuration cannot establish completeness')
+    return facts
 
 
 def parse(text, *, source_file='input', format=None):

@@ -137,6 +137,12 @@ def _listener_prohibited(view, path, *, default=None):
                   missing=("effective listener or qualified service default",))
 
 
+def _static_service_prohibited(view, path):
+    return result(_negate(view.has(*path)),
+                  "CIS static configuration procedure: no active service directive in the resolved committed snapshot; runtime listener state is not established",
+                  missing=("complete committed configuration and resolved inheritance",))
+
+
 def _on_service(view, service, check, *args, **kwargs):
     return _service(view, service, lambda: check(view, *args, **kwargs))
 
@@ -309,6 +315,9 @@ def _loopback(view, *, filter_input=False):
                     continue
                 prefix = (*unit_path, family)
                 if filter_input:
+                    if scope.has(*prefix, 'filter') is None:
+                        decisions.append(_review('Loopback filter reference shape or inheritance is unresolved', 'canonical filter reference'))
+                        continue
                     names = _choices(scope, (*prefix, "filter", "input")) | _choices(scope, (*prefix, "filter", "input-list"))
                     if not names:
                         state = False if scope.covered(*prefix) else None
@@ -340,50 +349,40 @@ def _bgp(view, *, ttl=False):
         if scope.has(*protocol, "disable") is True:
             return _na("BGP is disabled")
         decisions = []
-        for group_id in scope.children(*protocol, "group"):
-            group = (*protocol, "group", group_id)
-            for peer_id in scope.children(*group, "neighbor"):
-                peer = (*group, "neighbor", peer_id)
-                if scope.has(*peer, "disable") is True or scope.has(*group, "disable") is True:
-                    continue
-                hierarchy = (peer, group, protocol)
-                if not ttl:
-                    key = _effective_secret(scope, ((*prefix, "authentication-key") for prefix in hierarchy))
-                    alternative = _effective_presence(scope, ((*prefix, "ipsec-sa") for prefix in hierarchy))
-                    if key is False and alternative is not False:
-                        decisions.append(_review("BGP IPsec SA is a documented alternative requiring manual assessment",
-                                                 "effective peer SA and matching remote parameters"))
-                    else:
-                        decisions.append(result(key, "BGP neighbor has an effective MD5 key"))
-                    continue
-                kind, state = _first_effective(scope, ((*prefix, "type") for prefix in hierarchy))
-                if state is False:
-                    remote_as, remote_found = _first_effective(scope, ((*prefix, "peer-as") for prefix in hierarchy))
-                    local_as, local_found = _first_effective(
-                        scope, (*((*prefix, "local-as") for prefix in hierarchy), ("routing-options", "autonomous-system"))
-                    )
-                    if local_found is True and remote_found is True and local_as and remote_as:
-                        kind = "internal" if local_as == remote_as else "external"
-                if kind == "internal":
-                    continue
-                if kind != "external":
-                    decisions.append(_review("Cannot determine eBGP applicability", "effective BGP type or AS numbers"))
-                    continue
-                multi = _effective_presence(scope, ((*prefix, "multihop") for prefix in hierarchy))
-                if multi is False:
-                    decisions.append(result(True, "Single-hop eBGP uses Junos TTL 1"))
-                    continue
-                if multi is None:
-                    decisions.append(_review("Effective eBGP multihop setting is unresolved", "multihop scope"))
-                    continue
-                value, _ = _first_effective(scope, ((*prefix, "multihop", "ttl") for prefix in hierarchy))
-                limit = view.context.bgp_peer_hop_limits.get(peer_id)
-                if value == "1":
-                    decisions.append(result(True, "eBGP multihop TTL is constrained to one"))
-                elif value and value.isdecimal() and limit is not None:
-                    decisions.append(result(1 <= int(value) <= limit, "eBGP TTL is limited to the approved hop bound"))
+        from .semantics import bgp_peers
+        for peer in bgp_peers(scope):
+            if peer['disabled'] is True:
+                continue
+            if peer['disabled'] is None:
+                decisions.append(_review('BGP peer activation is unresolved', 'complete peer scope'))
+                continue
+            if not ttl:
+                key=peer['authentication_key_present']
+                if key is False and peer['ipsec_sa_present'] is not False:
+                    decisions.append(_review('BGP IPsec SA is a documented alternative requiring manual assessment',
+                                             'effective peer SA and matching remote parameters'))
                 else:
-                    decisions.append(_review("Multihop eBGP TTL requires a qualified peer hop bound", "per-peer topology"))
+                    decisions.append(result(key, 'BGP neighbor has an effective MD5 key'))
+                continue
+            kind=peer['type']
+            if kind=='internal':continue
+            if kind!='external':
+                decisions.append(_review('Cannot determine eBGP applicability', 'effective BGP type or AS numbers'))
+                continue
+            multi=peer['multihop']
+            if multi is False:
+                decisions.append(result(True, 'Single-hop eBGP uses Junos TTL 1'))
+                continue
+            if multi is None:
+                decisions.append(_review('Effective eBGP multihop setting is unresolved', 'multihop scope'))
+                continue
+            value=peer['ttl']; limit=view.context.bgp_peer_hop_limits.get(peer['address'])
+            if value=='1':
+                decisions.append(result(True, 'eBGP multihop TTL is constrained to one'))
+            elif value and value.isdecimal() and limit is not None:
+                decisions.append(result(1<=int(value)<=limit, 'eBGP TTL is limited to the approved hop bound'))
+            else:
+                decisions.append(_review('Multihop eBGP TTL requires a qualified peer hop bound', 'per-peer topology'))
         return universal(decisions, complete=scope.covered(*protocol))
 
     return _scan_scopes(view, protocol, check, "Evaluate all effective BGP neighbors")
@@ -1157,23 +1156,60 @@ def _port_policy(view, port, mode):
 
 def _syslog_hosts(view, count):
     prefix = ("system", "syslog", "host")
-    hosts = {
-        host for host in view.children(*prefix) if host not in {"other-routing-engine", "scc", "sfc0"} and
-        _any(*(view.has(*prefix, host, "any", severity) for severity in ("info", "any"))) is True
-    }
-    if len(hosts) >= count:
-        return result(True, "Distinct external syslog hosts use any/info or any/any selectors")
-    return result(False if view.covered(*prefix) else None, f"At least {count} qualifying external syslog host(s)")
+    qualified=set(); possible=set()
+    local={str(address) for address in _interface_addresses(view)}
+    hostname=(view.scalar('system','host-name') or '').rstrip('.').lower()
+    addresses_complete=all(view.covered(domain) for domain in ('interfaces','logical-systems','routing-instances'))
+    for host in view.children(*prefix):
+        if host.lower().rstrip('.') in {'other-routing-engine','scc','sfc0','scc-master','sfc0-master','localhost',hostname}:
+            continue
+        try:
+            address=ip_address(host)
+            identity=str(address)
+            if identity in local or address.is_loopback or address.is_unspecified or address.is_multicast:
+                continue
+        except ValueError:
+            identity=host.rstrip('.').lower()
+        state=_syslog_selector(view,(*prefix,host),'any',{'info','any'},all_facilities=True)
+        if state is not False:possible.add(identity)
+        if state is True and addresses_complete:qualified.add(identity)
+    reason=f'At least {count} distinct external syslog host(s) cover every facility through info without selective filters; reception is not measured'
+    if len(qualified)>=count:return result(True,reason)
+    if view.covered(*prefix) and len(possible)<count:return result(False,reason)
+    return _review(reason,'resolved selectors, external destinations and complete interface inventory',applicability='APPLICABILITY_UNKNOWN')
+
+
+def _syslog_selector(view, path, facility, severities, *, all_facilities=False):
+    if view.has(*path) is None:return None
+    # CIS explicitly excludes restricted destinations from the required quorum.
+    if _any(view.has(*path,'match'),view.has(*path,'match-strings')) is True:
+        return False
+    values={row[0] for row in view.values(*path,facility) if len(row)==1}
+    if not values or not values.intersection(severities):
+        return False if view.covered(*path) else None
+    if len(values)!=1:return None
+    if all_facilities:
+        from .projection import FACILITIES
+        for other in view.children(*path):
+            if other not in FACILITIES or other=='any':continue
+            rows={row[0] for row in view.values(*path,other) if len(row)==1}
+            if 'none' in rows:return False
+            # Specific positive thresholds may change the effective coverage.
+            # Do not choose a release-dependent precedence without evidence.
+            if rows-{'any','info'}:return None
+    return True if view.covered(*path) else None
 
 
 def _syslog_files(view, facility=None):
     prefix = ("system", "syslog", "file")
     if facility:
-        return _configured(view, (*prefix, "*", facility, "any"), f"Local syslog captures all {facility} events")
-    states = (view.has(*prefix, "messages", "any", "critical"), view.has(*prefix, "messages", "authorization", "info"))
-    if states == (False, False) and view.has(*prefix, "messages") is False and _historical_mx(view):
-        return result(True, "Factory messages syslog selectors are qualified for this platform and release")
-    return result(_all(*states), "The messages file includes any/critical and authorization/info selectors")
+        states=[_syslog_selector(view,(*prefix,name),facility,{'any'}) for name in view.children(*prefix)]
+        return result(True if True in states else None if None in states or not view.covered(*prefix) else False,
+                      f'An unfiltered local file captures all {facility} events')
+    path=(*prefix,'messages')
+    states=(_syslog_selector(view,path,'any',{'critical'}),
+            _syslog_selector(view,path,'authorization',{'info'}))
+    return result(_all(*states), 'CIS static messages procedure requires active any/critical and authorization/info selectors without selective filters; factory defaults alone are not evidence')
 
 
 def _autoinstallation(view):
@@ -1375,10 +1411,10 @@ AUTOMATED_RULES = {
     "6.10.5.9": lambda v: _on_service(v, REST, _number_rule, (*REST, "control", "connection-limit")),
     "6.10.5.10": lambda v: _on_service(v, REST_TLS, _rest_addresses),
     "6.10.5.11": lambda v: _on_service(v, REST_TLS, _rest_addresses, oob=True),
-    "6.10.6": lambda v: _listener_prohibited(v, (*SERVICES, "telnet")),
+    "6.10.6": lambda v: _static_service_prohibited(v, (*SERVICES, "telnet")),
     "6.10.7": lambda v: _listener_prohibited(v, (*SERVICES, "reverse", "telnet"), default=False),
-    "6.10.8": lambda v: _listener_prohibited(v, (*SERVICES, "ftp")),
-    "6.10.9": lambda v: _listener_prohibited(v, (*SERVICES, "finger")),
+    "6.10.8": lambda v: _static_service_prohibited(v, (*SERVICES, "ftp")),
+    "6.10.9": lambda v: _static_service_prohibited(v, (*SERVICES, "finger")),
     "6.10.10": _dhcp,
     "6.11.1": partial(_port_policy, port=AUX, mode="disable"),
     "6.11.2": partial(_port_policy, port=AUX, mode="insecure"),

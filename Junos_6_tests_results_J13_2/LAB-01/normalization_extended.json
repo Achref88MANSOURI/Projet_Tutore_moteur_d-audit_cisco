@@ -1,0 +1,471 @@
+[
+  {
+    "oracle_key": "hostname",
+    "expected": "LAB-EDGE-01",
+    "observed": "LAB-EDGE-01",
+    "status": "CORRECT",
+    "rationale": "Compared explicit native facts and object identity",
+    "fact_refs": [
+      {
+        "path": [
+          "system",
+          "host-name",
+          "LAB-EDGE-01"
+        ],
+        "active": true,
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.conf",
+          "source_lines": [
+            3
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      }
+    ],
+    "provenance_available": true,
+    "absence_basis": null,
+    "lab": "LAB-01",
+    "stage": "normalize",
+    "scenario": "01_baseline_durcie"
+  },
+  {
+    "oracle_key": "ssh.enabled",
+    "expected": true,
+    "observed": true,
+    "status": "CORRECT",
+    "rationale": "Configured activity, not observed listener state",
+    "fact_refs": [
+      {
+        "path": [
+          "system",
+          "services",
+          "ssh",
+          "protocol-version",
+          "v2"
+        ],
+        "active": true,
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.conf",
+          "source_lines": [
+            18
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "path": [
+          "system",
+          "services",
+          "ssh",
+          "root-login",
+          "deny"
+        ],
+        "active": true,
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.conf",
+          "source_lines": [
+            19
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      }
+    ],
+    "provenance_available": true,
+    "absence_basis": null,
+    "lab": "LAB-01",
+    "stage": "normalize",
+    "scenario": "01_baseline_durcie"
+  },
+  {
+    "oracle_key": "ssh.version",
+    "expected": "v2",
+    "observed": "v2",
+    "status": "CORRECT",
+    "rationale": "Compared explicit native facts and object identity",
+    "fact_refs": [
+      {
+        "path": [
+          "system",
+          "services",
+          "ssh",
+          "protocol-version",
+          "v2"
+        ],
+        "active": true,
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.conf",
+          "source_lines": [
+            18
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      }
+    ],
+    "provenance_available": true,
+    "absence_basis": null,
+    "lab": "LAB-01",
+    "stage": "normalize",
+    "scenario": "01_baseline_durcie"
+  },
+  {
+    "oracle_key": "ssh.root_login",
+    "expected": "deny",
+    "observed": "deny",
+    "status": "CORRECT",
+    "rationale": "Compared explicit native facts and object identity",
+    "fact_refs": [
+      {
+        "path": [
+          "system",
+          "services",
+          "ssh",
+          "root-login",
+          "deny"
+        ],
+        "active": true,
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.conf",
+          "source_lines": [
+            19
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      }
+    ],
+    "provenance_available": true,
+    "absence_basis": null,
+    "lab": "LAB-01",
+    "stage": "normalize",
+    "scenario": "01_baseline_durcie"
+  },
+  {
+    "oracle_key": "telnet_active",
+    "expected": false,
+    "observed": false,
+    "status": "CORRECT",
+    "rationale": "Configured active/inactive declaration; no operational inference",
+    "fact_refs": [],
+    "provenance_available": false,
+    "absence_basis": {
+      "complete_committed": true
+    },
+    "lab": "LAB-01",
+    "stage": "normalize",
+    "scenario": "01_baseline_durcie"
+  },
+  {
+    "oracle_key": "ftp_active",
+    "expected": false,
+    "observed": false,
+    "status": "CORRECT",
+    "rationale": "Configured active/inactive declaration; no operational inference",
+    "fact_refs": [],
+    "provenance_available": false,
+    "absence_basis": {
+      "complete_committed": true
+    },
+    "lab": "LAB-01",
+    "stage": "normalize",
+    "scenario": "01_baseline_durcie"
+  },
+  {
+    "oracle_key": "ntp_servers",
+    "expected": [
+      "192.0.2.30",
+      "192.0.2.31",
+      "192.0.2.32"
+    ],
+    "observed": [
+      "192.0.2.30",
+      "192.0.2.31",
+      "192.0.2.32"
+    ],
+    "status": "CORRECT",
+    "rationale": "Address identities and activity preserved",
+    "fact_refs": [
+      {
+        "path": [
+          "system",
+          "ntp",
+          "server",
+          "192.0.2.30"
+        ],
+        "active": true,
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.conf",
+          "source_lines": [
+            35
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "path": [
+          "system",
+          "ntp",
+          "server",
+          "192.0.2.31"
+        ],
+        "active": true,
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.conf",
+          "source_lines": [
+            36
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "path": [
+          "system",
+          "ntp",
+          "server",
+          "192.0.2.32"
+        ],
+        "active": true,
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.conf",
+          "source_lines": [
+            37
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      }
+    ],
+    "provenance_available": true,
+    "absence_basis": null,
+    "lab": "LAB-01",
+    "stage": "normalize",
+    "scenario": "01_baseline_durcie"
+  },
+  {
+    "oracle_key": "ntp_boot_server",
+    "expected": "192.0.2.30",
+    "observed": "192.0.2.30",
+    "status": "CORRECT",
+    "rationale": "Compared explicit native facts and object identity",
+    "fact_refs": [
+      {
+        "path": [
+          "system",
+          "ntp",
+          "boot-server",
+          "192.0.2.30"
+        ],
+        "active": true,
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.conf",
+          "source_lines": [
+            38
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      }
+    ],
+    "provenance_available": true,
+    "absence_basis": null,
+    "lab": "LAB-01",
+    "stage": "normalize",
+    "scenario": "01_baseline_durcie"
+  },
+  {
+    "oracle_key": "syslog_any_info_hosts",
+    "expected": [
+      "192.0.2.20",
+      "192.0.2.21"
+    ],
+    "observed": [
+      "192.0.2.20",
+      "192.0.2.21"
+    ],
+    "status": "CORRECT",
+    "rationale": "Explicit facility/severity paths",
+    "fact_refs": [
+      {
+        "path": [
+          "system",
+          "syslog",
+          "host",
+          "192.0.2.20",
+          "any",
+          "info"
+        ],
+        "active": true,
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.conf",
+          "source_lines": [
+            24
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      },
+      {
+        "path": [
+          "system",
+          "syslog",
+          "host",
+          "192.0.2.21",
+          "any",
+          "info"
+        ],
+        "active": true,
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.conf",
+          "source_lines": [
+            27
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      }
+    ],
+    "provenance_available": true,
+    "absence_basis": null,
+    "lab": "LAB-01",
+    "stage": "normalize",
+    "scenario": "01_baseline_durcie"
+  },
+  {
+    "oracle_key": "loopback.lo0.0.inet",
+    "expected": [
+      "192.0.2.101/32"
+    ],
+    "observed": [
+      "192.0.2.101/32"
+    ],
+    "status": "CORRECT",
+    "rationale": "Physical interface/unit/family/address identities",
+    "fact_refs": [
+      {
+        "path": [
+          "interfaces",
+          "lo0",
+          "unit",
+          "0",
+          "family",
+          "inet",
+          "address",
+          "192.0.2.101/32"
+        ],
+        "active": true,
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.conf",
+          "source_lines": [
+            70
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      }
+    ],
+    "provenance_available": true,
+    "absence_basis": null,
+    "lab": "LAB-01",
+    "stage": "normalize",
+    "scenario": "01_baseline_durcie"
+  },
+  {
+    "oracle_key": "loopback.lo0.0.input_filter",
+    "expected": "RE-V4",
+    "observed": "RE-V4",
+    "status": "CORRECT",
+    "rationale": "Only an actual attachment path establishes a binding",
+    "fact_refs": [
+      {
+        "path": [
+          "interfaces",
+          "lo0",
+          "unit",
+          "0",
+          "family",
+          "inet",
+          "filter",
+          "input",
+          "RE-V4"
+        ],
+        "active": true,
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.conf",
+          "source_lines": [
+            72
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      }
+    ],
+    "provenance_available": true,
+    "absence_basis": null,
+    "lab": "LAB-01",
+    "stage": "normalize",
+    "scenario": "01_baseline_durcie"
+  },
+  {
+    "oracle_key": "timezone",
+    "expected": "UTC",
+    "observed": "UTC",
+    "status": "CORRECT",
+    "rationale": "Compared explicit native facts and object identity",
+    "fact_refs": [
+      {
+        "path": [
+          "system",
+          "time-zone",
+          "UTC"
+        ],
+        "active": true,
+        "source": {
+          "source_kind": "configuration",
+          "source_file": "configuration.conf",
+          "source_lines": [
+            15
+          ],
+          "inherited_from": null,
+          "device_scope": [],
+          "capture_time": null
+        }
+      }
+    ],
+    "provenance_available": true,
+    "absence_basis": null,
+    "lab": "LAB-01",
+    "stage": "normalize",
+    "scenario": "01_baseline_durcie"
+  }
+]

@@ -1,0 +1,4518 @@
+{
+  "engine_version": "0.2.0",
+  "contract_version": "1.0.0",
+  "profile": {
+    "name": "CIS Juniper OS v2.1.0",
+    "benchmark_id": "CIS_JUNIPER_OS_V2_1_0",
+    "benchmark_version": "2.1.0",
+    "profile_level": 2,
+    "include_lower": true,
+    "vendor": "juniper",
+    "os_family": "junos",
+    "configuration_source": "committed",
+    "source_completeness": "complete",
+    "source_origin": "manually_supplied_unverified",
+    "software_version": "18.3R1.9",
+    "modern_security_notice": "CIS 2020 requirements are distinct from current cryptographic policy; MD5/SHA-1/Suite B must be reviewed separately."
+  },
+  "findings": [
+    {
+      "check_id": "CIS-1.1",
+      "title": "Ensure Device is running Current Junos Software",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur châssis et version Junos exécutée.; Faire confirmer les éléments externes absents du contexte de confiance : inventaire de production, dates EoE, avis SIRT datés, processus de suivi des correctifs, chassis.model, software.running_release, device.version_observed. Missing evidence: inventaire de production; dates EoE; avis SIRT datés; processus de suivi des correctifs; chassis.model; software.running_release; device.version_observed",
+      "evidence": [],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 1.1: La version est encore maintenue pour le modèle et aucune alerte SIRT pertinente ne reste sans correctif applicable; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-1.2",
+      "title": "Ensure End of Life JUNOS Devices are not used",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur chaque matériel déployé.; Faire confirmer les éléments externes absents du contexte de confiance : inventaire de production, avis EOLN et dates EOSE, plan de retrait, chassis.model, chassis.components. Missing evidence: inventaire de production; avis EOLN et dates EOSE; plan de retrait; chassis.model; chassis.components",
+      "evidence": [],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 1.2: Le matériel reste dans sa période de support et le calendrier de retrait respecte la date EOSE; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-1.3",
+      "title": "Ensure device is physically secured",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur installation physique.; Faire confirmer les éléments externes absents du contexte de confiance : rapport d’inspection du site, gestion des clés et accès physiques, site d’hébergement. Missing evidence: rapport d’inspection du site; gestion des clés et accès physiques; site d’hébergement",
+      "evidence": [],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 1.3: L’inspection confirme le contrôle de l’accès à l’équipement et à ses ports et la protection des locaux; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-1.4",
+      "title": "Ensure configuration is backed up on a regular schedule",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur calendrier des sauvegardes.; Faire confirmer les éléments externes absents du contexte de confiance : calendrier de sauvegarde, validation de restauration, politique de rétention, backup.success_history. Missing evidence: calendrier de sauvegarde; validation de restauration; politique de rétention; backup.success_history",
+      "evidence": [],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 1.4: Des sauvegardes régulières, exploitables et stockées hors équipement sont attestées par le calendrier et les exécutions; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-1.5",
+      "title": "Ensure backup data is stored and transferred securely",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur transport et dépôt des sauvegardes.; Faire confirmer les éléments externes absents du contexte de confiance : protection au repos, ACL du dépôt, procédure et preuves de transfert, emplacement des copies. Missing evidence: protection au repos; ACL du dépôt; procédure et preuves de transfert; emplacement des copies",
+      "evidence": [],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 1.5: Le transport est sécurisé et l’accès ainsi que le stockage des copies sont protégés; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-1.6",
+      "title": "Ensure maximum RAM is installed",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur moteur de routage et mémoire installée.; Faire confirmer les éléments externes absents du contexte de confiance : spécification constructeur applicable, chassis.routing_engines.memory_bytes, chassis.routing_engines.model. Missing evidence: spécification constructeur applicable; chassis.routing_engines.memory_bytes; chassis.routing_engines.model",
+      "evidence": [],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 1.6: La RAM installée correspond au maximum pris en charge par le modèle et le moteur; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-1.7",
+      "title": "Ensure logging data is monitored",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur journaux et traitement des événements.; Faire confirmer les éléments externes absents du contexte de confiance : rapports de revue, alertes et suivi des investigations, calendrier de supervision, collecteurs de journaux, logging.receipt_history. Missing evidence: rapports de revue; alertes et suivi des investigations; calendrier de supervision; logging.receipt_history; collecteurs de journaux",
+      "evidence": [],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 1.7: Les journaux sont examinés au moins quotidiennement et les événements suspects entraînent une investigation; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-1.8",
+      "title": "Ensure Retired JUNOS Devices are Disposed of Securely",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur matériels retirés ou réaffectés.; Faire confirmer les éléments externes absents du contexte de confiance : registre de retrait, preuve de sanitisation, chaîne de possession, device.media_inventory. Missing evidence: registre de retrait; preuve de sanitisation; chaîne de possession; device.media_inventory",
+      "evidence": [],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 1.8: L’effacement approprié des configurations, sauvegardes, clés et autres données persistantes est attesté avant transfert ou sortie du contrôle de l’organisation; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-2.1",
+      "title": "Ensure \"Protect RE\" Firewall Filter is set for inbound traffic to the Routing Engine",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur entrée du Routing Engine par contexte et famille IP.; Faire confirmer les éléments externes absents du contexte de confiance : périmètre RE, contextes et familles IP. Missing evidence: périmètre RE; contextes et familles IP",
+      "evidence": [
+        {
+          "json_pointer": "/facts/28/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from source-address 192.0.2.0/24"
+        },
+        {
+          "json_pointer": "/facts/29/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from protocol tcp"
+        },
+        {
+          "json_pointer": "/facts/30/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from destination-port ssh"
+        },
+        {
+          "json_pointer": "/facts/31/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT then accept"
+        },
+        {
+          "json_pointer": "/facts/32/path",
+          "observed_value": "firewall family inet filter RE-V4 term ICMP from protocol icmp"
+        },
+        {
+          "json_pointer": "/facts/33/path",
+          "observed_value": "firewall family inet filter RE-V4 term ICMP then accept"
+        },
+        {
+          "json_pointer": "/facts/34/path",
+          "observed_value": "firewall family inet filter RE-V4 term DENY then log"
+        },
+        {
+          "json_pointer": "/facts/35/path",
+          "observed_value": "firewall family inet filter RE-V4 term DENY then discard"
+        },
+        {
+          "json_pointer": "/facts/36/path",
+          "observed_value": "firewall family inet6 filter RE-V6 term ICMP6 from next-header icmp6"
+        },
+        {
+          "json_pointer": "/facts/37/path",
+          "observed_value": "firewall family inet6 filter RE-V6 term ICMP6 then accept"
+        },
+        {
+          "json_pointer": "/facts/38/path",
+          "observed_value": "firewall family inet6 filter RE-V6 term DENY then log"
+        },
+        {
+          "json_pointer": "/facts/39/path",
+          "observed_value": "firewall family inet6 filter RE-V6 term DENY then discard"
+        }
+      ],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 2.1: Chaque famille IP utilisée possède un filtre d’entrée effectif sur le lo0 qui protège le RE; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-2.2",
+      "title": "Ensure \"Protect RE\" Firewall Filter includes explicit terms for all Management Services",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur termes ordonnés Protect RE par famille et contexte.; Faire confirmer les éléments externes absents du contexte de confiance : inventaire et sources autorisés des services, familles IP, réseaux de gestion. Missing evidence: inventaire et sources autorisés des services; familles IP; réseaux de gestion",
+      "evidence": [
+        {
+          "json_pointer": "/facts/28/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from source-address 192.0.2.0/24"
+        },
+        {
+          "json_pointer": "/facts/29/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from protocol tcp"
+        },
+        {
+          "json_pointer": "/facts/30/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from destination-port ssh"
+        },
+        {
+          "json_pointer": "/facts/31/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT then accept"
+        },
+        {
+          "json_pointer": "/facts/32/path",
+          "observed_value": "firewall family inet filter RE-V4 term ICMP from protocol icmp"
+        },
+        {
+          "json_pointer": "/facts/33/path",
+          "observed_value": "firewall family inet filter RE-V4 term ICMP then accept"
+        },
+        {
+          "json_pointer": "/facts/34/path",
+          "observed_value": "firewall family inet filter RE-V4 term DENY then log"
+        },
+        {
+          "json_pointer": "/facts/35/path",
+          "observed_value": "firewall family inet filter RE-V4 term DENY then discard"
+        },
+        {
+          "json_pointer": "/facts/36/path",
+          "observed_value": "firewall family inet6 filter RE-V6 term ICMP6 from next-header icmp6"
+        },
+        {
+          "json_pointer": "/facts/37/path",
+          "observed_value": "firewall family inet6 filter RE-V6 term ICMP6 then accept"
+        },
+        {
+          "json_pointer": "/facts/38/path",
+          "observed_value": "firewall family inet6 filter RE-V6 term DENY then log"
+        },
+        {
+          "json_pointer": "/facts/39/path",
+          "observed_value": "firewall family inet6 filter RE-V6 term DENY then discard"
+        }
+      ],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 2.2: Chaque service autorisé correspond à un terme explicite limité au protocole, port et sources approuvés; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-2.3",
+      "title": "Ensure \"Protect RE\" Firewall filter includes Rate-Limiting for Management Services terms",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur policers des termes Protect RE de gestion.; Faire confirmer les éléments externes absents du contexte de confiance : débits et bursts justifiés par service, familles IP, chemins de gestion. Missing evidence: débits et bursts justifiés par service; familles IP; chemins de gestion",
+      "evidence": [
+        {
+          "json_pointer": "/facts/28/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from source-address 192.0.2.0/24"
+        },
+        {
+          "json_pointer": "/facts/29/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from protocol tcp"
+        },
+        {
+          "json_pointer": "/facts/30/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from destination-port ssh"
+        },
+        {
+          "json_pointer": "/facts/31/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT then accept"
+        },
+        {
+          "json_pointer": "/facts/32/path",
+          "observed_value": "firewall family inet filter RE-V4 term ICMP from protocol icmp"
+        },
+        {
+          "json_pointer": "/facts/33/path",
+          "observed_value": "firewall family inet filter RE-V4 term ICMP then accept"
+        },
+        {
+          "json_pointer": "/facts/34/path",
+          "observed_value": "firewall family inet filter RE-V4 term DENY then log"
+        },
+        {
+          "json_pointer": "/facts/35/path",
+          "observed_value": "firewall family inet filter RE-V4 term DENY then discard"
+        },
+        {
+          "json_pointer": "/facts/36/path",
+          "observed_value": "firewall family inet6 filter RE-V6 term ICMP6 from next-header icmp6"
+        },
+        {
+          "json_pointer": "/facts/37/path",
+          "observed_value": "firewall family inet6 filter RE-V6 term ICMP6 then accept"
+        },
+        {
+          "json_pointer": "/facts/38/path",
+          "observed_value": "firewall family inet6 filter RE-V6 term DENY then log"
+        },
+        {
+          "json_pointer": "/facts/39/path",
+          "observed_value": "firewall family inet6 filter RE-V6 term DENY then discard"
+        }
+      ],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 2.3: Chaque terme de gestion pertinent applique un policer défini avec débit et burst adaptés à sa charge légitime; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-2.4",
+      "title": "Ensure \"Protect RE\" Firewall Filter includes explicit terms for all Protocols",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur termes ordonnés Protect RE de routage et commutation.; Faire confirmer les éléments externes absents du contexte de confiance : inventaire des protocoles autorisés, pairs, liens, sous-réseaux et familles IP. Missing evidence: inventaire des protocoles autorisés; pairs; liens; sous-réseaux et familles IP",
+      "evidence": [
+        {
+          "json_pointer": "/facts/28/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from source-address 192.0.2.0/24"
+        },
+        {
+          "json_pointer": "/facts/29/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from protocol tcp"
+        },
+        {
+          "json_pointer": "/facts/30/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from destination-port ssh"
+        },
+        {
+          "json_pointer": "/facts/31/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT then accept"
+        },
+        {
+          "json_pointer": "/facts/32/path",
+          "observed_value": "firewall family inet filter RE-V4 term ICMP from protocol icmp"
+        },
+        {
+          "json_pointer": "/facts/33/path",
+          "observed_value": "firewall family inet filter RE-V4 term ICMP then accept"
+        },
+        {
+          "json_pointer": "/facts/34/path",
+          "observed_value": "firewall family inet filter RE-V4 term DENY then log"
+        },
+        {
+          "json_pointer": "/facts/35/path",
+          "observed_value": "firewall family inet filter RE-V4 term DENY then discard"
+        },
+        {
+          "json_pointer": "/facts/36/path",
+          "observed_value": "firewall family inet6 filter RE-V6 term ICMP6 from next-header icmp6"
+        },
+        {
+          "json_pointer": "/facts/37/path",
+          "observed_value": "firewall family inet6 filter RE-V6 term ICMP6 then accept"
+        },
+        {
+          "json_pointer": "/facts/38/path",
+          "observed_value": "firewall family inet6 filter RE-V6 term DENY then log"
+        },
+        {
+          "json_pointer": "/facts/39/path",
+          "observed_value": "firewall family inet6 filter RE-V6 term DENY then discard"
+        }
+      ],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 2.4: Chaque protocole nécessaire possède des termes explicites limités aux origines, destinations et caractéristiques de trafic attendues; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-2.5",
+      "title": "Ensure \"Protect RE\" Firewall Filter includes Flood Attack Protection terms",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur termes ordonnés Protect RE de protection contre le flood.; Faire confirmer les éléments externes absents du contexte de confiance : seuils et classes de trafic validés, famille IP, sources légitimes. Missing evidence: seuils et classes de trafic validés; famille IP; sources légitimes",
+      "evidence": [
+        {
+          "json_pointer": "/facts/28/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from source-address 192.0.2.0/24"
+        },
+        {
+          "json_pointer": "/facts/29/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from protocol tcp"
+        },
+        {
+          "json_pointer": "/facts/30/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from destination-port ssh"
+        },
+        {
+          "json_pointer": "/facts/31/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT then accept"
+        },
+        {
+          "json_pointer": "/facts/32/path",
+          "observed_value": "firewall family inet filter RE-V4 term ICMP from protocol icmp"
+        },
+        {
+          "json_pointer": "/facts/33/path",
+          "observed_value": "firewall family inet filter RE-V4 term ICMP then accept"
+        },
+        {
+          "json_pointer": "/facts/34/path",
+          "observed_value": "firewall family inet filter RE-V4 term DENY then log"
+        },
+        {
+          "json_pointer": "/facts/35/path",
+          "observed_value": "firewall family inet filter RE-V4 term DENY then discard"
+        },
+        {
+          "json_pointer": "/facts/36/path",
+          "observed_value": "firewall family inet6 filter RE-V6 term ICMP6 from next-header icmp6"
+        },
+        {
+          "json_pointer": "/facts/37/path",
+          "observed_value": "firewall family inet6 filter RE-V6 term ICMP6 then accept"
+        },
+        {
+          "json_pointer": "/facts/38/path",
+          "observed_value": "firewall family inet6 filter RE-V6 term DENY then log"
+        },
+        {
+          "json_pointer": "/facts/39/path",
+          "observed_value": "firewall family inet6 filter RE-V6 term DENY then discard"
+        }
+      ],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 2.5: Les classes de flood pertinentes sont limitées par des termes et policers effectifs qui préservent le trafic légitime; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-2.6",
+      "title": "Ensure firewall filters contain explicit deny and log term",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur fin de chaque filtre servant au contrôle d’accès.; Faire confirmer les éléments externes absents du contexte de confiance : usage du filtre et destination des logs, direction et contexte du rattachement. Missing evidence: usage du filtre et destination des logs; direction et contexte du rattachement",
+      "evidence": [
+        {
+          "json_pointer": "/facts/28/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from source-address 192.0.2.0/24"
+        },
+        {
+          "json_pointer": "/facts/29/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from protocol tcp"
+        },
+        {
+          "json_pointer": "/facts/30/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from destination-port ssh"
+        },
+        {
+          "json_pointer": "/facts/31/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT then accept"
+        },
+        {
+          "json_pointer": "/facts/32/path",
+          "observed_value": "firewall family inet filter RE-V4 term ICMP from protocol icmp"
+        },
+        {
+          "json_pointer": "/facts/33/path",
+          "observed_value": "firewall family inet filter RE-V4 term ICMP then accept"
+        },
+        {
+          "json_pointer": "/facts/34/path",
+          "observed_value": "firewall family inet filter RE-V4 term DENY then log"
+        },
+        {
+          "json_pointer": "/facts/35/path",
+          "observed_value": "firewall family inet filter RE-V4 term DENY then discard"
+        },
+        {
+          "json_pointer": "/facts/36/path",
+          "observed_value": "firewall family inet6 filter RE-V6 term ICMP6 from next-header icmp6"
+        },
+        {
+          "json_pointer": "/facts/37/path",
+          "observed_value": "firewall family inet6 filter RE-V6 term ICMP6 then accept"
+        },
+        {
+          "json_pointer": "/facts/38/path",
+          "observed_value": "firewall family inet6 filter RE-V6 term DENY then log"
+        },
+        {
+          "json_pointer": "/facts/39/path",
+          "observed_value": "firewall family inet6 filter RE-V6 term DENY then discard"
+        }
+      ],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 2.6: Un terme terminal inconditionnel bloque et journalise le trafic restant; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-2.7",
+      "title": "Ensure internal sources are blocked on external networks",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur filtres d’entrée sur les frontières externes.; Faire confirmer les éléments externes absents du contexte de confiance : critères d’exceptions et référentiel de préfixes réservés, interfaces externes, préfixes internes, contexte de transit. Missing evidence: critères d’exceptions et référentiel de préfixes réservés; interfaces externes; préfixes internes; contexte de transit",
+      "evidence": [
+        {
+          "json_pointer": "/facts/28/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from source-address 192.0.2.0/24"
+        },
+        {
+          "json_pointer": "/facts/29/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from protocol tcp"
+        },
+        {
+          "json_pointer": "/facts/30/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from destination-port ssh"
+        },
+        {
+          "json_pointer": "/facts/31/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT then accept"
+        },
+        {
+          "json_pointer": "/facts/32/path",
+          "observed_value": "firewall family inet filter RE-V4 term ICMP from protocol icmp"
+        },
+        {
+          "json_pointer": "/facts/33/path",
+          "observed_value": "firewall family inet filter RE-V4 term ICMP then accept"
+        },
+        {
+          "json_pointer": "/facts/34/path",
+          "observed_value": "firewall family inet filter RE-V4 term DENY then log"
+        },
+        {
+          "json_pointer": "/facts/35/path",
+          "observed_value": "firewall family inet filter RE-V4 term DENY then discard"
+        },
+        {
+          "json_pointer": "/facts/36/path",
+          "observed_value": "firewall family inet6 filter RE-V6 term ICMP6 from next-header icmp6"
+        },
+        {
+          "json_pointer": "/facts/37/path",
+          "observed_value": "firewall family inet6 filter RE-V6 term ICMP6 then accept"
+        },
+        {
+          "json_pointer": "/facts/38/path",
+          "observed_value": "firewall family inet6 filter RE-V6 term DENY then log"
+        },
+        {
+          "json_pointer": "/facts/39/path",
+          "observed_value": "firewall family inet6 filter RE-V6 term DENY then discard"
+        }
+      ],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 2.7: Le trafic entrant usurpant des sources internes ou réservées inappropriées est bloqué avant tout terme d’acceptation applicable; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-3.1.1",
+      "title": "Ensure Caller ID is set",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        },
+        {
+          "json_pointer": "/facts/10/path",
+          "observed_value": "interfaces fxp0 unit 0 description OOB"
+        },
+        {
+          "json_pointer": "/facts/11/path",
+          "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.15/24"
+        },
+        {
+          "json_pointer": "/facts/12/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 description Dual stack core"
+        },
+        {
+          "json_pointer": "/facts/13/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.18/30"
+        },
+        {
+          "json_pointer": "/facts/14/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet6 address 2001:db8:5:1::2/64"
+        },
+        {
+          "json_pointer": "/facts/15/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 description BLUE customer"
+        },
+        {
+          "json_pointer": "/facts/16/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 family inet address 203.0.113.1/24"
+        },
+        {
+          "json_pointer": "/facts/17/path",
+          "observed_value": "interfaces lo0 unit 0 description Global RE"
+        },
+        {
+          "json_pointer": "/facts/18/path",
+          "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.105/32"
+        },
+        {
+          "json_pointer": "/facts/19/path",
+          "observed_value": "interfaces lo0 unit 0 family inet filter input RE-V4"
+        },
+        {
+          "json_pointer": "/facts/20/path",
+          "observed_value": "interfaces lo0 unit 0 family inet6 address 2001:db8:5::1/128"
+        },
+        {
+          "json_pointer": "/facts/21/path",
+          "observed_value": "interfaces lo0 unit 1 description BLUE loopback"
+        },
+        {
+          "json_pointer": "/facts/22/path",
+          "observed_value": "interfaces lo0 unit 1 family inet address 192.0.2.205/32"
+        },
+        {
+          "json_pointer": "/facts/23/path",
+          "observed_value": "interfaces lo0 unit 1 family inet filter input RE-V4"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 3.1.1: Chaque interface dial-in a une restriction Caller ID effective; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-3.1.2",
+      "title": "Ensure access profile is set to use CHAP",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        },
+        {
+          "json_pointer": "/facts/10/path",
+          "observed_value": "interfaces fxp0 unit 0 description OOB"
+        },
+        {
+          "json_pointer": "/facts/11/path",
+          "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.15/24"
+        },
+        {
+          "json_pointer": "/facts/12/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 description Dual stack core"
+        },
+        {
+          "json_pointer": "/facts/13/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.18/30"
+        },
+        {
+          "json_pointer": "/facts/14/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet6 address 2001:db8:5:1::2/64"
+        },
+        {
+          "json_pointer": "/facts/15/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 description BLUE customer"
+        },
+        {
+          "json_pointer": "/facts/16/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 family inet address 203.0.113.1/24"
+        },
+        {
+          "json_pointer": "/facts/17/path",
+          "observed_value": "interfaces lo0 unit 0 description Global RE"
+        },
+        {
+          "json_pointer": "/facts/18/path",
+          "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.105/32"
+        },
+        {
+          "json_pointer": "/facts/19/path",
+          "observed_value": "interfaces lo0 unit 0 family inet filter input RE-V4"
+        },
+        {
+          "json_pointer": "/facts/20/path",
+          "observed_value": "interfaces lo0 unit 0 family inet6 address 2001:db8:5::1/128"
+        },
+        {
+          "json_pointer": "/facts/21/path",
+          "observed_value": "interfaces lo0 unit 1 description BLUE loopback"
+        },
+        {
+          "json_pointer": "/facts/22/path",
+          "observed_value": "interfaces lo0 unit 1 family inet address 192.0.2.205/32"
+        },
+        {
+          "json_pointer": "/facts/23/path",
+          "observed_value": "interfaces lo0 unit 1 family inet filter input RE-V4"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 3.1.2: Chaque interface dial-in applique CHAP avec un profil d’accès résolu; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-3.1.3",
+      "title": "Forbid Dial in Access",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "Evaluate incoming dial access",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        },
+        {
+          "json_pointer": "/facts/10/path",
+          "observed_value": "interfaces fxp0 unit 0 description OOB"
+        },
+        {
+          "json_pointer": "/facts/11/path",
+          "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.15/24"
+        },
+        {
+          "json_pointer": "/facts/12/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 description Dual stack core"
+        },
+        {
+          "json_pointer": "/facts/13/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.18/30"
+        },
+        {
+          "json_pointer": "/facts/14/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet6 address 2001:db8:5:1::2/64"
+        },
+        {
+          "json_pointer": "/facts/15/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 description BLUE customer"
+        },
+        {
+          "json_pointer": "/facts/16/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 family inet address 203.0.113.1/24"
+        },
+        {
+          "json_pointer": "/facts/17/path",
+          "observed_value": "interfaces lo0 unit 0 description Global RE"
+        },
+        {
+          "json_pointer": "/facts/18/path",
+          "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.105/32"
+        },
+        {
+          "json_pointer": "/facts/19/path",
+          "observed_value": "interfaces lo0 unit 0 family inet filter input RE-V4"
+        },
+        {
+          "json_pointer": "/facts/20/path",
+          "observed_value": "interfaces lo0 unit 0 family inet6 address 2001:db8:5::1/128"
+        },
+        {
+          "json_pointer": "/facts/21/path",
+          "observed_value": "interfaces lo0 unit 1 description BLUE loopback"
+        },
+        {
+          "json_pointer": "/facts/22/path",
+          "observed_value": "interfaces lo0 unit 1 family inet address 192.0.2.205/32"
+        },
+        {
+          "json_pointer": "/facts/23/path",
+          "observed_value": "interfaces lo0 unit 1 family inet filter input RE-V4"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 3.1.3: Aucun accès par appel entrant n’est effectivement configuré; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-3.2.1",
+      "title": "Ensure VRRP authentication-key is set",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        },
+        {
+          "json_pointer": "/facts/10/path",
+          "observed_value": "interfaces fxp0 unit 0 description OOB"
+        },
+        {
+          "json_pointer": "/facts/11/path",
+          "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.15/24"
+        },
+        {
+          "json_pointer": "/facts/12/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 description Dual stack core"
+        },
+        {
+          "json_pointer": "/facts/13/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.18/30"
+        },
+        {
+          "json_pointer": "/facts/14/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet6 address 2001:db8:5:1::2/64"
+        },
+        {
+          "json_pointer": "/facts/15/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 description BLUE customer"
+        },
+        {
+          "json_pointer": "/facts/16/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 family inet address 203.0.113.1/24"
+        },
+        {
+          "json_pointer": "/facts/17/path",
+          "observed_value": "interfaces lo0 unit 0 description Global RE"
+        },
+        {
+          "json_pointer": "/facts/18/path",
+          "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.105/32"
+        },
+        {
+          "json_pointer": "/facts/19/path",
+          "observed_value": "interfaces lo0 unit 0 family inet filter input RE-V4"
+        },
+        {
+          "json_pointer": "/facts/20/path",
+          "observed_value": "interfaces lo0 unit 0 family inet6 address 2001:db8:5::1/128"
+        },
+        {
+          "json_pointer": "/facts/21/path",
+          "observed_value": "interfaces lo0 unit 1 description BLUE loopback"
+        },
+        {
+          "json_pointer": "/facts/22/path",
+          "observed_value": "interfaces lo0 unit 1 family inet address 192.0.2.205/32"
+        },
+        {
+          "json_pointer": "/facts/23/path",
+          "observed_value": "interfaces lo0 unit 1 family inet filter input RE-V4"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 3.2.1: Chaque groupe applicable possède une clé effective; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-3.2.2",
+      "title": "Ensure authentication-type is set to MD5",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        },
+        {
+          "json_pointer": "/facts/10/path",
+          "observed_value": "interfaces fxp0 unit 0 description OOB"
+        },
+        {
+          "json_pointer": "/facts/11/path",
+          "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.15/24"
+        },
+        {
+          "json_pointer": "/facts/12/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 description Dual stack core"
+        },
+        {
+          "json_pointer": "/facts/13/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.18/30"
+        },
+        {
+          "json_pointer": "/facts/14/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet6 address 2001:db8:5:1::2/64"
+        },
+        {
+          "json_pointer": "/facts/15/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 description BLUE customer"
+        },
+        {
+          "json_pointer": "/facts/16/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 family inet address 203.0.113.1/24"
+        },
+        {
+          "json_pointer": "/facts/17/path",
+          "observed_value": "interfaces lo0 unit 0 description Global RE"
+        },
+        {
+          "json_pointer": "/facts/18/path",
+          "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.105/32"
+        },
+        {
+          "json_pointer": "/facts/19/path",
+          "observed_value": "interfaces lo0 unit 0 family inet filter input RE-V4"
+        },
+        {
+          "json_pointer": "/facts/20/path",
+          "observed_value": "interfaces lo0 unit 0 family inet6 address 2001:db8:5::1/128"
+        },
+        {
+          "json_pointer": "/facts/21/path",
+          "observed_value": "interfaces lo0 unit 1 description BLUE loopback"
+        },
+        {
+          "json_pointer": "/facts/22/path",
+          "observed_value": "interfaces lo0 unit 1 family inet address 192.0.2.205/32"
+        },
+        {
+          "json_pointer": "/facts/23/path",
+          "observed_value": "interfaces lo0 unit 1 family inet filter input RE-V4"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 3.2.2: Le type effectif est MD5-HMAC pour chaque groupe visé; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-3.3",
+      "title": "Ensure unused interfaces are set to disable",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur chaque interface physique hors usage.; Faire confirmer les éléments externes absents du contexte de confiance : inventaire d’affectation, réserve et non-utilisation, cartographie des ports, interfaces.inventory, interfaces.admin_state. Missing evidence: inventaire d’affectation; réserve et non-utilisation; interfaces.inventory; interfaces.admin_state; cartographie des ports",
+      "evidence": [
+        {
+          "json_pointer": "/facts/10/path",
+          "observed_value": "interfaces fxp0 unit 0 description OOB"
+        },
+        {
+          "json_pointer": "/facts/11/path",
+          "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.15/24"
+        },
+        {
+          "json_pointer": "/facts/12/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 description Dual stack core"
+        },
+        {
+          "json_pointer": "/facts/13/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.18/30"
+        },
+        {
+          "json_pointer": "/facts/14/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet6 address 2001:db8:5:1::2/64"
+        },
+        {
+          "json_pointer": "/facts/15/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 description BLUE customer"
+        },
+        {
+          "json_pointer": "/facts/16/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 family inet address 203.0.113.1/24"
+        },
+        {
+          "json_pointer": "/facts/17/path",
+          "observed_value": "interfaces lo0 unit 0 description Global RE"
+        },
+        {
+          "json_pointer": "/facts/18/path",
+          "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.105/32"
+        },
+        {
+          "json_pointer": "/facts/19/path",
+          "observed_value": "interfaces lo0 unit 0 family inet filter input RE-V4"
+        },
+        {
+          "json_pointer": "/facts/20/path",
+          "observed_value": "interfaces lo0 unit 0 family inet6 address 2001:db8:5::1/128"
+        },
+        {
+          "json_pointer": "/facts/21/path",
+          "observed_value": "interfaces lo0 unit 1 description BLUE loopback"
+        },
+        {
+          "json_pointer": "/facts/22/path",
+          "observed_value": "interfaces lo0 unit 1 family inet address 192.0.2.205/32"
+        },
+        {
+          "json_pointer": "/facts/23/path",
+          "observed_value": "interfaces lo0 unit 1 family inet filter input RE-V4"
+        }
+      ],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 3.3: Chaque interface inutilisée est explicitement désactivée; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-3.4",
+      "title": "Ensure interface description is set",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "Every configured interface unit has a description",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        },
+        {
+          "json_pointer": "/facts/10/path",
+          "observed_value": "interfaces fxp0 unit 0 description OOB"
+        },
+        {
+          "json_pointer": "/facts/11/path",
+          "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.15/24"
+        },
+        {
+          "json_pointer": "/facts/12/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 description Dual stack core"
+        },
+        {
+          "json_pointer": "/facts/13/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.18/30"
+        },
+        {
+          "json_pointer": "/facts/14/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet6 address 2001:db8:5:1::2/64"
+        },
+        {
+          "json_pointer": "/facts/15/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 description BLUE customer"
+        },
+        {
+          "json_pointer": "/facts/16/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 family inet address 203.0.113.1/24"
+        },
+        {
+          "json_pointer": "/facts/17/path",
+          "observed_value": "interfaces lo0 unit 0 description Global RE"
+        },
+        {
+          "json_pointer": "/facts/18/path",
+          "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.105/32"
+        },
+        {
+          "json_pointer": "/facts/19/path",
+          "observed_value": "interfaces lo0 unit 0 family inet filter input RE-V4"
+        },
+        {
+          "json_pointer": "/facts/20/path",
+          "observed_value": "interfaces lo0 unit 0 family inet6 address 2001:db8:5::1/128"
+        },
+        {
+          "json_pointer": "/facts/21/path",
+          "observed_value": "interfaces lo0 unit 1 description BLUE loopback"
+        },
+        {
+          "json_pointer": "/facts/22/path",
+          "observed_value": "interfaces lo0 unit 1 family inet address 192.0.2.205/32"
+        },
+        {
+          "json_pointer": "/facts/23/path",
+          "observed_value": "interfaces lo0 unit 1 family inet filter input RE-V4"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 3.4: Chaque unité d’interface possède une description effective non vide; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-3.5",
+      "title": "Ensure proxy-arp is disabled",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "Proxy ARP is disabled",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        },
+        {
+          "json_pointer": "/facts/10/path",
+          "observed_value": "interfaces fxp0 unit 0 description OOB"
+        },
+        {
+          "json_pointer": "/facts/11/path",
+          "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.15/24"
+        },
+        {
+          "json_pointer": "/facts/12/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 description Dual stack core"
+        },
+        {
+          "json_pointer": "/facts/13/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.18/30"
+        },
+        {
+          "json_pointer": "/facts/14/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet6 address 2001:db8:5:1::2/64"
+        },
+        {
+          "json_pointer": "/facts/15/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 description BLUE customer"
+        },
+        {
+          "json_pointer": "/facts/16/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 family inet address 203.0.113.1/24"
+        },
+        {
+          "json_pointer": "/facts/17/path",
+          "observed_value": "interfaces lo0 unit 0 description Global RE"
+        },
+        {
+          "json_pointer": "/facts/18/path",
+          "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.105/32"
+        },
+        {
+          "json_pointer": "/facts/19/path",
+          "observed_value": "interfaces lo0 unit 0 family inet filter input RE-V4"
+        },
+        {
+          "json_pointer": "/facts/20/path",
+          "observed_value": "interfaces lo0 unit 0 family inet6 address 2001:db8:5::1/128"
+        },
+        {
+          "json_pointer": "/facts/21/path",
+          "observed_value": "interfaces lo0 unit 1 description BLUE loopback"
+        },
+        {
+          "json_pointer": "/facts/22/path",
+          "observed_value": "interfaces lo0 unit 1 family inet address 192.0.2.205/32"
+        },
+        {
+          "json_pointer": "/facts/23/path",
+          "observed_value": "interfaces lo0 unit 1 family inet filter input RE-V4"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 3.5: Proxy ARP est désactivé dans tout le périmètre; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-3.6",
+      "title": "Ensure ICMP Redirects are set to disabled (on all untrusted IPv4 networks)",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur chaque unité IPv4 d’un réseau non fiable.; Faire confirmer les éléments externes absents du contexte de confiance : classification de confiance, rattachement des unités aux réseaux. Missing evidence: classification de confiance; rattachement des unités aux réseaux",
+      "evidence": [
+        {
+          "json_pointer": "/facts/10/path",
+          "observed_value": "interfaces fxp0 unit 0 description OOB"
+        },
+        {
+          "json_pointer": "/facts/11/path",
+          "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.15/24"
+        },
+        {
+          "json_pointer": "/facts/12/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 description Dual stack core"
+        },
+        {
+          "json_pointer": "/facts/13/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.18/30"
+        },
+        {
+          "json_pointer": "/facts/14/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet6 address 2001:db8:5:1::2/64"
+        },
+        {
+          "json_pointer": "/facts/15/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 description BLUE customer"
+        },
+        {
+          "json_pointer": "/facts/16/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 family inet address 203.0.113.1/24"
+        },
+        {
+          "json_pointer": "/facts/17/path",
+          "observed_value": "interfaces lo0 unit 0 description Global RE"
+        },
+        {
+          "json_pointer": "/facts/18/path",
+          "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.105/32"
+        },
+        {
+          "json_pointer": "/facts/19/path",
+          "observed_value": "interfaces lo0 unit 0 family inet filter input RE-V4"
+        },
+        {
+          "json_pointer": "/facts/20/path",
+          "observed_value": "interfaces lo0 unit 0 family inet6 address 2001:db8:5::1/128"
+        },
+        {
+          "json_pointer": "/facts/21/path",
+          "observed_value": "interfaces lo0 unit 1 description BLUE loopback"
+        },
+        {
+          "json_pointer": "/facts/22/path",
+          "observed_value": "interfaces lo0 unit 1 family inet address 192.0.2.205/32"
+        },
+        {
+          "json_pointer": "/facts/23/path",
+          "observed_value": "interfaces lo0 unit 1 family inet filter input RE-V4"
+        }
+      ],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 3.6: Chaque interface concernée interdit l’émission d’ICMP Redirect IPv4; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-3.7",
+      "title": "Ensure ICMP Redirects are set to disabled (on all untrusted IPv6 networks)",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur chaque unité IPv6 d’un réseau non fiable.; Faire confirmer les éléments externes absents du contexte de confiance : classification de confiance, rattachement des unités aux réseaux. Missing evidence: classification de confiance; rattachement des unités aux réseaux",
+      "evidence": [
+        {
+          "json_pointer": "/facts/10/path",
+          "observed_value": "interfaces fxp0 unit 0 description OOB"
+        },
+        {
+          "json_pointer": "/facts/11/path",
+          "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.15/24"
+        },
+        {
+          "json_pointer": "/facts/12/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 description Dual stack core"
+        },
+        {
+          "json_pointer": "/facts/13/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.18/30"
+        },
+        {
+          "json_pointer": "/facts/14/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet6 address 2001:db8:5:1::2/64"
+        },
+        {
+          "json_pointer": "/facts/15/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 description BLUE customer"
+        },
+        {
+          "json_pointer": "/facts/16/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 family inet address 203.0.113.1/24"
+        },
+        {
+          "json_pointer": "/facts/17/path",
+          "observed_value": "interfaces lo0 unit 0 description Global RE"
+        },
+        {
+          "json_pointer": "/facts/18/path",
+          "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.105/32"
+        },
+        {
+          "json_pointer": "/facts/19/path",
+          "observed_value": "interfaces lo0 unit 0 family inet filter input RE-V4"
+        },
+        {
+          "json_pointer": "/facts/20/path",
+          "observed_value": "interfaces lo0 unit 0 family inet6 address 2001:db8:5::1/128"
+        },
+        {
+          "json_pointer": "/facts/21/path",
+          "observed_value": "interfaces lo0 unit 1 description BLUE loopback"
+        },
+        {
+          "json_pointer": "/facts/22/path",
+          "observed_value": "interfaces lo0 unit 1 family inet address 192.0.2.205/32"
+        },
+        {
+          "json_pointer": "/facts/23/path",
+          "observed_value": "interfaces lo0 unit 1 family inet filter input RE-V4"
+        }
+      ],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 3.7: Chaque interface concernée interdit l’émission d’ICMP Redirect IPv6; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-3.8",
+      "title": "Ensure Loopback interface address is set",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "lo0.0 has an IPv4 address",
+      "evidence": [
+        {
+          "json_pointer": "/facts/18/path",
+          "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.105/32"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 3.8: Une adresse IP de boucle explicite est configurée sur le lo0 attendu; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-3.9",
+      "title": "Ensure only one loopback address is set",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "Loopback addresses or inbound filtering",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        },
+        {
+          "json_pointer": "/facts/17/path",
+          "observed_value": "interfaces lo0 unit 0 description Global RE"
+        },
+        {
+          "json_pointer": "/facts/18/path",
+          "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.105/32"
+        },
+        {
+          "json_pointer": "/facts/19/path",
+          "observed_value": "interfaces lo0 unit 0 family inet filter input RE-V4"
+        },
+        {
+          "json_pointer": "/facts/20/path",
+          "observed_value": "interfaces lo0 unit 0 family inet6 address 2001:db8:5::1/128"
+        },
+        {
+          "json_pointer": "/facts/21/path",
+          "observed_value": "interfaces lo0 unit 1 description BLUE loopback"
+        },
+        {
+          "json_pointer": "/facts/22/path",
+          "observed_value": "interfaces lo0 unit 1 family inet address 192.0.2.205/32"
+        },
+        {
+          "json_pointer": "/facts/23/path",
+          "observed_value": "interfaces lo0 unit 1 family inet filter input RE-V4"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 3.9: Chaque famille configurée de chaque instance possède exactement une adresse de boucle; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-3.10",
+      "title": "Ensure inbound firewall filter is set for Loopback interface",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "Loopback addresses or inbound filtering",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        },
+        {
+          "json_pointer": "/facts/17/path",
+          "observed_value": "interfaces lo0 unit 0 description Global RE"
+        },
+        {
+          "json_pointer": "/facts/18/path",
+          "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.105/32"
+        },
+        {
+          "json_pointer": "/facts/19/path",
+          "observed_value": "interfaces lo0 unit 0 family inet filter input RE-V4"
+        },
+        {
+          "json_pointer": "/facts/20/path",
+          "observed_value": "interfaces lo0 unit 0 family inet6 address 2001:db8:5::1/128"
+        },
+        {
+          "json_pointer": "/facts/21/path",
+          "observed_value": "interfaces lo0 unit 1 description BLUE loopback"
+        },
+        {
+          "json_pointer": "/facts/22/path",
+          "observed_value": "interfaces lo0 unit 1 family inet address 192.0.2.205/32"
+        },
+        {
+          "json_pointer": "/facts/23/path",
+          "observed_value": "interfaces lo0 unit 1 family inet filter input RE-V4"
+        },
+        {
+          "json_pointer": "/facts/28/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from source-address 192.0.2.0/24"
+        },
+        {
+          "json_pointer": "/facts/29/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from protocol tcp"
+        },
+        {
+          "json_pointer": "/facts/30/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT from destination-port ssh"
+        },
+        {
+          "json_pointer": "/facts/31/path",
+          "observed_value": "firewall family inet filter RE-V4 term MANAGEMENT then accept"
+        },
+        {
+          "json_pointer": "/facts/32/path",
+          "observed_value": "firewall family inet filter RE-V4 term ICMP from protocol icmp"
+        },
+        {
+          "json_pointer": "/facts/33/path",
+          "observed_value": "firewall family inet filter RE-V4 term ICMP then accept"
+        },
+        {
+          "json_pointer": "/facts/34/path",
+          "observed_value": "firewall family inet filter RE-V4 term DENY then log"
+        },
+        {
+          "json_pointer": "/facts/35/path",
+          "observed_value": "firewall family inet filter RE-V4 term DENY then discard"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 3.10: Un filtre d’entrée correspondant à la famille est effectivement attaché et résolu; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-4.1.1",
+      "title": "Ensure peer authentication is set to MD5",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 4.1.1: Chaque pair possède une authentification MD5 effective avec clé; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-4.1.2",
+      "title": "Ensure peer authentication is set to IPSEC SA",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur chaque pair BGP et association IPsec.; Faire confirmer les éléments externes absents du contexte de confiance : validation de compatibilité et paramètres de paire, pairs IPsec, bgp.session_state. Missing evidence: validation de compatibilité et paramètres de paire; bgp.session_state; pairs IPsec",
+      "evidence": [],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 4.1.2: Chaque pair hérite d’une SA IPsec résolue et compatible, en transport avec AH manuel bidirectionnel et paramètres cohérents; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-4.1.3",
+      "title": "Ensure EBGP peers are set to use GTSM",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 4.1.3: Chaque pair adjacent utilise TTL 1 et tout pair multi-saut justifié est limité à sa distance nécessaire; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-4.1.4",
+      "title": "Ensure Bogon Filtering is set (where EBGP is used)",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur politiques d’import eBGP et routes indésirables.; Faire confirmer les éléments externes absents du contexte de confiance : source/date des bogons, validation de la stratégie, pairs externes et contexte de transit, bgp.import_policy_observed. Missing evidence: source/date des bogons; validation de la stratégie; bgp.import_policy_observed; pairs externes et contexte de transit",
+      "evidence": [],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 4.1.4: Les bogons applicables sont filtrés sur tous les imports eBGP pertinents; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-4.1.5",
+      "title": "Ensure Ingress Filtering is set for EBGP peers",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur chaque import eBGP effectif.; Faire confirmer les éléments externes absents du contexte de confiance : politique de routes acceptées par pair et exceptions, rôle et préfixes des pairs externes. Missing evidence: politique de routes acceptées par pair et exceptions; rôle et préfixes des pairs externes",
+      "evidence": [],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 4.1.5: Les annonces entrantes sont limitées aux préfixes attendus par la politique appliquée au pair; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-4.1.6",
+      "title": "Ensure RPKI is set for Origin Validation of EBGP peers",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur validation d’origine des imports BGP community-efa1f375d761s.; Faire confirmer les éléments externes absents du contexte de confiance : stratégie de traitement valid/invalid/unknown, pairs community-efa1f375d761s et logical systems, rpki.validator_sessions, rpki.validation_observations. Missing evidence: stratégie de traitement valid/invalid/unknown; rpki.validator_sessions; rpki.validation_observations; pairs community-efa1f375d761s et logical systems",
+      "evidence": [],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 4.1.6: Une source RPKI joignable est configurée et la politique effective traite explicitement l’état invalid suivant la stratégie validée; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-4.2.1",
+      "title": "Ensure IS-IS neighbor authentication is set to MD5",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 4.2.1: Chaque portée pertinente possède type MD5 et clé effective d’authentification; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-4.2.2",
+      "title": "Ensure IS-IS neighbor authentication is set to SHA1",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 4.2.2: Chaque niveau référence une chaîne résolue dont toutes les clés utilisent hmac-sha-1; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-4.2.3",
+      "title": "Ensure authentication check is not suppressed",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 4.2.3: Aucune portée n’active no-authentication-check; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-4.2.4",
+      "title": "Ensure loose authentication check is not configured",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 4.2.4: Aucune portée n’active loose-authentication-check; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-4.2.5",
+      "title": "Ensure IS-IS Hello authentication check is not suppressed",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 4.2.5: Aucune portée ne supprime la vérification Hello; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-4.2.6",
+      "title": "Ensure PSNP authentication check is not set to suppressed",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 4.2.6: Aucune portée ne supprime la vérification PSNP; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-4.2.7",
+      "title": "Ensure CSNP authentication check is not set to suppressed",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 4.2.7: Aucune portée ne supprime la vérification CSNP; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-4.3.1",
+      "title": "Ensure OSPF authentication is set to MD5",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 4.3.1: Chaque interface de voisinage OSPFv2 utilise une clé MD5 effective ou une SA IPsec SHA effective et résolue.; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-4.3.2",
+      "title": "Ensure OSPF authentication is set to IPSEC SA with SHA",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 4.3.2: Chaque interface applicable référence une SA authentifiante SHA effective et sans MD5; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-4.4.1",
+      "title": "Ensure OSPFv3 authentication is set to IPSEC SA",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 4.4.1: Chaque interface applicable référence une SA IPsec authentifiante effective sans MD5; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-4.5.1",
+      "title": "Ensure RIP authentication is set to MD5",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 4.5.1: Chaque portée de voisinage utilise type MD5 et clé effective; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-4.5.2",
+      "title": "Ensure RIP is set to check for zero values in reserved fields",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 4.5.2: Le contrôle des champs réservés à zéro est effectivement actif; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-4.6.1",
+      "title": "Ensure BFD Authentication is Set",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        },
+        {
+          "json_pointer": "/facts/27/path",
+          "observed_value": "routing-options static route 0.0.0.0/0 next-hop 198.51.100.17"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 4.6.1: Chaque session possède algorithme d’authentification et chaîne de clés résolue; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-4.6.2",
+      "title": "Ensure BFD Authentication is Not Set to Loose-Check",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        },
+        {
+          "json_pointer": "/facts/27/path",
+          "observed_value": "routing-options static route 0.0.0.0/0 next-hop 198.51.100.17"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 4.6.2: Aucune session n’active l’option loose-check; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-4.7.1",
+      "title": "Ensure authentication is set to MD5",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 4.7.1: Chaque session utilise une clé effective et l’algorithme MD5; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-4.7.2",
+      "title": "Ensure authentication is set to AES-CMAC",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 4.7.2: Chaque session utilise AES-128-CMAC-96, avec chaîne de clés résolue; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-4.8.1",
+      "title": "Ensure authentication is set to MD5",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 4.8.1: Chaque pair utilise une clé effective pour MD5; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-4.9.1",
+      "title": "Ensure Secure Neighbor Discovery is configured",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "SEND requires an explicit cryptographic address key pair and key length",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        },
+        {
+          "json_pointer": "/facts/10/path",
+          "observed_value": "interfaces fxp0 unit 0 description OOB"
+        },
+        {
+          "json_pointer": "/facts/11/path",
+          "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.15/24"
+        },
+        {
+          "json_pointer": "/facts/12/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 description Dual stack core"
+        },
+        {
+          "json_pointer": "/facts/13/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.18/30"
+        },
+        {
+          "json_pointer": "/facts/14/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet6 address 2001:db8:5:1::2/64"
+        },
+        {
+          "json_pointer": "/facts/15/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 description BLUE customer"
+        },
+        {
+          "json_pointer": "/facts/16/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 family inet address 203.0.113.1/24"
+        },
+        {
+          "json_pointer": "/facts/17/path",
+          "observed_value": "interfaces lo0 unit 0 description Global RE"
+        },
+        {
+          "json_pointer": "/facts/18/path",
+          "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.105/32"
+        },
+        {
+          "json_pointer": "/facts/19/path",
+          "observed_value": "interfaces lo0 unit 0 family inet filter input RE-V4"
+        },
+        {
+          "json_pointer": "/facts/20/path",
+          "observed_value": "interfaces lo0 unit 0 family inet6 address 2001:db8:5::1/128"
+        },
+        {
+          "json_pointer": "/facts/21/path",
+          "observed_value": "interfaces lo0 unit 1 description BLUE loopback"
+        },
+        {
+          "json_pointer": "/facts/22/path",
+          "observed_value": "interfaces lo0 unit 1 family inet address 192.0.2.205/32"
+        },
+        {
+          "json_pointer": "/facts/23/path",
+          "observed_value": "interfaces lo0 unit 1 family inet filter input RE-V4"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 4.9.1: SEND dispose d’un nom de paire cryptographique résolu et d’une longueur de clé, avec traitement du trafic non sécurisé vérifié; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-4.10.1",
+      "title": "Ensure ICMP Router Discovery is disabled",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "ICMP router discovery disabled",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 4.10.1: ICMP Router Discovery reste désactivé; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-4.11.1",
+      "title": "Ensure authentication is set to MD5",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 4.11.1: Chaque interface RSVP possède une clé effectuant l’authentification MD5; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-4.12.1",
+      "title": "Ensure LLDP is Disabled if not Required",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur interfaces LLDP par contexte.; Faire confirmer les éléments externes absents du contexte de confiance : besoin LLDP justifié par interface, inventaire des ports et équipements connectés. Missing evidence: besoin LLDP justifié par interface; inventaire des ports et équipements connectés",
+      "evidence": [],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 4.12.1: LLDP est désactivé partout où le service n’est pas requis; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-4.12.2",
+      "title": "Ensure LLDP-MED is Disabled if not Required",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur interfaces LLDP-MED par contexte.; Faire confirmer les éléments externes absents du contexte de confiance : besoin LLDP-MED justifié par interface, inventaire téléphonie/ports. Missing evidence: besoin LLDP-MED justifié par interface; inventaire téléphonie/ports",
+      "evidence": [],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 4.12.2: LLDP-MED est désactivé partout où le service n’est pas requis; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-5.1",
+      "title": "Ensure Common SNMP Community Strings are NOT used",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "No prohibited common SNMP community name",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 5.1: Aucune chaîne de communauté ne figure dans community-efa1f375d761, private, admin, monitor, security; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-5.2",
+      "title": "Ensure SNMPv1/2 are set to Read Only",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "SNMPv1/v2 community writes are prohibited Missing evidence: snmp/community/*/authorization/read-write",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 5.2: Aucune communauté ne confère de droits d’écriture; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-5.3",
+      "title": "Ensure a client list is set for SNMPv1/v2 communities",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 5.3: Chaque communauté référence une liste de clients existante et effective; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-5.4",
+      "title": "Ensure “Default Restrict” is set in all client lists",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 5.4: Chaque liste pertinente applique default restrict; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-5.5",
+      "title": "Ensure SNMP Write Access is not set",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "SNMP write authorization and VACM write views are prohibited",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 5.5: Ni autorisation read-write ni write-view effectif; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-5.6",
+      "title": "Ensure AES128 is set for all SNMPv3 users",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 5.6: Chaque utilisateur SNMPv3 local utilise privacy-aes128 avec matériel de clé présent; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-5.7",
+      "title": "Ensure SHA1 is set for SNMPv3 authentication",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 5.7: Chaque utilisateur SNMPv3 local utilise authentication-sha et une clé présente; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-5.8",
+      "title": "Ensure interface restrictions are set for SNMP",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "The optional service is disabled",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 5.8: Une liste non vide d’interfaces autorisées limite effectivement l’écoute SNMP; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-5.9",
+      "title": "Ensure SNMP is set to OOB management only",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "The optional service is disabled",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 5.9: La liste effective non vide d’écoute SNMP est strictement limitée aux interfaces OOB confirmées; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.1.1",
+      "title": "Ensure Accounting Destination is configured",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified authentication order excludes external AAA",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.1.1: Au moins une destination d’accounting AAA effective référence un serveur; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.1.2",
+      "title": "Ensure Accounting of Logins",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified authentication order excludes external AAA",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.1.2: L’accounting effectif émet les événements login vers des destinations configurées; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.1.3",
+      "title": "Ensure Accounting of Configuration Changes",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified authentication order excludes external AAA",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.1.3: L’accounting effectif sélectionne change-log vers les destinations configurées; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.1.4",
+      "title": "Recommend Accounting of Interactive Commands (where External AAA is used)",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified authentication order excludes external AAA",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.1.4: L’accounting effectif sélectionne interactive-commands et une destination RADIUS ou TACACS+; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.2.1",
+      "title": "Ensure Archive on Commit",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "Required effective setting Missing evidence: system/archival/configuration/transfer-on-commit",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.2.1: transfer-on-commit est effectivement configuré; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.2.2",
+      "title": "Ensure at least one SCP Archive Site is configured",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "Archive sites must comply with transport restrictions",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.2.2: Au moins une destination d’archivage utilise exactement le schéma scp; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.2.3",
+      "title": "Ensure NO Plain Text Archive Sites are configured",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "Archive sites must comply with transport restrictions",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.2.3: Aucun site d’archives n’utilise ftp, file ou tftp ni un transfert en clair avéré; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.3.1",
+      "title": "Ensure external AAA is used",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "At least one external AAA authentication method must be configured",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.3.1: L’ordre d’authentification effectif contient radius ou tacplus; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.3.2",
+      "title": "Ensure Local Accounts can ONLY be used during loss of external AAA",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "Explicit password fallback is forbidden; external AAA is required",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.3.2: Une méthode AAA externe est utilisée et password est absent de l’ordre, avec fallback local implicite limité à l’injoignabilité; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.4.1",
+      "title": "Ensure Authentication is configured for Diagnostic Ports",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "The qualified vMX platform does not have physical Junos control-board ports or PIC consoles",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.4.1: Un mot de passe de diagnostic chiffré/haché est effectivement configuré; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.4.2",
+      "title": "Ensure Diagnostic Port Authentication uses a complex password",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur politique de secret des ports de diagnostic.; Faire confirmer les éléments externes absents du contexte de confiance : politique de génération et attestation de complexité de l’équipe. Missing evidence: politique de génération et attestation de complexité de l’équipe",
+      "evidence": [
+        {
+          "json_pointer": "/facts/1/path",
+          "observed_value": "system host-name LAB-DUAL-05"
+        },
+        {
+          "json_pointer": "/facts/2/path",
+          "observed_value": "system root-authentication encrypted-password [configured]"
+        },
+        {
+          "json_pointer": "/facts/3/path",
+          "observed_value": "system login user user-de48ff9e69b9ae62136bf192 class super-user"
+        },
+        {
+          "json_pointer": "/facts/4/path",
+          "observed_value": "system login user user-de48ff9e69b9ae62136bf192 authentication encrypted-password [configured]"
+        },
+        {
+          "json_pointer": "/facts/5/path",
+          "observed_value": "system time-zone UTC"
+        },
+        {
+          "json_pointer": "/facts/6/path",
+          "observed_value": "system services ssh protocol-version v2"
+        },
+        {
+          "json_pointer": "/facts/7/path",
+          "observed_value": "system services ssh root-login deny"
+        },
+        {
+          "json_pointer": "/facts/8/path",
+          "observed_value": "system syslog host 192.0.2.20 any info"
+        },
+        {
+          "json_pointer": "/facts/9/path",
+          "observed_value": "system ntp server 192.0.2.30"
+        }
+      ],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 6.4.2: La génération d’un mot de passe de diagnostic complexe est attestée sans divulgation du secret; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-6.5.1",
+      "title": "Ensure ICMPv4 rate-limit is Set",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "Required effective setting Missing evidence: system/internet-options/icmpv4-rate-limit",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.5.1: Le policer système icmpv4-rate-limit est effectivement activé avec paramètres valides; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.5.2",
+      "title": "Ensure ICMPv6 rate-limit is Set",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "Required effective setting Missing evidence: system/internet-options/icmpv6-rate-limit",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        },
+        {
+          "json_pointer": "/facts/10/path",
+          "observed_value": "interfaces fxp0 unit 0 description OOB"
+        },
+        {
+          "json_pointer": "/facts/11/path",
+          "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.15/24"
+        },
+        {
+          "json_pointer": "/facts/12/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 description Dual stack core"
+        },
+        {
+          "json_pointer": "/facts/13/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.18/30"
+        },
+        {
+          "json_pointer": "/facts/14/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet6 address 2001:db8:5:1::2/64"
+        },
+        {
+          "json_pointer": "/facts/15/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 description BLUE customer"
+        },
+        {
+          "json_pointer": "/facts/16/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 family inet address 203.0.113.1/24"
+        },
+        {
+          "json_pointer": "/facts/17/path",
+          "observed_value": "interfaces lo0 unit 0 description Global RE"
+        },
+        {
+          "json_pointer": "/facts/18/path",
+          "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.105/32"
+        },
+        {
+          "json_pointer": "/facts/19/path",
+          "observed_value": "interfaces lo0 unit 0 family inet filter input RE-V4"
+        },
+        {
+          "json_pointer": "/facts/20/path",
+          "observed_value": "interfaces lo0 unit 0 family inet6 address 2001:db8:5::1/128"
+        },
+        {
+          "json_pointer": "/facts/21/path",
+          "observed_value": "interfaces lo0 unit 1 description BLUE loopback"
+        },
+        {
+          "json_pointer": "/facts/22/path",
+          "observed_value": "interfaces lo0 unit 1 family inet address 192.0.2.205/32"
+        },
+        {
+          "json_pointer": "/facts/23/path",
+          "observed_value": "interfaces lo0 unit 1 family inet filter input RE-V4"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 6.5.2: Le policer système icmpv6-rate-limit est effectivement activé avec paramètres valides; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.5.3",
+      "title": "Ensure ICMP Source-Quench is Set to Disabled",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "Required effective setting Missing evidence: system/internet-options/no-source-quench",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.5.3: no-source-quench est effectif; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.5.4",
+      "title": "Ensure TCP SYN/FIN is Set to Drop",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "Required effective setting Missing evidence: system/internet-options/tcp-drop-synfin-set",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.5.4: Le réglage système synfin de rejet est actif; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.5.5",
+      "title": "Ensure TCP RST is Set to Disabled",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "Required effective setting Missing evidence: system/internet-options/no-tcp-reset/drop-all-tcp",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.5.5: no-tcp-reset drop-all-tcp est effectivement configuré; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.6.1.1",
+      "title": "Ensure Max 3 Failed Login Attempts",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "Effective numeric value within the benchmark bound Missing evidence: system/login/retry-options/tries-before-disconnect",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.6.1.1: tries-before-disconnect est inférieur ou égal à 3 tentatives; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.6.1.2",
+      "title": "Ensure Max Login Backoff Threshold of 2",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "Effective numeric value within the benchmark bound Missing evidence: system/login/retry-options/backoff-threshold",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.6.1.2: backoff-threshold est inférieur ou égal à 2 tentatives; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.6.1.3",
+      "title": "Ensure Minimum Backoff Factor of 5",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "Effective numeric value within the benchmark bound Missing evidence: system/login/retry-options/backoff-factor",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.6.1.3: backoff-factor est supérieur ou égal à 5 secondes; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.6.1.4",
+      "title": "Ensure Minimum Session Time of at least 20 seconds",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "Effective numeric value within the benchmark bound Missing evidence: system/login/retry-options/minimum-time",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.6.1.4: minimum-time est supérieur ou égal à 20 secondes; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.6.1.5",
+      "title": "Ensure Lockout-period is set to at least 30 minutes",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "Effective numeric value within the benchmark bound Missing evidence: system/login/retry-options/lockout-period",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.6.1.5: lockout-period est supérieur ou égal à 30 minutes; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.6.2",
+      "title": "Ensure Login Class is set for all Users Accounts",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "All applicable objects must satisfy the requirement",
+      "evidence": [
+        {
+          "json_pointer": "/facts/3/path",
+          "observed_value": "system login user user-de48ff9e69b9ae62136bf192 class super-user"
+        },
+        {
+          "json_pointer": "/facts/4/path",
+          "observed_value": "system login user user-de48ff9e69b9ae62136bf192 authentication encrypted-password [configured]"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 6.6.2: Chaque compte est associé à une classe de connexion effective et résolue; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.6.3",
+      "title": "Ensure Idle Timeout is set for all Login Classes",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.6.3: Chaque classe a un délai d’inactivité positif inférieur ou égal à 15 minutes; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.6.4",
+      "title": "Ensure Custom Login Classes have Permissions Defined",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.6.4: Chaque classe a un ensemble non vide de permissions effectives; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.6.5",
+      "title": "Ensure all Custom Login Classes Forbid Shell Access",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.6.5: Chaque classe interdit effectivement les formes de start shell via ses règles de commandes; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.6.6",
+      "title": "Ensure Predefined Login Classes are not used",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "All applicable objects must satisfy the requirement Missing evidence: complete object inventory and effective parameters",
+      "evidence": [
+        {
+          "json_pointer": "/facts/3/path",
+          "observed_value": "system login user user-de48ff9e69b9ae62136bf192 class super-user"
+        },
+        {
+          "json_pointer": "/facts/4/path",
+          "observed_value": "system login user user-de48ff9e69b9ae62136bf192 authentication encrypted-password [configured]"
+        }
+      ],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 6.6.6: Aucun compte hors urgence n’emploie une classe intégrée super-user/superuser, read-only, operator ou unauthorized; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.6.7",
+      "title": "Ensure Remote Login Class for Authorization through External AAA",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "No external AAA method configured",
+      "evidence": [
+        {
+          "json_pointer": "/facts/3/path",
+          "observed_value": "system login user user-de48ff9e69b9ae62136bf192 class super-user"
+        },
+        {
+          "json_pointer": "/facts/4/path",
+          "observed_value": "system login user user-de48ff9e69b9ae62136bf192 authentication encrypted-password [configured]"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 6.6.7: Le compte template remote est défini avec classe et UID et aucun compte hors urgence n’emploie les classes intégrées; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.6.8",
+      "title": "Ensure login message is set",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "Required effective setting Missing evidence: system/login/message/[present]",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.6.8: Le message de login effectif non vide présente l’avis d’accès approprié; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.6.9",
+      "title": "Ensure local passwords require multiple character sets",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "Local passwords require characters from multiple sets",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.6.9: change-type effectif correspond à character-sets; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.6.10",
+      "title": "Ensure at least 4 set changes in local passwords",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "Effective numeric value within the benchmark bound Missing evidence: system/login/password/minimum-changes",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.6.10: minimum-changes est supérieur ou égal à 4; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.6.11",
+      "title": "Ensure local passwords are at least 10 characters",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "Effective numeric value within the benchmark bound Missing evidence: system/login/password/minimum-length",
+      "evidence": [],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 6.6.11: minimum-length est supérieur ou égal à 10 caractères; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABILITY_UNKNOWN",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.6.12",
+      "title": "Ensure SHA512 is used to hash local passwords",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "Effective value must be sha512 Missing evidence: system/login/password/format",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.6.12: Le format effectif sélectionné est sha512; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.6.13",
+      "title": "Ensure SSH Key Authentication is not set for User Logins",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "All applicable objects must satisfy the requirement",
+      "evidence": [
+        {
+          "json_pointer": "/facts/3/path",
+          "observed_value": "system login user user-de48ff9e69b9ae62136bf192 class super-user"
+        },
+        {
+          "json_pointer": "/facts/4/path",
+          "observed_value": "system login user user-de48ff9e69b9ae62136bf192 authentication encrypted-password [configured]"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 6.6.13: Aucune clé SSH utilisateur en dehors des comptes d’automatisation explicitement justifiés; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.6.14",
+      "title": "Ensure Multi-Factor is used with External AAA",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur sessions de gestion via AAA.; Faire confirmer les éléments externes absents du contexte de confiance : politique MFA et preuve datée côté serveur pour les rôles de gestion, chemins d’accès à l’administration, aaa.mfa_enforcement_test. Missing evidence: politique MFA et preuve datée côté serveur pour les rôles de gestion; aaa.mfa_enforcement_test; chemins d’accès à l’administration",
+      "evidence": [
+        {
+          "json_pointer": "/facts/1/path",
+          "observed_value": "system host-name LAB-DUAL-05"
+        },
+        {
+          "json_pointer": "/facts/2/path",
+          "observed_value": "system root-authentication encrypted-password [configured]"
+        },
+        {
+          "json_pointer": "/facts/3/path",
+          "observed_value": "system login user user-de48ff9e69b9ae62136bf192 class super-user"
+        },
+        {
+          "json_pointer": "/facts/4/path",
+          "observed_value": "system login user user-de48ff9e69b9ae62136bf192 authentication encrypted-password [configured]"
+        },
+        {
+          "json_pointer": "/facts/5/path",
+          "observed_value": "system time-zone UTC"
+        },
+        {
+          "json_pointer": "/facts/6/path",
+          "observed_value": "system services ssh protocol-version v2"
+        },
+        {
+          "json_pointer": "/facts/7/path",
+          "observed_value": "system services ssh root-login deny"
+        },
+        {
+          "json_pointer": "/facts/8/path",
+          "observed_value": "system syslog host 192.0.2.20 any info"
+        },
+        {
+          "json_pointer": "/facts/9/path",
+          "observed_value": "system ntp server 192.0.2.30"
+        }
+      ],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 6.6.14: Les logins de gestion exigent plusieurs facteurs indépendants au niveau du service AAA; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-6.7.1",
+      "title": "Ensure External NTP Servers are set",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "At least 1 distinct external NTP servers",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        },
+        {
+          "json_pointer": "/facts/10/path",
+          "observed_value": "interfaces fxp0 unit 0 description OOB"
+        },
+        {
+          "json_pointer": "/facts/11/path",
+          "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.15/24"
+        },
+        {
+          "json_pointer": "/facts/12/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 description Dual stack core"
+        },
+        {
+          "json_pointer": "/facts/13/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.18/30"
+        },
+        {
+          "json_pointer": "/facts/14/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet6 address 2001:db8:5:1::2/64"
+        },
+        {
+          "json_pointer": "/facts/15/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 description BLUE customer"
+        },
+        {
+          "json_pointer": "/facts/16/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 family inet address 203.0.113.1/24"
+        },
+        {
+          "json_pointer": "/facts/17/path",
+          "observed_value": "interfaces lo0 unit 0 description Global RE"
+        },
+        {
+          "json_pointer": "/facts/18/path",
+          "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.105/32"
+        },
+        {
+          "json_pointer": "/facts/19/path",
+          "observed_value": "interfaces lo0 unit 0 family inet filter input RE-V4"
+        },
+        {
+          "json_pointer": "/facts/20/path",
+          "observed_value": "interfaces lo0 unit 0 family inet6 address 2001:db8:5::1/128"
+        },
+        {
+          "json_pointer": "/facts/21/path",
+          "observed_value": "interfaces lo0 unit 1 description BLUE loopback"
+        },
+        {
+          "json_pointer": "/facts/22/path",
+          "observed_value": "interfaces lo0 unit 1 family inet address 192.0.2.205/32"
+        },
+        {
+          "json_pointer": "/facts/23/path",
+          "observed_value": "interfaces lo0 unit 1 family inet filter input RE-V4"
+        },
+        {
+          "json_pointer": "/facts/1/path",
+          "observed_value": "system host-name LAB-DUAL-05"
+        },
+        {
+          "json_pointer": "/facts/9/path",
+          "observed_value": "system ntp server 192.0.2.30"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 6.7.1: Au moins un serveur NTP externe distinct est configuré; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.7.2",
+      "title": "Ensure Multiple External NTP Servers are set",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "At least 3 distinct external NTP servers Missing evidence: effective server identities and complete local interface addresses",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        },
+        {
+          "json_pointer": "/facts/10/path",
+          "observed_value": "interfaces fxp0 unit 0 description OOB"
+        },
+        {
+          "json_pointer": "/facts/11/path",
+          "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.15/24"
+        },
+        {
+          "json_pointer": "/facts/12/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 description Dual stack core"
+        },
+        {
+          "json_pointer": "/facts/13/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.18/30"
+        },
+        {
+          "json_pointer": "/facts/14/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet6 address 2001:db8:5:1::2/64"
+        },
+        {
+          "json_pointer": "/facts/15/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 description BLUE customer"
+        },
+        {
+          "json_pointer": "/facts/16/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 family inet address 203.0.113.1/24"
+        },
+        {
+          "json_pointer": "/facts/17/path",
+          "observed_value": "interfaces lo0 unit 0 description Global RE"
+        },
+        {
+          "json_pointer": "/facts/18/path",
+          "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.105/32"
+        },
+        {
+          "json_pointer": "/facts/19/path",
+          "observed_value": "interfaces lo0 unit 0 family inet filter input RE-V4"
+        },
+        {
+          "json_pointer": "/facts/20/path",
+          "observed_value": "interfaces lo0 unit 0 family inet6 address 2001:db8:5::1/128"
+        },
+        {
+          "json_pointer": "/facts/21/path",
+          "observed_value": "interfaces lo0 unit 1 description BLUE loopback"
+        },
+        {
+          "json_pointer": "/facts/22/path",
+          "observed_value": "interfaces lo0 unit 1 family inet address 192.0.2.205/32"
+        },
+        {
+          "json_pointer": "/facts/23/path",
+          "observed_value": "interfaces lo0 unit 1 family inet filter input RE-V4"
+        },
+        {
+          "json_pointer": "/facts/1/path",
+          "observed_value": "system host-name LAB-DUAL-05"
+        },
+        {
+          "json_pointer": "/facts/9/path",
+          "observed_value": "system ntp server 192.0.2.30"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 6.7.2: Au moins trois serveurs NTP externes distincts sont configurés; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.7.3",
+      "title": "Ensure NTP Boot-Server is set",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "NTP boot-server must be configured",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.7.3: Un boot-server est configuré, se résout si nommé et est joignable via OOB à l’amorçage; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.7.4",
+      "title": "Ensure NTP uses version 4",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "Every NTP server uses protocol version four",
+      "evidence": [
+        {
+          "json_pointer": "/facts/9/path",
+          "observed_value": "system ntp server 192.0.2.30"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 6.7.4: Chaque serveur utilise effectivement la version 4; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.7.5",
+      "title": "Ensure Authentication Keys are used for all NTP Servers",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "All applicable objects must satisfy the requirement",
+      "evidence": [
+        {
+          "json_pointer": "/facts/9/path",
+          "observed_value": "system ntp server 192.0.2.30"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 6.7.5: Chaque serveur référence une clé d’authentification configurée et autorisée; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.7.6",
+      "title": "Ensure Different Authentication Keys for each NTP Server",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "All applicable objects must satisfy the requirement",
+      "evidence": [
+        {
+          "json_pointer": "/facts/9/path",
+          "observed_value": "system ntp server 192.0.2.30"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 6.7.6: Chaque serveur a un key-id distinct, résolu vers une définition d’authentification et dans trusted-key; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.7.7",
+      "title": "Ensure Strong Authentication Methods are used for NTP Authentication",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.7.7: Chaque clé NTP effectivement configurée utilise SHA2-256; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.8.1",
+      "title": "Ensure External AAA Server is set",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "At least one external AAA server is configured",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.8.1: Au moins un serveur RADIUS ou TACACS+ est configuré; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.8.2",
+      "title": "Ensure Share-Secret is set for External AAA Servers",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.8.2: Chaque serveur RADIUS ou TACACS+ possède un secret partagé effectif; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.8.3",
+      "title": "Ensure a Different Shared Secret is Set for each External AAA Server",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur unicité des secrets entre serveurs AAA.; Faire confirmer les éléments externes absents du contexte de confiance : attestation du coffre ou de génération, identité des serveurs couverts. Missing evidence: attestation du coffre ou de génération; identité des serveurs couverts",
+      "evidence": [
+        {
+          "json_pointer": "/facts/1/path",
+          "observed_value": "system host-name LAB-DUAL-05"
+        },
+        {
+          "json_pointer": "/facts/2/path",
+          "observed_value": "system root-authentication encrypted-password [configured]"
+        },
+        {
+          "json_pointer": "/facts/3/path",
+          "observed_value": "system login user user-de48ff9e69b9ae62136bf192 class super-user"
+        },
+        {
+          "json_pointer": "/facts/4/path",
+          "observed_value": "system login user user-de48ff9e69b9ae62136bf192 authentication encrypted-password [configured]"
+        },
+        {
+          "json_pointer": "/facts/5/path",
+          "observed_value": "system time-zone UTC"
+        },
+        {
+          "json_pointer": "/facts/6/path",
+          "observed_value": "system services ssh protocol-version v2"
+        },
+        {
+          "json_pointer": "/facts/7/path",
+          "observed_value": "system services ssh root-login deny"
+        },
+        {
+          "json_pointer": "/facts/8/path",
+          "observed_value": "system syslog host 192.0.2.20 any info"
+        },
+        {
+          "json_pointer": "/facts/9/path",
+          "observed_value": "system ntp server 192.0.2.30"
+        }
+      ],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 6.8.3: Une preuve interne atteste un secret distinct pour chaque serveur AAA; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-6.8.4",
+      "title": "Ensure MS-CHAPv2 RADIUS Authentication",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "The optional service is disabled",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.8.4: radius-options password-protocol sélectionne mschap-v2; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.8.5",
+      "title": "Ensure Source-Address is set for External AAA Servers",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "Qualified complete scope has no applicable objects",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.8.5: Chaque serveur RADIUS ou TACACS+ dispose d’une source-address effective; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.9.1",
+      "title": "Ensure a complex Root Password is Set",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "Root password is configured; complexity requires separate attestation",
+      "evidence": [
+        {
+          "json_pointer": "/facts/2/path",
+          "observed_value": "system root-authentication encrypted-password [configured]"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 6.9.1: Une authentification root par mot de passe chiffré/haché est configurée; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.9.2",
+      "title": "Ensure Root Password is Unique",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur unicité du mot de passe root.; Faire confirmer les éléments externes absents du contexte de confiance : registre de génération ou coffre et périmètre parmi équipements/comptes. Missing evidence: registre de génération ou coffre et périmètre parmi équipements/comptes",
+      "evidence": [
+        {
+          "json_pointer": "/facts/1/path",
+          "observed_value": "system host-name LAB-DUAL-05"
+        },
+        {
+          "json_pointer": "/facts/2/path",
+          "observed_value": "system root-authentication encrypted-password [configured]"
+        },
+        {
+          "json_pointer": "/facts/3/path",
+          "observed_value": "system login user user-de48ff9e69b9ae62136bf192 class super-user"
+        },
+        {
+          "json_pointer": "/facts/4/path",
+          "observed_value": "system login user user-de48ff9e69b9ae62136bf192 authentication encrypted-password [configured]"
+        },
+        {
+          "json_pointer": "/facts/5/path",
+          "observed_value": "system time-zone UTC"
+        },
+        {
+          "json_pointer": "/facts/6/path",
+          "observed_value": "system services ssh protocol-version v2"
+        },
+        {
+          "json_pointer": "/facts/7/path",
+          "observed_value": "system services ssh root-login deny"
+        },
+        {
+          "json_pointer": "/facts/8/path",
+          "observed_value": "system syslog host 192.0.2.20 any info"
+        },
+        {
+          "json_pointer": "/facts/9/path",
+          "observed_value": "system ntp server 192.0.2.30"
+        }
+      ],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 6.9.2: L’attestation de gestion des secrets confirme un mot de passe root distinct sur le périmètre de comparaison; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-6.9.3",
+      "title": "Ensure SSH Key Authentication is not set for Root Login",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "Root SSH keys are prohibited",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.9.3: Aucun type de clé SSH root n’est effectivement configuré; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.1.1",
+      "title": "Ensure SSH Service is Configured if Remote CLI is Required",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur activation du service SSH pour CLI distante.; Faire confirmer les éléments externes absents du contexte de confiance : exigence d’accès CLI distant, chemin de gestion. Missing evidence: exigence d’accès CLI distant; chemin de gestion",
+      "evidence": [
+        {
+          "json_pointer": "/facts/1/path",
+          "observed_value": "system host-name LAB-DUAL-05"
+        },
+        {
+          "json_pointer": "/facts/2/path",
+          "observed_value": "system root-authentication encrypted-password [configured]"
+        },
+        {
+          "json_pointer": "/facts/3/path",
+          "observed_value": "system login user user-de48ff9e69b9ae62136bf192 class super-user"
+        },
+        {
+          "json_pointer": "/facts/4/path",
+          "observed_value": "system login user user-de48ff9e69b9ae62136bf192 authentication encrypted-password [configured]"
+        },
+        {
+          "json_pointer": "/facts/5/path",
+          "observed_value": "system time-zone UTC"
+        },
+        {
+          "json_pointer": "/facts/6/path",
+          "observed_value": "system services ssh protocol-version v2"
+        },
+        {
+          "json_pointer": "/facts/7/path",
+          "observed_value": "system services ssh root-login deny"
+        },
+        {
+          "json_pointer": "/facts/8/path",
+          "observed_value": "system syslog host 192.0.2.20 any info"
+        },
+        {
+          "json_pointer": "/facts/9/path",
+          "observed_value": "system ntp server 192.0.2.30"
+        }
+      ],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 6.10.1.1: Le service SSH est effectivement activé pour le besoin documenté de CLI distante; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-6.10.1.2",
+      "title": "Ensure SSH is Restricted to Version 2",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "SSH accepts only protocol version 2",
+      "evidence": [
+        {
+          "json_pointer": "/facts/6/path",
+          "observed_value": "system services ssh protocol-version v2"
+        },
+        {
+          "json_pointer": "/facts/7/path",
+          "observed_value": "system services ssh root-login deny"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 6.10.1.2: La liste effective de versions autorisées contient uniquement v2; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.1.3",
+      "title": "Ensure SSH Connection Limit is Set",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "Effective numeric value within the benchmark bound Missing evidence: system/services/ssh/connection-limit",
+      "evidence": [
+        {
+          "json_pointer": "/facts/6/path",
+          "observed_value": "system services ssh protocol-version v2"
+        },
+        {
+          "json_pointer": "/facts/7/path",
+          "observed_value": "system services ssh root-login deny"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 6.10.1.3: La limite effective est positive et inférieure ou égale à 10; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.1.4",
+      "title": "Ensure SSH Rate Limit is Configured",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "Effective numeric value within the benchmark bound Missing evidence: system/services/ssh/rate-limit",
+      "evidence": [
+        {
+          "json_pointer": "/facts/6/path",
+          "observed_value": "system services ssh protocol-version v2"
+        },
+        {
+          "json_pointer": "/facts/7/path",
+          "observed_value": "system services ssh root-login deny"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 6.10.1.4: La valeur configurée de rate-limit est positive et inférieure ou égale à 4, avec unité Junos qualifiée; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.1.5",
+      "title": "Ensure Remote Root-Login is denied via SSH",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "Effective value must be deny Missing evidence: system/services/ssh/root-login",
+      "evidence": [
+        {
+          "json_pointer": "/facts/6/path",
+          "observed_value": "system services ssh protocol-version v2"
+        },
+        {
+          "json_pointer": "/facts/7/path",
+          "observed_value": "system services ssh root-login deny"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 6.10.1.5: La politique effective root-login est deny; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.1.6",
+      "title": "Ensure Strong Ciphers are set for SSH",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "SSH ciphers is an explicit nonempty permitted list",
+      "evidence": [
+        {
+          "json_pointer": "/facts/6/path",
+          "observed_value": "system services ssh protocol-version v2"
+        },
+        {
+          "json_pointer": "/facts/7/path",
+          "observed_value": "system services ssh root-login deny"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 6.10.1.6: Une liste explicite non vide ne comporte que des chiffrements AES ou 3DES admis par le benchmark; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.1.7",
+      "title": "Ensure Only Suite B Ciphers are set for SSH",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "SSH ciphers is an explicit nonempty permitted list",
+      "evidence": [
+        {
+          "json_pointer": "/facts/6/path",
+          "observed_value": "system services ssh protocol-version v2"
+        },
+        {
+          "json_pointer": "/facts/7/path",
+          "observed_value": "system services ssh root-login deny"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 6.10.1.7: Une liste explicite non vide est limitée aux chiffrements AES-128-GCM et AES-256-GCM; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.1.8",
+      "title": "Ensure Strong MACs are set for SSH",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "SSH macs is an explicit nonempty permitted list",
+      "evidence": [
+        {
+          "json_pointer": "/facts/6/path",
+          "observed_value": "system services ssh protocol-version v2"
+        },
+        {
+          "json_pointer": "/facts/7/path",
+          "observed_value": "system services ssh root-login deny"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 6.10.1.8: Une liste explicite non vide comporte uniquement des MAC fondés sur SHA-2; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.1.9",
+      "title": "Ensure Strong Key Exchange Methods are set for SSH",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "SSH key-exchange is an explicit nonempty permitted list",
+      "evidence": [
+        {
+          "json_pointer": "/facts/6/path",
+          "observed_value": "system services ssh protocol-version v2"
+        },
+        {
+          "json_pointer": "/facts/7/path",
+          "observed_value": "system services ssh root-login deny"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 6.10.1.9: Une liste explicite non vide couvre exclusivement les méthodes SHA-2 ou à courbe moderne admises par le PDF; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.1.10",
+      "title": "Ensure Only Suite B Key Exchange Methods are set for SSH",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "SSH key-exchange is an explicit nonempty permitted list",
+      "evidence": [
+        {
+          "json_pointer": "/facts/6/path",
+          "observed_value": "system services ssh protocol-version v2"
+        },
+        {
+          "json_pointer": "/facts/7/path",
+          "observed_value": "system services ssh root-login deny"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 6.10.1.10: Une liste explicite non vide contient uniquement ECDH avec courbes NIST et SHA-2; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.1.11",
+      "title": "Ensure Strong Key Signing Algorithms are set for SSH",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "SSH hostkey restrictions for the selected requirement",
+      "evidence": [
+        {
+          "json_pointer": "/facts/6/path",
+          "observed_value": "system services ssh protocol-version v2"
+        },
+        {
+          "json_pointer": "/facts/7/path",
+          "observed_value": "system services ssh root-login deny"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 6.10.1.11: SSH-DSS est désactivé dans l’ensemble effectif des algorithmes de clé hôte; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.1.12",
+      "title": "Ensure Only Suite B Based Key Signing Algorithms are set for SSH",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "SSH hostkey restrictions for the selected requirement",
+      "evidence": [
+        {
+          "json_pointer": "/facts/6/path",
+          "observed_value": "system services ssh protocol-version v2"
+        },
+        {
+          "json_pointer": "/facts/7/path",
+          "observed_value": "system services ssh root-login deny"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 6.10.1.12: La liste de signatures de clé hôte exclut SSH-DSS, SSH-RSA et SSH-ED25519, tout en laissant ECDSA; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.1.13",
+      "title": "Ensure SSH Key Authentication is Disabled",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "CIS Manual: Valider manuellement la couverture et l’acceptation sur authentification SSH par clé publique.; Faire confirmer les éléments externes absents du contexte de confiance : nécessité documentée pour automatisation. Missing evidence: nécessité documentée pour automatisation",
+      "evidence": [
+        {
+          "json_pointer": "/facts/1/path",
+          "observed_value": "system host-name LAB-DUAL-05"
+        },
+        {
+          "json_pointer": "/facts/2/path",
+          "observed_value": "system root-authentication encrypted-password [configured]"
+        },
+        {
+          "json_pointer": "/facts/3/path",
+          "observed_value": "system login user user-de48ff9e69b9ae62136bf192 class super-user"
+        },
+        {
+          "json_pointer": "/facts/4/path",
+          "observed_value": "system login user user-de48ff9e69b9ae62136bf192 authentication encrypted-password [configured]"
+        },
+        {
+          "json_pointer": "/facts/5/path",
+          "observed_value": "system time-zone UTC"
+        },
+        {
+          "json_pointer": "/facts/6/path",
+          "observed_value": "system services ssh protocol-version v2"
+        },
+        {
+          "json_pointer": "/facts/7/path",
+          "observed_value": "system services ssh root-login deny"
+        },
+        {
+          "json_pointer": "/facts/8/path",
+          "observed_value": "system syslog host 192.0.2.20 any info"
+        },
+        {
+          "json_pointer": "/facts/9/path",
+          "observed_value": "system ntp server 192.0.2.30"
+        }
+      ],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 6.10.1.13: no-community-efa1f375d761-keys désactive l’authentification par clé publique pour le service; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "MANUAL"
+    },
+    {
+      "check_id": "CIS-6.10.2.1",
+      "title": "Ensure Web-Management is not Set to HTTP",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "The prohibited management listener must be effectively disabled Missing evidence: effective listener or qualified service default",
+      "evidence": [],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 6.10.2.1: Le transport web-management http est effectivement désactivé; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABILITY_UNKNOWN",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.2.2",
+      "title": "Ensure Web-Management is Set to use HTTPS",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "The optional service state is unresolved Missing evidence: effective listener or qualified platform default",
+      "evidence": [],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 6.10.2.2: J-Web permet HTTPS comme transport de gestion, sans HTTP; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABILITY_UNKNOWN",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.2.3",
+      "title": "Ensure Web-Management is Set to use PKI Certificate for HTTPS",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "The optional service state is unresolved Missing evidence: effective listener or qualified platform default",
+      "evidence": [],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 6.10.2.3: pki-local-certificate référence un identifiant explicite sur J-Web HTTPS, sans sélection concurrente system-generated-certificate; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABILITY_UNKNOWN",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.2.4",
+      "title": "Ensure Idle Timeout is Set for Web-Management",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "The optional service state is unresolved Missing evidence: effective listener or qualified platform default",
+      "evidence": [],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 6.10.2.4: Le délai d’inactivité J-Web est positif et inférieur ou égal à 15 minutes; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABILITY_UNKNOWN",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.2.5",
+      "title": "Ensure Session Limited is Set for Web-Management",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "The optional service state is unresolved Missing evidence: effective listener or qualified platform default",
+      "evidence": [],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 6.10.2.5: La limite de sessions J-Web est positive et inférieure ou égale à 5; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABILITY_UNKNOWN",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.2.6",
+      "title": "Ensure Web-Management Interface Restriction is Set",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "The optional service state is unresolved Missing evidence: effective listener or qualified platform default",
+      "evidence": [],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 6.10.2.6: Une liste non vide d’interfaces d’écoute dédiées à des réseaux de confiance restreint l’HTTPS J-Web; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABILITY_UNKNOWN",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.2.7",
+      "title": "Ensure Web-Management Interface Restriction is set to OOB Management",
+      "status": "NEEDS_REVIEW",
+      "severity": "high",
+      "reason": "The optional service state is unresolved Missing evidence: effective listener or qualified platform default",
+      "evidence": [],
+      "review_reason": "EVIDENCE_INSUFFICIENT",
+      "references": [],
+      "recommendation": "CIS 6.10.2.7: Toutes les interfaces de la liste effective non vide sont des interfaces de gestion OOB qualifiées; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABILITY_UNKNOWN",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.3.1",
+      "title": "Ensure XNM-Clear-Text Service is Not Set",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "The prohibited management listener must be effectively disabled Missing evidence: effective listener or qualified service default",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.10.3.1: xnm-clear-text est effectivement désactivé; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.3.2",
+      "title": "Ensure XNM-SSL Connection Limit is Set",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "The optional service is disabled",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.10.3.2: connection-limit est explicitement défini comme entier positif; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.3.3",
+      "title": "Ensure XNM-SSL Rate Limit is Set",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "The optional service is disabled",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.10.3.3: rate-limit est explicitement défini comme entier positif; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.3.4",
+      "title": "Ensure XNM-SSL SSLv3 Support is Not Set",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "The optional service is disabled",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.10.3.4: Le support de SSLv3 n’est pas actif; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.4.1",
+      "title": "Ensure NETCONF Rate Limit is Set",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "The optional service is disabled",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.10.4.1: rate-limit est explicitement défini comme entier positif sur NETCONF SSH; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.4.2",
+      "title": "Ensure NETCONF Connection Limit is Set",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "The optional service is disabled",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.10.4.2: connection-limit est explicitement défini comme entier positif sur NETCONF SSH; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.5.1",
+      "title": "Ensure REST is Not Set to HTTP",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "The prohibited management listener must be effectively disabled Missing evidence: effective listener or qualified service default",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.10.5.1: REST HTTP est effectivement désactivé; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.5.2",
+      "title": "Ensure REST is Set to HTTPS",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "The optional service is disabled",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.10.5.2: Le service REST est configuré pour utiliser HTTPS sans HTTP; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.5.3",
+      "title": "Ensure REST is Set to use PKI Certificate for HTTPS",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "The optional service is disabled",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.10.5.3: Le server-certificate référence un certificat relié au magasin local par identifiant, empreinte, appareil et date de capture, et la chaîne publique est valide et signée par une CA externe approuvée.; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.5.4",
+      "title": "Ensure REST HTTPS is Set to use Mutual Authentication",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "The optional service is disabled",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.10.5.4: mutual-authentication référence un profil CA et le certificat CA observé correspond à l’autorité approuvée; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.5.5",
+      "title": "Ensure REST HTTPS Cipher List is Set",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "The optional service is disabled",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.10.5.5: Une liste effective non vide exclut les suites contenant RC4, 3DES, MD5 ou SHA-1; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.5.6",
+      "title": "Ensure REST HTTPS Cipher List is Set to Suite B Only",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "The optional service is disabled",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.10.5.6: La liste est un sous-ensemble non vide de ecdhe-rsa-with-aes-128-gcm-SHA256 et ecdhe-rsa-with-aes-256-gcm-SHA384; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.5.7",
+      "title": "Ensure REST API Explorer is Not Set",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "The optional service is disabled",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.10.5.7: enable-explorer est absent de la configuration effective et l’explorateur est désactivé; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.5.8",
+      "title": "Ensure REST Allowed Sources is Set",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "The optional service is disabled",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.10.5.8: Une liste non vide d’adresses de sources autorisées borne les clients REST; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.5.9",
+      "title": "Ensure REST Connection Limit is Set",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "The optional service is disabled",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.10.5.9: Une limite de connexion REST est explicitement configurée comme entier positif; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.5.10",
+      "title": "Ensure REST Service Address is Set",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "The optional service is disabled",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.10.5.10: Une liste non vide d’adresses effectivement assignées borne l’écoute REST HTTPS; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.5.11",
+      "title": "Ensure REST Service Address is Set to OOB Management Only",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "The optional service is disabled",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.10.5.11: Chaque adresse de la liste effective non vide est affectée à une interface OOB confirmée; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.6",
+      "title": "Ensure Telnet is Not Set",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "CIS static configuration procedure: no active service directive in the resolved committed snapshot; runtime listener state is not established Missing evidence: complete committed configuration and resolved inheritance",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.10.6: Le serveur Telnet est effectivement désactivé; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.7",
+      "title": "Ensure Reverse Telnet is Not Set",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "The prohibited management listener must be effectively disabled Missing evidence: effective listener or qualified service default",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.10.7: Le service reverse telnet est effectivement désactivé; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.8",
+      "title": "Ensure FTP Service is Not Set",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "CIS static configuration procedure: no active service directive in the resolved committed snapshot; runtime listener state is not established Missing evidence: complete committed configuration and resolved inheritance",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.10.8: Le service serveur FTP ne fonctionne pas; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.9",
+      "title": "Ensure Finger Service is Not Set",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "CIS static configuration procedure: no active service directive in the resolved committed snapshot; runtime listener state is not established Missing evidence: complete committed configuration and resolved inheritance",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.10.9: Le service Finger est effectivement désactivé; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.10.10",
+      "title": "Ensure Unused DHCP Service is Not Set",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "No DHCP server in the qualified MX configuration",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.10.10: Le serveur est désactivé ou au moins un pool rattaché est établi comme encore nécessaire; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.11.1",
+      "title": "Ensure Auxiliary Port is Set to Disabled",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "Auxiliary port default is qualified for this platform and release",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.11.1: Le port auxiliaire est effectivement désactivé; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.11.2",
+      "title": "Ensure Auxiliary Port is Set as Insecure If Used",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "The auxiliary port is unconfigured and disabled",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.11.2: Le port auxiliaire actif est en mode insecure; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.11.3",
+      "title": "Ensure Console Port is Set to Disabled",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "The physical port is disabled",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.11.3: Le port console est effectivement désactivé; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.11.4",
+      "title": "Ensure Console Port is Set as Insecure",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "Required protection on the enabled physical port Missing evidence: system/ports/console/insecure",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.11.4: Le port console est en mode insecure de façon effective; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.11.5",
+      "title": "Ensure Log-out-on-disconnect is Set for Console",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "Required protection on the enabled physical port Missing evidence: system/ports/console/log-out-on-disconnect",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.11.5: Le logout automatique à la déconnexion du câble est effectif; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.12.1",
+      "title": "Ensure External SYSLOG Host is Set with Any Facility and Informational Severity",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "At least 1 distinct external syslog host(s) cover every facility through info without selective filters; reception is not measured",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        },
+        {
+          "json_pointer": "/facts/10/path",
+          "observed_value": "interfaces fxp0 unit 0 description OOB"
+        },
+        {
+          "json_pointer": "/facts/11/path",
+          "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.15/24"
+        },
+        {
+          "json_pointer": "/facts/12/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 description Dual stack core"
+        },
+        {
+          "json_pointer": "/facts/13/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.18/30"
+        },
+        {
+          "json_pointer": "/facts/14/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet6 address 2001:db8:5:1::2/64"
+        },
+        {
+          "json_pointer": "/facts/15/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 description BLUE customer"
+        },
+        {
+          "json_pointer": "/facts/16/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 family inet address 203.0.113.1/24"
+        },
+        {
+          "json_pointer": "/facts/17/path",
+          "observed_value": "interfaces lo0 unit 0 description Global RE"
+        },
+        {
+          "json_pointer": "/facts/18/path",
+          "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.105/32"
+        },
+        {
+          "json_pointer": "/facts/19/path",
+          "observed_value": "interfaces lo0 unit 0 family inet filter input RE-V4"
+        },
+        {
+          "json_pointer": "/facts/20/path",
+          "observed_value": "interfaces lo0 unit 0 family inet6 address 2001:db8:5::1/128"
+        },
+        {
+          "json_pointer": "/facts/21/path",
+          "observed_value": "interfaces lo0 unit 1 description BLUE loopback"
+        },
+        {
+          "json_pointer": "/facts/22/path",
+          "observed_value": "interfaces lo0 unit 1 family inet address 192.0.2.205/32"
+        },
+        {
+          "json_pointer": "/facts/23/path",
+          "observed_value": "interfaces lo0 unit 1 family inet filter input RE-V4"
+        },
+        {
+          "json_pointer": "/facts/1/path",
+          "observed_value": "system host-name LAB-DUAL-05"
+        },
+        {
+          "json_pointer": "/facts/8/path",
+          "observed_value": "system syslog host 192.0.2.20 any info"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 6.12.1: Au moins un hôte externe distinct a un sélecteur facility any avec niveau info ou any; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.12.2",
+      "title": "Ensure At Least 2 External SYSLOG Hosts are Set with Any/Info",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "At least 2 distinct external syslog host(s) cover every facility through info without selective filters; reception is not measured",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        },
+        {
+          "json_pointer": "/facts/10/path",
+          "observed_value": "interfaces fxp0 unit 0 description OOB"
+        },
+        {
+          "json_pointer": "/facts/11/path",
+          "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.15/24"
+        },
+        {
+          "json_pointer": "/facts/12/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 description Dual stack core"
+        },
+        {
+          "json_pointer": "/facts/13/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.18/30"
+        },
+        {
+          "json_pointer": "/facts/14/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet6 address 2001:db8:5:1::2/64"
+        },
+        {
+          "json_pointer": "/facts/15/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 description BLUE customer"
+        },
+        {
+          "json_pointer": "/facts/16/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 family inet address 203.0.113.1/24"
+        },
+        {
+          "json_pointer": "/facts/17/path",
+          "observed_value": "interfaces lo0 unit 0 description Global RE"
+        },
+        {
+          "json_pointer": "/facts/18/path",
+          "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.105/32"
+        },
+        {
+          "json_pointer": "/facts/19/path",
+          "observed_value": "interfaces lo0 unit 0 family inet filter input RE-V4"
+        },
+        {
+          "json_pointer": "/facts/20/path",
+          "observed_value": "interfaces lo0 unit 0 family inet6 address 2001:db8:5::1/128"
+        },
+        {
+          "json_pointer": "/facts/21/path",
+          "observed_value": "interfaces lo0 unit 1 description BLUE loopback"
+        },
+        {
+          "json_pointer": "/facts/22/path",
+          "observed_value": "interfaces lo0 unit 1 family inet address 192.0.2.205/32"
+        },
+        {
+          "json_pointer": "/facts/23/path",
+          "observed_value": "interfaces lo0 unit 1 family inet filter input RE-V4"
+        },
+        {
+          "json_pointer": "/facts/1/path",
+          "observed_value": "system host-name LAB-DUAL-05"
+        },
+        {
+          "json_pointer": "/facts/8/path",
+          "observed_value": "system syslog host 192.0.2.20 any info"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 6.12.2: Au moins deux hôtes externes distincts ont chacun facility any avec niveau info ou any; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.12.3",
+      "title": "Ensure Local Logging is Set for Firewall Events",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "An unfiltered local file captures all firewall events",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.12.3: Un fichier local sélectionne facility firewall avec sévérité any; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.12.4",
+      "title": "Ensure Local Logging is Set for Authentication and Authorization Events",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "An unfiltered local file captures all authorization events",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.12.4: Un fichier local sélectionne facility authorization avec sévérité any; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.12.5",
+      "title": "Ensure Local Logging is Set for Interactive-Commands",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "An unfiltered local file captures all interactive-commands events",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.12.5: Un fichier local sélectionne facility interactive-commands avec sévérité any; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.12.6",
+      "title": "Ensure Local Logging is Set to Messages File",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "CIS static messages procedure requires active any/critical and authorization/info selectors without selective filters; factory defaults alone are not evidence",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.12.6: Le même fichier messages contient les sélecteurs authorization info et any critical; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.13",
+      "title": "Ensure Autoinstallation is Set to Disabled",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "Autoinstallation absent for historical MX scope",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.13: Le service autoinstallation est désactivé de façon effective; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.14",
+      "title": "Ensure Configuration File Encryption is Set",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "Required effective setting Missing evidence: system/encrypt-configuration-files",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.14: encrypt-configuration-files est effectivement activé; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.15",
+      "title": "Ensure Multicast Echo is Set to Disabled",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "Required effective setting Missing evidence: system/no-multicast-echo",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.15: no-multicast-echo est effectif; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.16",
+      "title": "Ensure Ping Record Route is Set to Disabled",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "Required effective setting Missing evidence: system/no-ping-record-route",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.16: no-ping-record-route est effectif; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.17",
+      "title": "Ensure Ping Timestamps are Set to Disabled",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "Required effective setting Missing evidence: system/no-ping-time-stamp",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.17: no-ping-time-stamp est effectif; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.18",
+      "title": "Ensure Time-Zone is Set to UTC",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "Effective time zone is UTC or GMT with zero offset",
+      "evidence": [
+        {
+          "json_pointer": "/facts/5/path",
+          "observed_value": "system time-zone UTC"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 6.18: Le fuseau effectif est UTC ou GMT sans décalage; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.19",
+      "title": "Ensure Hostname is Not Set to Device Make or Model",
+      "status": "PASS",
+      "severity": "high",
+      "reason": "Hostname does not identify the Juniper manufacturer or platform model",
+      "evidence": [
+        {
+          "json_pointer": "/facts/1/path",
+          "observed_value": "system host-name LAB-DUAL-05"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 6.19: Le nom d’hôte ne révèle ni marque Juniper/Junos ni série ou modèle de l’équipement; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.20",
+      "title": "Ensure Default Address Selection is Set",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "Default address selection must be enabled",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.20: default-address-selection est activé et l’adresse primaire de boucle attendue est déterminable; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.21",
+      "title": "Ensure ICMP Redirects are Disabled for IPv4",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "Required effective setting Missing evidence: system/no-redirects",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.21: no-redirects est effectif au niveau système; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.22",
+      "title": "Ensure ICMP Redirects are Disabled for IPv6",
+      "status": "FAIL",
+      "severity": "high",
+      "reason": "Required effective setting Missing evidence: system/no-redirects-ipv6",
+      "evidence": [
+        {
+          "json_pointer": "/facts/24/path",
+          "observed_value": "routing-instances BLUE instance-type virtual-router"
+        },
+        {
+          "json_pointer": "/facts/25/path",
+          "observed_value": "routing-instances BLUE interface ge-0/0/1.0"
+        },
+        {
+          "json_pointer": "/facts/26/path",
+          "observed_value": "routing-instances BLUE interface lo0.1"
+        },
+        {
+          "json_pointer": "/facts/10/path",
+          "observed_value": "interfaces fxp0 unit 0 description OOB"
+        },
+        {
+          "json_pointer": "/facts/11/path",
+          "observed_value": "interfaces fxp0 unit 0 family inet address 192.0.2.15/24"
+        },
+        {
+          "json_pointer": "/facts/12/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 description Dual stack core"
+        },
+        {
+          "json_pointer": "/facts/13/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet address 198.51.100.18/30"
+        },
+        {
+          "json_pointer": "/facts/14/path",
+          "observed_value": "interfaces ge-0/0/0 unit 0 family inet6 address 2001:db8:5:1::2/64"
+        },
+        {
+          "json_pointer": "/facts/15/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 description BLUE customer"
+        },
+        {
+          "json_pointer": "/facts/16/path",
+          "observed_value": "interfaces ge-0/0/1 unit 0 family inet address 203.0.113.1/24"
+        },
+        {
+          "json_pointer": "/facts/17/path",
+          "observed_value": "interfaces lo0 unit 0 description Global RE"
+        },
+        {
+          "json_pointer": "/facts/18/path",
+          "observed_value": "interfaces lo0 unit 0 family inet address 192.0.2.105/32"
+        },
+        {
+          "json_pointer": "/facts/19/path",
+          "observed_value": "interfaces lo0 unit 0 family inet filter input RE-V4"
+        },
+        {
+          "json_pointer": "/facts/20/path",
+          "observed_value": "interfaces lo0 unit 0 family inet6 address 2001:db8:5::1/128"
+        },
+        {
+          "json_pointer": "/facts/21/path",
+          "observed_value": "interfaces lo0 unit 1 description BLUE loopback"
+        },
+        {
+          "json_pointer": "/facts/22/path",
+          "observed_value": "interfaces lo0 unit 1 family inet address 192.0.2.205/32"
+        },
+        {
+          "json_pointer": "/facts/23/path",
+          "observed_value": "interfaces lo0 unit 1 family inet filter input RE-V4"
+        }
+      ],
+      "references": [],
+      "recommendation": "CIS 6.22: no-redirects-ipv6 est effectif au niveau système; validate platform/version and operational impact before any change.",
+      "applicability": "APPLICABLE",
+      "execution_status": "EXECUTED"
+    },
+    {
+      "check_id": "CIS-6.23",
+      "title": "Ensure Password is Set for PIC-Console-Authentication",
+      "status": "NOT_APPLICABLE",
+      "severity": "high",
+      "reason": "The qualified vMX platform does not have physical Junos control-board ports or PIC consoles",
+      "evidence": [],
+      "references": [],
+      "recommendation": "CIS 6.23: Un mot de passe PIC-console est effectivement configuré; validate platform/version and operational impact before any change.",
+      "applicability": "NOT_APPLICABLE",
+      "execution_status": "EXECUTED"
+    }
+  ],
+  "counts": {
+    "PASS": 33,
+    "FAIL": 46,
+    "NEEDS_REVIEW": 39,
+    "NOT_APPLICABLE": 60
+  },
+  "execution_counts": {
+    "MANUAL": 30,
+    "EXECUTED": 148
+  },
+  "compliance_notice": "Technical checks only; references do not establish global or certified compliance.",
+  "scope": {
+    "version": "1.0.0",
+    "scope_id": "CIS_JUNIPER_OS_V2_1_0_CONFIGURATION",
+    "catalog_controls": 178,
+    "eligible_controls": 178,
+    "evaluator_controls": 148,
+    "excluded_controls": [],
+    "executed_controls": 148,
+    "unevaluated_automatic_controls": 0,
+    "manual_controls": 30,
+    "input_completeness": "complete",
+    "platform_family": "junos"
+  }
+}

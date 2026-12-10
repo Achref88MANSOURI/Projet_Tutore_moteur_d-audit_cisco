@@ -155,13 +155,13 @@ def test_explicitly_disabled_ssh_is_not_applicable():
     assert evaluate('6.10.1.2', config).status == 'NOT_APPLICABLE'
 
 
-def test_telnet_absence_requires_a_qualified_default_and_disable_satisfies_rule():
-    # CIS PDF pp. 427-428 says Telnet is disabled by default on most, not all,
-    # current platforms; explicit disable is a decisive compliant state.
+def test_telnet_static_procedure_requires_no_active_directive():
+    # J13.2 normative_review.md, CIS printed pp. 427-428: the static audit
+    # requires no active directive; it does not certify a runtime listener.
     absent = 'system { host-name edge-1; }'
     disabled = 'system { services { telnet { disable; } } }'
-    assert evaluate('6.10.6', absent).status == 'NEEDS_REVIEW'
-    assert evaluate('6.10.6', disabled).status == 'PASS'
+    assert evaluate('6.10.6', absent).status == 'PASS'
+    assert evaluate('6.10.6', disabled).status == 'FAIL'
 
 
 def test_explicitly_disabled_ftp_and_ssh_have_distinct_applicability():
@@ -169,7 +169,8 @@ def test_explicitly_disabled_ftp_and_ssh_have_distinct_applicability():
     # controls inapplicable (PDF pp. 334-335).
     ftp = 'system { services { ftp { disable; } } }'
     ssh = 'system { services { ssh { disable; } } }'
-    assert evaluate('6.10.8', ftp).status == 'PASS'
+    # An active synthetic ftp/disable stanza is not removal of the directive.
+    assert evaluate('6.10.8', ftp).status == 'FAIL'
     assert evaluate('6.10.1.2', ssh).status == 'NOT_APPLICABLE'
 
 
@@ -182,10 +183,10 @@ def test_ssh_server_rule_does_not_treat_a_user_public_key_as_server_setting():
 
 
 def test_ftp_and_dhcp_defaults_are_not_inferred_from_missing_configuration():
-    # CIS PDF pp. 431-432 says FTP is enabled by default on most platforms;
-    # pp. 436-438 says DHCP defaults vary by platform.
+    # CIS static FTP audit pp. 431-432 tests absence of an active directive.
+    # The default conflict is not used as evidence; DHCP pp. 436-438 is separate.
     config = 'system { host-name edge-1; }'
-    assert evaluate('6.10.8', config).status == 'NEEDS_REVIEW'
+    assert evaluate('6.10.8', config).status == 'PASS'
     assert evaluate('6.10.10', config).status == 'NEEDS_REVIEW'
 
 

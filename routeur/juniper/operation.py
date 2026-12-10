@@ -1,7 +1,7 @@
 """One input transaction re-creates all configuration and observation evidence."""
 from uuid import uuid4
 from typing import Literal
-from pydantic import Field, StrictBool, StrictInt, StrictStr
+from pydantic import Field, StrictBool, StrictInt, StrictStr, ValidationError
 from . import BENCHMARK_ID
 from .models import Model, BusinessContext
 from .operational import CaptureInput,collect,JunosOperationalEvidenceV1,JunosEvidenceNeed
@@ -41,7 +41,15 @@ class JunosProvenance(Model):
 
 def analyze_request(payload):
     from web_analysis import AnalysisResponse
-    request=JunosRequest.model_validate(payload);request.check_size()
+    try:
+        request=JunosRequest.model_validate(payload)
+    except ValidationError:
+        # Preserve the API exception type without echoing input values, unknown
+        # user-supplied field names, or a raw nested capture/configuration.
+        raise ValidationError.from_exception_data('Invalid Junos analysis request',[
+            {'type':'value_error','loc':('request',),'input':None,
+             'ctx':{'error':ValueError('Input values omitted')}}]) from None
+    request.check_size()
     if request.business_context is not None and request.security_context is not None:raise ValueError('Supply one context object')
     operation_id=uuid4().hex
     document=normalize(request.configuration,input_completeness=request.input_completeness,source_kind=request.configuration_source,format=request.source_format,platform=request.platform)
@@ -68,9 +76,18 @@ def analyze_request(payload):
         for evidence in finding.evidence:
             if evidence.json_pointer.startswith('/facts/'):
                 index=int(evidence.json_pointer.split('/')[2]);f=document.facts[index]
-                sources.append({'configuration_path':list(f.path),'source':f.source.model_dump(mode='json')})
+                policy=document._export_policy
+                sources.append({'configuration_path':list(policy.path(f.path,f.literal_positions)),
+                                'source':policy.source(f.source.model_dump(mode='json'))})
         origins.append({'check_id':finding.check_id,'sources':sources})
     proof=JunosProvenance(document_id=document.document_id,operation_id=operation_id,source_format=document.source_format,findings=tuple(origins))
+    if request.audit_mode=='enriched':
+        # Correlation and audit consume original identities. Only the final DTO
+        # is pseudonymized; no raw capture is ever returned.
+        exported=observations.model_dump(mode='json')
+        for capture in exported['captures']:
+            if capture['status']=='UNSUPPORTED':capture['command']='[unsupported command omitted]'
+        observations=JunosOperationalEvidenceV1.model_validate(document._export_policy.data(exported))
     return AnalysisResponse(normalized=document.model_dump(mode='json'),audit=report,provenance=proof,
             operational_evidence=observations if request.audit_mode=='enriched' else None,operation_id=operation_id)
 

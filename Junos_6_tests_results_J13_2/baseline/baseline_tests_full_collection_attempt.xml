@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="2" failures="0" skipped="0" tests="2" time="2.281" timestamp="2026-12-10T01:34:06.908072+01:00" hostname="PCach"><testcase classname="" name="iosxe17_update.local_checks.test_package" time="0.000"><error message="collection failure">ImportError while importing test module 'C:\Users\achre\tutoré\network-config-normalizer-ttp\tmp\j132-baseline\source\routeur\iosxe17_update\local_checks\test_package.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\achre\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\importlib\__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\routeur\iosxe17_update\local_checks\test_package.py:10: in &lt;module&gt;
+    from parser.xe17_rules import validate, context_allowed, consume_webauth, mask_webauth_for_official, WEB_PREFIX, WEB_TEXT, WEB_FILE
+E   ImportError: cannot import name 'consume_webauth' from 'parser.xe17_rules' (C:\Users\achre\tutoré\network-config-normalizer-ttp\tmp\j132-baseline\source\routeur\parser\xe17_rules.py)</error></testcase><testcase classname="" name="tests.test_iosxe17_normalization" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_iosxe17_normalization' has this __file__ attribute:
+  C:\Users\achre\tutoré\network-config-normalizer-ttp\tmp\j132-baseline\source\routeur\iosxe17_update\overlay\tests\test_iosxe17_normalization.py
+which is not the same as the test file we want to collect:
+  C:\Users\achre\tutoré\network-config-normalizer-ttp\tmp\j132-baseline\source\routeur\tests\test_iosxe17_normalization.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase></testsuite></testsuites>

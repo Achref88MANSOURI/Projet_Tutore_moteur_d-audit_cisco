@@ -1,0 +1,16 @@
+{
+  "corpus_sha256_by_relative_path": {
+    "checked": 21,
+    "unchanged": true
+  },
+  "j13_1_history_sha256": {
+    "checked": 6,
+    "unchanged": true
+  },
+  "all_j13_1_files": {
+    "checked": 125,
+    "unchanged": true,
+    "byte_differences": [],
+    "reference": "HEAD blob or checkout-filtered bytes (mixed LF/CRLF already present); QA snapshot public outputs were replayed"
+  }
+}

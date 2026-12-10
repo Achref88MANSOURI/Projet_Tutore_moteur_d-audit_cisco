@@ -1,0 +1,701 @@
+{
+  "format": "set",
+  "facts": [
+    {
+      "path": [
+        "version",
+        "18.3R1.9"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.set",
+        "source_lines": [
+          1
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "system",
+        "host-name",
+        "LAB-LEGACY-02"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.set",
+        "source_lines": [
+          2
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "system",
+        "root-authentication",
+        "encrypted-password",
+        "[REDACTED]"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [
+        3
+      ],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.set",
+        "source_lines": [
+          3
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "system",
+        "login",
+        "user",
+        "labadmin",
+        "class",
+        "super-user"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.set",
+        "source_lines": [
+          4
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "system",
+        "login",
+        "user",
+        "labadmin",
+        "authentication",
+        "encrypted-password",
+        "[REDACTED]"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [
+        6
+      ],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.set",
+        "source_lines": [
+          5
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "system",
+        "time-zone",
+        "Europe/Paris"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.set",
+        "source_lines": [
+          6
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "system",
+        "services",
+        "ssh",
+        "protocol-version",
+        "v2"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.set",
+        "source_lines": [
+          7
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "system",
+        "services",
+        "ssh",
+        "root-login",
+        "allow"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.set",
+        "source_lines": [
+          8
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "system",
+        "services",
+        "telnet"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.set",
+        "source_lines": [
+          9
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "system",
+        "services",
+        "ftp"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.set",
+        "source_lines": [
+          10
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "system",
+        "syslog",
+        "host",
+        "192.0.2.20",
+        "any",
+        "warning"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.set",
+        "source_lines": [
+          11
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "system",
+        "syslog",
+        "file",
+        "messages",
+        "any",
+        "notice"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.set",
+        "source_lines": [
+          12
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "system",
+        "ntp",
+        "server",
+        "192.0.2.30"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.set",
+        "source_lines": [
+          13
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "interfaces",
+        "fxp0",
+        "unit",
+        "0",
+        "description",
+        "OOB management"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [
+        5
+      ],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.set",
+        "source_lines": [
+          14
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "interfaces",
+        "fxp0",
+        "unit",
+        "0",
+        "family",
+        "inet",
+        "address",
+        "192.0.2.12/24"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.set",
+        "source_lines": [
+          15
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "interfaces",
+        "ge-0/0/0",
+        "unit",
+        "0",
+        "family",
+        "inet",
+        "address",
+        "198.51.100.6/30"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.set",
+        "source_lines": [
+          16
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "interfaces",
+        "ge-0/0/1",
+        "unit",
+        "0",
+        "description",
+        "Customer LAN"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [
+        5
+      ],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.set",
+        "source_lines": [
+          17
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "interfaces",
+        "ge-0/0/1",
+        "unit",
+        "0",
+        "family",
+        "inet",
+        "address",
+        "203.0.113.1/24"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.set",
+        "source_lines": [
+          18
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "interfaces",
+        "lo0",
+        "unit",
+        "0",
+        "description",
+        "Router ID"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [
+        5
+      ],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.set",
+        "source_lines": [
+          19
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "interfaces",
+        "lo0",
+        "unit",
+        "0",
+        "family",
+        "inet",
+        "address",
+        "192.0.2.102/32"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.set",
+        "source_lines": [
+          20
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "interfaces",
+        "lo0",
+        "unit",
+        "0",
+        "family",
+        "inet",
+        "address",
+        "192.0.2.202/32"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.set",
+        "source_lines": [
+          21
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "routing-options",
+        "static",
+        "route",
+        "0.0.0.0/0",
+        "next-hop",
+        "198.51.100.5"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.set",
+        "source_lines": [
+          22
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "snmp",
+        "community",
+        "community-efa1f375d761",
+        "authorization",
+        "read-write"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.set",
+        "source_lines": [
+          23
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "snmp",
+        "community",
+        "community-e44b3042fcf5",
+        "authorization",
+        "read-only"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.set",
+        "source_lines": [
+          24
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "snmp",
+        "client-list",
+        "NMS",
+        "default",
+        "restrict"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.set",
+        "source_lines": [
+          25
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "snmp",
+        "client-list",
+        "NMS",
+        "192.0.2.40/32"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.set",
+        "source_lines": [
+          26
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "snmp",
+        "community",
+        "community-e44b3042fcf5",
+        "client-list-name",
+        "NMS"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.set",
+        "source_lines": [
+          27
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    }
+  ],
+  "issues": []
+}

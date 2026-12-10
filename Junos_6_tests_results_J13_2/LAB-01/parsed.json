@@ -1,0 +1,1099 @@
+{
+  "format": "hierarchical",
+  "facts": [
+    {
+      "path": [
+        "version",
+        "18.3R1.9"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          1
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "system",
+        "host-name",
+        "LAB-EDGE-01"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          3
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "system",
+        "root-authentication",
+        "encrypted-password",
+        "[REDACTED]"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [
+        3
+      ],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          5
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "system",
+        "login",
+        "user",
+        "labadmin",
+        "class",
+        "super-user"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          9
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "system",
+        "login",
+        "user",
+        "labadmin",
+        "authentication",
+        "encrypted-password",
+        "[REDACTED]"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [
+        6
+      ],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          11
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "system",
+        "time-zone",
+        "UTC"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          15
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "system",
+        "services",
+        "ssh",
+        "protocol-version",
+        "v2"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          18
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "system",
+        "services",
+        "ssh",
+        "root-login",
+        "deny"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          19
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "system",
+        "syslog",
+        "host",
+        "192.0.2.20",
+        "any",
+        "info"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          24
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "system",
+        "syslog",
+        "host",
+        "192.0.2.21",
+        "any",
+        "info"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          27
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "system",
+        "syslog",
+        "file",
+        "messages",
+        "any",
+        "notice"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          30
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "system",
+        "syslog",
+        "file",
+        "messages",
+        "authorization",
+        "info"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          31
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "system",
+        "ntp",
+        "server",
+        "192.0.2.30"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          35
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "system",
+        "ntp",
+        "server",
+        "192.0.2.31"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          36
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "system",
+        "ntp",
+        "server",
+        "192.0.2.32"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          37
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "system",
+        "ntp",
+        "boot-server",
+        "192.0.2.30"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          38
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "interfaces",
+        "fxp0",
+        "unit",
+        "0",
+        "description",
+        "OOB management"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [
+        5
+      ],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          44
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "interfaces",
+        "fxp0",
+        "unit",
+        "0",
+        "family",
+        "inet",
+        "address",
+        "192.0.2.11/24"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          46
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "interfaces",
+        "ge-0/0/0",
+        "unit",
+        "0",
+        "description",
+        "Transit uplink"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [
+        5
+      ],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          52
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "interfaces",
+        "ge-0/0/0",
+        "unit",
+        "0",
+        "family",
+        "inet",
+        "address",
+        "198.51.100.2/30"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          54
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "interfaces",
+        "ge-0/0/1",
+        "unit",
+        "0",
+        "description",
+        "Customer LAN"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [
+        5
+      ],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          60
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "interfaces",
+        "ge-0/0/1",
+        "unit",
+        "0",
+        "family",
+        "inet",
+        "address",
+        "203.0.113.1/24"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          62
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "interfaces",
+        "lo0",
+        "unit",
+        "0",
+        "description",
+        "Router ID"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [
+        5
+      ],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          68
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "interfaces",
+        "lo0",
+        "unit",
+        "0",
+        "family",
+        "inet",
+        "address",
+        "192.0.2.101/32"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          70
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "interfaces",
+        "lo0",
+        "unit",
+        "0",
+        "family",
+        "inet",
+        "filter",
+        "input",
+        "RE-V4"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          72
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "routing-options",
+        "static",
+        "route",
+        "0.0.0.0/0",
+        "next-hop",
+        "198.51.100.1"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          80
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "firewall",
+        "family",
+        "inet",
+        "filter",
+        "RE-V4",
+        "term",
+        "MANAGEMENT",
+        "from",
+        "source-address",
+        "192.0.2.0/24"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          89
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "firewall",
+        "family",
+        "inet",
+        "filter",
+        "RE-V4",
+        "term",
+        "MANAGEMENT",
+        "from",
+        "protocol",
+        "tcp"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          91
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "firewall",
+        "family",
+        "inet",
+        "filter",
+        "RE-V4",
+        "term",
+        "MANAGEMENT",
+        "from",
+        "destination-port",
+        "ssh"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          92
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "firewall",
+        "family",
+        "inet",
+        "filter",
+        "RE-V4",
+        "term",
+        "MANAGEMENT",
+        "then",
+        "accept"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          94
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "firewall",
+        "family",
+        "inet",
+        "filter",
+        "RE-V4",
+        "term",
+        "NTP",
+        "from",
+        "source-address",
+        "192.0.2.30/32"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          99
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "firewall",
+        "family",
+        "inet",
+        "filter",
+        "RE-V4",
+        "term",
+        "NTP",
+        "from",
+        "source-address",
+        "192.0.2.31/32"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          100
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "firewall",
+        "family",
+        "inet",
+        "filter",
+        "RE-V4",
+        "term",
+        "NTP",
+        "from",
+        "source-address",
+        "192.0.2.32/32"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          101
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "firewall",
+        "family",
+        "inet",
+        "filter",
+        "RE-V4",
+        "term",
+        "NTP",
+        "from",
+        "protocol",
+        "udp"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          103
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "firewall",
+        "family",
+        "inet",
+        "filter",
+        "RE-V4",
+        "term",
+        "NTP",
+        "from",
+        "source-port",
+        "ntp"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          104
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "firewall",
+        "family",
+        "inet",
+        "filter",
+        "RE-V4",
+        "term",
+        "NTP",
+        "then",
+        "accept"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          106
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "firewall",
+        "family",
+        "inet",
+        "filter",
+        "RE-V4",
+        "term",
+        "ICMP",
+        "from",
+        "protocol",
+        "icmp"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          110
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "firewall",
+        "family",
+        "inet",
+        "filter",
+        "RE-V4",
+        "term",
+        "ICMP",
+        "then",
+        "accept"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          112
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "firewall",
+        "family",
+        "inet",
+        "filter",
+        "RE-V4",
+        "term",
+        "DENY",
+        "then",
+        "log"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          116
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    },
+    {
+      "path": [
+        "firewall",
+        "family",
+        "inet",
+        "filter",
+        "RE-V4",
+        "term",
+        "DENY",
+        "then",
+        "discard"
+      ],
+      "native_path": null,
+      "native_literal_positions": [],
+      "literal_positions": [],
+      "active": true,
+      "source": {
+        "source_kind": "configuration",
+        "source_file": "configuration.conf",
+        "source_lines": [
+          117
+        ],
+        "inherited_from": null,
+        "device_scope": [],
+        "capture_time": null
+      },
+      "secret_kind": null,
+      "annotations": {}
+    }
+  ],
+  "issues": []
+}
