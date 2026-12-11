@@ -4,17 +4,24 @@ from audit.models import AuditReport, Finding, CISAuditScope
 from . import BENCHMARK_ID
 from .catalog import controls
 from .evaluation import Decision, View
-from .normalize import trusted
+from .models import JunosConfiguration
 
 
 def audit_configuration(document,*,profile_level=2,include_lower=True,context=None,observations=()):
-    if not trusted(document):raise ValueError('Audit requires the normalized document from this producing operation; analyse raw input again')
+    if type(document) is not JunosConfiguration:
+        raise ValueError('Audit requires the normalized document from this producing operation; analyse raw input again')
+    # Nested Pydantic containers can be mutated even on frozen models. Check
+    # the copied snapshot once, then keep its indexes local to this audit.
+    document=document.model_copy(deep=True)
+    transaction=View(document,context,observations)
+    if not transaction._trusted:
+        raise ValueError('Audit requires the normalized document from this producing operation; analyse raw input again')
     from .rules import AUTOMATED_RULES
     IMPLEMENTED=AUTOMATED_RULES
     selected=controls(profile_level,include_lower)
     findings=[]
     for control in selected:
-        view=View(document,context,observations)
+        view=transaction.for_control()
         manual=control['cis_assessment_type']=='Manual'
         if manual:
             # Automatic evidence collection assists, never replaces, the CIS human review.
@@ -32,7 +39,7 @@ def audit_configuration(document,*,profile_level=2,include_lower=True,context=No
         reason=decision.reason
         if decision.missing:reason+=' Missing evidence: '+ '; '.join(decision.missing)
         findings.append(Finding(check_id='CIS-'+control['id'],title=control['title'],status=decision.status,severity='high',reason=reason,
-            evidence=view.evidence[:64],operational_sources=tuple(sorted(view.used_observations)),recommendation='CIS '+control['id']+': '+ '; '.join(control['pass_conditions'])+'; validate platform/version and operational impact before any change.',
+            evidence=view.evidence,operational_sources=tuple(sorted(view.used_observations)),recommendation='CIS '+control['id']+': '+ '; '.join(control['pass_conditions'])+'; validate platform/version and operational impact before any change.',
             applicability=decision.applicability,execution_status=execution,
             review_reason='EVIDENCE_INSUFFICIENT' if decision.status=='NEEDS_REVIEW' else None))
     counts=Counter(f.status.value for f in findings)

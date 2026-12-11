@@ -70,25 +70,23 @@ def analyze_request(payload):
         elif 'interface' in names:command='show interfaces terse | display xml'
         needs.append(JunosEvidenceNeed(control_id=finding.check_id,required_fields=tuple(required),suggested_command=command))
     observations=observations.model_copy(update={'needs':tuple(needs)})
+    normalized=document.model_dump(mode='json')
     origins=[]
     for finding in report.findings:
         sources=[]
         for evidence in finding.evidence:
             if evidence.json_pointer.startswith('/facts/'):
-                index=int(evidence.json_pointer.split('/')[2]);f=document.facts[index]
-                policy=document._export_policy
-                sources.append({'configuration_path':list(policy.path(f.path,f.literal_positions)),
-                                'source':policy.source(f.source.model_dump(mode='json'))})
+                index=int(evidence.json_pointer.split('/')[2])
+                fact=normalized['facts'][index]
+                sources.append({'configuration_path':fact['path'], 'source':fact['source']})
         origins.append({'check_id':finding.check_id,'sources':sources})
     proof=JunosProvenance(document_id=document.document_id,operation_id=operation_id,source_format=document.source_format,findings=tuple(origins))
     if request.audit_mode=='enriched':
         # Correlation and audit consume original identities. Only the final DTO
         # is pseudonymized; no raw capture is ever returned.
-        exported=observations.model_dump(mode='json')
-        for capture in exported['captures']:
-            if capture['status']=='UNSUPPORTED':capture['command']='[unsupported command omitted]'
-        observations=JunosOperationalEvidenceV1.model_validate(document._export_policy.data(exported))
-    return AnalysisResponse(normalized=document.model_dump(mode='json'),audit=report,provenance=proof,
+        exported=document._export_policy.observations(observations.model_dump(mode='json'))
+        observations=JunosOperationalEvidenceV1.model_validate(exported)
+    return AnalysisResponse(normalized=normalized,audit=report,provenance=proof,
             operational_evidence=observations if request.audit_mode=='enriched' else None,operation_id=operation_id)
 
 
@@ -110,10 +108,14 @@ def validate_response(response,*,audit_mode=None,benchmark=None):
     if audit_mode is not None and (bundle is not None)!=(audit_mode=='enriched'):raise ValueError('Inconsistent Juniper evidence mode')
     if bundle and (not isinstance(bundle,JunosOperationalEvidenceV1) or bundle.operation_id!=response.operation_id):raise ValueError('Invalid Juniper observation transaction')
     capture_ids={c.capture_id for c in bundle.captures} if bundle else set()
-    for finding in response.audit.findings:
+    for finding, origin in zip(response.audit.findings, response.provenance.findings):
         if not set(finding.operational_sources)<=capture_ids:raise ValueError('Invalid Juniper observation source association')
+        expected_sources=[]
         for evidence in finding.evidence:
             parts=evidence.json_pointer.split('/')
             if len(parts)!=4 or parts[1]!='facts' or parts[3]!='path':raise ValueError('Invalid Juniper evidence pointer')
             index=int(parts[2])
             if not 0<=index<len(document.facts) or evidence.observed_value!=' '.join(document.facts[index].path):raise ValueError('Invalid Juniper evidence value')
+            fact=response.normalized['facts'][index]
+            expected_sources.append({'configuration_path':fact['path'], 'source':fact['source']})
+        if origin.get('sources') != expected_sources:raise ValueError('Invalid Juniper provenance source')

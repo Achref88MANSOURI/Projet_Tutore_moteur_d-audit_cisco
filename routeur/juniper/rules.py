@@ -110,12 +110,32 @@ def _minimum_count(view, path, count, reason):
     return result(False if view.covered(*path) else None, reason, missing=("/".join(path),))
 
 
-def _service(view, service, check):
+def _local_static_witness(view, path, *, suffix_length=None):
+    """Select a direct configuration witness without a possible local override."""
+    if view.document.source_kind == "candidate" or view.has(*path) is not True:
+        return False
+    start = len(view.base)
+    end = start + len(path)
+    return all(f.source.source_kind == "configuration"
+               and not any(start <= i < end for i in f.literal_positions)
+               and (suffix_length is None or len(f.path) == end + suffix_length)
+               for f in view.facts(*path))
+
+
+def _service(view, service, check, *, static_witness=None, witness_length=1):
     default = None if service in {SSH, JWEB} or service == JWEB_TLS and view.has(*JWEB) is not True else False
     active = _listener_state(view, service, default=default)
     if active is False:
         return _na("The optional service is disabled")
     if active is None:
+        if (static_witness is not None and view.has(*service) is True
+                and _local_static_witness(view, static_witness, suffix_length=witness_length)):
+            decision = check()
+            if decision.status == "FAIL":
+                return result(False, "CIS static configuration: " + decision.reason
+                              + ". Runtime service state is unverified.")
+            if decision.status == "NEEDS_REVIEW":
+                return _review(decision.reason, *decision.missing, applicability="APPLICABILITY_UNKNOWN")
         return _review("The optional service state is unresolved", "effective listener or qualified platform default",
                        applicability="APPLICABILITY_UNKNOWN")
     return check()
@@ -131,8 +151,15 @@ def _listener_state(view, path, *, default=None):
     return default if configured is False else None
 
 
-def _listener_prohibited(view, path, *, default=None):
-    return result(_negate(_listener_state(view, path, default=default)),
+def _listener_prohibited(view, path, *, default=None, static_witness=False, static_parent=None):
+    active = _listener_state(view, path, default=default)
+    if active is not False and static_parent is not None and _listener_state(view, static_parent) is False:
+        return _review("The parent management service is disabled and the child directive's state is unresolved",
+                       "effective management configuration")
+    if active is None and static_witness and _local_static_witness(view, path):
+        if static_parent is None or view.has(*static_parent) is True:
+            return result(False, "CIS static configuration: the prohibited management directive is declared. Runtime service state is unverified.")
+    return result(_negate(active),
                   "The prohibited management listener must be effectively disabled",
                   missing=("effective listener or qualified service default",))
 
@@ -143,8 +170,9 @@ def _static_service_prohibited(view, path):
                   missing=("complete committed configuration and resolved inheritance",))
 
 
-def _on_service(view, service, check, *args, **kwargs):
-    return _service(view, service, lambda: check(view, *args, **kwargs))
+def _on_service(view, service, check, *args, static_witness=None, witness_length=1, **kwargs):
+    return _service(view, service, lambda: check(view, *args, **kwargs),
+                    static_witness=static_witness, witness_length=witness_length)
 
 
 def _objects(view, path, evaluator, reason):
@@ -972,13 +1000,41 @@ def _ssh_version(view):
         if version and version >= (11, 4, 1):
             return result(True, "SSH version 2 is the documented default from Junos 11.4")
         return _review("Absent SSH protocol-version requires a qualified Junos default", "model and release for the effective SSH protocol")
-    return _list_rule(view, path, lambda value: value == "v2", "SSH accepts only protocol version 2")
+    return _list_rule(view, path, lambda value: value == "v2",
+                      "The effective SSH protocol inventory must contain only version 2")
 
 
 def _ssh_root_login(view):
     path = (*SSH, "root-login")
-    if view.has(*path) is not False:
-        return _scalar_rule(view, path, "deny")
+    if view.document.source_kind == "candidate":
+        return _review("Candidate SSH configuration does not establish the active root login policy",
+                       "non-candidate SSH configuration", applicability="APPLICABILITY_UNKNOWN")
+    service = _listener_state(view, SSH)
+    if service is False:
+        return _na("SSH is explicitly disabled")
+
+    if view.has(*SSH) is True and view.has(*path) is True:
+        facts = view.facts(*path)
+        prefix_length = len(view.base) + len(path)
+        values = {f.path[prefix_length:] for f in facts}
+        if len(values) != 1:
+            return _review("Conflicting SSH root login directives", "one effective root-login value")
+        value = next(iter(values))
+        if value in {("allow",), ("deny-password",)}:
+            # A local statement cannot be superseded by ordinary inheritance.
+            # An inherited value in an incomplete export may have a local override.
+            if service is True or _local_static_witness(view, path, suffix_length=1):
+                return result(False, "CIS static configuration: the SSH root-login directive does not deny all root logins. Runtime access is unverified.")
+        elif value == ("deny",) and service is True:
+            return result(True, "CIS static configuration: SSH root-login denies root access")
+        if value not in {("allow",), ("deny-password",), ("deny",)}:
+            return _review("Unrecognized SSH root login directive", "one supported root-login value")
+        return _review("The declared SSH root login policy lacks sufficient scope qualification",
+                       "effective SSH configuration and local overrides")
+
+    if service is not True or view.has(*path) is not False:
+        return _review("SSH root login applicability or effective configuration is unresolved",
+                       "effective SSH configuration and root-login policy", applicability="APPLICABILITY_UNKNOWN")
     model, version = _qualified_classic_release(view)
     if model and model.startswith("mx") and version >= (17, 4, 1):
         return result(True, "SSH root-login deny is documented on MX from Junos 17.4R1")
@@ -1115,7 +1171,8 @@ def _rest_addresses(view, *, oob=False):
 
 def _jweb_http(view):
     default = False if view.has(*JWEB) is True else None
-    return _listener_prohibited(view, (*JWEB, "http"), default=default)
+    return _listener_prohibited(view, (*JWEB, "http"), default=default, static_witness=True,
+                                static_parent=JWEB)
 
 
 def _dhcp(view):
@@ -1376,11 +1433,14 @@ AUTOMATED_RULES = {
     "6.8.5": partial(_aaa_servers, setting="source-address"),
     "6.9.1": _root_password,
     "6.9.3": _root_keys,
-    "6.10.1.2": lambda v: _on_service(v, SSH, _ssh_version),
-    "6.10.1.3": lambda v: _on_service(v, SSH, _number_rule, (*SSH, "connection-limit"), maximum=10, default=75),
-    "6.10.1.4": lambda v: _on_service(v, SSH, _number_rule, (*SSH, "rate-limit"), maximum=4, default=150),
-    "6.10.1.5": lambda v: _on_service(v, SSH, _ssh_root_login),
-    "6.10.1.6": lambda v: _on_service(v, SSH, _ssh_algorithms, "ciphers", SSH_CIPHERS),
+    "6.10.1.2": lambda v: _on_service(v, SSH, _ssh_version, static_witness=(*SSH, "protocol-version")),
+    "6.10.1.3": lambda v: _on_service(v, SSH, _number_rule, (*SSH, "connection-limit"),
+                                     maximum=10, default=75, static_witness=(*SSH, "connection-limit")),
+    "6.10.1.4": lambda v: _on_service(v, SSH, _number_rule, (*SSH, "rate-limit"),
+                                     maximum=4, default=150, static_witness=(*SSH, "rate-limit")),
+    "6.10.1.5": _ssh_root_login,
+    "6.10.1.6": lambda v: _on_service(v, SSH, _ssh_algorithms, "ciphers", SSH_CIPHERS,
+                                     static_witness=(*SSH, "ciphers")),
     "6.10.1.7": lambda v: _on_service(v, SSH, _ssh_algorithms, "ciphers", SSH_AES_GCM),
     "6.10.1.8": lambda v: _on_service(v, SSH, _ssh_algorithms, "macs", SSH_MAC),
     "6.10.1.9": lambda v: _on_service(v, SSH, _ssh_algorithms, "key-exchange", SSH_KEX),
@@ -1390,23 +1450,27 @@ AUTOMATED_RULES = {
     "6.10.2.1": _jweb_http,
     "6.10.2.2": lambda v: _on_service(v, JWEB, _tls, JWEB),
     "6.10.2.3": lambda v: _on_service(v, JWEB_TLS, _pki, "jweb"),
-    "6.10.2.4": lambda v: _on_service(v, JWEB, _number_rule, (*JWEB, "session", "idle-timeout"), maximum=15),
-    "6.10.2.5": lambda v: _on_service(v, JWEB, _number_rule, (*JWEB, "session", "session-limit"), maximum=5, default_varies=True),
+    "6.10.2.4": lambda v: _on_service(v, JWEB, _number_rule, (*JWEB, "session", "idle-timeout"),
+                                     maximum=15, static_witness=(*JWEB, "session", "idle-timeout")),
+    "6.10.2.5": lambda v: _on_service(v, JWEB, _number_rule, (*JWEB, "session", "session-limit"),
+                                     maximum=5, default_varies=True, static_witness=(*JWEB, "session", "session-limit")),
     "6.10.2.6": lambda v: _on_service(v, JWEB_TLS, _jweb_binding),
     "6.10.2.7": lambda v: _on_service(v, JWEB_TLS, _jweb_binding, oob=True),
-    "6.10.3.1": lambda v: _listener_prohibited(v, (*SERVICES, "xnm-clear-text"), default=False),
+    "6.10.3.1": lambda v: _listener_prohibited(v, (*SERVICES, "xnm-clear-text"), default=False, static_witness=True),
     "6.10.3.2": lambda v: _on_service(v, XNM, _number_rule, (*XNM, "connection-limit")),
     "6.10.3.3": lambda v: _on_service(v, XNM, _number_rule, (*XNM, "rate-limit")),
     "6.10.3.4": lambda v: _on_service(v, XNM, _xnm_v3),
     "6.10.4.1": lambda v: _on_service(v, NETCONF, _number_rule, (*NETCONF, "rate-limit")),
     "6.10.4.2": lambda v: _on_service(v, NETCONF, _number_rule, (*NETCONF, "connection-limit")),
-    "6.10.5.1": lambda v: _listener_prohibited(v, (*REST, "http"), default=False),
+    "6.10.5.1": lambda v: _listener_prohibited(v, (*REST, "http"), default=False,
+                                              static_witness=True, static_parent=REST),
     "6.10.5.2": lambda v: _on_service(v, REST, _tls, REST),
     "6.10.5.3": lambda v: _on_service(v, REST_TLS, _pki, "rest"),
     "6.10.5.4": lambda v: _on_service(v, REST_TLS, _pki, "mutual"),
     "6.10.5.5": lambda v: _on_service(v, REST_TLS, _rest_ciphers),
     "6.10.5.6": lambda v: _on_service(v, REST_TLS, _rest_ciphers, suite_b=True),
-    "6.10.5.7": lambda v: _on_service(v, REST, _prohibited, (*REST, "enable-explorer")),
+    "6.10.5.7": lambda v: _on_service(v, REST, _prohibited, (*REST, "enable-explorer"),
+                                     static_witness=(*REST, "enable-explorer"), witness_length=0),
     "6.10.5.8": lambda v: _on_service(v, REST, _rest_sources),
     "6.10.5.9": lambda v: _on_service(v, REST, _number_rule, (*REST, "control", "connection-limit")),
     "6.10.5.10": lambda v: _on_service(v, REST_TLS, _rest_addresses),

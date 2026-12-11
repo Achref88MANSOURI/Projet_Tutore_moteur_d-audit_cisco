@@ -1,5 +1,6 @@
 """Shared evidence-aware predicates over normalized facts, never raw CLI."""
 from dataclasses import dataclass
+from copy import copy
 import re
 from audit.models import AuditStatus, Evidence
 from .models import BusinessContext
@@ -44,6 +45,23 @@ class View:
         self.evidence=[] if evidence is None else evidence
         self.used_observations=set()
         self._trusted=trusted(document)
+        self._evidence_indices={item.json_pointer for item in self.evidence}
+        self._evidence_limit=None
+        self._prefix_index={}
+        for index, fact in enumerate(document.facts):
+            if fact.active:
+                for length in range(len(fact.path)+1):
+                    self._prefix_index.setdefault(fact.path[:length], []).append(index)
+        self._public_paths={}
+
+    def for_control(self):
+        """Use the verified audit snapshot with fresh evidence for one control."""
+        view=copy(self)
+        view.evidence=[]
+        view._evidence_indices=set()
+        view.used_observations=set()
+        view._evidence_limit=64
+        return view
 
     def covered(self,*prefix):
         prefix=self.base+tuple(prefix)
@@ -51,13 +69,27 @@ class View:
         return self._trusted and self.document.covered(*prefix)
 
     def facts(self,*prefix):
-        prefix=self.base+tuple(prefix);found=[]
-        for i,fact in enumerate(self.document.facts):
-            if fact.active and len(fact.path)>=len(prefix) and all(a=='*' or a==b for a,b in zip(prefix,fact.path)):
-                found.append(fact)
-                exported=self.document._export_policy.path(fact.path, fact.literal_positions) if self.document._export_policy else fact.path
-                evidence=Evidence(json_pointer=f'/facts/{i}/path',observed_value=' '.join(exported))
-                if evidence not in self.evidence:self.evidence.append(evidence)
+        prefix=self.base+tuple(prefix)
+        start=prefix.index('*') if '*' in prefix else len(prefix)
+        candidates=self._prefix_index.get(prefix[:start], ())
+        found=[]
+        for i in candidates:
+            fact=self.document.facts[i]
+            if start<len(prefix) and (len(fact.path)<len(prefix) or
+                                      any(a!='*' and a!=b for a,b in zip(prefix[start:],fact.path[start:]))):
+                continue
+            found.append(fact)
+            if self._evidence_limit is not None and len(self.evidence)>=self._evidence_limit:
+                continue
+            pointer=f'/facts/{i}/path'
+            if pointer in self._evidence_indices:
+                continue
+            if i not in self._public_paths:
+                policy=self.document._export_policy
+                path=policy.path(fact.path, fact.literal_positions, credential=bool(fact.secret_kind)) if policy else fact.path
+                self._public_paths[i]=' '.join(path)
+            self.evidence.append(Evidence(json_pointer=pointer,observed_value=self._public_paths[i]))
+            self._evidence_indices.add(pointer)
         return tuple(found)
 
     def values(self,*prefix):
@@ -106,8 +138,8 @@ class View:
         return universal((evaluator(key) for key in self.children(*prefix)),complete=self.covered(*prefix))
 
     def in_scope(self,*prefix):
-        view=View(self.document,self.context,self.observations,self.base+tuple(prefix),self.evidence)
-        view.used_observations=self.used_observations
+        view=copy(self)
+        view.base=self.base+tuple(prefix)
         return view
 
     def configuration_scopes(self,*target):
@@ -117,7 +149,8 @@ class View:
         for scope in list(scopes):
             scoped=self.in_scope(*scope)
             scopes.extend(scope+('routing-instances',name) for name in scoped.children('routing-instances'))
-        return tuple(self.in_scope(*scope) for scope in scopes if self.in_scope(*scope).facts(*target))
+        views=(self.in_scope(*scope) for scope in scopes)
+        return tuple(view for view in views if view.facts(*target))
 
     def qualified_platform(self):
         """An observation qualifies platform metadata; it never overwrites config."""

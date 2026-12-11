@@ -5,7 +5,7 @@ import secrets
 from ipaddress import ip_interface
 from .models import Fact, Source, Issue, JunosConfiguration
 from .parser import parse
-from .privacy import SENSITIVE, ExportPolicy, alias, credential_index, value_positions
+from .privacy import SENSITIVE, ExportPolicy, alias, credential_index, uri_alias, uri_scheme, value_positions
 
 _PROCESS_KEY=secrets.token_bytes(32)
 SCALAR_KEYS=frozenset({'version','host-name','domain-name','root-login','protocol-version','idle-timeout','connection-limit','rate-limit','retry-options','tries-before-disconnect','backoff-threshold','backoff-factor','minimum-time','maximum-time','lockout-period','authentication-order','authentication-key','authentication-key-chain','authentication-type','authentication-algorithm','authentication-keychain','key-chain','algorithm','key','secret','encrypted-password','mtu','description','hold-time','minimum-length','maximum-length','minimum-uppercase','minimum-lowercase','minimum-numerics','minimum-punctuations','format','time-zone','source-address','port','service-filter','maximum-sessions-per-connection'})
@@ -48,14 +48,13 @@ def _expand_compounds(parsed):
 
 
 def _seal(document):
-    import json
     policy=document._export_policy
-    private=json.dumps(policy.replacements,sort_keys=True) if isinstance(policy,ExportPolicy) else 'NO_POLICY'
+    private=policy.seal_material() if type(policy) is ExportPolicy else 'NO_POLICY'
     return hmac.new(_PROCESS_KEY,(document.model_dump_json(context={'_junos_internal':True})+private).encode(),sha256).hexdigest()
 
 
 def trusted(document):
-    return type(document) is JunosConfiguration and isinstance(document._export_policy,ExportPolicy) and isinstance(document._producer_seal,str) and hmac.compare_digest(document._producer_seal,_seal(document))
+    return type(document) is JunosConfiguration and type(document._export_policy) is ExportPolicy and isinstance(document._producer_seal,str) and hmac.compare_digest(document._producer_seal,_seal(document))
 
 
 def _redact(fact):
@@ -82,8 +81,10 @@ def _redact(fact):
         i=path.index('routing-instances');scope+=tuple(path[i:i+2])
     for i,part in enumerate(path):
         if '://' in part:
-            scheme=part.partition('://')[0].lower();annotations['uri_scheme']=scheme
-            path[i]=scheme+'://['+alias(part)+']'
+            scheme=uri_scheme(part)
+            if scheme is not None:
+                annotations['uri_scheme']=scheme
+            path[i]=uri_alias(part)
     native=fact.native_path
     if native is not None:
         native=_redact(fact.model_copy(update={'path':native,'literal_positions':fact.native_literal_positions,'native_path':None})).path
@@ -141,7 +142,7 @@ def normalize(text, *, input_completeness='unknown', source_kind='unknown', sour
     parsed=parse(text,source_file=source_file,format=format)
     from .projection import canonicalize
     canonical=_expand_compounds(canonicalize(parsed))
-    policy=ExportPolicy(canonical.facts)
+    policy=ExportPolicy((*canonical.facts, *parsed.facts) if canonical.facts != parsed.facts else canonical.facts)
     facts,issues=resolve(canonical)
     # Unknown service/SSH syntax can change effective management security.
     # Keep the facts for inspection but disqualify conclusions in that scope.
