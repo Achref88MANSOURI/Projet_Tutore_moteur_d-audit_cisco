@@ -1,0 +1,29 @@
+<vars>
+ROW_NUMBER = "[0-9]{1,6}"
+R_1 = "[A-Za-z0-9_.:/-]{1,128}"
+R_2 = "ipv4-family|ipv6-family"
+R_3 = "[A-Za-z0-9_.:/-]{1,128}"
+R_4 = "[0-9.]{1,15}:[0-9]{1,10}"
+R_5 = "[0-9.]{1,15}:[0-9]{1,10}"
+R_6 = "import-extcommunity|export-extcommunity|both"
+</vars>
+
+<group name="vpn_instance*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} ip vpn-instance {{ name | re("R_1") }} VRPEND
+</group>
+
+<group name="vpn_family*" method="table">
+VRPROW vpn_instance {{ row_id | re("ROW_NUMBER") }} {{ family | re("R_2") }} VRPEND
+</group>
+
+<group name="vpn_binding*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} ip binding vpn-instance {{ name | re("R_3") }} VRPEND
+</group>
+
+<group name="vpn_rd*" method="table">
+VRPROW vpn_family {{ row_id | re("ROW_NUMBER") }} route-distinguisher {{ rd | re("R_4") }} VRPEND
+</group>
+
+<group name="vpn_target*" method="table">
+VRPROW vpn_family {{ row_id | re("ROW_NUMBER") }} vpn-target {{ rt | re("R_5") }} {{ direction | re("R_6") }} VRPEND
+</group>

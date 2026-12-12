@@ -1,0 +1,97 @@
+<vars>
+ROW_NUMBER = "[0-9]{1,6}"
+R_1 = "[0-9]{1,3}"
+R_2 = "[0-9.]{7,15}"
+R_3 = "[0-9]{1,3}"
+R_4 = "[0-9]{1,3}"
+R_5 = "[0-9]{1,3}"
+R_6 = "[0-9]{1,8}"
+R_7 = "[0-9]{1,8}"
+R_8 = "[A-Za-z0-9_.:/-]{1,128}"
+R_9 = "[0-9.]{7,15}"
+R_10 = "(?:[0-9.]{7,15}|[0-9]{1,2})"
+R_11 = "[0-9]{1,9}"
+R_12 = "[0-9.]{7,15}"
+R_13 = "[0-9.]{7,15}"
+R_14 = "[0-9.]{7,15}"
+R_15 = "[A-Za-z0-9_.:/-]{1,128}"
+R_16 = "[0-9.]{7,15}"
+R_17 = "[0-9.]{7,15}"
+R_18 = "[0-9]{1,5}"
+R_19 = "[A-Za-z0-9_.:/-]{1,128}"
+R_20 = "[0-9]{1,10}"
+R_21 = "[A-Za-z0-9_.:/-]{1,128}"
+R_22 = "[A-Za-z0-9_.:/-]{1,128}"
+</vars>
+
+<group name="vrrp_ip*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} vrrp vrid {{ id | re("R_1") }} virtual-ip {{ address | re("R_2") }} VRPEND
+</group>
+
+<group name="vrrp_priority*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} vrrp vrid {{ id | re("R_3") }} priority {{ count | re("R_4") }} VRPEND
+</group>
+
+<group name="vrrp_preempt*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} vrrp vrid {{ id | re("R_5") }} preempt-mode timer delay {{ seconds | re("R_6") }} VRPEND
+</group>
+
+<group name="vrrp_recover*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} vrrp recover-delay {{ delay | re("R_7") }} VRPEND
+</group>
+
+<group name="dhcp_server*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} dhcp server enable VRPEND
+</group>
+
+<group name="dhcp_pool*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} ip pool {{ name | re("R_8") }} server VRPEND
+</group>
+
+<group name="dhcp_gateway*" method="table">
+VRPROW dhcp_pool {{ row_id | re("ROW_NUMBER") }} gateway {{ address | re("R_9") }} {{ mask | re("R_10") }} VRPEND
+</group>
+
+<group name="dhcp_range*" method="table">
+VRPROW dhcp_pool {{ row_id | re("ROW_NUMBER") }} section {{ id | re("R_11") }} {{ start | re("R_12") }} {{ end | re("R_13") }} VRPEND
+</group>
+
+<group name="dhcp_server_id*" method="table">
+VRPROW dhcp_pool {{ row_id | re("ROW_NUMBER") }} server identifier ip {{ address | re("R_14") }} VRPEND
+</group>
+
+<group name="backup_service*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} remote-backup-service {{ name | re("R_15") }} VRPEND
+</group>
+
+<group name="backup_peer*" method="table">
+VRPROW backup_service {{ row_id | re("ROW_NUMBER") }} peer {{ address | re("R_16") }} source {{ source_address | re("R_17") }} port {{ port | re("R_18") }} VRPEND
+</group>
+
+<group name="backup_profile*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} remote-backup-profile {{ name | re("R_19") }} VRPEND
+</group>
+
+<group name="backup_service_type*" method="table">
+VRPROW backup_profile {{ row_id | re("ROW_NUMBER") }} service-type dhcp-server VRPEND
+</group>
+
+<group name="backup_id*" method="table">
+VRPROW backup_profile {{ row_id | re("ROW_NUMBER") }} backup-id {{ id | re("R_20") }} remote-backup-service {{ name | re("R_21") }} VRPEND
+</group>
+
+<group name="backup_profile_ref*" method="table">
+VRPROW dhcp_pool {{ row_id | re("ROW_NUMBER") }} remote-backup-profile {{ name | re("R_22") }} VRPEND
+</group>
+
+<group name="backup_hot*" method="table">
+VRPROW backup_profile {{ row_id | re("ROW_NUMBER") }} peer-backup hot VRPEND
+</group>
+
+<group name="pim_sm*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} pim sm VRPEND
+</group>
+
+<group name="igmp_enable*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} igmp enable VRPEND
+</group>

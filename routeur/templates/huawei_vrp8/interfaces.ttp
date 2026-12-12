@@ -1,0 +1,101 @@
+<vars>
+ROW_NUMBER = "[0-9]{1,6}"
+R_1 = "[A-Za-z0-9_.:/-]{1,128}(?: [0-9]{1,8})?"
+R_2 = "[0-9]{1,4}"
+R_3 = "[0-9.]{7,15}"
+R_4 = "(?:[0-9.]{7,15}|[0-9]{1,2})"
+R_5 = "[0-9A-Fa-f:]{2,39}"
+R_6 = "[0-9]{1,3}"
+R_7 = "[A-Za-z0-9_.:/-]{1,128}(?:[ ]+[A-Za-z0-9_.:/-]{1,128}){0,7}"
+R_8 = "[0-9]{1,5}"
+R_9 = "access|trunk"
+R_10 = "[0-9]{1,4}"
+R_11 = "[0-9]{1,4}"
+NEW_1_TEXT = '[^\\r\\n]{1,255}'
+NEW_2_MTU = '[0-9]{1,5}'
+NEW_3_MTU = '[0-9]{1,5}'
+</vars>
+
+<group name="interface*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} interface {{ name | re("R_1") }} VRPEND
+</group>
+
+<group name="vlan*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} vlan {{ id | re("R_2") }} VRPEND
+</group>
+
+<group name="ipv4*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} ip address {{ address | re("R_3") }} {{ mask | re("R_4") }} VRPEND
+</group>
+
+<group name="ipv6*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} ipv6 address {{ ipv6 | re("R_5") }} {{ prefix_length | re("R_6") }} VRPEND
+</group>
+
+<group name="shutdown_undo*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} undo shutdown VRPEND
+</group>
+
+<group name="apply_group_interface*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} apply-command-group {{ groups | re("R_7") }} VRPEND
+</group>
+
+<group name="ipv6_enable*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} ipv6 enable VRPEND
+</group>
+
+<group name="portswitch_undo*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} undo portswitch VRPEND
+</group>
+
+<group name="speed_auto*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} speed auto VRPEND
+</group>
+
+<group name="duplex_auto*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} duplex auto VRPEND
+</group>
+
+<group name="shutdown*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} shutdown VRPEND
+</group>
+
+<group name="eth_trunk*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} eth-trunk {{ id | re("R_8") }} VRPEND
+</group>
+
+<group name="portswitch*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} portswitch VRPEND
+</group>
+
+<group name="switchport_mode*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} port link-type {{ mode | re("R_9") }} VRPEND
+</group>
+
+<group name="access_vlan*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} port default vlan {{ id | re("R_10") }} VRPEND
+</group>
+
+<group name="trunk_vlan_single*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} port trunk allow-pass vlan {{ id | re("R_11") }} VRPEND
+</group>
+
+<group name="interface_description*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} description {{ text | re("NEW_1_TEXT") }} VRPEND
+</group>
+
+<group name="interface_mtu*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} mtu {{ mtu | re("NEW_2_MTU") }} VRPEND
+</group>
+
+<group name="interface_ipv6_mtu*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} ipv6 mtu {{ mtu | re("NEW_3_MTU") }} VRPEND
+</group>
+
+<group name="interface_trap_enable*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} enable snmp trap updown VRPEND
+</group>
+
+<group name="interface_trap_disable*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} undo enable snmp trap updown VRPEND
+</group>

@@ -1,0 +1,72 @@
+<vars>
+ROW_NUMBER = "[0-9]{1,6}"
+R_1 = "[A-Za-z0-9_.:/-]{1,128}"
+R_2 = "[A-Za-z0-9_.:/-]{1,128}"
+R_3 = "[A-Za-z0-9_.:/-]{1,128}"
+R_4 = "[A-Za-z0-9_.:/-]{1,128}"
+R_5 = "ef"
+R_6 = "[A-Za-z0-9_.:/-]{1,128}"
+R_7 = "[0-9]{1,10}"
+R_8 = "[0-9]{1,10}"
+R_9 = "[0-9]{1,10}"
+R_10 = "[A-Za-z0-9_.:/-]{1,128}"
+R_11 = "[0-9]{1,10}"
+R_12 = "[0-9]{1,10}"
+R_13 = "[0-9.]{7,15}"
+R_14 = "[0-9]{1,2}"
+R_15 = "[A-Za-z0-9_.:/-]{1,128}"
+R_16 = "[A-Za-z0-9_.:/-]{1,128}"
+R_17 = "[A-Za-z0-9_.:/-]{1,128} [A-Za-z0-9_.:/-]{1,128}"
+</vars>
+
+<group name="traffic_policy*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} traffic policy {{ name | re("R_1") }} VRPEND
+</group>
+
+<group name="traffic_behavior*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} traffic behavior {{ name | re("R_2") }} VRPEND
+</group>
+
+<group name="traffic_share_undo*" method="table">
+VRPROW traffic_policy {{ row_id | re("ROW_NUMBER") }} undo share-mode VRPEND
+</group>
+
+<group name="traffic_statistics*" method="table">
+VRPROW traffic_policy {{ row_id | re("ROW_NUMBER") }} statistics enable VRPEND
+</group>
+
+<group name="traffic_classifier_binding*" method="table">
+VRPROW traffic_policy {{ row_id | re("ROW_NUMBER") }} classifier {{ classifier | re("R_3") }} behavior {{ name | re("R_4") }} VRPEND
+</group>
+
+<group name="traffic_remark*" method="table">
+VRPROW traffic_behavior {{ row_id | re("ROW_NUMBER") }} remark dscp {{ dscp | re("R_5") }} VRPEND
+</group>
+
+<group name="nat_instance*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} nat instance {{ name | re("R_6") }} id {{ id | re("R_7") }} VRPEND
+</group>
+
+<group name="nat_port_range*" method="table">
+VRPROW nat_instance {{ row_id | re("ROW_NUMBER") }} port-range {{ count | re("R_8") }} VRPEND
+</group>
+
+<group name="nat_service_group*" method="table">
+VRPROW nat_instance {{ row_id | re("ROW_NUMBER") }} service-instance-group {{ id | re("R_9") }} VRPEND
+</group>
+
+<group name="nat_address_group*" method="table">
+VRPROW nat_instance {{ row_id | re("ROW_NUMBER") }} nat address-group {{ name | re("R_10") }} group-id {{ id | re("R_11") }} VRPEND
+</group>
+
+<group name="nat_section*" method="table">
+VRPROW nat_address_group {{ row_id | re("ROW_NUMBER") }} section {{ id | re("R_12") }} {{ address | re("R_13") }} mask {{ mask | re("R_14") }} VRPEND
+</group>
+
+<group name="nat_outbound_any*" method="table">
+VRPROW nat_instance {{ row_id | re("ROW_NUMBER") }} nat outbound any address-group {{ name | re("R_15") }} VRPEND
+</group>
+
+<group name="bfd_default_peer*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} bfd {{ name | re("R_16") }} bind peer-ip default-ip interface {{ interface | re("R_17") }} VRPEND
+</group>

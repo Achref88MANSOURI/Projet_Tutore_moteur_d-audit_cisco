@@ -1,0 +1,217 @@
+import re
+
+from .catalog import typed
+from .models import Parsed, Statement
+from .privacy import Credentials, opens_opaque_cipher
+from .ttp_engine import extract_candidates
+
+PLATFORMS = frozenset({'NetEngine 8000 M14', 'NetEngine 8000 M8', 'NetEngine 8000 M4'})
+RELEASE = 'V800R023C00SPC500'
+MAX_CHARS = 16_000_000
+MAX_LINES = 200_000
+MAX_LINE = 8192
+MAX_DEPTH = 64
+_RELEASE = re.compile(r'V800R\d{3}C\d{2}(?:SPC\d{3})?', re.ASCII)
+_ECHO = re.compile(r'<[^<>]{1,128}> *display current-configuration(?: (?P<kind>include-default|all|inactive))?')
+_PROMPT = re.compile(r'<[^<>]{1,128}>')
+_BANNER = re.compile(r'header (?:login|shell) information ([^\w\s])', re.ASCII)
+_BLOCK_PREFIXES = ('command group ', 'header ', 'rsa peer-public-key ', 'dsa peer-public-key ',
+                   'ecc peer-public-key ', '-----BEGIN ')
+_NON_EXPORT = ('---- More', 'Error:', '% Error', '[', '<', 'display ')
+
+
+def parse_huawei(text: str, *, platform=None, release=None, export_kind='unknown', declared_complete=False):
+    if not isinstance(text, str) or len(text) > MAX_CHARS:
+        raise ValueError('INPUT_LIMIT')
+    if type(declared_complete) is not bool:
+        raise ValueError('COMPLETENESS_TYPE')
+    if export_kind not in ('include-default', 'current-configuration', 'all', 'inactive', 'unknown'):
+        raise ValueError('EXPORT_KIND')
+    platform = platform if isinstance(platform, str) and platform in PLATFORMS | {'NE40E'} else None
+    release = release if isinstance(release, str) and _RELEASE.fullmatch(release) else None
+    qualified = platform in PLATFORMS and release == RELEASE
+    lines = text.removeprefix('\ufeff').replace('\r\n', '\n').split('\n')
+    if len(lines) > MAX_LINES:
+        raise ValueError('LINE_LIMIT')
+
+    rows, malformed, root_lines = [], set(), set()
+    credentials = Credentials()
+    for i, raw in enumerate(lines, 1):
+        if len(raw) > MAX_LINE:
+            raise ValueError('LINE_LENGTH_LIMIT')
+        command = raw.strip(' ')
+        if command.startswith(('~', '*')):
+            command = command[1:].lstrip(' ')
+        if command:
+            credentials.scan(command)
+        if any(c < ' ' or c in '\x7f\x85\u2028\u2029' for c in raw):
+            malformed.add(i)
+            continue
+        if command:
+            rows.append((i, command))
+            if not raw.startswith(' '):
+                root_lines.add(i)
+    candidates = extract_candidates(rows, root_lines=root_lines, credentials=credentials)
+    del rows
+
+    statements, issues, stack = [], [], []
+    ended, capture, configuration_seen = False, False, False
+    group, multiline_end, header_version = None, None, None
+    is_command_group = False
+    opaque_cipher = False
+    for i, raw in enumerate(lines, 1):
+        s = raw.strip(' ')
+        indent = len(raw) - len(raw.lstrip(' '))
+        if i in malformed:
+            issues.append(f'CONTROL_OR_TAB:{i}')
+            stack.clear()
+            statements.append(Statement(line=i, status='invalid'))
+            continue
+        if not s:
+            continue
+        if group is not None:
+            if (s == multiline_end and not indent) or (opaque_cipher and s.endswith('%+%#')):
+                statements.append(Statement(line=i, parents=(group,), status='structure'))
+                group, multiline_end = None, None
+                if not opaque_cipher:
+                    stack.clear()
+                opaque_cipher = False
+                continue
+            if s == 'return' and not indent and is_command_group:
+                issues.append(f'GROUP_BOUNDARY_UNVERIFIED:{group}')
+                group = None
+                stack.clear()
+            else:
+                statements.append(Statement(line=i, parents=(group,), indent=indent, status='unknown'))
+                continue
+        if not statements and not indent and (echo := _ECHO.fullmatch(s)):
+            observed_kind = echo['kind'] or 'current-configuration'
+            capture = observed_kind == 'include-default'
+            if export_kind not in ('unknown', observed_kind):
+                issues.append(f'EXPORT_KIND_MISMATCH:{i}')
+                qualified = False
+            export_kind = observed_kind
+            statements.append(Statement(line=i, status='metadata'))
+            continue
+        if not indent and not configuration_seen and not ended and s.startswith('!Software Version '):
+            version = s.removeprefix('!Software Version ').strip()
+            if _RELEASE.fullmatch(version):
+                if ((header_version and version != header_version) or (release and version != release)):
+                    issues.append(f'RELEASE_MISMATCH:{i}')
+                    qualified = False
+                header_version = version
+            else:
+                issues.append(f'INVALID_RELEASE_HEADER:{i}')
+                qualified = False
+            statements.append(Statement(line=i, status='metadata'))
+            continue
+        if ended:
+            status = 'metadata' if not indent and _PROMPT.fullmatch(s) else 'invalid'
+            if status == 'invalid':
+                issues.append(f'AFTER_RETURN:{i}')
+            statements.append(Statement(line=i, status=status))
+            continue
+        if s == 'return' and not indent:
+            ended = True
+            stack.clear()
+            statements.append(Statement(line=i, status='structure'))
+            continue
+        if s == '#':
+            while stack and stack[-1].indent >= indent:
+                stack.pop()
+            statements.append(Statement(line=i, indent=indent, status='structure'))
+            continue
+        if s.startswith(_NON_EXPORT) or s in ('commit', 'system-view', 'quit', 'save'):
+            issues.append(f'NON_EXPORT_LINE:{i}')
+            stack.clear()
+            statements.append(Statement(line=i, status='invalid'))
+            continue
+
+        configuration_seen = True
+        marker = s[0] if s[0] in '~*' else ''
+        if marker:
+            if not indent and s[1:2] == ' ':
+                issues.append(f'MARKER_INDENT_AMBIGUOUS:{i}')
+                stack.clear()
+                statements.append(Statement(line=i, status='invalid', marker=marker))
+                continue
+            s = s[1:].lstrip(' ')
+        while stack and stack[-1].indent >= indent:
+            stack.pop()
+        if len(stack) >= MAX_DEPTH:
+            raise ValueError('DEPTH_LIMIT')
+        parents = tuple(statement.line for statement in stack)
+        context = 'root'
+        if stack:
+            context = stack[-1].command if stack[-1].status == 'recognized' else 'opaque'
+        elif indent:
+            context = 'opaque'
+            issues.append(f'ORPHAN_INDENT:{i}')
+
+        matches = candidates.get((i, context), ())
+        if opens_opaque_cipher(s):
+            issues.append(f'OPAQUE_MULTILINE:{i}')
+            group = i
+            is_command_group = False
+            opaque_cipher = True
+            statements.append(Statement(line=i, parents=parents, indent=indent, marker=marker, status='unknown'))
+            continue
+        statement = _statement(i, parents, indent, marker, s, matches, credentials, issues)
+        if statement.status == 'recognized' and statement.command in ('interface_mtu', 'interface_ipv6_mtu'):
+            if stack[-1].args['name'].lower().startswith(('loopback', 'null')):
+                issues.append(f'INVALID_CONTEXT:{i}')
+                statement = statement.model_copy(update={'status': 'invalid', 'args': {}})
+        if statement.status == 'recognized' and statement.command in ('acl_any', 'acl_rule'):
+            if not 2000 <= stack[-1].args['id'] <= 2999:
+                issues.append(f'INVALID_CONTEXT:{i}')
+                statement = statement.model_copy(update={'status': 'invalid', 'args': {}})
+        statements.append(statement)
+        stack.append(statement)
+        if not parents and not indent and s.startswith(_BLOCK_PREFIXES):
+            group = i
+            is_command_group = s.startswith('command group ')
+            multiline_end = 'end-group' if is_command_group else None
+            if banner := _BANNER.fullmatch(s):
+                multiline_end = banner[1]
+            if s.startswith('-----BEGIN ') and s.endswith('PRIVATE KEY-----'):
+                multiline_end = s.replace('BEGIN', 'END', 1)
+            issues.append(f'INHERITANCE_UNRESOLVED:{i}' if is_command_group else f'OPAQUE_MULTILINE:{i}')
+        if s.startswith(('apply-command-group', 'undo apply-command-group')):
+            issues.append(f'INHERITANCE_UNRESOLVED:{i}')
+
+    if group is not None:
+        issues.append(f'GROUP_BOUNDARY_UNVERIFIED:{group}')
+    if not ended:
+        issues.append('MISSING_RETURN')
+    if not statements:
+        issues.append('EMPTY_INPUT')
+    if any(credentials.matches(value) for value in (platform, release, header_version)):
+        platform = release = header_version = None
+        qualified = False
+        issues.append('PROTECTED_METADATA')
+    if not qualified:
+        issues.append('PLATFORM_NOT_DOCUMENTED')
+    if export_kind != 'include-default':
+        issues.append('EXPORT_KIND_UNKNOWN')
+    return Parsed(statements=tuple(statements), issues=tuple(issues), platform=platform, release=release,
+                  export_kind=export_kind, declared_complete=declared_complete, terminator_seen=ended,
+                  platform_qualified=qualified, observed_release=header_version, capture_echo_seen=capture)
+
+
+def _statement(line, parents, indent, marker, text, matches, credentials, issues):
+    fields = dict(line=line, parents=parents, indent=indent, marker=marker, undo=text.startswith('undo '))
+    if len(matches) > 1:
+        issues.append(f'AMBIGUOUS_TTP_MATCH:{line}')
+        return Statement(status='invalid', **fields)
+    if not matches:
+        return Statement(status='unknown', **fields)
+    rule, captures = matches[0]
+    try:
+        args = typed(rule, captures)
+    except (ValueError, KeyError, TypeError):
+        issues.append(f'INVALID_ARGUMENT:{line}')
+        return Statement(status='invalid', command=rule.id, **fields)
+    if credentials.matches(captures) or credentials.matches(args):
+        issues.append(f'PROTECTED_ARGUMENT:{line}')
+        return Statement(status='protected', command=rule.id, source=rule.source, **fields)
+    return Statement(status='recognized', command=rule.id, args=args, source=rule.source, **fields)

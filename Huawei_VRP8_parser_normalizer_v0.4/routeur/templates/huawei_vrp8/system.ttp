@@ -1,0 +1,22 @@
+<vars>
+ROW_NUMBER = "[0-9]{1,6}"
+R_1 = "[A-Za-z0-9_.:/-]{1,128}"
+R_2 = "[A-Za-z0-9_.:/-]{1,128}"
+R_3 = "[A-Za-z0-9_.:/-]{1,128}(?: [A-Za-z0-9_.:/-]{1,128}){0,7}"
+</vars>
+
+<group name="hostname*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} sysname {{ name | re("R_1") }} VRPEND
+</group>
+
+<group name="icmp_timestamp*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} undo icmp name timestamp-reply send VRPEND
+</group>
+
+<group name="command_group*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} command group {{ name | re("R_2") }} VRPEND
+</group>
+
+<group name="apply_group_root*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} apply-command-group {{ groups | re("R_3") }} VRPEND
+</group>

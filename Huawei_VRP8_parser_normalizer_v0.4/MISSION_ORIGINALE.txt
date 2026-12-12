@@ -1,0 +1,1299 @@
+# MISSION CODEX — Huawei VRP 8 : conception, développement et validation du parsing et de la normalisation
+
+## 1. Rôle et objectif général
+
+Agis comme un Senior Software Engineer spécialisé en :
+
+- Python et ingénierie des parseurs.
+- Huawei VRP 8 et configurations de routeurs opérateurs.
+- TTP (Template Text Parser).
+- Analyse syntaxique et hiérarchique.
+- Normalisation de configurations réseau multi-constructeurs.
+- Modélisation de données avec Pydantic et JSON Schema.
+- Validation logicielle, sécurité et optimisation des performances.
+
+Notre projet tutoré dispose déjà de chaînes de parsing, de normalisation et d'audit pour Cisco IOS 15, Cisco IOS XE 17 et Juniper Junos.
+
+L'objectif de cette mission est d'intégrer Huawei comme troisième constructeur, en développant une chaîne complète, déterministe, robuste, extensible et testable de parsing et de normalisation des configurations Huawei VRP 8.
+
+Cette mission autorise le développement local des composants Huawei nécessaires. Elle ne couvre pas encore le développement du moteur d'audit Huawei.
+
+Ne te limite pas à proposer un plan : réalise les étapes de recherche complémentaire, de conception, d'expérimentation, d'implémentation et de validation autorisées ci-dessous. Lorsque des informations documentaires indispensables manquent, limite les fonctionnalités concernées aux comportements démontrés et signale explicitement les blocages.
+
+## 2. Workspace et sources obligatoires
+
+Le workspace principal est :
+
+```text
+C:\Users\achre\tutoré\network-config-normalizer-ttp
+```
+
+Dépôt distant de référence :
+
+```text
+https://github.com/Achref88MANSOURI/Projet_Tutore_moteur_d-audit_cisco
+```
+
+Le workspace local constitue la source de vérité.
+
+Avant toute modification :
+
+1. Vérifie le répertoire courant, la branche, le dernier commit et `git status --short`.
+2. Identifie les modifications utilisateur préexistantes et préserve-les.
+3. Lis les instructions applicables dans les fichiers `AGENTS.md`.
+4. Localise et lis intégralement les documents suivants :
+
+```text
+PASSATION_PROJET_TUTORE_JUNIPER_HUAWEI_2026-12-12.md
+REFERENCE_PARSEUR_HUAWEI_VRP8_H0.md
+```
+
+Les noms peuvent comporter des suffixes liés au téléchargement. Recherche les fichiers avant de conclure à leur absence.
+
+Le document `REFERENCE_PARSEUR_HUAWEI_VRP8_H0.md` constitue notre première référence documentaire Huawei. Il contient des sources, des signatures de commandes, des contraintes syntaxiques, des propositions de normalisation et des limites identifiées.
+
+Attention : ce document n'est pas un dictionnaire exhaustif des commandes VRP. Ne considère pas toutes ses propositions comme des faits vérifiés.
+
+Si une source manque, indique précisément laquelle. N'invente pas son contenu.
+
+## 3. Assimilation de l'architecture existante
+
+Inspecte les composants réellement concernés, notamment :
+
+```text
+AGENTS.md
+routeur/AGENTS.md
+
+routeur/parser/
+routeur/templates/cisco_ios/
+routeur/normalizer/
+
+routeur/schemas/router_contract_v1.py
+routeur/schemas/router_contract_v1.schema.json
+
+routeur/juniper/parser.py
+routeur/juniper/models.py
+routeur/juniper/normalize.py
+routeur/juniper/semantics.py
+routeur/juniper/projection.py
+routeur/juniper/common_projection.py
+routeur/juniper/privacy.py
+routeur/juniper/compare.py
+
+routeur/platforms.py
+routeur/cli.py
+
+routeur/docs/juniper/ARCHITECTURE_DECISION.md
+routeur/docs/juniper/NORMALIZATION_MAPPING.md
+routeur/docs/juniper/VALIDATION_REPORT.md
+routeur/docs/juniper/PROGRESS.md
+
+routeur/requirements.lock
+routeur/requirements-analysis.lock
+routeur/tests/
+```
+
+Identifie notamment :
+
+- La manière dont Cisco exploite TTP.
+- Les mécanismes de segmentation et de validation des captures.
+- Les frontières entre parsing, normalisation et résolution sémantique.
+- La construction et la validation de RouterContractV1.
+- Les choix architecturaux ayant permis l'intégration Juniper.
+- La représentation native Junos et sa projection commune.
+- La gestion de la provenance et des informations inconnues.
+- La protection des secrets.
+- Les mécanismes de non-régression et d'intégration existants.
+
+Ne reproduis pas aveuglément les mécanismes Cisco ou Juniper lorsque leur sémantique est différente de Huawei.
+
+Produis une cartographie technique concise avant l'implémentation.
+
+## 4. Périmètre Huawei
+
+Les plateformes cibles sont :
+
+- Huawei NetEngine 8000 M14, M8 et M4.
+- Huawei NE40E.
+- Huawei VRP 8, famille V800.
+- Release initiale de référence : V800R023C00SPC500.
+
+Les autres releases V800 peuvent servir de sources complémentaires, mais leurs syntaxes, comportements et valeurs par défaut doivent être qualifiés séparément.
+
+Ne considère pas automatiquement les équipements CloudEngine, AR, NE20E, NE9000, les autres sous-familles NetEngine 8000 ou les plateformes VRP V600 comme compatibles.
+
+La compatibilité doit être définie par combinaison de modèle, release et fonctionnalité, et non simplement par constructeur.
+
+## 5. Format d'entrée principal
+
+La décision de l'équipe est de privilégier exclusivement, comme format fonctionnel principal de cette première version, les configurations produites par :
+
+```text
+display current-configuration include-default
+```
+
+Cette commande est destinée à fournir les paramètres configurés et les configurations par défaut exposées par VRP.
+
+Ne suppose cependant pas qu'elle fournit :
+
+- Toutes les commandes possibles de VRP.
+- Tous les paramètres de fonctionnalités non instanciées.
+- Tous les paramètres hérités.
+- Tous les états opérationnels.
+- Une preuve automatique de complétude.
+- Une preuve de l'origine réelle ou de la fraîcheur d'un fichier importé.
+
+Les sorties de `display current-configuration` sans défauts peuvent être utilisées pour les comparaisons documentaires et expérimentales.
+
+Les configurations candidates, sauvegardées, filtrées et les scripts CLI interactifs ne constituent pas des formats fonctionnels supportés dans cette première mission.
+
+Un fichier incomplet ou non qualifié peut être analysé à des fins de diagnostic, mais ne doit jamais être présenté comme une configuration active complète vérifiée.
+
+Aucune modification de configuration sur équipement n'est autorisée.
+
+## 6. Phase H0 — Consolidation documentaire et qualification des syntaxes
+
+Avant de généraliser les templates ou les règles de reconnaissance, consolide le contenu du fichier `REFERENCE_PARSEUR_HUAWEI_VRP8_H0.md`.
+
+Exploite les sources déjà référencées :
+
+- Huawei Commands Query.
+- Huawei Product Documentation.
+- Huawei Command References.
+- Huawei Configuration Guides.
+- Modèles YANG officiels Huawei.
+- Configurations publiques documentées.
+- Dépôts spécialisés Huawei VRP.
+
+Sources principales :
+
+```text
+https://info.support.huawei.com/info-finder/tool/en/enterprise/commands
+
+https://support.huawei.com/enterprise/en/
+
+https://github.com/Huawei/yang
+
+https://github.com/zynovexllc/vrp-ir
+
+https://github.com/napalm-automation-community/napalm-huawei-vrp
+
+https://github.com/dmulyalin/ttp_templates
+
+https://github.com/networktocode/ntc-templates
+```
+
+Utilise prioritairement les documentations correspondant précisément aux plateformes et releases cibles.
+
+Pour chaque commande étudiée, identifie autant que possible :
+
+- La syntaxe exacte.
+- Les paramètres obligatoires et facultatifs.
+- Les variantes.
+- Les types et contraintes des arguments.
+- Les vues CLI autorisées.
+- La forme exportée dans la configuration.
+- Les variantes `undo`.
+- La valeur par défaut logicielle.
+- Les éventuelles configurations d'usine distinctes du défaut logiciel.
+- Les conditions d'applicabilité.
+- Les relations avec d'autres commandes.
+- Les restrictions matérielles et logicielles.
+- La référence documentaire exacte.
+
+Distingue systématiquement :
+
+1. Syntaxe officielle vérifiée.
+2. Forme observée dans une configuration authentique.
+3. Forme issue d'un exemple documentaire.
+4. Syntaxe issue d'une autre plateforme ou release.
+5. Hypothèse non vérifiée.
+
+Ne génère pas des milliers de signatures approximatives à partir de connaissances générales ou de simples noms de commandes.
+
+Ne confonds pas une commande utilisable dans une session CLI avec sa représentation effectivement sérialisée dans un export.
+
+Construis un catalogue documentaire versionné, organisé par domaine, exploitable automatiquement lorsque possible.
+
+Si les Command References complètes ne sont pas accessibles, ne bloque pas la construction du socle structurel ni les domaines déjà qualifiés. En revanche, ne prétends pas avoir implémenté la couverture exhaustive de VRP.
+
+## 7. Phase H1 — Étude expérimentale et choix du parsing
+
+L'approche envisagée est hybride :
+
+```text
+Analyse structurelle Python
+        ↓
+Extraction contextualisée TTP
+        ↓
+Validation des captures
+        ↓
+Résolution sémantique Python
+```
+
+Ce choix doit être vérifié expérimentalement.
+
+Compare sur un corpus commun trois approches :
+
+### Approche A — TTP
+
+Utilisation de templates déclaratifs permettant de reconnaître les commandes et leurs contextes.
+
+### Approche B — Python structurel
+
+Utilisation d'un lexer et d'une représentation hiérarchique Python permettant de reconnaître les blocs, les commandes et leurs arguments.
+
+### Approche C — Hybride
+
+Utilisation de Python pour la structure, le contexte et la provenance, puis de TTP pour l'extraction des commandes contextualisées, avec résolution sémantique en Python.
+
+Les prototypes de comparaison doivent rester ciblés. Il n'est pas demandé de développer trois parseurs complets.
+
+Utilise des cas représentatifs comprenant :
+
+- Blocs simples et imbriqués.
+- Commandes globales.
+- Interfaces.
+- AAA et utilisateurs locaux.
+- Lignes VTY.
+- ACL.
+- Commandes `undo`.
+- Marqueurs de configurations par défaut.
+- Directives inconnues.
+- Références entre objets.
+- Valeurs textuelles contenant des espaces.
+- Configurations incomplètes.
+
+Évalue :
+
+- Exactitude de la segmentation.
+- Exactitude des arguments extraits.
+- Faux faits et faits manqués.
+- Conservation des contextes.
+- Conservation de la provenance.
+- Gestion des syntaxes inconnues.
+- Robustesse aux variations documentées.
+- Complexité de maintenance.
+- Temps de traitement.
+- Consommation mémoire.
+
+Utilise des oracles indépendants des implémentations testées.
+
+Ne favorise pas artificiellement TTP parce qu'il est déjà utilisé pour Cisco. Inversement, ne rejette pas TTP uniquement parce que Juniper utilise un parseur natif.
+
+Justifie le choix final et poursuis l'implémentation de l'approche retenue.
+
+## 8. Phase H2 — Architecture de l'adaptateur Huawei
+
+Privilégie un espace isolé dédié au constructeur, inspiré de l'organisation Juniper.
+
+L'arborescence suivante est indicative et doit être adaptée à l'état réel du dépôt :
+
+```text
+routeur/
+├── huawei/
+│   ├── __init__.py
+│   ├── parser.py
+│   ├── lexer.py
+│   ├── models.py
+│   ├── normalize.py
+│   ├── semantics.py
+│   ├── projection.py
+│   ├── common_projection.py
+│   ├── privacy.py
+│   ├── catalog.py
+│   ├── compare.py
+│   └── domains/
+├── templates/
+│   └── huawei_vrp8/
+├── docs/
+│   └── huawei/
+└── tests/
+    └── huawei_fixtures/
+```
+
+Ne crée pas de fichiers ou de couches inutiles uniquement pour reproduire cette arborescence.
+
+Les templates Huawei ne doivent être introduits que si l'approche retenue exploite effectivement TTP.
+
+Les responsabilités principales sont :
+
+1. Identification et qualification de l'entrée.
+2. Analyse lexicale et structurelle.
+3. Reconnaissance contextualisée des commandes.
+4. Validation des arguments extraits.
+5. Construction des déclarations natives.
+6. Résolution sémantique et des références.
+7. Construction des faits effectifs.
+8. Projection vers RouterContractV1.
+9. Sérialisation sécurisée et diagnostics.
+
+Aucune logique d'évaluation de conformité ne doit être introduite dans ces composants.
+
+## 9. Phase H3 — Développement du parseur structurel
+
+Le parseur doit prendre en charge la structure complète d'un export, y compris les blocs appartenant à des fonctionnalités non encore reconnues sémantiquement.
+
+Cette exigence est essentielle : une commande inconnue ne doit pas provoquer la corruption du contexte des commandes suivantes.
+
+### 9.1 Prétraitement
+
+Prendre en charge ou diagnostiquer explicitement :
+
+- Encodage des fichiers.
+- Fins de lignes LF et CRLF.
+- Lignes vides.
+- Espaces et indentation.
+- En-têtes de configuration.
+- Prompts éventuels de capture.
+- Séparateurs `#`.
+- Marqueurs de lignes.
+- Fin de configuration `return`.
+- Pagination.
+- Captures tronquées.
+- Messages d'erreur CLI.
+- Caractères de contrôle.
+
+Ne supprime pas aveuglément les lignes ou caractères avant d'avoir identifié leur rôle.
+
+Préserve les numéros de lignes physiques d'origine.
+
+### 9.2 Reconstruction hiérarchique
+
+Reconstruis la structure des vues et sous-vues VRP en exploitant les éléments réellement établis dans les sources et le corpus :
+
+- Indentation.
+- Séparateurs.
+- Commandes ouvrant des contextes.
+- Transitions entre blocs.
+- Règles propres aux sous-contextes.
+
+Ne considère pas tous les séparateurs `#` comme des retours à la racine.
+
+Un bloc inconnu doit pouvoir conserver ses descendants sans les rattacher artificiellement au dernier bloc connu.
+
+Préserve l'ordre des commandes lorsque celui-ci peut avoir une signification, notamment pour les ACL et les politiques de routage.
+
+### 9.3 Marqueurs de configuration
+
+Étudie précisément les marqueurs tels que `~` et `*`.
+
+Distingue les marqueurs d'une ligne de configuration exportée des marqueurs présents dans les prompts CLI.
+
+Ne suppose pas que `~` signifie systématiquement une configuration par défaut, ni que `*` possède la même signification sur toutes les plateformes.
+
+La signification doit être qualifiée par release et type d'export.
+
+Lorsque la sémantique d'un marqueur n'est pas établie, conserve-le dans la représentation native et signale l'incertitude.
+
+### 9.4 Commandes `undo`
+
+Ne transforme jamais automatiquement `undo` en `false`.
+
+Une directive `undo` peut, selon sa syntaxe et son contexte :
+
+- Désactiver une fonctionnalité.
+- Annuler une désactivation.
+- Supprimer une association.
+- Réinitialiser une propriété.
+- Restaurer une valeur par défaut.
+- Modifier une collection de paramètres.
+
+Développe une interprétation spécifique à chaque famille de commandes qualifiée.
+
+### 9.5 Reconnaissance des commandes
+
+Pour chaque occurrence, conserve au minimum :
+
+```text
+command_id
+context_path
+source_id
+start_line
+end_line
+marker
+syntax_polarity
+typed_arguments
+recognition_status
+```
+
+Ces noms représentent une proposition de modèle natif à adapter, pas des champs imposés au contrat existant.
+
+Les commandes doivent être reconnues avec leur contexte complet et leurs arguments validés.
+
+Une correspondance partielle ne doit pas suffire à publier un fait complet.
+
+Ne laisse pas une expression régulière accepter silencieusement des arguments ou suffixes non reconnus.
+
+### 9.6 Commandes inconnues et erreurs
+
+Chaque ligne non vide doit recevoir une classification structurelle.
+
+Prévoir notamment les catégories suivantes ou leurs équivalents :
+
+- Commande reconnue.
+- Commande partiellement reconnue.
+- Commande inconnue.
+- Commande ambiguë.
+- Commande syntaxiquement invalide.
+- Élément structurel.
+- Métadonnée de capture.
+
+Ne supprime aucune commande inconnue silencieusement.
+
+Localise le contexte affecté et propage l'incertitude uniquement aux domaines et objets concernés lorsque cela est possible.
+
+Ne publie pas de commande brute sensible dans les diagnostics publics.
+
+## 10. Phase H4 — Couverture fonctionnelle du parsing
+
+L'objectif est une couverture étendue de la configuration des routeurs Huawei, et non un parseur limité aux futures règles de sécurité déjà identifiées.
+
+Organise le développement par domaines fonctionnels.
+
+### Domaine 1 — Système et identité
+
+- Nom de l'équipement.
+- Informations de plateforme et de version lorsqu'elles sont présentes.
+- Horloge et fuseau horaire.
+- DNS.
+- Paramètres système.
+- Gestion des fichiers et services administratifs.
+
+### Domaine 2 — Administration et authentification
+
+- AAA.
+- Utilisateurs locaux.
+- Politiques de mots de passe.
+- Niveaux de privilèges.
+- Domaines d'authentification.
+- Schémas d'authentification, d'autorisation et d'accounting.
+- RADIUS.
+- HWTACACS.
+- Console et VTY.
+- Restrictions d'accès.
+
+### Domaine 3 — Services de management
+
+- SSH et STelnet.
+- SFTP et SCP lorsque documentés.
+- Telnet.
+- FTP et TFTP.
+- NETCONF.
+- Services HTTP/HTTPS lorsque pris en charge.
+- Ports et interfaces d'écoute.
+- Algorithmes cryptographiques.
+- Restrictions IPv4 et IPv6.
+- Paramètres de session.
+
+### Domaine 4 — Supervision et journalisation
+
+- SNMPv1, SNMPv2c et SNMPv3.
+- Communautés, utilisateurs, groupes et vues SNMP.
+- Destinations de notifications.
+- Paramètres d'authentification et de confidentialité.
+- NTP et authentification NTP.
+- Journalisation locale et distante.
+- Info-center.
+- LLDP.
+- Télémétrie lorsque documentée.
+
+### Domaine 5 — Interfaces et couche liaison
+
+- Interfaces physiques et logiques.
+- Sous-interfaces.
+- Loopbacks.
+- Interfaces de management.
+- Adresses IPv4 et IPv6.
+- Adresses secondaires.
+- VLAN.
+- Agrégation de liens.
+- Eth-Trunk.
+- MTU.
+- État administratif.
+- Paramètres de liaison.
+- Rattachement aux instances VPN.
+- Références vers ACL et politiques.
+
+### Domaine 6 — Filtrage
+
+- ACL IPv4 et IPv6.
+- ACL numériques et nommées.
+- Différents types d'ACL pris en charge.
+- Identifiants de règles.
+- Actions permit et deny.
+- Sources et destinations.
+- Wildcard masks.
+- Protocoles et ports.
+- Conditions temporelles.
+- Directions et points d'application.
+- Références entre objets.
+
+Préserve l'ordre réel des règles et distingue la déclaration d'une ACL de son application effective.
+
+### Domaine 7 — Routage IP
+
+- Routes statiques IPv4 et IPv6.
+- BGP.
+- OSPF et OSPFv3.
+- IS-IS.
+- Autres protocoles lorsque documentés pour les cibles.
+- Identifiants de processus.
+- Router IDs.
+- Zones.
+- Voisins.
+- Groupes de voisins.
+- Address families.
+- Authentification.
+- Timers.
+- Redistribution.
+- Interfaces passives.
+- Références aux politiques.
+
+### Domaine 8 — Politiques de routage
+
+- Route-policy.
+- Nœuds et ordre d'évaluation.
+- Conditions.
+- Actions.
+- Prefix lists.
+- Community filters.
+- AS-path filters.
+- Route-target filters lorsque documentés.
+- Relations avec les protocoles de routage.
+
+### Domaine 9 — VPN et segmentation
+
+- Instances VPN.
+- Address families.
+- Route distinguishers.
+- Route targets.
+- Association des interfaces.
+- Routes propres aux instances.
+- VPN IPsec et GRE lorsque documentés.
+- Autres mécanismes applicables aux plateformes cibles.
+
+### Domaine 10 — Fonctions avancées
+
+- MPLS et LDP.
+- Segment Routing et SRv6.
+- BFD.
+- VRRP.
+- QoS.
+- Multicast.
+- DHCP.
+- NAT lorsqu'il est pris en charge.
+- Protection du plan de contrôle.
+- Autres fonctionnalités rencontrées dans les références et configurations qualifiées.
+
+La liste des domaines constitue un objectif de couverture, pas une affirmation que toutes les fonctionnalités sont disponibles sur tous les modèles.
+
+Pour chaque domaine, distingue clairement :
+
+- Support structurel.
+- Support syntaxique.
+- Support sémantique.
+- Support de la projection commune.
+- Support réellement validé.
+
+Ne prétends pas qu'un domaine est couvert simplement parce que ses lignes sont conservées dans un arbre syntaxique.
+
+## 11. Phase H5 — Représentation native Huawei
+
+Construis une représentation native versionnée permettant de conserver la richesse des configurations VRP.
+
+Elle doit être indépendante de l'organisation interne des templates TTP.
+
+Inspire-toi des principes de l'enveloppe Juniper, sans imposer ses modèles spécifiques à Junos.
+
+L'enveloppe Huawei doit pouvoir représenter :
+
+```text
+HuaweiConfiguration
+├── Metadata
+├── Configuration declarations
+├── Native structured facts
+├── Effective facts
+├── Unresolved references
+├── Coverage information
+├── Diagnostics
+├── Provenance
+└── Common projection
+```
+
+Les métadonnées doivent notamment distinguer :
+
+- Modèle matériel.
+- Release logicielle.
+- Famille du système.
+- Nature de l'export.
+- Complétude déclarée et anomalies observées.
+- Identifiant de la source.
+- Qualification de la plateforme.
+- Version du parseur.
+- Version du catalogue documentaire.
+
+Ne mélange pas une information déclarée par l'utilisateur avec une information directement observée dans la configuration.
+
+Utilise des modèles typés et validés conformément aux conventions du dépôt.
+
+Ne stocke pas de manière redondante l'intégralité de la configuration dans chaque objet.
+
+## 12. Phase H6 — Normalisation et résolution sémantique
+
+Le normaliseur doit transformer les déclarations et captures syntaxiques en faits réseau interprétables.
+
+Il ne doit pas être une simple transformation de chaînes en JSON.
+
+### 12.1 États des informations
+
+Distingue explicitement :
+
+- Valeur configurée.
+- Valeur par défaut exposée dans l'export.
+- Valeur par défaut documentée mais non exposée.
+- Valeur héritée.
+- Valeur effective résolue.
+- Valeur inconnue.
+- Valeur ambiguë ou contradictoire.
+- Information non applicable.
+
+Utilise des types, des états et des métadonnées de provenance cohérents.
+
+Ne transforme pas une valeur inconnue en `false`, `0` ou collection vide.
+
+Une collection vide doit avoir une justification suffisante de complétude.
+
+### 12.2 Valeurs par défaut
+
+L'entrée principale étant `include-default`, utilise prioritairement les valeurs effectivement présentes dans cet export.
+
+Lorsque la sémantique des marqueurs est qualifiée, conserve la distinction entre paramètres configurés et paramètres par défaut exposés.
+
+Ne surcharge pas une valeur présente avec une valeur issue d'une documentation générique.
+
+Si un paramètre n'apparaît pas, sa valeur par défaut ne peut être ajoutée que lorsque :
+
+1. Le modèle et la release sont suffisamment qualifiés.
+2. La fonctionnalité et le contexte sont applicables.
+3. Une source documentaire exacte établit la valeur.
+4. Aucun conflit ou mécanisme d'héritage non résolu ne remet en cause cette valeur.
+5. La provenance documentaire est conservée.
+
+Sinon, conserve un état inconnu.
+
+N'applique aucun défaut Cisco ou Juniper à Huawei.
+
+### 12.3 Résolution des relations
+
+Résous lorsque cela est démontrable :
+
+- Interfaces vers instances VPN.
+- Interfaces vers ACL.
+- ACL vers règles.
+- Utilisateurs vers domaines ou schémas AAA.
+- Domaines vers serveurs RADIUS et HWTACACS.
+- Voisins BGP vers groupes et politiques.
+- Politiques vers filtres et listes.
+- Services vers interfaces source.
+- Associations NTP vers clés d'authentification.
+- Utilisateurs SNMP vers groupes et vues.
+- Autres références documentées.
+
+Une référence manquante doit produire un diagnostic et un état de résolution approprié.
+
+Elle ne doit jamais créer artificiellement un objet cible.
+
+### 12.4 Héritage, précédence et conflits
+
+Recherche les mécanismes Huawei de :
+
+- Templates.
+- Groupes.
+- Héritage.
+- Valeurs globales et locales.
+- Paramètres propres à une address family.
+- Surcharges.
+- Commandes d'annulation.
+
+N'implémente les règles de précédence que lorsqu'elles sont suffisamment documentées.
+
+Ne suppose pas que la dernière ligne rencontrée l'emporte systématiquement.
+
+Détecte les conflits et propage les incertitudes aux propriétés concernées.
+
+### 12.5 Normalisation des types
+
+Normalise lorsque cela préserve la sémantique :
+
+- IPv4 et IPv6.
+- Préfixes CIDR.
+- Masques de sous-réseau.
+- Wildcard masks.
+- Identifiants d'interfaces.
+- ASN.
+- Identifiants de processus.
+- Durées.
+- Ports.
+- Algorithmes.
+- Noms et références.
+
+Ne confonds pas masque de sous-réseau et wildcard mask.
+
+Ne convertis pas des unités ou des identifiants par approximation.
+
+Préserve la représentation native lorsque la conversion commune entraîne une perte de sens.
+
+## 13. Phase H7 — Projection vers RouterContractV1
+
+Inspecte intégralement les sections pertinentes de :
+
+```text
+routeur/schemas/router_contract_v1.py
+```
+
+Construis une matrice de correspondance entre :
+
+```text
+Commande Huawei
+    → Capture syntaxique
+    → Déclaration native
+    → Fait effectif
+    → Champ RouterContractV1
+```
+
+Pour chaque correspondance, indique :
+
+- Le domaine.
+- Le chemin natif.
+- Le champ canonique.
+- La transformation effectuée.
+- Les préconditions.
+- Les éventuelles pertes de sémantique.
+- Le niveau de support.
+- La référence documentaire.
+
+Réutilise RouterContractV1 sans modification par défaut.
+
+Ne force pas un concept Huawei dans un champ dont la sémantique est propre à Cisco.
+
+Les données qui ne possèdent pas de correspondance canonique fidèle doivent rester dans l'enveloppe native Huawei.
+
+Si une modification de RouterContractV1 apparaît nécessaire, documente le problème et propose une extension séparée. Ne modifie pas le contrat partagé sans autorisation supplémentaire.
+
+Ne déclare pas valide une projection qui contourne les validateurs du contrat.
+
+Assure la validation Pydantic et JSON Schema du résultat commun selon les conventions réelles du dépôt.
+
+## 14. Phase H8 — Provenance, couverture et diagnostics
+
+Le futur moteur d'audit doit pouvoir déterminer pourquoi une valeur a été produite.
+
+Chaque fait significatif doit être traçable vers :
+
+- Le fichier source.
+- Les lignes physiques.
+- Le contexte hiérarchique.
+- La commande reconnue.
+- Les transformations appliquées.
+- Les références résolues.
+- L'origine de la valeur.
+- Les limitations de qualification.
+
+Pour les valeurs dérivées ou documentées, conserve également la chaîne de résolution appropriée.
+
+Construis un rapport de couverture distinguant :
+
+1. Lignes structurelles.
+2. Commandes entièrement reconnues.
+3. Commandes partiellement reconnues.
+4. Commandes inconnues.
+5. Commandes invalides.
+6. Faits natifs produits.
+7. Faits effectifs résolus.
+8. Références non résolues.
+9. Faits projetés dans RouterContractV1.
+10. Informations conservées exclusivement dans le modèle natif.
+
+Ne calcule pas un pourcentage de couverture globale des commandes VRP sans dénominateur documentaire fiable.
+
+Distingue la couverture observée sur un corpus de la couverture théorique d'une plateforme.
+
+## 15. Phase H9 — Sécurité et confidentialité
+
+Réutilise les enseignements de J14 et J14.2.
+
+Les configurations Huawei peuvent contenir des informations sensibles dans les commandes connues comme dans les commandes inconnues.
+
+Protège notamment :
+
+- Mots de passe.
+- Secrets AAA.
+- Secrets RADIUS et HWTACACS.
+- Communautés SNMP.
+- Secrets SNMPv3.
+- Clés d'authentification NTP.
+- Clés de routage.
+- Clés prépartagées IPsec.
+- Clés privées.
+- Jetons et informations d'authentification.
+- Valeurs chiffrées ou obfusquées sensibles.
+
+Ne considère pas une valeur comme publiable simplement parce qu'elle est chiffrée.
+
+Garantis l'absence de fuite dans :
+
+- JSON publics.
+- Représentations de modèles.
+- Exceptions.
+- Logs.
+- Diagnostics.
+- Rapports de couverture.
+- Messages de validation.
+- Sorties CLI.
+- Fixtures et résultats de tests.
+
+Conserve les propriétés nécessaires à l'audit futur, telles que la présence d'un secret ou son type, sans publier sa valeur.
+
+Ne transmets aucune configuration sensible à un service externe.
+
+Ne stocke pas de secrets réels dans Git.
+
+Prévois des tests indépendants utilisant des secrets sentinelles synthétiques.
+
+Les directives inconnues doivent également être couvertes par ces tests.
+
+Ne réutilise pas aveuglément les règles de masquage Juniper : adapte-les à la syntaxe Huawei.
+
+## 16. Phase H10 — Constitution et validation du corpus
+
+Recherche des configurations Huawei exploitables depuis :
+
+- Les sources officielles.
+- Les laboratoires documentés.
+- Les dépôts GitHub publics.
+- Les ressources de parsing existantes.
+- Les fichiers locaux autorisés.
+
+Privilégie les exports complets `display current-configuration include-default` associés à un modèle et une version identifiables.
+
+Classe chaque fichier selon sa nature :
+
+- Capture authentifiée.
+- Configuration de laboratoire.
+- Exemple constructeur.
+- Configuration synthétique.
+- Source dont la provenance reste incertaine.
+
+Ne présente jamais une configuration synthétique ou documentaire comme une capture réelle.
+
+Vérifie les conditions de réutilisation et la présence de secrets avant toute intégration dans le dépôt.
+
+Maintiens un manifeste comprenant :
+
+```text
+source
+platform
+software_version
+configuration_format
+configuration_kind
+completeness
+license
+sha256
+qualification_status
+```
+
+Lorsque possible, recherche ou utilise des paires de captures du même équipement :
+
+```text
+display version
+display current-configuration
+display current-configuration include-default
+```
+
+Ces paires permettent d'étudier les défauts exposés et les différences de sérialisation.
+
+Sépare strictement :
+
+- Corpus de développement.
+- Corpus de régression.
+- Corpus indépendant de validation finale.
+
+Ne développe pas uniquement à partir des fichiers qui serviront ensuite à démontrer la fiabilité.
+
+## 17. Phase H11 — Tests et validation technique
+
+La validation doit couvrir séparément chaque couche.
+
+### 17.1 Tests structurels
+
+Vérifie notamment :
+
+- Reconstruction des blocs.
+- Imbrication.
+- Transitions de contexte.
+- Numéros de lignes.
+- Marqueurs.
+- Ordre des commandes.
+- Blocs inconnus.
+- Fichiers tronqués.
+- Variations de format documentées.
+
+### 17.2 Tests de parsing
+
+Pour chaque famille de commandes implémentée, teste :
+
+- Une syntaxe valide.
+- Les variantes documentées.
+- Les paramètres obligatoires et facultatifs.
+- Les formes `undo` pertinentes.
+- Les arguments invalides.
+- Les suffixes inconnus.
+- Les contextes incorrects.
+- Les cas ambigus.
+
+### 17.3 Tests de normalisation
+
+Vérifie notamment :
+
+- Exactitude des types.
+- Conversion des adresses et préfixes.
+- Résolution des références.
+- Valeurs par défaut.
+- Priorités.
+- Conflits.
+- Informations absentes.
+- Séparation entre déclaré et effectif.
+- Projection fidèle vers RouterContractV1.
+
+### 17.4 Tests négatifs
+
+Vérifie qu'aucun fait erroné n'est produit à partir :
+
+- D'une commande inconnue.
+- D'une commande partiellement reconnue.
+- D'un contexte incompatible.
+- D'un défaut non documenté.
+- D'un fichier incomplet.
+- D'une plateforme non qualifiée.
+- D'un héritage non résolu.
+- D'une référence inexistante.
+
+### 17.5 Tests métamorphiques et mutations
+
+Ajoute des mutations ciblées :
+
+- Variation des fins de lignes.
+- Ajout de lignes vides.
+- Variation d'espacement autorisée.
+- Insertion d'une commande inconnue.
+- Suppression d'une référence.
+- Troncature.
+- Modification d'un argument.
+- Modification d'un marqueur.
+- Inversion d'une directive lorsque la syntaxe le permet.
+
+Distingue les transformations qui doivent préserver les faits sémantiques de celles qui doivent modifier les résultats ou produire une incertitude.
+
+La provenance physique peut naturellement changer après insertion de lignes.
+
+### 17.6 Oracles indépendants
+
+Les résultats attendus doivent être déterminés à partir de la documentation, des configurations et d'un raisonnement indépendant.
+
+Ne génère jamais les résultats attendus en exécutant le parseur testé.
+
+Ne modifie pas les attentes pour masquer une erreur.
+
+Ne considère pas le passage d'une suite de tests comme une preuve de couverture exhaustive.
+
+### 17.7 Intégration de bout en bout
+
+Prévois au minimum un parcours exécutable :
+
+```text
+Fichier Huawei VRP
+        ↓
+Parsing
+        ↓
+Représentation native
+        ↓
+Normalisation
+        ↓
+Résolution des références
+        ↓
+Validation du contrat commun
+        ↓
+JSON normalisé sécurisé
+        ↓
+Rapport de couverture
+```
+
+Vérifie que les sorties sont déterministes pour une même entrée et les mêmes métadonnées, hors champs explicitement non déterministes.
+
+## 18. Phase H12 — Performances et robustesse
+
+Évite les problèmes de performances rencontrés lors des travaux Juniper.
+
+Analyse particulièrement :
+
+- Les parcours répétés du fichier brut.
+- Les scans répétés des collections de faits.
+- Les recherches de références quadratiques.
+- Les reconstructions redondantes de modèles.
+- Les expressions régulières coûteuses.
+- La duplication du texte brut.
+- Les sérialisations répétées.
+- Les profondeurs d'imbrication excessives.
+
+Privilégie :
+
+- Une analyse structurelle effectuée une seule fois.
+- Des index par domaine, contexte et identifiant.
+- Des mécanismes de résolution bornés.
+- Une construction maîtrisée des modèles.
+- Des structures de données adaptées.
+
+Mesure séparément :
+
+- Temps de parsing.
+- Temps de normalisation.
+- Temps de résolution.
+- Temps de projection.
+- Temps de sérialisation.
+- Pic mémoire.
+
+Utilise plusieurs tailles de configuration, par exemple des corpus proches de 1 000, 10 000 et 50 000 lignes, lorsque cela est pertinent.
+
+Les fichiers générés pour les tests de charge doivent être identifiés comme synthétiques.
+
+Ne fixe pas de résultats de performance fictifs.
+
+Définis des limites de ressources justifiées et teste leur comportement.
+
+Une entrée anormalement grande ou malformée doit échouer proprement, sans fuite de données ni consommation incontrôlée.
+
+## 19. Phase H13 — Intégration minimale dans le projet
+
+Fournis une API Python clairement documentée permettant :
+
+```python
+parsed = parse_huawei(configuration_text, ...)
+normalized = normalize_huawei(parsed, ...)
+```
+
+Ces signatures sont indicatives. Adapte-les aux conventions du dépôt.
+
+Fournis également une méthode simple de test local, permettant de produire :
+
+```text
+huawei_native.json
+huawei_normalized.json
+huawei_coverage.json
+```
+
+Les noms peuvent être adaptés selon les conventions existantes.
+
+L'entrée doit être explicitement sélectionnée ou positivement identifiée comme Huawei.
+
+Ne modifie pas les comportements historiques de sélection Cisco et Juniper.
+
+Une entrée ambiguë ne doit pas être automatiquement interprétée comme Huawei.
+
+L'intégration à l'interface web, aux exports PDF, au moteur d'audit et au SOAR est hors périmètre.
+
+Ne présente pas un moteur d'audit Huawei inexistant dans les options applicatives.
+
+## 20. Phase H14 — Non-régression Cisco et Juniper
+
+Avant les modifications, établis une baseline réelle des tests pertinents.
+
+Identifie les échecs historiques et conserve leur identité.
+
+Après l'implémentation Huawei :
+
+1. Exécute les tests Huawei.
+2. Exécute les tests des composants partagés éventuellement affectés.
+3. Vérifie les parcours Cisco IOS et IOS XE.
+4. Vérifie les parcours Juniper.
+5. Compare les échecs avant et après.
+6. Exécute une suite globale au jalon final si les ressources et le périmètre le permettent.
+
+La suite `routeur/tests/` doit être privilégiée pour éviter la collecte accidentelle des overlays historiques.
+
+Utilise l'environnement Python réel du projet.
+
+Ne considère pas les résultats historiques de la passation comme une baseline mesurée aujourd'hui.
+
+Si un composant partagé critique a été modifié, justifie et approfondis les vérifications correspondantes.
+
+Ne corrige pas des défauts historiques Cisco ou Juniper sans rapport avec la mission.
+
+## 21. Livrables documentaires
+
+Crée un espace documentaire Huawei cohérent, par exemple :
+
+```text
+routeur/docs/huawei/
+├── ARCHITECTURE_DECISION.md
+├── SOURCES.md
+├── COMMAND_REFERENCE.md
+├── PARSING_SPECIFICATION.md
+├── NORMALIZATION_MAPPING.md
+├── COVERAGE_REPORT.md
+├── VALIDATION_REPORT.md
+├── PERFORMANCE_REPORT.md
+└── PROGRESS.md
+```
+
+Cette liste est indicative. Évite la duplication documentaire et regroupe les informations lorsque cela est préférable.
+
+Les livrables doivent permettre de comprendre :
+
+- Pourquoi l'approche de parsing a été retenue.
+- Les formats effectivement pris en charge.
+- Les domaines implémentés.
+- Les syntaxes reconnues et leurs références.
+- Les sémantiques résolues.
+- Les valeurs par défaut utilisées.
+- Les correspondances vers RouterContractV1.
+- Les commandes inconnues.
+- Les limitations.
+- Les résultats réels des tests.
+- Les performances mesurées.
+- Les prochaines extensions nécessaires.
+
+Maintiens un checkpoint concis après chaque phase terminée.
+
+## 22. Critères d'acceptation
+
+La mission peut être considérée comme ayant livré un premier socle Huawei fonctionnel lorsque :
+
+1. Une configuration Huawei qualifiée peut être analysée de bout en bout.
+2. Les contextes hiérarchiques et les positions physiques sont conservés.
+3. Toutes les lignes pertinentes sont classifiées structurellement.
+4. Les commandes implémentées possèdent des syntaxes documentées et des tests.
+5. Les commandes inconnues ne corrompent pas les faits reconnus.
+6. Les déclarations sont distinctes des faits effectifs.
+7. Les défauts sont interprétés sans extrapolation non justifiée.
+8. Les relations entre objets sont résolues lorsque possible.
+9. Le modèle natif est typé, versionné et validé.
+10. La projection respecte RouterContractV1.
+11. Les données non projetables restent disponibles dans le modèle natif.
+12. Les secrets ne sont pas divulgués.
+13. Les tests Huawei sont exécutés et leurs résultats documentés.
+14. Les performances sont mesurées.
+15. Aucune nouvelle régression Cisco ou Juniper n'est observée dans les validations exécutées.
+16. Les limites documentaires et fonctionnelles sont explicitement recensées.
+
+Distingue ce premier socle fonctionnel d'un support complet de VRP 8.
+
+Une qualification complète nécessite des références documentaires et des configurations représentatives couvrant suffisamment les modèles et releases ciblés.
+
+## 23. Contraintes strictes
+
+- Ne pas développer le moteur d'audit Huawei dans cette mission.
+- Ne pas inventer de benchmark Huawei.
+- Ne pas modifier l'interface web.
+- Ne pas modifier RouterContractV1 sans autorisation supplémentaire.
+- Ne pas refactoriser Cisco ou Juniper sans nécessité démontrée.
+- Ne pas convertir Huawei en pseudo-configuration Cisco.
+- Ne pas introduire de LLM dans le parsing ou la normalisation à l'exécution.
+- Ne pas introduire de dépendance inutile.
+- Vérifier les licences avant toute réutilisation de code externe.
+- Ne pas modifier les instructions ou configurations globales des agents.
+- Ne pas écraser les modifications utilisateur.
+- Ne pas modifier les sources documentaires originales.
+- Ne pas utiliser de secrets réels dans les tests.
+- Ne pas effectuer de commit ou de push.
+- Ne pas annoncer de résultats non exécutés.
+- Ne pas prétendre avoir consulté des sources inaccessibles.
+
+## 24. Organisation du travail et utilisation des agents
+
+L'agent principal assure la conception, l'intégration et les modifications des fichiers partagés.
+
+Réutilise les profils d'agents existants lorsque cela est utile et autorisé par les instructions du dépôt.
+
+Un seul agent principal par défaut.
+
+Respecte la limite de délégation la plus restrictive des fichiers AGENTS.md applicables. Aucun sous-agent orchestrateur ni délégation récursive.
+
+Utilise les spécialistes uniquement pour des missions bornées, par exemple :
+
+- Recherche documentaire difficile.
+- Arbitrage entre méthodes de parsing.
+- Revue indépendante de sécurité et de validation.
+
+Évite les recherches redondantes, les lectures répétitives et les sorties excessivement longues.
+
+Avance progressivement à travers les phases autorisées, sans demander une confirmation pour chaque détail mineur.
+
+Lorsqu'un blocage documentaire empêche de qualifier une fonctionnalité, documente-le et poursuis les composants indépendants dont la faisabilité est démontrée.
+
+Ne contourne jamais un blocage en inventant une syntaxe ou une sémantique.
+
+## 25. Rapport final attendu
+
+À la fin de la mission, fournis un rapport précis comprenant :
+
+### Architecture
+
+- Approche retenue.
+- Résultats de la comparaison expérimentale.
+- Justification technique.
+
+### Implémentation
+
+- Fichiers créés.
+- Fichiers modifiés.
+- Fonctionnalités implémentées.
+- API disponible.
+- Méthode d'exécution.
+
+### Couverture
+
+- Domaines fonctionnels traités.
+- Nombre de signatures documentées et implémentées.
+- Couverture mesurée sur le corpus.
+- Commandes inconnues.
+- Domaines non couverts.
+- Compatibilité réellement qualifiée.
+
+### Validation
+
+- Tests exécutés.
+- Commandes exactes utilisées.
+- Résultats avant et après.
+- Échecs historiques.
+- Éventuels nouveaux échecs.
+- Validation de bout en bout.
+- Tests de confidentialité.
+- Résultats de non-régression.
+
+### Performances
+
+- Tailles des configurations testées.
+- Temps observés.
+- Consommation mémoire.
+- Limitations identifiées.
+
+### Limites
+
+- Sources manquantes.
+- Sémantiques non résolues.
+- Défauts non qualifiés.
+- Plateformes non validées.
+- Informations non projetables.
+
+Termine en indiquant clairement si le socle Huawei est prêt pour une campagne indépendante approfondie de validation.
+
+Ne commence pas le développement de l'audit Huawei.
+
+## 26. Instruction de démarrage
+
+Commence maintenant par inspecter le workspace, assimiler les deux documents de référence, établir la baseline pertinente et analyser les points d'intégration existants.
+
+Consolide ensuite les sources Huawei, expérimente les méthodes de parsing et développe la chaîne de parsing et de normalisation dans le périmètre autorisé.
+
+L'objectif n'est pas de produire rapidement un grand nombre de templates, mais de construire une base technique fiable, maintenable et suffisamment complète pour supporter ultérieurement un moteur d'audit Huawei rigoureux.

@@ -1,0 +1,127 @@
+<vars>
+ROW_NUMBER = "[0-9]{1,6}"
+R_1 = "[0-9.]{7,15}"
+R_2 = "(?:[0-9.]{7,15}|[0-9]{1,2})"
+R_3 = "[0-9.]{7,15}"
+R_4 = "[0-9]{1,10}"
+R_5 = "[A-Za-z0-9_.:/-]{1,128}"
+R_6 = "[0-9.]{7,15}"
+R_7 = "[0-9]{1,10}"
+R_8 = "[0-9.]{7,15}"
+R_9 = "[0-9]{1,10}"
+R_10 = "[0-9]{1,10}"
+R_11 = "[0-9.]{1,15}"
+R_12 = "[0-9.]{7,15}"
+R_13 = "[0-9.]{7,15}"
+R_14 = "[0-9]{1,10}"
+R_15 = "[0-9]{1,10}"
+R_16 = "[0-9a-fA-F.]{4,80}"
+R_17 = "level-1|level-2|level-1-2"
+R_18 = "unicast|vpnv4"
+R_19 = "[0-9.]{7,15}"
+R_20 = "[0-9.]{7,15}"
+R_21 = "[0-9.]{7,15}"
+R_22 = "[A-Za-z0-9_.:/-]{1,128}"
+R_23 = "import|export"
+R_24 = "[A-Za-z0-9_.:/-]{1,128}"
+R_25 = "permit|deny"
+R_26 = "[0-9]{1,10}"
+R_27 = "[A-Za-z0-9_.:/-]{1,128}"
+R_28 = "[0-9]{1,10}"
+R_29 = "[0-9]{1,10}"
+R_30 = "[0-9.]{7,15}"
+R_31 = "[0-9]{1,10}"
+R_32 = "[A-Za-z0-9_.:/-]{1,128}"
+</vars>
+
+<group name="static_route*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} ip route-static {{ prefix | re("R_1") }} {{ mask | re("R_2") }} {{ next_hop | re("R_3") }} VRPEND
+</group>
+
+<group name="bgp*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} bgp {{ asn | re("R_4") }} VRPEND
+</group>
+
+<group name="bgp_vpn*" method="table">
+VRPROW bgp {{ row_id | re("ROW_NUMBER") }} ipv4-family vpn-instance {{ name | re("R_5") }} VRPEND
+</group>
+
+<group name="bgp_peer*" method="table">
+VRPROW bgp {{ row_id | re("ROW_NUMBER") }} peer {{ address | re("R_6") }} as-number {{ asn | re("R_7") }} VRPEND
+</group>
+
+<group name="bgp_peer_vpn*" method="table">
+VRPROW bgp_vpn {{ row_id | re("ROW_NUMBER") }} peer {{ address | re("R_8") }} as-number {{ asn | re("R_9") }} VRPEND
+</group>
+
+<group name="ospf*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} ospf {{ id | re("R_10") }} VRPEND
+</group>
+
+<group name="ospf_area*" method="table">
+VRPROW ospf {{ row_id | re("ROW_NUMBER") }} area {{ area | re("R_11") }} VRPEND
+</group>
+
+<group name="ospf_network*" method="table">
+VRPROW ospf_area {{ row_id | re("ROW_NUMBER") }} network {{ address | re("R_12") }} {{ wildcard | re("R_13") }} VRPEND
+</group>
+
+<group name="isis_enable*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} isis enable {{ id | re("R_14") }} VRPEND
+</group>
+
+<group name="isis_p2p*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} isis circuit-type p2p VRPEND
+</group>
+
+<group name="isis*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} isis {{ id | re("R_15") }} VRPEND
+</group>
+
+<group name="isis_net*" method="table">
+VRPROW isis {{ row_id | re("ROW_NUMBER") }} network-entity {{ net | re("R_16") }} VRPEND
+</group>
+
+<group name="isis_level*" method="table">
+VRPROW isis {{ row_id | re("ROW_NUMBER") }} is-level {{ level_name | re("R_17") }} VRPEND
+</group>
+
+<group name="bgp_family*" method="table">
+VRPROW bgp {{ row_id | re("ROW_NUMBER") }} ipv4-family {{ family | re("R_18") }} VRPEND
+</group>
+
+<group name="bgp_router_id*" method="table">
+VRPROW bgp {{ row_id | re("ROW_NUMBER") }} router-id {{ address | re("R_19") }} VRPEND
+</group>
+
+<group name="bgp_peer_enable*" method="table">
+VRPROW bgp_family {{ row_id | re("ROW_NUMBER") }} peer {{ address | re("R_20") }} enable VRPEND
+</group>
+
+<group name="bgp_peer_policy*" method="table">
+VRPROW bgp_family {{ row_id | re("ROW_NUMBER") }} peer {{ address | re("R_21") }} route-policy {{ name | re("R_22") }} {{ direction | re("R_23") }} VRPEND
+</group>
+
+<group name="route_policy*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} route-policy {{ name | re("R_24") }} {{ action | re("R_25") }} node {{ id | re("R_26") }} VRPEND
+</group>
+
+<group name="policy_prefix*" method="table">
+VRPROW route_policy {{ row_id | re("ROW_NUMBER") }} if-match ip-prefix {{ name | re("R_27") }} VRPEND
+</group>
+
+<group name="policy_local_pref*" method="table">
+VRPROW route_policy {{ row_id | re("ROW_NUMBER") }} apply local-preference {{ count | re("R_28") }} VRPEND
+</group>
+
+<group name="policy_cost*" method="table">
+VRPROW route_policy {{ row_id | re("ROW_NUMBER") }} apply cost {{ count | re("R_29") }} VRPEND
+</group>
+
+<group name="ospf_router_id*" method="table">
+VRPROW ospf {{ row_id | re("ROW_NUMBER") }} router-id {{ address | re("R_30") }} VRPEND
+</group>
+
+<group name="vpn_import_ospf*" method="table">
+VRPROW bgp_vpn {{ row_id | re("ROW_NUMBER") }} import-route ospf {{ id | re("R_31") }} route-policy {{ name | re("R_32") }} VRPEND
+</group>

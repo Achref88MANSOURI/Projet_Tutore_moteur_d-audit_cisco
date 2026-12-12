@@ -1,0 +1,124 @@
+<vars>
+ROW_NUMBER = "[0-9]{1,6}"
+R_1 = "[A-Za-z0-9_.:/-]{1,128}"
+R_2 = "[0-9]{1,2}"
+R_3 = "[A-Za-z0-9_.:/-]{1,128}"
+R_4 = "telnet|ssh"
+R_5 = "[A-Za-z0-9_.:/-]{1,128}"
+R_6 = "[A-Za-z0-9_.:/-]{1,128}"
+R_7 = "[^\\r\\n]+"
+R_8 = "[A-Za-z0-9_.:/-]{1,128}"
+R_9 = "[A-Za-z0-9_.:/-]{1,128}"
+R_10 = "[A-Za-z0-9_.:/-]{1,128}"
+R_11 = "[A-Za-z0-9_.:/-]{1,128}"
+R_12 = "(?:local|radius|hwtacacs|none)(?:[ ]+(?:local|radius|hwtacacs|none))*"
+R_13 = "[A-Za-z0-9_.:/-]{1,128}"
+R_14 = "[A-Za-z0-9_.:/-]{1,128}"
+R_15 = "[A-Za-z0-9_.:/-]{1,128}"
+R_16 = "[A-Za-z0-9_.:/-]{1,128}"
+R_17 = "[A-Za-z0-9_.:/-]{1,128}"
+R_18 = "[A-Za-z0-9_.:/-]{1,128}"
+R_19 = "[0-9.]{7,15}"
+R_20 = "[0-9]{1,5}"
+R_21 = "[0-9.]{7,15}"
+R_22 = "[0-9]{1,5}"
+R_23 = "[^\\r\\n]+"
+R_24 = "[A-Za-z0-9_.:/-]{1,128}"
+R_25 = "[0-9.]{7,15}"
+R_26 = "[0-9.]{7,15}"
+R_27 = "[0-9.]{7,15}"
+R_28 = "[^\\r\\n]+"
+</vars>
+
+<group name="aaa*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} aaa VRPEND
+</group>
+
+<group name="user_level*" method="table">
+VRPROW aaa {{ row_id | re("ROW_NUMBER") }} local-user {{ name | re("R_1") }} level {{ level | re("R_2") }} VRPEND
+</group>
+
+<group name="user_service*" method="table">
+VRPROW aaa {{ row_id | re("ROW_NUMBER") }} local-user {{ name | re("R_3") }} service-type {{ service | re("R_4") }} VRPEND
+</group>
+
+<group name="user_password*" method="table">
+VRPROW aaa {{ row_id | re("ROW_NUMBER") }} local-user {{ name | re("R_5") }} password VRPEND
+VRPROW aaa {{ row_id | re("ROW_NUMBER") }} local-user {{ name | re("R_6") }} password {{ discard_secret | re("R_7") }} VRPEND
+</group>
+
+<group name="auth_scheme*" method="table">
+VRPROW aaa {{ row_id | re("ROW_NUMBER") }} authentication-scheme {{ name | re("R_8") }} VRPEND
+</group>
+
+<group name="authz_scheme*" method="table">
+VRPROW aaa {{ row_id | re("ROW_NUMBER") }} authorization-scheme {{ name | re("R_9") }} VRPEND
+</group>
+
+<group name="acct_scheme*" method="table">
+VRPROW aaa {{ row_id | re("ROW_NUMBER") }} accounting-scheme {{ name | re("R_10") }} VRPEND
+</group>
+
+<group name="aaa_domain*" method="table">
+VRPROW aaa {{ row_id | re("ROW_NUMBER") }} domain {{ name | re("R_11") }} VRPEND
+</group>
+
+<group name="aaa_auth_modes*" method="table">
+VRPROW auth_scheme {{ row_id | re("ROW_NUMBER") }} authentication-mode {{ modes | re("R_12") }} VRPEND
+</group>
+
+<group name="domain_auth*" method="table">
+VRPROW aaa_domain {{ row_id | re("ROW_NUMBER") }} authentication-scheme {{ name | re("R_13") }} VRPEND
+</group>
+
+<group name="domain_authz*" method="table">
+VRPROW aaa_domain {{ row_id | re("ROW_NUMBER") }} authorization-scheme {{ name | re("R_14") }} VRPEND
+</group>
+
+<group name="domain_acct*" method="table">
+VRPROW aaa_domain {{ row_id | re("ROW_NUMBER") }} accounting-scheme {{ name | re("R_15") }} VRPEND
+</group>
+
+<group name="domain_radius*" method="table">
+VRPROW aaa_domain {{ row_id | re("ROW_NUMBER") }} radius-server group {{ name | re("R_16") }} VRPEND
+</group>
+
+<group name="domain_tacacs*" method="table">
+VRPROW aaa_domain {{ row_id | re("ROW_NUMBER") }} hwtacacs-server {{ name | re("R_17") }} VRPEND
+</group>
+
+<group name="radius_group*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} radius-server group {{ name | re("R_18") }} VRPEND
+</group>
+
+<group name="radius_auth*" method="table">
+VRPROW radius_group {{ row_id | re("ROW_NUMBER") }} radius-server authentication {{ address | re("R_19") }} {{ port | re("R_20") }} VRPEND
+</group>
+
+<group name="radius_acct*" method="table">
+VRPROW radius_group {{ row_id | re("ROW_NUMBER") }} radius-server accounting {{ address | re("R_21") }} {{ port | re("R_22") }} VRPEND
+</group>
+
+<group name="radius_secret*" method="table">
+VRPROW radius_group {{ row_id | re("ROW_NUMBER") }} radius-server shared-key {{ discard_secret | re("R_23") }} VRPEND
+</group>
+
+<group name="tacacs_template*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} hwtacacs-server template {{ name | re("R_24") }} VRPEND
+</group>
+
+<group name="tacacs_auth*" method="table">
+VRPROW tacacs_template {{ row_id | re("ROW_NUMBER") }} hwtacacs-server authentication {{ address | re("R_25") }} VRPEND
+</group>
+
+<group name="tacacs_authz*" method="table">
+VRPROW tacacs_template {{ row_id | re("ROW_NUMBER") }} hwtacacs-server authorization {{ address | re("R_26") }} VRPEND
+</group>
+
+<group name="tacacs_acct*" method="table">
+VRPROW tacacs_template {{ row_id | re("ROW_NUMBER") }} hwtacacs-server accounting {{ address | re("R_27") }} VRPEND
+</group>
+
+<group name="tacacs_secret*" method="table">
+VRPROW tacacs_template {{ row_id | re("ROW_NUMBER") }} hwtacacs-server shared-key {{ discard_secret | re("R_28") }} VRPEND
+</group>

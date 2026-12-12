@@ -1,0 +1,153 @@
+<vars>
+ROW_NUMBER = "[0-9]{1,6}"
+R_1 = "[0-9]{1,5}"
+R_2 = "[0-9]{1,5}"
+R_3 = "aaa|password"
+R_4 = "ssh|telnet|all"
+R_5 = "[0-9]{1,5}"
+R_6 = "[0-9]{1,5}"
+R_7 = "[0-9]{1,5}"
+R_8 = "[0-9]{1,6}"
+R_9 = "[0-9]{1,6}"
+R_10 = "[0-9]{1,2}"
+R_11 = "[0-9]{1,5}"
+R_12 = "[0-9]{1,5}"
+R_13 = "[0-9]{1,5}"
+R_14 = "[0-9]{1,6}"
+R_15 = "[0-9]{1,6}"
+R_16 = "[0-9]{1,2}"
+R_17 = "[0-9]{1,5}"
+R_18 = "[0-9]{1,5}"
+R_19 = "(?:aes(?:128|192|256)_ctr|aes(?:128|256)_gcm)(?: (?:aes(?:128|192|256)_ctr|aes(?:128|256)_gcm))*"
+R_20 = "sha2_(?:256|512)(?: sha2_(?:256|512))*"
+R_21 = "(?:dh_group_exchange_sha256|dh_group16_sha512)(?: (?:dh_group_exchange_sha256|dh_group16_sha512))*"
+R_22 = "rsa_sha2_(?:256|512)(?: rsa_sha2_(?:256|512))*"
+R_23 = "[0-9]{1,5}"
+R_24 = "[A-Za-z0-9_.:/-]{1,128}"
+R_25 = "[A-Za-z0-9_.:/-]{1,128}"
+R_26 = "rsa|password"
+R_27 = "[A-Za-z0-9_.:/-]{1,128}"
+R_28 = "stelnet|sftp"
+</vars>
+
+<group name="vty*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} user-interface vty {{ first | re("R_1") }} {{ last | re("R_2") }} VRPEND
+</group>
+
+<group name="authentication*" method="table">
+VRPROW vty {{ row_id | re("ROW_NUMBER") }} authentication-mode {{ mode | re("R_3") }} VRPEND
+</group>
+
+<group name="protocol*" method="table">
+VRPROW vty {{ row_id | re("ROW_NUMBER") }} protocol inbound {{ protocol | re("R_4") }} VRPEND
+</group>
+
+<group name="vty_acl*" method="table">
+VRPROW vty {{ row_id | re("ROW_NUMBER") }} acl {{ id | re("R_5") }} inbound VRPEND
+</group>
+
+<group name="stelnet*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} stelnet server enable VRPEND
+</group>
+
+<group name="stelnet_undo*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} undo stelnet server enable VRPEND
+</group>
+
+<group name="snetconf*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} snetconf server enable VRPEND
+</group>
+
+<group name="ssh_legacy*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} undo ssh server compatible-ssh1x enable VRPEND
+</group>
+
+<group name="ssh_rsa_min*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} ssh server rsa-key min-length {{ bits | re("R_6") }} VRPEND
+</group>
+
+<group name="ssh_dh_min*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} ssh server dh-exchange min-len {{ bits | re("R_7") }} VRPEND
+</group>
+
+<group name="ssh_source_all*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} undo ssh server-source all-interface VRPEND
+</group>
+
+<group name="ssh_source_all_v6*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} undo ssh ipv6 server-source all-interface VRPEND
+</group>
+
+<group name="telnet_disable*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} undo telnet server enable VRPEND
+</group>
+
+<group name="vty_timeout*" method="table">
+VRPROW vty {{ row_id | re("ROW_NUMBER") }} idle-timeout {{ minutes | re("R_8") }} VRPEND
+VRPROW vty {{ row_id | re("ROW_NUMBER") }} idle-timeout {{ minutes | re("R_9") }} {{ seconds | re("R_10") }} VRPEND
+</group>
+
+<group name="vty_max*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} user-interface maximum-vty {{ count | re("R_11") }} VRPEND
+</group>
+
+<group name="console*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} user-interface con {{ index | re("R_12") }} VRPEND
+</group>
+
+<group name="aux*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} user-interface aux {{ index | re("R_13") }} VRPEND
+</group>
+
+<group name="console_timeout*" method="table">
+VRPROW console {{ row_id | re("ROW_NUMBER") }} idle-timeout {{ minutes | re("R_14") }} VRPEND
+VRPROW console {{ row_id | re("ROW_NUMBER") }} idle-timeout {{ minutes | re("R_15") }} {{ seconds | re("R_16") }} VRPEND
+</group>
+
+<group name="vty_screen_length*" method="table">
+VRPROW vty {{ row_id | re("ROW_NUMBER") }} screen-length {{ count | re("R_17") }} VRPEND
+</group>
+
+<group name="vty_history_size*" method="table">
+VRPROW vty {{ row_id | re("ROW_NUMBER") }} history-command max-size {{ count | re("R_18") }} VRPEND
+</group>
+
+<group name="ssh_cipher*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} ssh server cipher {{ algorithms | re("R_19") }} VRPEND
+</group>
+
+<group name="ssh_hmac*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} ssh server hmac {{ algorithms | re("R_20") }} VRPEND
+</group>
+
+<group name="ssh_kex*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} ssh server key-exchange {{ algorithms | re("R_21") }} VRPEND
+</group>
+
+<group name="ssh_publickey*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} ssh server publickey {{ algorithms | re("R_22") }} VRPEND
+</group>
+
+<group name="ssh_acl*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} ssh server acl {{ id | re("R_23") }} VRPEND
+</group>
+
+<group name="ssh_source_all_positive*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} ssh server-source all-interface VRPEND
+</group>
+
+<group name="ssh_user*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} ssh user {{ name | re("R_24") }} VRPEND
+</group>
+
+<group name="ssh_user_auth*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} ssh user {{ name | re("R_25") }} authentication-type {{ mode | re("R_26") }} VRPEND
+</group>
+
+<group name="ssh_user_service*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} ssh user {{ name | re("R_27") }} service-type {{ service | re("R_28") }} VRPEND
+</group>
+
+<group name="sftp_enable*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} sftp server enable VRPEND
+</group>

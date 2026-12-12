@@ -477,3 +477,17 @@ Pour la normalisation seule :
 Dans le dashboard local, choisir Juniper Junos, la source et sa complétude, puis le profil CIS. Le contexte JSON et les captures manuelles restent séparés. Le serveur écoute sur `127.0.0.1:8000`; aucun accès à un routeur ni aucune remédiation ne sont exécutés. L'API `/api/analyze` utilise les mêmes champs, avec `os_family: "junos"` et `benchmark: "CIS_JUNIPER_OS_V2_1_0"`.
 
 Documentation : [architecture](docs/juniper/ARCHITECTURE_DECISION.md), [mapping](docs/juniper/NORMALIZATION_MAPPING.md), [preuves opérationnelles](docs/juniper/OPERATIONAL_EVIDENCE.md), [matrice CIS](docs/juniper/CIS_CONTROL_MATRIX.json), [sources](docs/juniper/SOURCES.md), [checkpoint](docs/juniper/PROGRESS.md). Les versions historiques du benchmark ne constituent pas une validation de toutes les versions Junos; les exigences cryptographiques de 2020 sont signalées séparément d'une politique moderne.
+
+## Huawei VRP 8 — parsing et normalisation
+
+Le pipeline `huawei_vrp8` utilise TTP pour traiter les exports UTF-8 de `display current-configuration include-default`. Il reconnaît un sous-ensemble documentaire pour NetEngine 8000 M14, M8 et M4 sur `V800R023C00SPC500`. NE40E est accessible pour le diagnostic natif, avec une qualification de projection indéterminée. Les exports ordinaires, `all` et `inactive` sont disponibles pour l'examen des déclarations et des marqueurs.
+
+```powershell
+.\.venv\Scripts\python.exe routeur/cli.py routeur/tests/huawei_fixtures/synthetic_basic.cfg --output tmp/huawei-example --os-family huawei_vrp8 --platform 'NetEngine 8000 M8' --release V800R023C00SPC500 --export-kind include-default
+```
+
+`normalized.json` contient les déclarations Huawei, les faits natifs, les diagnostics de qualification et le champ `common`. Ce dernier contient la projection partielle validée de RouterContractV1 ou `null`. Les lignes physiques restent disponibles dans `parsed.statements` et `facts[].lines`. L'option `--os-family auto` reconnaît un en-tête VRP 8 ou un écho caractéristique, et un fragment constitué d'interfaces demande une sélection explicite. Indiquer la complétude uniquement si elle est établie par la collecte.
+
+Depuis le dossier `routeur`, `from huawei import normalize_configuration` fournit l'enveloppe Pydantic. Les fonctions `parse_huawei` et `normalize_huawei` permettent d'inspecter chaque étape. `cli.normalize()` et `cli.convert_file()` acceptent `os_family="huawei_vrp8"` avec les mêmes métadonnées. Le mode `python -m huawei` fournit trois fichiers de diagnostic natif, projection et couverture.
+
+Les chemins d'audit restent dédiés à Cisco et Junos. Voir [la couverture Huawei](docs/huawei/COVERAGE_REPORT.md), [les mappings](docs/huawei/NORMALIZATION_MAPPING.md) et [les tests reproductibles](docs/huawei/VALIDATION_REPORT.md).

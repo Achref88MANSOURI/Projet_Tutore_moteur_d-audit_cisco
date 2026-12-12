@@ -1,0 +1,33 @@
+{
+  "python": "3.13.5",
+  "rules": 160,
+  "candidate_only": 65,
+  "synthetic": [
+    {
+      "lines": 1000,
+      "parse_s": 0.0598,
+      "normalize_including_projection_s": 0.0489,
+      "serialize_s": 0.0033,
+      "total_s": 0.112,
+      "peak_mib": 2.44
+    },
+    {
+      "lines": 10000,
+      "parse_s": 0.6091,
+      "normalize_including_projection_s": 0.5157,
+      "serialize_s": 0.0269,
+      "total_s": 1.1518,
+      "peak_mib": 24.17
+    },
+    {
+      "lines": 49999,
+      "parse_s": 2.7354,
+      "normalize_including_projection_s": 2.499,
+      "serialize_s": 0.1146,
+      "total_s": 5.349,
+      "peak_mib": 120.89
+    }
+  ],
+  "contract_validation": false,
+  "corpus": "Synthetic unique LoopBack interfaces, IPv4 addresses, separators; not comparable to earlier versions unless corpus generation is identical."
+}

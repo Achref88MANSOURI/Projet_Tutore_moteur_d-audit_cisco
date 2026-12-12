@@ -1,0 +1,9 @@
+{
+  "file": "synthetic_basic.cfg",
+  "sha256": "af09031086d24977f67a67dedc6515738054196eb6b5794db9ff3215d3cfaad2",
+  "kind": "synthetic",
+  "platform_assumption": "NetEngine 8000 M8",
+  "release_assumption": "V800R023C00SPC500",
+  "export_kind_assumption": "include-default",
+  "authenticated": false
+}

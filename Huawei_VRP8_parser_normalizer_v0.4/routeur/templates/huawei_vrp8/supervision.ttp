@@ -1,0 +1,80 @@
+<vars>
+ROW_NUMBER = "[0-9]{1,6}"
+R_1 = "[0-9.]{7,15}"
+R_2 = "[0-9]{1,10}"
+R_3 = "[0-9.]{7,15}"
+R_4 = "[0-9]{1,10}"
+R_5 = "[0-9]{1,10}"
+R_6 = "hmac-sha256"
+R_7 = "[^ ]+"
+R_8 = "[0-9]{1,2}"
+R_9 = "[0-9]{1,10}"
+R_10 = "v1|v2c|v3|all"
+R_11 = "read|write"
+R_12 = "[^\\r\\n]+"
+R_13 = "[0-9.]{7,15}"
+</vars>
+
+<group name="snmp_source_all*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} undo snmp-agent protocol source-status all-interface VRPEND
+</group>
+
+<group name="lldp*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} lldp enable VRPEND
+</group>
+
+<group name="ntp_auth*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} ntp-service authentication enable VRPEND
+</group>
+
+<group name="ntp_server*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} ntp-service unicast-server {{ address | re("R_1") }} authentication-keyid {{ id | re("R_2") }} VRPEND
+</group>
+
+<group name="ntp_server_plain*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} ntp-service unicast-server {{ address | re("R_3") }} VRPEND
+</group>
+
+<group name="ntp_trusted*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} ntp-service trusted authentication-keyid {{ id | re("R_4") }} VRPEND
+</group>
+
+<group name="ntp_key*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} ntp-service authentication-keyid {{ id | re("R_5") }} authentication-mode {{ algorithm | re("R_6") }} {{ discard_secret | re("R_7") }} VRPEND
+</group>
+
+<group name="ntp_refclock*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} ntp-service refclock-master {{ stratum | re("R_8") }} VRPEND
+</group>
+
+<group name="ntp_server_enabled*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} undo ntp-service server disable VRPEND
+</group>
+
+<group name="ntp_trust*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} ntp-service reliable authentication-keyid {{ id | re("R_9") }} VRPEND
+</group>
+
+<group name="snmp*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} snmp-agent VRPEND
+</group>
+
+<group name="info_center*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} info-center enable VRPEND
+</group>
+
+<group name="snmp_versions*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} snmp-agent sys-info version {{ versions | re("R_10") }} VRPEND
+</group>
+
+<group name="snmp_community*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} snmp-agent community {{ access | re("R_11") }} {{ discard_secret | re("R_12") }} VRPEND
+</group>
+
+<group name="syslog_host*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} info-center loghost {{ address | re("R_13") }} VRPEND
+</group>
+
+<group name="session_log*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} undo info-center session log disable VRPEND
+</group>

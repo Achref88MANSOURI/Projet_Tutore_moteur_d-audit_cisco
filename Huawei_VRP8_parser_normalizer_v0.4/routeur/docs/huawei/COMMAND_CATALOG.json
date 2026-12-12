@@ -1,0 +1,1282 @@
+[
+  {
+    "id": "hostname",
+    "context": "root",
+    "pattern": "sysname (?P<name>[A-Za-z0-9_.:/-]{1,128})",
+    "source": "S1",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "interface",
+    "context": "root",
+    "pattern": "interface (?P<name>[A-Za-z0-9_.:/-]{1,128}(?: [0-9]{1,8})?)",
+    "source": "S1/S11",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "vlan",
+    "context": "root",
+    "pattern": "vlan (?P<id>[0-9]{1,4})",
+    "source": "S11",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "ipv4",
+    "context": "interface",
+    "pattern": "ip address (?P<address>[0-9.]{7,15}) (?P<mask>(?:[0-9.]{7,15}|[0-9]{1,2}))",
+    "source": "S1/S11",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "ipv6",
+    "context": "interface",
+    "pattern": "ipv6 address (?P<ipv6>[0-9A-Fa-f:]{2,39}) (?P<prefix_length>[0-9]{1,3})",
+    "source": "S12",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "static_route",
+    "context": "root",
+    "pattern": "ip route-static (?P<prefix>[0-9.]{7,15}) (?P<mask>(?:[0-9.]{7,15}|[0-9]{1,2})) (?P<next_hop>[0-9.]{7,15})",
+    "source": "S1",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "aaa",
+    "context": "root",
+    "pattern": "aaa",
+    "source": "S1",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "user_level",
+    "context": "aaa",
+    "pattern": "local-user (?P<name>[A-Za-z0-9_.:/-]{1,128}) level (?P<level>[0-9]{1,2})",
+    "source": "S1",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "user_service",
+    "context": "aaa",
+    "pattern": "local-user (?P<name>[A-Za-z0-9_.:/-]{1,128}) service-type (?P<service>telnet|ssh)",
+    "source": "S1",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "user_password",
+    "context": "aaa",
+    "pattern": "local-user (?P<name>[A-Za-z0-9_.:/-]{1,128}) password(?: .+)?",
+    "source": "S1",
+    "sensitive": true,
+    "candidate_only": true
+  },
+  {
+    "id": "vty",
+    "context": "root",
+    "pattern": "user-interface vty (?P<first>[0-9]{1,5}) (?P<last>[0-9]{1,5})",
+    "source": "S1",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "authentication",
+    "context": "vty",
+    "pattern": "authentication-mode (?P<mode>aaa|password)",
+    "source": "S1",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "protocol",
+    "context": "vty",
+    "pattern": "protocol inbound (?P<protocol>ssh|telnet|all)",
+    "source": "S1",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "vty_acl",
+    "context": "vty",
+    "pattern": "acl (?P<id>[0-9]{1,5}) inbound",
+    "source": "S1",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "acl",
+    "context": "root",
+    "pattern": "acl (?:number )?(?P<id>[0-9]{1,5})",
+    "source": "S1",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "acl_rule",
+    "context": "acl",
+    "pattern": "rule (?:(?P<id>[0-9]{1,9}) )?(?P<action>permit|deny) source (?P<address>[0-9.]{7,15}) (?P<wildcard>[0-9.]{7,15}|0)",
+    "source": "S1/S18",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "acl_any",
+    "context": "acl",
+    "pattern": "rule (?:(?P<id>[0-9]{1,9}) )?(?P<action>permit|deny) source any",
+    "source": "S18",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "vpn_instance",
+    "context": "root",
+    "pattern": "ip vpn-instance (?P<name>[A-Za-z0-9_.:/-]{1,128})",
+    "source": "S12",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "vpn_family",
+    "context": "vpn_instance",
+    "pattern": "(?P<family>ipv4-family|ipv6-family)",
+    "source": "S1",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "vpn_binding",
+    "context": "interface",
+    "pattern": "ip binding vpn-instance (?P<name>[A-Za-z0-9_.:/-]{1,128})",
+    "source": "S1",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "stelnet",
+    "context": "root",
+    "pattern": "stelnet server enable",
+    "source": "S1",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "stelnet_undo",
+    "context": "root",
+    "pattern": "undo stelnet server enable",
+    "source": "S8",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "snetconf",
+    "context": "root",
+    "pattern": "snetconf server enable",
+    "source": "S1",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "ssh_legacy",
+    "context": "root",
+    "pattern": "undo ssh server compatible-ssh1x enable",
+    "source": "S1",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "ssh_rsa_min",
+    "context": "root",
+    "pattern": "ssh server rsa-key min-length (?P<bits>[0-9]{1,5})",
+    "source": "S1",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "ssh_dh_min",
+    "context": "root",
+    "pattern": "ssh server dh-exchange min-len (?P<bits>[0-9]{1,5})",
+    "source": "S1",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "ssh_source_all",
+    "context": "root",
+    "pattern": "undo ssh server-source all-interface",
+    "source": "S1",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "ssh_source_all_v6",
+    "context": "root",
+    "pattern": "undo ssh ipv6 server-source all-interface",
+    "source": "S1",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "telnet_disable",
+    "context": "root",
+    "pattern": "undo telnet server enable",
+    "source": "S1",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "snmp_source_all",
+    "context": "root",
+    "pattern": "undo snmp-agent protocol source-status all-interface",
+    "source": "S1",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "lldp",
+    "context": "root",
+    "pattern": "lldp enable",
+    "source": "S1",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "icmp_timestamp",
+    "context": "root",
+    "pattern": "undo icmp name timestamp-reply send",
+    "source": "S1",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "shutdown_undo",
+    "context": "interface",
+    "pattern": "undo shutdown",
+    "source": "S6",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "ntp_auth",
+    "context": "root",
+    "pattern": "ntp-service authentication enable",
+    "source": "S18",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "ntp_server",
+    "context": "root",
+    "pattern": "ntp-service unicast-server (?P<address>[0-9.]{7,15}) authentication-keyid (?P<id>[0-9]{1,10})",
+    "source": "S18",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "ntp_server_plain",
+    "context": "root",
+    "pattern": "ntp-service unicast-server (?P<address>[0-9.]{7,15})",
+    "source": "S18",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "ntp_trusted",
+    "context": "root",
+    "pattern": "ntp-service trusted authentication-keyid (?P<id>[0-9]{1,10})",
+    "source": "S18",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "ntp_key",
+    "context": "root",
+    "pattern": "ntp-service authentication-keyid (?P<id>[0-9]{1,10}) authentication-mode (?P<algorithm>hmac-sha256) [^ ]+",
+    "source": "S18",
+    "sensitive": true,
+    "candidate_only": false
+  },
+  {
+    "id": "ntp_refclock",
+    "context": "root",
+    "pattern": "ntp-service refclock-master (?P<stratum>[0-9]{1,2})",
+    "source": "S18",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "ntp_server_enabled",
+    "context": "root",
+    "pattern": "undo ntp-service server disable",
+    "source": "S18",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "ntp_trust",
+    "context": "root",
+    "pattern": "ntp-service reliable authentication-keyid (?P<id>[0-9]{1,10})",
+    "source": "S6",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "snmp",
+    "context": "root",
+    "pattern": "snmp-agent",
+    "source": "S6",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "info_center",
+    "context": "root",
+    "pattern": "info-center enable",
+    "source": "S6",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "bgp",
+    "context": "root",
+    "pattern": "bgp (?P<asn>[0-9]{1,10})",
+    "source": "S7",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "bgp_vpn",
+    "context": "bgp",
+    "pattern": "ipv4-family vpn-instance (?P<name>[A-Za-z0-9_.:/-]{1,128})",
+    "source": "S7",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "bgp_peer",
+    "context": "bgp",
+    "pattern": "peer (?P<address>[0-9.]{7,15}) as-number (?P<asn>[0-9]{1,10})",
+    "source": "S7",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "bgp_peer_vpn",
+    "context": "bgp_vpn",
+    "pattern": "peer (?P<address>[0-9.]{7,15}) as-number (?P<asn>[0-9]{1,10})",
+    "source": "S7",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "vty_timeout",
+    "context": "vty",
+    "pattern": "idle-timeout (?P<minutes>[0-9]{1,6})(?: (?P<seconds>[0-9]{1,2}))?",
+    "source": "S19",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "vty_max",
+    "context": "root",
+    "pattern": "user-interface maximum-vty (?P<count>[0-9]{1,5})",
+    "source": "S19",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "console",
+    "context": "root",
+    "pattern": "user-interface con (?P<index>[0-9]{1,5})",
+    "source": "S19",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "aux",
+    "context": "root",
+    "pattern": "user-interface aux (?P<index>[0-9]{1,5})",
+    "source": "S19",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "console_timeout",
+    "context": "console",
+    "pattern": "idle-timeout (?P<minutes>[0-9]{1,6})(?: (?P<seconds>[0-9]{1,2}))?",
+    "source": "S19",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "vty_screen_length",
+    "context": "vty",
+    "pattern": "screen-length (?P<count>[0-9]{1,5})",
+    "source": "S19",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "vty_history_size",
+    "context": "vty",
+    "pattern": "history-command max-size (?P<count>[0-9]{1,5})",
+    "source": "S19",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "ssh_cipher",
+    "context": "root",
+    "pattern": "ssh server cipher (?P<algorithms>(?:aes(?:128|192|256)_ctr|aes(?:128|256)_gcm)(?: (?:aes(?:128|192|256)_ctr|aes(?:128|256)_gcm))*)",
+    "source": "S19",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "ssh_hmac",
+    "context": "root",
+    "pattern": "ssh server hmac (?P<algorithms>sha2_(?:256|512)(?: sha2_(?:256|512))*)",
+    "source": "S19",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "ssh_kex",
+    "context": "root",
+    "pattern": "ssh server key-exchange (?P<algorithms>(?:dh_group_exchange_sha256|dh_group16_sha512)(?: (?:dh_group_exchange_sha256|dh_group16_sha512))*)",
+    "source": "S19",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "ssh_publickey",
+    "context": "root",
+    "pattern": "ssh server publickey (?P<algorithms>rsa_sha2_(?:256|512)(?: rsa_sha2_(?:256|512))*)",
+    "source": "S19",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "ssh_acl",
+    "context": "root",
+    "pattern": "ssh server acl (?P<id>[0-9]{1,5})",
+    "source": "S19",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "ssh_source_all_positive",
+    "context": "root",
+    "pattern": "ssh server-source all-interface",
+    "source": "S19",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "ssh_user",
+    "context": "root",
+    "pattern": "ssh user (?P<name>[A-Za-z0-9_.:/-]{1,128})",
+    "source": "S19",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "ssh_user_auth",
+    "context": "root",
+    "pattern": "ssh user (?P<name>[A-Za-z0-9_.:/-]{1,128}) authentication-type (?P<mode>rsa|password)",
+    "source": "S19",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "ssh_user_service",
+    "context": "root",
+    "pattern": "ssh user (?P<name>[A-Za-z0-9_.:/-]{1,128}) service-type (?P<service>stelnet|sftp)",
+    "source": "S19",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "sftp_enable",
+    "context": "root",
+    "pattern": "sftp server enable",
+    "source": "S19",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "ospf",
+    "context": "root",
+    "pattern": "ospf (?P<id>[0-9]{1,10})",
+    "source": "S20",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "ospf_area",
+    "context": "ospf",
+    "pattern": "area (?P<area>[0-9.]{1,15})",
+    "source": "S20",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "ospf_network",
+    "context": "ospf_area",
+    "pattern": "network (?P<address>[0-9.]{7,15}) (?P<wildcard>[0-9.]{7,15})",
+    "source": "S20",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "mpls",
+    "context": "root",
+    "pattern": "mpls",
+    "source": "S19",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "mpls_te",
+    "context": "mpls",
+    "pattern": "mpls te",
+    "source": "S19",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "mpls_rsvp",
+    "context": "mpls",
+    "pattern": "mpls rsvp-te",
+    "source": "S19",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "mpls_ldp",
+    "context": "root",
+    "pattern": "mpls ldp",
+    "source": "S19",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "auth_scheme",
+    "context": "aaa",
+    "pattern": "authentication-scheme (?P<name>[A-Za-z0-9_.:/-]{1,128})",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "authz_scheme",
+    "context": "aaa",
+    "pattern": "authorization-scheme (?P<name>[A-Za-z0-9_.:/-]{1,128})",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "acct_scheme",
+    "context": "aaa",
+    "pattern": "accounting-scheme (?P<name>[A-Za-z0-9_.:/-]{1,128})",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "aaa_domain",
+    "context": "aaa",
+    "pattern": "domain (?P<name>[A-Za-z0-9_.:/-]{1,128})",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "aaa_auth_modes",
+    "context": "auth_scheme",
+    "pattern": "authentication-mode (?P<modes>(?:local|radius|hwtacacs|none)(?: (?:local|radius|hwtacacs|none))*)",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "domain_auth",
+    "context": "aaa_domain",
+    "pattern": "authentication-scheme (?P<name>[A-Za-z0-9_.:/-]{1,128})",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "domain_authz",
+    "context": "aaa_domain",
+    "pattern": "authorization-scheme (?P<name>[A-Za-z0-9_.:/-]{1,128})",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "domain_acct",
+    "context": "aaa_domain",
+    "pattern": "accounting-scheme (?P<name>[A-Za-z0-9_.:/-]{1,128})",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "domain_radius",
+    "context": "aaa_domain",
+    "pattern": "radius-server group (?P<name>[A-Za-z0-9_.:/-]{1,128})",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "domain_tacacs",
+    "context": "aaa_domain",
+    "pattern": "hwtacacs-server (?P<name>[A-Za-z0-9_.:/-]{1,128})",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "radius_group",
+    "context": "root",
+    "pattern": "radius-server group (?P<name>[A-Za-z0-9_.:/-]{1,128})",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "radius_auth",
+    "context": "radius_group",
+    "pattern": "radius-server authentication (?P<address>[0-9.]{7,15}) (?P<port>[0-9]{1,5})",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "radius_acct",
+    "context": "radius_group",
+    "pattern": "radius-server accounting (?P<address>[0-9.]{7,15}) (?P<port>[0-9]{1,5})",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "radius_secret",
+    "context": "radius_group",
+    "pattern": "radius-server shared-key .+",
+    "source": "S21",
+    "sensitive": true,
+    "candidate_only": true
+  },
+  {
+    "id": "tacacs_template",
+    "context": "root",
+    "pattern": "hwtacacs-server template (?P<name>[A-Za-z0-9_.:/-]{1,128})",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "tacacs_auth",
+    "context": "tacacs_template",
+    "pattern": "hwtacacs-server authentication (?P<address>[0-9.]{7,15})",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "tacacs_authz",
+    "context": "tacacs_template",
+    "pattern": "hwtacacs-server authorization (?P<address>[0-9.]{7,15})",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "tacacs_acct",
+    "context": "tacacs_template",
+    "pattern": "hwtacacs-server accounting (?P<address>[0-9.]{7,15})",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "tacacs_secret",
+    "context": "tacacs_template",
+    "pattern": "hwtacacs-server shared-key .+",
+    "source": "S21",
+    "sensitive": true,
+    "candidate_only": true
+  },
+  {
+    "id": "command_group",
+    "context": "root",
+    "pattern": "command group (?P<name>[A-Za-z0-9_.:/-]{1,128})",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "apply_group_root",
+    "context": "root",
+    "pattern": "apply-command-group (?P<groups>[A-Za-z0-9_.:/-]{1,128}(?: [A-Za-z0-9_.:/-]{1,128}){0,7})",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "apply_group_interface",
+    "context": "interface",
+    "pattern": "apply-command-group (?P<groups>[A-Za-z0-9_.:/-]{1,128}(?: [A-Za-z0-9_.:/-]{1,128}){0,7})",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "ipv6_enable",
+    "context": "interface",
+    "pattern": "ipv6 enable",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "portswitch_undo",
+    "context": "interface",
+    "pattern": "undo portswitch",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "speed_auto",
+    "context": "interface",
+    "pattern": "speed auto",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "duplex_auto",
+    "context": "interface",
+    "pattern": "duplex auto",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "shutdown",
+    "context": "interface",
+    "pattern": "shutdown",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "eth_trunk",
+    "context": "interface",
+    "pattern": "eth-trunk (?P<id>[0-9]{1,5})",
+    "source": "S22",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "isis_enable",
+    "context": "interface",
+    "pattern": "isis enable (?P<id>[0-9]{1,10})",
+    "source": "S22",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "isis_p2p",
+    "context": "interface",
+    "pattern": "isis circuit-type p2p",
+    "source": "S22",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "isis",
+    "context": "root",
+    "pattern": "isis (?P<id>[0-9]{1,10})",
+    "source": "S23",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "isis_net",
+    "context": "isis",
+    "pattern": "network-entity (?P<net>[0-9a-fA-F.]{4,80})",
+    "source": "S23",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "isis_level",
+    "context": "isis",
+    "pattern": "is-level (?P<level_name>level-1|level-2|level-1-2)",
+    "source": "S23",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "bgp_family",
+    "context": "bgp",
+    "pattern": "ipv4-family (?P<family>unicast|vpnv4)",
+    "source": "S23",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "bgp_router_id",
+    "context": "bgp",
+    "pattern": "router-id (?P<address>[0-9.]{7,15})",
+    "source": "S23",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "bgp_peer_enable",
+    "context": "bgp_family",
+    "pattern": "peer (?P<address>[0-9.]{7,15}) enable",
+    "source": "S23",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "bgp_peer_policy",
+    "context": "bgp_family",
+    "pattern": "peer (?P<address>[0-9.]{7,15}) route-policy (?P<name>[A-Za-z0-9_.:/-]{1,128}) (?P<direction>import|export)",
+    "source": "S23",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "route_policy",
+    "context": "root",
+    "pattern": "route-policy (?P<name>[A-Za-z0-9_.:/-]{1,128}) (?P<action>permit|deny) node (?P<id>[0-9]{1,10})",
+    "source": "S23",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "policy_prefix",
+    "context": "route_policy",
+    "pattern": "if-match ip-prefix (?P<name>[A-Za-z0-9_.:/-]{1,128})",
+    "source": "S23",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "policy_local_pref",
+    "context": "route_policy",
+    "pattern": "apply local-preference (?P<count>[0-9]{1,10})",
+    "source": "S23",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "policy_cost",
+    "context": "route_policy",
+    "pattern": "apply cost (?P<count>[0-9]{1,10})",
+    "source": "S23",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "ospf_router_id",
+    "context": "ospf",
+    "pattern": "router-id (?P<address>[0-9.]{7,15})",
+    "source": "S23",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "vpn_rd",
+    "context": "vpn_family",
+    "pattern": "route-distinguisher (?P<rd>[0-9.]{1,15}:[0-9]{1,10})",
+    "source": "S24",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "vpn_target",
+    "context": "vpn_family",
+    "pattern": "vpn-target (?P<rt>[0-9.]{1,15}:[0-9]{1,10}) (?P<direction>import-extcommunity|export-extcommunity|both)",
+    "source": "S24",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "vpn_import_ospf",
+    "context": "bgp_vpn",
+    "pattern": "import-route ospf (?P<id>[0-9]{1,10}) route-policy (?P<name>[A-Za-z0-9_.:/-]{1,128})",
+    "source": "S24",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "mpls_l2vpn",
+    "context": "root",
+    "pattern": "mpls l2vpn",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "mpls_hello",
+    "context": "mpls",
+    "pattern": "mpls rsvp-te hello",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "mpls_hello_gr",
+    "context": "mpls",
+    "pattern": "mpls rsvp-te hello support-peer-gr",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "mpls_cspf",
+    "context": "mpls",
+    "pattern": "mpls te cspf",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "mpls_oam",
+    "context": "mpls",
+    "pattern": "mpls oam based-itu",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "snmp_versions",
+    "context": "root",
+    "pattern": "snmp-agent sys-info version (?P<versions>v1|v2c|v3|all)",
+    "source": "S11",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "snmp_community",
+    "context": "root",
+    "pattern": "snmp-agent community (?P<access>read|write) .+",
+    "source": "S6",
+    "sensitive": true,
+    "candidate_only": true
+  },
+  {
+    "id": "syslog_host",
+    "context": "root",
+    "pattern": "info-center loghost (?P<address>[0-9.]{7,15})",
+    "source": "S6",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "portswitch",
+    "context": "interface",
+    "pattern": "portswitch",
+    "source": "S25",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "switchport_mode",
+    "context": "interface",
+    "pattern": "port link-type (?P<mode>access|trunk)",
+    "source": "S25",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "access_vlan",
+    "context": "interface",
+    "pattern": "port default vlan (?P<id>[0-9]{1,4})",
+    "source": "S25",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "trunk_vlan_single",
+    "context": "interface",
+    "pattern": "port trunk allow-pass vlan (?P<id>[0-9]{1,4})",
+    "source": "S25",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "vrrp_ip",
+    "context": "interface",
+    "pattern": "vrrp vrid (?P<id>[0-9]{1,3}) virtual-ip (?P<address>[0-9.]{7,15})",
+    "source": "S25",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "vrrp_priority",
+    "context": "interface",
+    "pattern": "vrrp vrid (?P<id>[0-9]{1,3}) priority (?P<count>[0-9]{1,3})",
+    "source": "S25",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "vrrp_preempt",
+    "context": "interface",
+    "pattern": "vrrp vrid (?P<id>[0-9]{1,3}) preempt-mode timer delay (?P<seconds>[0-9]{1,8})",
+    "source": "S25",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "vrrp_recover",
+    "context": "interface",
+    "pattern": "vrrp recover-delay (?P<delay>[0-9]{1,8})",
+    "source": "S25",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "dhcp_server",
+    "context": "interface",
+    "pattern": "dhcp server enable",
+    "source": "S25",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "dhcp_pool",
+    "context": "root",
+    "pattern": "ip pool (?P<name>[A-Za-z0-9_.:/-]{1,128}) server",
+    "source": "S25",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "dhcp_gateway",
+    "context": "dhcp_pool",
+    "pattern": "gateway (?P<address>[0-9.]{7,15}) (?P<mask>(?:[0-9.]{7,15}|[0-9]{1,2}))",
+    "source": "S25",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "dhcp_range",
+    "context": "dhcp_pool",
+    "pattern": "section (?P<id>[0-9]{1,9}) (?P<start>[0-9.]{7,15}) (?P<end>[0-9.]{7,15})",
+    "source": "S25",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "dhcp_server_id",
+    "context": "dhcp_pool",
+    "pattern": "server identifier ip (?P<address>[0-9.]{7,15})",
+    "source": "S25",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "backup_service",
+    "context": "root",
+    "pattern": "remote-backup-service (?P<name>[A-Za-z0-9_.:/-]{1,128})",
+    "source": "S25",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "backup_peer",
+    "context": "backup_service",
+    "pattern": "peer (?P<address>[0-9.]{7,15}) source (?P<source_address>[0-9.]{7,15}) port (?P<port>[0-9]{1,5})",
+    "source": "S25",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "backup_profile",
+    "context": "root",
+    "pattern": "remote-backup-profile (?P<name>[A-Za-z0-9_.:/-]{1,128})",
+    "source": "S25",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "backup_service_type",
+    "context": "backup_profile",
+    "pattern": "service-type dhcp-server",
+    "source": "S25",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "backup_id",
+    "context": "backup_profile",
+    "pattern": "backup-id (?P<id>[0-9]{1,10}) remote-backup-service (?P<name>[A-Za-z0-9_.:/-]{1,128})",
+    "source": "S25",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "backup_profile_ref",
+    "context": "dhcp_pool",
+    "pattern": "remote-backup-profile (?P<name>[A-Za-z0-9_.:/-]{1,128})",
+    "source": "S25",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "backup_hot",
+    "context": "backup_profile",
+    "pattern": "peer-backup hot",
+    "source": "S25",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "pim_sm",
+    "context": "interface",
+    "pattern": "pim sm",
+    "source": "S26",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "igmp_enable",
+    "context": "interface",
+    "pattern": "igmp enable",
+    "source": "S26",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "session_log",
+    "context": "root",
+    "pattern": "undo info-center session log disable",
+    "source": "S21",
+    "sensitive": false,
+    "candidate_only": false
+  },
+  {
+    "id": "traffic_policy",
+    "context": "root",
+    "pattern": "traffic policy (?P<name>[A-Za-z0-9_.:/-]{1,128})",
+    "source": "S27",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "traffic_behavior",
+    "context": "root",
+    "pattern": "traffic behavior (?P<name>[A-Za-z0-9_.:/-]{1,128})",
+    "source": "S27",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "traffic_share_undo",
+    "context": "traffic_policy",
+    "pattern": "undo share-mode",
+    "source": "S27",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "traffic_statistics",
+    "context": "traffic_policy",
+    "pattern": "statistics enable",
+    "source": "S27",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "traffic_classifier_binding",
+    "context": "traffic_policy",
+    "pattern": "classifier (?P<classifier>[A-Za-z0-9_.:/-]{1,128}) behavior (?P<name>[A-Za-z0-9_.:/-]{1,128})",
+    "source": "S27",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "traffic_remark",
+    "context": "traffic_behavior",
+    "pattern": "remark dscp (?P<dscp>ef)",
+    "source": "S27",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "nat_instance",
+    "context": "root",
+    "pattern": "nat instance (?P<name>[A-Za-z0-9_.:/-]{1,128}) id (?P<id>[0-9]{1,10})",
+    "source": "S28",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "nat_port_range",
+    "context": "nat_instance",
+    "pattern": "port-range (?P<count>[0-9]{1,10})",
+    "source": "S28",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "nat_service_group",
+    "context": "nat_instance",
+    "pattern": "service-instance-group (?P<id>[0-9]{1,10})",
+    "source": "S28",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "nat_address_group",
+    "context": "nat_instance",
+    "pattern": "nat address-group (?P<name>[A-Za-z0-9_.:/-]{1,128}) group-id (?P<id>[0-9]{1,10})",
+    "source": "S28",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "nat_section",
+    "context": "nat_address_group",
+    "pattern": "section (?P<id>[0-9]{1,10}) (?P<address>[0-9.]{7,15}) mask (?P<mask>[0-9]{1,2})",
+    "source": "S28",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "nat_outbound_any",
+    "context": "nat_instance",
+    "pattern": "nat outbound any address-group (?P<name>[A-Za-z0-9_.:/-]{1,128})",
+    "source": "S28",
+    "sensitive": false,
+    "candidate_only": true
+  },
+  {
+    "id": "bfd_default_peer",
+    "context": "root",
+    "pattern": "bfd (?P<name>[A-Za-z0-9_.:/-]{1,128}) bind peer-ip default-ip interface (?P<interface>[A-Za-z0-9_.:/-]{1,128} [A-Za-z0-9_.:/-]{1,128})",
+    "source": "S29",
+    "sensitive": false,
+    "candidate_only": true
+  }
+]

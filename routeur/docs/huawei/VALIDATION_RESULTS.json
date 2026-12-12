@@ -1,0 +1,51 @@
+{
+  "head": "9561179d61a65749ba7b02abb1ee3360401d4912",
+  "baseline": {
+    "passed": 844,
+    "failure": 10,
+    "skipped": 5
+  },
+  "baseline_setup_retry": {
+    "tests.test_juniper_consolidation::test_cli_normalize_audit_json_html_zip_are_protected": "passed",
+    "tests.test_juniper_j142_privacy::test_opaque_cli_json_html_zip_before_harness": "passed"
+  },
+  "legacy_after": {
+    "passed": 844,
+    "failure": 10,
+    "skipped": 5
+  },
+  "legacy_transitions": {},
+  "legacy_failures": [
+    "tests.test_aaa_ntp_lab_reliability::test_group_source_overrides_global_and_missing_interface_fails[iosxe]",
+    "tests.test_audit_evidence_extensions::test_frontend_submits_complete_configuration_and_displays_manual_counts",
+    "tests.test_audit_evidence_extensions::test_html_export_contains_escaped_manual_evidence",
+    "tests.test_cis_targeted_reliability::test_ios_specific_syslog_default_requires_a_qualified_release_and_inventory",
+    "tests.test_operational_evidence::test_configuration_only_and_enriched_public_results",
+    "tests.test_operational_evidence::test_unqualified_inputs[input_data10-NO_ADAPTER]",
+    "tests.test_operational_ios_services::test_trap_reset_guards_and_conflicting_severity",
+    "tests.test_operational_ios_services::test_unqualified_defaults_and_partial_negative_witness",
+    "tests.test_operational_tty::test_complete_transaction_and_configuration_only",
+    "tests.test_phase6_audit_reliability::test_dashboard_uses_text_content_and_html_export_escapes_diagnostics"
+  ],
+  "huawei_final": {
+    "passed": 139
+  },
+  "combined_final": {
+    "passed": 983,
+    "failure": 10,
+    "skipped": 5
+  },
+  "superseded_huawei_from_shared_run": {
+    "failure": 131,
+    "passed": 3
+  },
+  "cisco_pairs": 528,
+  "junos_pairs": 534,
+  "template_checks": {
+    "positive": 195,
+    "negative": 187
+  },
+  "superseded_huawei_failure_categories": {
+    "template_load": 131
+  }
+}

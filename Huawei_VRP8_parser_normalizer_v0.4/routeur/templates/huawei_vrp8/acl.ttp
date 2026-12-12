@@ -1,0 +1,30 @@
+<vars>
+ROW_NUMBER = "[0-9]{1,6}"
+R_1 = "[0-9]{1,5}"
+R_2 = "[0-9]{1,5}"
+R_3 = "permit|deny"
+R_4 = "[0-9.]{7,15}"
+R_5 = "[0-9.]{7,15}|0"
+R_6 = "[0-9]{1,9}"
+R_7 = "permit|deny"
+R_8 = "[0-9.]{7,15}"
+R_9 = "[0-9.]{7,15}|0"
+R_10 = "permit|deny"
+R_11 = "[0-9]{1,9}"
+R_12 = "permit|deny"
+</vars>
+
+<group name="acl*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} acl {{ id | re("R_1") }} VRPEND
+VRPROW root {{ row_id | re("ROW_NUMBER") }} acl number {{ id | re("R_2") }} VRPEND
+</group>
+
+<group name="acl_rule*" method="table">
+VRPROW acl {{ row_id | re("ROW_NUMBER") }} rule {{ action | re("R_3") }} source {{ address | re("R_4") }} {{ wildcard | re("R_5") }} VRPEND
+VRPROW acl {{ row_id | re("ROW_NUMBER") }} rule {{ id | re("R_6") }} {{ action | re("R_7") }} source {{ address | re("R_8") }} {{ wildcard | re("R_9") }} VRPEND
+</group>
+
+<group name="acl_any*" method="table">
+VRPROW acl {{ row_id | re("ROW_NUMBER") }} rule {{ action | re("R_10") }} source any VRPEND
+VRPROW acl {{ row_id | re("ROW_NUMBER") }} rule {{ id | re("R_11") }} {{ action | re("R_12") }} source any VRPEND
+</group>

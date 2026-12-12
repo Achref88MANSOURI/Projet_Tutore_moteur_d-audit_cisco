@@ -1,0 +1,39 @@
+<vars>
+ROW_NUMBER = "[0-9]{1,6}"
+</vars>
+
+<group name="mpls*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} mpls VRPEND
+</group>
+
+<group name="mpls_te*" method="table">
+VRPROW mpls {{ row_id | re("ROW_NUMBER") }} mpls te VRPEND
+</group>
+
+<group name="mpls_rsvp*" method="table">
+VRPROW mpls {{ row_id | re("ROW_NUMBER") }} mpls rsvp-te VRPEND
+</group>
+
+<group name="mpls_ldp*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} mpls ldp VRPEND
+</group>
+
+<group name="mpls_l2vpn*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} mpls l2vpn VRPEND
+</group>
+
+<group name="mpls_hello*" method="table">
+VRPROW mpls {{ row_id | re("ROW_NUMBER") }} mpls rsvp-te hello VRPEND
+</group>
+
+<group name="mpls_hello_gr*" method="table">
+VRPROW mpls {{ row_id | re("ROW_NUMBER") }} mpls rsvp-te hello support-peer-gr VRPEND
+</group>
+
+<group name="mpls_cspf*" method="table">
+VRPROW mpls {{ row_id | re("ROW_NUMBER") }} mpls te cspf VRPEND
+</group>
+
+<group name="mpls_oam*" method="table">
+VRPROW mpls {{ row_id | re("ROW_NUMBER") }} mpls oam based-itu VRPEND
+</group>

@@ -1,0 +1,4177 @@
+{
+  "hostname": {
+    "context": "root",
+    "template": "system.ttp",
+    "prefixes": [
+      "sysname"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "sysname "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "interface": {
+    "context": "root",
+    "template": "interfaces.ttp",
+    "prefixes": [
+      "interface"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "interface "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}(?: [0-9]{1,8})?"
+        ]
+      ]
+    ]
+  },
+  "vlan": {
+    "context": "root",
+    "template": "interfaces.ttp",
+    "prefixes": [
+      "vlan"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "vlan "
+        ],
+        [
+          "id",
+          "[0-9]{1,4}"
+        ]
+      ]
+    ]
+  },
+  "ipv4": {
+    "context": "interface",
+    "template": "interfaces.ttp",
+    "prefixes": [
+      "ip"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ip address "
+        ],
+        [
+          "address",
+          "[0-9.]{7,15}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "mask",
+          "(?:[0-9.]{7,15}|[0-9]{1,2})"
+        ]
+      ]
+    ]
+  },
+  "ipv6": {
+    "context": "interface",
+    "template": "interfaces.ttp",
+    "prefixes": [
+      "ipv6"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ipv6 address "
+        ],
+        [
+          "ipv6",
+          "[0-9A-Fa-f:]{2,39}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "prefix_length",
+          "[0-9]{1,3}"
+        ]
+      ]
+    ]
+  },
+  "static_route": {
+    "context": "root",
+    "template": "routing.ttp",
+    "prefixes": [
+      "ip"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ip route-static "
+        ],
+        [
+          "prefix",
+          "[0-9.]{7,15}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "mask",
+          "(?:[0-9.]{7,15}|[0-9]{1,2})"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "next_hop",
+          "[0-9.]{7,15}"
+        ]
+      ]
+    ]
+  },
+  "aaa": {
+    "context": "root",
+    "template": "aaa.ttp",
+    "prefixes": [
+      "aaa"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "aaa"
+        ]
+      ]
+    ]
+  },
+  "user_level": {
+    "context": "aaa",
+    "template": "aaa.ttp",
+    "prefixes": [
+      "local-user"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "local-user "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " level "
+        ],
+        [
+          "level",
+          "[0-9]{1,2}"
+        ]
+      ]
+    ]
+  },
+  "user_service": {
+    "context": "aaa",
+    "template": "aaa.ttp",
+    "prefixes": [
+      "local-user"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "local-user "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " service-type "
+        ],
+        [
+          "service",
+          "telnet|ssh"
+        ]
+      ]
+    ]
+  },
+  "user_password": {
+    "context": "aaa",
+    "template": "aaa.ttp",
+    "prefixes": [
+      "local-user"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "local-user "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " password"
+        ]
+      ],
+      [
+        [
+          "literal",
+          "local-user "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " password "
+        ],
+        [
+          "discard_secret",
+          "[^\\r\\n]+"
+        ]
+      ]
+    ]
+  },
+  "vty": {
+    "context": "root",
+    "template": "management.ttp",
+    "prefixes": [
+      "user-interface"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "user-interface vty "
+        ],
+        [
+          "first",
+          "[0-9]{1,5}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "last",
+          "[0-9]{1,5}"
+        ]
+      ]
+    ]
+  },
+  "authentication": {
+    "context": "vty",
+    "template": "management.ttp",
+    "prefixes": [
+      "authentication-mode"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "authentication-mode "
+        ],
+        [
+          "mode",
+          "aaa|password"
+        ]
+      ]
+    ]
+  },
+  "protocol": {
+    "context": "vty",
+    "template": "management.ttp",
+    "prefixes": [
+      "protocol"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "protocol inbound "
+        ],
+        [
+          "protocol",
+          "ssh|telnet|all"
+        ]
+      ]
+    ]
+  },
+  "vty_acl": {
+    "context": "vty",
+    "template": "management.ttp",
+    "prefixes": [
+      "acl"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "acl "
+        ],
+        [
+          "id",
+          "[0-9]{1,5}"
+        ],
+        [
+          "literal",
+          " inbound"
+        ]
+      ]
+    ]
+  },
+  "acl": {
+    "context": "root",
+    "template": "acl.ttp",
+    "prefixes": [
+      "acl"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "acl "
+        ],
+        [
+          "id",
+          "[0-9]{1,5}"
+        ]
+      ],
+      [
+        [
+          "literal",
+          "acl number "
+        ],
+        [
+          "id",
+          "[0-9]{1,5}"
+        ]
+      ]
+    ]
+  },
+  "acl_rule": {
+    "context": "acl",
+    "template": "acl.ttp",
+    "prefixes": [
+      "rule"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "rule "
+        ],
+        [
+          "action",
+          "permit|deny"
+        ],
+        [
+          "literal",
+          " source "
+        ],
+        [
+          "address",
+          "[0-9.]{7,15}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "wildcard",
+          "[0-9.]{7,15}|0"
+        ]
+      ],
+      [
+        [
+          "literal",
+          "rule "
+        ],
+        [
+          "id",
+          "[0-9]{1,9}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "action",
+          "permit|deny"
+        ],
+        [
+          "literal",
+          " source "
+        ],
+        [
+          "address",
+          "[0-9.]{7,15}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "wildcard",
+          "[0-9.]{7,15}|0"
+        ]
+      ]
+    ]
+  },
+  "acl_any": {
+    "context": "acl",
+    "template": "acl.ttp",
+    "prefixes": [
+      "rule"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "rule "
+        ],
+        [
+          "action",
+          "permit|deny"
+        ],
+        [
+          "literal",
+          " source any"
+        ]
+      ],
+      [
+        [
+          "literal",
+          "rule "
+        ],
+        [
+          "id",
+          "[0-9]{1,9}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "action",
+          "permit|deny"
+        ],
+        [
+          "literal",
+          " source any"
+        ]
+      ]
+    ]
+  },
+  "vpn_instance": {
+    "context": "root",
+    "template": "vpn.ttp",
+    "prefixes": [
+      "ip"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ip vpn-instance "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "vpn_family": {
+    "context": "vpn_instance",
+    "template": "vpn.ttp",
+    "prefixes": [
+      "*"
+    ],
+    "variants": [
+      [
+        [
+          "family",
+          "ipv4-family|ipv6-family"
+        ]
+      ]
+    ]
+  },
+  "vpn_binding": {
+    "context": "interface",
+    "template": "vpn.ttp",
+    "prefixes": [
+      "ip"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ip binding vpn-instance "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "stelnet": {
+    "context": "root",
+    "template": "management.ttp",
+    "prefixes": [
+      "stelnet"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "stelnet server enable"
+        ]
+      ]
+    ]
+  },
+  "stelnet_undo": {
+    "context": "root",
+    "template": "management.ttp",
+    "prefixes": [
+      "undo"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "undo stelnet server enable"
+        ]
+      ]
+    ]
+  },
+  "snetconf": {
+    "context": "root",
+    "template": "management.ttp",
+    "prefixes": [
+      "snetconf"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "snetconf server enable"
+        ]
+      ]
+    ]
+  },
+  "ssh_legacy": {
+    "context": "root",
+    "template": "management.ttp",
+    "prefixes": [
+      "undo"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "undo ssh server compatible-ssh1x enable"
+        ]
+      ]
+    ]
+  },
+  "ssh_rsa_min": {
+    "context": "root",
+    "template": "management.ttp",
+    "prefixes": [
+      "ssh"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ssh server rsa-key min-length "
+        ],
+        [
+          "bits",
+          "[0-9]{1,5}"
+        ]
+      ]
+    ]
+  },
+  "ssh_dh_min": {
+    "context": "root",
+    "template": "management.ttp",
+    "prefixes": [
+      "ssh"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ssh server dh-exchange min-len "
+        ],
+        [
+          "bits",
+          "[0-9]{1,5}"
+        ]
+      ]
+    ]
+  },
+  "ssh_source_all": {
+    "context": "root",
+    "template": "management.ttp",
+    "prefixes": [
+      "undo"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "undo ssh server-source all-interface"
+        ]
+      ]
+    ]
+  },
+  "ssh_source_all_v6": {
+    "context": "root",
+    "template": "management.ttp",
+    "prefixes": [
+      "undo"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "undo ssh ipv6 server-source all-interface"
+        ]
+      ]
+    ]
+  },
+  "telnet_disable": {
+    "context": "root",
+    "template": "management.ttp",
+    "prefixes": [
+      "undo"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "undo telnet server enable"
+        ]
+      ]
+    ]
+  },
+  "snmp_source_all": {
+    "context": "root",
+    "template": "supervision.ttp",
+    "prefixes": [
+      "undo"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "undo snmp-agent protocol source-status all-interface"
+        ]
+      ]
+    ]
+  },
+  "lldp": {
+    "context": "root",
+    "template": "supervision.ttp",
+    "prefixes": [
+      "lldp"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "lldp enable"
+        ]
+      ]
+    ]
+  },
+  "icmp_timestamp": {
+    "context": "root",
+    "template": "system.ttp",
+    "prefixes": [
+      "undo"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "undo icmp name timestamp-reply send"
+        ]
+      ]
+    ]
+  },
+  "shutdown_undo": {
+    "context": "interface",
+    "template": "interfaces.ttp",
+    "prefixes": [
+      "undo"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "undo shutdown"
+        ]
+      ]
+    ]
+  },
+  "ntp_auth": {
+    "context": "root",
+    "template": "supervision.ttp",
+    "prefixes": [
+      "ntp-service"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ntp-service authentication enable"
+        ]
+      ]
+    ]
+  },
+  "ntp_server": {
+    "context": "root",
+    "template": "supervision.ttp",
+    "prefixes": [
+      "ntp-service"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ntp-service unicast-server "
+        ],
+        [
+          "address",
+          "[0-9.]{7,15}"
+        ],
+        [
+          "literal",
+          " authentication-keyid "
+        ],
+        [
+          "id",
+          "[0-9]{1,10}"
+        ]
+      ]
+    ]
+  },
+  "ntp_server_plain": {
+    "context": "root",
+    "template": "supervision.ttp",
+    "prefixes": [
+      "ntp-service"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ntp-service unicast-server "
+        ],
+        [
+          "address",
+          "[0-9.]{7,15}"
+        ]
+      ]
+    ]
+  },
+  "ntp_trusted": {
+    "context": "root",
+    "template": "supervision.ttp",
+    "prefixes": [
+      "ntp-service"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ntp-service trusted authentication-keyid "
+        ],
+        [
+          "id",
+          "[0-9]{1,10}"
+        ]
+      ]
+    ]
+  },
+  "ntp_key": {
+    "context": "root",
+    "template": "supervision.ttp",
+    "prefixes": [
+      "ntp-service"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ntp-service authentication-keyid "
+        ],
+        [
+          "id",
+          "[0-9]{1,10}"
+        ],
+        [
+          "literal",
+          " authentication-mode "
+        ],
+        [
+          "algorithm",
+          "hmac-sha256"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "discard_secret",
+          "[^ ]+"
+        ]
+      ],
+      [
+        [
+          "literal",
+          "ntp-service authentication-keyid "
+        ],
+        [
+          "id",
+          "[0-9]{1,10}"
+        ],
+        [
+          "literal",
+          " authentication-mode "
+        ],
+        [
+          "algorithm",
+          "hmac-sha256"
+        ],
+        [
+          "literal",
+          " cipher "
+        ],
+        [
+          "discard_secret",
+          "[^ ]+"
+        ]
+      ]
+    ]
+  },
+  "ntp_refclock": {
+    "context": "root",
+    "template": "supervision.ttp",
+    "prefixes": [
+      "ntp-service"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ntp-service refclock-master "
+        ],
+        [
+          "stratum",
+          "[0-9]{1,2}"
+        ]
+      ]
+    ]
+  },
+  "ntp_server_enabled": {
+    "context": "root",
+    "template": "supervision.ttp",
+    "prefixes": [
+      "undo"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "undo ntp-service server disable"
+        ]
+      ]
+    ]
+  },
+  "ntp_trust": {
+    "context": "root",
+    "template": "supervision.ttp",
+    "prefixes": [
+      "ntp-service"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ntp-service reliable authentication-keyid "
+        ],
+        [
+          "id",
+          "[0-9]{1,10}"
+        ]
+      ]
+    ]
+  },
+  "snmp": {
+    "context": "root",
+    "template": "supervision.ttp",
+    "prefixes": [
+      "snmp-agent"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "snmp-agent"
+        ]
+      ]
+    ]
+  },
+  "info_center": {
+    "context": "root",
+    "template": "supervision.ttp",
+    "prefixes": [
+      "info-center"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "info-center enable"
+        ]
+      ]
+    ]
+  },
+  "bgp": {
+    "context": "root",
+    "template": "routing.ttp",
+    "prefixes": [
+      "bgp"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "bgp "
+        ],
+        [
+          "asn",
+          "[0-9]{1,10}"
+        ]
+      ]
+    ]
+  },
+  "bgp_vpn": {
+    "context": "bgp",
+    "template": "routing.ttp",
+    "prefixes": [
+      "ipv4-family"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ipv4-family vpn-instance "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "bgp_peer": {
+    "context": "bgp",
+    "template": "routing.ttp",
+    "prefixes": [
+      "peer"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "peer "
+        ],
+        [
+          "address",
+          "[0-9.]{7,15}"
+        ],
+        [
+          "literal",
+          " as-number "
+        ],
+        [
+          "asn",
+          "[0-9]{1,10}"
+        ]
+      ]
+    ]
+  },
+  "bgp_peer_vpn": {
+    "context": "bgp_vpn",
+    "template": "routing.ttp",
+    "prefixes": [
+      "peer"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "peer "
+        ],
+        [
+          "address",
+          "[0-9.]{7,15}"
+        ],
+        [
+          "literal",
+          " as-number "
+        ],
+        [
+          "asn",
+          "[0-9]{1,10}"
+        ]
+      ]
+    ]
+  },
+  "vty_timeout": {
+    "context": "vty",
+    "template": "management.ttp",
+    "prefixes": [
+      "idle-timeout"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "idle-timeout "
+        ],
+        [
+          "minutes",
+          "[0-9]{1,6}"
+        ]
+      ],
+      [
+        [
+          "literal",
+          "idle-timeout "
+        ],
+        [
+          "minutes",
+          "[0-9]{1,6}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "seconds",
+          "[0-9]{1,2}"
+        ]
+      ]
+    ]
+  },
+  "vty_max": {
+    "context": "root",
+    "template": "management.ttp",
+    "prefixes": [
+      "user-interface"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "user-interface maximum-vty "
+        ],
+        [
+          "count",
+          "[0-9]{1,5}"
+        ]
+      ]
+    ]
+  },
+  "console": {
+    "context": "root",
+    "template": "management.ttp",
+    "prefixes": [
+      "user-interface"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "user-interface con "
+        ],
+        [
+          "index",
+          "[0-9]{1,5}"
+        ]
+      ]
+    ]
+  },
+  "aux": {
+    "context": "root",
+    "template": "management.ttp",
+    "prefixes": [
+      "user-interface"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "user-interface aux "
+        ],
+        [
+          "index",
+          "[0-9]{1,5}"
+        ]
+      ]
+    ]
+  },
+  "console_timeout": {
+    "context": "console",
+    "template": "management.ttp",
+    "prefixes": [
+      "idle-timeout"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "idle-timeout "
+        ],
+        [
+          "minutes",
+          "[0-9]{1,6}"
+        ]
+      ],
+      [
+        [
+          "literal",
+          "idle-timeout "
+        ],
+        [
+          "minutes",
+          "[0-9]{1,6}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "seconds",
+          "[0-9]{1,2}"
+        ]
+      ]
+    ]
+  },
+  "vty_screen_length": {
+    "context": "vty",
+    "template": "management.ttp",
+    "prefixes": [
+      "screen-length"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "screen-length "
+        ],
+        [
+          "count",
+          "[0-9]{1,5}"
+        ]
+      ]
+    ]
+  },
+  "vty_history_size": {
+    "context": "vty",
+    "template": "management.ttp",
+    "prefixes": [
+      "history-command"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "history-command max-size "
+        ],
+        [
+          "count",
+          "[0-9]{1,5}"
+        ]
+      ]
+    ]
+  },
+  "ssh_cipher": {
+    "context": "root",
+    "template": "management.ttp",
+    "prefixes": [
+      "ssh"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ssh server cipher "
+        ],
+        [
+          "algorithms",
+          "(?:aes(?:128|192|256)_ctr|aes(?:128|256)_gcm)(?:[ ]+(?:aes(?:128|192|256)_ctr|aes(?:128|256)_gcm))*"
+        ]
+      ]
+    ]
+  },
+  "ssh_hmac": {
+    "context": "root",
+    "template": "management.ttp",
+    "prefixes": [
+      "ssh"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ssh server hmac "
+        ],
+        [
+          "algorithms",
+          "sha2_(?:256|512)(?:[ ]+sha2_(?:256|512))*"
+        ]
+      ]
+    ]
+  },
+  "ssh_kex": {
+    "context": "root",
+    "template": "management.ttp",
+    "prefixes": [
+      "ssh"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ssh server key-exchange "
+        ],
+        [
+          "algorithms",
+          "(?:dh_group_exchange_sha256|dh_group16_sha512)(?:[ ]+(?:dh_group_exchange_sha256|dh_group16_sha512))*"
+        ]
+      ]
+    ]
+  },
+  "ssh_publickey": {
+    "context": "root",
+    "template": "management.ttp",
+    "prefixes": [
+      "ssh"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ssh server publickey "
+        ],
+        [
+          "algorithms",
+          "rsa_sha2_(?:256|512)(?:[ ]+rsa_sha2_(?:256|512))*"
+        ]
+      ]
+    ]
+  },
+  "ssh_acl": {
+    "context": "root",
+    "template": "management.ttp",
+    "prefixes": [
+      "ssh"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ssh server acl "
+        ],
+        [
+          "id",
+          "[0-9]{1,5}"
+        ]
+      ]
+    ]
+  },
+  "ssh_source_all_positive": {
+    "context": "root",
+    "template": "management.ttp",
+    "prefixes": [
+      "ssh"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ssh server-source all-interface"
+        ]
+      ]
+    ]
+  },
+  "ssh_user": {
+    "context": "root",
+    "template": "management.ttp",
+    "prefixes": [
+      "ssh"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ssh user "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "ssh_user_auth": {
+    "context": "root",
+    "template": "management.ttp",
+    "prefixes": [
+      "ssh"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ssh user "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " authentication-type "
+        ],
+        [
+          "mode",
+          "rsa|password"
+        ]
+      ]
+    ]
+  },
+  "ssh_user_service": {
+    "context": "root",
+    "template": "management.ttp",
+    "prefixes": [
+      "ssh"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ssh user "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " service-type "
+        ],
+        [
+          "service",
+          "stelnet|sftp"
+        ]
+      ]
+    ]
+  },
+  "sftp_enable": {
+    "context": "root",
+    "template": "management.ttp",
+    "prefixes": [
+      "sftp"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "sftp server enable"
+        ]
+      ]
+    ]
+  },
+  "ospf": {
+    "context": "root",
+    "template": "routing.ttp",
+    "prefixes": [
+      "ospf"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ospf "
+        ],
+        [
+          "id",
+          "[0-9]{1,10}"
+        ]
+      ]
+    ]
+  },
+  "ospf_area": {
+    "context": "ospf",
+    "template": "routing.ttp",
+    "prefixes": [
+      "area"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "area "
+        ],
+        [
+          "area",
+          "[0-9.]{1,15}"
+        ]
+      ]
+    ]
+  },
+  "ospf_network": {
+    "context": "ospf_area",
+    "template": "routing.ttp",
+    "prefixes": [
+      "network"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "network "
+        ],
+        [
+          "address",
+          "[0-9.]{7,15}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "wildcard",
+          "[0-9.]{7,15}"
+        ]
+      ]
+    ]
+  },
+  "mpls": {
+    "context": "root",
+    "template": "mpls.ttp",
+    "prefixes": [
+      "mpls"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "mpls"
+        ]
+      ]
+    ]
+  },
+  "mpls_te": {
+    "context": "mpls",
+    "template": "mpls.ttp",
+    "prefixes": [
+      "mpls"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "mpls te"
+        ]
+      ]
+    ]
+  },
+  "mpls_rsvp": {
+    "context": "mpls",
+    "template": "mpls.ttp",
+    "prefixes": [
+      "mpls"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "mpls rsvp-te"
+        ]
+      ]
+    ]
+  },
+  "mpls_ldp": {
+    "context": "root",
+    "template": "mpls.ttp",
+    "prefixes": [
+      "mpls"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "mpls ldp"
+        ]
+      ]
+    ]
+  },
+  "auth_scheme": {
+    "context": "aaa",
+    "template": "aaa.ttp",
+    "prefixes": [
+      "authentication-scheme"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "authentication-scheme "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "authz_scheme": {
+    "context": "aaa",
+    "template": "aaa.ttp",
+    "prefixes": [
+      "authorization-scheme"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "authorization-scheme "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "acct_scheme": {
+    "context": "aaa",
+    "template": "aaa.ttp",
+    "prefixes": [
+      "accounting-scheme"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "accounting-scheme "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "aaa_domain": {
+    "context": "aaa",
+    "template": "aaa.ttp",
+    "prefixes": [
+      "domain"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "domain "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "aaa_auth_modes": {
+    "context": "auth_scheme",
+    "template": "aaa.ttp",
+    "prefixes": [
+      "authentication-mode"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "authentication-mode "
+        ],
+        [
+          "modes",
+          "(?:local|radius|hwtacacs|none)(?:[ ]+(?:local|radius|hwtacacs|none))*"
+        ]
+      ]
+    ]
+  },
+  "domain_auth": {
+    "context": "aaa_domain",
+    "template": "aaa.ttp",
+    "prefixes": [
+      "authentication-scheme"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "authentication-scheme "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "domain_authz": {
+    "context": "aaa_domain",
+    "template": "aaa.ttp",
+    "prefixes": [
+      "authorization-scheme"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "authorization-scheme "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "domain_acct": {
+    "context": "aaa_domain",
+    "template": "aaa.ttp",
+    "prefixes": [
+      "accounting-scheme"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "accounting-scheme "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "domain_radius": {
+    "context": "aaa_domain",
+    "template": "aaa.ttp",
+    "prefixes": [
+      "radius-server"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "radius-server group "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "domain_tacacs": {
+    "context": "aaa_domain",
+    "template": "aaa.ttp",
+    "prefixes": [
+      "hwtacacs-server"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "hwtacacs-server "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "radius_group": {
+    "context": "root",
+    "template": "aaa.ttp",
+    "prefixes": [
+      "radius-server"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "radius-server group "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "radius_auth": {
+    "context": "radius_group",
+    "template": "aaa.ttp",
+    "prefixes": [
+      "radius-server"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "radius-server authentication "
+        ],
+        [
+          "address",
+          "[0-9.]{7,15}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "port",
+          "[0-9]{1,5}"
+        ]
+      ]
+    ]
+  },
+  "radius_acct": {
+    "context": "radius_group",
+    "template": "aaa.ttp",
+    "prefixes": [
+      "radius-server"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "radius-server accounting "
+        ],
+        [
+          "address",
+          "[0-9.]{7,15}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "port",
+          "[0-9]{1,5}"
+        ]
+      ]
+    ]
+  },
+  "radius_secret": {
+    "context": "radius_group",
+    "template": "aaa.ttp",
+    "prefixes": [
+      "radius-server"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "radius-server shared-key "
+        ],
+        [
+          "discard_secret",
+          "[^\\r\\n]+"
+        ]
+      ]
+    ]
+  },
+  "tacacs_template": {
+    "context": "root",
+    "template": "aaa.ttp",
+    "prefixes": [
+      "hwtacacs-server"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "hwtacacs-server template "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "tacacs_auth": {
+    "context": "tacacs_template",
+    "template": "aaa.ttp",
+    "prefixes": [
+      "hwtacacs-server"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "hwtacacs-server authentication "
+        ],
+        [
+          "address",
+          "[0-9.]{7,15}"
+        ]
+      ]
+    ]
+  },
+  "tacacs_authz": {
+    "context": "tacacs_template",
+    "template": "aaa.ttp",
+    "prefixes": [
+      "hwtacacs-server"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "hwtacacs-server authorization "
+        ],
+        [
+          "address",
+          "[0-9.]{7,15}"
+        ]
+      ]
+    ]
+  },
+  "tacacs_acct": {
+    "context": "tacacs_template",
+    "template": "aaa.ttp",
+    "prefixes": [
+      "hwtacacs-server"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "hwtacacs-server accounting "
+        ],
+        [
+          "address",
+          "[0-9.]{7,15}"
+        ]
+      ]
+    ]
+  },
+  "tacacs_secret": {
+    "context": "tacacs_template",
+    "template": "aaa.ttp",
+    "prefixes": [
+      "hwtacacs-server"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "hwtacacs-server shared-key "
+        ],
+        [
+          "discard_secret",
+          "[^\\r\\n]+"
+        ]
+      ]
+    ]
+  },
+  "command_group": {
+    "context": "root",
+    "template": "system.ttp",
+    "prefixes": [
+      "command"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "command group "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "apply_group_root": {
+    "context": "root",
+    "template": "system.ttp",
+    "prefixes": [
+      "apply-command-group"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "apply-command-group "
+        ],
+        [
+          "groups",
+          "[A-Za-z0-9_.:/-]{1,128}(?:[ ]+[A-Za-z0-9_.:/-]{1,128}){0,7}"
+        ]
+      ]
+    ]
+  },
+  "apply_group_interface": {
+    "context": "interface",
+    "template": "interfaces.ttp",
+    "prefixes": [
+      "apply-command-group"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "apply-command-group "
+        ],
+        [
+          "groups",
+          "[A-Za-z0-9_.:/-]{1,128}(?:[ ]+[A-Za-z0-9_.:/-]{1,128}){0,7}"
+        ]
+      ]
+    ]
+  },
+  "ipv6_enable": {
+    "context": "interface",
+    "template": "interfaces.ttp",
+    "prefixes": [
+      "ipv6"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ipv6 enable"
+        ]
+      ]
+    ]
+  },
+  "portswitch_undo": {
+    "context": "interface",
+    "template": "interfaces.ttp",
+    "prefixes": [
+      "undo"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "undo portswitch"
+        ]
+      ]
+    ]
+  },
+  "speed_auto": {
+    "context": "interface",
+    "template": "interfaces.ttp",
+    "prefixes": [
+      "speed"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "speed auto"
+        ]
+      ]
+    ]
+  },
+  "duplex_auto": {
+    "context": "interface",
+    "template": "interfaces.ttp",
+    "prefixes": [
+      "duplex"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "duplex auto"
+        ]
+      ]
+    ]
+  },
+  "shutdown": {
+    "context": "interface",
+    "template": "interfaces.ttp",
+    "prefixes": [
+      "shutdown"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "shutdown"
+        ]
+      ]
+    ]
+  },
+  "eth_trunk": {
+    "context": "interface",
+    "template": "interfaces.ttp",
+    "prefixes": [
+      "eth-trunk"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "eth-trunk "
+        ],
+        [
+          "id",
+          "[0-9]{1,5}"
+        ]
+      ]
+    ]
+  },
+  "isis_enable": {
+    "context": "interface",
+    "template": "routing.ttp",
+    "prefixes": [
+      "isis"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "isis enable "
+        ],
+        [
+          "id",
+          "[0-9]{1,10}"
+        ]
+      ]
+    ]
+  },
+  "isis_p2p": {
+    "context": "interface",
+    "template": "routing.ttp",
+    "prefixes": [
+      "isis"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "isis circuit-type p2p"
+        ]
+      ]
+    ]
+  },
+  "isis": {
+    "context": "root",
+    "template": "routing.ttp",
+    "prefixes": [
+      "isis"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "isis "
+        ],
+        [
+          "id",
+          "[0-9]{1,10}"
+        ]
+      ]
+    ]
+  },
+  "isis_net": {
+    "context": "isis",
+    "template": "routing.ttp",
+    "prefixes": [
+      "network-entity"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "network-entity "
+        ],
+        [
+          "net",
+          "[0-9a-fA-F.]{4,80}"
+        ]
+      ]
+    ]
+  },
+  "isis_level": {
+    "context": "isis",
+    "template": "routing.ttp",
+    "prefixes": [
+      "is-level"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "is-level "
+        ],
+        [
+          "level_name",
+          "level-1|level-2|level-1-2"
+        ]
+      ]
+    ]
+  },
+  "bgp_family": {
+    "context": "bgp",
+    "template": "routing.ttp",
+    "prefixes": [
+      "ipv4-family"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ipv4-family "
+        ],
+        [
+          "family",
+          "unicast|vpnv4"
+        ]
+      ]
+    ]
+  },
+  "bgp_router_id": {
+    "context": "bgp",
+    "template": "routing.ttp",
+    "prefixes": [
+      "router-id"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "router-id "
+        ],
+        [
+          "address",
+          "[0-9.]{7,15}"
+        ]
+      ]
+    ]
+  },
+  "bgp_peer_enable": {
+    "context": "bgp_family",
+    "template": "routing.ttp",
+    "prefixes": [
+      "peer"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "peer "
+        ],
+        [
+          "address",
+          "[0-9.]{7,15}"
+        ],
+        [
+          "literal",
+          " enable"
+        ]
+      ]
+    ]
+  },
+  "bgp_peer_policy": {
+    "context": "bgp_family",
+    "template": "routing.ttp",
+    "prefixes": [
+      "peer"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "peer "
+        ],
+        [
+          "address",
+          "[0-9.]{7,15}"
+        ],
+        [
+          "literal",
+          " route-policy "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "direction",
+          "import|export"
+        ]
+      ]
+    ]
+  },
+  "route_policy": {
+    "context": "root",
+    "template": "routing.ttp",
+    "prefixes": [
+      "route-policy"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "route-policy "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "action",
+          "permit|deny"
+        ],
+        [
+          "literal",
+          " node "
+        ],
+        [
+          "id",
+          "[0-9]{1,10}"
+        ]
+      ]
+    ]
+  },
+  "policy_prefix": {
+    "context": "route_policy",
+    "template": "routing.ttp",
+    "prefixes": [
+      "if-match"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "if-match ip-prefix "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "policy_local_pref": {
+    "context": "route_policy",
+    "template": "routing.ttp",
+    "prefixes": [
+      "apply"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "apply local-preference "
+        ],
+        [
+          "count",
+          "[0-9]{1,10}"
+        ]
+      ]
+    ]
+  },
+  "policy_cost": {
+    "context": "route_policy",
+    "template": "routing.ttp",
+    "prefixes": [
+      "apply"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "apply cost "
+        ],
+        [
+          "count",
+          "[0-9]{1,10}"
+        ]
+      ]
+    ]
+  },
+  "ospf_router_id": {
+    "context": "ospf",
+    "template": "routing.ttp",
+    "prefixes": [
+      "router-id"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "router-id "
+        ],
+        [
+          "address",
+          "[0-9.]{7,15}"
+        ]
+      ]
+    ]
+  },
+  "vpn_rd": {
+    "context": "vpn_family",
+    "template": "vpn.ttp",
+    "prefixes": [
+      "route-distinguisher"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "route-distinguisher "
+        ],
+        [
+          "rd",
+          "[0-9.]{1,15}:[0-9]{1,10}"
+        ]
+      ]
+    ]
+  },
+  "vpn_target": {
+    "context": "vpn_family",
+    "template": "vpn.ttp",
+    "prefixes": [
+      "vpn-target"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "vpn-target "
+        ],
+        [
+          "rt",
+          "[0-9.]{1,15}:[0-9]{1,10}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "direction",
+          "import-extcommunity|export-extcommunity|both"
+        ]
+      ]
+    ]
+  },
+  "vpn_import_ospf": {
+    "context": "bgp_vpn",
+    "template": "routing.ttp",
+    "prefixes": [
+      "import-route"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "import-route ospf "
+        ],
+        [
+          "id",
+          "[0-9]{1,10}"
+        ],
+        [
+          "literal",
+          " route-policy "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "mpls_l2vpn": {
+    "context": "root",
+    "template": "mpls.ttp",
+    "prefixes": [
+      "mpls"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "mpls l2vpn"
+        ]
+      ]
+    ]
+  },
+  "mpls_hello": {
+    "context": "mpls",
+    "template": "mpls.ttp",
+    "prefixes": [
+      "mpls"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "mpls rsvp-te hello"
+        ]
+      ]
+    ]
+  },
+  "mpls_hello_gr": {
+    "context": "mpls",
+    "template": "mpls.ttp",
+    "prefixes": [
+      "mpls"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "mpls rsvp-te hello support-peer-gr"
+        ]
+      ]
+    ]
+  },
+  "mpls_cspf": {
+    "context": "mpls",
+    "template": "mpls.ttp",
+    "prefixes": [
+      "mpls"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "mpls te cspf"
+        ]
+      ]
+    ]
+  },
+  "mpls_oam": {
+    "context": "mpls",
+    "template": "mpls.ttp",
+    "prefixes": [
+      "mpls"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "mpls oam based-itu"
+        ]
+      ]
+    ]
+  },
+  "snmp_versions": {
+    "context": "root",
+    "template": "supervision.ttp",
+    "prefixes": [
+      "snmp-agent"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "snmp-agent sys-info version "
+        ],
+        [
+          "versions",
+          "v1|v2c|v3|all"
+        ]
+      ]
+    ]
+  },
+  "snmp_community": {
+    "context": "root",
+    "template": "supervision.ttp",
+    "prefixes": [
+      "snmp-agent"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "snmp-agent community "
+        ],
+        [
+          "access",
+          "read|write"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "discard_secret",
+          "[^\\r\\n]+"
+        ]
+      ]
+    ]
+  },
+  "syslog_host": {
+    "context": "root",
+    "template": "supervision.ttp",
+    "prefixes": [
+      "info-center"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "info-center loghost "
+        ],
+        [
+          "address",
+          "[0-9.]{7,15}"
+        ]
+      ]
+    ]
+  },
+  "portswitch": {
+    "context": "interface",
+    "template": "interfaces.ttp",
+    "prefixes": [
+      "portswitch"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "portswitch"
+        ]
+      ]
+    ]
+  },
+  "switchport_mode": {
+    "context": "interface",
+    "template": "interfaces.ttp",
+    "prefixes": [
+      "port"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "port link-type "
+        ],
+        [
+          "mode",
+          "access|trunk"
+        ]
+      ]
+    ]
+  },
+  "access_vlan": {
+    "context": "interface",
+    "template": "interfaces.ttp",
+    "prefixes": [
+      "port"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "port default vlan "
+        ],
+        [
+          "id",
+          "[0-9]{1,4}"
+        ]
+      ]
+    ]
+  },
+  "trunk_vlan_single": {
+    "context": "interface",
+    "template": "interfaces.ttp",
+    "prefixes": [
+      "port"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "port trunk allow-pass vlan "
+        ],
+        [
+          "id",
+          "[0-9]{1,4}"
+        ]
+      ]
+    ]
+  },
+  "vrrp_ip": {
+    "context": "interface",
+    "template": "ip_services.ttp",
+    "prefixes": [
+      "vrrp"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "vrrp vrid "
+        ],
+        [
+          "id",
+          "[0-9]{1,3}"
+        ],
+        [
+          "literal",
+          " virtual-ip "
+        ],
+        [
+          "address",
+          "[0-9.]{7,15}"
+        ]
+      ]
+    ]
+  },
+  "vrrp_priority": {
+    "context": "interface",
+    "template": "ip_services.ttp",
+    "prefixes": [
+      "vrrp"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "vrrp vrid "
+        ],
+        [
+          "id",
+          "[0-9]{1,3}"
+        ],
+        [
+          "literal",
+          " priority "
+        ],
+        [
+          "count",
+          "[0-9]{1,3}"
+        ]
+      ]
+    ]
+  },
+  "vrrp_preempt": {
+    "context": "interface",
+    "template": "ip_services.ttp",
+    "prefixes": [
+      "vrrp"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "vrrp vrid "
+        ],
+        [
+          "id",
+          "[0-9]{1,3}"
+        ],
+        [
+          "literal",
+          " preempt-mode timer delay "
+        ],
+        [
+          "seconds",
+          "[0-9]{1,8}"
+        ]
+      ]
+    ]
+  },
+  "vrrp_recover": {
+    "context": "interface",
+    "template": "ip_services.ttp",
+    "prefixes": [
+      "vrrp"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "vrrp recover-delay "
+        ],
+        [
+          "delay",
+          "[0-9]{1,8}"
+        ]
+      ]
+    ]
+  },
+  "dhcp_server": {
+    "context": "interface",
+    "template": "ip_services.ttp",
+    "prefixes": [
+      "dhcp"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "dhcp server enable"
+        ]
+      ]
+    ]
+  },
+  "dhcp_pool": {
+    "context": "root",
+    "template": "ip_services.ttp",
+    "prefixes": [
+      "ip"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ip pool "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " server"
+        ]
+      ]
+    ]
+  },
+  "dhcp_gateway": {
+    "context": "dhcp_pool",
+    "template": "ip_services.ttp",
+    "prefixes": [
+      "gateway"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "gateway "
+        ],
+        [
+          "address",
+          "[0-9.]{7,15}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "mask",
+          "(?:[0-9.]{7,15}|[0-9]{1,2})"
+        ]
+      ]
+    ]
+  },
+  "dhcp_range": {
+    "context": "dhcp_pool",
+    "template": "ip_services.ttp",
+    "prefixes": [
+      "section"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "section "
+        ],
+        [
+          "id",
+          "[0-9]{1,9}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "start",
+          "[0-9.]{7,15}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "end",
+          "[0-9.]{7,15}"
+        ]
+      ]
+    ]
+  },
+  "dhcp_server_id": {
+    "context": "dhcp_pool",
+    "template": "ip_services.ttp",
+    "prefixes": [
+      "server"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "server identifier ip "
+        ],
+        [
+          "address",
+          "[0-9.]{7,15}"
+        ]
+      ]
+    ]
+  },
+  "backup_service": {
+    "context": "root",
+    "template": "ip_services.ttp",
+    "prefixes": [
+      "remote-backup-service"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "remote-backup-service "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "backup_peer": {
+    "context": "backup_service",
+    "template": "ip_services.ttp",
+    "prefixes": [
+      "peer"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "peer "
+        ],
+        [
+          "address",
+          "[0-9.]{7,15}"
+        ],
+        [
+          "literal",
+          " source "
+        ],
+        [
+          "source_address",
+          "[0-9.]{7,15}"
+        ],
+        [
+          "literal",
+          " port "
+        ],
+        [
+          "port",
+          "[0-9]{1,5}"
+        ]
+      ]
+    ]
+  },
+  "backup_profile": {
+    "context": "root",
+    "template": "ip_services.ttp",
+    "prefixes": [
+      "remote-backup-profile"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "remote-backup-profile "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "backup_service_type": {
+    "context": "backup_profile",
+    "template": "ip_services.ttp",
+    "prefixes": [
+      "service-type"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "service-type dhcp-server"
+        ]
+      ]
+    ]
+  },
+  "backup_id": {
+    "context": "backup_profile",
+    "template": "ip_services.ttp",
+    "prefixes": [
+      "backup-id"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "backup-id "
+        ],
+        [
+          "id",
+          "[0-9]{1,10}"
+        ],
+        [
+          "literal",
+          " remote-backup-service "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "backup_profile_ref": {
+    "context": "dhcp_pool",
+    "template": "ip_services.ttp",
+    "prefixes": [
+      "remote-backup-profile"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "remote-backup-profile "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "backup_hot": {
+    "context": "backup_profile",
+    "template": "ip_services.ttp",
+    "prefixes": [
+      "peer-backup"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "peer-backup hot"
+        ]
+      ]
+    ]
+  },
+  "pim_sm": {
+    "context": "interface",
+    "template": "ip_services.ttp",
+    "prefixes": [
+      "pim"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "pim sm"
+        ]
+      ]
+    ]
+  },
+  "igmp_enable": {
+    "context": "interface",
+    "template": "ip_services.ttp",
+    "prefixes": [
+      "igmp"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "igmp enable"
+        ]
+      ]
+    ]
+  },
+  "session_log": {
+    "context": "root",
+    "template": "supervision.ttp",
+    "prefixes": [
+      "undo"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "undo info-center session log disable"
+        ]
+      ]
+    ]
+  },
+  "traffic_policy": {
+    "context": "root",
+    "template": "advanced.ttp",
+    "prefixes": [
+      "traffic"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "traffic policy "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "traffic_behavior": {
+    "context": "root",
+    "template": "advanced.ttp",
+    "prefixes": [
+      "traffic"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "traffic behavior "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "traffic_share_undo": {
+    "context": "traffic_policy",
+    "template": "advanced.ttp",
+    "prefixes": [
+      "undo"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "undo share-mode"
+        ]
+      ]
+    ]
+  },
+  "traffic_statistics": {
+    "context": "traffic_policy",
+    "template": "advanced.ttp",
+    "prefixes": [
+      "statistics"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "statistics enable"
+        ]
+      ]
+    ]
+  },
+  "traffic_classifier_binding": {
+    "context": "traffic_policy",
+    "template": "advanced.ttp",
+    "prefixes": [
+      "classifier"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "classifier "
+        ],
+        [
+          "classifier",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " behavior "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "traffic_remark": {
+    "context": "traffic_behavior",
+    "template": "advanced.ttp",
+    "prefixes": [
+      "remark"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "remark dscp "
+        ],
+        [
+          "dscp",
+          "ef"
+        ]
+      ]
+    ]
+  },
+  "nat_instance": {
+    "context": "root",
+    "template": "advanced.ttp",
+    "prefixes": [
+      "nat"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "nat instance "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " id "
+        ],
+        [
+          "id",
+          "[0-9]{1,10}"
+        ]
+      ]
+    ]
+  },
+  "nat_port_range": {
+    "context": "nat_instance",
+    "template": "advanced.ttp",
+    "prefixes": [
+      "port-range"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "port-range "
+        ],
+        [
+          "count",
+          "[0-9]{1,10}"
+        ]
+      ]
+    ]
+  },
+  "nat_service_group": {
+    "context": "nat_instance",
+    "template": "advanced.ttp",
+    "prefixes": [
+      "service-instance-group"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "service-instance-group "
+        ],
+        [
+          "id",
+          "[0-9]{1,10}"
+        ]
+      ]
+    ]
+  },
+  "nat_address_group": {
+    "context": "nat_instance",
+    "template": "advanced.ttp",
+    "prefixes": [
+      "nat"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "nat address-group "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " group-id "
+        ],
+        [
+          "id",
+          "[0-9]{1,10}"
+        ]
+      ]
+    ]
+  },
+  "nat_section": {
+    "context": "nat_address_group",
+    "template": "advanced.ttp",
+    "prefixes": [
+      "section"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "section "
+        ],
+        [
+          "id",
+          "[0-9]{1,10}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "address",
+          "[0-9.]{7,15}"
+        ],
+        [
+          "literal",
+          " mask "
+        ],
+        [
+          "mask",
+          "[0-9]{1,2}"
+        ]
+      ]
+    ]
+  },
+  "nat_outbound_any": {
+    "context": "nat_instance",
+    "template": "advanced.ttp",
+    "prefixes": [
+      "nat"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "nat outbound any address-group "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "bfd_default_peer": {
+    "context": "root",
+    "template": "advanced.ttp",
+    "prefixes": [
+      "bfd"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "bfd "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " bind peer-ip default-ip interface "
+        ],
+        [
+          "interface",
+          "[A-Za-z0-9_.:/-]{1,128} [A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "clock_timezone": {
+    "context": "root",
+    "prefixes": [
+      "clock"
+    ],
+    "template": "system.ttp",
+    "variants": [
+      [
+        [
+          "literal",
+          "clock timezone "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "direction",
+          "add|minus"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "offset",
+          "[0-9]{1,2}:[0-9]{2}:[0-9]{2}"
+        ]
+      ]
+    ]
+  },
+  "interface_description": {
+    "context": "interface",
+    "prefixes": [
+      "description"
+    ],
+    "template": "interfaces.ttp",
+    "variants": [
+      [
+        [
+          "literal",
+          "description "
+        ],
+        [
+          "text",
+          "[^\\r\\n]{1,255}"
+        ]
+      ]
+    ]
+  },
+  "interface_mtu": {
+    "context": "interface",
+    "prefixes": [
+      "mtu"
+    ],
+    "template": "interfaces.ttp",
+    "variants": [
+      [
+        [
+          "literal",
+          "mtu "
+        ],
+        [
+          "mtu",
+          "[0-9]{1,5}"
+        ]
+      ]
+    ]
+  },
+  "interface_ipv6_mtu": {
+    "context": "interface",
+    "prefixes": [
+      "ipv6"
+    ],
+    "template": "interfaces.ttp",
+    "variants": [
+      [
+        [
+          "literal",
+          "ipv6 mtu "
+        ],
+        [
+          "mtu",
+          "[0-9]{1,5}"
+        ]
+      ]
+    ]
+  },
+  "interface_trap_enable": {
+    "context": "interface",
+    "prefixes": [
+      "enable"
+    ],
+    "template": "interfaces.ttp",
+    "variants": [
+      [
+        [
+          "literal",
+          "enable snmp trap updown"
+        ]
+      ]
+    ]
+  },
+  "interface_trap_disable": {
+    "context": "interface",
+    "prefixes": [
+      "undo"
+    ],
+    "template": "interfaces.ttp",
+    "variants": [
+      [
+        [
+          "literal",
+          "undo enable snmp trap updown"
+        ]
+      ]
+    ]
+  },
+  "snmp_v3_group": {
+    "context": "root",
+    "prefixes": [
+      "snmp-agent"
+    ],
+    "template": "supervision.ttp",
+    "variants": [
+      [
+        [
+          "literal",
+          "snmp-agent group v3 "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "security",
+          "authentication|privacy|noauthentication"
+        ]
+      ],
+      [
+        [
+          "literal",
+          "snmp-agent group v3 "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "security",
+          "authentication|privacy|noauthentication"
+        ],
+        [
+          "literal",
+          " read-view "
+        ],
+        [
+          "read_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ],
+      [
+        [
+          "literal",
+          "snmp-agent group v3 "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "security",
+          "authentication|privacy|noauthentication"
+        ],
+        [
+          "literal",
+          " write-view "
+        ],
+        [
+          "write_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ],
+      [
+        [
+          "literal",
+          "snmp-agent group v3 "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "security",
+          "authentication|privacy|noauthentication"
+        ],
+        [
+          "literal",
+          " notify-view "
+        ],
+        [
+          "notify_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ],
+      [
+        [
+          "literal",
+          "snmp-agent group v3 "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "security",
+          "authentication|privacy|noauthentication"
+        ],
+        [
+          "literal",
+          " read-view "
+        ],
+        [
+          "read_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " write-view "
+        ],
+        [
+          "write_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ],
+      [
+        [
+          "literal",
+          "snmp-agent group v3 "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "security",
+          "authentication|privacy|noauthentication"
+        ],
+        [
+          "literal",
+          " read-view "
+        ],
+        [
+          "read_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " notify-view "
+        ],
+        [
+          "notify_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ],
+      [
+        [
+          "literal",
+          "snmp-agent group v3 "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "security",
+          "authentication|privacy|noauthentication"
+        ],
+        [
+          "literal",
+          " write-view "
+        ],
+        [
+          "write_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " read-view "
+        ],
+        [
+          "read_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ],
+      [
+        [
+          "literal",
+          "snmp-agent group v3 "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "security",
+          "authentication|privacy|noauthentication"
+        ],
+        [
+          "literal",
+          " write-view "
+        ],
+        [
+          "write_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " notify-view "
+        ],
+        [
+          "notify_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ],
+      [
+        [
+          "literal",
+          "snmp-agent group v3 "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "security",
+          "authentication|privacy|noauthentication"
+        ],
+        [
+          "literal",
+          " notify-view "
+        ],
+        [
+          "notify_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " read-view "
+        ],
+        [
+          "read_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ],
+      [
+        [
+          "literal",
+          "snmp-agent group v3 "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "security",
+          "authentication|privacy|noauthentication"
+        ],
+        [
+          "literal",
+          " notify-view "
+        ],
+        [
+          "notify_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " write-view "
+        ],
+        [
+          "write_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ],
+      [
+        [
+          "literal",
+          "snmp-agent group v3 "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "security",
+          "authentication|privacy|noauthentication"
+        ],
+        [
+          "literal",
+          " read-view "
+        ],
+        [
+          "read_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " write-view "
+        ],
+        [
+          "write_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " notify-view "
+        ],
+        [
+          "notify_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ],
+      [
+        [
+          "literal",
+          "snmp-agent group v3 "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "security",
+          "authentication|privacy|noauthentication"
+        ],
+        [
+          "literal",
+          " read-view "
+        ],
+        [
+          "read_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " notify-view "
+        ],
+        [
+          "notify_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " write-view "
+        ],
+        [
+          "write_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ],
+      [
+        [
+          "literal",
+          "snmp-agent group v3 "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "security",
+          "authentication|privacy|noauthentication"
+        ],
+        [
+          "literal",
+          " write-view "
+        ],
+        [
+          "write_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " read-view "
+        ],
+        [
+          "read_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " notify-view "
+        ],
+        [
+          "notify_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ],
+      [
+        [
+          "literal",
+          "snmp-agent group v3 "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "security",
+          "authentication|privacy|noauthentication"
+        ],
+        [
+          "literal",
+          " write-view "
+        ],
+        [
+          "write_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " notify-view "
+        ],
+        [
+          "notify_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " read-view "
+        ],
+        [
+          "read_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ],
+      [
+        [
+          "literal",
+          "snmp-agent group v3 "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "security",
+          "authentication|privacy|noauthentication"
+        ],
+        [
+          "literal",
+          " notify-view "
+        ],
+        [
+          "notify_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " read-view "
+        ],
+        [
+          "read_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " write-view "
+        ],
+        [
+          "write_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ],
+      [
+        [
+          "literal",
+          "snmp-agent group v3 "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "security",
+          "authentication|privacy|noauthentication"
+        ],
+        [
+          "literal",
+          " notify-view "
+        ],
+        [
+          "notify_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " write-view "
+        ],
+        [
+          "write_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " read-view "
+        ],
+        [
+          "read_view",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "snmp_v3_user": {
+    "context": "root",
+    "prefixes": [
+      "snmp-agent"
+    ],
+    "template": "supervision.ttp",
+    "variants": [
+      [
+        [
+          "literal",
+          "snmp-agent usm-user v3 "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "snmp_v3_user_group": {
+    "context": "root",
+    "prefixes": [
+      "snmp-agent"
+    ],
+    "template": "supervision.ttp",
+    "variants": [
+      [
+        [
+          "literal",
+          "snmp-agent usm-user v3 "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " group "
+        ],
+        [
+          "group",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "snmp_v3_user_acl": {
+    "context": "root",
+    "prefixes": [
+      "snmp-agent"
+    ],
+    "template": "supervision.ttp",
+    "variants": [
+      [
+        [
+          "literal",
+          "snmp-agent usm-user v3 "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " acl "
+        ],
+        [
+          "id",
+          "[0-9]{1,5}"
+        ]
+      ]
+    ]
+  },
+  "snmp_trap_reset": {
+    "context": "root",
+    "prefixes": [
+      "undo"
+    ],
+    "template": "supervision.ttp",
+    "variants": [
+      [
+        [
+          "literal",
+          "undo snmp-agent trap "
+        ],
+        [
+          "setting",
+          "enable|disable"
+        ]
+      ]
+    ]
+  },
+  "ntp_source_interface": {
+    "context": "root",
+    "prefixes": [
+      "ntp-service"
+    ],
+    "template": "supervision.ttp",
+    "variants": [
+      [
+        [
+          "literal",
+          "ntp-service server source-interface "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "snmp_source_interface": {
+    "context": "root",
+    "prefixes": [
+      "snmp-agent"
+    ],
+    "template": "supervision.ttp",
+    "variants": [
+      [
+        [
+          "literal",
+          "snmp-agent protocol source-interface "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  }
+}
