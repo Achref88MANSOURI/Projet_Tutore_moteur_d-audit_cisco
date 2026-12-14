@@ -1,16 +1,26 @@
 # Exécuter l’audit Huawei NetEngine 8000 V1.0
 
-Depuis la racine du dépôt, remplacer les chemins ainsi que le modèle et la release par les données vérifiées de la cible. Le dossier de sortie doit être nouveau.
+Depuis la racine du dépôt, fournir le contenu enregistré de `display current-configuration include-default`. L’utilisateur est responsable de la collecte. Le dossier de sortie doit être nouveau.
 
 ```powershell
-.\.venv\Scripts\python.exe routeur\audit_cli.py capture.txt --output resultat-huawei --os-family huawei_vrp8 --benchmark huawei-netengine-v1.0 --huawei-model "NetEngine 8000 M14" --huawei-release V800R023C00SPC500 --input-completeness complete --huawei-policy politique-huawei.json
+.\.venv\Scripts\python.exe routeur\audit_cli.py capture.cfg --output resultat-huawei --os-family huawei_vrp8 --benchmark huawei-netengine-v1.0
 ```
 
-Conserver l’écho de `display current-configuration include-default` et le terminateur `return`. La CLI rapproche la release fournie de l’en-tête lorsqu’il est présent. La détection `auto` existante concerne la CLI de normalisation. L’opération Python est `huawei.audit_v1.analyze_configuration(text, platform=…, release=…, declared_complete=…, policy=…)`. Elle normalise la capture dans la même opération et charge les fichiers fournis dans `Huawei_Audit_Control_Catalog_V1/` à la racine du dépôt.
+Le modèle, la release, l’écho, l’en-tête logiciel, `return` et la déclaration de complétude sont facultatifs. Lorsqu’ils sont présents, ils documentent l’entrée. Les 69 contrôles examinent les faits disponibles dans le fichier.
+
+En Python, utiliser `huawei.audit_v1.analyze_configuration(text)` ou `analyze_configuration(text, policy=policy)`. L’opération charge `Huawei_Audit_Control_Catalog_V1/` à la racine du dépôt. La normalisation seule est accessible avec `routeur/cli.py --os-family huawei_vrp8` ou `python -m huawei` depuis `routeur/`.
+
+Pour traiter les fichiers `.cfg` d’un répertoire avec la CLI de production.
+
+```powershell
+.\run_huawei_batch.ps1 -InputDirectory test-huwei -OutputDirectory huawei_batch_results
+```
+
+Si l’exécution des scripts PowerShell est désactivée, lancer directement `.\.venv\Scripts\python.exe run_huawei_batch.py --input test-huwei --output huawei_batch_results`.
 
 ## Politique CORE-B
 
-Le fichier local facultatif contient `profile_version` égal à la chaîne `"1.0"` et un objet `controls`. Chaque clé est un identifiant de contrôle et la valeur est une liste de lignes.
+L’option `--huawei-policy politique-huawei.json` s’applique à la CLI. Le script batch accepte `-Policy politique-huawei.json`. Le fichier contient `profile_version` égal à la chaîne `"1.0"` et un objet `controls`. Chaque clé est un identifiant de contrôle et la valeur est une liste de lignes.
 
 | Champ | Valeur |
 | --- | --- |
@@ -32,6 +42,10 @@ L’archive contient `report.html`, `normalized.json` et `audit.json`. Le JSON d
 | `PASS` | Valeur conforme et cibles applicables couvertes. |
 | `FAIL` | Au moins un échec indépendant démontré. |
 | `NOT_APPLICABLE` | Inventaire autonome qualifié sans objet, désactivation couverte par la fiche ou cibles explicitement exclues. |
-| `NOT_VERIFIABLE` | Capture non qualifiée, politique ou référence manquante, conflit ou valeur hors du sous-ensemble interprétable. |
+| `NOT_VERIFIABLE` | Preuve, politique ou référence manquante, conflit ou valeur hors du sous-ensemble interprétable. |
 
-`CAPTURE_CONTAINS_UNQUALIFIED_LINES` indique qu’au moins une ligne ou un marqueur empêche de qualifier la structure. `ACL_EMPTY_AMBIGUOUS_OR_UNSUPPORTED` signale une définition locale insuffisante pour résoudre la liaison. La synthèse compte séparément les quatre verdicts.
+`DEPENDENCY_LINES_UNRESOLVED` signale des lignes liées à la preuve ou à l’inventaire du contrôle. `ACL_EMPTY_AMBIGUOUS_OR_UNSUPPORTED` signale une définition locale insuffisante pour résoudre la liaison. Les contrôles indépendants poursuivent leur évaluation. Le champ `execution` distingue les contrôles examinés, les contrôles ayant atteint au moins une comparaison et le nombre total de comparaisons par objet.
+
+## Catalogue autonome V1.1
+
+Le [guide V1.1](../../../../reports/huawei_autonomous/USAGE.md) décrit le parcours sans politique et l’identifiant `huawei-netengine-v1.1`. La référence V1.0 ci-dessus reste utilisable explicitement.

@@ -5,7 +5,20 @@ import json
 from pathlib import Path
 
 BENCHMARK_ID = 'huawei-netengine-v1.0'
+STATIC_BENCHMARK_ID = 'huawei-netengine-v1.1'
+BENCHMARK_IDS = (BENCHMARK_ID, STATIC_BENCHMARK_ID)
 CATALOGUE = Path(__file__).resolve().parents[3] / 'Huawei_Audit_Control_Catalog_V1'
+STATIC_CATALOGUE = CATALOGUE.with_name('Huawei_Audit_Control_Catalog_V1_1')
+
+
+@lru_cache(maxsize=1)
+def load_static_catalogue():
+    data = json.loads((STATIC_CATALOGUE / 'CONTROL_CATALOG.json').read_text(encoding='utf-8'))
+    original, _, _ = load_catalogue()
+    if (data['benchmark'] != STATIC_BENCHMARK_ID
+            or list(data['controls']) != [row['control_id'] for row in original]):
+        raise ValueError('HUAWEI_STATIC_CATALOGUE_MISMATCH')
+    return data['controls']
 
 
 @lru_cache(maxsize=1)

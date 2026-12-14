@@ -1,0 +1,13 @@
+{
+  "source": "Huawei_Validation_Corpus_Part_03/configs/CFG-15.cfg",
+  "sha256": "004dc1143a528eb13f034a6ab671a98ebba501385f92749921278d74bc77db8a",
+  "status": "OK",
+  "return_code": 0,
+  "error": "",
+  "findings": 69,
+  "PASS": 0,
+  "FAIL": 0,
+  "NOT_APPLICABLE": 0,
+  "NOT_VERIFIABLE": 69,
+  "seconds": 2.063
+}

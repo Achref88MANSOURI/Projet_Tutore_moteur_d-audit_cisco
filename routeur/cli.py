@@ -30,7 +30,8 @@ def normalize(text, *, os_family='ios', official=True, platform=None, release=No
     if family == 'huawei_vrp8':
         from huawei import normalize_configuration
         return normalize_configuration(text, platform=platform, release=release,
-                                       export_kind=export_kind, declared_complete=declared_complete).model_dump(mode='json')
+                                       export_kind=export_kind, declared_complete=declared_complete,
+                                       static_input=True).model_dump(mode='json')
     if family == 'junos':
         from juniper.normalize import normalize as normalize_junos
         return normalize_junos(text).model_dump(mode='json')

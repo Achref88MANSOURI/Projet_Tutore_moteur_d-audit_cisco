@@ -1,0 +1,1335 @@
+{
+  "envelope_version": "0.4.0",
+  "vendor": "huawei",
+  "parsed": {
+    "statements": [
+      {
+        "line": 1,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 2,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "hostname",
+        "args": {
+          "name": "LAB-NE8000-13"
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "sysname"
+      },
+      {
+        "line": 3,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 4,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "vpn_instance",
+        "args": {
+          "name": "TENANT-A"
+        },
+        "undo": false,
+        "source": "S12",
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 5,
+        "parents": [
+          4
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "vpn_family",
+        "args": {
+          "family": "ipv4-family"
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "ipv4-family"
+      },
+      {
+        "line": 6,
+        "parents": [
+          4,
+          5
+        ],
+        "indent": 2,
+        "marker": "",
+        "status": "recognized",
+        "command": "vpn_rd",
+        "args": {
+          "rd": "65013:10"
+        },
+        "undo": false,
+        "source": "H27-P",
+        "impact_namespace": "route-distinguisher"
+      },
+      {
+        "line": 7,
+        "parents": [
+          4,
+          5
+        ],
+        "indent": 2,
+        "marker": "",
+        "status": "recognized",
+        "command": "vpn_target",
+        "args": {
+          "rt": "65013:10",
+          "direction": "export-extcommunity"
+        },
+        "undo": false,
+        "source": "H27-P",
+        "impact_namespace": "vpn-target"
+      },
+      {
+        "line": 8,
+        "parents": [
+          4,
+          5
+        ],
+        "indent": 2,
+        "marker": "",
+        "status": "recognized",
+        "command": "vpn_target",
+        "args": {
+          "rt": "65013:10",
+          "direction": "import-extcommunity"
+        },
+        "undo": false,
+        "source": "H27-P",
+        "impact_namespace": "vpn-target"
+      },
+      {
+        "line": 9,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 10,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "vpn_instance",
+        "args": {
+          "name": "TENANT-B"
+        },
+        "undo": false,
+        "source": "S12",
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 11,
+        "parents": [
+          10
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "vpn_family",
+        "args": {
+          "family": "ipv4-family"
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "ipv4-family"
+      },
+      {
+        "line": 12,
+        "parents": [
+          10,
+          11
+        ],
+        "indent": 2,
+        "marker": "",
+        "status": "recognized",
+        "command": "vpn_rd",
+        "args": {
+          "rd": "65013:20"
+        },
+        "undo": false,
+        "source": "H27-P",
+        "impact_namespace": "route-distinguisher"
+      },
+      {
+        "line": 13,
+        "parents": [
+          10,
+          11
+        ],
+        "indent": 2,
+        "marker": "",
+        "status": "recognized",
+        "command": "vpn_target",
+        "args": {
+          "rt": "65013:20",
+          "direction": "export-extcommunity"
+        },
+        "undo": false,
+        "source": "H27-P",
+        "impact_namespace": "vpn-target"
+      },
+      {
+        "line": 14,
+        "parents": [
+          10,
+          11
+        ],
+        "indent": 2,
+        "marker": "",
+        "status": "recognized",
+        "command": "vpn_target",
+        "args": {
+          "rt": "65013:20",
+          "direction": "import-extcommunity"
+        },
+        "undo": false,
+        "source": "H27-P",
+        "impact_namespace": "vpn-target"
+      },
+      {
+        "line": 15,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 16,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl",
+        "args": {
+          "id": 3013
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "acl"
+      },
+      {
+        "line": 17,
+        "parents": [
+          16
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_acl_advanced_source",
+        "args": {
+          "id": 5,
+          "action": "deny",
+          "address": "10.13.20.0",
+          "wildcard": "0.0.0.255"
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "rule"
+      },
+      {
+        "line": 18,
+        "parents": [
+          16
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_acl_advanced_any",
+        "args": {
+          "id": 100,
+          "action": "permit"
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "rule"
+      },
+      {
+        "line": 19,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 20,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_traffic_class",
+        "args": {
+          "name": "TENANT-A-IN",
+          "operator": "or"
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "traffic"
+      },
+      {
+        "line": 21,
+        "parents": [
+          20
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_traffic_class_acl",
+        "args": {
+          "id": 3013
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "if-match"
+      },
+      {
+        "line": 22,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 23,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "traffic_behavior",
+        "args": {
+          "name": "TENANT-A-FWD"
+        },
+        "undo": false,
+        "source": "S27",
+        "impact_namespace": "traffic"
+      },
+      {
+        "line": 24,
+        "parents": [
+          23
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_traffic_permit",
+        "args": {},
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "permit"
+      },
+      {
+        "line": 25,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 26,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "traffic_policy",
+        "args": {
+          "name": "TENANT-A-POLICY"
+        },
+        "undo": false,
+        "source": "S27",
+        "impact_namespace": "traffic"
+      },
+      {
+        "line": 27,
+        "parents": [
+          26
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "traffic_classifier_binding",
+        "args": {
+          "classifier": "TENANT-A-IN",
+          "name": "TENANT-A-FWD"
+        },
+        "undo": false,
+        "source": "S27",
+        "impact_namespace": "classifier"
+      },
+      {
+        "line": 28,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 29,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "GigabitEthernet0/1/1"
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "interface"
+      },
+      {
+        "line": 30,
+        "parents": [
+          29
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "shutdown_undo",
+        "args": {},
+        "undo": true,
+        "source": "H27-P",
+        "impact_namespace": "shutdown"
+      },
+      {
+        "line": 31,
+        "parents": [
+          29
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "vpn_binding",
+        "args": {
+          "name": "TENANT-A"
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 32,
+        "parents": [
+          29
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ipv4",
+        "args": {
+          "address": "10.13.10.1",
+          "prefix_length": 24
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 33,
+        "parents": [
+          29
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_traffic_in",
+        "args": {
+          "name": "TENANT-A-POLICY"
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "traffic-policy"
+      },
+      {
+        "line": 34,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 35,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "GigabitEthernet0/1/2"
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "interface"
+      },
+      {
+        "line": 36,
+        "parents": [
+          35
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "shutdown_undo",
+        "args": {},
+        "undo": true,
+        "source": "H27-P",
+        "impact_namespace": "shutdown"
+      },
+      {
+        "line": 37,
+        "parents": [
+          35
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "vpn_binding",
+        "args": {
+          "name": "TENANT-B"
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 38,
+        "parents": [
+          35
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ipv4",
+        "args": {
+          "address": "10.13.20.1",
+          "prefix_length": 24
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 39,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 40,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "GigabitEthernet0/1/3"
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "interface"
+      },
+      {
+        "line": 41,
+        "parents": [
+          40
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "shutdown_undo",
+        "args": {},
+        "undo": true,
+        "source": "H27-P",
+        "impact_namespace": "shutdown"
+      },
+      {
+        "line": 42,
+        "parents": [
+          40
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ipv4",
+        "args": {
+          "address": "192.0.2.5",
+          "prefix_length": 30
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 43,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 44,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "LoopBack0"
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "interface"
+      },
+      {
+        "line": 45,
+        "parents": [
+          44
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ipv4",
+        "args": {
+          "address": "10.13.255.1",
+          "prefix_length": 32
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 46,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 47,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      }
+    ],
+    "issues": [
+      "PLATFORM_NOT_DOCUMENTED",
+      "EXPORT_KIND_UNKNOWN"
+    ],
+    "platform": null,
+    "release": null,
+    "export_kind": "unknown",
+    "declared_complete": false,
+    "terminator_seen": true,
+    "platform_qualified": false,
+    "observed_release": null,
+    "capture_echo_seen": false
+  },
+  "facts": [
+    {
+      "scope": [],
+      "key": "hostname",
+      "value": "LAB-NE8000-13",
+      "lines": [
+        2
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "vpn_instance",
+      "value": {
+        "name": "TENANT-A"
+      },
+      "lines": [
+        4
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        4
+      ],
+      "key": "vpn_family",
+      "value": {
+        "family": "ipv4-family"
+      },
+      "lines": [
+        5
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        4,
+        5
+      ],
+      "key": "vpn_rd",
+      "value": {
+        "rd": "65013:10"
+      },
+      "lines": [
+        6
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        4,
+        5
+      ],
+      "key": "vpn_target",
+      "value": {
+        "rt": "65013:10",
+        "direction": "export-extcommunity"
+      },
+      "lines": [
+        7
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        4,
+        5
+      ],
+      "key": "vpn_target",
+      "value": {
+        "rt": "65013:10",
+        "direction": "import-extcommunity"
+      },
+      "lines": [
+        8
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "vpn_instance",
+      "value": {
+        "name": "TENANT-B"
+      },
+      "lines": [
+        10
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        10
+      ],
+      "key": "vpn_family",
+      "value": {
+        "family": "ipv4-family"
+      },
+      "lines": [
+        11
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        10,
+        11
+      ],
+      "key": "vpn_rd",
+      "value": {
+        "rd": "65013:20"
+      },
+      "lines": [
+        12
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        10,
+        11
+      ],
+      "key": "vpn_target",
+      "value": {
+        "rt": "65013:20",
+        "direction": "export-extcommunity"
+      },
+      "lines": [
+        13
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        10,
+        11
+      ],
+      "key": "vpn_target",
+      "value": {
+        "rt": "65013:20",
+        "direction": "import-extcommunity"
+      },
+      "lines": [
+        14
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "acl",
+      "value": {
+        "id": 3013
+      },
+      "lines": [
+        16
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        16
+      ],
+      "key": "v1_acl_advanced_source",
+      "value": {
+        "id": 5,
+        "action": "deny",
+        "address": "10.13.20.0",
+        "wildcard": "0.0.0.255"
+      },
+      "lines": [
+        17
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        16
+      ],
+      "key": "v1_acl_advanced_any",
+      "value": {
+        "id": 100,
+        "action": "permit"
+      },
+      "lines": [
+        18
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "v1_traffic_class",
+      "value": {
+        "name": "TENANT-A-IN",
+        "operator": "or"
+      },
+      "lines": [
+        20
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        20
+      ],
+      "key": "v1_traffic_class_acl",
+      "value": {
+        "id": 3013
+      },
+      "lines": [
+        21
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        20
+      ],
+      "key": "v1_traffic_class_acl_reference",
+      "value": {
+        "target_line": 16
+      },
+      "lines": [
+        21,
+        16
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "traffic_behavior",
+      "value": {
+        "name": "TENANT-A-FWD"
+      },
+      "lines": [
+        23
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        23
+      ],
+      "key": "v1_traffic_permit",
+      "value": {},
+      "lines": [
+        24
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "traffic_policy",
+      "value": {
+        "name": "TENANT-A-POLICY"
+      },
+      "lines": [
+        26
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        26
+      ],
+      "key": "traffic_classifier_binding",
+      "value": {
+        "classifier": "TENANT-A-IN",
+        "name": "TENANT-A-FWD"
+      },
+      "lines": [
+        27
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "GigabitEthernet0/1/1"
+      },
+      "lines": [
+        29
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        29
+      ],
+      "key": "shutdown_undo",
+      "value": true,
+      "lines": [
+        30
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        29
+      ],
+      "key": "vpn_binding",
+      "value": "TENANT-A",
+      "lines": [
+        31
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        29
+      ],
+      "key": "vpn_binding_reference",
+      "value": {
+        "target_line": 4
+      },
+      "lines": [
+        31,
+        4
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        29
+      ],
+      "key": "ipv4",
+      "value": {
+        "address": "10.13.10.1",
+        "prefix_length": 24
+      },
+      "lines": [
+        32
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        29
+      ],
+      "key": "v1_traffic_in",
+      "value": {
+        "name": "TENANT-A-POLICY"
+      },
+      "lines": [
+        33
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        29
+      ],
+      "key": "v1_traffic_in_reference",
+      "value": {
+        "target_line": 26
+      },
+      "lines": [
+        33,
+        26
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "GigabitEthernet0/1/2"
+      },
+      "lines": [
+        35
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        35
+      ],
+      "key": "shutdown_undo",
+      "value": true,
+      "lines": [
+        36
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        35
+      ],
+      "key": "vpn_binding",
+      "value": "TENANT-B",
+      "lines": [
+        37
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        35
+      ],
+      "key": "vpn_binding_reference",
+      "value": {
+        "target_line": 10
+      },
+      "lines": [
+        37,
+        10
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        35
+      ],
+      "key": "ipv4",
+      "value": {
+        "address": "10.13.20.1",
+        "prefix_length": 24
+      },
+      "lines": [
+        38
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "GigabitEthernet0/1/3"
+      },
+      "lines": [
+        40
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        40
+      ],
+      "key": "shutdown_undo",
+      "value": true,
+      "lines": [
+        41
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        40
+      ],
+      "key": "ipv4",
+      "value": {
+        "address": "192.0.2.5",
+        "prefix_length": 30
+      },
+      "lines": [
+        42
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "LoopBack0"
+      },
+      "lines": [
+        44
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        44
+      ],
+      "key": "ipv4",
+      "value": {
+        "address": "10.13.255.1",
+        "prefix_length": 32
+      },
+      "lines": [
+        45
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    }
+  ],
+  "issues": [
+    "PLATFORM_NOT_DOCUMENTED",
+    "EXPORT_KIND_UNKNOWN"
+  ],
+  "coverage": {
+    "nonempty_lines": 47,
+    "line_status": {
+      "recognized": 34,
+      "structure": 13
+    },
+    "native_facts": 38,
+    "declared_facts": 38,
+    "unresolved_facts": 0,
+    "conflicts": 0,
+    "effective_facts": 0,
+    "offline_facts": 0,
+    "unresolved_references": 0,
+    "recognized_signatures": 19
+  },
+  "common": {
+    "contract_version": "1.0.0",
+    "device": {
+      "vendor": "huawei",
+      "platform": null,
+      "software_version": null
+    },
+    "system": {
+      "identity": {
+        "hostname": "LAB-NE8000-13"
+      }
+    },
+    "interfaces": [
+      {
+        "name": "GigabitEthernet0/1/1",
+        "kind": "unknown",
+        "admin_enabled": true,
+        "vrf": "TENANT-A",
+        "ipv4": {
+          "assignment_method": "static",
+          "addresses": [
+            {
+              "address": "10.13.10.1",
+              "prefix_length": 24
+            }
+          ]
+        }
+      },
+      {
+        "name": "GigabitEthernet0/1/2",
+        "kind": "unknown",
+        "admin_enabled": true,
+        "vrf": "TENANT-B",
+        "ipv4": {
+          "assignment_method": "static",
+          "addresses": [
+            {
+              "address": "10.13.20.1",
+              "prefix_length": 24
+            }
+          ]
+        }
+      },
+      {
+        "name": "GigabitEthernet0/1/3",
+        "kind": "unknown",
+        "admin_enabled": true,
+        "ipv4": {
+          "assignment_method": "static",
+          "addresses": [
+            {
+              "address": "192.0.2.5",
+              "prefix_length": 30
+            }
+          ]
+        }
+      },
+      {
+        "name": "LoopBack0",
+        "kind": "loopback",
+        "ipv4": {
+          "assignment_method": "static",
+          "addresses": [
+            {
+              "address": "10.13.255.1",
+              "prefix_length": 32
+            }
+          ]
+        }
+      }
+    ],
+    "interface_aggregations": null,
+    "network_instances": [
+      {
+        "name": "TENANT-A",
+        "kind": "L3VRF"
+      },
+      {
+        "name": "TENANT-B",
+        "kind": "L3VRF"
+      }
+    ],
+    "routing": {},
+    "routing_policies": {},
+    "security": {},
+    "nat": {},
+    "vpn": {},
+    "qos": {},
+    "mpls": {},
+    "multicast": {},
+    "pki": {},
+    "extensions": {}
+  },
+  "projection_status": "validated_partial_declarations",
+  "inheritance_status": "not_observed",
+  "effective_facts": [],
+  "effective_status": "not_qualified"
+}

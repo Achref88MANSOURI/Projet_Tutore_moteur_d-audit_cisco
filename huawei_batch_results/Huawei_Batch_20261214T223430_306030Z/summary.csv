@@ -1,0 +1,16 @@
+﻿source,sha256,status,return_code,error,findings,controls_examined,controls_with_comparison,comparisons_executed,declared_facts,unresolved_references,PASS,FAIL,NOT_APPLICABLE,NOT_VERIFIABLE,seconds
+Huawei_Validation_Corpus_Part_01/configs/CFG-01.cfg,e2a806563ccd2527c6a3b816a26abf82b1598c63c82ebafdaecade39dd8a9cbd,OK,0,,69,69,14,22,47,0,13,1,25,30,4.672
+Huawei_Validation_Corpus_Part_01/configs/CFG-02.cfg,9e375209df0e8eecad2dab3440051670b25f5705b5f886b6e844a4ebfb05949c,OK,0,,69,69,10,22,27,0,4,6,27,32,4.656
+Huawei_Validation_Corpus_Part_01/configs/CFG-03.cfg,f472f8c2c9cf4d97deee68d56db30b4ec5ab8f73c1cb875fca5a0ece7d1a01dd,OK,0,,69,69,16,27,66,0,15,1,24,29,3.969
+Huawei_Validation_Corpus_Part_01/configs/CFG-04.cfg,be3a45adf1280de7fb6a2b3b0e1b5b070ff40554f4793a7cf6a2dcad26bbae33,OK,0,,69,69,16,24,55,0,14,2,24,29,4.453
+Huawei_Validation_Corpus_Part_01/configs/CFG-05.cfg,d51043a3f50541377adccb8e68cef5079644f34f68e33255c43cdf61cf08d018,OK,0,,69,69,16,33,76,0,15,1,24,29,4.203
+Huawei_Validation_Corpus_Part_02/configs/CFG-06.cfg,9b56c901e4dcc5cd83fbbd9c0a002acb94d0e0b48052feb0f841d77d8908a7de,OK,0,,69,69,1,1,21,0,1,0,31,37,3.953
+Huawei_Validation_Corpus_Part_02/configs/CFG-07.cfg,ec29e73d92482054b0f95efeadd07f4d95f9f3621d18b9e250f8a545d870dfbd,OK,0,,69,69,1,1,21,0,1,0,31,37,4.234
+Huawei_Validation_Corpus_Part_02/configs/CFG-08.cfg,b7b94c919842fed61156bfc78bfbb69cfadd6e4c5fe6830dea6f5279444bc8f3,OK,0,,69,69,1,1,25,0,1,0,32,36,4.359
+Huawei_Validation_Corpus_Part_02/configs/CFG-09.cfg,55dfdefe4530f563eb5c93498df4a8d2552ee0ad806d0544aebd14f34c6fab9e,OK,0,,69,69,4,4,28,0,4,0,29,36,5.109
+Huawei_Validation_Corpus_Part_02/configs/CFG-10.cfg,2e16a0da63a141b63956c2995671e0ae5c68f2630a466abffa96278fe852cedd,OK,0,,69,69,1,1,36,0,1,0,29,39,4.547
+Huawei_Validation_Corpus_Part_03/configs/CFG-11.cfg,c7a86aa1bc4b649fe408f699e9501d7d57bb6edb5ea3a72d81071630d168b2db,OK,0,,69,69,2,2,27,0,1,1,32,35,4.141
+Huawei_Validation_Corpus_Part_03/configs/CFG-12.cfg,eb1bd0010d7b52f12d56ca4fbdba9d3ef4858a37bf763be943ef43abb66cf663,OK,0,,69,69,1,1,30,0,0,1,30,38,4.062
+Huawei_Validation_Corpus_Part_03/configs/CFG-13.cfg,e1bdfa7a1d51c523e97eec2f5b6ab5c0bf1942e3cdabbd9938354da0eac3464f,OK,0,,69,69,3,4,38,0,2,1,31,35,4.61
+Huawei_Validation_Corpus_Part_03/configs/CFG-14.cfg,d09a758d9379e3775bf6c09f14cfa3fe774fe772effab85b7b37729df1175990,OK,0,,69,69,1,1,31,0,0,1,33,35,3.532
+Huawei_Validation_Corpus_Part_03/configs/CFG-15.cfg,004dc1143a528eb13f034a6ab671a98ebba501385f92749921278d74bc77db8a,OK,0,,69,69,6,7,51,0,5,1,26,37,4.218

@@ -19,15 +19,15 @@ R_16 = "[0-9]{1,2}"
 R_17 = "[0-9]{1,5}"
 R_18 = "[0-9]{1,5}"
 R_19 = "(?:aes(?:128|192|256)_ctr|aes(?:128|256)_gcm)(?:[ ]+(?:aes(?:128|192|256)_ctr|aes(?:128|256)_gcm))*"
-R_20 = "sha2_(?:256|512)(?:[ ]+sha2_(?:256|512))*"
-R_21 = "(?:dh_group_exchange_sha256|dh_group16_sha512)(?:[ ]+(?:dh_group_exchange_sha256|dh_group16_sha512))*"
-R_22 = "rsa_sha2_(?:256|512)(?:[ ]+rsa_sha2_(?:256|512))*"
+R_20 = "(?:sha2_(?:256|512)|md5)(?:[ ]+(?:sha2_(?:256|512)|md5))*"
+R_21 = "(?:dh_group_exchange_sha256|dh_group16_sha512|dh_group_exchange_sha1|dh_group14_sha1|ecdh_sha2_nistp(?:256|384|521))(?:[ ]+(?:dh_group_exchange_sha256|dh_group16_sha512|dh_group_exchange_sha1|dh_group14_sha1|ecdh_sha2_nistp(?:256|384|521)))*"
+R_22 = "(?:rsa_sha2_(?:256|512)|rsa|ecc)(?:[ ]+(?:rsa_sha2_(?:256|512)|rsa|ecc))*"
 R_23 = "[0-9]{1,5}"
 R_24 = "[A-Za-z0-9_.:/-]{1,128}"
 R_25 = "[A-Za-z0-9_.:/-]{1,128}"
 R_26 = "rsa|password"
 R_27 = "[A-Za-z0-9_.:/-]{1,128}"
-R_28 = "stelnet|sftp"
+R_28 = "(?:all|(?:stelnet|sftp|snetconf|scp)(?:[ ]+(?:stelnet|sftp|snetconf|scp)){0,3})"
 H27_3_PORT = '[0-9]{1,5}'
 H27_4_COUNT = '[0-9]{1,2}'
 H27_7_COUNT = '[0-9]{1,5}'
@@ -42,6 +42,7 @@ H27_14_NAME = '[A-Za-z0-9_.:/-]{1,128}'
 
 <group name="vty*" method="table">
 VRPROW root {{ row_id | re("ROW_NUMBER") }} user-interface vty {{ first | re("R_1") }} {{ last | re("R_2") }} VRPEND
+VRPROW root {{ row_id | re("ROW_NUMBER") }} user-interface vty {{ first | re("R_1") }} VRPEND
 </group>
 
 <group name="authentication*" method="table">
@@ -103,6 +104,7 @@ VRPROW root {{ row_id | re("ROW_NUMBER") }} user-interface maximum-vty {{ count 
 
 <group name="console*" method="table">
 VRPROW root {{ row_id | re("ROW_NUMBER") }} user-interface con {{ index | re("R_12") }} VRPEND
+VRPROW root {{ row_id | re("ROW_NUMBER") }} user-interface console {{ index | re("R_12") }} VRPEND
 </group>
 
 <group name="aux*" method="table">

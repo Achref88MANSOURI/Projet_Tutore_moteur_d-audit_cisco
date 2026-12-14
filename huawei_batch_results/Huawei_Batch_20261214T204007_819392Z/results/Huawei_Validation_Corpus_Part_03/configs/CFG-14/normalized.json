@@ -1,0 +1,1096 @@
+{
+  "envelope_version": "0.4.0",
+  "vendor": "huawei",
+  "parsed": {
+    "statements": [
+      {
+        "line": 1,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 2,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "hostname",
+        "args": {
+          "name": "LAB-NE8000-14"
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "sysname"
+      },
+      {
+        "line": 3,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 4,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_vlan_batch",
+        "args": {
+          "ranges": [
+            [
+              140,
+              140
+            ],
+            [
+              141,
+              141
+            ]
+          ]
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "vlan"
+      },
+      {
+        "line": 5,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 6,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_stp_global_on",
+        "args": {},
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "stp"
+      },
+      {
+        "line": 7,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 8,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "GigabitEthernet0/1/1"
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "interface"
+      },
+      {
+        "line": 9,
+        "parents": [
+          8
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "portswitch",
+        "args": {},
+        "undo": false,
+        "source": "S25",
+        "impact_namespace": "portswitch"
+      },
+      {
+        "line": 10,
+        "parents": [
+          8
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "switchport_mode",
+        "args": {
+          "mode": "trunk"
+        },
+        "undo": false,
+        "source": "S25",
+        "impact_namespace": "port"
+      },
+      {
+        "line": 11,
+        "parents": [
+          8
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "trunk_vlan_list",
+        "args": {
+          "vlans": [
+            140,
+            141
+          ]
+        },
+        "undo": false,
+        "source": "H27-L",
+        "impact_namespace": "port"
+      },
+      {
+        "line": 12,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 13,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "GigabitEthernet0/1/2"
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "interface"
+      },
+      {
+        "line": 14,
+        "parents": [
+          13
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "portswitch",
+        "args": {},
+        "undo": false,
+        "source": "S25",
+        "impact_namespace": "portswitch"
+      },
+      {
+        "line": 15,
+        "parents": [
+          13
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "switchport_mode",
+        "args": {
+          "mode": "access"
+        },
+        "undo": false,
+        "source": "S25",
+        "impact_namespace": "port"
+      },
+      {
+        "line": 16,
+        "parents": [
+          13
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "access_vlan",
+        "args": {
+          "id": 140
+        },
+        "undo": false,
+        "source": "S25",
+        "impact_namespace": "port"
+      },
+      {
+        "line": 17,
+        "parents": [
+          13
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_stp_off",
+        "args": {},
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "stp"
+      },
+      {
+        "line": 18,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 19,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "GigabitEthernet0/1/3"
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "interface"
+      },
+      {
+        "line": 20,
+        "parents": [
+          19
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "portswitch",
+        "args": {},
+        "undo": false,
+        "source": "S25",
+        "impact_namespace": "portswitch"
+      },
+      {
+        "line": 21,
+        "parents": [
+          19
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "switchport_mode",
+        "args": {
+          "mode": "access"
+        },
+        "undo": false,
+        "source": "S25",
+        "impact_namespace": "port"
+      },
+      {
+        "line": 22,
+        "parents": [
+          19
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "access_vlan",
+        "args": {
+          "id": 141
+        },
+        "undo": false,
+        "source": "S25",
+        "impact_namespace": "port"
+      },
+      {
+        "line": 23,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 24,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "Vlanif140"
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "interface"
+      },
+      {
+        "line": 25,
+        "parents": [
+          24
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ipv4",
+        "args": {
+          "address": "10.14.140.1",
+          "prefix_length": 24
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 26,
+        "parents": [
+          24
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "unknown",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null,
+        "impact_namespace": "arp"
+      },
+      {
+        "line": 27,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 28,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "Vlanif141"
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "interface"
+      },
+      {
+        "line": 29,
+        "parents": [
+          28
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ipv4",
+        "args": {
+          "address": "10.14.141.1",
+          "prefix_length": 24
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 30,
+        "parents": [
+          28
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "unknown",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null,
+        "impact_namespace": "arp"
+      },
+      {
+        "line": 31,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 32,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "GigabitEthernet0/1/4"
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "interface"
+      },
+      {
+        "line": 33,
+        "parents": [
+          32
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "shutdown_undo",
+        "args": {},
+        "undo": true,
+        "source": "H27-P",
+        "impact_namespace": "shutdown"
+      },
+      {
+        "line": 34,
+        "parents": [
+          32
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ipv4",
+        "args": {
+          "address": "198.51.100.1",
+          "prefix_length": 30
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 35,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 36,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "LoopBack0"
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "interface"
+      },
+      {
+        "line": 37,
+        "parents": [
+          36
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ipv4",
+        "args": {
+          "address": "10.14.255.1",
+          "prefix_length": 32
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 38,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 39,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "static_route",
+        "args": {
+          "next_hop": "198.51.100.2",
+          "destination": "0.0.0.0/0"
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 40,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 41,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      }
+    ],
+    "issues": [
+      "PLATFORM_NOT_DOCUMENTED",
+      "EXPORT_KIND_UNKNOWN"
+    ],
+    "platform": null,
+    "release": null,
+    "export_kind": "unknown",
+    "declared_complete": false,
+    "terminator_seen": true,
+    "platform_qualified": false,
+    "observed_release": null,
+    "capture_echo_seen": false
+  },
+  "facts": [
+    {
+      "scope": [],
+      "key": "hostname",
+      "value": "LAB-NE8000-14",
+      "lines": [
+        2
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "v1_vlan_batch",
+      "value": {
+        "ranges": [
+          [
+            140,
+            140
+          ],
+          [
+            141,
+            141
+          ]
+        ]
+      },
+      "lines": [
+        4
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "v1_stp_global_on",
+      "value": true,
+      "lines": [
+        6
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "GigabitEthernet0/1/1"
+      },
+      "lines": [
+        8
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        8
+      ],
+      "key": "portswitch",
+      "value": true,
+      "lines": [
+        9
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        8
+      ],
+      "key": "switchport_mode",
+      "value": {
+        "mode": "trunk"
+      },
+      "lines": [
+        10
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        8
+      ],
+      "key": "trunk_vlan_list",
+      "value": {
+        "vlans": [
+          140,
+          141
+        ]
+      },
+      "lines": [
+        11
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        8
+      ],
+      "key": "trunk_vlan_list_reference",
+      "value": {
+        "target_lines": [
+          4,
+          4
+        ]
+      },
+      "lines": [
+        11,
+        4,
+        4
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "GigabitEthernet0/1/2"
+      },
+      "lines": [
+        13
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        13
+      ],
+      "key": "portswitch",
+      "value": true,
+      "lines": [
+        14
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        13
+      ],
+      "key": "switchport_mode",
+      "value": {
+        "mode": "access"
+      },
+      "lines": [
+        15
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        13
+      ],
+      "key": "access_vlan",
+      "value": {
+        "id": 140
+      },
+      "lines": [
+        16
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        13
+      ],
+      "key": "access_vlan_reference",
+      "value": {
+        "target_line": 4
+      },
+      "lines": [
+        16,
+        4
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        13
+      ],
+      "key": "v1_stp_off",
+      "value": false,
+      "lines": [
+        17
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "GigabitEthernet0/1/3"
+      },
+      "lines": [
+        19
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        19
+      ],
+      "key": "portswitch",
+      "value": true,
+      "lines": [
+        20
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        19
+      ],
+      "key": "switchport_mode",
+      "value": {
+        "mode": "access"
+      },
+      "lines": [
+        21
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        19
+      ],
+      "key": "access_vlan",
+      "value": {
+        "id": 141
+      },
+      "lines": [
+        22
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        19
+      ],
+      "key": "access_vlan_reference",
+      "value": {
+        "target_line": 4
+      },
+      "lines": [
+        22,
+        4
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "Vlanif140"
+      },
+      "lines": [
+        24
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        24
+      ],
+      "key": "ipv4",
+      "value": {
+        "address": "10.14.140.1",
+        "prefix_length": 24
+      },
+      "lines": [
+        25
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "Vlanif141"
+      },
+      "lines": [
+        28
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        28
+      ],
+      "key": "ipv4",
+      "value": {
+        "address": "10.14.141.1",
+        "prefix_length": 24
+      },
+      "lines": [
+        29
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "GigabitEthernet0/1/4"
+      },
+      "lines": [
+        32
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        32
+      ],
+      "key": "shutdown_undo",
+      "value": true,
+      "lines": [
+        33
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        32
+      ],
+      "key": "ipv4",
+      "value": {
+        "address": "198.51.100.1",
+        "prefix_length": 30
+      },
+      "lines": [
+        34
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "LoopBack0"
+      },
+      "lines": [
+        36
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        36
+      ],
+      "key": "ipv4",
+      "value": {
+        "address": "10.14.255.1",
+        "prefix_length": 32
+      },
+      "lines": [
+        37
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "static_route",
+      "value": {
+        "next_hop": "198.51.100.2",
+        "destination": "0.0.0.0/0"
+      },
+      "lines": [
+        39
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    }
+  ],
+  "issues": [
+    "PLATFORM_NOT_DOCUMENTED",
+    "EXPORT_KIND_UNKNOWN"
+  ],
+  "coverage": {
+    "nonempty_lines": 41,
+    "line_status": {
+      "recognized": 26,
+      "structure": 13,
+      "unknown": 2
+    },
+    "native_facts": 29,
+    "declared_facts": 29,
+    "unresolved_facts": 0,
+    "conflicts": 0,
+    "effective_facts": 0,
+    "offline_facts": 0,
+    "unresolved_references": 0,
+    "recognized_signatures": 12
+  },
+  "common": {
+    "contract_version": "1.0.0",
+    "device": {
+      "vendor": "huawei",
+      "platform": null,
+      "software_version": null
+    },
+    "system": {
+      "identity": {
+        "hostname": "LAB-NE8000-14"
+      }
+    },
+    "interfaces": [
+      {
+        "name": "GigabitEthernet0/1/1",
+        "kind": "unknown",
+        "switchport_mode": "trunk"
+      },
+      {
+        "name": "GigabitEthernet0/1/2",
+        "kind": "unknown",
+        "switchport_mode": "access",
+        "switchport_access_vlan": 140
+      },
+      {
+        "name": "GigabitEthernet0/1/3",
+        "kind": "unknown",
+        "switchport_mode": "access",
+        "switchport_access_vlan": 141
+      },
+      {
+        "name": "Vlanif140",
+        "kind": "unknown"
+      },
+      {
+        "name": "Vlanif141",
+        "kind": "unknown"
+      },
+      {
+        "name": "GigabitEthernet0/1/4",
+        "kind": "unknown",
+        "admin_enabled": true,
+        "ipv4": {
+          "assignment_method": "static",
+          "addresses": [
+            {
+              "address": "198.51.100.1",
+              "prefix_length": 30
+            }
+          ]
+        }
+      },
+      {
+        "name": "LoopBack0",
+        "kind": "loopback",
+        "ipv4": {
+          "assignment_method": "static",
+          "addresses": [
+            {
+              "address": "10.14.255.1",
+              "prefix_length": 32
+            }
+          ]
+        }
+      }
+    ],
+    "interface_aggregations": null,
+    "network_instances": null,
+    "routing": {
+      "static_routes": [
+        {
+          "destination": "0.0.0.0/0",
+          "next_hop": "198.51.100.2"
+        }
+      ]
+    },
+    "routing_policies": {},
+    "security": {},
+    "nat": {},
+    "vpn": {},
+    "qos": {},
+    "mpls": {},
+    "multicast": {},
+    "pki": {},
+    "extensions": {}
+  },
+  "projection_status": "validated_partial_declarations",
+  "inheritance_status": "not_observed",
+  "effective_facts": [],
+  "effective_status": "not_qualified"
+}

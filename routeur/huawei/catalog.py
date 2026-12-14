@@ -241,8 +241,12 @@ def typed(rule, captures, *, audit_v1=False):
             raise ValueError('duplicate algorithm')
     if 'area' in a:
         a['area']=str(IPv4Address(a['area'])) if '.' in a['area'] else str(IPv4Address(int(a['area'])))
-    if rule.id=='vty' and not 0 <= a['first'] <= a['last'] <= 20:
-        raise ValueError('interval')
+    if rule.id == 'vty':
+        a.setdefault('last', a['first'])
+        if not 0 <= a['first'] <= a['last'] <= 20:
+            raise ValueError('interval')
+    if rule.id == 'console' and a['index'] != 0:
+        raise ValueError('console index')
     if rule.id in ('vty_max','vty_threshold') and not 0 <= a['count'] <= 21:
         raise ValueError('vty count')
     if rule.id in ('user_level','vty_privilege','console_privilege') and not 0 <= a['level'] <= 15:
@@ -287,7 +291,8 @@ def typed(rule, captures, *, audit_v1=False):
         a['offset_seconds'] = (hours * 3600 + minutes * 60 + seconds) * (-1 if a.pop('direction') == 'minus' else 1)
     if 'wildcard' in a: a['wildcard']=str(IPv4Address('0.0.0.0' if a['wildcard']=='0' else a['wildcard']))
     if rule.id.startswith('v1_'):
-        for field in ('window', 'percent', 'flow', 'rate', 'minimum', 'maximum', 'length', 'precedence'):
+        for field in ('window', 'percent', 'flow', 'rate', 'minimum', 'maximum', 'average', 'length', 'precedence',
+                      'valid', 'preferred'):
             if field in a:
                 a[field] = int(a[field])
         if 'percent' in a and not 0 <= a['percent'] <= 100:
@@ -300,6 +305,8 @@ def typed(rule, captures, *, audit_v1=False):
             a['source6'] = str(IPv6Address(a['source6']))
             if a['length'] > 128:
                 raise ValueError('length')
+        if rule.id == 'v1_ra_prefix' and not 0 <= a['preferred'] <= a['valid'] <= 4294967295:
+            raise ValueError('RA lifetime')
         for field in ('destination4', 'destination_mask'):
             if field in a:
                 a[field] = str(IPv4Address('0.0.0.0' if a[field] == '0' else a[field]))
@@ -307,6 +314,8 @@ def typed(rule, captures, *, audit_v1=False):
             a['ranges'] = batch_vlan_ranges(a.pop('vlans'))
         if rule.id == 'v1_loghost_options':
             a.update(loghost_options(a.pop('options')))
+        if rule.id == 'v1_log_channel' and not 0 <= a['id'] <= 9:
+            raise ValueError('channel')
     if rule.sensitive:
         fields = {'ntp_key': ('id','algorithm'), 'snmp_community': ('access',),
                   'snmp_v3_auth_cipher': ('name','algorithm'), 'snmp_v3_privacy_cipher': ('name','algorithm')}
@@ -344,11 +353,13 @@ def loghost_options(value):
         if key in options:
             raise ValueError('duplicate loghost option')
         # SSL qualifiers are suffixes of the transport, not global options.
-        if key in ('ssl-policy', 'security', 'verify-dns-name'):
+        if key in ('version', 'ssl-policy', 'security', 'verify-dns-name'):
             if options.get('transport') != 'tcp' or transport_end:
                 raise ValueError('unbound loghost SSL option')
-            if key != 'ssl-policy' and 'ssl-policy' not in options:
+            if key in ('security', 'verify-dns-name') and 'ssl-policy' not in options:
                 raise ValueError('unbound loghost SSL qualifier')
+            if key == 'version' and 'ssl-policy' in options:
+                raise ValueError('loghost tcp version must precede SSL')
         elif 'transport' in options:
             transport_end = True
         options[key] = next(tokens) if LOG_OPTIONS[key] else True

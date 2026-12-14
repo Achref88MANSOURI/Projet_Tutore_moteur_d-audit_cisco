@@ -1,0 +1,857 @@
+{
+  "envelope_version": "0.4.0",
+  "vendor": "huawei",
+  "parsed": {
+    "statements": [
+      {
+        "line": 1,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 2,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "hostname",
+        "args": {
+          "name": "LAB-NE8000-07"
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "sysname"
+      },
+      {
+        "line": 3,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 4,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "GigabitEthernet0/1/1"
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "interface"
+      },
+      {
+        "line": 5,
+        "parents": [
+          4
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ipv4",
+        "args": {
+          "address": "10.7.1.1",
+          "prefix_length": 30
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 6,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 7,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "GigabitEthernet0/1/2"
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "interface"
+      },
+      {
+        "line": 8,
+        "parents": [
+          7
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ipv4",
+        "args": {
+          "address": "10.7.2.1",
+          "prefix_length": 30
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 9,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 10,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "LoopBack0"
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "interface"
+      },
+      {
+        "line": 11,
+        "parents": [
+          10
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ipv4",
+        "args": {
+          "address": "10.7.255.1",
+          "prefix_length": 32
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 12,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 13,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "info_center",
+        "args": {},
+        "undo": false,
+        "source": "S6",
+        "impact_namespace": "info-center"
+      },
+      {
+        "line": 14,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "unknown",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null,
+        "impact_namespace": "info-center"
+      },
+      {
+        "line": 15,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_loghost_options",
+        "args": {
+          "address": "10.7.1.2",
+          "facility": "local2"
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "info-center"
+      },
+      {
+        "line": 16,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 17,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl",
+        "args": {
+          "id": 2000
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "acl"
+      },
+      {
+        "line": 18,
+        "parents": [
+          17
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl_rule",
+        "args": {
+          "id": 5,
+          "action": "deny",
+          "address": "10.7.255.0",
+          "wildcard": "0.0.0.255"
+        },
+        "undo": false,
+        "source": "S1/S18",
+        "impact_namespace": "rule"
+      },
+      {
+        "line": 19,
+        "parents": [
+          17
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl_bare",
+        "args": {
+          "id": 100,
+          "action": "permit"
+        },
+        "undo": false,
+        "source": "H27-CE",
+        "impact_namespace": "rule"
+      },
+      {
+        "line": 20,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 21,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "bgp",
+        "args": {
+          "asn": 65007
+        },
+        "undo": false,
+        "source": "H27-P",
+        "impact_namespace": "bgp"
+      },
+      {
+        "line": 22,
+        "parents": [
+          21
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "bgp_router_id",
+        "args": {
+          "address": "10.7.255.1"
+        },
+        "undo": false,
+        "source": "S23",
+        "impact_namespace": "router-id"
+      },
+      {
+        "line": 23,
+        "parents": [
+          21
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "bgp_peer",
+        "args": {
+          "address": "10.7.1.2",
+          "asn": 65100
+        },
+        "undo": false,
+        "source": "H27-P",
+        "impact_namespace": "peer"
+      },
+      {
+        "line": 24,
+        "parents": [
+          21
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "bgp_peer",
+        "args": {
+          "address": "10.7.2.2",
+          "asn": 65200
+        },
+        "undo": false,
+        "source": "H27-P",
+        "impact_namespace": "peer"
+      },
+      {
+        "line": 25,
+        "parents": [
+          21
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "bgp_family",
+        "args": {
+          "family": "unicast"
+        },
+        "undo": false,
+        "source": "H27-P",
+        "impact_namespace": "ipv4-family"
+      },
+      {
+        "line": 26,
+        "parents": [
+          21,
+          25
+        ],
+        "indent": 2,
+        "marker": "",
+        "status": "recognized",
+        "command": "bgp_peer_enable",
+        "args": {
+          "address": "10.7.1.2"
+        },
+        "undo": false,
+        "source": "H27-P",
+        "impact_namespace": "peer"
+      },
+      {
+        "line": 27,
+        "parents": [
+          21,
+          25
+        ],
+        "indent": 2,
+        "marker": "",
+        "status": "recognized",
+        "command": "bgp_peer_enable",
+        "args": {
+          "address": "10.7.2.2"
+        },
+        "undo": false,
+        "source": "H27-P",
+        "impact_namespace": "peer"
+      },
+      {
+        "line": 28,
+        "parents": [
+          21,
+          25
+        ],
+        "indent": 2,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_bgp_export",
+        "args": {
+          "id": 2000
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "filter-policy"
+      },
+      {
+        "line": 29,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 30,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "static_route",
+        "args": {
+          "next_hop": "10.7.1.2",
+          "destination": "10.7.255.9/32"
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 31,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 32,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      }
+    ],
+    "issues": [
+      "PLATFORM_NOT_DOCUMENTED",
+      "EXPORT_KIND_UNKNOWN"
+    ],
+    "platform": null,
+    "release": null,
+    "export_kind": "unknown",
+    "declared_complete": false,
+    "terminator_seen": true,
+    "platform_qualified": false,
+    "observed_release": null,
+    "capture_echo_seen": false
+  },
+  "facts": [
+    {
+      "scope": [],
+      "key": "hostname",
+      "value": "LAB-NE8000-07",
+      "lines": [
+        2
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "GigabitEthernet0/1/1"
+      },
+      "lines": [
+        4
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        4
+      ],
+      "key": "ipv4",
+      "value": {
+        "address": "10.7.1.1",
+        "prefix_length": 30
+      },
+      "lines": [
+        5
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "GigabitEthernet0/1/2"
+      },
+      "lines": [
+        7
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        7
+      ],
+      "key": "ipv4",
+      "value": {
+        "address": "10.7.2.1",
+        "prefix_length": 30
+      },
+      "lines": [
+        8
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "LoopBack0"
+      },
+      "lines": [
+        10
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        10
+      ],
+      "key": "ipv4",
+      "value": {
+        "address": "10.7.255.1",
+        "prefix_length": 32
+      },
+      "lines": [
+        11
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "info_center",
+      "value": true,
+      "lines": [
+        13
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "v1_loghost_options",
+      "value": {
+        "address": "10.7.1.2",
+        "facility": "local2"
+      },
+      "lines": [
+        15
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "acl",
+      "value": {
+        "id": 2000
+      },
+      "lines": [
+        17
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        17
+      ],
+      "key": "acl_rule",
+      "value": {
+        "id": 5,
+        "action": "deny",
+        "address": "10.7.255.0",
+        "wildcard": "0.0.0.255"
+      },
+      "lines": [
+        18
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        17
+      ],
+      "key": "acl_bare",
+      "value": {
+        "id": 100,
+        "action": "permit"
+      },
+      "lines": [
+        19
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "bgp",
+      "value": {
+        "asn": 65007
+      },
+      "lines": [
+        21
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        21
+      ],
+      "key": "bgp_router_id",
+      "value": {
+        "address": "10.7.255.1"
+      },
+      "lines": [
+        22
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        21
+      ],
+      "key": "bgp_peer",
+      "value": {
+        "address": "10.7.1.2",
+        "asn": 65100
+      },
+      "lines": [
+        23
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        21
+      ],
+      "key": "bgp_peer",
+      "value": {
+        "address": "10.7.2.2",
+        "asn": 65200
+      },
+      "lines": [
+        24
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        21
+      ],
+      "key": "bgp_family",
+      "value": {
+        "family": "unicast"
+      },
+      "lines": [
+        25
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        21,
+        25
+      ],
+      "key": "bgp_peer_enable",
+      "value": {
+        "address": "10.7.1.2"
+      },
+      "lines": [
+        26
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        21,
+        25
+      ],
+      "key": "bgp_peer_enable",
+      "value": {
+        "address": "10.7.2.2"
+      },
+      "lines": [
+        27
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        21,
+        25
+      ],
+      "key": "v1_bgp_export",
+      "value": {
+        "id": 2000
+      },
+      "lines": [
+        28
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "static_route",
+      "value": {
+        "next_hop": "10.7.1.2",
+        "destination": "10.7.255.9/32"
+      },
+      "lines": [
+        30
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    }
+  ],
+  "issues": [
+    "PLATFORM_NOT_DOCUMENTED",
+    "EXPORT_KIND_UNKNOWN"
+  ],
+  "coverage": {
+    "nonempty_lines": 32,
+    "line_status": {
+      "recognized": 21,
+      "structure": 10,
+      "unknown": 1
+    },
+    "native_facts": 21,
+    "declared_facts": 18,
+    "unresolved_facts": 3,
+    "conflicts": 0,
+    "effective_facts": 0,
+    "offline_facts": 0,
+    "unresolved_references": 0,
+    "recognized_signatures": 15
+  },
+  "common": {
+    "contract_version": "1.0.0",
+    "device": {
+      "vendor": "huawei",
+      "platform": null,
+      "software_version": null
+    },
+    "system": {
+      "identity": {
+        "hostname": "LAB-NE8000-07"
+      }
+    },
+    "interfaces": [
+      {
+        "name": "GigabitEthernet0/1/1",
+        "kind": "unknown",
+        "ipv4": {
+          "assignment_method": "static",
+          "addresses": [
+            {
+              "address": "10.7.1.1",
+              "prefix_length": 30
+            }
+          ]
+        }
+      },
+      {
+        "name": "GigabitEthernet0/1/2",
+        "kind": "unknown",
+        "ipv4": {
+          "assignment_method": "static",
+          "addresses": [
+            {
+              "address": "10.7.2.1",
+              "prefix_length": 30
+            }
+          ]
+        }
+      },
+      {
+        "name": "LoopBack0",
+        "kind": "loopback",
+        "ipv4": {
+          "assignment_method": "static",
+          "addresses": [
+            {
+              "address": "10.7.255.1",
+              "prefix_length": 32
+            }
+          ]
+        }
+      }
+    ],
+    "interface_aggregations": null,
+    "network_instances": null,
+    "routing": {
+      "static_routes": [
+        {
+          "destination": "10.7.255.9/32",
+          "next_hop": "10.7.1.2"
+        }
+      ]
+    },
+    "routing_policies": {},
+    "security": {},
+    "nat": {},
+    "vpn": {},
+    "qos": {},
+    "mpls": {},
+    "multicast": {},
+    "pki": {},
+    "extensions": {}
+  },
+  "projection_status": "validated_partial_declarations",
+  "inheritance_status": "not_observed",
+  "effective_facts": [],
+  "effective_status": "not_qualified"
+}

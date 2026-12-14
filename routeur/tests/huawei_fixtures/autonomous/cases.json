@@ -1,0 +1,438 @@
+{
+  "hardening_on": {
+    "configuration": "sysname IndependentFixture\n#\ncrypto weak-algorithm disable\nundo telnet server enable\nundo telnet ipv6 server enable\nundo ftp server\nundo ftp ipv6 server\n#\nuser-interface console 0\n authentication-mode aaa\n#\nuser-interface vty 0 0\n protocol inbound ssh\n authentication-mode aaa\n acl 2093 inbound\n#\nacl number 2093\n rule 8 deny source any\n#\nreturn\n",
+    "expected": {
+      "MP-01": "PASS",
+      "MP-02": "PASS",
+      "MP-03": "PASS",
+      "MP-04": "PASS",
+      "MP-05": "PASS",
+      "MP-06": "PASS",
+      "MP-08": "PASS",
+      "MP-09": "PASS",
+      "MP-26": "PASS"
+    }
+  },
+  "hardening_off": {
+    "configuration": "sysname IndependentFixture\n#\nundo crypto weak-algorithm disable\ntelnet server enable\ntelnet ipv6 server enable\nftp server enable\nftp ipv6 server enable\n#\nuser-interface console 0\n authentication-mode password\n#\nuser-interface vty 1 2\n protocol inbound all\n authentication-mode password\n#\nreturn\n",
+    "expected": {
+      "MP-01": "FAIL",
+      "MP-02": "FAIL",
+      "MP-03": "FAIL",
+      "MP-04": "FAIL",
+      "MP-05": "FAIL",
+      "MP-06": "FAIL",
+      "MP-08": "FAIL",
+      "MP-09": "FAIL",
+      "MP-26": "FAIL"
+    }
+  },
+  "snmp_strong": {
+    "configuration": "sysname IndependentFixture\n#\nsnmp-agent group v3 readers privacy\nsnmp-agent usm-user v3 sample readers authentication-mode sha2-512 fake-fixture-auth privacy-mode aes256 fake-fixture-priv\n#\nreturn\n",
+    "expected": {
+      "MP-12": "PASS",
+      "MP-13": "PASS",
+      "MP-14": "PASS"
+    }
+  },
+  "snmp_weak": {
+    "configuration": "sysname IndependentFixture\n#\nsnmp-agent group v3 readers authentication\nsnmp-agent usm-user v3 sample readers authentication-mode md5 fake-fixture-auth privacy-mode des56 fake-fixture-priv\n#\nreturn\n",
+    "expected": {
+      "MP-12": "FAIL",
+      "MP-13": "FAIL",
+      "MP-14": "FAIL"
+    }
+  },
+  "ssh_recommended": {
+    "configuration": "sysname IndependentFixture\n#\nssh server cipher aes128_ctr aes256_gcm\nssh server hmac sha2_256 sha2_512\nssh server key-exchange dh_group16_sha512 ecdh_sha2_nistp384\nssh server publickey rsa_sha2_512\n#\nreturn\n",
+    "expected": {
+      "MP-21": "PASS",
+      "MP-22": "PASS",
+      "MP-23": "PASS",
+      "MP-24": "PASS"
+    }
+  },
+  "ssh_legacy": {
+    "configuration": "sysname IndependentFixture\n#\nssh server hmac md5\nssh server key-exchange dh_group_exchange_sha256 dh_group14_sha1\nssh server publickey rsa_sha2_256 rsa\n#\nreturn\n",
+    "expected": {
+      "MP-22": "FAIL",
+      "MP-23": "FAIL",
+      "MP-24": "FAIL"
+    }
+  },
+  "ssh_outside_documented_subset": {
+    "configuration": "sysname IndependentFixture\n#\nssh server cipher fabricated-token\nssh server publickey ecc\nssh server key-exchange dh_group_exchange_sha256 unsupported-extra\n#\nreturn\n",
+    "expected": {
+      "MP-21": "NOT_VERIFIABLE",
+      "MP-23": "NOT_VERIFIABLE",
+      "MP-24": "NOT_VERIFIABLE"
+    }
+  },
+  "local_listeners": {
+    "configuration": "sysname IndependentFixture\n#\ninterface LoopBack7\n ip address 192.0.2.17 32\n#\nssh server-source -i LoopBack7\nsnmp-agent protocol source-interface LoopBack7\nntp-service server source-interface LoopBack7\n#\nreturn\n",
+    "expected": {
+      "MP-27": "PASS",
+      "MP-28": "PASS",
+      "MP-29": "PASS"
+    }
+  },
+  "unrestricted_listeners": {
+    "configuration": "sysname IndependentFixture\n#\nssh server-source all-interface\nsnmp-agent protocol source-status all-interface\nntp-service server source-interface all enable\n#\nreturn\n",
+    "expected": {
+      "MP-27": "FAIL",
+      "MP-28": "FAIL",
+      "MP-29": "FAIL"
+    }
+  },
+  "missing_listener_interface": {
+    "configuration": "sysname IndependentFixture\n#\nssh server-source -i LoopBack91\n#\nreturn\n",
+    "expected": {
+      "MP-27": "FAIL"
+    }
+  },
+  "interdependent_ntp": {
+    "configuration": "sysname IndependentFixture\n#\nntp-service authentication enable\nntp-service authentication-keyid 81 authentication-mode hmac-sha256 cipher fixture-fake-secret\nntp-service trusted authentication-keyid 81\nntp-service unicast-server 192.0.2.27 authentication-keyid 81\n#\nreturn\n",
+    "expected": {
+      "MP-17": "PASS",
+      "MP-18": "PASS",
+      "MP-30": "PASS"
+    }
+  },
+  "ntp_broken_association": {
+    "configuration": "sysname IndependentFixture\n#\nntp-service authentication enable\nntp-service authentication-keyid 81 authentication-mode md5 cipher fixture-fake-secret\nntp-service trusted authentication-keyid 81\nntp-service unicast-server 192.0.2.27 authentication-keyid 83\nntp-service unicast-server 127.0.0.11\n#\nreturn\n",
+    "expected": {
+      "MP-17": "FAIL",
+      "MP-18": "FAIL",
+      "MP-30": "FAIL"
+    }
+  },
+  "ntp_no_trust": {
+    "configuration": "sysname IndependentFixture\n#\nntp-service authentication enable\nntp-service authentication-keyid 81 authentication-mode hmac-sha256 cipher fixture-fake-secret\nntp-service unicast-server 192.0.2.27 authentication-keyid 81\n#\nreturn\n",
+    "expected": {
+      "MP-18": "FAIL"
+    }
+  },
+  "ntp_disabled": {
+    "configuration": "sysname IndependentFixture\n#\nundo ntp-service authentication enable\nntp-service authentication-keyid 81 authentication-mode hmac-sha256 cipher fixture-fake-secret\nntp-service trusted authentication-keyid 81\nntp-service unicast-server 192.0.2.27 authentication-keyid 81\n#\nreturn\n",
+    "expected": {
+      "MP-18": "FAIL"
+    }
+  },
+  "ntp_local_secondary": {
+    "configuration": "sysname IndependentFixture\n#\ninterface GigabitEthernet0/1/4\n ip address 192.0.2.128 255.255.255.0\n ip address 198.51.100.2 24 sub\n#\nntp-service unicast-server 198.51.100.2\n#\nreturn\n",
+    "expected": {
+      "MP-30": "FAIL"
+    }
+  },
+  "syslog_tls": {
+    "configuration": "sysname IndependentFixture\n#\ninfo-center loghost 192.0.2.24 transport tcp ssl-policy Monitor\nssl policy Monitor\n#\nreturn\n",
+    "expected": {
+      "MP-19": "PASS",
+      "MP-20": "PASS"
+    }
+  },
+  "syslog_mixed": {
+    "configuration": "sysname IndependentFixture\n#\ninfo-center loghost 192.0.2.24 transport udp\ninfo-center loghost 192.0.2.25 transport tcp ssl-policy Missing\n#\nreturn\n",
+    "expected": {
+      "MP-19": "PASS",
+      "MP-20": "FAIL"
+    }
+  },
+  "syslog_no_declared_transport": {
+    "configuration": "sysname IndependentFixture\n#\ninfo-center loghost 192.0.2.24\n#\nreturn\n",
+    "expected": {
+      "MP-19": "PASS",
+      "MP-20": "NOT_VERIFIABLE"
+    }
+  },
+  "syslog_vpn_destination": {
+    "configuration": "sysname IndependentFixture\n#\nip vpn-instance Monitoring\n#\ninfo-center loghost 198.51.100.7 vpn-instance Monitoring transport udp\n#\nreturn\n",
+    "expected": {
+      "MP-19": "PASS",
+      "MP-20": "NOT_APPLICABLE"
+    }
+  },
+  "empty_optional_inventories": {
+    "configuration": "sysname IndependentFixture\n#\nundo telnet server enable\n#\nreturn\n",
+    "expected": {
+      "MP-19": "FAIL",
+      "MP-20": "NOT_APPLICABLE",
+      "MP-30": "NOT_APPLICABLE",
+      "CP-04": "NOT_APPLICABLE",
+      "DP-10": "NOT_APPLICABLE"
+    }
+  },
+  "required_vty_acl_ambiguous": {
+    "configuration": "sysname IndependentFixture\n#\nuser-interface vty 4 4\n protocol inbound ssh\n acl 2155 unsupported-modifier\n#\nreturn\n",
+    "expected": {
+      "MP-26": "NOT_VERIFIABLE"
+    }
+  },
+  "reference_conflict": {
+    "configuration": "sysname IndependentFixture\n#\nssh server acl 2083\nacl number 2083\n rule 5 deny source any\n#\nacl number 2083\n rule 5 permit source any\n#\nreturn\n",
+    "expected": {
+      "MP-25": "NOT_VERIFIABLE"
+    }
+  },
+  "ref_empty": {
+    "configuration": "sysname IndependentFixture\n#\nssh server acl 2083\nacl number 2083\n#\nreturn\n",
+    "expected": {
+      "MP-25": "FAIL"
+    }
+  },
+  "ref_unknown_rule": {
+    "configuration": "sysname IndependentFixture\n#\nssh server acl 2083\nacl number 2083\n rule 10 permit source unknown\n#\nreturn\n",
+    "expected": {
+      "MP-25": "NOT_VERIFIABLE"
+    }
+  },
+  "vty_mixed_outcomes": {
+    "configuration": "sysname IndependentFixture\n#\nuser-interface vty 0 0\n protocol inbound ssh\n acl 2083 inbound\n#\nuser-interface vty 1 1\n protocol inbound ssh\n#\nuser-interface vty 2 2\n protocol inbound ssh\n acl 2097 undocumented\n#\nacl 2083\n rule 8 deny source any\n#\nreturn\n",
+    "expected": {
+      "MP-26": "FAIL"
+    }
+  },
+  "independent_unknown": {
+    "configuration": "sysname IndependentFixture\n#\ninfo-center loghost unresolved-form\nundo telnet server enable\nssh server hmac sha2_512\n#\nreturn\n",
+    "expected": {
+      "MP-02": "PASS",
+      "MP-19": "NOT_VERIFIABLE",
+      "MP-22": "PASS"
+    }
+  },
+  "signed_dcn": {
+    "configuration": "sysname IndependentFixture\n#\ninterface GigabitEthernet0/2/1\n dcn\n dcn ospf authentication-mode hmac-sha256 7 cipher sample-fixture-secret\n#\nreturn\n",
+    "expected": {
+      "CP-06": "PASS"
+    }
+  },
+  "unauthenticated_dcn": {
+    "configuration": "sysname IndependentFixture\n#\ninterface GigabitEthernet0/2/1\n dcn\n dcn ospf authentication-mode null\n#\nreturn\n",
+    "expected": {
+      "CP-06": "FAIL"
+    }
+  },
+  "globally_routed_ipv6": {
+    "configuration": "sysname IndependentFixture\n#\ninterface GigabitEthernet0/2/1\n ipv6 enable\n ipv6 address 2001:db8::17/64\n#\nreturn\n",
+    "expected": {
+      "DP-14": "PASS"
+    }
+  },
+  "site_local_ipv6": {
+    "configuration": "sysname IndependentFixture\n#\ninterface GigabitEthernet0/2/1\n ipv6 enable\n ipv6 address fec0:17::1/64\n#\nreturn\n",
+    "expected": {
+      "DP-14": "FAIL"
+    }
+  },
+  "vpn_reference_defined": {
+    "configuration": "sysname IndependentFixture\n#\nip vpn-instance Service\n#\ninterface GigabitEthernet0/1/4\n ip binding vpn-instance Service\n#\nreturn\n",
+    "expected": {
+      "DP-10": "PASS"
+    }
+  },
+  "vpn_reference_missing": {
+    "configuration": "sysname IndependentFixture\n#\ninterface GigabitEthernet0/1/4\n ip binding vpn-instance Service\n#\nreturn\n",
+    "expected": {
+      "DP-10": "FAIL"
+    }
+  },
+  "traffic_policy_links": {
+    "configuration": "sysname IndependentFixture\n#\ninterface GigabitEthernet0/1/4\n traffic-policy Filter inbound\n#\ntraffic policy Filter share-mode\n classifier Sample behavior Decision\n#\ntraffic classifier Sample operator or\n#\ntraffic behavior Decision\n#\nreturn\n",
+    "expected": {
+      "DP-03": "PASS"
+    }
+  },
+  "traffic_policy_dangling_link": {
+    "configuration": "sysname IndependentFixture\n#\ninterface GigabitEthernet0/1/4\n traffic-policy Filter inbound\n#\ntraffic policy Filter\n classifier Sample behavior Missing\n#\ntraffic classifier Sample operator and\n#\nreturn\n",
+    "expected": {
+      "DP-03": "FAIL"
+    }
+  },
+  "explicit_mss_bounds": {
+    "configuration": "sysname IndependentFixture\n#\ntcp min-mss 528\ntcp max-mss 1024\n#\nreturn\n",
+    "expected": {
+      "DP-16": "PASS"
+    }
+  },
+  "inverted_mss_bounds": {
+    "configuration": "sysname IndependentFixture\n#\ntcp min-mss 1280\ntcp max-mss 900\n#\nreturn\n",
+    "expected": {
+      "DP-16": "FAIL"
+    }
+  },
+  "context_retained": {
+    "configuration": "sysname IndependentFixture\n#\ntcp min-mss 528\n#\nreturn\n",
+    "expected": {
+      "DP-16": "NOT_VERIFIABLE",
+      "DP-01": "NOT_VERIFIABLE",
+      "MP-07": "NOT_VERIFIABLE"
+    }
+  },
+  "acl_references_complete": {
+    "configuration": "sysname IndependentFixture\n#\nssh server acl 2093\nntp-service access peer 2093\n#\nbgp 64518\n peer 192.0.2.44 as-number 64519\n ipv4-family multicast\n  peer 192.0.2.44 enable\n  peer 192.0.2.44 filter-policy 2093 import\n  peer 192.0.2.44 filter-policy 2093 export\n ipv4-family unicast\n  filter-policy acl 2093 export\n#\ninterface GigabitEthernet0/2/5\n pim sm\n pim neighbor-policy 2093\n pim join-policy 3208\n igmp enable\n igmp group-policy 2093\n ipv6 enable\n mld enable\n mld group-policy 2318\n#\npim\n register-policy 3208\n#\nmsdp\n peer 192.0.2.44 connect-interface GigabitEthernet0/2/5\n peer 192.0.2.44 sa-policy import acl 3208\n peer 192.0.2.44 sa-policy export acl 3208\n#\nospf 7\n filter-policy acl 2093 export\n#\ncpu-defend policy Edge\n whitelist acl 2093\n blacklist acl 2093\n user-defined-flow 9 acl 2093\n#\nacl 2093\n rule 8 permit source 192.0.2.32 0.0.0.7\n#\nacl 3208\n rule 9 permit ip source 192.0.2.32 0.0.0.7\n#\nacl ipv6 2318\n rule 7 deny source 2001:db8:5:: 64\n#\nreturn\n",
+    "expected": {
+      "MP-25": "PASS",
+      "MP-31": "PASS",
+      "CP-04": "PASS",
+      "CP-05": "PASS",
+      "CP-09": "PASS",
+      "CP-11": "PASS",
+      "CP-12": "PASS",
+      "CP-14": "PASS",
+      "CP-15": "PASS",
+      "CP-17": "PASS",
+      "CP-20": "PASS",
+      "CP-23": "PASS",
+      "CP-24": "PASS",
+      "CP-25": "PASS",
+      "CP-26": "PASS",
+      "CP-27": "PASS"
+    }
+  },
+  "acl_references_absent": {
+    "configuration": "sysname IndependentFixture\n#\nssh server acl 2093\nntp-service access peer 2093\n#\nbgp 64518\n peer 192.0.2.44 as-number 64519\n ipv4-family multicast\n  peer 192.0.2.44 enable\n  peer 192.0.2.44 filter-policy 2093 import\n  peer 192.0.2.44 filter-policy 2093 export\n ipv4-family unicast\n  filter-policy acl 2093 export\n#\ninterface GigabitEthernet0/2/5\n pim sm\n pim neighbor-policy 2093\n pim join-policy 3208\n igmp enable\n igmp group-policy 2093\n ipv6 enable\n mld enable\n mld group-policy 2318\n#\npim\n register-policy 3208\n#\nmsdp\n peer 192.0.2.44 connect-interface GigabitEthernet0/2/5\n peer 192.0.2.44 sa-policy import acl 3208\n peer 192.0.2.44 sa-policy export acl 3208\n#\nospf 7\n filter-policy acl 2093 export\n#\ncpu-defend policy Edge\n whitelist acl 2093\n blacklist acl 2093\n user-defined-flow 9 acl 2093\n#\nreturn\n",
+    "expected": {
+      "MP-25": "FAIL",
+      "MP-31": "FAIL",
+      "CP-04": "FAIL",
+      "CP-05": "FAIL",
+      "CP-09": "FAIL",
+      "CP-11": "FAIL",
+      "CP-12": "FAIL",
+      "CP-14": "FAIL",
+      "CP-15": "FAIL",
+      "CP-17": "FAIL",
+      "CP-20": "FAIL",
+      "CP-23": "FAIL",
+      "CP-24": "FAIL",
+      "CP-25": "FAIL",
+      "CP-26": "FAIL",
+      "CP-27": "FAIL"
+    }
+  },
+  "console_disabled": {
+    "configuration": "sysname Fixture\n#\nuser-interface console 0\n shutdown\n#\nreturn\n",
+    "expected": {
+      "MP-04": "NOT_APPLICABLE"
+    }
+  },
+  "vty_range_incomplete": {
+    "configuration": "sysname Fixture\n#\nuser-interface maximum-vty 3\nuser-interface vty 0\n protocol inbound ssh\n authentication-mode aaa\n#\nreturn\n",
+    "expected": {
+      "MP-05": "NOT_VERIFIABLE",
+      "MP-06": "NOT_VERIFIABLE",
+      "MP-26": "FAIL"
+    }
+  },
+  "log_selectors_and_ntp_auxiliary": {
+    "configuration": "sysname Fixture\n#\ninfo-center loghost 192.0.2.41 transport udp\ninfo-center loghost source LoopBack7\ninfo-center channel 7 name collector\ninfo-center source cli channel collector log state on level warning\nntp-service access limited 2054\nntp-service kod-enable\nntp-service discard min-interval 4 avg-interval 4\nntp-service unicast-server 192.0.2.33\nssh user operator service-type stelnet snetconf\nreturn\n",
+    "expected": {
+      "MP-19": "PASS",
+      "MP-20": "FAIL",
+      "MP-30": "PASS",
+      "MP-38": "NOT_VERIFIABLE"
+    }
+  },
+  "contextual_observations": {
+    "configuration": "sysname Fixture\n#\nuser-interface vty 0\n idle-timeout 7 10\n#\naaa\n local-user researcher service-type ssh\n#\nsnmp-agent blacklist user-block failed-times 4 period 7\nsnmp-agent blacklist user-block reactive 19\nsnmp-agent password min-length 13\nssh user researcher authentication-type rsa\nsnetconf ipv4 server enable\nbgp 64619\n peer 192.0.2.41 as-number 64620\n ipv4-family multicast\n  peer 192.0.2.41 route-limit 33\n#\nmsdp\n peer 192.0.2.41 sa-cache-maximum 57\n#\narp broadcast-send maximum 63\nvsi Fixture static\n mac-limit maximum 17 rate 23\n#\nipv6 nd hop-limit 48\nipv4 reassembling timeout 31\ninterface GigabitEthernet0/2/4\n shutdown\n stp loop-protection\n ipv6 enable\n undo ipv6 nd security strict\n ipv6 nd neighbor-limit 34\n ipv6 nd na anti-attack rate-limit 90\n ipv6 nd security key-length minimum 2048\n#\nipv6 nd dad detect rate-limit 79\nipv6 extension-header routing routing-type 0 deny\nipv6 extension-header hop-by-hop option-code 7 deny\nipv6 extension-header destination option-code 7 permit\nip vpn-instance FixtureVRF\n ipv4-family\n  route-distinguisher 64619:27\n#\nreturn\n",
+    "expected": {
+      "MP-07": "NOT_VERIFIABLE",
+      "MP-10": "NOT_VERIFIABLE",
+      "MP-33": "NOT_VERIFIABLE",
+      "MP-34": "NOT_VERIFIABLE",
+      "MP-35": "NOT_VERIFIABLE",
+      "MP-38": "NOT_VERIFIABLE",
+      "CP-03": "NOT_VERIFIABLE",
+      "CP-16": "NOT_VERIFIABLE",
+      "DP-01": "NOT_VERIFIABLE",
+      "DP-04": "NOT_VERIFIABLE",
+      "DP-06": "NOT_VERIFIABLE",
+      "DP-08": "NOT_VERIFIABLE",
+      "DP-09": "NOT_VERIFIABLE",
+      "DP-11": "NOT_VERIFIABLE",
+      "DP-12": "NOT_VERIFIABLE",
+      "DP-15": "NOT_VERIFIABLE",
+      "DP-17": "NOT_VERIFIABLE",
+      "DP-18": "NOT_VERIFIABLE",
+      "DP-19": "NOT_VERIFIABLE",
+      "DP-21": "NOT_VERIFIABLE",
+      "DP-22": "NOT_VERIFIABLE",
+      "DP-23": "NOT_VERIFIABLE"
+    }
+  },
+  "usm_block_on": {
+    "configuration": "sysname Fixture\n#\nsnmp-agent usm-user v3 witness\nundo snmp-agent blacklist user-block disable\nreturn\n",
+    "expected": {
+      "MP-32": "PASS"
+    }
+  },
+  "usm_block_off": {
+    "configuration": "sysname Fixture\n#\nsnmp-agent usm-user v3 witness\nsnmp-agent blacklist user-block disable\nreturn\n",
+    "expected": {
+      "MP-32": "FAIL"
+    }
+  },
+  "rh0_local_deny": {
+    "configuration": "sysname Fixture\n#\nipv6 extension-header routing routing-type 0 deny\n#\ninterface GigabitEthernet0/3/7\n ipv6 enable\n ipv6 extension-header routing routing-type 0 deny\n#\nreturn\n",
+    "expected": {
+      "DP-20": "PASS"
+    }
+  },
+  "rh0_local_permit": {
+    "configuration": "sysname Fixture\n#\nipv6 extension-header routing routing-type 0 deny\n#\ninterface GigabitEthernet0/3/7\n ipv6 enable\n ipv6 extension-header routing routing-type 0 permit\n#\nreturn\n",
+    "expected": {
+      "DP-20": "FAIL"
+    }
+  },
+  "rh0_inherited_deny": {
+    "configuration": "sysname Fixture\n#\nipv6 extension-header routing routing-type 0 deny\n#\ninterface GigabitEthernet0/3/7\n ipv6 enable\n#\nreturn\n",
+    "expected": {
+      "DP-20": "PASS"
+    }
+  },
+  "advanced_vty_acl": {
+    "configuration": "sysname Fixture\n#\nuser-interface vty 0\n protocol inbound ssh\n acl 3286 inbound\n#\nacl number 3286\n rule 5 permit ip source 192.0.2.1 0\n rule 9 deny ip\n#\nreturn\n",
+    "expected": {
+      "MP-26": "PASS"
+    }
+  },
+  "dcn_off": {
+    "configuration": "sysname Fixture\n#\ninterface GigabitEthernet0/2/1\n undo dcn\n#\nreturn\n",
+    "expected": {
+      "CP-06": "NOT_APPLICABLE"
+    }
+  },
+  "dcn_conflict": {
+    "configuration": "sysname Fixture\n#\ninterface GigabitEthernet0/2/1\n undo dcn\n dcn\n dcn ospf authentication-mode hmac-sha256 8 cipher fixture-fake-secret\n#\nreturn\n",
+    "expected": {
+      "CP-06": "NOT_VERIFIABLE"
+    }
+  },
+  "ra_unrelated_to_rh0": {
+    "configuration": "sysname Fixture\n#\nipv6 extension-header routing routing-type 0 deny\n#\ninterface GigabitEthernet0/2/1\n ipv6 enable\n ipv6 nd ra halt\n ipv6 nd ra prefix 2001:db8:7:: 64 3600 1800\n ipv6 nd ra min-interval 30\n ipv6 nd ra router-lifetime 300\n ipv6 address 2001:db8:7::1/64\n#\nreturn\n",
+    "expected": {
+      "DP-14": "PASS",
+      "DP-20": "PASS"
+    }
+  },
+  "syslog_plain_tcp": {
+    "configuration": "sysname Fixture\ninfo-center loghost 192.0.2.24 transport tcp version rfc6587\nreturn\n",
+    "expected": {
+      "MP-19": "PASS",
+      "MP-20": "FAIL"
+    }
+  },
+  "syslog_tcp_version_ssl": {
+    "configuration": "sysname Fixture\ninfo-center loghost 192.0.2.24 transport tcp version rfc6587 ssl-policy Monitor\nssl policy Monitor\nreturn\n",
+    "expected": {
+      "MP-19": "PASS",
+      "MP-20": "PASS"
+    }
+  },
+  "traffic_acl_missing": {
+    "configuration": "sysname IndependentFixture\n#\ninterface GigabitEthernet0/1/4\n traffic-policy Filter inbound\n#\ntraffic policy Filter share-mode\n classifier Sample behavior Decision\n#\ntraffic classifier Sample operator or\n if-match acl 3208\n#\ntraffic behavior Decision\n#\nreturn\n",
+    "expected": {
+      "DP-03": "FAIL"
+    }
+  }
+}

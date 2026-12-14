@@ -1,4 +1,4 @@
-"""Structural V1 witnesses. Synthetic text never qualifies the public capture."""
+"""Structural V1 witnesses for the static configuration workflow."""
 from itertools import product
 
 import pytest
@@ -6,7 +6,6 @@ import pytest
 from huawei.audit_v1 import aggregate_statuses, analyze_configuration, evaluate_control
 from huawei.audit_v1.catalogue import load_catalogue
 from huawei.audit_v1.policy import parameter, read_policy
-from huawei.audit_v1.qualification import qualify
 from huawei.catalog import typed
 from huawei.normalize import normalize_huawei
 from huawei.parser import parse_huawei
@@ -21,7 +20,8 @@ RAW_VALUES = {'address': '192.0.2.27', 'wildcard': '0.0.0.255',
               'destination4': '198.51.100.7', 'destination_mask': '0.0.0.0',
               'source6': '2001:db8:77::3', 'discard_secret': 'LAB_SECRET_ALPHA',
               'discard_privacy': 'LAB_SECRET_BETA'}
-DOMAIN_VALUES = {'n': '27', 'interface': 'GigabitEthernet 0/2/7', 'code': '255',
+DOMAIN_VALUES = {'n': '27', 'channel_id': '7', 'interface': 'GigabitEthernet 0/2/7', 'code': '255',
+                 'ra_flags': 'no-autoconfig off-link',
                  'usm_auth': 'sha2-256', 'usm_privacy': 'aes128',
                  'vlan_list': '107 to 109 210', 'log_options': 'port 5514 channel loghost'}
 
@@ -165,29 +165,65 @@ def test_collector_identity_keeps_ports_channels_and_vpn_distinct():
     assert all(o.lines for o in objects)
 
 
-def test_namespace_localization_does_not_promote_a_synthetic_capture():
-    text = 'undo telnet server enable\ninfo-center unfamiliar-option\nreturn\n'
-    operation = analyze_configuration(text, platform=MODEL, release=RELEASE, declared_complete=True)
-    assert operation.audit.counts['NOT_VERIFIABLE'] == 69
-    assert 'CAPTURE_SOURCE_OR_COMPLETENESS_UNPROVEN' in operation.audit.source['qualification_issues']
-
-    # Unit test of the dependency gate with injected metadata, not an
-    # authenticated capture or a call to the public configuration operation.
-    config = captured(text)
-    hypothetical = config.model_copy(update={'parsed': config.parsed.model_copy(
-        update={'capture_echo_seen': True, 'declared_complete': True})})
-    qualification = qualify(hypothetical)
-    assert qualification.for_control(CONTROL['MP-02']) == ((), ())
-    assert qualification.for_control(CONTROL['MP-20']) == (('CAPTURE_CONTAINS_UNQUALIFIED_LINES',), (2,))
-    for unknown in ('feature not-qualified', 'info-center unknown\n sysname child', '~info-center unknown'):
-        config = captured('undo telnet server enable\n'+unknown+'\nreturn\n')
-        isolated = config.model_copy(update={'parsed': config.parsed.model_copy(
-            update={'capture_echo_seen': True, 'declared_complete': True})})
-        assert qualification_rejects_telnet(isolated)
+def findings(operation):
+    return {finding.check_id: finding for finding in operation.audit.findings}
 
 
-def qualification_rejects_telnet(config):
-    return 'CAPTURE_CONTAINS_UNQUALIFIED_LINES' in qualify(config).for_control(CONTROL['MP-02'])[0]
+def test_static_workflow_runs_every_control_and_preserves_independent_evidence(monkeypatch):
+    import huawei.audit_v1 as audit
+
+    called = []
+    real = audit.evaluate_control
+    def record(index, control, *args):
+        called.append(control['control_id'])
+        return real(index, control, *args)
+
+    monkeypatch.setattr(audit, 'evaluate_control', record)
+    operation = analyze_configuration('undo telnet server enable\ninfo-center unfamiliar-option\n',
+                                      benchmark='huawei-netengine-v1.0')
+    checks = findings(operation)
+    assert len(called) == len(set(called)) == operation.audit.execution['controls_examined'] == 69
+    assert checks['MP-02'].status == 'PASS'
+    assert checks['MP-20'].status == 'NOT_VERIFIABLE'
+    assert checks['MP-20'].objects[0].lines == (2,)
+    assert checks['MP-20'].objects[0].reason == 'DEPENDENCY_LINES_UNRESOLVED'
+    assert operation.normalized['coverage']['declared_facts'] == 1
+    assert operation.normalized['common']['system']['management']['telnet']['enabled'] is False
+    assert not operation.normalized['effective_facts']
+
+
+@pytest.mark.parametrize('prefix,suffix,options', [
+    ('', '', {}),
+    ('', '\nreturn', {'platform':MODEL, 'release':RELEASE, 'declared_complete':True}),
+    ('<TEST>display current-configuration include-default\n!Software Version V800R023C00SPC500\n',
+     '\nreturn', {'platform':MODEL, 'release':'V800R024C00SPC500', 'declared_complete':False}),
+    ('<TEST>display current-configuration inactive\n!Software Version unknown\n', '', {}),
+])
+def test_capture_metadata_does_not_change_verdicts(prefix, suffix, options):
+    body = 'sysname test\nundo telnet server enable\ninfo-center loghost 192.0.2.5 transport udp'
+    plain = findings(analyze_configuration(body))
+    replay = findings(analyze_configuration(prefix+body+suffix, **options))
+    assert {k:v.status for k,v in replay.items()} == {k:v.status for k,v in plain.items()}
+    assert replay['MP-02'].status == 'PASS'
+    assert replay['MP-20'].status == 'FAIL'
+
+
+def test_local_uncertainty_blocks_conflicting_service_only():
+    operation = analyze_configuration('undo telnet server enable\ntelnet server unfamiliar-option\n'
+                                      'undo ftp server\nfeature unfamiliar-option')
+    checks = findings(operation)
+    assert checks['MP-02'].status == 'NOT_VERIFIABLE'
+    assert checks['MP-02'].objects[0].lines == (1, 2)
+    assert checks['MP-08'].status == 'PASS'
+    assert checks['MP-20'].status == 'NOT_VERIFIABLE'
+
+
+def test_inheritance_in_an_interface_does_not_prove_empty_ipv6_inventory():
+    checks = findings(analyze_configuration('undo telnet server enable\ninterface GigabitEthernet0/1/9\n'
+                                           ' apply-command-group UNRESOLVED\n'))
+    assert checks['MP-02'].status == 'PASS'
+    assert checks['DP-14'].status == 'NOT_VERIFIABLE'
+    assert checks['DP-14'].objects[0].reason == 'INHERITANCE_UNRESOLVED'
 
 
 @pytest.mark.parametrize('left,right', list(product(('PASS','FAIL','NOT_APPLICABLE','NOT_VERIFIABLE'), repeat=2)))

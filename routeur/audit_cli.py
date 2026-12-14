@@ -12,8 +12,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 from cis_operation import analyze
 from audit.catalog.xe17_loader import BENCHMARK_ID, LEGACY_ID, BenchmarkMismatch
 from juniper import BENCHMARK_ID as JUNIPER_ID
-from huawei.audit_v1.catalogue import BENCHMARK_ID as HUAWEI_ID
-from huawei.parser import PLATFORMS as HUAWEI_MODELS
+from huawei.audit_v1.catalogue import BENCHMARK_ID as HUAWEI_ID, BENCHMARK_IDS as HUAWEI_IDS
 
 
 def _finding_html(finding):
@@ -26,6 +25,9 @@ def _finding_html(finding):
     show_reason = finding['reason'] and (not technical_na or finding.get('review_reason'))
     if show_reason:
         body.append(f"<p>{escape(finding['reason'])}</p>")
+    if revision := finding.get('revision'):
+        body.append(f"<h3>Exigence évaluée</h3><p>{escape(finding['requirement'])}</p>")
+        body.append(f"<p>{escape(revision['boundary'])}</p>")
     if technical:
         body.append('<h3>Constat technique</h3><p>' + escape(' · '.join(
             technical[key] for key in ('status', 'scope', 'applicability', 'source'))) + '</p>')
@@ -47,8 +49,8 @@ def _finding_html(finding):
 
 
 def _report_html(hostname, normalized, audit):
-    huawei = audit['profile'].get('benchmark') == HUAWEI_ID
-    name = 'Huawei V1.0' if huawei else 'CIS'
+    huawei = audit['profile'].get('benchmark') in HUAWEI_IDS
+    name = audit['profile']['name'] if huawei else 'CIS'
     title = f'Rapport d’audit {name} · {escape(hostname)}'
     profile = escape(audit['profile']['name'])
     configured = normalized.get('common') or normalized
@@ -96,10 +98,10 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('input', type=Path)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--benchmark', choices=(BENCHMARK_ID, LEGACY_ID, JUNIPER_ID, HUAWEI_ID), required=True)
+    parser.add_argument('--benchmark', choices=(BENCHMARK_ID, LEGACY_ID, JUNIPER_ID, *HUAWEI_IDS), required=True)
     parser.add_argument('--os-family', choices=('ios', 'iosxe', 'junos', 'huawei_vrp8'), required=True)
-    parser.add_argument('--huawei-model', choices=sorted(HUAWEI_MODELS))
-    parser.add_argument('--huawei-release')
+    parser.add_argument('--huawei-model', help='Optional Huawei metadata')
+    parser.add_argument('--huawei-release', help='Optional Huawei metadata')
     parser.add_argument('--huawei-policy', type=Path, help='Local Huawei V1.0 policy JSON')
     parser.add_argument('--configuration-source',choices=('unknown','committed','candidate'),default='unknown')
     parser.add_argument('--source-format',choices=('hierarchical','set','xml'))
@@ -109,12 +111,14 @@ def main(argv=None) -> int:
     parser.add_argument('--profile-level', choices=(1, 2), type=int, default=2)
     parser.add_argument('--only-level', action='store_true')
     args = parser.parse_args(argv)
-    huawei = args.benchmark == HUAWEI_ID
+    huawei = args.benchmark in HUAWEI_IDS
     if huawei != (args.os_family == 'huawei_vrp8'):
-        parser.error('Huawei V1.0 requires --os-family huawei_vrp8 and its matching benchmark')
+        parser.error('Huawei requires --os-family huawei_vrp8 and a matching benchmark')
     if huawei and (args.profile_level != 2 or args.only_level or args.observations or args.context
                    or args.configuration_source != 'unknown' or args.source_format):
-        parser.error('Huawei V1.0 uses configuration only with an optional --huawei-policy')
+        parser.error('Huawei uses configuration only')
+    if huawei and args.huawei_policy and args.benchmark != HUAWEI_ID:
+        parser.error('--huawei-policy applies only to the historical huawei-netengine-v1.0 benchmark')
     if not huawei and (args.huawei_model or args.huawei_release or args.huawei_policy):
         parser.error('Huawei options require the Huawei V1.0 benchmark')
     if args.benchmark == LEGACY_ID and (args.profile_level != 2 or args.only_level):
@@ -130,6 +134,7 @@ def main(argv=None) -> int:
                 source.read_text(encoding='utf-8-sig'), platform=args.huawei_model,
                 release=args.huawei_release, declared_complete=args.input_completeness == 'complete',
                 policy=read_policy(args.huawei_policy) if args.huawei_policy else None,
+                benchmark=args.benchmark,
             )
         elif args.os_family=='junos' or args.benchmark==JUNIPER_ID:
             from juniper.operation import analyze_request

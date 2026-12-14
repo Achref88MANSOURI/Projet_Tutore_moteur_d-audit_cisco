@@ -14,7 +14,7 @@ class Statement(Model):
     args: dict = Field(default_factory=dict)
     undo: bool = False
     source: str | None = None
-    impact_namespace: Literal['info-center'] | None = Field(default=None, exclude_if=lambda value: value is None)
+    impact_namespace: str | None = Field(default=None, exclude_if=lambda value: value is None)
 
 class Parsed(Model):
     statements: tuple[Statement,...]

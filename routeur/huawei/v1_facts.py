@@ -5,7 +5,9 @@ from .normalize import interface_identity
 
 
 class Unresolved(ValueError):
-    pass
+    def __init__(self, reason, *, fields=()):
+        super().__init__(reason)
+        self.fields = tuple(fields)
 
 
 class FactIndex:
@@ -14,6 +16,7 @@ class FactIndex:
         self.children = defaultdict(list)
         self.scoped = defaultdict(list)
         self.by_line = {}
+        self.anchors = {}
         self.interfaces = defaultdict(list)
         self.uncertain_children = defaultdict(list)
         self.lines = set()
@@ -22,6 +25,9 @@ class FactIndex:
                 for parent in statement.parents:
                     self.uncertain_children[parent].append(statement.line)
         for fact in configuration.facts:
+            if not fact.key.endswith('_reference'):
+                for line in fact.lines:
+                    self.anchors[line] = fact
             self.index[fact.key].append(fact)
             self.children[fact.scope].append(fact)
             self.scoped[(fact.scope, fact.key)].append(fact)
@@ -54,7 +60,10 @@ class FactIndex:
         return facts[0]
 
     def get(self, keys, scope=None, field=None, **selector):
-        fact = self.one(self.find(keys, scope, **selector))
+        try:
+            fact = self.one(self.find(keys, scope, **selector))
+        except Unresolved as error:
+            raise Unresolved(str(error), fields=keys.split()) from None
         return self.field(fact, field)
 
     @staticmethod
@@ -63,10 +72,13 @@ class FactIndex:
             return fact.value
         if isinstance(fact.value, dict) and field in fact.value:
             return fact.value[field]
-        raise Unresolved('DECLARATION_FIELD_MISSING')
+        raise Unresolved('DECLARATION_FIELD_MISSING', fields=(f'{fact.key}.{field}',))
 
     def scope(self, keys, scope=(), **fields):
-        fact = self.one(self.find(keys, scope, **fields), 'OBJECT_MISSING_OR_AMBIGUOUS')
+        try:
+            fact = self.one(self.find(keys, scope, **fields), 'OBJECT_MISSING_OR_AMBIGUOUS')
+        except Unresolved as error:
+            raise Unresolved(str(error), fields=keys.split()) from None
         return (*fact.scope, fact.lines[0])
 
     def interface(self, name):
@@ -85,7 +97,8 @@ class FactIndex:
             raise Unresolved('ACL_FAMILY_NOT_QUALIFIED')
         scope = self.scope('v1_acl6' if kind == 'ipv6' else 'acl', id=acl_id)
         self.require_known_children(scope)
-        rules = {'basic': {'acl_rule', 'acl_any'}, 'advanced': {'v1_acl_advanced_source', 'v1_acl_advanced_pair'},
+        rules = {'basic': {'acl_rule', 'acl_any'},
+                 'advanced': {'v1_acl_advanced_source', 'v1_acl_advanced_pair', 'v1_acl_advanced_any'},
                  'ipv6': {'v1_acl6_rule'}}[kind]
         facts = self.children[scope]
         self.note(facts)

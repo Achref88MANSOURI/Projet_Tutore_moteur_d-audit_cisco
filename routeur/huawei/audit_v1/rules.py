@@ -46,7 +46,7 @@ INVENTORY = {
     'MP-14': 'snmp_v3_group',
     'MP-17': 'ntp_key v1_ntp_key_extra',
     'MP-20': 'syslog_host v1_loghost_tls v1_loghost_udp v1_loghost_options',
-    'CP-06': 'v1_dcn v1_dcn_auth',
+    'CP-06': 'v1_dcn v1_dcn_off v1_dcn_auth',
     'DP-14': 'ipv6',
 }
 
@@ -208,7 +208,9 @@ def observe(index, control, target, param):
     if control.startswith('CP-'):
         if control == 'CP-06':
             scope = index.interface(target['interface'])
-            index.get('v1_dcn', scope)
+            state = index.one(index.find('v1_dcn v1_dcn_off', scope))
+            if state.key == 'v1_dcn_off':
+                raise Excluded('DCN_EXPLICITLY_DISABLED')
             return index.get('v1_dcn_auth', scope, 'mode')
         scope, fields = scope_for_control(index, control, target)
         key = 'v1_mbgp_limit' if control == 'CP-03' else 'v1_msdp_limit'
@@ -315,8 +317,8 @@ def forwarding(index, control, target, param):
             try:
                 link = index.interface(name)
                 if index.get('ipv6_enable', link) is True:
-                    index.get('v1_ra_on', link)
-                    proved = True
+                    state = index.one(index.find('v1_ra_on v1_ra_off', link))
+                    proved = proved or state.key == 'v1_ra_on'
             except Unresolved:
                 continue
         require(proved)

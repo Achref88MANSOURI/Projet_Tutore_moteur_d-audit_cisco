@@ -15,6 +15,8 @@ weak_disable root crypto weak-algorithm disable
 weak_enable root undo crypto weak-algorithm disable
 telnet6_enable root telnet ipv6 server enable
 console_auth console authentication-mode {mode:aaa|password}
+console_off console shutdown
+console_on console undo shutdown
 ftp_disable root undo ftp server
 ftp6_enable root ftp ipv6 server enable
 ftp6_disable root undo ftp ipv6 server
@@ -24,11 +26,26 @@ ssl_policy root ssl policy {name}
 loghost_tls root info-center loghost {address} transport tcp ssl-policy {name}
 loghost_udp root info-center loghost {address} transport udp
 loghost_options root info-center loghost {address} {options:log_options}
+loghost_source root info-center loghost source {name:interface}
+loghost_source_port root info-center loghost source-port {port:n}
+log_channel root info-center channel {id:channel_id} name {name}
+log_selector root info-center source {name} channel {channel} log level {severity:emergency|alert|critical|error|warning|notification|informational|debugging}
+log_selector root info-center source {name} channel {channel} log state {state:on|off}
+log_selector root info-center source {name} channel {channel} log state {state:on|off} level {severity:emergency|alert|critical|error|warning|notification|informational|debugging}
+log_selector root info-center source {name} channel {channel} log level {severity:emergency|alert|critical|error|warning|notification|informational|debugging} state {state:on|off}
+snmp_mib_view root snmp-agent mib-view {mode:included|excluded} {name} {subtree}
 snmp_listen_all root snmp-agent protocol source-status all-interface
 ntp_key_extra root ntp-service authentication-keyid {id:n} authentication-mode {algorithm:md5|aes-128-cmac|aes-256-cmac} {discard_secret}
 ntp_key_extra root ntp-service authentication-keyid {id:n} authentication-mode {algorithm:md5|aes-128-cmac|aes-256-cmac} cipher {discard_secret}
 ntp_listen_all root ntp-service server source-interface all enable
+ntp_auth_off root undo ntp-service authentication enable
 ntp_peer_acl root ntp-service access peer {id:n}
+ntp_aux_acl root ntp-service access {mode:query|server|synchronization|limited} {id:n}
+ntp_discard root ntp-service discard min-interval {minimum:n} avg-interval {average:n}
+ntp_discard root ntp-service discard avg-interval {average:n} min-interval {minimum:n}
+ntp_discard root ntp-service discard min-interval {minimum:n}
+ntp_discard root ntp-service discard avg-interval {average:n}
+ntp_kod root ntp-service kod-enable
 usm_block_on root undo snmp-agent blacklist user-block disable
 usm_block_off root snmp-agent blacklist user-block disable
 usm_failures root snmp-agent blacklist user-block failed-times {count:n} period {window:n}
@@ -48,6 +65,7 @@ mbgp_limit bgp_family peer {address} route-limit {count:n} {percent:n} idle-time
 mbgp_import bgp_family peer {address} filter-policy {id:n} import
 mbgp_export bgp_family peer {address} filter-policy {id:n} export
 dcn interface dcn
+dcn_off interface undo dcn
 dcn_auth interface dcn ospf authentication-mode {mode:null|md5|hmac-md5|hmac-sha256|simple}
 dcn_auth interface dcn ospf authentication-mode {mode:md5|hmac-md5|hmac-sha256} {id:n} {discard_secret}
 dcn_auth interface dcn ospf authentication-mode {mode:md5|hmac-md5|hmac-sha256} {id:n} {encoding:plain|cipher} {discard_secret}
@@ -56,6 +74,12 @@ dcn_auth interface dcn ospf authentication-mode {mode:simple} {encoding:plain|ci
 pim_neighbor interface pim neighbor-policy {id:n}
 pim_join interface pim join-policy {id:n}
 pim_view root pim
+pim_rp pim_view static-rp {address}
+pim_rp pim_view static-rp {address} {id:n}
+pim_rp pim_view static-rp {address} {preference:preferred}
+pim_rp pim_view static-rp {address} {id:n} {preference:preferred}
+pim_rp pim_view static-rp {address} acl-name {name}
+pim_rp pim_view static-rp {address} acl-name {name} {preference:preferred}
 pim_register pim_view register-policy {id:n}
 msdp_view root msdp
 msdp_peer msdp_view peer {address} connect-interface {name:interface}
@@ -72,6 +96,10 @@ acl6_rule acl6 rule {id:n} {action:permit|deny}
 acl6_rule acl6 rule {action:permit|deny} source {source6} {length:n}
 acl6_rule acl6 rule {id:n} {action:permit|deny} source {source6} {length:n}
 acl_advanced_source acl rule {id:n} {action:permit|deny} ip source {address} {wildcard}
+acl_advanced_any acl rule {id:n} {action:permit|deny} ip source any
+acl_advanced_any acl rule {id:n} {action:permit|deny} ip
+acl_advanced_any acl rule {action:permit|deny} ip
+acl_advanced_any acl rule {action:permit|deny} ip source any
 acl_advanced_pair acl rule {id:n} permit ip source {address} {wildcard} destination {destination4} {destination_mask}
 ospf_export ospf filter-policy acl {id:n} export
 bgp_export bgp_family filter-policy acl {id:n} export
@@ -85,8 +113,14 @@ traffic_share_on traffic_policy share-mode
 traffic_pair traffic_policy classifier {classifier} behavior {name} precedence {precedence:n}
 traffic_class root traffic classifier {name} operator {operator:and|or}
 traffic_class_acl traffic_class if-match acl {id:n}
+traffic_permit traffic_behavior permit
+traffic_deny traffic_behavior deny
 arp_cap root arp broadcast-send maximum {count:n}
 arp_cap_local interface arp broadcast-send maximum {count:n}
+arp_age interface arp expire-time {count:n}
+arp_proxy_on interface arp-proxy enable
+arp_proxy_off interface undo arp-proxy enable
+ospf_static_import ospf import-route static
 stp_guard interface stp {guard:root-protection|loop-protection}
 stp_off interface stp disable
 stp_global_on root stp enable
@@ -95,6 +129,13 @@ vsi_static root vsi {name} static
 vsi_limit vsi_static mac-limit maximum {count:n} rate {rate:n}
 ra_hops root ipv6 nd hop-limit {count:n}
 ra_on interface undo ipv6 nd ra halt
+ra_off interface ipv6 nd ra halt
+ra_interval interface ipv6 nd ra {kind:min-interval|max-interval|router-lifetime} {count:n}
+ra_prefix_default interface ipv6 nd ra prefix default no-advertise
+ra_prefix interface ipv6 nd ra prefix {source6} {length:n} {valid:n} {preferred:n}
+ra_prefix interface ipv6 nd ra prefix {source6} {length:n} {valid:n} {preferred:n} {flag:no-autoconfig|off-link}
+ra_prefix interface ipv6 nd ra prefix {source6} {length:n} {valid:n} {preferred:n} {flags:ra_flags}
+dad_attempts interface ipv6 nd dad attempts {count:n}
 send_on interface ipv6 nd security strict
 send_off interface undo ipv6 nd security strict
 ipv4_reassembly root ipv4 reassembling timeout {count:n}
@@ -118,7 +159,9 @@ send_key interface ipv6 nd security key-length maximum {maximum:n} minimum {mini
 """
 
 TOKEN = re.compile(r'\{(\w+)(?::([^}]+))?\}')
-PATTERNS = {'n': r'[0-9]{1,10}', 'interface': r'[A-Za-z][A-Za-z-]*(?: )?[0-9][A-Za-z0-9./:-]*',
+PATTERNS = {'n': r'[0-9]{1,10}', 'channel_id': r'[0-9]',
+            'interface': r'[A-Za-z][A-Za-z-]*(?: )?[0-9][A-Za-z0-9./:-]*',
+            'ra_flags': r'no-autoconfig +off-link',
             'code': r'(?:all|[0-9]{1,3})',
             'vlan_list': r'[0-9]{1,4}(?: +to +[0-9]{1,4})?(?: +[0-9]{1,4}(?: +to +[0-9]{1,4})?){0,9}',
             'usm_auth': r'(?:md5|sha|sha2-224|sha2-256|sha2-384|sha2-512)',
@@ -128,7 +171,7 @@ SECRET_FIELDS = {'discard_secret', 'discard_privacy'}
 LOG_OPTIONS = {
     'channel': NAME, 'vpn-instance': NAME, 'source-ip': r'[0-9.]{7,15}',
     'facility': r'local[0-7]', 'level': r'[0-7]', 'port': r'[0-9]{1,5}',
-    'transport': r'(?:udp|tcp)', 'ssl-policy': NAME,
+    'transport': r'(?:udp|tcp)', 'ssl-policy': NAME, 'version': 'rfc6587',
     'verify-dns-name': r'[A-Za-z0-9.-]{1,253}',
     'local-time': None, 'utc': None, 'public-net': None, 'security': None,
 }

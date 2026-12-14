@@ -1,0 +1,5 @@
+﻿mutation,cas,contrôle,attendu,verdict_muté,détectée
+KEX comparaison inversée,ssh_legacy,MP-23,FAIL,PASS,True
+Résolution ACL ignorée,acl_references_complete,MP-25,PASS,FAIL,True
+PASS prioritaire sur FAIL,vty_mixed_outcomes,MP-26,FAIL,PASS,True
+Liaison VTY absente acceptée,hardening_off,MP-26,FAIL,PASS,True

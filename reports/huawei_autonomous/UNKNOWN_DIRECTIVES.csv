@@ -1,0 +1,64 @@
+﻿configuration,ligne,famille,cause_historique,impact,statut_v11,signature_v11,contrôles_historiques
+CFG-01,59,info-center,LOG_AUX,"Sélection de journaux, distincte du transport",recognized,v1_log_selector,
+CFG-01,60,info-center,LOG,Source et inventaire des destinataires Syslog,recognized,v1_loghost_source,MP-19 MP-20
+CFG-03,64,ntp-service,NTP_AUX,Paramètres NTP distincts de la chaîne de clé,recognized,v1_ntp_aux_acl,
+CFG-03,65,ntp-service,NTP_AUX,Paramètres NTP distincts de la chaîne de clé,recognized,v1_ntp_discard,
+CFG-03,66,ntp-service,NTP_AUX,Paramètres NTP distincts de la chaîne de clé,recognized,v1_ntp_kod,
+CFG-03,69,info-center,LOG_AUX,"Sélection de journaux, distincte du transport",recognized,v1_log_selector,
+CFG-03,70,info-center,LOG,Source et inventaire des destinataires Syslog,recognized,v1_loghost_source,MP-19 MP-20
+CFG-03,73,info-center,LOG_AUX,"Sélection de journaux, distincte du transport",recognized,v1_log_channel,
+CFG-03,74,info-center,LOG_AUX,"Sélection de journaux, distincte du transport",recognized,v1_log_selector,
+CFG-03,81,snmp-agent,MIB_AUX,"Vue MIB, hors cryptographie USM",recognized,v1_snmp_mib_view,
+CFG-04,63,info-center,LOG_AUX,"Sélection de journaux, distincte du transport",recognized,v1_log_selector,
+CFG-04,64,info-center,LOG,Source et inventaire des destinataires Syslog,recognized,v1_loghost_source,MP-19 MP-20
+CFG-04,71,snmp-agent,MIB_AUX,"Vue MIB, hors cryptographie USM",recognized,v1_snmp_mib_view,
+CFG-05,38,ssh,SSH,Association utilisateur / services SSH,recognized,ssh_user_service,MP-38
+CFG-05,52,ssh,SSH,Association utilisateur / services SSH,recognized,ssh_user_service,MP-38
+CFG-05,75,ntp-service,NTP_AUX,Paramètres NTP distincts de la chaîne de clé,recognized,v1_ntp_aux_acl,
+CFG-05,76,ntp-service,NTP_AUX,Paramètres NTP distincts de la chaîne de clé,recognized,v1_ntp_discard,
+CFG-05,77,ntp-service,NTP_AUX,Paramètres NTP distincts de la chaîne de clé,recognized,v1_ntp_kod,
+CFG-05,80,info-center,LOG_AUX,"Sélection de journaux, distincte du transport",recognized,v1_log_selector,
+CFG-05,81,info-center,LOG,Source et inventaire des destinataires Syslog,recognized,v1_loghost_source,MP-19 MP-20
+CFG-05,84,info-center,LOG_AUX,"Sélection de journaux, distincte du transport",recognized,v1_log_channel,
+CFG-05,85,info-center,LOG_AUX,"Sélection de journaux, distincte du transport",recognized,v1_log_selector,
+CFG-05,92,snmp-agent,MIB_AUX,"Vue MIB, hors cryptographie USM",recognized,v1_snmp_mib_view,
+CFG-06,14,info-center,LOG,Source et inventaire des destinataires Syslog,recognized,v1_loghost_source,MP-19 MP-20
+CFG-06,25,import-route,OSPF_AUX,Redistribution distincte de la validité de la liaison ACL,recognized,v1_ospf_static_import,
+CFG-07,14,info-center,LOG,Source et inventaire des destinataires Syslog,recognized,v1_loghost_source,MP-19 MP-20
+CFG-08,14,info-center,LOG,Source et inventaire des destinataires Syslog,recognized,v1_loghost_source,MP-19 MP-20
+CFG-08,25,,PIM_AUX,Inventaire multicast RP,recognized,v1_pim_rp,CP-12
+CFG-09,14,info-center,LOG,Source et inventaire des destinataires Syslog,recognized,v1_loghost_source,MP-19 MP-20
+CFG-10,14,info-center,LOG,Source et inventaire des destinataires Syslog,recognized,v1_loghost_source,MP-19 MP-20
+CFG-10,48,,PIM_AUX,Inventaire multicast RP,recognized,v1_pim_rp,CP-12
+CFG-10,50,dcn,DCN,Applicabilité DCN,unknown,,CP-06
+CFG-11,7,rule,ADV,Définition de règle ou disposition de la politique de trafic,recognized,v1_acl_advanced_any,CP-11 CP-12 CP-14 CP-15 DP-03
+CFG-11,13,,ADV,Définition de règle ou disposition de la politique de trafic,recognized,v1_traffic_permit,CP-11 CP-12 CP-14 CP-15 DP-03
+CFG-11,18,arp,ARP_AUX,"ARP auxiliaire, hors plafond de diffusion",unknown,,
+CFG-11,23,arp,ARP_AUX,"ARP auxiliaire, hors plafond de diffusion",recognized,v1_arp_age,
+CFG-11,24,,ARP_AUX,"ARP auxiliaire, hors plafond de diffusion",recognized,v1_arp_proxy_off,
+CFG-11,30,arp,ARP_AUX,"ARP auxiliaire, hors plafond de diffusion",recognized,v1_arp_age,
+CFG-11,31,,ARP_AUX,"ARP auxiliaire, hors plafond de diffusion",recognized,v1_arp_proxy_off,
+CFG-12,8,ipv6,REX,Type ND hors domaine qualifié,unknown,,MP-04 MP-38 CP-03 CP-06 CP-20 DP-03 DP-06 DP-18 DP-20 DP-21 DP-22
+CFG-12,14,ipv6,RA,Paramètres locaux RA et DAD,recognized,v1_dad_attempts,DP-09
+CFG-12,15,ipv6,RA,Paramètres locaux RA et DAD,recognized,v1_ra_off,DP-09
+CFG-12,21,ipv6,RA,Paramètres locaux RA et DAD,recognized,v1_dad_attempts,DP-09
+CFG-12,23,ipv6,RA,Paramètres locaux RA et DAD,recognized,v1_ra_interval,DP-09
+CFG-12,24,ipv6,RA,Paramètres locaux RA et DAD,recognized,v1_ra_interval,DP-09
+CFG-12,25,ipv6,RA,Paramètres locaux RA et DAD,recognized,v1_ra_interval,DP-09
+CFG-12,26,ipv6,RA,Paramètres locaux RA et DAD,recognized,v1_ra_prefix_default,DP-09
+CFG-12,27,ipv6,RA,Paramètres locaux RA et DAD,recognized,v1_ra_prefix,DP-09
+CFG-12,33,ipv6,RA,Paramètres locaux RA et DAD,recognized,v1_dad_attempts,DP-09
+CFG-12,34,ipv6,RA,Paramètres locaux RA et DAD,recognized,v1_ra_off,DP-09
+CFG-13,18,rule,ADV,Définition de règle ou disposition de la politique de trafic,recognized,v1_acl_advanced_any,CP-11 CP-12 CP-14 CP-15 DP-03
+CFG-13,24,,ADV,Définition de règle ou disposition de la politique de trafic,recognized,v1_traffic_permit,CP-11 CP-12 CP-14 CP-15 DP-03
+CFG-14,26,arp,ARP_AUX,"ARP auxiliaire, hors plafond de diffusion",recognized,v1_arp_age,
+CFG-14,30,arp,ARP_AUX,"ARP auxiliaire, hors plafond de diffusion",recognized,v1_arp_age,
+CFG-15,7,info-center,LOG_AUX,"Sélection de journaux, distincte du transport",recognized,v1_log_selector,
+CFG-15,8,info-center,LOG,Source et inventaire des destinataires Syslog,recognized,v1_loghost_source,MP-19 MP-20
+CFG-15,19,rule,ADV,Définition de règle ou disposition de la politique de trafic,recognized,v1_acl_advanced_any,CP-11 CP-12 CP-14 CP-15 DP-03
+CFG-15,25,,ADV,Définition de règle ou disposition de la politique de trafic,recognized,v1_traffic_permit,CP-11 CP-12 CP-14 CP-15 DP-03
+CFG-15,36,arp,ARP_AUX,"ARP auxiliaire, hors plafond de diffusion",recognized,v1_arp_age,
+CFG-15,43,ipv6,RA,Paramètres locaux RA et DAD,recognized,v1_ra_off,DP-09
+CFG-15,44,ipv6,RA,Paramètres locaux RA et DAD,recognized,v1_dad_attempts,DP-09
+CFG-15,45,,ARP_AUX,"ARP auxiliaire, hors plafond de diffusion",recognized,v1_arp_proxy_on,
+CFG-15,54,ipv6,RA,Paramètres locaux RA et DAD,recognized,v1_dad_attempts,DP-09

@@ -1,5 +1,9 @@
 # Checkpoint Huawei — 14 décembre 2026
 
+## Audit statique sans métadonnées obligatoires
+
+Le lot de production sur les 15 snapshots a examiné les 1 035 contrôles, effectué 44 comparaisons et exporté les quinze archives. Le bilan est de 18 PASS, 3 FAIL, 88 NOT_APPLICABLE et 926 NOT_VERIFIABLE. Voir le [rapport d’audit statique](v1/HUAWEI_STATIC_AUDIT_REPORT.md) et le [guide](v1/HUAWEI_AUDIT_USAGE.md).
+
 ## Robustesse V1
 
 Les domaines et chiffres littéraux sont fixés dans TTP, les références VLAN et trafic sont mieux qualifiées, et le rapport cumule les motifs de blocage. Les 15 configurations donnent 502 directives cohérentes, 63 inconnues et 0 mal classée. Les 283 tests ciblés passent. L’acceptation des 69 verdicts attend des captures et profils qualifiés. Voir le [rapport de robustesse](../../../Huawei_V1_Robustness_Improvement/FINAL_IMPLEMENTATION_REPORT.md).
@@ -19,3 +23,7 @@ Les six configurations originales ont été rejouées depuis des snapshots sépa
 Les phases H15 à H26 ont livré l'intégration locale de `huawei_vrp8`. Les fichiers sont disponibles dans le dossier `routeur`. Le contrat commun, le chargeur Cisco et le pipeline Junos ont été vérifiés dans la validation de non-régression. Les résultats détaillés et les commandes sont dans le [rapport](VALIDATION_REPORT.md).
 
 Le périmètre confirmé repose sur des configurations synthétiques, des formes documentées et des références logicielles locales. Une campagne sur équipement requiert des exports appariés `display current-configuration` et `display current-configuration include-default`, un `display version` de la même source et un inventaire des commandes par variante. Ces preuves sont nécessaires pour attribuer les valeurs par défaut, qualifier l'héritage et étendre la couverture au NE40E. Le périmètre du présent lot s'arrête à la normalisation.
+
+## Catalogue autonome V1.1
+
+Voir le [rapport de validation V1.1](../../../reports/huawei_autonomous/IMPLEMENTATION_REPORT.md), le [guide](../../../reports/huawei_autonomous/USAGE.md) et le [catalogue révisé](../../../Huawei_Audit_Control_Catalog_V1_1/README.md).

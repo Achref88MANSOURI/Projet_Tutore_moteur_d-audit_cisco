@@ -14,10 +14,12 @@ def _schema_validator():
     return Draft202012Validator(json.loads(path.read_text(encoding='utf-8')),
                                 format_checker=Draft202012Validator.FORMAT_CHECKER)
 
-def build_projection(parsed,facts):
+def build_projection(parsed,facts, *, static_input=False):
     # Native facts remain accessible even when partial capture is rejected here.
-    if not parsed.platform_qualified or parsed.export_kind!='include-default' or not parsed.terminator_seen or any(s.status in ('invalid','protected') for s in parsed.statements) or any(x.startswith(('ORPHAN_INDENT:','INHERITANCE_UNRESOLVED:','GROUP_BOUNDARY_UNVERIFIED:','RELEASE_MISMATCH:','OPAQUE_MULTILINE:','MARKER_INDENT_AMBIGUOUS:')) for x in parsed.issues): return None
+    if not static_input and (not parsed.platform_qualified or parsed.export_kind!='include-default' or not parsed.terminator_seen or any(s.status in ('invalid','protected') for s in parsed.statements) or any(x.startswith(('ORPHAN_INDENT:','INHERITANCE_UNRESOLVED:','GROUP_BOUNDARY_UNVERIFIED:','RELEASE_MISMATCH:','OPAQUE_MULTILINE:','MARKER_INDENT_AMBIGUOUS:')) for x in parsed.issues)): return None
     good=[f for f in facts if f.state=='declared']; by_scope=defaultdict(list)
+    if static_input and not good:
+        return None
     for f in good: by_scope[f.scope].append(f)
     out={'contract_version':'1.0.0','device':{'vendor':'huawei','platform':parsed.platform,'software_version':parsed.release},'system':{},'interfaces':None,'interface_aggregations':None,'network_instances':None,'routing':{},'routing_policies':{},'security':{},'nat':{},'vpn':{},'qos':{},'mpls':{},'multicast':{},'pki':{},'extensions':{}}
     root=by_scope[()]
@@ -25,13 +27,24 @@ def build_projection(parsed,facts):
     if host is not None: out['system']['identity']={'hostname':host}
     algmap={'ssh_cipher':'server_encryption_algorithms','ssh_hmac':'server_mac_algorithms','ssh_kex':'server_kex_algorithms','ssh_publickey':'server_publickey_algorithms'}
     ssh={algmap[f.key]:f.value['algorithms'] for f in root if f.key in algmap}
-    # An unknown root directive may alter the SSH configuration. Restrict projection.
-    root_clear=not any(s.status in ('unknown','invalid') and not s.parents for s in parsed.statements)
-    if ssh and root_clear:
+    legacy_root_clear = not any(s.status in ('unknown', 'invalid') and not s.parents for s in parsed.statements)
+
+    def root_clear(*namespaces):
+        if not static_input:
+            return legacy_root_clear
+        return not any(
+            not s.parents and s.impact_namespace in (*namespaces, None, 'apply-command-group')
+            and (s.status in ('unknown', 'invalid', 'protected') or s.marker
+                 or s.impact_namespace == 'apply-command-group')
+            for s in parsed.statements
+        )
+
+    if ssh and root_clear('ssh'):
         out['system']['management']={'ssh':ssh}
-    if root_clear:
+    if root_clear('telnet'):
         telnet=next((f.value for f in root if f.key=='telnet_disable'),None)
         if telnet is not None: out['system'].setdefault('management',{})['telnet']={'enabled':telnet}
+    if root_clear('ntp', 'ntp-service'):
         ntp={}
         if any(f.key=='ntp_auth' for f in root): ntp['authentication_enabled']=True
         # An NTP server list may be partial: only direct positive declarations, no absence claim.
@@ -45,7 +58,9 @@ def build_projection(parsed,facts):
         if f.key in ('interface','vpn_instance'): objects[(f.key,f.value['name'])].append(f)
     interfaces=[]; vrfs=[]
     interface_names = {f.lines[0]: f.value['name'] for f in root if f.key == 'interface'}
-    opaque_roots={s.parents[0] for s in parsed.statements if s.parents and (s.status in ('unknown','invalid') or s.marker)}
+    opaque_roots={s.parents[0] for s in parsed.statements if s.parents and (s.status in ('unknown','invalid','protected') or s.marker)}
+    if static_input:
+        opaque_roots.update(s.parents[0] for s in parsed.statements if s.parents and s.impact_namespace == 'apply-command-group')
     opaque_roots.update(f.scope[0] for f in facts if f.scope and f.state in ('unresolved','conflict','offline'))
     all_objects=defaultdict(int)
     for s in parsed.statements:
@@ -87,8 +102,8 @@ def build_projection(parsed,facts):
     if routes: out['routing']['static_routes']=routes
     return out
 
-def project(parsed,facts,*,validate=True):
-    payload=build_projection(parsed,facts)
+def project(parsed,facts,*,validate=True,static_input=False):
+    payload=build_projection(parsed,facts,static_input=static_input)
     if payload is None: return None,'input_not_qualified_for_projection'
     if not validate: return None,'validation_disabled_no_public_projection'
     try:

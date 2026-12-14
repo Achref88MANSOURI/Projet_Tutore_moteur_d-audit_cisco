@@ -1,0 +1,18 @@
+{
+  "source": "Huawei_Validation_Corpus_Part_02/configs/CFG-08.cfg",
+  "sha256": "b7b94c919842fed61156bfc78bfbb69cfadd6e4c5fe6830dea6f5279444bc8f3",
+  "status": "OK",
+  "return_code": 0,
+  "error": "",
+  "findings": 69,
+  "controls_examined": 69,
+  "controls_with_comparison": 1,
+  "comparisons_executed": 1,
+  "declared_facts": 25,
+  "unresolved_references": 0,
+  "PASS": 1,
+  "FAIL": 0,
+  "NOT_APPLICABLE": 32,
+  "NOT_VERIFIABLE": 36,
+  "seconds": 2.922
+}

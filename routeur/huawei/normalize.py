@@ -38,6 +38,20 @@ REFERENCES.update({'snmp_v3_user_group': ('snmp_v3_group', 'group'),
                    'ssh_source_interface': ('interface', 'name'),
                    'bgp_peer_source': ('interface', 'name')})
 
+AUDIT_REFERENCES = {
+    'v1_mbgp_import': ('acl', 'id'), 'v1_mbgp_export': ('acl', 'id'),
+    'v1_pim_neighbor': ('acl', 'id'), 'v1_pim_join': ('acl', 'id'),
+    'v1_pim_register': ('acl', 'id'), 'v1_msdp_import': ('acl', 'id'),
+    'v1_msdp_export': ('acl', 'id'), 'v1_igmp_policy': ('acl', 'id'),
+    'v1_mld_policy': ('v1_acl6', 'id'), 'v1_ospf_export': ('acl', 'id'),
+    'v1_bgp_export': ('acl', 'id'), 'v1_cpu_white': ('acl', 'id'),
+    'v1_cpu_black': ('acl', 'id'), 'v1_cpu_flow': ('acl', 'id'),
+    'v1_ntp_peer_acl': ('acl', 'id'), 'v1_ntp_aux_acl': ('acl', 'id'),
+    'v1_traffic_in': ('traffic_policy', 'name'), 'v1_traffic_class_acl': ('acl', 'id'),
+    'v1_loghost_source': ('interface', 'name'), 'v1_loghost_tls': ('v1_ssl_policy', 'name'),
+    'v1_loghost_options': ('v1_ssl_policy', 'ssl_policy'),
+}
+
 PER_OBJECT_KEY = {
     'vrrp_priority': 'id', 'vrrp_preempt': 'id', 'dhcp_range': 'id', 'backup_id': 'id',
     'snmp_v3_user_group': 'name', 'snmp_v3_user_acl': 'name',
@@ -80,10 +94,12 @@ def normalize_huawei(parsed: Parsed, *, validate_common=True, audit_v1=False):
     issues=list(parsed.issues); facts=[]; scalars=defaultdict(list); refs=[]; scopes=defaultdict(list)
     by_line={s.line:s for s in parsed.statements}
     rules = BY_ID
+    references = REFERENCES
     qualified_candidates = set()
     if audit_v1:
         from .v1_syntax import audit_template
         rules = {**rules, **audit_template()[0]}
+        references = {**references, **AUDIT_REFERENCES}
         qualified_candidates = {'traffic_policy', 'traffic_behavior', 'traffic_classifier_binding'}
 
     def qualified(command):
@@ -95,9 +111,10 @@ def normalize_huawei(parsed: Parsed, *, validate_common=True, audit_v1=False):
         # Qualification is documentation scope only, not device authentication.
         rule=rules.get(s.command)
         if not rule: continue
-        state='declared' if parsed.platform_qualified and parsed.export_kind=='include-default' and qualified(s.command) and not s.marker and all(p in by_line and by_line[p].status=='recognized' and not by_line[p].marker and qualified(by_line[p].command) for p in scope) else 'unresolved'
+        source_allows_declarations = audit_v1 or (parsed.platform_qualified and parsed.export_kind == 'include-default')
+        state='declared' if source_allows_declarations and qualified(s.command) and not s.marker and all(p in by_line and by_line[p].status=='recognized' and not by_line[p].marker and qualified(by_line[p].command) for p in scope) else 'unresolved'
         origin='marker_unqualified' if s.marker or any(by_line[p].marker for p in scope if p in by_line) else 'unmarked'
-        if parsed.platform_qualified and parsed.export_kind in ('all', 'inactive') and (s.marker=='*' or any(by_line[p].marker=='*' for p in scope if p in by_line)):
+        if not audit_v1 and parsed.platform_qualified and parsed.export_kind in ('all', 'inactive') and (s.marker=='*' or any(by_line[p].marker=='*' for p in scope if p in by_line)):
             state='offline'; origin='offline_marker'
         value=BOOLEAN.get(s.command,s.args)
         if s.command in ('v1_stp_off', 'v1_stp_global_on'):
@@ -112,8 +129,10 @@ def normalize_huawei(parsed: Parsed, *, validate_common=True, audit_v1=False):
             if s.command in SCALAR_ALIASES: f=f.model_copy(update={'key': SCALAR_ALIASES[s.command]})
             scalars[(scope,f.key)].append(f)
         else: facts.append(f)
-        if s.command in BLOCKS: scopes[s.command].append(s)
-        if s.command in REFERENCES: refs.append(s)
+        if s.command in BLOCKS or (audit_v1 and s.command in ('v1_acl6', 'v1_traffic_shared', 'v1_ssl_policy')):
+            scopes[s.command].append(s)
+        if s.command in references and references[s.command][1] in s.args:
+            refs.append(s)
     for (_,key),group in scalars.items():
         first=group[0]
         if any(f.value!=first.value for f in group):
@@ -124,7 +143,8 @@ def normalize_huawei(parsed: Parsed, *, validate_common=True, audit_v1=False):
     # Repeated numbered ACL rules are ambiguous, even when their forms differ.
     acl_ids=defaultdict(list)
     for j,f in enumerate(facts):
-        if f.key in ('acl_rule','acl_any','acl_bare','v1_acl6_rule','v1_acl_advanced_source','v1_acl_advanced_pair') and f.value.get('id') is not None:
+        if f.key in ('acl_rule','acl_any','acl_bare','v1_acl6_rule','v1_acl_advanced_source','v1_acl_advanced_pair',
+                     'v1_acl_advanced_any') and f.value.get('id') is not None:
             acl_ids[(f.scope,f.value['id'])].append(j)
     for group in acl_ids.values():
         if len(group)>1:
@@ -157,6 +177,12 @@ def normalize_huawei(parsed: Parsed, *, validate_common=True, audit_v1=False):
         if s.status == 'recognized' and (s.command == 'ntp_key' or (audit_v1 and s.command == 'v1_ntp_key_extra')):
             index[('ntp_key', s.args['id'])].append(s)
     if audit_v1:
+        for target, keys, field in (('v1_acl6', ('v1_acl6',), 'id'),
+                                    ('v1_ssl_policy', ('v1_ssl_policy',), 'name'),
+                                    ('traffic_policy', ('traffic_policy', 'v1_traffic_shared'), 'name')):
+            for key in keys:
+                for statement in scopes[key]:
+                    index[(target, statement.args[field])].append(statement)
         index_vlan_batches(facts, by_line, index)
     duplicate_scopes=set()
     for group in index.values():
@@ -171,7 +197,7 @@ def normalize_huawei(parsed: Parsed, *, validate_common=True, audit_v1=False):
         if statement.status == 'recognized' and statement.command == 'bgp_peer':
             peers[(statement.parents, statement.args['address'])].append(statement)
     for s in refs:
-        kind,field=REFERENCES[s.command]
+        kind,field=references[s.command]
         target='Eth-Trunk'+str(s.args[field]) if s.command=='eth_trunk' else s.args[field]
         if kind == 'interface': target = interface_identity(target)
         matches=index.get((kind,target),[])
@@ -218,9 +244,10 @@ def normalize_huawei(parsed: Parsed, *, validate_common=True, audit_v1=False):
         if start<=max_end: issues.append(f'VTY_OVERLAP:{line}')
         max_end=max(max_end,end)
     facts.sort(key=lambda f:(f.lines[0],f.key))
-    common,status=project(parsed,facts,validate=validate_common)
+    common,status=project(parsed,facts,validate=validate_common, static_input=audit_v1)
     counts=Counter(s.status for s in parsed.statements)
-    eligible=parsed.declared_complete and parsed.capture_echo_seen and parsed.platform_qualified and parsed.terminator_seen and not issues and all(s.status in ('recognized','structure','metadata') for s in parsed.statements) and all(f.state=='declared' for f in facts)
+    # Static input gives declarations, without promoting them to effective state.
+    eligible=not audit_v1 and parsed.declared_complete and parsed.capture_echo_seen and parsed.platform_qualified and parsed.terminator_seen and not issues and all(s.status in ('recognized','structure','metadata') for s in parsed.statements) and all(f.state=='declared' for f in facts)
     effective=tuple(f.model_copy(update={'state':'effective'}) for f in facts if f.key in EFFECTIVE_DIRECT) if eligible else ()
     coverage={'nonempty_lines':len(parsed.statements),'line_status':dict(sorted(counts.items())), 'native_facts':len(facts),'declared_facts':sum(f.state=='declared' for f in facts),'unresolved_facts':sum(f.state=='unresolved' for f in facts),'conflicts':sum(f.state=='conflict' for f in facts),'effective_facts':len(effective),'offline_facts':sum(f.state=='offline' for f in facts),'unresolved_references':sum(x.startswith('UNRESOLVED_REFERENCE:') for x in issues),'recognized_signatures':len({s.command for s in parsed.statements if s.status=='recognized'})}
     return HuaweiConfiguration(parsed=parsed,facts=tuple(facts),issues=tuple(issues),coverage=coverage,common=common,projection_status=status,effective_facts=effective,effective_status='direct_configuration_only' if eligible else 'not_qualified',inheritance_status='unresolved' if any(x.startswith(('INHERITANCE_UNRESOLVED:','GROUP_BOUNDARY_UNVERIFIED:')) for x in issues) else 'not_observed')

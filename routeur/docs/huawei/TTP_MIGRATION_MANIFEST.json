@@ -297,6 +297,16 @@
           "last",
           "[0-9]{1,5}"
         ]
+      ],
+      [
+        [
+          "literal",
+          "user-interface vty "
+        ],
+        [
+          "first",
+          "[0-9]{1,5}"
+        ]
       ]
     ]
   },
@@ -1148,6 +1158,16 @@
           "index",
           "[0-9]{1,5}"
         ]
+      ],
+      [
+        [
+          "literal",
+          "user-interface console "
+        ],
+        [
+          "index",
+          "[0-9]{1,5}"
+        ]
       ]
     ]
   },
@@ -1278,7 +1298,7 @@
         ],
         [
           "algorithms",
-          "sha2_(?:256|512)(?:[ ]+sha2_(?:256|512))*"
+          "(?:sha2_(?:256|512)|md5)(?:[ ]+(?:sha2_(?:256|512)|md5))*"
         ]
       ]
     ]
@@ -1297,7 +1317,7 @@
         ],
         [
           "algorithms",
-          "(?:dh_group_exchange_sha256|dh_group16_sha512)(?:[ ]+(?:dh_group_exchange_sha256|dh_group16_sha512))*"
+          "(?:dh_group_exchange_sha256|dh_group16_sha512|dh_group_exchange_sha1|dh_group14_sha1|ecdh_sha2_nistp(?:256|384|521))(?:[ ]+(?:dh_group_exchange_sha256|dh_group16_sha512|dh_group_exchange_sha1|dh_group14_sha1|ecdh_sha2_nistp(?:256|384|521)))*"
         ]
       ]
     ]
@@ -1316,7 +1336,7 @@
         ],
         [
           "algorithms",
-          "rsa_sha2_(?:256|512)(?:[ ]+rsa_sha2_(?:256|512))*"
+          "(?:rsa_sha2_(?:256|512)|rsa|ecc)(?:[ ]+(?:rsa_sha2_(?:256|512)|rsa|ecc))*"
         ]
       ]
     ]
@@ -1423,7 +1443,7 @@
         ],
         [
           "service",
-          "stelnet|sftp"
+          "(?:all|(?:stelnet|sftp|snetconf|scp)(?:[ ]+(?:stelnet|sftp|snetconf|scp)){0,3})"
         ]
       ]
     ]
