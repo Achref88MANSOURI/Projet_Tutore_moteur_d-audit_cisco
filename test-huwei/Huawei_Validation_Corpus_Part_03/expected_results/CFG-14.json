@@ -1,0 +1,110 @@
+{
+  "scenario": "Routeur multiservice L2/L3 avec VLAN, STP et interface volontairement exclue de STP",
+  "target_release": "V800R023C00SPC500",
+  "synthetic": true,
+  "snapshot_complete": false,
+  "catalog_mapping_status": "BLOCKED: catalogue absent",
+  "policy_schema_status": "local proposal, not engine schema",
+  "policy_parameters": {
+    "stp_required_ports": [
+      "GigabitEthernet0/1/1",
+      "GigabitEthernet0/1/2",
+      "GigabitEthernet0/1/3"
+    ]
+  },
+  "expected_results": [
+    {
+      "local_predicate_id": "FP-STP-GLOBAL",
+      "catalog_control_id": null,
+      "expected": "PASS",
+      "justification": "Activation STP explicite.",
+      "evidence": [
+        {
+          "line": 6,
+          "command": "stp enable"
+        }
+      ],
+      "reference": "https://www.scribd.com/document/736277708/ — R023 LAN Access and MAN Access"
+    },
+    {
+      "local_predicate_id": "FP-STP-PORT",
+      "catalog_control_id": null,
+      "expected": "FAIL",
+      "justification": "Le port 0/1/2 est explicitement exclu malgré son rôle dans la politique locale.",
+      "evidence": [
+        {
+          "line": 17,
+          "command": "stp disable"
+        }
+      ],
+      "reference": "https://www.scribd.com/document/736277708/ — R023 LAN Access and MAN Access"
+    },
+    {
+      "local_predicate_id": "FP-VLAN-REF",
+      "catalog_control_id": null,
+      "expected": "PASS",
+      "justification": "Les VLAN référencés par les ports et interfaces VLANIF sont définis.",
+      "evidence": [
+        {
+          "line": 4,
+          "command": "vlan batch 140 141"
+        },
+        {
+          "line": 11,
+          "command": "port trunk allow-pass vlan 140 141"
+        },
+        {
+          "line": 16,
+          "command": "port default vlan 140"
+        },
+        {
+          "line": 22,
+          "command": "port default vlan 141"
+        },
+        {
+          "line": 24,
+          "command": "interface Vlanif140"
+        },
+        {
+          "line": 28,
+          "command": "interface Vlanif141"
+        }
+      ],
+      "reference": "https://www.scribd.com/document/736277708/ — R023 LAN Access and MAN Access"
+    },
+    {
+      "local_predicate_id": "FP-DAD-L2-PORT",
+      "catalog_control_id": null,
+      "expected": "NOT_APPLICABLE",
+      "justification": "Prédicat local DAD sur les ports explicitement en commutation L2, non interfaces IPv6 routées.",
+      "evidence": [
+        {
+          "line": 9,
+          "command": "portswitch"
+        },
+        {
+          "line": 14,
+          "command": "portswitch"
+        },
+        {
+          "line": 20,
+          "command": "portswitch"
+        }
+      ],
+      "reference": "https://www.scribd.com/document/736277582/ — R023 IP Services"
+    },
+    {
+      "local_predicate_id": "FP-VPLS-EFFECTIVE",
+      "catalog_control_id": null,
+      "expected": "NOT_VERIFIABLE",
+      "justification": "Pas de configuration VSI/PW établie; aucune conclusion de fonctionnement.",
+      "evidence": [
+        {
+          "line": 4,
+          "command": "vlan batch 140 141"
+        }
+      ],
+      "reference": "https://www.scribd.com/document/736277708/ — R023 LAN Access and MAN Access"
+    }
+  ]
+}

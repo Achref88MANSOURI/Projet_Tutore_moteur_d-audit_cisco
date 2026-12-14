@@ -1,0 +1,17 @@
+﻿config,local_predicate,expected,catalog_mapping,scope
+CFG-06,CP-OSPF-EXPORT-REF,PASS,UNMAPPED,local predicate only
+CFG-06,CP-OSPF-EXPORT-ACL,PASS,UNMAPPED,local predicate only
+CFG-06,CP-OSPF-AUTH,NOT_VERIFIABLE,UNMAPPED,local predicate only
+CFG-07,CP-BGP-EXPORT-REF,PASS,UNMAPPED,local predicate only
+CFG-07,CP-BGP-EXPORT-ACL,FAIL,UNMAPPED,local predicate only
+CFG-07,CP-BGP-AUTH,NOT_VERIFIABLE,UNMAPPED,local predicate only
+CFG-08,CP-MCAST-ENABLE,PASS,UNMAPPED,local predicate only
+CFG-08,CP-PIM-RP-LOCAL,PASS,UNMAPPED,local predicate only
+CFG-08,CP-IGMP-GROUP-FILTER,NOT_VERIFIABLE,UNMAPPED,local predicate only
+CFG-09,CP-CPU-REFS,PASS,UNMAPPED,local predicate only
+CFG-09,CP-CPU-BIND,NOT_VERIFIABLE,UNMAPPED,local predicate only
+CFG-09,CP-CPU-FLOW-RATE,NOT_VERIFIABLE,UNMAPPED,local predicate only
+CFG-10,CP-BGP-EXPORT-REF,PASS,UNMAPPED,local predicate only
+CFG-10,CP-BGP-EXPORT-ACL,NOT_VERIFIABLE,UNMAPPED,local predicate only
+CFG-10,CP-DCN-AUTH,NOT_APPLICABLE,UNMAPPED,local predicate only
+CFG-10,CP-MBGP-POLICY,NOT_VERIFIABLE,UNMAPPED,local predicate only

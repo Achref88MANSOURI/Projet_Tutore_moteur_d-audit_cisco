@@ -1,0 +1,1313 @@
+{
+  "envelope_version": "0.4.0",
+  "vendor": "huawei",
+  "parsed": {
+    "statements": [
+      {
+        "line": 1,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 2,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "hostname",
+        "args": {
+          "name": "<objet-01>"
+        },
+        "undo": false,
+        "source": "S1"
+      },
+      {
+        "line": 3,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 4,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "unknown",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 5,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 6,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "unknown",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 7,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 8,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "<objet-02>"
+        },
+        "undo": false,
+        "source": "S1/S11"
+      },
+      {
+        "line": 9,
+        "parents": [
+          8
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "portswitch",
+        "args": {},
+        "undo": false,
+        "source": "S25"
+      },
+      {
+        "line": 10,
+        "parents": [
+          8
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "switchport_mode",
+        "args": {
+          "mode": "trunk"
+        },
+        "undo": false,
+        "source": "S25"
+      },
+      {
+        "line": 11,
+        "parents": [
+          8
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "trunk_vlan_list",
+        "args": {
+          "vlans": [
+            140,
+            141
+          ]
+        },
+        "undo": false,
+        "source": "H27-L"
+      },
+      {
+        "line": 12,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 13,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "<objet-03>"
+        },
+        "undo": false,
+        "source": "S1/S11"
+      },
+      {
+        "line": 14,
+        "parents": [
+          13
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "portswitch",
+        "args": {},
+        "undo": false,
+        "source": "S25"
+      },
+      {
+        "line": 15,
+        "parents": [
+          13
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "switchport_mode",
+        "args": {
+          "mode": "access"
+        },
+        "undo": false,
+        "source": "S25"
+      },
+      {
+        "line": 16,
+        "parents": [
+          13
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "access_vlan",
+        "args": {
+          "id": 140
+        },
+        "undo": false,
+        "source": "S25"
+      },
+      {
+        "line": 17,
+        "parents": [
+          13
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_stp_guard",
+        "args": {
+          "guard": "disable"
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0"
+      },
+      {
+        "line": 18,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 19,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "<objet-04>"
+        },
+        "undo": false,
+        "source": "S1/S11"
+      },
+      {
+        "line": 20,
+        "parents": [
+          19
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "portswitch",
+        "args": {},
+        "undo": false,
+        "source": "S25"
+      },
+      {
+        "line": 21,
+        "parents": [
+          19
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "switchport_mode",
+        "args": {
+          "mode": "access"
+        },
+        "undo": false,
+        "source": "S25"
+      },
+      {
+        "line": 22,
+        "parents": [
+          19
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "access_vlan",
+        "args": {
+          "id": 141
+        },
+        "undo": false,
+        "source": "S25"
+      },
+      {
+        "line": 23,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 24,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "<objet-05>"
+        },
+        "undo": false,
+        "source": "S1/S11"
+      },
+      {
+        "line": 25,
+        "parents": [
+          24
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ipv4",
+        "args": {
+          "address": "<adresse-01>",
+          "prefix_length": 24
+        },
+        "undo": false,
+        "source": "S1/S11"
+      },
+      {
+        "line": 26,
+        "parents": [
+          24
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "unknown",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 27,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 28,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "<objet-06>"
+        },
+        "undo": false,
+        "source": "S1/S11"
+      },
+      {
+        "line": 29,
+        "parents": [
+          28
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ipv4",
+        "args": {
+          "address": "<adresse-03>",
+          "prefix_length": 24
+        },
+        "undo": false,
+        "source": "S1/S11"
+      },
+      {
+        "line": 30,
+        "parents": [
+          28
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "unknown",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 31,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 32,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "<objet-07>"
+        },
+        "undo": false,
+        "source": "S1/S11"
+      },
+      {
+        "line": 33,
+        "parents": [
+          32
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "shutdown_undo",
+        "args": {},
+        "undo": true,
+        "source": "H27-P"
+      },
+      {
+        "line": 34,
+        "parents": [
+          32
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ipv4",
+        "args": {
+          "address": "<adresse-04>",
+          "prefix_length": 30
+        },
+        "undo": false,
+        "source": "S1/S11"
+      },
+      {
+        "line": 35,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 36,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "<objet-08>"
+        },
+        "undo": false,
+        "source": "S1/S11"
+      },
+      {
+        "line": 37,
+        "parents": [
+          36
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ipv4",
+        "args": {
+          "address": "<adresse-06>",
+          "prefix_length": 32
+        },
+        "undo": false,
+        "source": "S1/S11"
+      },
+      {
+        "line": 38,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 39,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "static_route",
+        "args": {
+          "next_hop": "<adresse-09>",
+          "destination": "<adresse-08>/0"
+        },
+        "undo": false,
+        "source": "S1"
+      },
+      {
+        "line": 40,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 41,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      }
+    ],
+    "issues": [
+      "PLATFORM_NOT_DOCUMENTED",
+      "EXPORT_KIND_UNKNOWN"
+    ],
+    "platform": null,
+    "release": null,
+    "export_kind": "unknown",
+    "declared_complete": false,
+    "terminator_seen": true,
+    "platform_qualified": false,
+    "observed_release": null,
+    "capture_echo_seen": false
+  },
+  "facts": [
+    {
+      "scope": [],
+      "key": "hostname",
+      "value": "<objet-01>",
+      "lines": [
+        2
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "<objet-02>"
+      },
+      "lines": [
+        8
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        8
+      ],
+      "key": "portswitch",
+      "value": true,
+      "lines": [
+        9
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        8
+      ],
+      "key": "switchport_mode",
+      "value": {
+        "mode": "trunk"
+      },
+      "lines": [
+        10
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        8
+      ],
+      "key": "trunk_vlan_list",
+      "value": {
+        "vlans": [
+          140,
+          141
+        ]
+      },
+      "lines": [
+        11
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        8
+      ],
+      "key": "trunk_vlan_list_reference",
+      "value": null,
+      "lines": [
+        11
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "<objet-03>"
+      },
+      "lines": [
+        13
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        13
+      ],
+      "key": "portswitch",
+      "value": true,
+      "lines": [
+        14
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        13
+      ],
+      "key": "switchport_mode",
+      "value": {
+        "mode": "access"
+      },
+      "lines": [
+        15
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        13
+      ],
+      "key": "access_vlan",
+      "value": {
+        "id": 140
+      },
+      "lines": [
+        16
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        13
+      ],
+      "key": "access_vlan_reference",
+      "value": null,
+      "lines": [
+        16
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        13
+      ],
+      "key": "v1_stp_guard",
+      "value": {
+        "guard": "disable"
+      },
+      "lines": [
+        17
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "<objet-04>"
+      },
+      "lines": [
+        19
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        19
+      ],
+      "key": "portswitch",
+      "value": true,
+      "lines": [
+        20
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        19
+      ],
+      "key": "switchport_mode",
+      "value": {
+        "mode": "access"
+      },
+      "lines": [
+        21
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        19
+      ],
+      "key": "access_vlan",
+      "value": {
+        "id": 141
+      },
+      "lines": [
+        22
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        19
+      ],
+      "key": "access_vlan_reference",
+      "value": null,
+      "lines": [
+        22
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "<objet-05>"
+      },
+      "lines": [
+        24
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        24
+      ],
+      "key": "ipv4",
+      "value": {
+        "address": "<adresse-01>",
+        "prefix_length": 24
+      },
+      "lines": [
+        25
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "<objet-06>"
+      },
+      "lines": [
+        28
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        28
+      ],
+      "key": "ipv4",
+      "value": {
+        "address": "<adresse-03>",
+        "prefix_length": 24
+      },
+      "lines": [
+        29
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "<objet-07>"
+      },
+      "lines": [
+        32
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        32
+      ],
+      "key": "shutdown_undo",
+      "value": true,
+      "lines": [
+        33
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        32
+      ],
+      "key": "ipv4",
+      "value": {
+        "address": "<adresse-04>",
+        "prefix_length": 30
+      },
+      "lines": [
+        34
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "<objet-08>"
+      },
+      "lines": [
+        36
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        36
+      ],
+      "key": "ipv4",
+      "value": {
+        "address": "<adresse-06>",
+        "prefix_length": 32
+      },
+      "lines": [
+        37
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "static_route",
+      "value": {
+        "next_hop": "<adresse-09>",
+        "destination": "<adresse-08>/0"
+      },
+      "lines": [
+        39
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    }
+  ],
+  "issues": [
+    "PLATFORM_NOT_DOCUMENTED",
+    "EXPORT_KIND_UNKNOWN",
+    "UNRESOLVED_REFERENCE:16",
+    "UNRESOLVED_REFERENCE:22",
+    "UNRESOLVED_REFERENCE:11"
+  ],
+  "coverage": {
+    "nonempty_lines": 41,
+    "line_status": {
+      "recognized": 24,
+      "structure": 13,
+      "unknown": 4
+    },
+    "native_facts": 27,
+    "declared_facts": 0,
+    "unresolved_facts": 27,
+    "conflicts": 0,
+    "effective_facts": 0,
+    "offline_facts": 0,
+    "unresolved_references": 3,
+    "recognized_signatures": 10
+  },
+  "common": null,
+  "projection_status": "input_not_qualified_for_projection",
+  "inheritance_status": "not_observed",
+  "effective_facts": [],
+  "effective_status": "not_qualified",
+  "sonde_hypothetique": {
+    "statut": "conditionnelle, paramètres cible et type fournis en mémoire; aucune attestation",
+    "facts": [
+      {
+        "scope": [],
+        "key": "hostname",
+        "value": "<objet-01>",
+        "lines": [
+          2
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [],
+        "key": "interface",
+        "value": {
+          "name": "<objet-02>"
+        },
+        "lines": [
+          8
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          8
+        ],
+        "key": "portswitch",
+        "value": true,
+        "lines": [
+          9
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          8
+        ],
+        "key": "switchport_mode",
+        "value": {
+          "mode": "trunk"
+        },
+        "lines": [
+          10
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          8
+        ],
+        "key": "trunk_vlan_list",
+        "value": {
+          "vlans": [
+            140,
+            141
+          ]
+        },
+        "lines": [
+          11
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          8
+        ],
+        "key": "trunk_vlan_list_reference",
+        "value": null,
+        "lines": [
+          11
+        ],
+        "state": "unresolved",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [],
+        "key": "interface",
+        "value": {
+          "name": "<objet-03>"
+        },
+        "lines": [
+          13
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          13
+        ],
+        "key": "portswitch",
+        "value": true,
+        "lines": [
+          14
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          13
+        ],
+        "key": "switchport_mode",
+        "value": {
+          "mode": "access"
+        },
+        "lines": [
+          15
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          13
+        ],
+        "key": "access_vlan",
+        "value": {
+          "id": 140
+        },
+        "lines": [
+          16
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          13
+        ],
+        "key": "access_vlan_reference",
+        "value": null,
+        "lines": [
+          16
+        ],
+        "state": "unresolved",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          13
+        ],
+        "key": "v1_stp_guard",
+        "value": {
+          "guard": "disable"
+        },
+        "lines": [
+          17
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [],
+        "key": "interface",
+        "value": {
+          "name": "<objet-04>"
+        },
+        "lines": [
+          19
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          19
+        ],
+        "key": "portswitch",
+        "value": true,
+        "lines": [
+          20
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          19
+        ],
+        "key": "switchport_mode",
+        "value": {
+          "mode": "access"
+        },
+        "lines": [
+          21
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          19
+        ],
+        "key": "access_vlan",
+        "value": {
+          "id": 141
+        },
+        "lines": [
+          22
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          19
+        ],
+        "key": "access_vlan_reference",
+        "value": null,
+        "lines": [
+          22
+        ],
+        "state": "unresolved",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [],
+        "key": "interface",
+        "value": {
+          "name": "<objet-05>"
+        },
+        "lines": [
+          24
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          24
+        ],
+        "key": "ipv4",
+        "value": {
+          "address": "<adresse-01>",
+          "prefix_length": 24
+        },
+        "lines": [
+          25
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [],
+        "key": "interface",
+        "value": {
+          "name": "<objet-06>"
+        },
+        "lines": [
+          28
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          28
+        ],
+        "key": "ipv4",
+        "value": {
+          "address": "<adresse-03>",
+          "prefix_length": 24
+        },
+        "lines": [
+          29
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [],
+        "key": "interface",
+        "value": {
+          "name": "<objet-07>"
+        },
+        "lines": [
+          32
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          32
+        ],
+        "key": "shutdown_undo",
+        "value": true,
+        "lines": [
+          33
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          32
+        ],
+        "key": "ipv4",
+        "value": {
+          "address": "<adresse-04>",
+          "prefix_length": 30
+        },
+        "lines": [
+          34
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [],
+        "key": "interface",
+        "value": {
+          "name": "<objet-08>"
+        },
+        "lines": [
+          36
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          36
+        ],
+        "key": "ipv4",
+        "value": {
+          "address": "<adresse-06>",
+          "prefix_length": 32
+        },
+        "lines": [
+          37
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [],
+        "key": "static_route",
+        "value": {
+          "next_hop": "<adresse-09>",
+          "destination": "<adresse-08>/0"
+        },
+        "lines": [
+          39
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      }
+    ],
+    "issues": [
+      "UNRESOLVED_REFERENCE:16",
+      "UNRESOLVED_REFERENCE:22",
+      "UNRESOLVED_REFERENCE:11"
+    ],
+    "coverage": {
+      "nonempty_lines": 41,
+      "line_status": {
+        "recognized": 24,
+        "structure": 13,
+        "unknown": 4
+      },
+      "native_facts": 27,
+      "declared_facts": 24,
+      "unresolved_facts": 3,
+      "conflicts": 0,
+      "effective_facts": 0,
+      "offline_facts": 0,
+      "unresolved_references": 3,
+      "recognized_signatures": 10
+    }
+  }
+}

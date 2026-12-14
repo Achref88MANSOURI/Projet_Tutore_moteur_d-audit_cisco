@@ -1,0 +1,74 @@
+{
+  "scenario": "Bordure eBGP, filtre de sortie trop permissif selon politique",
+  "target_release": "V800R023C00SPC500",
+  "synthetic": true,
+  "snapshot_complete": false,
+  "catalog_mapping_status": "BLOCKED: catalogue absent",
+  "policy_schema_status": "local proposal, not engine schema",
+  "policy_parameters": {
+    "bgp_export_acl": 2000,
+    "allowed_export_range": "10.7.255.0/24",
+    "permit_other_prefixes": false
+  },
+  "expected_results": [
+    {
+      "local_predicate_id": "CP-BGP-EXPORT-REF",
+      "catalog_control_id": null,
+      "expected": "PASS",
+      "justification": "ACL référencée existe.",
+      "evidence": [
+        {
+          "line": 17,
+          "command": "acl number 2000"
+        },
+        {
+          "line": 28,
+          "command": "filter-policy acl 2000 export"
+        }
+      ],
+      "reference": "https://www.scribd.com/document/736277582/ — R023 IP Services, ACL/filter-policy pp. 223–224, CPU pp. 226–228"
+    },
+    {
+      "local_predicate_id": "CP-BGP-EXPORT-ACL",
+      "catalog_control_id": null,
+      "expected": "FAIL",
+      "justification": "ACL refuse la plage voulue et autorise les autres; contradiction explicite avec politique locale.",
+      "evidence": [
+        {
+          "line": 18,
+          "command": "rule 5 deny source 10.7.255.0 0.0.0.255"
+        },
+        {
+          "line": 19,
+          "command": "rule 100 permit"
+        }
+      ],
+      "reference": "https://www.scribd.com/document/736277582/ — R023 IP Services, ACL/filter-policy pp. 223–224, CPU pp. 226–228"
+    },
+    {
+      "local_predicate_id": "CP-BGP-AUTH",
+      "catalog_control_id": null,
+      "expected": "NOT_VERIFIABLE",
+      "justification": "Aucun état effectif des secrets; hors couverture V1 annoncée.",
+      "evidence": [
+        {
+          "line": 23,
+          "command": "peer 10.7.1.2 as-number 65100"
+        },
+        {
+          "line": 24,
+          "command": "peer 10.7.2.2 as-number 65200"
+        },
+        {
+          "line": 26,
+          "command": "peer 10.7.1.2 enable"
+        },
+        {
+          "line": 27,
+          "command": "peer 10.7.2.2 enable"
+        }
+      ],
+      "reference": "https://www.scribd.com/document/736277582/ — R023 IP Services, ACL/filter-policy pp. 223–224, CPU pp. 226–228"
+    }
+  ]
+}

@@ -1,0 +1,1848 @@
+{
+  "statements": [
+    {
+      "line": 1,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 2,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "hostname",
+      "args": {
+        "name": "<objet-01>"
+      },
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 3,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 4,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "v1_weak_disable",
+      "args": {},
+      "undo": false,
+      "source": "Huawei Audit Control Catalog V1.0"
+    },
+    {
+      "line": 5,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 6,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "telnet_disable",
+      "args": {},
+      "undo": true,
+      "source": "S1"
+    },
+    {
+      "line": 7,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "telnet_v6_disable",
+      "args": {},
+      "undo": true,
+      "source": "H27-B"
+    },
+    {
+      "line": 8,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 9,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "acl",
+      "args": {
+        "id": 2000
+      },
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 10,
+      "parents": [
+        9
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "acl_rule",
+      "args": {
+        "id": 5,
+        "action": "permit",
+        "address": "<adresse-01>",
+        "wildcard": "<adresse-02>"
+      },
+      "undo": false,
+      "source": "S1/S18"
+    },
+    {
+      "line": 11,
+      "parents": [
+        9
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "acl_bare",
+      "args": {
+        "id": 100,
+        "action": "deny"
+      },
+      "undo": false,
+      "source": "H27-CE"
+    },
+    {
+      "line": 12,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 13,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "acl",
+      "args": {
+        "id": 2001
+      },
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 14,
+      "parents": [
+        13
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "acl_rule",
+      "args": {
+        "id": 5,
+        "action": "permit",
+        "address": "<adresse-03>",
+        "wildcard": "<adresse-10>"
+      },
+      "undo": false,
+      "source": "S1/S18"
+    },
+    {
+      "line": 15,
+      "parents": [
+        13
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "acl_bare",
+      "args": {
+        "id": 100,
+        "action": "deny"
+      },
+      "undo": false,
+      "source": "H27-CE"
+    },
+    {
+      "line": 16,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 17,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "aaa",
+      "args": {},
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 18,
+      "parents": [
+        17
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "user_service",
+      "args": {
+        "name": "<objet-02>",
+        "service": "ssh"
+      },
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 19,
+      "parents": [
+        17
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "user_level",
+      "args": {
+        "name": "<objet-02>",
+        "level": 3
+      },
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 20,
+      "parents": [
+        17
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "user_service",
+      "args": {
+        "name": "<objet-03>",
+        "service": "ssh"
+      },
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 21,
+      "parents": [
+        17
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "user_level",
+      "args": {
+        "name": "<objet-03>",
+        "level": 1
+      },
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 22,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 23,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "interface",
+      "args": {
+        "name": "<objet-04>"
+      },
+      "undo": false,
+      "source": "S1/S11"
+    },
+    {
+      "line": 24,
+      "parents": [
+        23
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "ipv4",
+      "args": {
+        "address": "<adresse-04>",
+        "prefix_length": 24
+      },
+      "undo": false,
+      "source": "S1/S11"
+    },
+    {
+      "line": 25,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 26,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "interface",
+      "args": {
+        "name": "<objet-05>"
+      },
+      "undo": false,
+      "source": "S1/S11"
+    },
+    {
+      "line": 27,
+      "parents": [
+        26
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "ipv4",
+      "args": {
+        "address": "<adresse-06>",
+        "prefix_length": 30
+      },
+      "undo": false,
+      "source": "S1/S11"
+    },
+    {
+      "line": 28,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 29,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "interface",
+      "args": {
+        "name": "<objet-06>"
+      },
+      "undo": false,
+      "source": "S1/S11"
+    },
+    {
+      "line": 30,
+      "parents": [
+        29
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "ipv4",
+      "args": {
+        "address": "<adresse-08>",
+        "prefix_length": 32
+      },
+      "undo": false,
+      "source": "S1/S11"
+    },
+    {
+      "line": 31,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 32,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "static_route",
+      "args": {
+        "next_hop": "<adresse-11>",
+        "destination": "<adresse-10>/0"
+      },
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 33,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 34,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "stelnet",
+      "args": {},
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 35,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "ssh_legacy",
+      "args": {},
+      "undo": true,
+      "source": "S1"
+    },
+    {
+      "line": 36,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "ssh_user",
+      "args": {
+        "name": "<objet-02>"
+      },
+      "undo": false,
+      "source": "S19"
+    },
+    {
+      "line": 37,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "ssh_user_auth",
+      "args": {
+        "name": "<objet-02>",
+        "mode": "password"
+      },
+      "undo": false,
+      "source": "S19"
+    },
+    {
+      "line": 38,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "unknown",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 39,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "ssh_source_interface",
+      "args": {
+        "name": "<objet-04>"
+      },
+      "undo": false,
+      "source": "H27-B"
+    },
+    {
+      "line": 40,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "ssh_acl",
+      "args": {
+        "id": 2000
+      },
+      "undo": false,
+      "source": "S19"
+    },
+    {
+      "line": 41,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 42,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "ssh_cipher",
+      "args": {
+        "algorithms": [
+          "aes256_ctr",
+          "aes128_ctr"
+        ]
+      },
+      "undo": false,
+      "source": "S19"
+    },
+    {
+      "line": 43,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "ssh_hmac",
+      "args": {
+        "algorithms": [
+          "sha2_256",
+          "sha2_512"
+        ]
+      },
+      "undo": false,
+      "source": "S19"
+    },
+    {
+      "line": 44,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "ssh_kex",
+      "args": {
+        "algorithms": [
+          "dh_group_exchange_sha256"
+        ]
+      },
+      "undo": false,
+      "source": "S19"
+    },
+    {
+      "line": 45,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "ssh_publickey",
+      "args": {
+        "algorithms": [
+          "rsa_sha2_256",
+          "rsa_sha2_512"
+        ]
+      },
+      "undo": false,
+      "source": "S19"
+    },
+    {
+      "line": 46,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "ssh_dh_min",
+      "args": {
+        "bits": 3072
+      },
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 47,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "ssh_rsa_min",
+      "args": {
+        "bits": 3072
+      },
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 48,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 49,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "snetconf",
+      "args": {},
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 50,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "ssh_user",
+      "args": {
+        "name": "<objet-03>"
+      },
+      "undo": false,
+      "source": "S19"
+    },
+    {
+      "line": 51,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "ssh_user_auth",
+      "args": {
+        "name": "<objet-03>",
+        "mode": "password"
+      },
+      "undo": false,
+      "source": "S19"
+    },
+    {
+      "line": 52,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "unknown",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 53,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 54,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "vty_max",
+      "args": {
+        "count": 8
+      },
+      "undo": false,
+      "source": "S19"
+    },
+    {
+      "line": 55,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 56,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "console",
+      "args": {
+        "index": 0
+      },
+      "undo": false,
+      "source": "S19"
+    },
+    {
+      "line": 57,
+      "parents": [
+        56
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "v1_console_auth",
+      "args": {
+        "mode": "aaa"
+      },
+      "undo": false,
+      "source": "Huawei Audit Control Catalog V1.0"
+    },
+    {
+      "line": 58,
+      "parents": [
+        56
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "console_timeout",
+      "args": {
+        "minutes": 5,
+        "seconds": 0,
+        "timeout_seconds": 300
+      },
+      "undo": false,
+      "source": "H27-B"
+    },
+    {
+      "line": 59,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 60,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "vty",
+      "args": {
+        "first": 0,
+        "last": 3
+      },
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 61,
+      "parents": [
+        60
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "authentication",
+      "args": {
+        "mode": "aaa"
+      },
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 62,
+      "parents": [
+        60
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "protocol",
+      "args": {
+        "protocol": "ssh"
+      },
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 63,
+      "parents": [
+        60
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "vty_timeout",
+      "args": {
+        "minutes": 5,
+        "seconds": 0,
+        "timeout_seconds": 300
+      },
+      "undo": false,
+      "source": "S19"
+    },
+    {
+      "line": 64,
+      "parents": [
+        60
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "vty_acl",
+      "args": {
+        "id": 2000
+      },
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 65,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 66,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "vty",
+      "args": {
+        "first": 4,
+        "last": 7
+      },
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 67,
+      "parents": [
+        66
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "authentication",
+      "args": {
+        "mode": "aaa"
+      },
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 68,
+      "parents": [
+        66
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "protocol",
+      "args": {
+        "protocol": "ssh"
+      },
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 69,
+      "parents": [
+        66
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "vty_timeout",
+      "args": {
+        "minutes": 10,
+        "seconds": 0,
+        "timeout_seconds": 600
+      },
+      "undo": false,
+      "source": "S19"
+    },
+    {
+      "line": 70,
+      "parents": [
+        66
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "vty_acl",
+      "args": {
+        "id": 2001
+      },
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 71,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 72,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "ntp_server_disabled",
+      "args": {},
+      "undo": false,
+      "source": "H27-S"
+    },
+    {
+      "line": 73,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "ntp_server_plain",
+      "args": {
+        "address": "<adresse-12>"
+      },
+      "undo": false,
+      "source": "S18"
+    },
+    {
+      "line": 74,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "ntp_server_plain",
+      "args": {
+        "address": "<adresse-13>"
+      },
+      "undo": false,
+      "source": "S18"
+    },
+    {
+      "line": 75,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "unknown",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 76,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "unknown",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 77,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "unknown",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 78,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 79,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "info_center",
+      "args": {},
+      "undo": false,
+      "source": "S6"
+    },
+    {
+      "line": 80,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "unknown",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 81,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "unknown",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 82,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "unknown",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 83,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 84,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "unknown",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 85,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "unknown",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 86,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "unknown",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 87,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 88,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "v1_usm_password_min",
+      "args": {
+        "count": 10
+      },
+      "undo": false,
+      "source": "Huawei Audit Control Catalog V1.0"
+    },
+    {
+      "line": 89,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "snmp",
+      "args": {},
+      "undo": false,
+      "source": "H27-S"
+    },
+    {
+      "line": 90,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "snmp_versions",
+      "args": {
+        "versions": "v3"
+      },
+      "undo": false,
+      "source": "H27-S"
+    },
+    {
+      "line": 91,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "snmp_source_interface",
+      "args": {
+        "name": "<objet-06>"
+      },
+      "undo": false,
+      "source": "S32"
+    },
+    {
+      "line": 92,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "unknown",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 93,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "snmp_v3_group",
+      "args": {
+        "name": "<objet-07>",
+        "security": "privacy",
+        "read_view": "<objet-08>"
+      },
+      "undo": false,
+      "source": "S32"
+    },
+    {
+      "line": 94,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 95,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    }
+  ],
+  "issues": [
+    "PLATFORM_NOT_DOCUMENTED",
+    "EXPORT_KIND_UNKNOWN"
+  ],
+  "platform": null,
+  "release": null,
+  "export_kind": "unknown",
+  "declared_complete": false,
+  "terminator_seen": true,
+  "platform_qualified": false,
+  "observed_release": null,
+  "capture_echo_seen": false,
+  "source_trace": [
+    {
+      "line": 2,
+      "command": "sysname <objet-01>",
+      "signature": "hostname",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 4,
+      "command": "crypto weak-algorithm disable",
+      "signature": "v1_weak_disable",
+      "controls": [
+        "MP-01"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 6,
+      "command": "undo telnet server enable",
+      "signature": "telnet_disable",
+      "controls": [
+        "MP-02"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 7,
+      "command": "undo telnet ipv6 server enable",
+      "signature": "telnet_v6_disable",
+      "controls": [
+        "MP-03"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 9,
+      "command": "acl number 2000",
+      "signature": "acl",
+      "controls": [
+        "CP-04",
+        "CP-05",
+        "CP-09",
+        "CP-11",
+        "CP-12",
+        "CP-14",
+        "CP-15",
+        "CP-17",
+        "CP-23",
+        "CP-24",
+        "CP-25",
+        "CP-26",
+        "CP-27",
+        "DP-03",
+        "MP-25",
+        "MP-26",
+        "MP-31"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 10,
+      "command": "rule 5 permit source <adresse-01> <adresse-02>",
+      "signature": "acl_rule",
+      "controls": [
+        "CP-04",
+        "CP-05",
+        "CP-09",
+        "CP-17",
+        "CP-23",
+        "CP-24",
+        "CP-25",
+        "CP-26",
+        "CP-27",
+        "MP-25",
+        "MP-26",
+        "MP-31"
+      ],
+      "context": "acl",
+      "corpus_trace": true
+    },
+    {
+      "line": 11,
+      "command": "rule 100 deny",
+      "signature": "acl_bare",
+      "controls": [],
+      "context": "acl",
+      "corpus_trace": true
+    },
+    {
+      "line": 13,
+      "command": "acl number 2001",
+      "signature": "acl",
+      "controls": [
+        "CP-04",
+        "CP-05",
+        "CP-09",
+        "CP-11",
+        "CP-12",
+        "CP-14",
+        "CP-15",
+        "CP-17",
+        "CP-23",
+        "CP-24",
+        "CP-25",
+        "CP-26",
+        "CP-27",
+        "DP-03",
+        "MP-25",
+        "MP-26",
+        "MP-31"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 14,
+      "command": "rule 5 permit source <adresse-03> 0",
+      "signature": "acl_rule",
+      "controls": [
+        "CP-04",
+        "CP-05",
+        "CP-09",
+        "CP-17",
+        "CP-23",
+        "CP-24",
+        "CP-25",
+        "CP-26",
+        "CP-27",
+        "MP-25",
+        "MP-26",
+        "MP-31"
+      ],
+      "context": "acl",
+      "corpus_trace": true
+    },
+    {
+      "line": 15,
+      "command": "rule 100 deny",
+      "signature": "acl_bare",
+      "controls": [],
+      "context": "acl",
+      "corpus_trace": true
+    },
+    {
+      "line": 17,
+      "command": "aaa",
+      "signature": "aaa",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 18,
+      "command": "local-user <objet-02> service-type ssh",
+      "signature": "user_service",
+      "controls": [
+        "MP-10"
+      ],
+      "context": "aaa",
+      "corpus_trace": true
+    },
+    {
+      "line": 19,
+      "command": "local-user <objet-02> level 3",
+      "signature": "user_level",
+      "controls": [],
+      "context": "aaa",
+      "corpus_trace": true
+    },
+    {
+      "line": 20,
+      "command": "local-user <objet-03> service-type ssh",
+      "signature": "user_service",
+      "controls": [
+        "MP-10"
+      ],
+      "context": "aaa",
+      "corpus_trace": true
+    },
+    {
+      "line": 21,
+      "command": "local-user <objet-03> level 1",
+      "signature": "user_level",
+      "controls": [],
+      "context": "aaa",
+      "corpus_trace": true
+    },
+    {
+      "line": 23,
+      "command": "interface <objet-04>",
+      "signature": "interface",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 24,
+      "command": "ip address <adresse-04> <adresse-05>",
+      "signature": "ipv4",
+      "controls": [],
+      "context": "interface",
+      "corpus_trace": true
+    },
+    {
+      "line": 26,
+      "command": "interface <objet-05>",
+      "signature": "interface",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 27,
+      "command": "ip address <adresse-06> <adresse-07>",
+      "signature": "ipv4",
+      "controls": [],
+      "context": "interface",
+      "corpus_trace": true
+    },
+    {
+      "line": 29,
+      "command": "interface <objet-06>",
+      "signature": "interface",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 30,
+      "command": "ip address <adresse-08> <adresse-09>",
+      "signature": "ipv4",
+      "controls": [],
+      "context": "interface",
+      "corpus_trace": true
+    },
+    {
+      "line": 32,
+      "command": "ip route-static <adresse-10> <adresse-10> <adresse-11>",
+      "signature": "static_route",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 34,
+      "command": "stelnet server enable",
+      "signature": "stelnet",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 35,
+      "command": "undo ssh server compatible-ssh1x enable",
+      "signature": "ssh_legacy",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 36,
+      "command": "ssh user <objet-02>",
+      "signature": "ssh_user",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 37,
+      "command": "ssh user <objet-02> authentication-type password",
+      "signature": "ssh_user_auth",
+      "controls": [
+        "MP-35"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 39,
+      "command": "ssh server-source -i <objet-04>",
+      "signature": "ssh_source_interface",
+      "controls": [
+        "MP-27"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 40,
+      "command": "ssh server acl 2000",
+      "signature": "ssh_acl",
+      "controls": [
+        "MP-25"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 42,
+      "command": "<directive protégée>",
+      "signature": "ssh_cipher",
+      "controls": [
+        "MP-21"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 43,
+      "command": "ssh server hmac sha2_256 sha2_512",
+      "signature": "ssh_hmac",
+      "controls": [
+        "MP-22"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 44,
+      "command": "ssh server key-exchange dh_group_exchange_sha256",
+      "signature": "ssh_kex",
+      "controls": [
+        "MP-23"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 45,
+      "command": "ssh server publickey rsa_sha2_256 rsa_sha2_512",
+      "signature": "ssh_publickey",
+      "controls": [
+        "MP-24"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 46,
+      "command": "ssh server dh-exchange min-len 3072",
+      "signature": "ssh_dh_min",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 47,
+      "command": "<masqué>",
+      "signature": "ssh_rsa_min",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 49,
+      "command": "snetconf server enable",
+      "signature": "snetconf",
+      "controls": [
+        "MP-38"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 50,
+      "command": "ssh user <objet-03>",
+      "signature": "ssh_user",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 51,
+      "command": "ssh user <objet-03> authentication-type password",
+      "signature": "ssh_user_auth",
+      "controls": [
+        "MP-35"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 54,
+      "command": "user-interface maximum-vty 8",
+      "signature": "vty_max",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 56,
+      "command": "user-interface con 0",
+      "signature": "console",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 57,
+      "command": "authentication-mode aaa",
+      "signature": "v1_console_auth",
+      "controls": [
+        "MP-04"
+      ],
+      "context": "console",
+      "corpus_trace": true
+    },
+    {
+      "line": 58,
+      "command": "idle-timeout 5 0",
+      "signature": "console_timeout",
+      "controls": [
+        "MP-07"
+      ],
+      "context": "console",
+      "corpus_trace": true
+    },
+    {
+      "line": 60,
+      "command": "user-interface vty 0 3",
+      "signature": "vty",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 61,
+      "command": "authentication-mode aaa",
+      "signature": "authentication",
+      "controls": [
+        "MP-06"
+      ],
+      "context": "vty",
+      "corpus_trace": true
+    },
+    {
+      "line": 62,
+      "command": "protocol inbound ssh",
+      "signature": "protocol",
+      "controls": [
+        "MP-05"
+      ],
+      "context": "vty",
+      "corpus_trace": true
+    },
+    {
+      "line": 63,
+      "command": "idle-timeout 5 0",
+      "signature": "vty_timeout",
+      "controls": [
+        "MP-07"
+      ],
+      "context": "vty",
+      "corpus_trace": true
+    },
+    {
+      "line": 64,
+      "command": "acl 2000 inbound",
+      "signature": "vty_acl",
+      "controls": [
+        "MP-26"
+      ],
+      "context": "vty",
+      "corpus_trace": true
+    },
+    {
+      "line": 66,
+      "command": "user-interface vty 4 7",
+      "signature": "vty",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 67,
+      "command": "authentication-mode aaa",
+      "signature": "authentication",
+      "controls": [
+        "MP-06"
+      ],
+      "context": "vty",
+      "corpus_trace": true
+    },
+    {
+      "line": 68,
+      "command": "protocol inbound ssh",
+      "signature": "protocol",
+      "controls": [
+        "MP-05"
+      ],
+      "context": "vty",
+      "corpus_trace": true
+    },
+    {
+      "line": 69,
+      "command": "idle-timeout 10 0",
+      "signature": "vty_timeout",
+      "controls": [
+        "MP-07"
+      ],
+      "context": "vty",
+      "corpus_trace": true
+    },
+    {
+      "line": 70,
+      "command": "acl 2001 inbound",
+      "signature": "vty_acl",
+      "controls": [
+        "MP-26"
+      ],
+      "context": "vty",
+      "corpus_trace": true
+    },
+    {
+      "line": 72,
+      "command": "ntp-service server disable",
+      "signature": "ntp_server_disabled",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 73,
+      "command": "ntp-service unicast-server <adresse-12>",
+      "signature": "ntp_server_plain",
+      "controls": [
+        "MP-18",
+        "MP-30"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 74,
+      "command": "ntp-service unicast-server <adresse-13>",
+      "signature": "ntp_server_plain",
+      "controls": [
+        "MP-18",
+        "MP-30"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 79,
+      "command": "info-center enable",
+      "signature": "info_center",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 88,
+      "command": "<masqué>",
+      "signature": "v1_usm_password_min",
+      "controls": [
+        "MP-34"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 89,
+      "command": "snmp-agent",
+      "signature": "snmp",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 90,
+      "command": "snmp-agent sys-info version v3",
+      "signature": "snmp_versions",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 91,
+      "command": "snmp-agent protocol source-interface <objet-06>",
+      "signature": "snmp_source_interface",
+      "controls": [
+        "MP-28"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 93,
+      "command": "snmp-agent group v3 <objet-07> privacy read-view <objet-08>",
+      "signature": "snmp_v3_group",
+      "controls": [
+        "MP-12",
+        "MP-13",
+        "MP-14"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    }
+  ]
+}

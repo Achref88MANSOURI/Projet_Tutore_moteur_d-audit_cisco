@@ -1,0 +1,120 @@
+{
+  "scenario": "Deux VRF distinctes, politique de trafic liée à TENANT-A",
+  "target_release": "V800R023C00SPC500",
+  "synthetic": true,
+  "snapshot_complete": false,
+  "catalog_mapping_status": "BLOCKED: catalogue absent",
+  "policy_schema_status": "local proposal, not engine schema",
+  "policy_parameters": {
+    "expected_vrf_bindings": {
+      "GigabitEthernet0/1/1": "TENANT-A",
+      "GigabitEthernet0/1/2": "TENANT-B"
+    }
+  },
+  "expected_results": [
+    {
+      "local_predicate_id": "FP-VRF-BIND",
+      "catalog_control_id": null,
+      "expected": "PASS",
+      "justification": "Les deux interfaces correspondent aux instances définies et à la politique locale.",
+      "evidence": [
+        {
+          "line": 4,
+          "command": "ip vpn-instance TENANT-A"
+        },
+        {
+          "line": 10,
+          "command": "ip vpn-instance TENANT-B"
+        },
+        {
+          "line": 31,
+          "command": "ip binding vpn-instance TENANT-A"
+        },
+        {
+          "line": 37,
+          "command": "ip binding vpn-instance TENANT-B"
+        }
+      ],
+      "reference": "https://www.scribd.com/document/736277582/ — R023 IP Services"
+    },
+    {
+      "local_predicate_id": "FP-VRF-RT-DISTINCT",
+      "catalog_control_id": null,
+      "expected": "PASS",
+      "justification": "RD et ensembles import/export explicitement distincts; pas une preuve d’isolation opérationnelle.",
+      "evidence": [
+        {
+          "line": 6,
+          "command": "route-distinguisher 65013:10"
+        },
+        {
+          "line": 7,
+          "command": "vpn-target 65013:10 export-extcommunity"
+        },
+        {
+          "line": 8,
+          "command": "vpn-target 65013:10 import-extcommunity"
+        },
+        {
+          "line": 12,
+          "command": "route-distinguisher 65013:20"
+        },
+        {
+          "line": 13,
+          "command": "vpn-target 65013:20 export-extcommunity"
+        },
+        {
+          "line": 14,
+          "command": "vpn-target 65013:20 import-extcommunity"
+        }
+      ],
+      "reference": "https://www.scribd.com/document/736277582/ — R023 IP Services"
+    },
+    {
+      "local_predicate_id": "FP-TRAFFIC-REF",
+      "catalog_control_id": null,
+      "expected": "PASS",
+      "justification": "La chaîne de références est résolue.",
+      "evidence": [
+        {
+          "line": 16,
+          "command": "acl number 3013"
+        },
+        {
+          "line": 21,
+          "command": "if-match acl 3013"
+        },
+        {
+          "line": 23,
+          "command": "traffic behavior TENANT-A-FWD"
+        },
+        {
+          "line": 27,
+          "command": "classifier TENANT-A-IN behavior TENANT-A-FWD"
+        },
+        {
+          "line": 33,
+          "command": "traffic-policy TENANT-A-POLICY inbound"
+        }
+      ],
+      "reference": "https://www.scribd.com/document/736277582/ — R023 IP Services"
+    },
+    {
+      "local_predicate_id": "FP-INGRESS-DENY",
+      "catalog_control_id": null,
+      "expected": "NOT_VERIFIABLE",
+      "justification": "Aucun préfixe interdit prescrit par la politique locale de ce scénario.",
+      "evidence": [
+        {
+          "line": 17,
+          "command": "rule 5 deny ip source 10.13.20.0 0.0.0.255"
+        },
+        {
+          "line": 33,
+          "command": "traffic-policy TENANT-A-POLICY inbound"
+        }
+      ],
+      "reference": "https://www.scribd.com/document/736277582/ — R023 IP Services"
+    }
+  ]
+}

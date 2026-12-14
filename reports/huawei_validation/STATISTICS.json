@@ -1,0 +1,1869 @@
+{
+  "corpus": {
+    "disponibles": 15,
+    "testees": 15,
+    "reussies": 15,
+    "interrompues": 0,
+    "fichiers": 56,
+    "lignes": 784
+  },
+  "parsing": {
+    "lexical_context_ok": 487,
+    "unknown": 76,
+    "incorrect": 2,
+    "directives": 565,
+    "trace_rows": 565,
+    "comparaisons_contextes": 565,
+    "erreurs_contexte": 0,
+    "partiellement_extraites": 0,
+    "couples_catalogue_presents": 53,
+    "couples_extraits": 52,
+    "couples_catalogue_total": 126
+  },
+  "normalisation": {
+    "measured_value_checks": 217,
+    "measured_values_ok": 217,
+    "traceable_directives": 487,
+    "missing_directives": 76,
+    "reference_facts_workflow": 20,
+    "unresolved_reference_facts_workflow": 20,
+    "reference_facts": 20,
+    "unresolved_candidates": 22,
+    "incorrect_directives": 2,
+    "unresolved_reference_facts": 3
+  },
+  "audit": {
+    "workflow_evaluations": 1035,
+    "verdicts": {
+      "PASS": 0,
+      "FAIL": 0,
+      "NOT_APPLICABLE": 0,
+      "NOT_VERIFIABLE": 1035
+    },
+    "comparateurs_executés": 0,
+    "resultats_par_mode": {
+      "ORACLE_LOCAL": {
+        "comparable": 0,
+        "accord": 0,
+        "ecart": 0,
+        "non_validables": 112
+      },
+      "SONDE_LOCALE_SANS_QUALIFICATION": {
+        "comparable": 32,
+        "accord": 32,
+        "ecart": 0,
+        "non_validables": 0
+      },
+      "WORKFLOW_SOURCE": {
+        "comparable": 1035,
+        "accord": 1035,
+        "ecart": 0,
+        "non_validables": 0
+      }
+    },
+    "metriques": {
+      "findings_with_references": 1035,
+      "findings_with_remediation": 1035,
+      "findings_with_capture_proof": 0,
+      "findings_with_policy_proof": 0,
+      "oracle_evidence_line_mismatches": 0,
+      "oracle_evidence_lines": 199,
+      "rapports_html_rendus": 15
+    }
+  },
+  "couverture": {
+    "controles": 69,
+    "sorties": 69,
+    "couverture_directionnelle": 34,
+    "sans_directive_principale": 35,
+    "verdicts_substantiels_workflow_verifies": 0,
+    "qualification_source_verifiee": 69,
+    "controles_sondes_verifies": 11,
+    "controles_sondes_multiscenarios": 6,
+    "controles_sondes_plusieurs_verdicts": 3,
+    "controles_touches": 69,
+    "controles_touches_techniques": 30
+  },
+  "anomalies": {
+    "causes_distinctes": 21,
+    "lignes_par_registre": {
+      "parsing": 78,
+      "normalisation": 27,
+      "audit": 68
+    },
+    "categories": {
+      "INPUT": 2,
+      "PREPROCESSING": 0,
+      "PARSING": 13,
+      "NORMALIZATION": 1,
+      "REFERENCE_RESOLUTION": 2,
+      "POLICY": 1,
+      "AUDIT_LOGIC": 0,
+      "APPLICABILITY": 1,
+      "AGGREGATION": 0,
+      "CATALOG": 0,
+      "INTEGRATION": 1,
+      "UNKNOWN": 0
+    },
+    "occurrences_par_cause": {
+      "ACL": 17,
+      "ADV": 6,
+      "ARP_AUX": 9,
+      "CAND": 7,
+      "DCN": 1,
+      "GATE": 15,
+      "LOG": 22,
+      "LOG_AUX": 9,
+      "MIB_AUX": 3,
+      "NTP_AUX": 6,
+      "ORA": 15,
+      "OSPF_AUX": 1,
+      "PATH": 6,
+      "PIM_AUX": 2,
+      "POL": 15,
+      "RA": 13,
+      "REX": 4,
+      "SRC": 15,
+      "SSH": 2,
+      "STP_AUX": 1,
+      "VLAN": 4
+    }
+  },
+  "sondes_references": [
+    {
+      "configuration": "CFG-06",
+      "controle": "CP-23",
+      "ligne": 26,
+      "resultat": "DECLARATION_UNRESOLVED; lignes [17, 18, 19]"
+    },
+    {
+      "configuration": "CFG-07",
+      "controle": "CP-24",
+      "ligne": 28,
+      "resultat": "DECLARATION_UNRESOLVED; lignes [17, 18, 19]"
+    },
+    {
+      "configuration": "CFG-10",
+      "controle": "CP-23",
+      "ligne": 23,
+      "resultat": "DECLARATION_UNRESOLVED; lignes [17, 18, 19]"
+    },
+    {
+      "configuration": "CFG-10",
+      "controle": "CP-24",
+      "ligne": 36,
+      "resultat": "DECLARATION_UNRESOLVED; lignes [17, 18, 19]"
+    },
+    {
+      "configuration": "CFG-11",
+      "controle": "DP-03",
+      "ligne": 25,
+      "resultat": "OBJECT_MISSING_OR_AMBIGUOUS; lignes [20, 25]"
+    },
+    {
+      "configuration": "CFG-13",
+      "controle": "DP-03",
+      "ligne": 33,
+      "resultat": "OBJECT_MISSING_OR_AMBIGUOUS; lignes [29, 33]"
+    },
+    {
+      "configuration": "CFG-15",
+      "controle": "DP-03",
+      "ligne": 46,
+      "resultat": "OBJECT_MISSING_OR_AMBIGUOUS; lignes [38, 46]"
+    },
+    {
+      "configuration": "CFG-15",
+      "controle": "CP-24",
+      "ligne": 66,
+      "resultat": "DECLARATION_UNRESOLVED; lignes [14, 15, 16]"
+    }
+  ],
+  "fichiers_source": [
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_01\\COMMAND_TRACEABILITY.csv",
+      "size": 64612,
+      "sha256": "8835b2cd35898dd2b748090487ebec3a12fbea80fa5282778eb1d477b036bf8a",
+      "records": 262
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_01\\configs\\CFG-01.cfg",
+      "size": 1442,
+      "sha256": "e2a806563ccd2527c6a3b816a26abf82b1598c63c82ebafdaecade39dd8a9cbd",
+      "records": 63
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_01\\configs\\CFG-02.cfg",
+      "size": 791,
+      "sha256": "9e375209df0e8eecad2dab3440051670b25f5705b5f886b6e844a4ebfb05949c",
+      "records": 43
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_01\\configs\\CFG-03.cfg",
+      "size": 2097,
+      "sha256": "f472f8c2c9cf4d97deee68d56db30b4ec5ab8f73c1cb875fca5a0ece7d1a01dd",
+      "records": 84
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_01\\configs\\CFG-04.cfg",
+      "size": 1720,
+      "sha256": "be3a45adf1280de7fb6a2b3b0e1b5b070ff40554f4793a7cf6a2dcad26bbae33",
+      "records": 74
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_01\\configs\\CFG-05.cfg",
+      "size": 2329,
+      "sha256": "d51043a3f50541377adccb8e68cef5079644f34f68e33255c43cdf61cf08d018",
+      "records": 95
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_01\\CONTROL_COVERAGE_MATRIX.csv",
+      "size": 4198,
+      "sha256": "6ee8902344405d4b86c8e2d7e0c02f267394f1b572dd48938697412e526af4df",
+      "records": 70
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_01\\CORPUS_STATISTICS.json",
+      "size": 662,
+      "sha256": "8f684ca0b075886f3ad3ab627efbb7dadf87aaf907ac81c125707588e86b2a91",
+      "records": 25
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_01\\expected_results\\CFG-01.json",
+      "size": 8328,
+      "sha256": "3079bb74bdaee18dedb47db7e2fb5eeb31669f974b74c9c21ec6b64ac688a030",
+      "records": 240
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_01\\expected_results\\CFG-02.json",
+      "size": 8086,
+      "sha256": "5411241d4f0c201915d03d584d2d0f41c5b97582be9e5c2177b1ea1df9156cef",
+      "records": 230
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_01\\expected_results\\CFG-03.json",
+      "size": 8781,
+      "sha256": "e2aaa086cc90f1797dc717f22bb52e783dd5d936e7d45b323fe5e69cac1286c4",
+      "records": 258
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_01\\expected_results\\CFG-04.json",
+      "size": 8531,
+      "sha256": "fdd09c2d2e1b9547f176bb570b0eb015e96c1cddda4956988bfa27bc2edcf9bc",
+      "records": 250
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_01\\expected_results\\CFG-05.json",
+      "size": 9497,
+      "sha256": "3588df5b9a741d87072dfccd27497d28274924b85137bbe684922c71de29a65c",
+      "records": 291
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_01\\HANDOVER_NEXT_PART.md",
+      "size": 462,
+      "sha256": "0774b505488ec44687d62ab0cc3394c6935246f0aa01610d248da5d88447d54b",
+      "records": 3
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_01\\README.md",
+      "size": 850,
+      "sha256": "7f905870ede7f5e259bff2bb62acefcea9a42a7a37b7bb0bf8b353b097522949",
+      "records": 7
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_01\\REMAINING_COVERAGE_GAPS.md",
+      "size": 666,
+      "sha256": "6d0327935602f4f52c06121036ed0e16ac728c17627cec2a1bb764b7e76d6325",
+      "records": 5
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_01\\SOURCE_INVENTORY.csv",
+      "size": 100341,
+      "sha256": "2b1c1c420ebd06267e8650b79a5c7a78b3fc0baba1a400cbeacce246fb742846",
+      "records": 462
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_01\\VALIDATION_REPORT.md",
+      "size": 1479,
+      "sha256": "8126b3bf57e26307d4fda6c95697bacbcc12275c6b408c854f1dd9cb275a04a3",
+      "records": 8
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_02\\COMMAND_TRACEABILITY.csv",
+      "size": 32335,
+      "sha256": "3cccfa0601182110f08490a2a19ecfc0334724c7c65abd844b11f510bbd79e5f",
+      "records": 134
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_02\\configs\\CFG-06.cfg",
+      "size": 658,
+      "sha256": "9b56c901e4dcc5cd83fbbd9c0a002acb94d0e0b48052feb0f841d77d8908a7de",
+      "records": 32
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_02\\configs\\CFG-07.cfg",
+      "size": 673,
+      "sha256": "ec29e73d92482054b0f95efeadd07f4d95f9f3621d18b9e250f8a545d870dfbd",
+      "records": 32
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_02\\configs\\CFG-08.cfg",
+      "size": 698,
+      "sha256": "b7b94c919842fed61156bfc78bfbb69cfadd6e4c5fe6830dea6f5279444bc8f3",
+      "records": 38
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_02\\configs\\CFG-09.cfg",
+      "size": 740,
+      "sha256": "55dfdefe4530f563eb5c93498df4a8d2552ee0ad806d0544aebd14f34c6fab9e",
+      "records": 38
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_02\\configs\\CFG-10.cfg",
+      "size": 996,
+      "sha256": "2e16a0da63a141b63956c2995671e0ae5c68f2630a466abffa96278fe852cedd",
+      "records": 52
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_02\\CONTROL_COVERAGE_MATRIX.csv",
+      "size": 1082,
+      "sha256": "9e6a34bf9f873a2bfed5294b38ac4c82a8e5eccda0fba891638910db943ede0c",
+      "records": 16
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_02\\CORPUS_STATISTICS.json",
+      "size": 529,
+      "sha256": "74fcc2e8b2314911bb48fcea85be8c9b10c12219b62bf565c32e1c2d59b6e2e2",
+      "records": 22
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_02\\CUMULATIVE_LOCAL_COVERAGE.csv",
+      "size": 5222,
+      "sha256": "c4779e1af07af0c360d4c92becc6dc92cd3ac6db0a2efbc93095f2467a4ecf7a",
+      "records": 86
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_02\\expected_results\\CFG-06.json",
+      "size": 1990,
+      "sha256": "a9d993a82d3a5de8e1ff0db23fa96f398a0cd3c64d3679ea2fdfc9f35bd3c973",
+      "records": 61
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_02\\expected_results\\CFG-07.json",
+      "size": 2323,
+      "sha256": "9086126b64988792e82c6853cd310cd7257e387271e10bf9f5c84573337aba53",
+      "records": 74
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_02\\expected_results\\CFG-08.json",
+      "size": 1859,
+      "sha256": "28393ef54b028aa761819398a132a07cd339cb1db720cb99b302be2d44acdc20",
+      "records": 58
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_02\\expected_results\\CFG-09.json",
+      "size": 2378,
+      "sha256": "fb3c89190773d9db90e5583d33f3afb0f10d012856add427703f33c22f8f0724",
+      "records": 80
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_02\\expected_results\\CFG-10.json",
+      "size": 2466,
+      "sha256": "001a840b6bbee6fd56107b53c5db26f39168aab4348509d6368bf4339bbea868",
+      "records": 75
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_02\\HANDOVER_NEXT_PART.md",
+      "size": 364,
+      "sha256": "928e9926d508baedd94c18e96aa0f22ce92f99bc085e687d2562eb65d7a056e2",
+      "records": 2
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_02\\README.md",
+      "size": 656,
+      "sha256": "4b93e91ac3e68d5f74875ac890ddaa23649970df58b0c1bcf6b68691e895a436",
+      "records": 2
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_02\\REMAINING_COVERAGE_GAPS.md",
+      "size": 436,
+      "sha256": "1ae307653e04d24505f8dc75967e053e3edad0088530ddd321993ade872a079c",
+      "records": 2
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_02\\SOURCE_INVENTORY.csv",
+      "size": 100341,
+      "sha256": "2b1c1c420ebd06267e8650b79a5c7a78b3fc0baba1a400cbeacce246fb742846",
+      "records": 462
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_02\\VALIDATION_REPORT.md",
+      "size": 1018,
+      "sha256": "2a29d9bd6c676575d8f0306645b5cd9364c2a37b7ba230edb15efa950c510cd7",
+      "records": 9
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_03\\COMMAND_TRACEABILITY.csv",
+      "size": 33999,
+      "sha256": "8351601d0ff34341fdf6e06b5bfc3fb0e72c3df9fa3acb0c60f0a86e1e4658ef",
+      "records": 169
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_03\\configs\\CFG-11.cfg",
+      "size": 759,
+      "sha256": "c7a86aa1bc4b649fe408f699e9501d7d57bb6edb5ea3a72d81071630d168b2db",
+      "records": 38
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_03\\configs\\CFG-12.cfg",
+      "size": 879,
+      "sha256": "eb1bd0010d7b52f12d56ca4fbdba9d3ef4858a37bf763be943ef43abb66cf663",
+      "records": 39
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_03\\configs\\CFG-13.cfg",
+      "size": 1034,
+      "sha256": "e1bdfa7a1d51c523e97eec2f5b6ab5c0bf1942e3cdabbd9938354da0eac3464f",
+      "records": 47
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_03\\configs\\CFG-14.cfg",
+      "size": 725,
+      "sha256": "d09a758d9379e3775bf6c09f14cfa3fe774fe772effab85b7b37729df1175990",
+      "records": 41
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_03\\configs\\CFG-15.cfg",
+      "size": 1426,
+      "sha256": "004dc1143a528eb13f034a6ab671a98ebba501385f92749921278d74bc77db8a",
+      "records": 68
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_03\\CONTROL_COVERAGE_MATRIX.csv",
+      "size": 1616,
+      "sha256": "e47c6b3325c6d08dc367f0c7a1ce25876e7257318933f2df6e5997a4befbcd7a",
+      "records": 26
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_03\\CORPUS_STATISTICS.json",
+      "size": 605,
+      "sha256": "c24952ca6a4c98fb43eaff381b0f56049a0d7e84035c8b874bd4ee86b4c81f48",
+      "records": 24
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_03\\CUMULATIVE_LOCAL_COVERAGE.csv",
+      "size": 6780,
+      "sha256": "22a442e866ad28b0e363438ee75bf90d1b401c78456cf79c5222b88dc5dcf68c",
+      "records": 112
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_03\\expected_results\\CFG-11.json",
+      "size": 3582,
+      "sha256": "bfe929adb1c5225114aeff53b895f56d1df6fbf568dc4be20bfb671c7b179a57",
+      "records": 121
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_03\\expected_results\\CFG-12.json",
+      "size": 3634,
+      "sha256": "5e9b4645ba4e4a2fc9481ee2a2b250b6c1b2b69a7a780d8c07a767bc2c9998cc",
+      "records": 125
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_03\\expected_results\\CFG-13.json",
+      "size": 3496,
+      "sha256": "ac44b5ebc2555c2e04ee53075da0cd65d3d51a8763aa2c06a3ed3da5938af589",
+      "records": 120
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_03\\expected_results\\CFG-14.json",
+      "size": 3213,
+      "sha256": "35952a459d692f035e181d756e8ea0b19c078a365fd4cefc573448fe56874905",
+      "records": 110
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_03\\expected_results\\CFG-15.json",
+      "size": 4371,
+      "sha256": "22a0483659e98063a4003b45bfbcb42bd6df7008651a986f929f1693360e61a5",
+      "records": 145
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_03\\HANDOVER_NEXT_PART.md",
+      "size": 365,
+      "sha256": "56fae7cef6f0589197d0829a0aca0eb96afb69e193b2f189ea4ca31b4f4f010d",
+      "records": 3
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_03\\README.md",
+      "size": 808,
+      "sha256": "4332bc2d0ea3799342fb229bdd91e5a7c4ce17fb4a5c2bee196b82db4f57d543",
+      "records": 11
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_03\\REMAINING_COVERAGE_GAPS.md",
+      "size": 504,
+      "sha256": "711343a399a683acd97998877176c565fc6f14ac6b5acfd1151c456b0ec3805d",
+      "records": 7
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_03\\SOURCE_INVENTORY.csv",
+      "size": 100341,
+      "sha256": "2b1c1c420ebd06267e8650b79a5c7a78b3fc0baba1a400cbeacce246fb742846",
+      "records": 462
+    },
+    {
+      "path": "test-huwei\\Huawei_Validation_Corpus_Part_03\\VALIDATION_REPORT.md",
+      "size": 1780,
+      "sha256": "367a0faba388615022e37010b9e6d8df3fba620e09d816675dc7915b639d3380",
+      "records": 17
+    }
+  ],
+  "vues": {
+    "root": 305,
+    "acl": 33,
+    "aaa": 14,
+    "interface": 114,
+    "console": 10,
+    "vty": 23,
+    "ospf": 11,
+    "ospf_area": 12,
+    "bgp": 12,
+    "bgp_family": 8,
+    "v1_pim_view": 2,
+    "v1_cpu_policy": 3,
+    "v1_bgp_multicast": 1,
+    "v1_traffic_class": 3,
+    "traffic_behavior": 3,
+    "traffic_policy": 3,
+    "vpn_instance": 2,
+    "vpn_family": 6
+  },
+  "couples_catalogue": [
+    {
+      "id": "CMD-CDFB869FCD",
+      "vues": "système",
+      "syntaxe": "crypto weak-algorithm disable",
+      "configurations_presente": [
+        "CFG-01",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ],
+      "configurations_extraite": [
+        "CFG-01",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ]
+    },
+    {
+      "id": "CMD-89419510E9",
+      "vues": "système",
+      "syntaxe": "undo crypto weak-algorithm disable",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-9AFAB8AF70",
+      "vues": "système",
+      "syntaxe": "undo telnet server enable",
+      "configurations_presente": [
+        "CFG-01",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05",
+        "CFG-15"
+      ],
+      "configurations_extraite": [
+        "CFG-01",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05",
+        "CFG-15"
+      ]
+    },
+    {
+      "id": "CMD-CFA9E72342",
+      "vues": "système",
+      "syntaxe": "telnet server enable",
+      "configurations_presente": [
+        "CFG-02"
+      ],
+      "configurations_extraite": [
+        "CFG-02"
+      ]
+    },
+    {
+      "id": "CMD-5F848DEB19",
+      "vues": "système",
+      "syntaxe": "undo telnet ipv6 server enable",
+      "configurations_presente": [
+        "CFG-01",
+        "CFG-02",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ],
+      "configurations_extraite": [
+        "CFG-01",
+        "CFG-02",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ]
+    },
+    {
+      "id": "CMD-E71DA8F504",
+      "vues": "système",
+      "syntaxe": "telnet ipv6 server enable",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-F8A0D96F1B",
+      "vues": "système > user-interface con 0",
+      "syntaxe": "authentication-mode aaa",
+      "configurations_presente": [
+        "CFG-01",
+        "CFG-02",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ],
+      "configurations_extraite": [
+        "CFG-01",
+        "CFG-02",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ]
+    },
+    {
+      "id": "CMD-8E7AAF5ADE",
+      "vues": "système > user-interface con 0",
+      "syntaxe": "authentication-mode password",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-315CB03202",
+      "vues": "système > user-interface vty <début> <fin>",
+      "syntaxe": "protocol inbound ssh",
+      "configurations_presente": [
+        "CFG-01",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ],
+      "configurations_extraite": [
+        "CFG-01",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ]
+    },
+    {
+      "id": "CMD-31BB608B48",
+      "vues": "système > user-interface vty <début> <fin>",
+      "syntaxe": "protocol inbound telnet",
+      "configurations_presente": [
+        "CFG-02"
+      ],
+      "configurations_extraite": [
+        "CFG-02"
+      ]
+    },
+    {
+      "id": "CMD-4760F22058",
+      "vues": "système > user-interface vty <début> <fin>",
+      "syntaxe": "protocol inbound all",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-446D7E6646",
+      "vues": "système > user-interface vty <début> <fin>",
+      "syntaxe": "authentication-mode aaa",
+      "configurations_presente": [
+        "CFG-01",
+        "CFG-02",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ],
+      "configurations_extraite": [
+        "CFG-01",
+        "CFG-02",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ]
+    },
+    {
+      "id": "CMD-0534E8F83C",
+      "vues": "système > user-interface vty <début> <fin>",
+      "syntaxe": "authentication-mode password",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-E0998B88DD",
+      "vues": "système > user-interface vty <début> <fin>",
+      "syntaxe": "idle-timeout <minutes> [ <secondes> ]",
+      "configurations_presente": [
+        "CFG-01",
+        "CFG-02",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ],
+      "configurations_extraite": [
+        "CFG-01",
+        "CFG-02",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ]
+    },
+    {
+      "id": "CMD-5B8CD08161",
+      "vues": "système > user-interface con 0",
+      "syntaxe": "idle-timeout <minutes> [ <secondes> ]",
+      "configurations_presente": [
+        "CFG-01",
+        "CFG-02",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ],
+      "configurations_extraite": [
+        "CFG-01",
+        "CFG-02",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ]
+    },
+    {
+      "id": "CMD-BD8B54D39E",
+      "vues": "système",
+      "syntaxe": "undo ftp server",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-70BAEBC4D2",
+      "vues": "système",
+      "syntaxe": "ftp server enable",
+      "configurations_presente": [
+        "CFG-02"
+      ],
+      "configurations_extraite": [
+        "CFG-02"
+      ]
+    },
+    {
+      "id": "CMD-3E9A5F3468",
+      "vues": "système",
+      "syntaxe": "undo ftp ipv6 server",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-D5F83C551A",
+      "vues": "système",
+      "syntaxe": "ftp ipv6 server enable",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-46559648DC",
+      "vues": "système > aaa",
+      "syntaxe": "local-user <compte> service-type ssh",
+      "configurations_presente": [
+        "CFG-01",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ],
+      "configurations_extraite": [
+        "CFG-01",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ]
+    },
+    {
+      "id": "CMD-FF3859D072",
+      "vues": "système > aaa",
+      "syntaxe": "local-user <compte> service-type telnet",
+      "configurations_presente": [
+        "CFG-02"
+      ],
+      "configurations_extraite": [
+        "CFG-02"
+      ]
+    },
+    {
+      "id": "CMD-439E4B8D60",
+      "vues": "système",
+      "syntaxe": "snmp-agent usm-user v3 <utilisateur> authentication-mode <algorithme> cipher <secret>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-34233BC78A",
+      "vues": "système",
+      "syntaxe": "snmp-agent usm-user v3 <utilisateur> <groupe> authentication-mode <auth> <secret> [ privacy-mode <priv> <secret> ]",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-FD05068F86",
+      "vues": "système",
+      "syntaxe": "snmp-agent usm-user v3 <utilisateur> group <groupe>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-E1A538D564",
+      "vues": "système",
+      "syntaxe": "snmp-agent group v3 <groupe> { privacy | authentication | noauthentication } [ <options> ]",
+      "configurations_presente": [
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ],
+      "configurations_extraite": [
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ]
+    },
+    {
+      "id": "CMD-1C077F502F",
+      "vues": "système",
+      "syntaxe": "snmp-agent usm-user v3 <utilisateur> privacy-mode <algorithme> cipher <secret>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-7E03D50C00",
+      "vues": "système",
+      "syntaxe": "ntp-service authentication-keyid <id> authentication-mode <algorithme> { <secret> | cipher <secret> }",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-6D417E796B",
+      "vues": "système",
+      "syntaxe": "ntp-service unicast-server <ipv4> [ authentication-keyid <id> ]",
+      "configurations_presente": [
+        "CFG-01",
+        "CFG-02",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05",
+        "CFG-15"
+      ],
+      "configurations_extraite": [
+        "CFG-01",
+        "CFG-02",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05",
+        "CFG-15"
+      ]
+    },
+    {
+      "id": "CMD-23782404B9",
+      "vues": "système",
+      "syntaxe": "ntp-service trusted authentication-keyid <id>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-6DA3D24DBD",
+      "vues": "système",
+      "syntaxe": "ntp-service authentication enable",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-9D3205E186",
+      "vues": "système",
+      "syntaxe": "info-center loghost <ipv4> [ <options> ]",
+      "configurations_presente": [
+        "CFG-01",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05",
+        "CFG-06",
+        "CFG-07",
+        "CFG-08",
+        "CFG-09",
+        "CFG-10",
+        "CFG-15"
+      ],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-0B2259C551",
+      "vues": "système",
+      "syntaxe": "info-center loghost <ipv4> transport tcp ssl-policy <politique>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-0D97E1C372",
+      "vues": "système",
+      "syntaxe": "info-center loghost <ipv4> transport udp",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-C1A7AAA152",
+      "vues": "système",
+      "syntaxe": "ssl policy <politique>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-7F591012C1",
+      "vues": "système",
+      "syntaxe": "ssh server cipher <algorithmes…>",
+      "configurations_presente": [
+        "CFG-01",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ],
+      "configurations_extraite": [
+        "CFG-01",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ]
+    },
+    {
+      "id": "CMD-464F5006F9",
+      "vues": "système",
+      "syntaxe": "ssh server hmac <algorithmes…>",
+      "configurations_presente": [
+        "CFG-01",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ],
+      "configurations_extraite": [
+        "CFG-01",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ]
+    },
+    {
+      "id": "CMD-57FC3A9830",
+      "vues": "système",
+      "syntaxe": "ssh server key-exchange <algorithmes…>",
+      "configurations_presente": [
+        "CFG-01",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ],
+      "configurations_extraite": [
+        "CFG-01",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ]
+    },
+    {
+      "id": "CMD-94B53D677C",
+      "vues": "système",
+      "syntaxe": "ssh server publickey <algorithmes…>",
+      "configurations_presente": [
+        "CFG-01",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ],
+      "configurations_extraite": [
+        "CFG-01",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ]
+    },
+    {
+      "id": "CMD-E3B304E334",
+      "vues": "système",
+      "syntaxe": "ssh server acl <acl>",
+      "configurations_presente": [
+        "CFG-01",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ],
+      "configurations_extraite": [
+        "CFG-01",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ]
+    },
+    {
+      "id": "CMD-1C8FC8AF16",
+      "vues": "système",
+      "syntaxe": "acl number <acl>",
+      "configurations_presente": [
+        "CFG-01",
+        "CFG-02",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05",
+        "CFG-06",
+        "CFG-07",
+        "CFG-09",
+        "CFG-10",
+        "CFG-11",
+        "CFG-13",
+        "CFG-15"
+      ],
+      "configurations_extraite": [
+        "CFG-01",
+        "CFG-02",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05",
+        "CFG-06",
+        "CFG-07",
+        "CFG-09",
+        "CFG-10",
+        "CFG-11",
+        "CFG-13",
+        "CFG-15"
+      ]
+    },
+    {
+      "id": "CMD-A51057A6B4",
+      "vues": "système",
+      "syntaxe": "acl <acl>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-2A61387996",
+      "vues": "système > acl <acl>",
+      "syntaxe": "rule <numéro> { permit | deny } source <ipv4> <masque>",
+      "configurations_presente": [
+        "CFG-01",
+        "CFG-02",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05",
+        "CFG-06",
+        "CFG-07",
+        "CFG-09",
+        "CFG-10",
+        "CFG-15"
+      ],
+      "configurations_extraite": [
+        "CFG-01",
+        "CFG-02",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05",
+        "CFG-06",
+        "CFG-07",
+        "CFG-09",
+        "CFG-10",
+        "CFG-15"
+      ]
+    },
+    {
+      "id": "CMD-9E6A6B668D",
+      "vues": "système > acl <acl>",
+      "syntaxe": "rule <numéro> permit source any",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-258013CB62",
+      "vues": "système > user-interface vty <début> <fin>",
+      "syntaxe": "acl <acl> inbound",
+      "configurations_presente": [
+        "CFG-01",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ],
+      "configurations_extraite": [
+        "CFG-01",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ]
+    },
+    {
+      "id": "CMD-9E40EC62D0",
+      "vues": "système",
+      "syntaxe": "ssh server-source -i <interface>",
+      "configurations_presente": [
+        "CFG-01",
+        "CFG-03",
+        "CFG-05"
+      ],
+      "configurations_extraite": [
+        "CFG-01",
+        "CFG-03",
+        "CFG-05"
+      ]
+    },
+    {
+      "id": "CMD-A6D45D371E",
+      "vues": "système",
+      "syntaxe": "ssh server-source all-interface",
+      "configurations_presente": [
+        "CFG-04"
+      ],
+      "configurations_extraite": [
+        "CFG-04"
+      ]
+    },
+    {
+      "id": "CMD-B2CF4263A0",
+      "vues": "système",
+      "syntaxe": "snmp-agent protocol source-interface <interface>",
+      "configurations_presente": [
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ],
+      "configurations_extraite": [
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ]
+    },
+    {
+      "id": "CMD-76A37F80F9",
+      "vues": "système",
+      "syntaxe": "snmp-agent protocol source-status all-interface",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-B09BDDEEC3",
+      "vues": "système",
+      "syntaxe": "ntp-service server source-interface <interface>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-84031A2EDE",
+      "vues": "système",
+      "syntaxe": "ntp-service server source-interface all enable",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-04AF363E9A",
+      "vues": "système",
+      "syntaxe": "ntp-service access peer <acl>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-7A2E0FA0AE",
+      "vues": "système",
+      "syntaxe": "snmp-agent blacklist user-block failed-times <nombre> period <minutes>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-548FA97450",
+      "vues": "système",
+      "syntaxe": "undo snmp-agent blacklist user-block disable",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-88CCC97F6E",
+      "vues": "système",
+      "syntaxe": "snmp-agent blacklist user-block reactive <minutes>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-07F1D15E38",
+      "vues": "système",
+      "syntaxe": "snmp-agent password min-length <longueur>",
+      "configurations_presente": [
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ],
+      "configurations_extraite": [
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ]
+    },
+    {
+      "id": "CMD-D0B330C37E",
+      "vues": "système",
+      "syntaxe": "ssh user <utilisateur> authentication-type rsa",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-97209BB53B",
+      "vues": "système",
+      "syntaxe": "ssh user <utilisateur> authentication-type password",
+      "configurations_presente": [
+        "CFG-01",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ],
+      "configurations_extraite": [
+        "CFG-01",
+        "CFG-03",
+        "CFG-04",
+        "CFG-05"
+      ]
+    },
+    {
+      "id": "CMD-411D7D1C61",
+      "vues": "système",
+      "syntaxe": "snetconf [ ipv4 | ipv6 ] server enable",
+      "configurations_presente": [
+        "CFG-05"
+      ],
+      "configurations_extraite": [
+        "CFG-05"
+      ]
+    },
+    {
+      "id": "CMD-E809C4607A",
+      "vues": "système > netconf",
+      "syntaxe": "protocol inbound ssh [ ipv4 | ipv6 ] port 830",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-128C707925",
+      "vues": "système > bgp <asn> > ipv4-family multicast",
+      "syntaxe": "peer <ipv4> route-limit <maximum> [ <pourcentage> ] [ alert-only | idle-forever | idle-timeout <minutes> ]",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-68D49BC51C",
+      "vues": "système > bgp <asn>",
+      "syntaxe": "peer <ipv4> as-number <as_distant>",
+      "configurations_presente": [
+        "CFG-07",
+        "CFG-10",
+        "CFG-15"
+      ],
+      "configurations_extraite": [
+        "CFG-07",
+        "CFG-10",
+        "CFG-15"
+      ]
+    },
+    {
+      "id": "CMD-88827EEEE6",
+      "vues": "système > bgp <asn> > ipv4-family multicast",
+      "syntaxe": "peer <ipv4> enable",
+      "configurations_presente": [
+        "CFG-10"
+      ],
+      "configurations_extraite": [
+        "CFG-10"
+      ]
+    },
+    {
+      "id": "CMD-4DCA050269",
+      "vues": "système > bgp <asn> > ipv4-family multicast",
+      "syntaxe": "peer <ipv4> filter-policy <acl> import",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-98308E00B0",
+      "vues": "système > bgp <asn> > ipv4-family multicast",
+      "syntaxe": "peer <ipv4> filter-policy <acl> export",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-4ABB45C4FC",
+      "vues": "système > interface <interface>",
+      "syntaxe": "dcn ospf authentication-mode { md5 | hmac-md5 | hmac-sha256 } [ <id> { plain <secret> | [ cipher ] <secret> } ]",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-7AD8464F11",
+      "vues": "système > interface <interface>",
+      "syntaxe": "dcn ospf authentication-mode simple [ [ plain ] <secret> | cipher <secret> ]",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-04C32D457C",
+      "vues": "système > interface <interface>",
+      "syntaxe": "dcn ospf authentication-mode null",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-7BFE9CF4D4",
+      "vues": "système > interface <interface>",
+      "syntaxe": "dcn",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-014B0F1EA7",
+      "vues": "système > interface <interface>",
+      "syntaxe": "pim neighbor-policy <acl>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-301AAD9D54",
+      "vues": "système > interface <interface>",
+      "syntaxe": "pim sm",
+      "configurations_presente": [
+        "CFG-08",
+        "CFG-10"
+      ],
+      "configurations_extraite": [
+        "CFG-08",
+        "CFG-10"
+      ]
+    },
+    {
+      "id": "CMD-3E3632C870",
+      "vues": "système > interface <interface>",
+      "syntaxe": "pim join-policy <acl>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-70A92297ED",
+      "vues": "système > acl <acl>",
+      "syntaxe": "rule <numéro> permit ip source <ipv4> <masque> destination <ipv4> <masque>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-2803EB9B69",
+      "vues": "système > pim",
+      "syntaxe": "register-policy <acl>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-64C83E1401",
+      "vues": "système > msdp",
+      "syntaxe": "peer <ipv4> sa-policy import acl <acl>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-BC70A44EF3",
+      "vues": "système > msdp",
+      "syntaxe": "peer <ipv4> connect-interface <interface>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-4158304DB5",
+      "vues": "système > msdp",
+      "syntaxe": "peer <ipv4> sa-policy export acl <acl>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-ADDEAB597A",
+      "vues": "système > msdp",
+      "syntaxe": "peer <ipv4> sa-cache-maximum <limite>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-9422E10CF0",
+      "vues": "système > interface <interface>",
+      "syntaxe": "igmp group-policy <acl>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-17F9EAED9A",
+      "vues": "système > interface <interface>",
+      "syntaxe": "igmp enable",
+      "configurations_presente": [
+        "CFG-08",
+        "CFG-10"
+      ],
+      "configurations_extraite": [
+        "CFG-08",
+        "CFG-10"
+      ]
+    },
+    {
+      "id": "CMD-C55D25659C",
+      "vues": "système > interface <interface>",
+      "syntaxe": "mld group-policy <acl>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-8063D4D7E3",
+      "vues": "système > interface <interface>",
+      "syntaxe": "mld enable",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-88EED5E328",
+      "vues": "système > interface <interface>",
+      "syntaxe": "ipv6 enable",
+      "configurations_presente": [
+        "CFG-12",
+        "CFG-15"
+      ],
+      "configurations_extraite": [
+        "CFG-12",
+        "CFG-15"
+      ]
+    },
+    {
+      "id": "CMD-1005F88D13",
+      "vues": "système",
+      "syntaxe": "acl ipv6 [ number ] <acl>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-C48926E3DC",
+      "vues": "système > acl ipv6 <acl>",
+      "syntaxe": "rule [ <numéro> ] { deny | permit } [ source <ipv6> <longueur> ]",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-125F959AA3",
+      "vues": "système > ospf <processus>",
+      "syntaxe": "filter-policy acl <acl> export",
+      "configurations_presente": [
+        "CFG-06",
+        "CFG-10"
+      ],
+      "configurations_extraite": [
+        "CFG-06",
+        "CFG-10"
+      ]
+    },
+    {
+      "id": "CMD-6A6761EE13",
+      "vues": "système > bgp <asn> > ipv4-family unicast",
+      "syntaxe": "filter-policy acl <acl> export",
+      "configurations_presente": [
+        "CFG-07",
+        "CFG-10",
+        "CFG-15"
+      ],
+      "configurations_extraite": [
+        "CFG-07",
+        "CFG-10",
+        "CFG-15"
+      ]
+    },
+    {
+      "id": "CMD-25FAFEAD21",
+      "vues": "système > cpu-defend policy <politique>",
+      "syntaxe": "whitelist acl <acl>",
+      "configurations_presente": [
+        "CFG-09"
+      ],
+      "configurations_extraite": [
+        "CFG-09"
+      ]
+    },
+    {
+      "id": "CMD-EEBF7D78BB",
+      "vues": "système > cpu-defend policy <politique>",
+      "syntaxe": "blacklist acl <acl>",
+      "configurations_presente": [
+        "CFG-09"
+      ],
+      "configurations_extraite": [
+        "CFG-09"
+      ]
+    },
+    {
+      "id": "CMD-A36623E821",
+      "vues": "système > cpu-defend policy <politique>",
+      "syntaxe": "user-defined-flow <flux> acl <acl>",
+      "configurations_presente": [
+        "CFG-09"
+      ],
+      "configurations_extraite": [
+        "CFG-09"
+      ]
+    },
+    {
+      "id": "CMD-E6F1B56B2B",
+      "vues": "système > interface <interface>",
+      "syntaxe": "shutdown",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-CD265257FE",
+      "vues": "système > interface <interface>",
+      "syntaxe": "undo shutdown",
+      "configurations_presente": [
+        "CFG-11",
+        "CFG-12",
+        "CFG-13",
+        "CFG-14",
+        "CFG-15"
+      ],
+      "configurations_extraite": [
+        "CFG-11",
+        "CFG-12",
+        "CFG-13",
+        "CFG-14",
+        "CFG-15"
+      ]
+    },
+    {
+      "id": "CMD-BA368D04EA",
+      "vues": "système > interface <interface>",
+      "syntaxe": "traffic-policy <politique> inbound",
+      "configurations_presente": [
+        "CFG-11",
+        "CFG-13",
+        "CFG-15"
+      ],
+      "configurations_extraite": [
+        "CFG-11",
+        "CFG-13",
+        "CFG-15"
+      ]
+    },
+    {
+      "id": "CMD-5576C7E174",
+      "vues": "système",
+      "syntaxe": "traffic policy <politique> share-mode",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-974161B6EB",
+      "vues": "système > traffic policy <politique>",
+      "syntaxe": "classifier <classe> behavior <action> [ precedence <ordre> ]",
+      "configurations_presente": [
+        "CFG-11",
+        "CFG-13",
+        "CFG-15"
+      ],
+      "configurations_extraite": [
+        "CFG-11",
+        "CFG-13",
+        "CFG-15"
+      ]
+    },
+    {
+      "id": "CMD-FFD6C3D651",
+      "vues": "système",
+      "syntaxe": "traffic classifier <classe> operator { and | or }",
+      "configurations_presente": [
+        "CFG-11",
+        "CFG-13",
+        "CFG-15"
+      ],
+      "configurations_extraite": [
+        "CFG-11",
+        "CFG-13",
+        "CFG-15"
+      ]
+    },
+    {
+      "id": "CMD-9433EE3F43",
+      "vues": "système > traffic classifier <classe>",
+      "syntaxe": "if-match acl <acl>",
+      "configurations_presente": [
+        "CFG-11",
+        "CFG-13",
+        "CFG-15"
+      ],
+      "configurations_extraite": [
+        "CFG-11",
+        "CFG-13",
+        "CFG-15"
+      ]
+    },
+    {
+      "id": "CMD-9EE07F4195",
+      "vues": "système",
+      "syntaxe": "traffic behavior <action>",
+      "configurations_presente": [
+        "CFG-11",
+        "CFG-13",
+        "CFG-15"
+      ],
+      "configurations_extraite": [
+        "CFG-11",
+        "CFG-13",
+        "CFG-15"
+      ]
+    },
+    {
+      "id": "CMD-C40E2FF4D4",
+      "vues": "système > acl <acl>",
+      "syntaxe": "rule <numéro> { permit | deny } ip source <ipv4> <masque>",
+      "configurations_presente": [
+        "CFG-11",
+        "CFG-13"
+      ],
+      "configurations_extraite": [
+        "CFG-11",
+        "CFG-13"
+      ]
+    },
+    {
+      "id": "CMD-D2C37CB0FB",
+      "vues": "système",
+      "syntaxe": "arp broadcast-send maximum <plafond>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-F50BA44DEB",
+      "vues": "système > interface <interface>",
+      "syntaxe": "arp broadcast-send maximum <plafond>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-E8168BA519",
+      "vues": "système > interface <interface>",
+      "syntaxe": "stp root-protection",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-E0A7966481",
+      "vues": "système > interface <interface>",
+      "syntaxe": "stp loop-protection",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-24F3A70706",
+      "vues": "système > vsi <vsi> static",
+      "syntaxe": "mac-limit maximum <maximum> rate <débit>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-916A5A4EA8",
+      "vues": "système",
+      "syntaxe": "ipv6 nd hop-limit <limite>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-D1A4BE3314",
+      "vues": "système > interface <interface>",
+      "syntaxe": "undo ipv6 nd ra halt",
+      "configurations_presente": [
+        "CFG-12",
+        "CFG-15"
+      ],
+      "configurations_extraite": [
+        "CFG-12",
+        "CFG-15"
+      ]
+    },
+    {
+      "id": "CMD-04BE0A97C5",
+      "vues": "système > interface <interface>",
+      "syntaxe": "ip binding vpn-instance <vrf>",
+      "configurations_presente": [
+        "CFG-13"
+      ],
+      "configurations_extraite": [
+        "CFG-13"
+      ]
+    },
+    {
+      "id": "CMD-3C9D7C20E5",
+      "vues": "système",
+      "syntaxe": "ip vpn-instance <vrf>",
+      "configurations_presente": [
+        "CFG-13"
+      ],
+      "configurations_extraite": [
+        "CFG-13"
+      ]
+    },
+    {
+      "id": "CMD-35FE76B005",
+      "vues": "système > ip vpn-instance <vrf> > ipv4-family",
+      "syntaxe": "route-distinguisher <rd>",
+      "configurations_presente": [
+        "CFG-13"
+      ],
+      "configurations_extraite": [
+        "CFG-13"
+      ]
+    },
+    {
+      "id": "CMD-1AA4634247",
+      "vues": "système > interface <interface>",
+      "syntaxe": "ipv6 nd security strict",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-47E93C2C5A",
+      "vues": "système > interface <interface>",
+      "syntaxe": "undo ipv6 nd security strict",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-D8990B3516",
+      "vues": "système > interface <interface>",
+      "syntaxe": "ipv6 address <adresse>/<préfixe>",
+      "configurations_presente": [
+        "CFG-12",
+        "CFG-15"
+      ],
+      "configurations_extraite": [
+        "CFG-12",
+        "CFG-15"
+      ]
+    },
+    {
+      "id": "CMD-8B41BC920B",
+      "vues": "système",
+      "syntaxe": "ipv4 reassembling timeout <secondes>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-A8C85E9A27",
+      "vues": "système",
+      "syntaxe": "tcp min-mss <minimum>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-C93FA25E9E",
+      "vues": "système",
+      "syntaxe": "tcp max-mss <maximum>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-BE9554F918",
+      "vues": "système > interface <interface>",
+      "syntaxe": "ipv6 nd neighbor-limit <maximum>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-2490C7B06D",
+      "vues": "système > interface <interface>",
+      "syntaxe": "ipv6 nd { na | ns | ra | rs } anti-attack rate-limit <limite>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-84CA5B8BD3",
+      "vues": "système",
+      "syntaxe": "ipv6 nd { na | ns | ra | rs } anti-attack rate-limit <limite>",
+      "configurations_presente": [
+        "CFG-12",
+        "CFG-15"
+      ],
+      "configurations_extraite": [
+        "CFG-12",
+        "CFG-15"
+      ]
+    },
+    {
+      "id": "CMD-436AB23F41",
+      "vues": "système",
+      "syntaxe": "ipv6 nd dad detect rate-limit <limite>",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-1F53C2AD3F",
+      "vues": "système",
+      "syntaxe": "ipv6 nd dad detect disable",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-81AD3394CB",
+      "vues": "système",
+      "syntaxe": "ipv6 extension-header routing routing-type { all | <code> } { deny | permit }",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-96689E8487",
+      "vues": "système > interface <interface>",
+      "syntaxe": "ipv6 extension-header routing routing-type { all | <code> } { deny | permit }",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-B674B3F749",
+      "vues": "système",
+      "syntaxe": "ipv6 extension-header hop-by-hop option-code { all | <code> } { deny | permit }",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-75CBC4AF07",
+      "vues": "système > interface <interface>",
+      "syntaxe": "ipv6 extension-header hop-by-hop option-code { all | <code> } { deny | permit }",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-C6EC5D4182",
+      "vues": "système",
+      "syntaxe": "ipv6 extension-header destination option-code { all | <code> } { deny | permit }",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-1F7A2BBD48",
+      "vues": "système > interface <interface>",
+      "syntaxe": "ipv6 extension-header destination option-code { all | <code> } { deny | permit }",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    },
+    {
+      "id": "CMD-669B732CE4",
+      "vues": "système > interface <interface>",
+      "syntaxe": "ipv6 nd security key-length { minimum <minimum> | maximum <maximum> } *",
+      "configurations_presente": [],
+      "configurations_extraite": []
+    }
+  ]
+}

@@ -1,0 +1,1330 @@
+{
+  "statements": [
+    {
+      "line": 1,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 2,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "hostname",
+      "args": {
+        "name": "<objet-01>"
+      },
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 3,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 4,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "telnet_disable",
+      "args": {},
+      "undo": true,
+      "source": "S1"
+    },
+    {
+      "line": 5,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 6,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "info_center",
+      "args": {},
+      "undo": false,
+      "source": "S6"
+    },
+    {
+      "line": 7,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "unknown",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 8,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "unknown",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 9,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "unknown",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 10,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 11,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "ntp_server_disabled",
+      "args": {},
+      "undo": false,
+      "source": "H27-S"
+    },
+    {
+      "line": 12,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "ntp_server_plain",
+      "args": {
+        "address": "<adresse-02>"
+      },
+      "undo": false,
+      "source": "S18"
+    },
+    {
+      "line": 13,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 14,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "acl",
+      "args": {
+        "id": 2015
+      },
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 15,
+      "parents": [
+        14
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "acl_rule",
+      "args": {
+        "id": 5,
+        "action": "permit",
+        "address": "<adresse-03>",
+        "wildcard": "<adresse-04>"
+      },
+      "undo": false,
+      "source": "S1/S18"
+    },
+    {
+      "line": 16,
+      "parents": [
+        14
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "acl_bare",
+      "args": {
+        "id": 100,
+        "action": "deny"
+      },
+      "undo": false,
+      "source": "H27-CE"
+    },
+    {
+      "line": 17,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 18,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "acl",
+      "args": {
+        "id": 3015
+      },
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 19,
+      "parents": [
+        18
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "unknown",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 20,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 21,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "v1_traffic_class",
+      "args": {
+        "name": "<objet-02>",
+        "operator": "or"
+      },
+      "undo": false,
+      "source": "Huawei Audit Control Catalog V1.0"
+    },
+    {
+      "line": 22,
+      "parents": [
+        21
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "v1_traffic_class_acl",
+      "args": {
+        "id": 3015
+      },
+      "undo": false,
+      "source": "Huawei Audit Control Catalog V1.0"
+    },
+    {
+      "line": 23,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 24,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "traffic_behavior",
+      "args": {
+        "name": "<objet-03>"
+      },
+      "undo": false,
+      "source": "S27"
+    },
+    {
+      "line": 25,
+      "parents": [
+        24
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "unknown",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 26,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 27,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "traffic_policy",
+      "args": {
+        "name": "<objet-04>"
+      },
+      "undo": false,
+      "source": "S27"
+    },
+    {
+      "line": 28,
+      "parents": [
+        27
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "traffic_classifier_binding",
+      "args": {
+        "classifier": "<objet-02>",
+        "name": "<objet-03>"
+      },
+      "undo": false,
+      "source": "S27"
+    },
+    {
+      "line": 29,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 30,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "v1_nd_rate_global",
+      "args": {
+        "kind": "ns",
+        "count": 100
+      },
+      "undo": false,
+      "source": "Huawei Audit Control Catalog V1.0"
+    },
+    {
+      "line": 31,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "v1_nd_rate_global",
+      "args": {
+        "kind": "na",
+        "count": 100
+      },
+      "undo": false,
+      "source": "Huawei Audit Control Catalog V1.0"
+    },
+    {
+      "line": 32,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 33,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "interface",
+      "args": {
+        "name": "<objet-05>"
+      },
+      "undo": false,
+      "source": "S1/S11"
+    },
+    {
+      "line": 34,
+      "parents": [
+        33
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "shutdown_undo",
+      "args": {},
+      "undo": true,
+      "source": "H27-P"
+    },
+    {
+      "line": 35,
+      "parents": [
+        33
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "ipv4",
+      "args": {
+        "address": "<adresse-05>",
+        "prefix_length": 24
+      },
+      "undo": false,
+      "source": "S1/S11"
+    },
+    {
+      "line": 36,
+      "parents": [
+        33
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "unknown",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 37,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 38,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "interface",
+      "args": {
+        "name": "<objet-06>"
+      },
+      "undo": false,
+      "source": "S1/S11"
+    },
+    {
+      "line": 39,
+      "parents": [
+        38
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "shutdown_undo",
+      "args": {},
+      "undo": true,
+      "source": "H27-P"
+    },
+    {
+      "line": 40,
+      "parents": [
+        38
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "ipv4",
+      "args": {
+        "address": "<adresse-07>",
+        "prefix_length": 30
+      },
+      "undo": false,
+      "source": "S1/S11"
+    },
+    {
+      "line": 41,
+      "parents": [
+        38
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "ipv6_enable",
+      "args": {},
+      "undo": false,
+      "source": "S21"
+    },
+    {
+      "line": 42,
+      "parents": [
+        38
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "ipv6",
+      "args": {
+        "prefix_length": 64,
+        "address": "<adresse-09>"
+      },
+      "undo": false,
+      "source": "S12"
+    },
+    {
+      "line": 43,
+      "parents": [
+        38
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "unknown",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 44,
+      "parents": [
+        38
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "unknown",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 45,
+      "parents": [
+        38
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "unknown",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 46,
+      "parents": [
+        38
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "v1_traffic_in",
+      "args": {
+        "name": "<objet-04>"
+      },
+      "undo": false,
+      "source": "Huawei Audit Control Catalog V1.0"
+    },
+    {
+      "line": 47,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 48,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "interface",
+      "args": {
+        "name": "<objet-07>"
+      },
+      "undo": false,
+      "source": "S1/S11"
+    },
+    {
+      "line": 49,
+      "parents": [
+        48
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "shutdown_undo",
+      "args": {},
+      "undo": true,
+      "source": "H27-P"
+    },
+    {
+      "line": 50,
+      "parents": [
+        48
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "ipv4",
+      "args": {
+        "address": "<adresse-10>",
+        "prefix_length": 24
+      },
+      "undo": false,
+      "source": "S1/S11"
+    },
+    {
+      "line": 51,
+      "parents": [
+        48
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "ipv6_enable",
+      "args": {},
+      "undo": false,
+      "source": "S21"
+    },
+    {
+      "line": 52,
+      "parents": [
+        48
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "ipv6",
+      "args": {
+        "prefix_length": 64,
+        "address": "<adresse-11>"
+      },
+      "undo": false,
+      "source": "S12"
+    },
+    {
+      "line": 53,
+      "parents": [
+        48
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "v1_ra_on",
+      "args": {},
+      "undo": true,
+      "source": "Huawei Audit Control Catalog V1.0"
+    },
+    {
+      "line": 54,
+      "parents": [
+        48
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "unknown",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 55,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 56,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "interface",
+      "args": {
+        "name": "<objet-08>"
+      },
+      "undo": false,
+      "source": "S1/S11"
+    },
+    {
+      "line": 57,
+      "parents": [
+        56
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "ipv4",
+      "args": {
+        "address": "<adresse-12>",
+        "prefix_length": 32
+      },
+      "undo": false,
+      "source": "S1/S11"
+    },
+    {
+      "line": 58,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 59,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "static_route",
+      "args": {
+        "next_hop": "<adresse-15>",
+        "destination": "<adresse-14>/0"
+      },
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 60,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 61,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "bgp",
+      "args": {
+        "asn": 65015
+      },
+      "undo": false,
+      "source": "H27-P"
+    },
+    {
+      "line": 62,
+      "parents": [
+        61
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "bgp_router_id",
+      "args": {
+        "address": "<adresse-12>"
+      },
+      "undo": false,
+      "source": "S23"
+    },
+    {
+      "line": 63,
+      "parents": [
+        61
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "bgp_peer",
+      "args": {
+        "address": "<adresse-15>",
+        "asn": 65115
+      },
+      "undo": false,
+      "source": "H27-P"
+    },
+    {
+      "line": 64,
+      "parents": [
+        61
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "bgp_family",
+      "args": {
+        "family": "unicast"
+      },
+      "undo": false,
+      "source": "H27-P"
+    },
+    {
+      "line": 65,
+      "parents": [
+        61,
+        64
+      ],
+      "indent": 2,
+      "marker": "",
+      "status": "recognized",
+      "command": "bgp_peer_enable",
+      "args": {
+        "address": "<adresse-15>"
+      },
+      "undo": false,
+      "source": "H27-P"
+    },
+    {
+      "line": 66,
+      "parents": [
+        61,
+        64
+      ],
+      "indent": 2,
+      "marker": "",
+      "status": "recognized",
+      "command": "v1_bgp_export",
+      "args": {
+        "id": 2015
+      },
+      "undo": false,
+      "source": "Huawei Audit Control Catalog V1.0"
+    },
+    {
+      "line": 67,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 68,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    }
+  ],
+  "issues": [
+    "PLATFORM_NOT_DOCUMENTED",
+    "EXPORT_KIND_UNKNOWN"
+  ],
+  "platform": null,
+  "release": null,
+  "export_kind": "unknown",
+  "declared_complete": false,
+  "terminator_seen": true,
+  "platform_qualified": false,
+  "observed_release": null,
+  "capture_echo_seen": false,
+  "source_trace": [
+    {
+      "line": 2,
+      "command": "sysname <objet-01>",
+      "signature": "hostname",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 4,
+      "command": "undo telnet server enable",
+      "signature": "telnet_disable",
+      "controls": [
+        "MP-02"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 6,
+      "command": "info-center enable",
+      "signature": "info_center",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 11,
+      "command": "ntp-service server disable",
+      "signature": "ntp_server_disabled",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 12,
+      "command": "ntp-service unicast-server <adresse-02>",
+      "signature": "ntp_server_plain",
+      "controls": [
+        "MP-18",
+        "MP-30"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 14,
+      "command": "acl number 2015",
+      "signature": "acl",
+      "controls": [
+        "CP-04",
+        "CP-05",
+        "CP-09",
+        "CP-11",
+        "CP-12",
+        "CP-14",
+        "CP-15",
+        "CP-17",
+        "CP-23",
+        "CP-24",
+        "CP-25",
+        "CP-26",
+        "CP-27",
+        "DP-03",
+        "MP-25",
+        "MP-26",
+        "MP-31"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 15,
+      "command": "rule 5 permit source <adresse-03> <adresse-04>",
+      "signature": "acl_rule",
+      "controls": [
+        "CP-04",
+        "CP-05",
+        "CP-09",
+        "CP-17",
+        "CP-23",
+        "CP-24",
+        "CP-25",
+        "CP-26",
+        "CP-27",
+        "MP-25",
+        "MP-26",
+        "MP-31"
+      ],
+      "context": "acl",
+      "corpus_trace": true
+    },
+    {
+      "line": 16,
+      "command": "rule 100 deny",
+      "signature": "acl_bare",
+      "controls": [],
+      "context": "acl",
+      "corpus_trace": true
+    },
+    {
+      "line": 18,
+      "command": "acl number 3015",
+      "signature": "acl",
+      "controls": [
+        "CP-04",
+        "CP-05",
+        "CP-09",
+        "CP-11",
+        "CP-12",
+        "CP-14",
+        "CP-15",
+        "CP-17",
+        "CP-23",
+        "CP-24",
+        "CP-25",
+        "CP-26",
+        "CP-27",
+        "DP-03",
+        "MP-25",
+        "MP-26",
+        "MP-31"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 21,
+      "command": "traffic classifier <objet-02> operator or",
+      "signature": "v1_traffic_class",
+      "controls": [
+        "DP-03"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 22,
+      "command": "if-match acl 3015",
+      "signature": "v1_traffic_class_acl",
+      "controls": [
+        "DP-03"
+      ],
+      "context": "v1_traffic_class",
+      "corpus_trace": true
+    },
+    {
+      "line": 24,
+      "command": "traffic behavior <objet-03>",
+      "signature": "traffic_behavior",
+      "controls": [
+        "DP-03"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 27,
+      "command": "traffic policy <objet-04>",
+      "signature": "traffic_policy",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 28,
+      "command": "classifier <objet-02> behavior <objet-03>",
+      "signature": "traffic_classifier_binding",
+      "controls": [
+        "DP-03"
+      ],
+      "context": "traffic_policy",
+      "corpus_trace": true
+    },
+    {
+      "line": 30,
+      "command": "ipv6 nd ns anti-attack rate-limit 100",
+      "signature": "v1_nd_rate_global",
+      "controls": [
+        "DP-18"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 31,
+      "command": "ipv6 nd na anti-attack rate-limit 100",
+      "signature": "v1_nd_rate_global",
+      "controls": [
+        "DP-18"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 33,
+      "command": "interface <objet-05>",
+      "signature": "interface",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 34,
+      "command": "undo shutdown",
+      "signature": "shutdown_undo",
+      "controls": [
+        "DP-01"
+      ],
+      "context": "interface",
+      "corpus_trace": true
+    },
+    {
+      "line": 35,
+      "command": "ip address <adresse-05> <adresse-06>",
+      "signature": "ipv4",
+      "controls": [],
+      "context": "interface",
+      "corpus_trace": true
+    },
+    {
+      "line": 38,
+      "command": "interface <objet-06>",
+      "signature": "interface",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 39,
+      "command": "undo shutdown",
+      "signature": "shutdown_undo",
+      "controls": [
+        "DP-01"
+      ],
+      "context": "interface",
+      "corpus_trace": true
+    },
+    {
+      "line": 40,
+      "command": "ip address <adresse-07> <adresse-08>",
+      "signature": "ipv4",
+      "controls": [],
+      "context": "interface",
+      "corpus_trace": true
+    },
+    {
+      "line": 41,
+      "command": "ipv6 enable",
+      "signature": "ipv6_enable",
+      "controls": [
+        "CP-20",
+        "DP-09",
+        "DP-12",
+        "DP-17",
+        "DP-18",
+        "DP-20",
+        "DP-21",
+        "DP-22",
+        "DP-23"
+      ],
+      "context": "interface",
+      "corpus_trace": true
+    },
+    {
+      "line": 42,
+      "command": "ipv6 address <adresse-09>/64",
+      "signature": "ipv6",
+      "controls": [
+        "DP-14"
+      ],
+      "context": "interface",
+      "corpus_trace": true
+    },
+    {
+      "line": 46,
+      "command": "traffic-policy <objet-04> inbound",
+      "signature": "v1_traffic_in",
+      "controls": [
+        "DP-03"
+      ],
+      "context": "interface",
+      "corpus_trace": true
+    },
+    {
+      "line": 48,
+      "command": "interface <objet-07>",
+      "signature": "interface",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 49,
+      "command": "undo shutdown",
+      "signature": "shutdown_undo",
+      "controls": [
+        "DP-01"
+      ],
+      "context": "interface",
+      "corpus_trace": true
+    },
+    {
+      "line": 50,
+      "command": "ip address <adresse-10> <adresse-06>",
+      "signature": "ipv4",
+      "controls": [],
+      "context": "interface",
+      "corpus_trace": true
+    },
+    {
+      "line": 51,
+      "command": "ipv6 enable",
+      "signature": "ipv6_enable",
+      "controls": [
+        "CP-20",
+        "DP-09",
+        "DP-12",
+        "DP-17",
+        "DP-18",
+        "DP-20",
+        "DP-21",
+        "DP-22",
+        "DP-23"
+      ],
+      "context": "interface",
+      "corpus_trace": true
+    },
+    {
+      "line": 52,
+      "command": "ipv6 address <adresse-11>/64",
+      "signature": "ipv6",
+      "controls": [
+        "DP-14"
+      ],
+      "context": "interface",
+      "corpus_trace": true
+    },
+    {
+      "line": 53,
+      "command": "undo ipv6 nd ra halt",
+      "signature": "v1_ra_on",
+      "controls": [
+        "DP-09"
+      ],
+      "context": "interface",
+      "corpus_trace": true
+    },
+    {
+      "line": 56,
+      "command": "interface <objet-08>",
+      "signature": "interface",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 57,
+      "command": "ip address <adresse-12> <adresse-13>",
+      "signature": "ipv4",
+      "controls": [],
+      "context": "interface",
+      "corpus_trace": true
+    },
+    {
+      "line": 59,
+      "command": "ip route-static <adresse-14> <adresse-14> <adresse-15>",
+      "signature": "static_route",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 61,
+      "command": "bgp 65015",
+      "signature": "bgp",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 62,
+      "command": "router-id <adresse-12>",
+      "signature": "bgp_router_id",
+      "controls": [],
+      "context": "bgp",
+      "corpus_trace": true
+    },
+    {
+      "line": 63,
+      "command": "peer <adresse-15> as-number 65115",
+      "signature": "bgp_peer",
+      "controls": [
+        "CP-03",
+        "CP-04",
+        "CP-05"
+      ],
+      "context": "bgp",
+      "corpus_trace": true
+    },
+    {
+      "line": 64,
+      "command": "ipv4-family unicast",
+      "signature": "bgp_family",
+      "controls": [],
+      "context": "bgp",
+      "corpus_trace": true
+    },
+    {
+      "line": 65,
+      "command": "peer <adresse-15> enable",
+      "signature": "bgp_peer_enable",
+      "controls": [],
+      "context": "bgp_family",
+      "corpus_trace": true
+    },
+    {
+      "line": 66,
+      "command": "filter-policy acl 2015 export",
+      "signature": "v1_bgp_export",
+      "controls": [
+        "CP-24"
+      ],
+      "context": "bgp_family",
+      "corpus_trace": true
+    }
+  ]
+}

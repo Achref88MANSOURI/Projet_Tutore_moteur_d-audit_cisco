@@ -1,0 +1,80 @@
+{
+  "scenario": "Protection CPU déclarative avec ACL distinctes",
+  "target_release": "V800R023C00SPC500",
+  "synthetic": true,
+  "snapshot_complete": false,
+  "catalog_mapping_status": "BLOCKED: catalogue absent",
+  "policy_schema_status": "local proposal, not engine schema",
+  "policy_parameters": {
+    "cpu_policy_id": 4,
+    "trusted_acl": 2001,
+    "blacklist_acl": 2002,
+    "flow_acl": 2003,
+    "require_effective_binding": true
+  },
+  "expected_results": [
+    {
+      "local_predicate_id": "CP-CPU-REFS",
+      "catalog_control_id": null,
+      "expected": "PASS",
+      "justification": "Trois ACL distinctes présentes; associations résolues.",
+      "evidence": [
+        {
+          "line": 17,
+          "command": "acl number 2001"
+        },
+        {
+          "line": 20,
+          "command": "acl number 2002"
+        },
+        {
+          "line": 23,
+          "command": "acl number 2003"
+        },
+        {
+          "line": 26,
+          "command": "cpu-defend policy 4"
+        },
+        {
+          "line": 27,
+          "command": "whitelist acl 2001"
+        },
+        {
+          "line": 28,
+          "command": "blacklist acl 2002"
+        },
+        {
+          "line": 29,
+          "command": "user-defined-flow 1 acl 2003"
+        }
+      ],
+      "reference": "https://www.scribd.com/document/736277582/ — R023 IP Services, ACL/filter-policy pp. 223–224, CPU pp. 226–228"
+    },
+    {
+      "local_predicate_id": "CP-CPU-BIND",
+      "catalog_control_id": null,
+      "expected": "NOT_VERIFIABLE",
+      "justification": "Pas de liaison slot ni état matériel vérifié; ne pas déduire CP-CAR effectif.",
+      "evidence": [
+        {
+          "line": 26,
+          "command": "cpu-defend policy 4"
+        }
+      ],
+      "reference": "https://www.scribd.com/document/736277582/ — R023 IP Services, ACL/filter-policy pp. 223–224, CPU pp. 226–228"
+    },
+    {
+      "local_predicate_id": "CP-CPU-FLOW-RATE",
+      "catalog_control_id": null,
+      "expected": "NOT_VERIFIABLE",
+      "justification": "Aucun seuil politique ou CAR explicite.",
+      "evidence": [
+        {
+          "line": 29,
+          "command": "user-defined-flow 1 acl 2003"
+        }
+      ],
+      "reference": "https://www.scribd.com/document/736277582/ — R023 IP Services, ACL/filter-policy pp. 223–224, CPU pp. 226–228"
+    }
+  ]
+}

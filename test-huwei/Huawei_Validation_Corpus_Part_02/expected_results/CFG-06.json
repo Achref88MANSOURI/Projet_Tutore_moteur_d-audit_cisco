@@ -1,0 +1,61 @@
+{
+  "scenario": "Cœur OSPF avec filtre de redistribution déclaré",
+  "target_release": "V800R023C00SPC500",
+  "synthetic": true,
+  "snapshot_complete": false,
+  "catalog_mapping_status": "BLOCKED: catalogue absent",
+  "policy_schema_status": "local proposal, not engine schema",
+  "policy_parameters": {
+    "ospf_export_acl": 2000,
+    "allowed_export_range": "10.6.255.0/24"
+  },
+  "expected_results": [
+    {
+      "local_predicate_id": "CP-OSPF-EXPORT-REF",
+      "catalog_control_id": null,
+      "expected": "PASS",
+      "justification": "ACL 2000 déclarée et référencée; ne démontre pas la propagation réelle.",
+      "evidence": [
+        {
+          "line": 17,
+          "command": "acl number 2000"
+        },
+        {
+          "line": 26,
+          "command": "filter-policy acl 2000 export"
+        }
+      ],
+      "reference": "https://www.scribd.com/document/736277582/ — R023 IP Services, ACL/filter-policy pp. 223–224, CPU pp. 226–228"
+    },
+    {
+      "local_predicate_id": "CP-OSPF-EXPORT-ACL",
+      "catalog_control_id": null,
+      "expected": "PASS",
+      "justification": "ACL autorise la plage prévue et refuse le reste.",
+      "evidence": [
+        {
+          "line": 18,
+          "command": "rule 5 permit source 10.6.255.0 0.0.0.255"
+        },
+        {
+          "line": 19,
+          "command": "rule 100 deny"
+        }
+      ],
+      "reference": "https://www.scribd.com/document/736277582/ — R023 IP Services, ACL/filter-policy pp. 223–224, CPU pp. 226–228"
+    },
+    {
+      "local_predicate_id": "CP-OSPF-AUTH",
+      "catalog_control_id": null,
+      "expected": "NOT_VERIFIABLE",
+      "justification": "Snapshot partiel; authentification effective non démontrée.",
+      "evidence": [
+        {
+          "line": 23,
+          "command": "ospf 1"
+        }
+      ],
+      "reference": "https://www.scribd.com/document/736277582/ — R023 IP Services, ACL/filter-policy pp. 223–224, CPU pp. 226–228"
+    }
+  ]
+}

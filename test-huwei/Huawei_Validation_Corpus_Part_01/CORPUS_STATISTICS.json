@@ -1,0 +1,25 @@
+{
+  "configs": 5,
+  "total_lines": 359,
+  "command_occurrences": 262,
+  "distinct_literal_commands": 130,
+  "local_command_families": 50,
+  "local_family_context_pairs": 50,
+  "catalog_command_context_coverage": null,
+  "catalog_controls_potentially_evaluable": null,
+  "catalog_controls_with_verified_mapping": 0,
+  "catalog_controls_unmapped": 69,
+  "local_predicate_verdict_instances": {
+    "PASS": 36,
+    "NOT_VERIFIABLE": 25,
+    "NOT_APPLICABLE": 4,
+    "FAIL": 5
+  },
+  "local_predicates": 14,
+  "source_archive_entries": 631,
+  "source_files": 462,
+  "source_cfg_conf": 29,
+  "documentary_guides_used": 2,
+  "tests_on_device": 0,
+  "engine_tests": 0
+}

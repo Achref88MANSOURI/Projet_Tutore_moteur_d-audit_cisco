@@ -1,0 +1,2 @@
+# Lacunes
+Catalogue V1 absent: 69 contrôles et 126 couples non mesurables. Vérifier précisément les variantes OSPF, BGP multicast, RP et IGMP, DCN selon modèle. MSDP, MLD, filtrage multicast, authentification DCN et application effective CPU non traités; ne pas les compter comme couverts. Authentification BGP/OSPF ordinaire hors couverture V1 annoncée. Les parties 1 et 2 doivent être remappées dès réception du catalogue.

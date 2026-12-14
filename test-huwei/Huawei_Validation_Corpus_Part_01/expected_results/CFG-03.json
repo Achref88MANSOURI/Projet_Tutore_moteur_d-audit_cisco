@@ -1,0 +1,258 @@
+{
+  "scenario": "Supervision NTP/SNMP/Syslog",
+  "target_release": "V800R023C00SPC500",
+  "synthetic": true,
+  "snapshot_complete": false,
+  "catalog_mapping_status": "BLOCKED: catalog JSON unavailable",
+  "policy_schema_status": "local proposal, not engine schema",
+  "policy_parameters": {
+    "telnet_ipv4_allowed": false,
+    "vty_allowed_protocols": [
+      "ssh"
+    ],
+    "vty_max_idle_minutes": 10,
+    "ssh_v1_allowed": false,
+    "ssh_source_interface": "GigabitEthernet0/1/1",
+    "ftp_allowed": false,
+    "ntp_server_allowed": false,
+    "ntp_client_auth_required": true,
+    "allowed_log_hosts": [
+      "10.43.0.40",
+      "10.43.0.41"
+    ],
+    "snmp_allowed_versions": [
+      "v3"
+    ],
+    "scenario_requires_netconf": false
+  },
+  "expected_results": [
+    {
+      "local_predicate_id": "TEL-IPV4",
+      "catalog_control_id": null,
+      "expected": "PASS",
+      "justification": "Politique locale interdit Telnet IPv4; état explicite.",
+      "evidence": [
+        {
+          "line": 6,
+          "command": "undo telnet server enable"
+        }
+      ],
+      "policy": false,
+      "reference": "Huawei R023 Basic Configuration, issue 01 2023-09-30, copie https://www.scribd.com/document/736040080/ ; "
+    },
+    {
+      "local_predicate_id": "VTY-PROTOCOL",
+      "catalog_control_id": null,
+      "expected": "PASS",
+      "justification": "Toutes les plages déclarées acceptent uniquement SSH ou Telnet selon scénario.",
+      "evidence": [
+        {
+          "line": 49,
+          "command": "user-interface maximum-vty 5"
+        },
+        {
+          "line": 55,
+          "command": "user-interface vty 0 4"
+        },
+        {
+          "line": 57,
+          "command": "protocol inbound ssh"
+        }
+      ],
+      "policy": [
+        "ssh"
+      ],
+      "reference": "Huawei R023 Basic Configuration, issue 01 2023-09-30, copie https://www.scribd.com/document/736040080/ ; "
+    },
+    {
+      "local_predicate_id": "VTY-IDLE",
+      "catalog_control_id": null,
+      "expected": "PASS",
+      "justification": "Seuil de laboratoire 10 minutes; 20 dépasse le seuil.",
+      "evidence": [
+        {
+          "line": 53,
+          "command": "idle-timeout 5 0"
+        },
+        {
+          "line": 55,
+          "command": "user-interface vty 0 4"
+        },
+        {
+          "line": 58,
+          "command": "idle-timeout 5 0"
+        }
+      ],
+      "policy": 10,
+      "reference": "Huawei R023 Basic Configuration, issue 01 2023-09-30, copie https://www.scribd.com/document/736040080/ ; "
+    },
+    {
+      "local_predicate_id": "AAA-VTY",
+      "catalog_control_id": null,
+      "expected": "PASS",
+      "justification": "Mode AAA explicite sur chaque plage VTY déclarée; pas de preuve de login.",
+      "evidence": [
+        {
+          "line": 52,
+          "command": "authentication-mode aaa"
+        },
+        {
+          "line": 55,
+          "command": "user-interface vty 0 4"
+        },
+        {
+          "line": 56,
+          "command": "authentication-mode aaa"
+        }
+      ],
+      "policy": "aaa",
+      "reference": "Huawei R023 Basic Configuration, issue 01 2023-09-30, copie https://www.scribd.com/document/736040080/ ; "
+    },
+    {
+      "local_predicate_id": "SSH-COMPAT",
+      "catalog_control_id": null,
+      "expected": "PASS",
+      "justification": "Compatibilité SSH1 explicitement désactivée dans les scénarios SSH; absence non concluante ailleurs.",
+      "evidence": [
+        {
+          "line": 35,
+          "command": "undo ssh server compatible-ssh1x enable"
+        }
+      ],
+      "policy": false,
+      "reference": "Huawei R023 Basic Configuration, issue 01 2023-09-30, copie https://www.scribd.com/document/736040080/ ; "
+    },
+    {
+      "local_predicate_id": "SSH-SOURCE",
+      "catalog_control_id": null,
+      "expected": "PASS",
+      "justification": "Politique laboratoire exige interface dédiée, non all-interface.",
+      "evidence": [
+        {
+          "line": 39,
+          "command": "ssh server-source -i GigabitEthernet0/1/1"
+        }
+      ],
+      "policy": "GigabitEthernet0/1/1",
+      "reference": "Huawei R023 Basic Configuration, issue 01 2023-09-30, copie https://www.scribd.com/document/736040080/ ; "
+    },
+    {
+      "local_predicate_id": "FTP-SERVER",
+      "catalog_control_id": null,
+      "expected": "NOT_VERIFIABLE",
+      "justification": "FTP explicite dans le scénario legacy; omission ailleurs non concluante.",
+      "evidence": [],
+      "policy": false,
+      "reference": "Huawei R023 Basic Configuration, issue 01 2023-09-30, copie https://www.scribd.com/document/736040080/ ; "
+    },
+    {
+      "local_predicate_id": "NTP-SERVER",
+      "catalog_control_id": null,
+      "expected": "PASS",
+      "justification": "Fonction serveur IPv4 explicitement désactivée; ne démontre pas synchronisation.",
+      "evidence": [
+        {
+          "line": 61,
+          "command": "ntp-service server disable"
+        }
+      ],
+      "policy": false,
+      "reference": "Huawei R023 System Management, issue 01 2023-09-30, copie https://www.scribd.com/document/941975095/ ; "
+    },
+    {
+      "local_predicate_id": "NTP-CLIENT-AUTH",
+      "catalog_control_id": null,
+      "expected": "NOT_VERIFIABLE",
+      "justification": "Secrets et chaîne de clés non fournis; snapshot partiel; pas de verdict sur absence.",
+      "evidence": [
+        {
+          "line": 62,
+          "command": "ntp-service unicast-server 10.43.0.30"
+        },
+        {
+          "line": 63,
+          "command": "ntp-service unicast-server 10.43.0.31"
+        }
+      ],
+      "policy": true,
+      "reference": "Huawei R023 System Management, issue 01 2023-09-30, copie https://www.scribd.com/document/941975095/ ; "
+    },
+    {
+      "local_predicate_id": "LOG-DEST",
+      "catalog_control_id": null,
+      "expected": "PASS",
+      "justification": "Hôte de journalisation autorisé explicitement présent; réception et TLS non démontrés.",
+      "evidence": [
+        {
+          "line": 71,
+          "command": "info-center loghost 10.43.0.40 channel loghost facility local2"
+        },
+        {
+          "line": 75,
+          "command": "info-center loghost 10.43.0.41 channel loghost1 facility local4"
+        }
+      ],
+      "policy": [
+        "10.43.0.40",
+        "10.43.0.41"
+      ],
+      "reference": "Huawei R023 System Management, issue 01 2023-09-30, copie https://www.scribd.com/document/941975095/ ; "
+    },
+    {
+      "local_predicate_id": "SNMP-VERSION",
+      "catalog_control_id": null,
+      "expected": "PASS",
+      "justification": "Version v3 explicitement déclarée; ne démontre pas utilisateurs ou authPriv effectif.",
+      "evidence": [
+        {
+          "line": 79,
+          "command": "snmp-agent sys-info version v3"
+        }
+      ],
+      "policy": [
+        "v3"
+      ],
+      "reference": "Huawei R023 System Management, issue 01 2023-09-30, copie https://www.scribd.com/document/941975095/ ; "
+    },
+    {
+      "local_predicate_id": "SSH-KEY-SECRET",
+      "catalog_control_id": null,
+      "expected": "NOT_VERIFIABLE",
+      "justification": "Aucune valeur de clé ou mot de passe générée; export incomplet.",
+      "evidence": [],
+      "policy": null,
+      "reference": "Huawei R023 Basic Configuration, issue 01 2023-09-30, copie https://www.scribd.com/document/736040080/ ; "
+    },
+    {
+      "local_predicate_id": "SNMP-USER-AUTHPRIV",
+      "catalog_control_id": null,
+      "expected": "NOT_VERIFIABLE",
+      "justification": "Aucun utilisateur SNMP avec secrets attestés; groupe privacy seul insuffisant.",
+      "evidence": [
+        {
+          "line": 82,
+          "command": "snmp-agent group v3 labops privacy read-view labview"
+        }
+      ],
+      "policy": null,
+      "reference": "Huawei R023 System Management, issue 01 2023-09-30, copie https://www.scribd.com/document/941975095/ ; "
+    },
+    {
+      "local_predicate_id": "NETCONF-ROLE",
+      "catalog_control_id": null,
+      "expected": "NOT_APPLICABLE",
+      "justification": "Prédicat local conditionné au rôle prévu du scénario; ne conclut pas à la désactivation effective. CFG-05: autorisation et secrets non démontrés.",
+      "evidence": [],
+      "policy": {
+        "scenario_requires_netconf": false
+      },
+      "reference": "Huawei R023 System Management, issue 01 2023-09-30, copie https://www.scribd.com/document/941975095/ ; "
+    }
+  ],
+  "limitations": [
+    "Passwords and keys omitted, no genuine include-default export.",
+    "No catalog control ID assigned; local predicates not formal control oracle.",
+    "Do not execute on device; parser fixture only.",
+    "Legacy Telnet/FTP may require WEAKEA package; device capability not tested."
+  ]
+}

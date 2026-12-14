@@ -1,0 +1,1242 @@
+{
+  "envelope_version": "0.4.0",
+  "vendor": "huawei",
+  "parsed": {
+    "statements": [
+      {
+        "line": 1,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 2,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "hostname",
+        "args": {
+          "name": "<objet-01>"
+        },
+        "undo": false,
+        "source": "S1"
+      },
+      {
+        "line": 3,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 4,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "<objet-02>"
+        },
+        "undo": false,
+        "source": "S1/S11"
+      },
+      {
+        "line": 5,
+        "parents": [
+          4
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ipv4",
+        "args": {
+          "address": "<adresse-01>",
+          "prefix_length": 30
+        },
+        "undo": false,
+        "source": "S1/S11"
+      },
+      {
+        "line": 6,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 7,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "<objet-03>"
+        },
+        "undo": false,
+        "source": "S1/S11"
+      },
+      {
+        "line": 8,
+        "parents": [
+          7
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ipv4",
+        "args": {
+          "address": "<adresse-03>",
+          "prefix_length": 30
+        },
+        "undo": false,
+        "source": "S1/S11"
+      },
+      {
+        "line": 9,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 10,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "<objet-04>"
+        },
+        "undo": false,
+        "source": "S1/S11"
+      },
+      {
+        "line": 11,
+        "parents": [
+          10
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ipv4",
+        "args": {
+          "address": "<adresse-04>",
+          "prefix_length": 32
+        },
+        "undo": false,
+        "source": "S1/S11"
+      },
+      {
+        "line": 12,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 13,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "info_center",
+        "args": {},
+        "undo": false,
+        "source": "S6"
+      },
+      {
+        "line": 14,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "unknown",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 15,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "unknown",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 16,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 17,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl",
+        "args": {
+          "id": 2001
+        },
+        "undo": false,
+        "source": "S1"
+      },
+      {
+        "line": 18,
+        "parents": [
+          17
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl_rule",
+        "args": {
+          "id": 5,
+          "action": "permit",
+          "address": "<adresse-06>",
+          "wildcard": "<adresse-07>"
+        },
+        "undo": false,
+        "source": "S1/S18"
+      },
+      {
+        "line": 19,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 20,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl",
+        "args": {
+          "id": 2002
+        },
+        "undo": false,
+        "source": "S1"
+      },
+      {
+        "line": 21,
+        "parents": [
+          20
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl_rule",
+        "args": {
+          "id": 5,
+          "action": "deny",
+          "address": "<adresse-08>",
+          "wildcard": "<adresse-09>"
+        },
+        "undo": false,
+        "source": "S1/S18"
+      },
+      {
+        "line": 22,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 23,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl",
+        "args": {
+          "id": 2003
+        },
+        "undo": false,
+        "source": "S1"
+      },
+      {
+        "line": 24,
+        "parents": [
+          23
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl_rule",
+        "args": {
+          "id": 5,
+          "action": "permit",
+          "address": "<adresse-10>",
+          "wildcard": "<adresse-07>"
+        },
+        "undo": false,
+        "source": "S1/S18"
+      },
+      {
+        "line": 25,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 26,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_cpu_policy",
+        "args": {
+          "name": "4"
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0"
+      },
+      {
+        "line": 27,
+        "parents": [
+          26
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_cpu_white",
+        "args": {
+          "id": 2001
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0"
+      },
+      {
+        "line": 28,
+        "parents": [
+          26
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_cpu_black",
+        "args": {
+          "id": 2002
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0"
+      },
+      {
+        "line": 29,
+        "parents": [
+          26
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_cpu_flow",
+        "args": {
+          "flow": 1,
+          "id": 2003
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0"
+      },
+      {
+        "line": 30,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 31,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "ospf",
+        "args": {
+          "id": 1
+        },
+        "undo": false,
+        "source": "H27-P"
+      },
+      {
+        "line": 32,
+        "parents": [
+          31
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ospf_router_id",
+        "args": {
+          "address": "<adresse-04>"
+        },
+        "undo": false,
+        "source": "S23"
+      },
+      {
+        "line": 33,
+        "parents": [
+          31
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ospf_area",
+        "args": {
+          "area": "<adresse-07>"
+        },
+        "undo": false,
+        "source": "H27-P"
+      },
+      {
+        "line": 34,
+        "parents": [
+          31,
+          33
+        ],
+        "indent": 2,
+        "marker": "",
+        "status": "recognized",
+        "command": "ospf_network",
+        "args": {
+          "address": "<adresse-11>",
+          "wildcard": "<adresse-12>"
+        },
+        "undo": false,
+        "source": "H27-P"
+      },
+      {
+        "line": 35,
+        "parents": [
+          31,
+          33
+        ],
+        "indent": 2,
+        "marker": "",
+        "status": "recognized",
+        "command": "ospf_network",
+        "args": {
+          "address": "<adresse-13>",
+          "wildcard": "<adresse-12>"
+        },
+        "undo": false,
+        "source": "H27-P"
+      },
+      {
+        "line": 36,
+        "parents": [
+          31,
+          33
+        ],
+        "indent": 2,
+        "marker": "",
+        "status": "recognized",
+        "command": "ospf_network",
+        "args": {
+          "address": "<adresse-04>",
+          "wildcard": "<adresse-07>"
+        },
+        "undo": false,
+        "source": "H27-P"
+      },
+      {
+        "line": 37,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 38,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      }
+    ],
+    "issues": [
+      "PLATFORM_NOT_DOCUMENTED",
+      "EXPORT_KIND_UNKNOWN"
+    ],
+    "platform": null,
+    "release": null,
+    "export_kind": "unknown",
+    "declared_complete": false,
+    "terminator_seen": true,
+    "platform_qualified": false,
+    "observed_release": null,
+    "capture_echo_seen": false
+  },
+  "facts": [
+    {
+      "scope": [],
+      "key": "hostname",
+      "value": "<objet-01>",
+      "lines": [
+        2
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "<objet-02>"
+      },
+      "lines": [
+        4
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        4
+      ],
+      "key": "ipv4",
+      "value": {
+        "address": "<adresse-01>",
+        "prefix_length": 30
+      },
+      "lines": [
+        5
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "<objet-03>"
+      },
+      "lines": [
+        7
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        7
+      ],
+      "key": "ipv4",
+      "value": {
+        "address": "<adresse-03>",
+        "prefix_length": 30
+      },
+      "lines": [
+        8
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "<objet-04>"
+      },
+      "lines": [
+        10
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        10
+      ],
+      "key": "ipv4",
+      "value": {
+        "address": "<adresse-04>",
+        "prefix_length": 32
+      },
+      "lines": [
+        11
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "info_center",
+      "value": true,
+      "lines": [
+        13
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "acl",
+      "value": {
+        "id": 2001
+      },
+      "lines": [
+        17
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        17
+      ],
+      "key": "acl_rule",
+      "value": {
+        "id": 5,
+        "action": "permit",
+        "address": "<adresse-06>",
+        "wildcard": "<adresse-07>"
+      },
+      "lines": [
+        18
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "acl",
+      "value": {
+        "id": 2002
+      },
+      "lines": [
+        20
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        20
+      ],
+      "key": "acl_rule",
+      "value": {
+        "id": 5,
+        "action": "deny",
+        "address": "<adresse-08>",
+        "wildcard": "<adresse-09>"
+      },
+      "lines": [
+        21
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "acl",
+      "value": {
+        "id": 2003
+      },
+      "lines": [
+        23
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        23
+      ],
+      "key": "acl_rule",
+      "value": {
+        "id": 5,
+        "action": "permit",
+        "address": "<adresse-10>",
+        "wildcard": "<adresse-07>"
+      },
+      "lines": [
+        24
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "v1_cpu_policy",
+      "value": {
+        "name": "4"
+      },
+      "lines": [
+        26
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        26
+      ],
+      "key": "v1_cpu_white",
+      "value": {
+        "id": 2001
+      },
+      "lines": [
+        27
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        26
+      ],
+      "key": "v1_cpu_black",
+      "value": {
+        "id": 2002
+      },
+      "lines": [
+        28
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        26
+      ],
+      "key": "v1_cpu_flow",
+      "value": {
+        "flow": 1,
+        "id": 2003
+      },
+      "lines": [
+        29
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ospf",
+      "value": {
+        "id": 1
+      },
+      "lines": [
+        31
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        31
+      ],
+      "key": "ospf_router_id",
+      "value": {
+        "address": "<adresse-04>"
+      },
+      "lines": [
+        32
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        31
+      ],
+      "key": "ospf_area",
+      "value": {
+        "area": "<adresse-07>"
+      },
+      "lines": [
+        33
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        31,
+        33
+      ],
+      "key": "ospf_network",
+      "value": {
+        "address": "<adresse-11>",
+        "wildcard": "<adresse-12>"
+      },
+      "lines": [
+        34
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        31,
+        33
+      ],
+      "key": "ospf_network",
+      "value": {
+        "address": "<adresse-13>",
+        "wildcard": "<adresse-12>"
+      },
+      "lines": [
+        35
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        31,
+        33
+      ],
+      "key": "ospf_network",
+      "value": {
+        "address": "<adresse-04>",
+        "wildcard": "<adresse-07>"
+      },
+      "lines": [
+        36
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    }
+  ],
+  "issues": [
+    "PLATFORM_NOT_DOCUMENTED",
+    "EXPORT_KIND_UNKNOWN"
+  ],
+  "coverage": {
+    "nonempty_lines": 38,
+    "line_status": {
+      "recognized": 24,
+      "structure": 12,
+      "unknown": 2
+    },
+    "native_facts": 24,
+    "declared_facts": 0,
+    "unresolved_facts": 24,
+    "conflicts": 0,
+    "effective_facts": 0,
+    "offline_facts": 0,
+    "unresolved_references": 0,
+    "recognized_signatures": 14
+  },
+  "common": null,
+  "projection_status": "input_not_qualified_for_projection",
+  "inheritance_status": "not_observed",
+  "effective_facts": [],
+  "effective_status": "not_qualified",
+  "sonde_hypothetique": {
+    "statut": "conditionnelle, paramètres cible et type fournis en mémoire; aucune attestation",
+    "facts": [
+      {
+        "scope": [],
+        "key": "hostname",
+        "value": "<objet-01>",
+        "lines": [
+          2
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [],
+        "key": "interface",
+        "value": {
+          "name": "<objet-02>"
+        },
+        "lines": [
+          4
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          4
+        ],
+        "key": "ipv4",
+        "value": {
+          "address": "<adresse-01>",
+          "prefix_length": 30
+        },
+        "lines": [
+          5
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [],
+        "key": "interface",
+        "value": {
+          "name": "<objet-03>"
+        },
+        "lines": [
+          7
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          7
+        ],
+        "key": "ipv4",
+        "value": {
+          "address": "<adresse-03>",
+          "prefix_length": 30
+        },
+        "lines": [
+          8
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [],
+        "key": "interface",
+        "value": {
+          "name": "<objet-04>"
+        },
+        "lines": [
+          10
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          10
+        ],
+        "key": "ipv4",
+        "value": {
+          "address": "<adresse-04>",
+          "prefix_length": 32
+        },
+        "lines": [
+          11
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [],
+        "key": "info_center",
+        "value": true,
+        "lines": [
+          13
+        ],
+        "state": "unresolved",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [],
+        "key": "acl",
+        "value": {
+          "id": 2001
+        },
+        "lines": [
+          17
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          17
+        ],
+        "key": "acl_rule",
+        "value": {
+          "id": 5,
+          "action": "permit",
+          "address": "<adresse-06>",
+          "wildcard": "<adresse-07>"
+        },
+        "lines": [
+          18
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [],
+        "key": "acl",
+        "value": {
+          "id": 2002
+        },
+        "lines": [
+          20
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          20
+        ],
+        "key": "acl_rule",
+        "value": {
+          "id": 5,
+          "action": "deny",
+          "address": "<adresse-08>",
+          "wildcard": "<adresse-09>"
+        },
+        "lines": [
+          21
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [],
+        "key": "acl",
+        "value": {
+          "id": 2003
+        },
+        "lines": [
+          23
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          23
+        ],
+        "key": "acl_rule",
+        "value": {
+          "id": 5,
+          "action": "permit",
+          "address": "<adresse-10>",
+          "wildcard": "<adresse-07>"
+        },
+        "lines": [
+          24
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [],
+        "key": "v1_cpu_policy",
+        "value": {
+          "name": "4"
+        },
+        "lines": [
+          26
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          26
+        ],
+        "key": "v1_cpu_white",
+        "value": {
+          "id": 2001
+        },
+        "lines": [
+          27
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          26
+        ],
+        "key": "v1_cpu_black",
+        "value": {
+          "id": 2002
+        },
+        "lines": [
+          28
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          26
+        ],
+        "key": "v1_cpu_flow",
+        "value": {
+          "flow": 1,
+          "id": 2003
+        },
+        "lines": [
+          29
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [],
+        "key": "ospf",
+        "value": {
+          "id": 1
+        },
+        "lines": [
+          31
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          31
+        ],
+        "key": "ospf_router_id",
+        "value": {
+          "address": "<adresse-04>"
+        },
+        "lines": [
+          32
+        ],
+        "state": "unresolved",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          31
+        ],
+        "key": "ospf_area",
+        "value": {
+          "area": "<adresse-07>"
+        },
+        "lines": [
+          33
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          31,
+          33
+        ],
+        "key": "ospf_network",
+        "value": {
+          "address": "<adresse-11>",
+          "wildcard": "<adresse-12>"
+        },
+        "lines": [
+          34
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          31,
+          33
+        ],
+        "key": "ospf_network",
+        "value": {
+          "address": "<adresse-13>",
+          "wildcard": "<adresse-12>"
+        },
+        "lines": [
+          35
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      },
+      {
+        "scope": [
+          31,
+          33
+        ],
+        "key": "ospf_network",
+        "value": {
+          "address": "<adresse-04>",
+          "wildcard": "<adresse-07>"
+        },
+        "lines": [
+          36
+        ],
+        "state": "declared",
+        "origin": "unmarked"
+      }
+    ],
+    "issues": [],
+    "coverage": {
+      "nonempty_lines": 38,
+      "line_status": {
+        "recognized": 24,
+        "structure": 12,
+        "unknown": 2
+      },
+      "native_facts": 24,
+      "declared_facts": 22,
+      "unresolved_facts": 2,
+      "conflicts": 0,
+      "effective_facts": 0,
+      "offline_facts": 0,
+      "unresolved_references": 0,
+      "recognized_signatures": 14
+    }
+  }
+}

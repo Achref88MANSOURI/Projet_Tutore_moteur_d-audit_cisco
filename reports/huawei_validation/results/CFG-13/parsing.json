@@ -1,0 +1,964 @@
+{
+  "statements": [
+    {
+      "line": 1,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 2,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "hostname",
+      "args": {
+        "name": "<objet-01>"
+      },
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 3,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 4,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "vpn_instance",
+      "args": {
+        "name": "<objet-02>"
+      },
+      "undo": false,
+      "source": "S12"
+    },
+    {
+      "line": 5,
+      "parents": [
+        4
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "vpn_family",
+      "args": {
+        "family": "ipv4-family"
+      },
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 6,
+      "parents": [
+        4,
+        5
+      ],
+      "indent": 2,
+      "marker": "",
+      "status": "recognized",
+      "command": "vpn_rd",
+      "args": {
+        "rd": "65013:10"
+      },
+      "undo": false,
+      "source": "H27-P"
+    },
+    {
+      "line": 7,
+      "parents": [
+        4,
+        5
+      ],
+      "indent": 2,
+      "marker": "",
+      "status": "recognized",
+      "command": "vpn_target",
+      "args": {
+        "rt": "65013:10",
+        "direction": "export-extcommunity"
+      },
+      "undo": false,
+      "source": "H27-P"
+    },
+    {
+      "line": 8,
+      "parents": [
+        4,
+        5
+      ],
+      "indent": 2,
+      "marker": "",
+      "status": "recognized",
+      "command": "vpn_target",
+      "args": {
+        "rt": "65013:10",
+        "direction": "import-extcommunity"
+      },
+      "undo": false,
+      "source": "H27-P"
+    },
+    {
+      "line": 9,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 10,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "vpn_instance",
+      "args": {
+        "name": "<objet-03>"
+      },
+      "undo": false,
+      "source": "S12"
+    },
+    {
+      "line": 11,
+      "parents": [
+        10
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "vpn_family",
+      "args": {
+        "family": "ipv4-family"
+      },
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 12,
+      "parents": [
+        10,
+        11
+      ],
+      "indent": 2,
+      "marker": "",
+      "status": "recognized",
+      "command": "vpn_rd",
+      "args": {
+        "rd": "65013:20"
+      },
+      "undo": false,
+      "source": "H27-P"
+    },
+    {
+      "line": 13,
+      "parents": [
+        10,
+        11
+      ],
+      "indent": 2,
+      "marker": "",
+      "status": "recognized",
+      "command": "vpn_target",
+      "args": {
+        "rt": "65013:20",
+        "direction": "export-extcommunity"
+      },
+      "undo": false,
+      "source": "H27-P"
+    },
+    {
+      "line": 14,
+      "parents": [
+        10,
+        11
+      ],
+      "indent": 2,
+      "marker": "",
+      "status": "recognized",
+      "command": "vpn_target",
+      "args": {
+        "rt": "65013:20",
+        "direction": "import-extcommunity"
+      },
+      "undo": false,
+      "source": "H27-P"
+    },
+    {
+      "line": 15,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 16,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "acl",
+      "args": {
+        "id": 3013
+      },
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 17,
+      "parents": [
+        16
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "v1_acl_advanced_source",
+      "args": {
+        "id": 5,
+        "action": "deny",
+        "address": "<adresse-01>",
+        "wildcard": "<adresse-02>"
+      },
+      "undo": false,
+      "source": "Huawei Audit Control Catalog V1.0"
+    },
+    {
+      "line": 18,
+      "parents": [
+        16
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "unknown",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 19,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 20,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "v1_traffic_class",
+      "args": {
+        "name": "<objet-04>",
+        "operator": "or"
+      },
+      "undo": false,
+      "source": "Huawei Audit Control Catalog V1.0"
+    },
+    {
+      "line": 21,
+      "parents": [
+        20
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "v1_traffic_class_acl",
+      "args": {
+        "id": 3013
+      },
+      "undo": false,
+      "source": "Huawei Audit Control Catalog V1.0"
+    },
+    {
+      "line": 22,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 23,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "traffic_behavior",
+      "args": {
+        "name": "<objet-05>"
+      },
+      "undo": false,
+      "source": "S27"
+    },
+    {
+      "line": 24,
+      "parents": [
+        23
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "unknown",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 25,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 26,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "traffic_policy",
+      "args": {
+        "name": "<objet-06>"
+      },
+      "undo": false,
+      "source": "S27"
+    },
+    {
+      "line": 27,
+      "parents": [
+        26
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "traffic_classifier_binding",
+      "args": {
+        "classifier": "<objet-04>",
+        "name": "<objet-05>"
+      },
+      "undo": false,
+      "source": "S27"
+    },
+    {
+      "line": 28,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 29,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "interface",
+      "args": {
+        "name": "<objet-07>"
+      },
+      "undo": false,
+      "source": "S1/S11"
+    },
+    {
+      "line": 30,
+      "parents": [
+        29
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "shutdown_undo",
+      "args": {},
+      "undo": true,
+      "source": "H27-P"
+    },
+    {
+      "line": 31,
+      "parents": [
+        29
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "vpn_binding",
+      "args": {
+        "name": "<objet-02>"
+      },
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 32,
+      "parents": [
+        29
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "ipv4",
+      "args": {
+        "address": "<adresse-03>",
+        "prefix_length": 24
+      },
+      "undo": false,
+      "source": "S1/S11"
+    },
+    {
+      "line": 33,
+      "parents": [
+        29
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "v1_traffic_in",
+      "args": {
+        "name": "<objet-06>"
+      },
+      "undo": false,
+      "source": "Huawei Audit Control Catalog V1.0"
+    },
+    {
+      "line": 34,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 35,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "interface",
+      "args": {
+        "name": "<objet-08>"
+      },
+      "undo": false,
+      "source": "S1/S11"
+    },
+    {
+      "line": 36,
+      "parents": [
+        35
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "shutdown_undo",
+      "args": {},
+      "undo": true,
+      "source": "H27-P"
+    },
+    {
+      "line": 37,
+      "parents": [
+        35
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "vpn_binding",
+      "args": {
+        "name": "<objet-03>"
+      },
+      "undo": false,
+      "source": "S1"
+    },
+    {
+      "line": 38,
+      "parents": [
+        35
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "ipv4",
+      "args": {
+        "address": "<adresse-05>",
+        "prefix_length": 24
+      },
+      "undo": false,
+      "source": "S1/S11"
+    },
+    {
+      "line": 39,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 40,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "interface",
+      "args": {
+        "name": "<objet-09>"
+      },
+      "undo": false,
+      "source": "S1/S11"
+    },
+    {
+      "line": 41,
+      "parents": [
+        40
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "shutdown_undo",
+      "args": {},
+      "undo": true,
+      "source": "H27-P"
+    },
+    {
+      "line": 42,
+      "parents": [
+        40
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "ipv4",
+      "args": {
+        "address": "<adresse-06>",
+        "prefix_length": 30
+      },
+      "undo": false,
+      "source": "S1/S11"
+    },
+    {
+      "line": 43,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 44,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "recognized",
+      "command": "interface",
+      "args": {
+        "name": "<objet-10>"
+      },
+      "undo": false,
+      "source": "S1/S11"
+    },
+    {
+      "line": 45,
+      "parents": [
+        44
+      ],
+      "indent": 1,
+      "marker": "",
+      "status": "recognized",
+      "command": "ipv4",
+      "args": {
+        "address": "<adresse-08>",
+        "prefix_length": 32
+      },
+      "undo": false,
+      "source": "S1/S11"
+    },
+    {
+      "line": 46,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    },
+    {
+      "line": 47,
+      "parents": [],
+      "indent": 0,
+      "marker": "",
+      "status": "structure",
+      "command": null,
+      "args": {},
+      "undo": false,
+      "source": null
+    }
+  ],
+  "issues": [
+    "PLATFORM_NOT_DOCUMENTED",
+    "EXPORT_KIND_UNKNOWN"
+  ],
+  "platform": null,
+  "release": null,
+  "export_kind": "unknown",
+  "declared_complete": false,
+  "terminator_seen": true,
+  "platform_qualified": false,
+  "observed_release": null,
+  "capture_echo_seen": false,
+  "source_trace": [
+    {
+      "line": 2,
+      "command": "sysname <objet-01>",
+      "signature": "hostname",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 4,
+      "command": "ip vpn-instance <objet-02>",
+      "signature": "vpn_instance",
+      "controls": [
+        "DP-10",
+        "DP-11"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 5,
+      "command": "ipv4-family",
+      "signature": "vpn_family",
+      "controls": [],
+      "context": "vpn_instance",
+      "corpus_trace": true
+    },
+    {
+      "line": 6,
+      "command": "route-distinguisher 65013:10",
+      "signature": "vpn_rd",
+      "controls": [
+        "DP-11"
+      ],
+      "context": "vpn_family",
+      "corpus_trace": true
+    },
+    {
+      "line": 7,
+      "command": "vpn-target 65013:10 export-extcommunity",
+      "signature": "vpn_target",
+      "controls": [],
+      "context": "vpn_family",
+      "corpus_trace": true
+    },
+    {
+      "line": 8,
+      "command": "vpn-target 65013:10 import-extcommunity",
+      "signature": "vpn_target",
+      "controls": [],
+      "context": "vpn_family",
+      "corpus_trace": true
+    },
+    {
+      "line": 10,
+      "command": "ip vpn-instance <objet-03>",
+      "signature": "vpn_instance",
+      "controls": [
+        "DP-10",
+        "DP-11"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 11,
+      "command": "ipv4-family",
+      "signature": "vpn_family",
+      "controls": [],
+      "context": "vpn_instance",
+      "corpus_trace": true
+    },
+    {
+      "line": 12,
+      "command": "route-distinguisher 65013:20",
+      "signature": "vpn_rd",
+      "controls": [
+        "DP-11"
+      ],
+      "context": "vpn_family",
+      "corpus_trace": true
+    },
+    {
+      "line": 13,
+      "command": "vpn-target 65013:20 export-extcommunity",
+      "signature": "vpn_target",
+      "controls": [],
+      "context": "vpn_family",
+      "corpus_trace": true
+    },
+    {
+      "line": 14,
+      "command": "vpn-target 65013:20 import-extcommunity",
+      "signature": "vpn_target",
+      "controls": [],
+      "context": "vpn_family",
+      "corpus_trace": true
+    },
+    {
+      "line": 16,
+      "command": "acl number 3013",
+      "signature": "acl",
+      "controls": [
+        "CP-04",
+        "CP-05",
+        "CP-09",
+        "CP-11",
+        "CP-12",
+        "CP-14",
+        "CP-15",
+        "CP-17",
+        "CP-23",
+        "CP-24",
+        "CP-25",
+        "CP-26",
+        "CP-27",
+        "DP-03",
+        "MP-25",
+        "MP-26",
+        "MP-31"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 17,
+      "command": "rule 5 deny ip source <adresse-01> <adresse-02>",
+      "signature": "v1_acl_advanced_source",
+      "controls": [
+        "DP-03"
+      ],
+      "context": "acl",
+      "corpus_trace": true
+    },
+    {
+      "line": 20,
+      "command": "traffic classifier <objet-04> operator or",
+      "signature": "v1_traffic_class",
+      "controls": [
+        "DP-03"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 21,
+      "command": "if-match acl 3013",
+      "signature": "v1_traffic_class_acl",
+      "controls": [
+        "DP-03"
+      ],
+      "context": "v1_traffic_class",
+      "corpus_trace": true
+    },
+    {
+      "line": 23,
+      "command": "traffic behavior <objet-05>",
+      "signature": "traffic_behavior",
+      "controls": [
+        "DP-03"
+      ],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 26,
+      "command": "traffic policy <objet-06>",
+      "signature": "traffic_policy",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 27,
+      "command": "classifier <objet-04> behavior <objet-05>",
+      "signature": "traffic_classifier_binding",
+      "controls": [
+        "DP-03"
+      ],
+      "context": "traffic_policy",
+      "corpus_trace": true
+    },
+    {
+      "line": 29,
+      "command": "interface <objet-07>",
+      "signature": "interface",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 30,
+      "command": "undo shutdown",
+      "signature": "shutdown_undo",
+      "controls": [
+        "DP-01"
+      ],
+      "context": "interface",
+      "corpus_trace": true
+    },
+    {
+      "line": 31,
+      "command": "ip binding vpn-instance <objet-02>",
+      "signature": "vpn_binding",
+      "controls": [
+        "DP-10"
+      ],
+      "context": "interface",
+      "corpus_trace": true
+    },
+    {
+      "line": 32,
+      "command": "ip address <adresse-03> <adresse-04>",
+      "signature": "ipv4",
+      "controls": [],
+      "context": "interface",
+      "corpus_trace": true
+    },
+    {
+      "line": 33,
+      "command": "traffic-policy <objet-06> inbound",
+      "signature": "v1_traffic_in",
+      "controls": [
+        "DP-03"
+      ],
+      "context": "interface",
+      "corpus_trace": true
+    },
+    {
+      "line": 35,
+      "command": "interface <objet-08>",
+      "signature": "interface",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 36,
+      "command": "undo shutdown",
+      "signature": "shutdown_undo",
+      "controls": [
+        "DP-01"
+      ],
+      "context": "interface",
+      "corpus_trace": true
+    },
+    {
+      "line": 37,
+      "command": "ip binding vpn-instance <objet-03>",
+      "signature": "vpn_binding",
+      "controls": [
+        "DP-10"
+      ],
+      "context": "interface",
+      "corpus_trace": true
+    },
+    {
+      "line": 38,
+      "command": "ip address <adresse-05> <adresse-04>",
+      "signature": "ipv4",
+      "controls": [],
+      "context": "interface",
+      "corpus_trace": true
+    },
+    {
+      "line": 40,
+      "command": "interface <objet-09>",
+      "signature": "interface",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 41,
+      "command": "undo shutdown",
+      "signature": "shutdown_undo",
+      "controls": [
+        "DP-01"
+      ],
+      "context": "interface",
+      "corpus_trace": true
+    },
+    {
+      "line": 42,
+      "command": "ip address <adresse-06> <adresse-07>",
+      "signature": "ipv4",
+      "controls": [],
+      "context": "interface",
+      "corpus_trace": true
+    },
+    {
+      "line": 44,
+      "command": "interface <objet-10>",
+      "signature": "interface",
+      "controls": [],
+      "context": "root",
+      "corpus_trace": true
+    },
+    {
+      "line": 45,
+      "command": "ip address <adresse-08> <adresse-09>",
+      "signature": "ipv4",
+      "controls": [],
+      "context": "interface",
+      "corpus_trace": true
+    }
+  ]
+}
