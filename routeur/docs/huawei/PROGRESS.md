@@ -1,5 +1,9 @@
 # Checkpoint Huawei — 14 décembre 2026
 
+## Robustesse V1
+
+Les domaines et chiffres littéraux sont fixés dans TTP, les références VLAN et trafic sont mieux qualifiées, et le rapport cumule les motifs de blocage. Les 15 configurations donnent 502 directives cohérentes, 63 inconnues et 0 mal classée. Les 283 tests ciblés passent. L’acceptation des 69 verdicts attend des captures et profils qualifiés. Voir le [rapport de robustesse](../../../Huawei_V1_Robustness_Improvement/FINAL_IMPLEMENTATION_REPORT.md).
+
 ## Catalogue d’audit V1.0
 
 Les 69 fiches NetEngine 8000 sont intégrées dans l’audit CLI local avec les quatre verdicts et des politiques CORE-B par cible. La matrice recense 63 contrôles couverts pour les entrées nécessaires et 6 avec des variantes partielles. Le comparateur Cisco retrouve les 528 couples verdict/applicabilité de référence. La prochaine phase attend les captures de l’équipe pour la validation fonctionnelle. Voir le [rapport d’intégration](v1/HUAWEI_IMPLEMENTATION_REPORT.md) et le [guide](v1/HUAWEI_AUDIT_USAGE.md).

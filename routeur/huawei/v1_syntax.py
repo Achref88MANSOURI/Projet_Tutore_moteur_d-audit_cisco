@@ -18,11 +18,12 @@ console_auth console authentication-mode {mode:aaa|password}
 ftp_disable root undo ftp server
 ftp6_enable root ftp ipv6 server enable
 ftp6_disable root undo ftp ipv6 server
-usm_inline root snmp-agent usm-user v3 {name} {group} authentication-mode {auth} {discard_secret}
-usm_inline root snmp-agent usm-user v3 {name} {group} authentication-mode {auth} {discard_secret} privacy-mode {privacy} {discard_privacy}
+usm_inline root snmp-agent usm-user v3 {name} {group} authentication-mode {auth:usm_auth} {discard_secret}
+usm_inline root snmp-agent usm-user v3 {name} {group} authentication-mode {auth:usm_auth} {discard_secret} privacy-mode {privacy:usm_privacy} {discard_privacy}
 ssl_policy root ssl policy {name}
 loghost_tls root info-center loghost {address} transport tcp ssl-policy {name}
 loghost_udp root info-center loghost {address} transport udp
+loghost_options root info-center loghost {address} {options:log_options}
 snmp_listen_all root snmp-agent protocol source-status all-interface
 ntp_key_extra root ntp-service authentication-keyid {id:n} authentication-mode {algorithm:md5|aes-128-cmac|aes-256-cmac} {discard_secret}
 ntp_key_extra root ntp-service authentication-keyid {id:n} authentication-mode {algorithm:md5|aes-128-cmac|aes-256-cmac} cipher {discard_secret}
@@ -80,12 +81,16 @@ cpu_black cpu_policy blacklist acl {id:n}
 cpu_flow cpu_policy user-defined-flow {flow:n} acl {id:n}
 traffic_in interface traffic-policy {name} inbound
 traffic_shared root traffic policy {name} share-mode
+traffic_share_on traffic_policy share-mode
 traffic_pair traffic_policy classifier {classifier} behavior {name} precedence {precedence:n}
 traffic_class root traffic classifier {name} operator {operator:and|or}
 traffic_class_acl traffic_class if-match acl {id:n}
 arp_cap root arp broadcast-send maximum {count:n}
 arp_cap_local interface arp broadcast-send maximum {count:n}
 stp_guard interface stp {guard:root-protection|loop-protection}
+stp_off interface stp disable
+stp_global_on root stp enable
+vlan_batch root vlan batch {vlans:vlan_list}
 vsi_static root vsi {name} static
 vsi_limit vsi_static mac-limit maximum {count:n} rate {rate:n}
 ra_hops root ipv6 nd hop-limit {count:n}
@@ -114,13 +119,60 @@ send_key interface ipv6 nd security key-length maximum {maximum:n} minimum {mini
 
 TOKEN = re.compile(r'\{(\w+)(?::([^}]+))?\}')
 PATTERNS = {'n': r'[0-9]{1,10}', 'interface': r'[A-Za-z][A-Za-z-]*(?: )?[0-9][A-Za-z0-9./:-]*',
-            'code': r'(?:all|[0-9]{1,3})'}
+            'code': r'(?:all|[0-9]{1,3})',
+            'vlan_list': r'[0-9]{1,4}(?: +to +[0-9]{1,4})?(?: +[0-9]{1,4}(?: +to +[0-9]{1,4})?){0,9}',
+            'usm_auth': r'(?:md5|sha|sha2-224|sha2-256|sha2-384|sha2-512)',
+            'usm_privacy': r'(?:des56|3des168|aes128|aes192|aes256)'}
+NAME = r'[A-Za-z0-9_.:/@-]{1,128}'
+SECRET_FIELDS = {'discard_secret', 'discard_privacy'}
+LOG_OPTIONS = {
+    'channel': NAME, 'vpn-instance': NAME, 'source-ip': r'[0-9.]{7,15}',
+    'facility': r'local[0-7]', 'level': r'[0-7]', 'port': r'[0-9]{1,5}',
+    'transport': r'(?:udp|tcp)', 'ssl-policy': NAME,
+    'verify-dns-name': r'[A-Za-z0-9.-]{1,253}',
+    'local-time': None, 'utc': None, 'public-net': None, 'security': None,
+}
+_LOG_OPTION = '(?:' + '|'.join(key + (' +' + pattern if pattern else '')
+                               for key, pattern in LOG_OPTIONS.items()) + ')'
+PATTERNS['log_options'] = (
+    rf'(?!(?:transport +udp|transport +tcp +ssl-policy +{NAME})(?: +VRPEND|$))'
+    + _LOG_OPTION + '(?: +' + _LOG_OPTION + '){0,11}'
+)
+
+
+def field_pattern(field, domain):
+    if domain:
+        return PATTERNS.get(domain, '(?:' + '|'.join(map(re.escape, domain.split('|'))) + ')')
+    if field in SECRET_FIELDS:
+        return r'[^ ]+'
+    if field in {'address', 'source6', 'destination4', 'destination_mask', 'wildcard'}:
+        return r'[0-9A-Fa-f.:]{1,45}'
+    return NAME
+
+
+@lru_cache(maxsize=1)
+def capture_domains():
+    domains = defaultdict(list)
+    for row in FORMS.strip().splitlines():
+        name, _, form = row.split(' ', 2)
+        domains['v1_' + name].append({
+            field: re.compile(field_pattern(field, domain))
+            for field, domain in TOKEN.findall(form) if field not in SECRET_FIELDS
+        })
+    return domains
+
+
+def validate_captures(command, captures):
+    """Validate fields already extracted by TTP. Never match a CLI line here."""
+    if not any(set(captures) == set(form) and all(form[key].fullmatch(value)
+               for key, value in captures.items()) for form in capture_domains()[command]):
+        raise ValueError('CAPTURE_DOMAIN')
 
 
 @lru_cache(maxsize=1)
 def audit_template():
     groups = defaultdict(list)
-    rules, dispatch = {}, defaultdict(set)
+    rules, dispatch, variables = {}, defaultdict(set), {}
     for row in FORMS.strip().splitlines():
         key, context, form = row.split(' ', 2)
         key = 'v1_' + key
@@ -133,15 +185,28 @@ def audit_template():
 
         def capture(match):
             field, pattern = match.groups()
-            pattern = PATTERNS.get(pattern, f'(?:{pattern})') if pattern else '[^ ]+'
-            return '{{ ' + field + ' | re("' + pattern + '") }}'
+            pattern = field_pattern(field, pattern)
+            name = variables.setdefault(pattern, f'V1_PATTERN_{len(variables)}')
+            return '{{ ' + field + ' | re("' + name + '") }}'
 
-        groups[key].append(
-            'VRPROW ' + context + ' {{ row_id | re("[0-9]+") }} '
-            + TOKEN.sub(capture, form) + ' VRPEND'
-        )
+        def render(token):
+            if TOKEN.fullmatch(token):
+                return TOKEN.sub(capture, token)
+            if any(char.isdecimal() for char in token):
+                # TTP 0.10 generalizes digits in template literals. Make
+                # these tokens uncaptured patterns with exact spelling.
+                pattern = re.escape(token)
+                name = variables.setdefault(pattern, f'V1_PATTERN_{len(variables)}')
+                return '{{ ignore("' + name + '") }}'
+            return token
+
+        groups[key].append(' '.join((
+            'VRPROW', render(context), '{{ row_id | re("[0-9]+") }}',
+            *(render(token) for token in form.split()), 'VRPEND',
+        )))
     source = '\n'.join(
         f'<group name="{key}*" method="table">\n' + '\n'.join(rows) + '\n</group>'
         for key, rows in groups.items()
     )
-    return rules, dispatch, source
+    definitions = '\n'.join(f'{name} = {pattern!r}' for pattern, name in variables.items())
+    return rules, dispatch, f'<vars>\n{definitions}\n</vars>\n{source}'

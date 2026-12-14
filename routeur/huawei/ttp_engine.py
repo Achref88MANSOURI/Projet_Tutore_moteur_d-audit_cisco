@@ -7,12 +7,39 @@ from functools import lru_cache
 from pathlib import Path
 from xml.etree import ElementTree
 import json
+import re
 from .catalog import BY_ID
 
 TEMPLATE_DIR = Path(__file__).resolve().parent.parent / 'templates' / 'huawei_vrp8'
 
 class TTPError(RuntimeError):
     pass
+
+
+@lru_cache(maxsize=32)
+def exact_literals(template):
+    """Protect numeric literals in checked-in row templates on the audit path."""
+    variables = {}
+
+    def protect(match):
+        pattern = re.escape(match[0])
+        name = variables.setdefault(pattern, f'AUDIT_LITERAL_{len(variables)}')
+        return '{{ ignore("' + name + '") }}'
+
+    def row(line):
+        pieces = re.split(r'(\{\{.*?\}\})', line)
+        return ''.join(part if i % 2 else re.sub(r'\S*\d\S*', protect, part)
+                       for i, part in enumerate(pieces))
+
+    result = '\n'.join(row(line) if line.lstrip().startswith('VRPROW ') else line
+                       for line in template.splitlines())
+    if variables:
+        definitions = '\n'.join(f'{name} = {pattern!r}' for pattern, name in variables.items())
+        if '</vars>' in result:
+            return result.replace('</vars>', definitions + '\n</vars>', 1)
+        return '<vars>\n' + definitions + '\n</vars>\n' + result
+    return result
+
 
 @lru_cache(maxsize=1)
 def load_templates():
@@ -56,7 +83,8 @@ def extract_candidates(rows, *, root_lines=None, credentials=None, audit_v1=Fals
         from .v1_syntax import audit_template
         extra_rules, extra_dispatch, source = audit_template()
         rules = {**rules, **extra_rules}
-        templates = {**templates, 'audit_v1.ttp': source}
+        templates = {file: exact_literals(template) for file, template in templates.items()}
+        templates['audit_v1.ttp'] = source
         manifest = {**manifest, **{
             key: {'template': 'audit_v1.ttp', 'context': rule.context}
             for key, rule in extra_rules.items()

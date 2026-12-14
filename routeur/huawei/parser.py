@@ -175,6 +175,13 @@ def parse_huawei(text: str, *, platform=None, release=None, export_kind='unknown
             if not 3000 <= stack[-1].args['id'] <= 3999:
                 issues.append(f'INVALID_CONTEXT:{i}')
                 statement = statement.model_copy(update={'status': 'invalid', 'args': {}})
+        if statement.status == 'recognized' and (
+            (statement.command in ('v1_mbgp_limit', 'v1_mbgp_import', 'v1_mbgp_export')
+             and stack[-1].command != 'v1_bgp_multicast')
+            or (statement.command == 'v1_bgp_export' and stack[-1].args.get('family') != 'unicast')
+        ):
+            issues.append(f'INVALID_CONTEXT:{i}')
+            statement = statement.model_copy(update={'status': 'invalid', 'args': {}})
         statements.append(statement)
         stack.append(statement)
         if not parents and not indent and s.startswith(_BLOCK_PREFIXES):
@@ -220,12 +227,19 @@ def _statement(line, parents, indent, marker, text, matches, credentials, issues
         issues.append(f'AMBIGUOUS_TTP_MATCH:{line}')
         return Statement(status='invalid', **fields)
     if not matches:
+        # The System Management guide describes info-center as the logging
+        # namespace. Record only this bounded token, never an opaque operand.
+        words = text.split(maxsplit=2)
+        offset = int(bool(words) and words[0] == 'undo')
+        if audit_v1 and not indent and not marker and len(words) > offset and words[offset] == 'info-center':
+            fields['impact_namespace'] = 'info-center'
         return Statement(status='unknown', **fields)
     rule, captures = matches[0]
     try:
         args = typed(rule, captures, audit_v1=audit_v1)
-    except (ValueError, KeyError, TypeError):
-        issues.append(f'INVALID_ARGUMENT:{line}')
+    except (ValueError, KeyError, TypeError) as exc:
+        code = 'INVALID_CAPTURE_DOMAIN' if exc.args == ('CAPTURE_DOMAIN',) else 'INVALID_ARGUMENT'
+        issues.append(f'{code}:{line}')
         return Statement(status='invalid', command=rule.id, **fields)
     if credentials.matches(captures) or credentials.matches(args):
         issues.append(f'PROTECTED_ARGUMENT:{line}')

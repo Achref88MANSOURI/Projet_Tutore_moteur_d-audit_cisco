@@ -45,7 +45,7 @@ INVENTORY = {
     'MP-13': 'snmp_v3_user snmp_v3_user_group snmp_v3_user_acl snmp_v3_auth_cipher snmp_v3_privacy_cipher v1_usm_inline',
     'MP-14': 'snmp_v3_group',
     'MP-17': 'ntp_key v1_ntp_key_extra',
-    'MP-20': 'syslog_host v1_loghost_tls v1_loghost_udp',
+    'MP-20': 'syslog_host v1_loghost_tls v1_loghost_udp v1_loghost_options',
     'CP-06': 'v1_dcn v1_dcn_auth',
     'DP-14': 'ipv6',
 }
@@ -69,6 +69,22 @@ def require(condition, reason='APPLICABILITY_UNRESOLVED'):
         raise Unresolved(reason)
 
 
+def collector_target(args):
+    return {'instance_publique': 'public', 'ipv4_collecteur': args['address'],
+            'port_si_précisé': args.get('port'), 'canal_si_précisé': args.get('channel')}
+
+
+def policy_inventory(index, control, device):
+    """Inventories for controls whose scope includes every observed object."""
+    if control == 'MP-38':
+        for port, family, fact in index.netconf_paths():
+            yield {'device_id': device, 'port': port, 'famille_ou_non_précisée': family}, fact
+    elif control == 'MP-30':
+        for fact in index.find('ntp_server ntp_server_plain', ()):
+            yield {'device_id': device, 'instance_publique': 'public',
+                   'ipv4_serveur': fact.value['address']}, fact
+
+
 def core_targets(index, control, device):
     key = INVENTORY.get(control)
     if not key:
@@ -90,8 +106,9 @@ def core_targets(index, control, device):
         elif control == 'MP-17':
             target = {'id_clé': args['id']}
         elif control == 'MP-20':
-            target = {'instance_publique': 'public', 'ipv4_collecteur': args['address'],
-                      'port_si_précisé': None, 'canal_si_précisé': None}
+            if 'vpn_instance' in args:
+                continue
+            target = collector_target(args)
         else:
             line = fact.scope[-1]
             interface = index.by_line.get(line)
@@ -237,18 +254,21 @@ def management(index, control, target, param):
             index.get('ntp_trusted', (), id=identity)
         return key
     if control == 'MP-19':
-        facts = index.find(INVENTORY['MP-20'], ())
+        facts = [f for f in index.find(INVENTORY['MP-20'], ()) if 'vpn_instance' not in f.value]
         index.note(facts)
         try:
             return sorted({ipv4(f.value['address']) for f in facts})
         except ValueError:
             raise Unresolved('COLLECTOR_ADDRESS_UNQUALIFIED') from None
     if control == 'MP-20':
-        fact = index.one(index.find(INVENTORY[control], (), address=target['ipv4_collecteur']))
-        if fact.key == 'v1_loghost_udp':
+        fact = index.one([f for f in index.find(INVENTORY[control], (), address=target['ipv4_collecteur'])
+                          if 'vpn_instance' not in f.value and f.value.get('port') == target['port_si_précisé']
+                          and f.value.get('channel') == target['canal_si_précisé']])
+        if fact.key == 'v1_loghost_udp' or fact.value.get('transport') == 'udp':
             return 'udp'
-        if fact.key == 'v1_loghost_tls':
-            index.get('v1_ssl_policy', (), name=fact.value['name'])
+        ssl = fact.value['name'] if fact.key == 'v1_loghost_tls' else fact.value.get('ssl_policy')
+        if ssl:
+            index.get('v1_ssl_policy', (), name=ssl)
             return 'tcp_ssl_bound'
         raise Unresolved('SYSLOG_TRANSPORT_NOT_EXPLICIT')
     if control in ('MP-32', 'MP-33'):
@@ -285,6 +305,7 @@ def forwarding(index, control, target, param):
     if control == 'DP-03':
         return index.traffic_path(scope)
     if control == 'DP-06':
+        require(not index.find('v1_stp_off', scope), 'STP_EXPLICITLY_DISABLED')
         return index.get('v1_stp_guard', scope, 'guard')
     if control == 'DP-08':
         return index.get('v1_vsi_limit', index.scope('v1_vsi_static', name=target['vsi']), 'count')

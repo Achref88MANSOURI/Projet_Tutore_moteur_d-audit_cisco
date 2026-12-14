@@ -1,0 +1,131 @@
+﻿id,command,view,controls,documentary_scope,before,after,result,source
+CMD-CDFB869FCD,crypto weak-algorithm disable,système,MP-01,"Catalogue V1, domaine explicite",CFG-01 CFG-03 CFG-04 CFG-05,CFG-01 CFG-03 CFG-04 CFG-05,trace corroboree,W0
+CMD-89419510E9,undo crypto weak-algorithm disable,système,MP-01,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,W0
+CMD-9AFAB8AF70,undo telnet server enable,système,MP-02,"Catalogue V1, domaine explicite",CFG-01 CFG-03 CFG-04 CFG-05 CFG-15,CFG-01 CFG-03 CFG-04 CFG-05 CFG-15,trace corroboree,W0
+CMD-CFA9E72342,telnet server enable,système,MP-02,"Catalogue V1, domaine explicite",CFG-02,CFG-02,trace corroboree,W0
+CMD-5F848DEB19,undo telnet ipv6 server enable,système,MP-03,"Catalogue V1, domaine explicite",CFG-01 CFG-02 CFG-03 CFG-04 CFG-05,CFG-01 CFG-02 CFG-03 CFG-04 CFG-05,trace corroboree,W0
+CMD-E71DA8F504,telnet ipv6 server enable,système,MP-03,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,W0
+CMD-F8A0D96F1B,authentication-mode aaa,système > user-interface con 0,MP-04,"Catalogue V1, domaine explicite",CFG-01 CFG-02 CFG-03 CFG-04 CFG-05,CFG-01 CFG-02 CFG-03 CFG-04 CFG-05,trace corroboree,W0
+CMD-8E7AAF5ADE,authentication-mode password,système > user-interface con 0,MP-04,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,W0
+CMD-315CB03202,protocol inbound ssh,système > user-interface vty <début> <fin>,MP-05,"Catalogue V1, domaine explicite",CFG-01 CFG-03 CFG-04 CFG-05,CFG-01 CFG-03 CFG-04 CFG-05,trace corroboree,W0
+CMD-31BB608B48,protocol inbound telnet,système > user-interface vty <début> <fin>,MP-05,"Catalogue V1, domaine explicite",CFG-02,CFG-02,trace corroboree,W0
+CMD-4760F22058,protocol inbound all,système > user-interface vty <début> <fin>,MP-05,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,W0
+CMD-446D7E6646,authentication-mode aaa,système > user-interface vty <début> <fin>,MP-06,"Catalogue V1, domaine explicite",CFG-01 CFG-02 CFG-03 CFG-04 CFG-05,CFG-01 CFG-02 CFG-03 CFG-04 CFG-05,trace corroboree,W0
+CMD-0534E8F83C,authentication-mode password,système > user-interface vty <début> <fin>,MP-06,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,W0
+CMD-E0998B88DD,idle-timeout <minutes> [ <secondes> ],système > user-interface vty <début> <fin>,MP-07,"Catalogue V1, domaine explicite",CFG-01 CFG-02 CFG-03 CFG-04 CFG-05,CFG-01 CFG-02 CFG-03 CFG-04 CFG-05,trace corroboree,W0
+CMD-5B8CD08161,idle-timeout <minutes> [ <secondes> ],système > user-interface con 0,MP-07,"Catalogue V1, domaine explicite",CFG-01 CFG-02 CFG-03 CFG-04 CFG-05,CFG-01 CFG-02 CFG-03 CFG-04 CFG-05,trace corroboree,W0
+CMD-BD8B54D39E,undo ftp server,système,MP-08,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,W0
+CMD-70BAEBC4D2,ftp server enable,système,MP-08,"Catalogue V1, domaine explicite",CFG-02,CFG-02,trace corroboree,W0
+CMD-3E9A5F3468,undo ftp ipv6 server,système,MP-09,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,W0
+CMD-D5F83C551A,ftp ipv6 server enable,système,MP-09,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,W0
+CMD-46559648DC,local-user <compte> service-type ssh,système > aaa,MP-10,"Catalogue V1, domaine explicite",CFG-01 CFG-03 CFG-04 CFG-05,CFG-01 CFG-03 CFG-04 CFG-05,trace corroboree,W0
+CMD-FF3859D072,local-user <compte> service-type telnet,système > aaa,MP-10,"Catalogue V1, domaine explicite",CFG-02,CFG-02,trace corroboree,W0
+CMD-439E4B8D60,snmp-agent usm-user v3 <utilisateur> authentication-mode <algorithme> cipher <secret>,système,MP-12,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,M
+CMD-34233BC78A,snmp-agent usm-user v3 <utilisateur> <groupe> authentication-mode <auth> <secret> [ privacy-mode <priv> <secret> ],système,MP-12 MP-13,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,M
+CMD-FD05068F86,snmp-agent usm-user v3 <utilisateur> group <groupe>,système,MP-12 MP-13,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,M
+CMD-E1A538D564,snmp-agent group v3 <groupe> { privacy | authentication | noauthentication } [ <options> ],système,MP-12 MP-13 MP-14,"Catalogue V1, domaine explicite",CFG-03 CFG-04 CFG-05,CFG-03 CFG-04 CFG-05,trace corroboree,M
+CMD-1C077F502F,snmp-agent usm-user v3 <utilisateur> privacy-mode <algorithme> cipher <secret>,système,MP-13,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,M
+CMD-7E03D50C00,ntp-service authentication-keyid <id> authentication-mode <algorithme> { <secret> | cipher <secret> },système,MP-17 MP-18,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,M
+CMD-6D417E796B,ntp-service unicast-server <ipv4> [ authentication-keyid <id> ],système,MP-18 MP-30,"Catalogue V1, domaine explicite",CFG-01 CFG-02 CFG-03 CFG-04 CFG-05 CFG-15,CFG-01 CFG-02 CFG-03 CFG-04 CFG-05 CFG-15,trace corroboree,M
+CMD-23782404B9,ntp-service trusted authentication-keyid <id>,système,MP-18,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,M
+CMD-6DA3D24DBD,ntp-service authentication enable,système,MP-18,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,M
+CMD-9D3205E186,info-center loghost <ipv4> [ <options> ],système,MP-19,"IPv4 et options born?es, identit? IP/port/canal/instance",,CFG-01 CFG-03 CFG-04 CFG-05 CFG-06 CFG-07 CFG-08 CFG-09 CFG-10 CFG-15,trace corroboree,M
+CMD-0B2259C551,info-center loghost <ipv4> transport tcp ssl-policy <politique>,système,MP-20,"IPv4 et options born?es, identit? IP/port/canal/instance",,,non exerc? par les 15 captures,M
+CMD-0D97E1C372,info-center loghost <ipv4> transport udp,système,MP-20,"IPv4 et options born?es, identit? IP/port/canal/instance",,,non exerc? par les 15 captures,M
+CMD-C1A7AAA152,ssl policy <politique>,système,MP-20,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,M
+CMD-7F591012C1,ssh server cipher <algorithmes…>,système,MP-21,"Catalogue V1, domaine explicite",CFG-01 CFG-03 CFG-04 CFG-05,CFG-01 CFG-03 CFG-04 CFG-05,trace corroboree,W0
+CMD-464F5006F9,ssh server hmac <algorithmes…>,système,MP-22,"Catalogue V1, domaine explicite",CFG-01 CFG-03 CFG-04 CFG-05,CFG-01 CFG-03 CFG-04 CFG-05,trace corroboree,W0
+CMD-57FC3A9830,ssh server key-exchange <algorithmes…>,système,MP-23,"Catalogue V1, domaine explicite",CFG-01 CFG-03 CFG-04 CFG-05,CFG-01 CFG-03 CFG-04 CFG-05,trace corroboree,W0
+CMD-94B53D677C,ssh server publickey <algorithmes…>,système,MP-24,"Catalogue V1, domaine explicite",CFG-01 CFG-03 CFG-04 CFG-05,CFG-01 CFG-03 CFG-04 CFG-05,trace corroboree,W0
+CMD-E3B304E334,ssh server acl <acl>,système,MP-25,"Catalogue V1, domaine explicite",CFG-01 CFG-03 CFG-04 CFG-05,CFG-01 CFG-03 CFG-04 CFG-05,trace corroboree,I / W0
+CMD-1C8FC8AF16,acl number <acl>,système,MP-25 MP-26 MP-31 CP-04 CP-05 CP-09 CP-11 CP-12 CP-14 CP-15 CP-17 CP-23 CP-24 CP-25 CP-26 CP-27 DP-03,"Catalogue V1, domaine explicite",CFG-01 CFG-02 CFG-03 CFG-04 CFG-05 CFG-06 CFG-07 CFG-09 CFG-10 CFG-11 CFG-13 CFG-15,CFG-01 CFG-02 CFG-03 CFG-04 CFG-05 CFG-06 CFG-07 CFG-09 CFG-10 CFG-11 CFG-13 CFG-15,trace corroboree,I / W0 / W3
+CMD-A51057A6B4,acl <acl>,système,MP-25 MP-26 MP-31 CP-04 CP-05 CP-09 CP-11 CP-12 CP-14 CP-15 CP-17 CP-23 CP-24 CP-25 CP-26 CP-27 DP-03,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,I
+CMD-2A61387996,rule <numéro> { permit | deny } source <ipv4> <masque>,système > acl <acl>,MP-25 MP-26 MP-31 CP-04 CP-05 CP-09 CP-17 CP-23 CP-24 CP-25 CP-26 CP-27,"Catalogue V1, domaine explicite",CFG-01 CFG-02 CFG-03 CFG-04 CFG-05 CFG-06 CFG-07 CFG-09 CFG-10 CFG-15,CFG-01 CFG-02 CFG-03 CFG-04 CFG-05 CFG-06 CFG-07 CFG-09 CFG-10 CFG-15,trace corroboree,I
+CMD-9E6A6B668D,rule <numéro> permit source any,système > acl <acl>,MP-25 MP-26 MP-31 CP-04 CP-05 CP-09 CP-17 CP-23 CP-24 CP-25 CP-26 CP-27,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,I
+CMD-258013CB62,acl <acl> inbound,système > user-interface vty <début> <fin>,MP-26,"Catalogue V1, domaine explicite",CFG-01 CFG-03 CFG-04 CFG-05,CFG-01 CFG-03 CFG-04 CFG-05,trace corroboree,I / W0
+CMD-9E40EC62D0,ssh server-source -i <interface>,système,MP-27,"Catalogue V1, domaine explicite",CFG-01 CFG-03 CFG-05,CFG-01 CFG-03 CFG-05,trace corroboree,W0
+CMD-A6D45D371E,ssh server-source all-interface,système,MP-27,"Catalogue V1, domaine explicite",CFG-04,CFG-04,trace corroboree,W0
+CMD-B2CF4263A0,snmp-agent protocol source-interface <interface>,système,MP-28,"Catalogue V1, domaine explicite",CFG-03 CFG-04 CFG-05,CFG-03 CFG-04 CFG-05,trace corroboree,M
+CMD-76A37F80F9,snmp-agent protocol source-status all-interface,système,MP-28,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,M
+CMD-B09BDDEEC3,ntp-service server source-interface <interface>,système,MP-29,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,M
+CMD-84031A2EDE,ntp-service server source-interface all enable,système,MP-29,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,M
+CMD-04AF363E9A,ntp-service access peer <acl>,système,MP-31,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,M
+CMD-7A2E0FA0AE,snmp-agent blacklist user-block failed-times <nombre> period <minutes>,système,MP-32,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,M
+CMD-548FA97450,undo snmp-agent blacklist user-block disable,système,MP-32 MP-33,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,M
+CMD-88CCC97F6E,snmp-agent blacklist user-block reactive <minutes>,système,MP-33,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,M
+CMD-07F1D15E38,snmp-agent password min-length <longueur>,système,MP-34,"Catalogue V1, domaine explicite",CFG-03 CFG-04 CFG-05,CFG-03 CFG-04 CFG-05,trace corroboree,M
+CMD-D0B330C37E,ssh user <utilisateur> authentication-type rsa,système,MP-35,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,W0
+CMD-97209BB53B,ssh user <utilisateur> authentication-type password,système,MP-35,"Catalogue V1, domaine explicite",CFG-01 CFG-03 CFG-04 CFG-05,CFG-01 CFG-03 CFG-04 CFG-05,trace corroboree,W0
+CMD-411D7D1C61,snetconf [ ipv4 | ipv6 ] server enable,système,MP-38,"Catalogue V1, domaine explicite",CFG-05,CFG-05,trace corroboree,M
+CMD-E809C4607A,protocol inbound ssh [ ipv4 | ipv6 ] port 830,système > netconf,MP-38,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,M
+CMD-128C707925,peer <ipv4> route-limit <maximum> [ <pourcentage> ] [ alert-only | idle-forever | idle-timeout <minutes> ],système > bgp <asn> > ipv4-family multicast,CP-03,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,W3
+CMD-68D49BC51C,peer <ipv4> as-number <as_distant>,système > bgp <asn>,CP-03 CP-04 CP-05,"Catalogue V1, domaine explicite",CFG-07 CFG-10 CFG-15,CFG-07 CFG-10 CFG-15,trace corroboree,W3
+CMD-88827EEEE6,peer <ipv4> enable,système > bgp <asn> > ipv4-family multicast,CP-03 CP-04 CP-05,"Catalogue V1, domaine explicite",CFG-10,CFG-10,trace corroboree,W3
+CMD-4DCA050269,peer <ipv4> filter-policy <acl> import,système > bgp <asn> > ipv4-family multicast,CP-04,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,W3
+CMD-98308E00B0,peer <ipv4> filter-policy <acl> export,système > bgp <asn> > ipv4-family multicast,CP-05,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,W3
+CMD-4ABB45C4FC,dcn ospf authentication-mode { md5 | hmac-md5 | hmac-sha256 } [ <id> { plain <secret> | [ cipher ] <secret> } ],système > interface <interface>,CP-06,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,M
+CMD-7AD8464F11,dcn ospf authentication-mode simple [ [ plain ] <secret> | cipher <secret> ],système > interface <interface>,CP-06,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,M
+CMD-04C32D457C,dcn ospf authentication-mode null,système > interface <interface>,CP-06,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,M
+CMD-7BFE9CF4D4,dcn,système > interface <interface>,CP-06,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,M
+CMD-014B0F1EA7,pim neighbor-policy <acl>,système > interface <interface>,CP-09,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,W3
+CMD-301AAD9D54,pim sm,système > interface <interface>,CP-09 CP-11,"Catalogue V1, domaine explicite",CFG-08 CFG-10,CFG-08 CFG-10,trace corroboree,W3
+CMD-3E3632C870,pim join-policy <acl>,système > interface <interface>,CP-11,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,W3
+CMD-70A92297ED,rule <numéro> permit ip source <ipv4> <masque> destination <ipv4> <masque>,système > acl <acl>,CP-11 CP-12 CP-14 CP-15,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,W3
+CMD-2803EB9B69,register-policy <acl>,système > pim,CP-12,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,W3
+CMD-64C83E1401,peer <ipv4> sa-policy import acl <acl>,système > msdp,CP-14,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,W3
+CMD-BC70A44EF3,peer <ipv4> connect-interface <interface>,système > msdp,CP-14 CP-15 CP-16,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,W3
+CMD-4158304DB5,peer <ipv4> sa-policy export acl <acl>,système > msdp,CP-15,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,W3
+CMD-ADDEAB597A,peer <ipv4> sa-cache-maximum <limite>,système > msdp,CP-16,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,W3
+CMD-9422E10CF0,igmp group-policy <acl>,système > interface <interface>,CP-17,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,W3
+CMD-17F9EAED9A,igmp enable,système > interface <interface>,CP-17,"Catalogue V1, domaine explicite",CFG-08 CFG-10,CFG-08 CFG-10,trace corroboree,W3
+CMD-C55D25659C,mld group-policy <acl>,système > interface <interface>,CP-20,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,W3
+CMD-8063D4D7E3,mld enable,système > interface <interface>,CP-20,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,W3
+CMD-88EED5E328,ipv6 enable,système > interface <interface>,CP-20 DP-09 DP-12 DP-17 DP-18 DP-20 DP-21 DP-22 DP-23,"Catalogue V1, domaine explicite",CFG-12 CFG-15,CFG-12 CFG-15,trace corroboree,I
+CMD-1005F88D13,acl ipv6 [ number ] <acl>,système,CP-20,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,W3
+CMD-C48926E3DC,rule [ <numéro> ] { deny | permit } [ source <ipv6> <longueur> ],système > acl ipv6 <acl>,CP-20,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,W3
+CMD-125F959AA3,filter-policy acl <acl> export,système > ospf <processus>,CP-23,"Catalogue V1, domaine explicite",CFG-06 CFG-10,CFG-06 CFG-10,trace corroboree,I
+CMD-6A6761EE13,filter-policy acl <acl> export,système > bgp <asn> > ipv4-family unicast,CP-24,"Catalogue V1, domaine explicite",CFG-07 CFG-10 CFG-15,CFG-07 CFG-10 CFG-15,trace corroboree,I
+CMD-25FAFEAD21,whitelist acl <acl>,système > cpu-defend policy <politique>,CP-25,"Catalogue V1, domaine explicite",CFG-09,CFG-09,trace corroboree,I
+CMD-EEBF7D78BB,blacklist acl <acl>,système > cpu-defend policy <politique>,CP-26,"Catalogue V1, domaine explicite",CFG-09,CFG-09,trace corroboree,I
+CMD-A36623E821,user-defined-flow <flux> acl <acl>,système > cpu-defend policy <politique>,CP-27,"Catalogue V1, domaine explicite",CFG-09,CFG-09,trace corroboree,I
+CMD-E6F1B56B2B,shutdown,système > interface <interface>,DP-01,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,W4
+CMD-CD265257FE,undo shutdown,système > interface <interface>,DP-01,"Catalogue V1, domaine explicite",CFG-11 CFG-12 CFG-13 CFG-14 CFG-15,CFG-11 CFG-12 CFG-13 CFG-14 CFG-15,trace corroboree,W4
+CMD-BA368D04EA,traffic-policy <politique> inbound,système > interface <interface>,DP-03,"Catalogue V1, domaine explicite",CFG-11 CFG-13 CFG-15,CFG-11 CFG-13 CFG-15,trace corroboree,I
+CMD-5576C7E174,traffic policy <politique> share-mode,système,DP-03,Identit? de politique; mode partag? explicite pour DP-03,,,non exerc? par les 15 captures,I
+CMD-974161B6EB,classifier <classe> behavior <action> [ precedence <ordre> ],système > traffic policy <politique>,DP-03,"Catalogue V1, domaine explicite",CFG-11 CFG-13 CFG-15,CFG-11 CFG-13 CFG-15,trace corroboree,I
+CMD-FFD6C3D651,traffic classifier <classe> operator { and | or },système,DP-03,"Catalogue V1, domaine explicite",CFG-11 CFG-13 CFG-15,CFG-11 CFG-13 CFG-15,trace corroboree,I
+CMD-9433EE3F43,if-match acl <acl>,système > traffic classifier <classe>,DP-03,"Catalogue V1, domaine explicite",CFG-11 CFG-13 CFG-15,CFG-11 CFG-13 CFG-15,trace corroboree,I
+CMD-9EE07F4195,traffic behavior <action>,système,DP-03,"Catalogue V1, domaine explicite",CFG-11 CFG-13 CFG-15,CFG-11 CFG-13 CFG-15,trace corroboree,I
+CMD-C40E2FF4D4,rule <numéro> { permit | deny } ip source <ipv4> <masque>,système > acl <acl>,DP-03,"Catalogue V1, domaine explicite",CFG-11 CFG-13,CFG-11 CFG-13,trace corroboree,I
+CMD-D2C37CB0FB,arp broadcast-send maximum <plafond>,système,DP-04,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,I
+CMD-F50BA44DEB,arp broadcast-send maximum <plafond>,système > interface <interface>,DP-04,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,I
+CMD-E8168BA519,stp root-protection,système > interface <interface>,DP-06,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,W2
+CMD-E0A7966481,stp loop-protection,système > interface <interface>,DP-06,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,W2
+CMD-24F3A70706,mac-limit maximum <maximum> rate <débit>,système > vsi <vsi> static,DP-08,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,W2
+CMD-916A5A4EA8,ipv6 nd hop-limit <limite>,système,DP-09,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,I
+CMD-D1A4BE3314,undo ipv6 nd ra halt,système > interface <interface>,DP-09,"Catalogue V1, domaine explicite",CFG-12 CFG-15,CFG-12 CFG-15,trace corroboree,I
+CMD-04BE0A97C5,ip binding vpn-instance <vrf>,système > interface <interface>,DP-10,"Catalogue V1, domaine explicite",CFG-13,CFG-13,trace corroboree,W2 / W3
+CMD-3C9D7C20E5,ip vpn-instance <vrf>,système,DP-10 DP-11,"Catalogue V1, domaine explicite",CFG-13,CFG-13,trace corroboree,W2
+CMD-35FE76B005,route-distinguisher <rd>,système > ip vpn-instance <vrf> > ipv4-family,DP-11,"Catalogue V1, domaine explicite",CFG-13,CFG-13,trace corroboree,W2
+CMD-1AA4634247,ipv6 nd security strict,système > interface <interface>,DP-12,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,I
+CMD-47E93C2C5A,undo ipv6 nd security strict,système > interface <interface>,DP-12,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,I
+CMD-D8990B3516,ipv6 address <adresse>/<préfixe>,système > interface <interface>,DP-14,"Catalogue V1, domaine explicite",CFG-12 CFG-15,CFG-12 CFG-15,trace corroboree,I / W3
+CMD-8B41BC920B,ipv4 reassembling timeout <secondes>,système,DP-15,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,I
+CMD-A8C85E9A27,tcp min-mss <minimum>,système,DP-16,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,I
+CMD-C93FA25E9E,tcp max-mss <maximum>,système,DP-16,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,I
+CMD-BE9554F918,ipv6 nd neighbor-limit <maximum>,système > interface <interface>,DP-17,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,I
+CMD-2490C7B06D,ipv6 nd { na | ns | ra | rs } anti-attack rate-limit <limite>,système > interface <interface>,DP-18,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,I
+CMD-84CA5B8BD3,ipv6 nd { na | ns | ra | rs } anti-attack rate-limit <limite>,système,DP-18,"Catalogue V1, domaine explicite",CFG-12 CFG-15,CFG-12 CFG-15,trace corroboree,I
+CMD-436AB23F41,ipv6 nd dad detect rate-limit <limite>,système,DP-19,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,I
+CMD-1F53C2AD3F,ipv6 nd dad detect disable,système,DP-19,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,I
+CMD-81AD3394CB,ipv6 extension-header routing routing-type { all | <code> } { deny | permit },système,DP-20,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,I
+CMD-96689E8487,ipv6 extension-header routing routing-type { all | <code> } { deny | permit },système > interface <interface>,DP-20,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,I
+CMD-B674B3F749,ipv6 extension-header hop-by-hop option-code { all | <code> } { deny | permit },système,DP-21,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,I
+CMD-75CBC4AF07,ipv6 extension-header hop-by-hop option-code { all | <code> } { deny | permit },système > interface <interface>,DP-21,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,I
+CMD-C6EC5D4182,ipv6 extension-header destination option-code { all | <code> } { deny | permit },système,DP-22,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,I
+CMD-1F7A2BBD48,ipv6 extension-header destination option-code { all | <code> } { deny | permit },système > interface <interface>,DP-22,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,I
+CMD-669B732CE4,ipv6 nd security key-length { minimum <minimum> | maximum <maximum> } *,système > interface <interface>,DP-23,"Catalogue V1, domaine explicite",,,non exerc? par les 15 captures,I
+,vlan batch <id> [ to <id> ] ?,syst?me ou vue indiqu?e,,Contexte natif d?clar? et typ?,,,t?moin logiciel; pas de nouveau contr?le,"LAN Access R023, IP Services R023 p. 73"
+,stp enable,syst?me ou vue indiqu?e,,Contexte natif d?clar? et typ?,,,t?moin logiciel; pas de nouveau contr?le,LAN Access R023 p. 251
+,interface > stp disable,syst?me ou vue indiqu?e,,Contexte natif d?clar? et typ?,,,t?moin logiciel; pas de nouveau contr?le,LAN Access R023 p. 251
+,traffic policy <nom> > share-mode,syst?me ou vue indiqu?e,,Contexte natif d?clar? et typ?,,,t?moin logiciel; pas de nouveau contr?le,IP Services R023 pp. 210?214

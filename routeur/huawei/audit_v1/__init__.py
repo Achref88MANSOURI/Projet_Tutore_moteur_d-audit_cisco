@@ -12,7 +12,8 @@ from ..privacy import Credentials
 from ..v1_facts import FactIndex, Unresolved
 from .catalogue import BENCHMARK_ID, load_catalogue
 from .policy import policies_for
-from .rules import IMPLEMENTED, Excluded, core_targets, observe
+from .qualification import qualify
+from .rules import IMPLEMENTED, Excluded, core_targets, observe, policy_inventory
 
 Verdict = Literal['PASS', 'FAIL', 'NOT_APPLICABLE', 'NOT_VERIFIABLE']
 VERDICTS = ('PASS', 'FAIL', 'NOT_APPLICABLE', 'NOT_VERIFIABLE')
@@ -26,6 +27,7 @@ REASONS = {
     'DEVICE_ID_UNRESOLVED': 'Le sysname nécessaire au rapprochement de politique reste à établir.',
     'POLICY_MISSING_OR_INVALID': 'Le profil local ou un paramètre requis manque ou ne respecte pas son schéma.',
     'POLICY_TARGET_MISSING': 'Le profil ne fournit aucune cible pour cet équipement et ce contrôle.',
+    'OBSERVED_TARGET_POLICY_MISSING': 'Un objet observé dans le périmètre ne possède aucune ligne de politique.',
     'POLICY_DUPLICATE_TARGET': 'Plusieurs lignes de politique désignent la même cible.',
     'POLICY_EXCLUDED': 'Le profil local atteste une dérogation approuvée pour cette cible.',
     'QUALIFIED_INVENTORY_EMPTY': 'L’inventaire qualifié ne contient aucun objet concerné.',
@@ -42,6 +44,7 @@ class ObjectResult(Model):
     object: dict[str, JsonValue]
     status: Verdict
     reason: str
+    qualification_reasons: tuple[str, ...] = ()
     explanation: str = ''
     observed: JsonValue = None
     expected: JsonValue = None
@@ -115,18 +118,7 @@ def compare(control, value, expected):
 
 
 def qualified_capture(configuration):
-    parsed = configuration.parsed
-    if not parsed.platform_qualified:
-        return 'PLATFORM_OR_RELEASE_UNQUALIFIED'
-    if not (parsed.capture_echo_seen and parsed.export_kind == 'include-default'
-            and parsed.declared_complete and parsed.terminator_seen):
-        return 'CAPTURE_SOURCE_OR_COMPLETENESS_UNPROVEN'
-    if configuration.inheritance_status != 'not_observed':
-        return 'INHERITANCE_UNRESOLVED'
-    if parsed.issues or any(s.marker or s.status not in ('recognized', 'structure', 'metadata')
-                            for s in parsed.statements):
-        return 'CAPTURE_CONTAINS_UNQUALIFIED_LINES'
-    return None
+    return next(iter(qualify(configuration).reasons), None)
 
 
 def assess_object(index, control, target, params, state, origin):
@@ -168,19 +160,24 @@ def evaluate_control(index, control, schema, device, profile, gate):
                 return [ObjectResult(object={}, status='NOT_APPLICABLE', reason='QUALIFIED_INVENTORY_EMPTY')]
             rows = [(target, {}, None, None) for target in targets]
         results = [assess_object(index, control, *row) for row in rows]
-        if check == 'MP-38':
-            covered = {(r.object['port'], r.object['famille_ou_non_précisée'])
-                       for r in results if 'port' in r.object}
-            for p, f, fact in index.netconf_paths():
-                if (p, f) not in covered:
-                    results.append(ObjectResult(
-                        object={'device_id': device, 'port': p, 'famille_ou_non_précisée': f},
-                        status='NOT_VERIFIABLE', reason='NETCONF_PATH_POLICY_MISSING', lines=fact.lines,
-                    ))
+        covered = {frozenset(r.object.items()) for r in results}
+        missing = {}
+        for target, fact in policy_inventory(index, check, device):
+            identity = frozenset(target.items())
+            if identity not in covered:
+                missing.setdefault(identity, set()).update(fact.lines)
+        for identity, lines in missing.items():
+            results.append(ObjectResult(object=dict(sorted(identity)), status='NOT_VERIFIABLE',
+                                        reason='OBSERVED_TARGET_POLICY_MISSING', lines=tuple(sorted(lines))))
         return results
     except Unresolved as exc:
         return [ObjectResult(object={}, status='NOT_VERIFIABLE', reason=str(exc),
                              lines=tuple(sorted(index.lines)))]
+
+
+def aggregate_statuses(statuses):
+    return next((value for value in ('FAIL', 'NOT_VERIFIABLE', 'PASS', 'NOT_APPLICABLE')
+                 if value in statuses), 'NOT_VERIFIABLE')
 
 
 def _evaluate(configuration, profile, credentials):
@@ -188,7 +185,7 @@ def _evaluate(configuration, profile, credentials):
     if set(IMPLEMENTED) != {c['control_id'] for c in controls}:
         raise ValueError('HUAWEI_RULE_REGISTRY_MISMATCH')
     index = FactIndex(configuration)
-    gate = qualified_capture(configuration)
+    qualification = qualify(configuration)
     device = None
     try:
         device = index.get('hostname', ())
@@ -199,8 +196,16 @@ def _evaluate(configuration, profile, credentials):
     for control in controls:
         check = control['control_id']
         schema = schemas.get(check)
-        control_gate = gate or ('DEVICE_ID_UNRESOLVED' if schema and device is None and check != 'DP-19' else None)
-        objects = evaluate_control(index, control, schema, device, profile, control_gate)
+        reasons, lines = qualification.for_control(control)
+        if schema and device is None and check != 'DP-19':
+            reasons += ('DEVICE_ID_UNRESOLVED',)
+        if reasons:
+            if schema and (not isinstance(profile, dict) or profile.get('profile_version') != '1.0'):
+                reasons += ('POLICY_MISSING_OR_INVALID',)
+            objects = [ObjectResult(object={}, status='NOT_VERIFIABLE', reason=reasons[0],
+                                    qualification_reasons=reasons, lines=lines)]
+        else:
+            objects = evaluate_control(index, control, schema, device, profile, None)
         for i, obj in enumerate(objects):
             update = {'explanation': REASONS.get(obj.reason, obj.reason.replace('_', ' ').capitalize())}
             if credentials.matches(obj.object):
@@ -211,7 +216,7 @@ def _evaluate(configuration, profile, credentials):
                     update[field] = '[masqué]'
             objects[i] = obj.model_copy(update=update)
         statuses = {obj.status for obj in objects}
-        status = next(result for result in ('FAIL', 'NOT_VERIFIABLE', 'PASS', 'NOT_APPLICABLE') if result in statuses)
+        status = aggregate_statuses(statuses)
         counts[status] += 1
         reasons = ' '.join(dict.fromkeys(obj.explanation for obj in objects if obj.status == status))
         evidence = [{'json_pointer': f'/findings/{len(findings)}/objects/{i}',
@@ -237,7 +242,9 @@ def _evaluate(configuration, profile, credentials):
                   source={'model': parsed.platform, 'release': parsed.release,
                           'observed_release': parsed.observed_release, 'export_kind': parsed.export_kind,
                           'capture_echo_seen': parsed.capture_echo_seen, 'declared_complete': parsed.declared_complete,
-                          'terminator_seen': parsed.terminator_seen, 'qualification_issue': gate,
+                          'terminator_seen': parsed.terminator_seen,
+                          'qualification_issue': next(iter(qualification.reasons), None),
+                          'qualification_issues': list(qualification.reasons),
                           'unqualified_line_count': len(unqualified), 'first_unqualified_lines': unqualified[:50]},
                   counts=counts, findings=findings)
 

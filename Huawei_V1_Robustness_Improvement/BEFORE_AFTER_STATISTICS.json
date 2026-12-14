@@ -1,0 +1,284 @@
+{
+  "before": {
+    "corpus": {
+      "disponibles": 15,
+      "testees": 15,
+      "reussies": 15,
+      "interrompues": 0,
+      "fichiers": 56,
+      "lignes": 784
+    },
+    "parsing": {
+      "lexical_context_ok": 487,
+      "unknown": 76,
+      "incorrect": 2,
+      "directives": 565,
+      "trace_rows": 565,
+      "comparaisons_contextes": 565,
+      "erreurs_contexte": 0,
+      "partiellement_extraites": 0,
+      "couples_catalogue_presents": 53,
+      "couples_extraits": 52,
+      "couples_catalogue_total": 126
+    },
+    "normalisation": {
+      "measured_value_checks": 217,
+      "measured_values_ok": 217,
+      "traceable_directives": 487,
+      "missing_directives": 76,
+      "reference_facts_workflow": 20,
+      "unresolved_reference_facts_workflow": 20,
+      "reference_facts": 20,
+      "unresolved_candidates": 22,
+      "incorrect_directives": 2,
+      "unresolved_reference_facts": 3
+    },
+    "audit": {
+      "workflow_evaluations": 1035,
+      "verdicts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 0,
+        "NOT_VERIFIABLE": 1035
+      },
+      "comparateurs_executés": 0,
+      "resultats_par_mode": {
+        "ORACLE_LOCAL": {
+          "comparable": 0,
+          "accord": 0,
+          "ecart": 0,
+          "non_validables": 112
+        },
+        "SONDE_LOCALE_SANS_QUALIFICATION": {
+          "comparable": 32,
+          "accord": 32,
+          "ecart": 0,
+          "non_validables": 0
+        },
+        "WORKFLOW_SOURCE": {
+          "comparable": 1035,
+          "accord": 1035,
+          "ecart": 0,
+          "non_validables": 0
+        }
+      },
+      "metriques": {
+        "findings_with_references": 1035,
+        "findings_with_remediation": 1035,
+        "findings_with_capture_proof": 0,
+        "findings_with_policy_proof": 0,
+        "oracle_evidence_line_mismatches": 0,
+        "oracle_evidence_lines": 199,
+        "rapports_html_rendus": 15
+      }
+    },
+    "couverture": {
+      "controles": 69,
+      "sorties": 69,
+      "couverture_directionnelle": 34,
+      "sans_directive_principale": 35,
+      "verdicts_substantiels_workflow_verifies": 0,
+      "qualification_source_verifiee": 69,
+      "controles_sondes_verifies": 11,
+      "controles_sondes_multiscenarios": 6,
+      "controles_sondes_plusieurs_verdicts": 3,
+      "controles_touches": 69,
+      "controles_touches_techniques": 30
+    },
+    "anomalies": {
+      "causes_distinctes": 21,
+      "lignes_par_registre": {
+        "parsing": 78,
+        "normalisation": 27,
+        "audit": 68
+      },
+      "categories": {
+        "INPUT": 2,
+        "PREPROCESSING": 0,
+        "PARSING": 13,
+        "NORMALIZATION": 1,
+        "REFERENCE_RESOLUTION": 2,
+        "POLICY": 1,
+        "AUDIT_LOGIC": 0,
+        "APPLICABILITY": 1,
+        "AGGREGATION": 0,
+        "CATALOG": 0,
+        "INTEGRATION": 1,
+        "UNKNOWN": 0
+      },
+      "occurrences_par_cause": {
+        "ACL": 17,
+        "ADV": 6,
+        "ARP_AUX": 9,
+        "CAND": 7,
+        "DCN": 1,
+        "GATE": 15,
+        "LOG": 22,
+        "LOG_AUX": 9,
+        "MIB_AUX": 3,
+        "NTP_AUX": 6,
+        "ORA": 15,
+        "OSPF_AUX": 1,
+        "PATH": 6,
+        "PIM_AUX": 2,
+        "POL": 15,
+        "RA": 13,
+        "REX": 4,
+        "SRC": 15,
+        "SSH": 2,
+        "STP_AUX": 1,
+        "VLAN": 4
+      }
+    },
+    "regression_suite_existante": {
+      "passed": 1010,
+      "failed": 10,
+      "skipped": 5
+    }
+  },
+  "after": {
+    "corpus": {
+      "disponibles": 15,
+      "testees": 15,
+      "reussies": 15,
+      "interrompues": 0,
+      "fichiers": 56,
+      "lignes": 784
+    },
+    "parsing": {
+      "lexical_context_ok": 502,
+      "unknown": 63,
+      "directives": 565,
+      "trace_rows": 565,
+      "comparaisons_contextes": 565,
+      "erreurs_contexte": 0,
+      "partiellement_extraites": 0,
+      "couples_catalogue_presents": 53,
+      "couples_extraits": 53,
+      "couples_catalogue_total": 126
+    },
+    "normalisation": {
+      "measured_value_checks": 217,
+      "measured_values_ok": 217,
+      "traceable_directives": 502,
+      "missing_directives": 63,
+      "reference_facts_workflow": 20,
+      "unresolved_reference_facts_workflow": 20,
+      "reference_facts": 20,
+      "unresolved_candidates": 19
+    },
+    "audit": {
+      "workflow_evaluations": 1035,
+      "verdicts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 0,
+        "NOT_VERIFIABLE": 1035
+      },
+      "comparateurs_executés": 0,
+      "resultats_par_mode": {
+        "ORACLE_LOCAL": {
+          "comparable": 0,
+          "accord": 0,
+          "ecart": 0,
+          "non_validables": 112
+        },
+        "SONDE_LOCALE_SANS_QUALIFICATION": {
+          "comparable": 32,
+          "accord": 32,
+          "ecart": 0,
+          "non_validables": 0
+        },
+        "WORKFLOW_SOURCE": {
+          "comparable": 1035,
+          "accord": 1035,
+          "ecart": 0,
+          "non_validables": 0
+        }
+      },
+      "metriques": {
+        "findings_with_references": 1035,
+        "findings_with_remediation": 1035,
+        "findings_with_policy_proof": 0,
+        "oracle_evidence_line_mismatches": 0,
+        "oracle_evidence_lines": 199,
+        "rapports_html_rendus": 15,
+        "findings_with_blocking_source_lines": 765
+      }
+    },
+    "couverture": {
+      "controles": 69,
+      "sorties": 69,
+      "couverture_directionnelle": 34,
+      "sans_directive_principale": 35,
+      "verdicts_substantiels_workflow_verifies": 0,
+      "qualification_source_verifiee": 69,
+      "controles_sondes_verifies": 11,
+      "controles_sondes_multiscenarios": 6,
+      "controles_sondes_plusieurs_verdicts": 3,
+      "controles_touches": 69,
+      "controles_touches_techniques": 22
+    },
+    "anomalies": {
+      "causes_distinctes": 19,
+      "lignes_par_registre": {
+        "parsing": 63,
+        "normalisation": 19,
+        "audit": 68
+      },
+      "categories": {
+        "INPUT": 2,
+        "PREPROCESSING": 0,
+        "PARSING": 10,
+        "NORMALIZATION": 1,
+        "REFERENCE_RESOLUTION": 2,
+        "POLICY": 1,
+        "AUDIT_LOGIC": 0,
+        "APPLICABILITY": 1,
+        "AGGREGATION": 0,
+        "CATALOG": 0,
+        "INTEGRATION": 1,
+        "UNKNOWN": 1
+      },
+      "occurrences_par_cause": {
+        "ACL": 17,
+        "ADV": 6,
+        "ANC": 1,
+        "ARP_AUX": 9,
+        "CAND": 7,
+        "DCN": 1,
+        "GATE": 15,
+        "LOG": 10,
+        "LOG_AUX": 9,
+        "MIB_AUX": 3,
+        "NTP_AUX": 6,
+        "ORA": 15,
+        "OSPF_AUX": 1,
+        "PATH": 3,
+        "PIM_AUX": 2,
+        "POL": 15,
+        "RA": 13,
+        "SRC": 15,
+        "SSH": 2
+      }
+    },
+    "regression_suite_existante": {
+      "passed": 1010,
+      "failed": 10,
+      "skipped": 5
+    },
+    "additional_tests": {
+      "new_robustness": 111,
+      "targeted_huawei_junos_total": 283,
+      "cisco_verdict_applicability_equal": 528
+    }
+  },
+  "denominators": {
+    "directives": 565,
+    "catalogue_commandes_vues": 126,
+    "catalogue_controles": 69,
+    "executions_de_controle": 1035,
+    "valeurs_normalisees_verifiees": 217,
+    "sondes_conditionnelles": 32
+  }
+}

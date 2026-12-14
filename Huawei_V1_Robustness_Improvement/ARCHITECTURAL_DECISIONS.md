@@ -1,0 +1,9 @@
+# Décisions d’architecture
+
+1. **TTP reste le seul reconnaisseur.** Le générateur rend les domaines complexes sous forme de variables TTP. Les chiffres littéraux sont transmis explicitement au moteur comme motifs non capturés. Le chemin d’audit applique également cette protection aux lignes tabulaires des templates historiques.
+2. **Validation après extraction.** Les formes déclarées fournissent les domaines et ensembles de champs pour valider les captures. Le typage traite adresses, bornes numériques et cohérence des segments VLAN ou options Syslog. Une erreur de capture devient un diagnostic expurgé.
+3. **Résolution séparée.** L’identité Syslog conserve instance, IP, canal et port déclarés. La relation ACL exige un objet unique et un sous-ensemble qualifié. La relation de trafic vérifie explicitement le mode, le couple et la classe. Les intervalles VLAN sont conservés sans expansion par ligne et indexés sur leur domaine borné.
+4. **Qualification conservatrice.** Modèle, release, provenance, complétude, structure et héritage gardent leurs contrôles. Le seul domaine fermé localisé actuellement est `info-center`. Un inconnu en racine, sans descendants ou marqueur, affecte les fiches dont les directives ou relations déclarent ce domaine. Un inconnu d’une autre famille, un parent opaque ou une structure invalide reste global. L’audit reçoit la classe de portée et des numéros de ligne.
+5. **Politique par objet.** Les inventaires de serveurs horaires et de chemins NETCONF sont rapprochés des cibles de politique. Une omission devient indéterminée. Les contrôles dépendant d’un rôle approuvé continuent de prendre leur périmètre dans le profil. Le comparateur n’invente pas l’usage d’une interface ou d’un voisin.
+
+Le contrat commun Cisco/Juniper et les formats d’entrée restent les références existantes. Les codes de qualification cumulés sont ajoutés au rapport Huawei et la première raison conserve son rôle pour les consommateurs existants.

@@ -1,5 +1,6 @@
 """Conservative normalization of declarations; no default injection or audit."""
 from collections import defaultdict, Counter
+from itertools import islice
 from .models import Fact, HuaweiConfiguration, Parsed
 from .catalog import BY_ID
 from .projection import project
@@ -50,6 +51,30 @@ PER_OBJECT_KEY = {
 def interface_identity(name):
     return name.replace(' ', '').casefold()
 
+
+def index_vlan_batches(facts, statements, index):
+    """Sweep the bounded VLAN domain, retaining two witnesses for ambiguity."""
+    starts, ends = defaultdict(list), defaultdict(list)
+    for fact in facts:
+        if fact.key == 'v1_vlan_batch':
+            line = fact.lines[0]
+            for first, last in fact.value['ranges']:
+                starts[first].append(line)
+                ends[last + 1].append(line)
+    if not starts:
+        return
+    active = {}
+    for number in range(min(starts), max(ends)):
+        for line in ends.get(number, ()):
+            active.pop(line)
+        for line in starts.get(number, ()):
+            active[line] = statements[line]
+        if active:
+            detailed = index[('vlan', number)]
+            if not detailed or len(active) > 1:
+                detailed.extend(islice(active.values(), 2))
+
+
 def normalize_huawei(parsed: Parsed, *, validate_common=True, audit_v1=False):
     if not isinstance(parsed,Parsed): raise TypeError('EXPECTED_PARSED')
     issues=list(parsed.issues); facts=[]; scalars=defaultdict(list); refs=[]; scopes=defaultdict(list)
@@ -59,7 +84,7 @@ def normalize_huawei(parsed: Parsed, *, validate_common=True, audit_v1=False):
     if audit_v1:
         from .v1_syntax import audit_template
         rules = {**rules, **audit_template()[0]}
-        qualified_candidates = {'traffic_behavior', 'traffic_classifier_binding'}
+        qualified_candidates = {'traffic_policy', 'traffic_behavior', 'traffic_classifier_binding'}
 
     def qualified(command):
         return command in rules and (not rules[command].candidate_only or command in qualified_candidates)
@@ -75,6 +100,8 @@ def normalize_huawei(parsed: Parsed, *, validate_common=True, audit_v1=False):
         if parsed.platform_qualified and parsed.export_kind in ('all', 'inactive') and (s.marker=='*' or any(by_line[p].marker=='*' for p in scope if p in by_line)):
             state='offline'; origin='offline_marker'
         value=BOOLEAN.get(s.command,s.args)
+        if s.command in ('v1_stp_off', 'v1_stp_global_on'):
+            value = s.command == 'v1_stp_global_on'
         if s.command in ('hostname','vpn_binding'): value=s.args['name']
         if s.command=='interface_description': value=s.args['text']
         if s.command in ('interface_mtu','interface_ipv6_mtu'): value=s.args['mtu']
@@ -97,7 +124,7 @@ def normalize_huawei(parsed: Parsed, *, validate_common=True, audit_v1=False):
     # Repeated numbered ACL rules are ambiguous, even when their forms differ.
     acl_ids=defaultdict(list)
     for j,f in enumerate(facts):
-        if f.key in ('acl_rule','acl_any','acl_bare') and f.value.get('id') is not None:
+        if f.key in ('acl_rule','acl_any','acl_bare','v1_acl6_rule','v1_acl_advanced_source','v1_acl_advanced_pair') and f.value.get('id') is not None:
             acl_ids[(f.scope,f.value['id'])].append(j)
     for group in acl_ids.values():
         if len(group)>1:
@@ -129,6 +156,8 @@ def normalize_huawei(parsed: Parsed, *, validate_common=True, audit_v1=False):
     for s in parsed.statements:
         if s.status == 'recognized' and (s.command == 'ntp_key' or (audit_v1 and s.command == 'v1_ntp_key_extra')):
             index[('ntp_key', s.args['id'])].append(s)
+    if audit_v1:
+        index_vlan_batches(facts, by_line, index)
     duplicate_scopes=set()
     for group in index.values():
         if len(group)>1:

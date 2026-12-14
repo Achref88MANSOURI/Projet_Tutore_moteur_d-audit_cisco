@@ -8,6 +8,13 @@ from ..normalize import interface_identity
 INTEGER_KEYS = {'index_ligne', 'asn', 'processus_ospf', 'numéro_flux', 'port', 'code'}
 IP_KEYS = {'ipv4_serveur', 'pair_ipv4'}
 IDENTIFIER = re.compile(r'[\w./:@-]{1,128}')
+TARGET_DOMAINS = {
+    'famille_ou_non_précisée': ('ipv4', 'ipv6', 'unspecified'),
+    'type_nd': ('na', 'ns', 'ra', 'rs'), 'type_ligne': ('con', 'vty'),
+    'port': (22, 830), 'instance_publique': ('public',),
+    'instance_pim_publique': ('public',), 'ipv4_multicast': ('multicast',),
+    'ipv4_unicast': ('unicast',), 'famille_ipv4': ('ipv4',),
+}
 
 
 def read_policy(path):
@@ -19,8 +26,12 @@ def read_policy(path):
             result[key] = value
         return result
 
+    def invalid_constant(_):
+        raise ValueError('POLICY_INVALID_JSON_CONSTANT')
+
     try:
-        return json.loads(path.read_text(encoding='utf-8-sig'), object_pairs_hook=unique)
+        return json.loads(path.read_text(encoding='utf-8-sig'), object_pairs_hook=unique,
+                          parse_constant=invalid_constant)
     except ValueError:
         return None
 
@@ -59,6 +70,8 @@ def rd(value):
 
 
 def target_key(name, value):
+    if name in TARGET_DOMAINS and value not in TARGET_DOMAINS[name]:
+        raise ValueError
     if name == 'interface':
         return interface(value)
     if name in IP_KEYS:
@@ -68,12 +81,6 @@ def target_key(name, value):
         if type(value) is not int or not 0 <= value <= maximum:
             raise ValueError
         return value
-    if name == 'famille_ou_non_précisée' and value not in ('ipv4', 'ipv6', 'unspecified'):
-        raise ValueError
-    if name == 'type_nd' and value not in ('na', 'ns', 'ra', 'rs'):
-        raise ValueError
-    if name == 'type_ligne' and value not in ('con', 'vty'):
-        raise ValueError
     return identifier(value)
 
 
@@ -87,7 +94,7 @@ def parameter(spec, value):
         values = [parameter({'name': 'expected_interface' if name == 'slaac_interfaces' else '',
                              'type': item_kind, 'constraints': items if isinstance(items, list) else {}}, item)
                   for item in value]
-        if bounds.get('uniqueItems') and len(set(values)) != len(values):
+        if (bounds.get('uniqueItems') or name == 'slaac_interfaces') and len(set(values)) != len(values):
             raise ValueError
         return values
     if kind == 'object':

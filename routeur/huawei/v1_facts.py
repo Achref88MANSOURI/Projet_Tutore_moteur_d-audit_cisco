@@ -15,7 +15,12 @@ class FactIndex:
         self.scoped = defaultdict(list)
         self.by_line = {}
         self.interfaces = defaultdict(list)
+        self.uncertain_children = defaultdict(list)
         self.lines = set()
+        for statement in configuration.parsed.statements:
+            if statement.marker or statement.status not in ('recognized', 'structure', 'metadata'):
+                for parent in statement.parents:
+                    self.uncertain_children[parent].append(statement.line)
         for fact in configuration.facts:
             self.index[fact.key].append(fact)
             self.children[fact.scope].append(fact)
@@ -79,6 +84,7 @@ class FactIndex:
         if type(acl_id) is not int or not (3000 if kind == 'advanced' else 2000) <= acl_id <= (3999 if kind == 'advanced' else 2999):
             raise Unresolved('ACL_FAMILY_NOT_QUALIFIED')
         scope = self.scope('v1_acl6' if kind == 'ipv6' else 'acl', id=acl_id)
+        self.require_known_children(scope)
         rules = {'basic': {'acl_rule', 'acl_any'}, 'advanced': {'v1_acl_advanced_source', 'v1_acl_advanced_pair'},
                  'ipv6': {'v1_acl6_rule'}}[kind]
         facts = self.children[scope]
@@ -90,11 +96,25 @@ class FactIndex:
             raise Unresolved('ACL_EMPTY_AMBIGUOUS_OR_UNSUPPORTED')
         return acl_id
 
+    def require_known_children(self, scope):
+        if self.uncertain_children[scope[-1]]:
+            self.lines.update(self.uncertain_children[scope[-1]])
+            raise Unresolved('OBJECT_CHILDREN_UNQUALIFIED')
+
     def traffic_path(self, scope):
         name = self.get('v1_traffic_in', scope, 'name')
-        policy = self.scope('v1_traffic_shared', name=name)
+        definition = self.one(self.find('v1_traffic_shared traffic_policy', (), name=name),
+                              'OBJECT_MISSING_OR_AMBIGUOUS')
+        policy = (definition.lines[0],)
+        self.require_known_children(policy)
+        share = self.find('v1_traffic_share_on traffic_share_undo', policy)
+        self.note(share)
+        if (any(f.key == 'traffic_share_undo' for f in share)
+                or (definition.key != 'v1_traffic_shared' and not any(f.key == 'v1_traffic_share_on' for f in share))):
+            raise Unresolved('TRAFFIC_POLICY_MODE_UNQUALIFIED')
         pair = self.get('traffic_classifier_binding v1_traffic_pair', policy)
         classifier = self.scope('v1_traffic_class', name=pair['classifier'])
+        self.require_known_children(classifier)
         self.scope('traffic_behavior', name=pair['name'])
         acl = self.acl(self.get('v1_traffic_class_acl', classifier, 'id'), 'advanced')
         return {'policy_name': name, 'classifier': pair['classifier'], 'behavior': pair['name'], 'acl_id': acl}

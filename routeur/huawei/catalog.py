@@ -221,6 +221,9 @@ BY_ID = {r.id:r for r in RULES}
 def typed(rule, captures, *, audit_v1=False):
     a={k:v for k,v in captures.items() if v is not None}
     a.pop('neg',None)
+    if rule.id.startswith('v1_'):
+        from .v1_syntax import validate_captures
+        validate_captures(rule.id, a)
     for k in ('id','level','first','last','bits','asn','stratum','minutes','seconds','count','index'):
         if k in a: a[k]=int(a[k])
     if 'minutes' in a and 'seconds' in a and not 0<=a['seconds']<=59: raise ValueError('seconds')
@@ -300,12 +303,69 @@ def typed(rule, captures, *, audit_v1=False):
         for field in ('destination4', 'destination_mask'):
             if field in a:
                 a[field] = str(IPv4Address('0.0.0.0' if a[field] == '0' else a[field]))
+        if rule.id == 'v1_vlan_batch':
+            a['ranges'] = batch_vlan_ranges(a.pop('vlans'))
+        if rule.id == 'v1_loghost_options':
+            a.update(loghost_options(a.pop('options')))
     if rule.sensitive:
         fields = {'ntp_key': ('id','algorithm'), 'snmp_community': ('access',),
                   'snmp_v3_auth_cipher': ('name','algorithm'), 'snmp_v3_privacy_cipher': ('name','algorithm')}
         a = {field: a[field] for field in fields.get(rule.id, ())}
         a['credential_directive_present'] = True
     return a
+
+
+def batch_vlan_ranges(value):
+    tokens = value.split()
+    ranges = []
+    pos = 0
+    while pos < len(tokens):
+        first = last = int(tokens[pos])
+        pos += 1
+        if pos < len(tokens) and tokens[pos] == 'to':
+            last = int(tokens[pos + 1])
+            pos += 2
+        if not 1 <= first <= last <= 4094:
+            raise ValueError('vlan range')
+        ranges.append([first, last])
+    ranges.sort()
+    if any(previous[1] >= current[0] for previous, current in zip(ranges, ranges[1:])):
+        raise ValueError('overlapping vlan ranges')
+    return ranges
+
+
+def loghost_options(value):
+    from .v1_syntax import LOG_OPTIONS
+
+    tokens = iter(value.split())
+    options = {}
+    transport_end = False
+    for key in tokens:
+        if key in options:
+            raise ValueError('duplicate loghost option')
+        # SSL qualifiers are suffixes of the transport, not global options.
+        if key in ('ssl-policy', 'security', 'verify-dns-name'):
+            if options.get('transport') != 'tcp' or transport_end:
+                raise ValueError('unbound loghost SSL option')
+            if key != 'ssl-policy' and 'ssl-policy' not in options:
+                raise ValueError('unbound loghost SSL qualifier')
+        elif 'transport' in options:
+            transport_end = True
+        options[key] = next(tokens) if LOG_OPTIONS[key] else True
+    if ('public-net' in options and 'vpn-instance' in options
+            or 'local-time' in options and 'utc' in options):
+        raise ValueError('conflicting loghost options')
+    if 'port' in options:
+        options['port'] = int(options['port'])
+        if not 1 <= options['port'] <= 65535:
+            raise ValueError('invalid loghost port')
+    if 'source-ip' in options:
+        options['source_ip'] = str(IPv4Address(options.pop('source-ip')))
+    if 'vpn-instance' in options:
+        options['vpn_instance'] = options.pop('vpn-instance')
+    if 'ssl-policy' in options:
+        options['ssl_policy'] = options.pop('ssl-policy')
+    return options
 
 
 def route_tag(value):
