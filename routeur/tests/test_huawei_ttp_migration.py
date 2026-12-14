@@ -14,7 +14,7 @@ MIGRATION = TEMPLATE_DIR.parent.parent / 'docs/huawei/TTP_MIGRATION_MANIFEST.jso
 def test_catalog_and_template_inventory():
     manifest, dispatch, templates = load_templates()
     # Original migration inventory plus the exact-release H16 additions.
-    assert len(RULES) == len(BY_ID) == len(manifest) == 173
+    assert len(RULES) == len(BY_ID) == len(manifest) == 203
     assert len(templates) == 11
     migration = json.loads(MIGRATION.read_text(encoding='utf-8'))
     seen = set()

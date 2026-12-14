@@ -1,0 +1,154 @@
+{
+  "H": {
+    "source_id": "H",
+    "title": "Huawei NetEngine 8000 M14/M8/M4 • 23 Security Hardening Guide",
+    "version": "V800R022C10SPC500",
+    "source": "02_SOURCES/728101799-NetEngine-8000-M14-M8-and-M4-V800R022C10-Configuration-Guide-23-Security-Hardening-Guide.pdf",
+    "grade": "NORMATIVE_R022",
+    "sha256": "fdc6a014ffb284dd9f66f6db8a4da77e3ccb3c25ddad3d0ab6c13ea8d1930c3a",
+    "issue": "01",
+    "printed_to_pdf": 5
+  },
+  "M": {
+    "source_id": "M",
+    "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+    "version": "V800R023C00SPC500",
+    "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+    "grade": "R023_TARGET_PDF",
+    "sha256": "0024a860394f26ef273385170367be9906b876722b15e6fd3401382d1a545c4d",
+    "issue": "01",
+    "printed_to_pdf": 15
+  },
+  "I": {
+    "source_id": "I",
+    "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+    "version": "V800R023C00SPC500",
+    "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+    "grade": "R023_TARGET_PDF",
+    "sha256": "cfdbff2d17b0fdb794fb07521fba9ba0bf3912f5e53c10698f3b8445864d807c",
+    "issue": "01",
+    "printed_to_pdf": 8
+  },
+  "W0": {
+    "source_id": "W0",
+    "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+    "version": "V800R023C00SPC500",
+    "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+    "grade": "R023_TARGET_TRANSCRIPTION",
+    "sha256": null,
+    "issue": "01",
+    "evidence_origin": "01_CORE_61/DOCUMENTARY_EVIDENCE.json, compléments ciblés. Repères de ligne variables selon la copie."
+  },
+  "W2": {
+    "source_id": "W2",
+    "title": "Huawei NetEngine 8000 M14/M8/M4 • 05 LAN Access and MAN Access",
+    "version": "V800R023C00SPC500",
+    "source": "https://www.scribd.com/document/736277708/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-05-LAN-Access-and-MAN-Access",
+    "grade": "R023_TARGET_TRANSCRIPTION",
+    "sha256": null,
+    "issue": "01",
+    "evidence_origin": "01_CORE_61/DOCUMENTARY_EVIDENCE.json, compléments ciblés. Repères de ligne variables selon la copie."
+  },
+  "W3": {
+    "source_id": "W3",
+    "title": "Huawei NetEngine 8000 M14/M8/M4 • 09 IP Multicast",
+    "version": "V800R023C00SPC500",
+    "source": "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+    "grade": "R023_TARGET_TRANSCRIPTION",
+    "sha256": null,
+    "issue": "01",
+    "evidence_origin": "01_CORE_61/DOCUMENTARY_EVIDENCE.json, compléments ciblés. Repères de ligne variables selon la copie."
+  },
+  "W4": {
+    "source_id": "W4",
+    "title": "Huawei NetEngine 8000 M14/M8/M4 • 04 Interface and Data Link",
+    "version": "V800R023C00SPC500",
+    "source": "https://www.scribd.com/document/736277566/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-04-Interface-and-Data-Link",
+    "grade": "R023_TARGET_TRANSCRIPTION",
+    "sha256": null,
+    "issue": "01",
+    "evidence_origin": "01_CORE_61/DOCUMENTARY_EVIDENCE.json, compléments ciblés. Repères de ligne variables selon la copie."
+  },
+  "NDM": {
+    "source_id": "NDM",
+    "title": "DISA Network Device Management SRG",
+    "version": "V5R5",
+    "source": "02_SOURCES/Texte collé(20261213-153439).txt",
+    "grade": "DISA_EXPORT",
+    "sha256": "188fd1b93fd3e057641e569375ce99449d9b9f97a43bfc2f876dfac75921949e",
+    "index": "04_HISTORIQUE/506_fiches/RAW_DISA_NDM_REQUIREMENTS.csv"
+  },
+  "RTR": {
+    "source_id": "RTR",
+    "title": "DISA Router SRG",
+    "version": "V5R2",
+    "source": "02_SOURCES/router_security_requirements_guide.json",
+    "grade": "DISA_EXPORT",
+    "sha256": "df5ed6f38797201fc82a2d1ec7a697785d9581ffd96bfae8d7e6252e5777bc8f",
+    "index": "04_HISTORIQUE/506_fiches/RAW_DISA_ROUTER_REQUIREMENTS.csv"
+  },
+  "NIST": {
+    "source_id": "NIST",
+    "title": "Security and Privacy Controls for Information Systems and Organizations",
+    "version": "SP 800-53 Rev. 5",
+    "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+    "grade": "NORMATIVE",
+    "sha256": null
+  },
+  "RFC": {
+    "source_id": "RFC",
+    "title": "Deprecating Site Local Addresses",
+    "version": "RFC 3879, 2004",
+    "source": "https://www.rfc-editor.org/rfc/rfc3879.html",
+    "grade": "NORMATIVE",
+    "sha256": null
+  },
+  "AR": {
+    "source_id": "AR",
+    "title": "Guide de dépannage Huawei AR, autre gamme",
+    "version": "2025 selon le registre du dossier",
+    "source": "02_SOURCES/b7087dd544cd822cbc9adfc5a7d5dc4aa8f72c95f9fe97c1b2d9d82784f5770d.pdf",
+    "grade": "EXCLUDED_OTHER_PLATFORM",
+    "sha256": "b7087dd544cd822cbc9adfc5a7d5dc4aa8f72c95f9fe97c1b2d9d82784f5770d"
+  },
+  "MASTER": {
+    "source_id": "MASTER",
+    "title": "Huawei Work Master Evidence FINAL",
+    "version": "2026-12-13",
+    "source": "Huawei_Work_Master_Evidence_FINAL.zip",
+    "grade": "INPUT_INDEX",
+    "sha256": "e1812b4f45b340d7d8ff52fd5f1c38c6a0823cc811d40382b5262064fd659c1e"
+  },
+  "EV": {
+    "source_id": "EV",
+    "title": "COMMAND_EVIDENCE_INDEX.csv",
+    "version": "Dossier maître 2026-12-13",
+    "source": "00_START/COMMAND_EVIDENCE_INDEX.csv",
+    "grade": "INDEX_ONLY",
+    "sha256": "ae63cacaff28a6771622da09f1902930274224cf9d3e505b44d6c91356b83d2f"
+  },
+  "CORE": {
+    "source_id": "CORE",
+    "title": "CORE_CONTROLS.json",
+    "version": "Dossier maître 2026-12-13",
+    "source": "01_CORE_61/CORE_CONTROLS.json",
+    "grade": "INDEX_ONLY",
+    "sha256": "4f212efdb7e1b7c995fb1c9690e62460185c26cfb26d19aa5119588ea5435db3"
+  },
+  "GAP": {
+    "source_id": "GAP",
+    "title": "GAP_MATRIX_UPDATED.csv",
+    "version": "Dossier maître 2026-12-13",
+    "source": "03_EVIDENCE/02_web/GAP_MATRIX_UPDATED.csv",
+    "grade": "INDEX_ONLY",
+    "sha256": "cb2e309c605860bbbd3e9dc5717eb3ca28031ee3c1751e6a2b9936255b66cdce"
+  },
+  "HIST": {
+    "source_id": "HIST",
+    "title": "CONSOLIDATED_REQUIREMENTS.json",
+    "version": "Dossier maître 2026-12-13",
+    "source": "04_HISTORIQUE/506_fiches/CONSOLIDATED_REQUIREMENTS.json",
+    "grade": "INDEX_ONLY",
+    "sha256": "5a56e38719c674e124391ad059f6f24047bf60ca41fb304c35f3387a81450ed4"
+  }
+}

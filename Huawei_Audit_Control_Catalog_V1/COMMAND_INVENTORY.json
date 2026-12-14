@@ -1,0 +1,3424 @@
+[
+  {
+    "command_id": "CMD-CDFB869FCD",
+    "family": "crypto weak-algorithm disable",
+    "cli_context": "système",
+    "syntax": "crypto weak-algorithm disable",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-01"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L9681,9822 • p. 168 (pied L9714), p. 170 (pied L9856)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-89419510E9",
+    "family": "crypto weak-algorithm disable",
+    "cli_context": "système",
+    "syntax": "undo crypto weak-algorithm disable",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-01"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L9681,9822 • p. 168 (pied L9714), p. 170 (pied L9856)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-9AFAB8AF70",
+    "family": "telnet server enable",
+    "cli_context": "système",
+    "syntax": "undo telnet server enable",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-02"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L3645-3656,9623 • p. 66 (pied L3687), p. 167 (pied L9640)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-CFA9E72342",
+    "family": "telnet server enable",
+    "cli_context": "système",
+    "syntax": "telnet server enable",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-02"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L3645-3656,9623 • p. 66 (pied L3687), p. 167 (pied L9640)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-5F848DEB19",
+    "family": "telnet ipv6 server enable",
+    "cli_context": "système",
+    "syntax": "undo telnet ipv6 server enable",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-03"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L3645-3656,9624 • p. 66 (pied L3687), p. 167 (pied L9640)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-E71DA8F504",
+    "family": "telnet ipv6 server enable",
+    "cli_context": "système",
+    "syntax": "telnet ipv6 server enable",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-03"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L3645-3656,9624 • p. 66 (pied L3687), p. 167 (pied L9640)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-F8A0D96F1B",
+    "family": "authentication-mode",
+    "cli_context": "système > user-interface con 0",
+    "syntax": "authentication-mode aaa",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-04"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L2830,2879-2881,3504-3505,3539-3540 • p. 48 (pied L2845), p. 49 (pied L2883), p. 63 (pied L3517), p. 64 (pied L3574)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-8E7AAF5ADE",
+    "family": "authentication-mode",
+    "cli_context": "système > user-interface con 0",
+    "syntax": "authentication-mode password",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-04"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L2830,2879-2881,3504-3505,3539-3540 • p. 48 (pied L2845), p. 49 (pied L2883), p. 63 (pied L3517), p. 64 (pied L3574)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-315CB03202",
+    "family": "protocol inbound",
+    "cli_context": "système > user-interface vty <début> <fin>",
+    "syntax": "protocol inbound ssh",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-05"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L741-742,3848-3853,4162,5421-5430,9672 • p. 11 (pied L780), p. 69 (pied L3877), p. 74 (pied L4170), p. 95 (pied L5423), p. 168 (pied L9714)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-31BB608B48",
+    "family": "protocol inbound",
+    "cli_context": "système > user-interface vty <début> <fin>",
+    "syntax": "protocol inbound telnet",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-05"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L741-742,3848-3853,4162,5421-5430,9672 • p. 11 (pied L780), p. 69 (pied L3877), p. 74 (pied L4170), p. 95 (pied L5423), p. 168 (pied L9714)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-4760F22058",
+    "family": "protocol inbound",
+    "cli_context": "système > user-interface vty <début> <fin>",
+    "syntax": "protocol inbound all",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-05"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L741-742,3848-3853,4162,5421-5430,9672 • p. 11 (pied L780), p. 69 (pied L3877), p. 74 (pied L4170), p. 95 (pied L5423), p. 168 (pied L9714)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-446D7E6646",
+    "family": "authentication-mode",
+    "cli_context": "système > user-interface vty <début> <fin>",
+    "syntax": "authentication-mode aaa",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-06"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L741,3121,3161-3163,5434-5437 • p. 11 (pied L780), p. 54 (pied L3165), p. 96 (pied L5471)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-0534E8F83C",
+    "family": "authentication-mode",
+    "cli_context": "système > user-interface vty <début> <fin>",
+    "syntax": "authentication-mode password",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-06"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L741,3121,3161-3163,5434-5437 • p. 11 (pied L780), p. 54 (pied L3165), p. 96 (pied L5471)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-E0998B88DD",
+    "family": "idle-timeout",
+    "cli_context": "système > user-interface vty <début> <fin>",
+    "syntax": "idle-timeout <minutes> [ <secondes> ]",
+    "placeholders": [
+      "minutes",
+      "secondes"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-07"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L3539,2729-2737,3017-3034,4230,9671 • p. 64 (pied L3574), p. 47 (pied L2783), p. 52 (pied L3050), p. 75 (pied L4234), p. 168 (pied L9714)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-5B8CD08161",
+    "family": "idle-timeout",
+    "cli_context": "système > user-interface con 0",
+    "syntax": "idle-timeout <minutes> [ <secondes> ]",
+    "placeholders": [
+      "minutes",
+      "secondes"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-07"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L3539,2729-2737,3017-3034,4230,9671 • p. 64 (pied L3574), p. 47 (pied L2783), p. 52 (pied L3050), p. 75 (pied L4234), p. 168 (pied L9714)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-BD8B54D39E",
+    "family": "ftp server",
+    "cli_context": "système",
+    "syntax": "undo ftp server",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-08"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L6134-6135,6220-6222,9550 • p. 107 (pied L6136), p. 109 (pied L6258), p. 166 (pied L9587)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-70BAEBC4D2",
+    "family": "ftp server",
+    "cli_context": "système",
+    "syntax": "ftp server enable",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-08"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L6134-6135,6220-6222,9550 • p. 107 (pied L6136), p. 109 (pied L6258), p. 166 (pied L9587)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-3E9A5F3468",
+    "family": "ftp ipv6 server",
+    "cli_context": "système",
+    "syntax": "undo ftp ipv6 server",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-09"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L6134-6135,6220-6222 • p. 107 (pied L6136), p. 109 (pied L6258)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-D5F83C551A",
+    "family": "ftp ipv6 server",
+    "cli_context": "système",
+    "syntax": "ftp ipv6 server enable",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-09"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L6134-6135,6220-6222 • p. 107 (pied L6136), p. 109 (pied L6258)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-46559648DC",
+    "family": "local-user service-type",
+    "cli_context": "système > aaa",
+    "syntax": "local-user <compte> service-type ssh",
+    "placeholders": [
+      "compte"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-10"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L750,4185,4218 • p. 11 (pied L780), p. 75 (pied L4234)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-FF3859D072",
+    "family": "local-user service-type",
+    "cli_context": "système > aaa",
+    "syntax": "local-user <compte> service-type telnet",
+    "placeholders": [
+      "compte"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-10"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L750,4185,4218 • p. 11 (pied L780), p. 75 (pied L4234)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-439E4B8D60",
+    "family": "snmp-agent usm-user v3",
+    "cli_context": "système",
+    "syntax": "snmp-agent usm-user v3 <utilisateur> authentication-mode <algorithme> cipher <secret>",
+    "placeholders": [
+      "utilisateur",
+      "algorithme",
+      "secret"
+    ],
+    "secret_handling": "masquer avant stockage, ne conserver que la présence",
+    "controls": [
+      "MP-12"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 532-535,546 (PDF 547-550,561)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-34233BC78A",
+    "family": "snmp-agent usm-user v3",
+    "cli_context": "système",
+    "syntax": "snmp-agent usm-user v3 <utilisateur> <groupe> authentication-mode <auth> <secret> [ privacy-mode <priv> <secret> ]",
+    "placeholders": [
+      "utilisateur",
+      "groupe",
+      "auth",
+      "secret",
+      "priv"
+    ],
+    "secret_handling": "masquer avant stockage, ne conserver que la présence",
+    "controls": [
+      "MP-12",
+      "MP-13"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 532-535,546 (PDF 547-550,561)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-FD05068F86",
+    "family": "snmp-agent usm-user v3",
+    "cli_context": "système",
+    "syntax": "snmp-agent usm-user v3 <utilisateur> group <groupe>",
+    "placeholders": [
+      "utilisateur",
+      "groupe"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-12",
+      "MP-13"
+    ],
+    "uses": [
+      "liaison USM dans la représentation éclatée"
+    ],
+    "references": [
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 546 (PDF 561)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-E1A538D564",
+    "family": "snmp-agent group v3",
+    "cli_context": "système",
+    "syntax": "snmp-agent group v3 <groupe> { privacy | authentication | noauthentication } [ <options> ]",
+    "placeholders": [
+      "groupe",
+      "options"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-12",
+      "MP-13",
+      "MP-14"
+    ],
+    "uses": [
+      "résolution du groupe local",
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 533,546 (PDF 548,561)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-1C077F502F",
+    "family": "snmp-agent usm-user v3",
+    "cli_context": "système",
+    "syntax": "snmp-agent usm-user v3 <utilisateur> privacy-mode <algorithme> cipher <secret>",
+    "placeholders": [
+      "utilisateur",
+      "algorithme",
+      "secret"
+    ],
+    "secret_handling": "masquer avant stockage, ne conserver que la présence",
+    "controls": [
+      "MP-13"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 532-535,546 (PDF 547-550,561)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-7E03D50C00",
+    "family": "ntp-service authentication-keyid",
+    "cli_context": "système",
+    "syntax": "ntp-service authentication-keyid <id> authentication-mode <algorithme> { <secret> | cipher <secret> }",
+    "placeholders": [
+      "id",
+      "algorithme",
+      "secret"
+    ],
+    "secret_handling": "masquer avant stockage, ne conserver que la présence",
+    "controls": [
+      "MP-17",
+      "MP-18"
+    ],
+    "uses": [
+      "directive évaluée",
+      "définition de clé"
+    ],
+    "references": [
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 87-88,95 (PDF 102-103,110)"
+      },
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 87-88 (PDF 102-103)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-6D417E796B",
+    "family": "ntp-service unicast-server",
+    "cli_context": "système",
+    "syntax": "ntp-service unicast-server <ipv4> [ authentication-keyid <id> ]",
+    "placeholders": [
+      "ipv4",
+      "id"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-18",
+      "MP-30"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 73,87-88,95 (PDF 88,102-103,110)"
+      },
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 73,95 (PDF 88,110)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-23782404B9",
+    "family": "ntp-service trusted authentication-keyid",
+    "cli_context": "système",
+    "syntax": "ntp-service trusted authentication-keyid <id>",
+    "placeholders": [
+      "id"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-18"
+    ],
+    "uses": [
+      "identifiant explicitement approuvé"
+    ],
+    "references": [
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 88,95 (PDF 103,110)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-6DA3D24DBD",
+    "family": "ntp-service authentication enable",
+    "cli_context": "système",
+    "syntax": "ntp-service authentication enable",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-18"
+    ],
+    "uses": [
+      "activation positive"
+    ],
+    "references": [
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 87 (PDF 102)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-9D3205E186",
+    "family": "info-center loghost",
+    "cli_context": "système",
+    "syntax": "info-center loghost <ipv4> [ <options> ]",
+    "placeholders": [
+      "ipv4",
+      "options"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-19"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 732,740-741 (PDF 747,755-756)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-0B2259C551",
+    "family": "info-center loghost",
+    "cli_context": "système",
+    "syntax": "info-center loghost <ipv4> transport tcp ssl-policy <politique>",
+    "placeholders": [
+      "ipv4",
+      "politique"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-20"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 732,740-741 (PDF 747,755-756)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-0D97E1C372",
+    "family": "info-center loghost",
+    "cli_context": "système",
+    "syntax": "info-center loghost <ipv4> transport udp",
+    "placeholders": [
+      "ipv4"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-20"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 732,740-741 (PDF 747,755-756)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-C1A7AAA152",
+    "family": "ssl policy",
+    "cli_context": "système",
+    "syntax": "ssl policy <politique>",
+    "placeholders": [
+      "politique"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-20"
+    ],
+    "uses": [
+      "définition SSL locale"
+    ],
+    "references": [
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 740 (PDF 755)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-7F591012C1",
+    "family": "ssh server cipher",
+    "cli_context": "système",
+    "syntax": "ssh server cipher <algorithmes…>",
+    "placeholders": [
+      "algorithmes…"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-21"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L4699,4818 • p. 84 (pied L4734), p. 86 (pied L4851)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-464F5006F9",
+    "family": "ssh server hmac",
+    "cli_context": "système",
+    "syntax": "ssh server hmac <algorithmes…>",
+    "placeholders": [
+      "algorithmes…"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-22"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L4700,4819 • p. 84 (pied L4734), p. 86 (pied L4851)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-57FC3A9830",
+    "family": "ssh server key-exchange",
+    "cli_context": "système",
+    "syntax": "ssh server key-exchange <algorithmes…>",
+    "placeholders": [
+      "algorithmes…"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-23"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L4701,4820 • p. 84 (pied L4734), p. 86 (pied L4851)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-94B53D677C",
+    "family": "ssh server publickey",
+    "cli_context": "système",
+    "syntax": "ssh server publickey <algorithmes…>",
+    "placeholders": [
+      "algorithmes…"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-24"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L4702,4821 • p. 84 (pied L4734), p. 86 (pied L4851)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-E3B304E334",
+    "family": "ssh server acl",
+    "cli_context": "système",
+    "syntax": "ssh server acl <acl>",
+    "placeholders": [
+      "acl"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-25"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L4761,4780-4782 • p. 85 (pied L4801)"
+      },
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 210 (PDF 218)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-1C8FC8AF16",
+    "family": "acl",
+    "cli_context": "système",
+    "syntax": "acl number <acl>",
+    "placeholders": [
+      "acl"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-25",
+      "MP-26",
+      "MP-31",
+      "CP-04",
+      "CP-05",
+      "CP-09",
+      "CP-11",
+      "CP-12",
+      "CP-14",
+      "CP-15",
+      "CP-17",
+      "CP-23",
+      "CP-24",
+      "CP-25",
+      "CP-26",
+      "CP-27",
+      "DP-03"
+    ],
+    "uses": [
+      "définition ACL IPv4 numérique",
+      "définition ACL IPv4 avancée"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 224 (PDF 232)"
+      },
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L4332-4334 • p. 77 (pied L4344)"
+      },
+      {
+        "source_id": "W3",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 09 IP Multicast",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L14565-14566,14896-14897 • p. 284 (pied L14613), p. 288 (pied L14902)"
+      },
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "ACL VTY, exemple de configuration L4332–4334"
+      },
+      {
+        "source_id": "W3",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 09 IP Multicast",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "PIM Register, ACL avancée, L14565–14566 et L14896–14897"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-A51057A6B4",
+    "family": "acl",
+    "cli_context": "système",
+    "syntax": "acl <acl>",
+    "placeholders": [
+      "acl"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-25",
+      "MP-26",
+      "MP-31",
+      "CP-04",
+      "CP-05",
+      "CP-09",
+      "CP-11",
+      "CP-12",
+      "CP-14",
+      "CP-15",
+      "CP-17",
+      "CP-23",
+      "CP-24",
+      "CP-25",
+      "CP-26",
+      "CP-27",
+      "DP-03"
+    ],
+    "uses": [
+      "forme numérique sans number"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 210,223 (PDF 218,231)"
+      },
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 214 (PDF 222)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-2A61387996",
+    "family": "rule",
+    "cli_context": "système > acl <acl>",
+    "syntax": "rule <numéro> { permit | deny } source <ipv4> <masque>",
+    "placeholders": [
+      "numéro",
+      "ipv4",
+      "masque"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-25",
+      "MP-26",
+      "MP-31",
+      "CP-04",
+      "CP-05",
+      "CP-09",
+      "CP-17",
+      "CP-23",
+      "CP-24",
+      "CP-25",
+      "CP-26",
+      "CP-27"
+    ],
+    "uses": [
+      "forme de règle basique attestée"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 223-224 (PDF 231-232)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-9E6A6B668D",
+    "family": "rule",
+    "cli_context": "système > acl <acl>",
+    "syntax": "rule <numéro> permit source any",
+    "placeholders": [
+      "numéro"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-25",
+      "MP-26",
+      "MP-31",
+      "CP-04",
+      "CP-05",
+      "CP-09",
+      "CP-17",
+      "CP-23",
+      "CP-24",
+      "CP-25",
+      "CP-26",
+      "CP-27"
+    ],
+    "uses": [
+      "règle terminale documentée"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 223 (PDF 231)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-258013CB62",
+    "family": "acl inbound",
+    "cli_context": "système > user-interface vty <début> <fin>",
+    "syntax": "acl <acl> inbound",
+    "placeholders": [
+      "acl"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-26"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L4304,4332-4334 • p. 77 (pied L4344)"
+      },
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 210 (PDF 218)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-9E40EC62D0",
+    "family": "ssh server-source",
+    "cli_context": "système",
+    "syntax": "ssh server-source -i <interface>",
+    "placeholders": [
+      "interface"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-27"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L650,4753,9674 • p. 9 (pied L669), p. 85 (pied L4801), p. 168 (pied L9714)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-A6D45D371E",
+    "family": "ssh server-source",
+    "cli_context": "système",
+    "syntax": "ssh server-source all-interface",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-27"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L650,4753,9674 • p. 9 (pied L669), p. 85 (pied L4801), p. 168 (pied L9714)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-B2CF4263A0",
+    "family": "snmp-agent protocol",
+    "cli_context": "système",
+    "syntax": "snmp-agent protocol source-interface <interface>",
+    "placeholders": [
+      "interface"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-28"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 536 (PDF 551)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-76A37F80F9",
+    "family": "snmp-agent protocol",
+    "cli_context": "système",
+    "syntax": "snmp-agent protocol source-status all-interface",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-28"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 536 (PDF 551)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-B09BDDEEC3",
+    "family": "ntp-service server source-interface",
+    "cli_context": "système",
+    "syntax": "ntp-service server source-interface <interface>",
+    "placeholders": [
+      "interface"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-29"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 72 (PDF 87)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-84031A2EDE",
+    "family": "ntp-service server source-interface",
+    "cli_context": "système",
+    "syntax": "ntp-service server source-interface all enable",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-29"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 72 (PDF 87)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-04AF363E9A",
+    "family": "ntp-service access peer",
+    "cli_context": "système",
+    "syntax": "ntp-service access peer <acl>",
+    "placeholders": [
+      "acl"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-31"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 89-90 (PDF 104-105)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-7A2E0FA0AE",
+    "family": "snmp-agent blacklist user-block failed-times",
+    "cli_context": "système",
+    "syntax": "snmp-agent blacklist user-block failed-times <nombre> period <minutes>",
+    "placeholders": [
+      "nombre",
+      "minutes"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-32"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 541-542 (PDF 556-557)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-548FA97450",
+    "family": "undo snmp-agent blacklist user-block disable",
+    "cli_context": "système",
+    "syntax": "undo snmp-agent blacklist user-block disable",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-32",
+      "MP-33"
+    ],
+    "uses": [
+      "active le blocage des utilisateurs USM"
+    ],
+    "references": [
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 541-542 (PDF 556-557)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-88CCC97F6E",
+    "family": "snmp-agent blacklist user-block reactive",
+    "cli_context": "système",
+    "syntax": "snmp-agent blacklist user-block reactive <minutes>",
+    "placeholders": [
+      "minutes"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-33"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 541-542 (PDF 556-557)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-07F1D15E38",
+    "family": "snmp-agent password min-length",
+    "cli_context": "système",
+    "syntax": "snmp-agent password min-length <longueur>",
+    "placeholders": [
+      "longueur"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-34"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 530,532,546 (PDF 545,547,561)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-D0B330C37E",
+    "family": "ssh user authentication-type",
+    "cli_context": "système",
+    "syntax": "ssh user <utilisateur> authentication-type rsa",
+    "placeholders": [
+      "utilisateur"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-35"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L646,755,4694-4695 • p. 9 (pied L669), p. 11 (pied L780), p. 84 (pied L4734)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-97209BB53B",
+    "family": "ssh user authentication-type",
+    "cli_context": "système",
+    "syntax": "ssh user <utilisateur> authentication-type password",
+    "placeholders": [
+      "utilisateur"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-35"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W0",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 01 Basic Configuration",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L646,755,4694-4695 • p. 9 (pied L669), p. 11 (pied L780), p. 84 (pied L4734)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-411D7D1C61",
+    "family": "snetconf",
+    "cli_context": "système",
+    "syntax": "snetconf [ ipv4 | ipv6 ] server enable",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-38"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 638,659 (PDF 653,674)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-E809C4607A",
+    "family": "protocol inbound ssh port 830",
+    "cli_context": "système > netconf",
+    "syntax": "protocol inbound ssh [ ipv4 | ipv6 ] port 830",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "MP-38"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 638,659 (PDF 653,674)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-128C707925",
+    "family": "peer route-limit",
+    "cli_context": "système > bgp <asn> > ipv4-family multicast",
+    "syntax": "peer <ipv4> route-limit <maximum> [ <pourcentage> ] [ alert-only | idle-forever | idle-timeout <minutes> ]",
+    "placeholders": [
+      "ipv4",
+      "maximum",
+      "pourcentage",
+      "minutes"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "CP-03"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W3",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 09 IP Multicast",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "MBGP IPv4 multicast, p. 419 et 430, L22256–22295 et L22832–22838"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-68D49BC51C",
+    "family": "peer as-number",
+    "cli_context": "système > bgp <asn>",
+    "syntax": "peer <ipv4> as-number <as_distant>",
+    "placeholders": [
+      "ipv4",
+      "as_distant"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "CP-03",
+      "CP-04",
+      "CP-05"
+    ],
+    "uses": [
+      "déclaration du pair individuel"
+    ],
+    "references": [
+      {
+        "source_id": "W3",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 09 IP Multicast",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Pairs MBGP, p. 430, L22832–22838"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-88827EEEE6",
+    "family": "peer enable",
+    "cli_context": "système > bgp <asn> > ipv4-family multicast",
+    "syntax": "peer <ipv4> enable",
+    "placeholders": [
+      "ipv4"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "CP-03",
+      "CP-04",
+      "CP-05"
+    ],
+    "uses": [
+      "activation dans la bonne famille"
+    ],
+    "references": [
+      {
+        "source_id": "W3",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 09 IP Multicast",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Pairs MBGP, p. 430, L22832–22838"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-4DCA050269",
+    "family": "peer filter-policy",
+    "cli_context": "système > bgp <asn> > ipv4-family multicast",
+    "syntax": "peer <ipv4> filter-policy <acl> import",
+    "placeholders": [
+      "ipv4",
+      "acl"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "CP-04"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W3",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 09 IP Multicast",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L22221-22237,22832-22838 • p. 418 (pied L22240), p. 430 (pied L22839)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-98308E00B0",
+    "family": "peer filter-policy",
+    "cli_context": "système > bgp <asn> > ipv4-family multicast",
+    "syntax": "peer <ipv4> filter-policy <acl> export",
+    "placeholders": [
+      "ipv4",
+      "acl"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "CP-05"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W3",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 09 IP Multicast",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L22343-22358,22832-22838 • p. 420 (pied L22349), p. 430 (pied L22839)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-4ABB45C4FC",
+    "family": "dcn ospf authentication-mode",
+    "cli_context": "système > interface <interface>",
+    "syntax": "dcn ospf authentication-mode { md5 | hmac-md5 | hmac-sha256 } [ <id> { plain <secret> | [ cipher ] <secret> } ]",
+    "placeholders": [
+      "id",
+      "secret"
+    ],
+    "secret_handling": "masquer avant stockage, ne conserver que la présence",
+    "controls": [
+      "CP-06"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 851-852 (PDF 866-867)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-7AD8464F11",
+    "family": "dcn ospf authentication-mode",
+    "cli_context": "système > interface <interface>",
+    "syntax": "dcn ospf authentication-mode simple [ [ plain ] <secret> | cipher <secret> ]",
+    "placeholders": [
+      "secret"
+    ],
+    "secret_handling": "masquer avant stockage, ne conserver que la présence",
+    "controls": [
+      "CP-06"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 851-852 (PDF 866-867)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-04C32D457C",
+    "family": "dcn ospf authentication-mode",
+    "cli_context": "système > interface <interface>",
+    "syntax": "dcn ospf authentication-mode null",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "CP-06"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 851-852 (PDF 866-867)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-7BFE9CF4D4",
+    "family": "dcn",
+    "cli_context": "système > interface <interface>",
+    "syntax": "dcn",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "CP-06"
+    ],
+    "uses": [
+      "activation DCN sur le port"
+    ],
+    "references": [
+      {
+        "source_id": "M",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 02 System Management",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/941975095-NetEngine-8000M-R023-Guide-02-Management.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 851 (PDF 866)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-014B0F1EA7",
+    "family": "pim neighbor-policy",
+    "cli_context": "système > interface <interface>",
+    "syntax": "pim neighbor-policy <acl>",
+    "placeholders": [
+      "acl"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "CP-09"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W3",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 09 IP Multicast",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L11621-11623,14106-14108 • p. 231 (pied L11626), p. 276 (pied L14122)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-301AAD9D54",
+    "family": "pim sm",
+    "cli_context": "système > interface <interface>",
+    "syntax": "pim sm",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "CP-09",
+      "CP-11"
+    ],
+    "uses": [
+      "PIM-SM dans la même vue"
+    ],
+    "references": [
+      {
+        "source_id": "W3",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 09 IP Multicast",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L14106-14108 • p. 276 (pied L14122)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-3E3632C870",
+    "family": "pim join-policy",
+    "cli_context": "système > interface <interface>",
+    "syntax": "pim join-policy <acl>",
+    "placeholders": [
+      "acl"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "CP-11"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W3",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 09 IP Multicast",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L11922-11929,14106-14108 • p. 236 (pied L11929), p. 276 (pied L14122)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-70A92297ED",
+    "family": "rule",
+    "cli_context": "système > acl <acl>",
+    "syntax": "rule <numéro> permit ip source <ipv4> <masque> destination <ipv4> <masque>",
+    "placeholders": [
+      "numéro",
+      "ipv4",
+      "masque"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "CP-11",
+      "CP-12",
+      "CP-14",
+      "CP-15"
+    ],
+    "uses": [
+      "forme de règle avancée attestée"
+    ],
+    "references": [
+      {
+        "source_id": "W3",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 09 IP Multicast",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L14565-14566,14896-14897 • p. 284 (pied L14613), p. 288 (pied L14902)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-2803EB9B69",
+    "family": "register-policy",
+    "cli_context": "système > pim",
+    "syntax": "register-policy <acl>",
+    "placeholders": [
+      "acl"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "CP-12"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W3",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 09 IP Multicast",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L10388,14565-14569 • p. 207 (pied L10411), p. 284 (pied L14613)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-64C83E1401",
+    "family": "peer sa-policy import",
+    "cli_context": "système > msdp",
+    "syntax": "peer <ipv4> sa-policy import acl <acl>",
+    "placeholders": [
+      "ipv4",
+      "acl"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "CP-14"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W3",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 09 IP Multicast",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L19453-19456,20493-20494 • p. 369 (pied L19488), p. 386 (pied L20495)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-BC70A44EF3",
+    "family": "peer connect-interface",
+    "cli_context": "système > msdp",
+    "syntax": "peer <ipv4> connect-interface <interface>",
+    "placeholders": [
+      "ipv4",
+      "interface"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "CP-14",
+      "CP-15",
+      "CP-16"
+    ],
+    "uses": [
+      "pair MSDP et interface locale"
+    ],
+    "references": [
+      {
+        "source_id": "W3",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 09 IP Multicast",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Création du pair MSDP, étapes et scripts L18581, L20493–20494"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-4158304DB5",
+    "family": "peer sa-policy export",
+    "cli_context": "système > msdp",
+    "syntax": "peer <ipv4> sa-policy export acl <acl>",
+    "placeholders": [
+      "ipv4",
+      "acl"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "CP-15"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W3",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 09 IP Multicast",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L19494-19496,20493-20494 • p. 370 (pied L19539), p. 386 (pied L20495)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-ADDEAB597A",
+    "family": "peer sa-cache-maximum",
+    "cli_context": "système > msdp",
+    "syntax": "peer <ipv4> sa-cache-maximum <limite>",
+    "placeholders": [
+      "ipv4",
+      "limite"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "CP-16"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W3",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 09 IP Multicast",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L19295-19304,20493-20494 • p. 366 (pied L19343), p. 386 (pied L20495)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-9422E10CF0",
+    "family": "igmp group-policy",
+    "cli_context": "système > interface <interface>",
+    "syntax": "igmp group-policy <acl>",
+    "placeholders": [
+      "acl"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "CP-17"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W3",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 09 IP Multicast",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L2573,6131-6132 • p. 49 (pied L2605), p. 112 (pied L6148)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-17F9EAED9A",
+    "family": "igmp enable",
+    "cli_context": "système > interface <interface>",
+    "syntax": "igmp enable",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "CP-17"
+    ],
+    "uses": [
+      "activation IGMP"
+    ],
+    "references": [
+      {
+        "source_id": "W3",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 09 IP Multicast",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Exemple IGMP, L6131–6132"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-C55D25659C",
+    "family": "mld group-policy",
+    "cli_context": "système > interface <interface>",
+    "syntax": "mld group-policy <acl>",
+    "placeholders": [
+      "acl"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "CP-20"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W3",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 09 IP Multicast",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L96280-96285,81631-81635 • p. 1689 (pied L96285), p. 1469 (pied L81665)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-8063D4D7E3",
+    "family": "mld enable",
+    "cli_context": "système > interface <interface>",
+    "syntax": "mld enable",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "CP-20"
+    ],
+    "uses": [
+      "activation MLD"
+    ],
+    "references": [
+      {
+        "source_id": "W3",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 09 IP Multicast",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Configuration MLD, L81631–81635"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-88EED5E328",
+    "family": "ipv6 enable",
+    "cli_context": "système > interface <interface>",
+    "syntax": "ipv6 enable",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "CP-20",
+      "DP-09",
+      "DP-12",
+      "DP-17",
+      "DP-18",
+      "DP-20",
+      "DP-21",
+      "DP-22",
+      "DP-23"
+    ],
+    "uses": [
+      "activation IPv6 locale"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 121,138,144,147,634 (PDF 129,146,152,155,642)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-1005F88D13",
+    "family": "acl ipv6",
+    "cli_context": "système",
+    "syntax": "acl ipv6 [ number ] <acl>",
+    "placeholders": [
+      "acl"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "CP-20"
+    ],
+    "uses": [
+      "définition ACL6 numérique"
+    ],
+    "references": [
+      {
+        "source_id": "W3",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 09 IP Multicast",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "MLD group policy, p. 1689, L96256–96264"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-C48926E3DC",
+    "family": "rule",
+    "cli_context": "système > acl ipv6 <acl>",
+    "syntax": "rule [ <numéro> ] { deny | permit } [ source <ipv6> <longueur> ]",
+    "placeholders": [
+      "numéro",
+      "ipv6",
+      "longueur"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "CP-20"
+    ],
+    "uses": [
+      "atteste une règle ACL6, sans évaluer son effet"
+    ],
+    "references": [
+      {
+        "source_id": "W3",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 09 IP Multicast",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "MLD group policy, p. 1689, L96256–96264"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-125F959AA3",
+    "family": "filter-policy acl",
+    "cli_context": "système > ospf <processus>",
+    "syntax": "filter-policy acl <acl> export",
+    "placeholders": [
+      "acl"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "CP-23"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 223-224 (PDF 231-232)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-6A6761EE13",
+    "family": "filter-policy acl",
+    "cli_context": "système > bgp <asn> > ipv4-family unicast",
+    "syntax": "filter-policy acl <acl> export",
+    "placeholders": [
+      "acl"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "CP-24"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 223-224 (PDF 231-232)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-25FAFEAD21",
+    "family": "whitelist acl",
+    "cli_context": "système > cpu-defend policy <politique>",
+    "syntax": "whitelist acl <acl>",
+    "placeholders": [
+      "acl"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "CP-25"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 228-229 (PDF 236-237)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-EEBF7D78BB",
+    "family": "blacklist acl",
+    "cli_context": "système > cpu-defend policy <politique>",
+    "syntax": "blacklist acl <acl>",
+    "placeholders": [
+      "acl"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "CP-26"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 228-229 (PDF 236-237)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-A36623E821",
+    "family": "user-defined-flow acl",
+    "cli_context": "système > cpu-defend policy <politique>",
+    "syntax": "user-defined-flow <flux> acl <acl>",
+    "placeholders": [
+      "flux",
+      "acl"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "CP-27"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 228-229 (PDF 236-237)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-E6F1B56B2B",
+    "family": "shutdown",
+    "cli_context": "système > interface <interface>",
+    "syntax": "shutdown",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-01"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W4",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 04 Interface and Data Link",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736277566/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-04-Interface-and-Data-Link",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L4566,5659-5660 • p. 102 (pied L4594), p. 122 (pied L5678)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-CD265257FE",
+    "family": "shutdown",
+    "cli_context": "système > interface <interface>",
+    "syntax": "undo shutdown",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-01"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W4",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 04 Interface and Data Link",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736277566/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-04-Interface-and-Data-Link",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L4566,5659-5660 • p. 102 (pied L4594), p. 122 (pied L5678)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-BA368D04EA",
+    "family": "traffic-policy",
+    "cli_context": "système > interface <interface>",
+    "syntax": "traffic-policy <politique> inbound",
+    "placeholders": [
+      "politique"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-03"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 210-214 (PDF 218-222)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-5576C7E174",
+    "family": "traffic policy",
+    "cli_context": "système",
+    "syntax": "traffic policy <politique> share-mode",
+    "placeholders": [
+      "politique"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-03"
+    ],
+    "uses": [
+      "politique définie"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 214 (PDF 222)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-974161B6EB",
+    "family": "classifier",
+    "cli_context": "système > traffic policy <politique>",
+    "syntax": "classifier <classe> behavior <action> [ precedence <ordre> ]",
+    "placeholders": [
+      "classe",
+      "action",
+      "ordre"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-03"
+    ],
+    "uses": [
+      "couple unique"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 211-214 (PDF 219-222)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-FFD6C3D651",
+    "family": "traffic classifier",
+    "cli_context": "système",
+    "syntax": "traffic classifier <classe> operator { and | or }",
+    "placeholders": [
+      "classe"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-03"
+    ],
+    "uses": [
+      "classe de trafic"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 214 (PDF 222)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-9433EE3F43",
+    "family": "if-match acl",
+    "cli_context": "système > traffic classifier <classe>",
+    "syntax": "if-match acl <acl>",
+    "placeholders": [
+      "acl"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-03"
+    ],
+    "uses": [
+      "condition unique"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 214 (PDF 222)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-9EE07F4195",
+    "family": "traffic behavior",
+    "cli_context": "système",
+    "syntax": "traffic behavior <action>",
+    "placeholders": [
+      "action"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-03"
+    ],
+    "uses": [
+      "comportement résolu, effet non évalué"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 214 (PDF 222)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-C40E2FF4D4",
+    "family": "rule",
+    "cli_context": "système > acl <acl>",
+    "syntax": "rule <numéro> { permit | deny } ip source <ipv4> <masque>",
+    "placeholders": [
+      "numéro",
+      "ipv4",
+      "masque"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-03"
+    ],
+    "uses": [
+      "forme de règle avancée attestée"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 214 (PDF 222)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-D2C37CB0FB",
+    "family": "arp broadcast-send maximum",
+    "cli_context": "système",
+    "syntax": "arp broadcast-send maximum <plafond>",
+    "placeholders": [
+      "plafond"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-04"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 60-61 (PDF 68-69)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-F50BA44DEB",
+    "family": "arp broadcast-send maximum",
+    "cli_context": "système > interface <interface>",
+    "syntax": "arp broadcast-send maximum <plafond>",
+    "placeholders": [
+      "plafond"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-04"
+    ],
+    "uses": [
+      "limite locale distincte"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 61 (PDF 69)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-E8168BA519",
+    "family": "stp root-protection",
+    "cli_context": "système > interface <interface>",
+    "syntax": "stp root-protection",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-06"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W2",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 05 LAN Access and MAN Access",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736277708/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-05-LAN-Access-and-MAN-Access",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L50401-50406,50435-50454 • p. 974 (pied L50406), p. 975 (pied L50461)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-E0A7966481",
+    "family": "stp loop-protection",
+    "cli_context": "système > interface <interface>",
+    "syntax": "stp loop-protection",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-06"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W2",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 05 LAN Access and MAN Access",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736277708/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-05-LAN-Access-and-MAN-Access",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L50401-50406,50435-50454 • p. 974 (pied L50406), p. 975 (pied L50461)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-24F3A70706",
+    "family": "mac-limit maximum",
+    "cli_context": "système > vsi <vsi> static",
+    "syntax": "mac-limit maximum <maximum> rate <débit>",
+    "placeholders": [
+      "maximum",
+      "débit"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-08"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W2",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 05 LAN Access and MAN Access",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736277708/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-05-LAN-Access-and-MAN-Access",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L1471,1492-1494 • p. 24 (pied L1500)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-916A5A4EA8",
+    "family": "ipv6 nd hop-limit",
+    "cli_context": "système",
+    "syntax": "ipv6 nd hop-limit <limite>",
+    "placeholders": [
+      "limite"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-09"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 137-138 (PDF 145-146)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-D1A4BE3314",
+    "family": "undo ipv6 nd ra halt",
+    "cli_context": "système > interface <interface>",
+    "syntax": "undo ipv6 nd ra halt",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-09"
+    ],
+    "uses": [
+      "autorise les annonces RA"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 137 (PDF 145)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-04BE0A97C5",
+    "family": "ip binding vpn-instance",
+    "cli_context": "système > interface <interface>",
+    "syntax": "ip binding vpn-instance <vrf>",
+    "placeholders": [
+      "vrf"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-10"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W3",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 09 IP Multicast",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L50278-50280 • p. 925 (pied L50338)"
+      },
+      {
+        "source_id": "W2",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 05 LAN Access and MAN Access",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736277708/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-05-LAN-Access-and-MAN-Access",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L26534-26537 • p. 525 (pied L26549)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-3C9D7C20E5",
+    "family": "ip vpn-instance",
+    "cli_context": "système",
+    "syntax": "ip vpn-instance <vrf>",
+    "placeholders": [
+      "vrf"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-10",
+      "DP-11"
+    ],
+    "uses": [
+      "VRF locale"
+    ],
+    "references": [
+      {
+        "source_id": "W2",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 05 LAN Access and MAN Access",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736277708/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-05-LAN-Access-and-MAN-Access",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L26534-26537 • p. 525 (pied L26549)"
+      },
+      {
+        "source_id": "W2",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 05 LAN Access and MAN Access",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736277708/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-05-LAN-Access-and-MAN-Access",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L26534-26537,33272 • p. 525 (pied L26549), p. 631 (pied L33282)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-35FE76B005",
+    "family": "route-distinguisher",
+    "cli_context": "système > ip vpn-instance <vrf> > ipv4-family",
+    "syntax": "route-distinguisher <rd>",
+    "placeholders": [
+      "rd"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-11"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "W2",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 05 LAN Access and MAN Access",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736277708/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-05-LAN-Access-and-MAN-Access",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L26534-26537,33272 • p. 525 (pied L26549), p. 631 (pied L33282)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-1AA4634247",
+    "family": "ipv6 nd security strict",
+    "cli_context": "système > interface <interface>",
+    "syntax": "ipv6 nd security strict",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-12"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 143-144,167-168 (PDF 151-152,175-176)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-47E93C2C5A",
+    "family": "ipv6 nd security strict",
+    "cli_context": "système > interface <interface>",
+    "syntax": "undo ipv6 nd security strict",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-12"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 143-144,167-168 (PDF 151-152,175-176)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-D8990B3516",
+    "family": "ipv6 address",
+    "cli_context": "système > interface <interface>",
+    "syntax": "ipv6 address <adresse>/<préfixe>",
+    "placeholders": [
+      "adresse",
+      "préfixe"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-14"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 168 (PDF 176)"
+      },
+      {
+        "source_id": "W3",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 09 IP Multicast",
+        "version": "V800R023C00SPC500",
+        "source": "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "grade": "R023_TARGET_TRANSCRIPTION",
+        "locator": "Transcription L28040 • p. 526 (pied L28106)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-8B41BC920B",
+    "family": "ipv4 reassembling timeout",
+    "cli_context": "système",
+    "syntax": "ipv4 reassembling timeout <secondes>",
+    "placeholders": [
+      "secondes"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-15"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 578 (PDF 586)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-A8C85E9A27",
+    "family": "tcp min-mss",
+    "cli_context": "système",
+    "syntax": "tcp min-mss <minimum>",
+    "placeholders": [
+      "minimum"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-16"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 580-581 (PDF 588-589)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-C93FA25E9E",
+    "family": "tcp max-mss",
+    "cli_context": "système",
+    "syntax": "tcp max-mss <maximum>",
+    "placeholders": [
+      "maximum"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-16"
+    ],
+    "uses": [
+      "contrainte de cohérence si présent"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 581 (PDF 589)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-BE9554F918",
+    "family": "ipv6 nd neighbor-limit",
+    "cli_context": "système > interface <interface>",
+    "syntax": "ipv6 nd neighbor-limit <maximum>",
+    "placeholders": [
+      "maximum"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-17"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 121 (PDF 129)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-2490C7B06D",
+    "family": "ipv6 nd anti-attack rate-limit",
+    "cli_context": "système > interface <interface>",
+    "syntax": "ipv6 nd { na | ns | ra | rs } anti-attack rate-limit <limite>",
+    "placeholders": [
+      "limite"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-18"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 146-147 (PDF 154-155)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-84CA5B8BD3",
+    "family": "ipv6 nd anti-attack rate-limit",
+    "cli_context": "système",
+    "syntax": "ipv6 nd { na | ns | ra | rs } anti-attack rate-limit <limite>",
+    "placeholders": [
+      "limite"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-18"
+    ],
+    "uses": [
+      "séparer la déclaration système"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 146 (PDF 154)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-436AB23F41",
+    "family": "ipv6 nd dad detect rate-limit",
+    "cli_context": "système",
+    "syntax": "ipv6 nd dad detect rate-limit <limite>",
+    "placeholders": [
+      "limite"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-19"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 135 (PDF 143)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-1F53C2AD3F",
+    "family": "ipv6 nd dad detect disable",
+    "cli_context": "système",
+    "syntax": "ipv6 nd dad detect disable",
+    "placeholders": [],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-19"
+    ],
+    "uses": [
+      "désactive la reprise après conflit"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 135 (PDF 143)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-81AD3394CB",
+    "family": "ipv6 extension-header routing routing-type",
+    "cli_context": "système",
+    "syntax": "ipv6 extension-header routing routing-type { all | <code> } { deny | permit }",
+    "placeholders": [
+      "code"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-20"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 633-634 (PDF 641-642)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-96689E8487",
+    "family": "ipv6 extension-header routing routing-type",
+    "cli_context": "système > interface <interface>",
+    "syntax": "ipv6 extension-header routing routing-type { all | <code> } { deny | permit }",
+    "placeholders": [
+      "code"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-20"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 633-634 (PDF 641-642)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-B674B3F749",
+    "family": "ipv6 extension-header hop-by-hop option-code",
+    "cli_context": "système",
+    "syntax": "ipv6 extension-header hop-by-hop option-code { all | <code> } { deny | permit }",
+    "placeholders": [
+      "code"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-21"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 633-634 (PDF 641-642)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-75CBC4AF07",
+    "family": "ipv6 extension-header hop-by-hop option-code",
+    "cli_context": "système > interface <interface>",
+    "syntax": "ipv6 extension-header hop-by-hop option-code { all | <code> } { deny | permit }",
+    "placeholders": [
+      "code"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-21"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 633-634 (PDF 641-642)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-C6EC5D4182",
+    "family": "ipv6 extension-header destination option-code",
+    "cli_context": "système",
+    "syntax": "ipv6 extension-header destination option-code { all | <code> } { deny | permit }",
+    "placeholders": [
+      "code"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-22"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 633-634 (PDF 641-642)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-1F7A2BBD48",
+    "family": "ipv6 extension-header destination option-code",
+    "cli_context": "système > interface <interface>",
+    "syntax": "ipv6 extension-header destination option-code { all | <code> } { deny | permit }",
+    "placeholders": [
+      "code"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-22"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 633-634 (PDF 641-642)"
+      }
+    ]
+  },
+  {
+    "command_id": "CMD-669B732CE4",
+    "family": "ipv6 nd security key-length",
+    "cli_context": "système > interface <interface>",
+    "syntax": "ipv6 nd security key-length { minimum <minimum> | maximum <maximum> } *",
+    "placeholders": [
+      "minimum",
+      "maximum"
+    ],
+    "secret_handling": "aucun secret demandé",
+    "controls": [
+      "DP-23"
+    ],
+    "uses": [
+      "directive évaluée"
+    ],
+    "references": [
+      {
+        "source_id": "I",
+        "title": "Huawei NetEngine 8000 M14/M8/M4 • 07 IP Services",
+        "version": "V800R023C00SPC500",
+        "source": "02_SOURCES/736277582-NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services.pdf",
+        "grade": "R023_TARGET_PDF",
+        "locator": "p. 143-144 (PDF 151-152)"
+      }
+    ]
+  }
+]

@@ -43,7 +43,7 @@ RULES = (
     Rule('snmp_source_all', 'root', 'S1'),
     Rule('lldp', 'root', 'S1'),
     Rule('icmp_timestamp', 'root', 'S1'),
-    Rule('shutdown_undo', 'interface', 'S6', candidate_only=True),
+    Rule('shutdown_undo', 'interface', 'H27-P'),
     Rule('ntp_auth', 'root', 'S18'),
     Rule('ntp_server', 'root', 'S18'),
     Rule('ntp_server_plain', 'root', 'S18'),
@@ -52,17 +52,17 @@ RULES = (
     Rule('ntp_refclock', 'root', 'S18'),
     Rule('ntp_server_enabled', 'root', 'S18'),
     Rule('ntp_trust', 'root', 'S6', candidate_only=True),
-    Rule('snmp', 'root', 'S6', candidate_only=True),
+    Rule('snmp', 'root', 'H27-S'),
     Rule('info_center', 'root', 'S6', candidate_only=True),
-    Rule('bgp', 'root', 'S7', candidate_only=True),
-    Rule('bgp_vpn', 'bgp', 'S7', candidate_only=True),
-    Rule('bgp_peer', 'bgp', 'S7', candidate_only=True),
+    Rule('bgp', 'root', 'H27-P'),
+    Rule('bgp_vpn', 'bgp', 'H27-P'),
+    Rule('bgp_peer', 'bgp', 'H27-P'),
     Rule('bgp_peer_vpn', 'bgp_vpn', 'S7', candidate_only=True),
     Rule('vty_timeout', 'vty', 'S19'),
     Rule('vty_max', 'root', 'S19'),
     Rule('console', 'root', 'S19'),
     Rule('aux', 'root', 'S19'),
-    Rule('console_timeout', 'console', 'S19', candidate_only=True),
+    Rule('console_timeout', 'console', 'H27-B'),
     Rule('vty_screen_length', 'vty', 'S19'),
     Rule('vty_history_size', 'vty', 'S19'),
     Rule('ssh_cipher', 'root', 'S19'),
@@ -75,13 +75,13 @@ RULES = (
     Rule('ssh_user_auth', 'root', 'S19'),
     Rule('ssh_user_service', 'root', 'S19'),
     Rule('sftp_enable', 'root', 'S19'),
-    Rule('ospf', 'root', 'S20', candidate_only=True),
-    Rule('ospf_area', 'ospf', 'S20', candidate_only=True),
-    Rule('ospf_network', 'ospf_area', 'S20', candidate_only=True),
-    Rule('mpls', 'root', 'S19', candidate_only=True),
+    Rule('ospf', 'root', 'H27-P'),
+    Rule('ospf_area', 'ospf', 'H27-P'),
+    Rule('ospf_network', 'ospf_area', 'H27-P'),
+    Rule('mpls', 'root', 'H27-P'),
     Rule('mpls_te', 'mpls', 'S19', candidate_only=True),
     Rule('mpls_rsvp', 'mpls', 'S19', candidate_only=True),
-    Rule('mpls_ldp', 'root', 'S19', candidate_only=True),
+    Rule('mpls_ldp', 'root', 'H27-P'),
     Rule('auth_scheme', 'aaa', 'S21'),
     Rule('authz_scheme', 'aaa', 'S21'),
     Rule('acct_scheme', 'aaa', 'S21'),
@@ -108,33 +108,33 @@ RULES = (
     Rule('portswitch_undo', 'interface', 'S21'),
     Rule('speed_auto', 'interface', 'S21'),
     Rule('duplex_auto', 'interface', 'S21'),
-    Rule('shutdown', 'interface', 'S21', candidate_only=True),
-    Rule('eth_trunk', 'interface', 'S22', candidate_only=True),
+    Rule('shutdown', 'interface', 'H27-P'),
+    Rule('eth_trunk', 'interface', 'H27-I'),
     Rule('isis_enable', 'interface', 'S22'),
     Rule('isis_p2p', 'interface', 'S22'),
     Rule('isis', 'root', 'S23', candidate_only=True),
     Rule('isis_net', 'isis', 'S23', candidate_only=True),
     Rule('isis_level', 'isis', 'S23', candidate_only=True),
-    Rule('bgp_family', 'bgp', 'S23', candidate_only=True),
+    Rule('bgp_family', 'bgp', 'H27-P'),
     Rule('bgp_router_id', 'bgp', 'S23', candidate_only=True),
-    Rule('bgp_peer_enable', 'bgp_family', 'S23', candidate_only=True),
+    Rule('bgp_peer_enable', 'bgp_family', 'H27-P'),
     Rule('bgp_peer_policy', 'bgp_family', 'S23', candidate_only=True),
     Rule('route_policy', 'root', 'S23', candidate_only=True),
     Rule('policy_prefix', 'route_policy', 'S23', candidate_only=True),
     Rule('policy_local_pref', 'route_policy', 'S23', candidate_only=True),
     Rule('policy_cost', 'route_policy', 'S23', candidate_only=True),
     Rule('ospf_router_id', 'ospf', 'S23', candidate_only=True),
-    Rule('vpn_rd', 'vpn_family', 'S24', candidate_only=True),
-    Rule('vpn_target', 'vpn_family', 'S24', candidate_only=True),
+    Rule('vpn_rd', 'vpn_family', 'H27-P'),
+    Rule('vpn_target', 'vpn_family', 'H27-P'),
     Rule('vpn_import_ospf', 'bgp_vpn', 'S24', candidate_only=True),
     Rule('mpls_l2vpn', 'root', 'S21'),
     Rule('mpls_hello', 'mpls', 'S21'),
     Rule('mpls_hello_gr', 'mpls', 'S21'),
     Rule('mpls_cspf', 'mpls', 'S21'),
     Rule('mpls_oam', 'mpls', 'S21'),
-    Rule('snmp_versions', 'root', 'S11', candidate_only=True),
-    Rule('snmp_community', 'root', 'S6', sensitive=True, candidate_only=True),
-    Rule('syslog_host', 'root', 'S6', candidate_only=True),
+    Rule('snmp_versions', 'root', 'H27-S'),
+    Rule('snmp_community', 'root', 'H27-S', sensitive=True),
+    Rule('syslog_host', 'root', 'H27-S'),
     Rule('portswitch', 'interface', 'S25'),
     Rule('switchport_mode', 'interface', 'S25'),
     Rule('access_vlan', 'interface', 'S25'),
@@ -184,11 +184,41 @@ RULES = (
     Rule('snmp_trap_reset', 'root', 'S32'),
     Rule('ntp_source_interface', 'root', 'S18'),
     Rule('snmp_source_interface', 'root', 'S32'),
+    Rule('telnet_enable', 'root', 'H27-B'),
+    Rule('telnet_v6_disable', 'root', 'H27-B'),
+    Rule('telnet_all_interfaces', 'root', 'H27-B'),
+    Rule('telnet_port', 'root', 'H27-B'),
+    Rule('telnet_dscp', 'root', 'H27-B'),
+    Rule('ftp_enable', 'root', 'H27-B'),
+    Rule('ftp_all_interfaces', 'root', 'H27-B'),
+    Rule('ftp_max_sessions', 'root', 'H27-B'),
+    Rule('ftp_timeout', 'root', 'H27-B'),
+    Rule('vty_threshold', 'root', 'H27-B'),
+    Rule('console_privilege', 'console', 'H27-B'),
+    Rule('vty_privilege', 'vty', 'H27-B'),
+    Rule('console_screen_length', 'console', 'H27-B'),
+    Rule('console_history_size', 'console', 'H27-B'),
+    Rule('ssh_source_interface', 'root', 'H27-B'),
+    Rule('user_ftp_directory', 'aaa', 'H27-B'),
+    Rule('ntp_server_disabled', 'root', 'H27-S'),
+    Rule('snmp_v3_auth_cipher', 'root', 'H27-S', sensitive=True),
+    Rule('snmp_v3_privacy_cipher', 'root', 'H27-S', sensitive=True),
+    Rule('mpls_lsr_id', 'root', 'H27-P'),
+    Rule('mpls_ldp_ipv4', 'mpls_ldp', 'H27-P'),
+    Rule('interface_mpls', 'interface', 'H27-P'),
+    Rule('interface_ldp', 'interface', 'H27-P'),
+    Rule('bgp_peer_source', 'bgp', 'H27-P'),
+    Rule('bgp_sync_disable', 'bgp_family', 'H27-P'),
+    Rule('bgp_import_direct', 'bgp_vpn', 'H27-P'),
+    Rule('multicast_enable', 'root', 'H27-M'),
+    Rule('ipv4_secondary', 'interface', 'H27-P'),
+    Rule('acl_bare', 'acl', 'H27-CE', candidate_only=True),
+    Rule('trunk_vlan_list', 'interface', 'H27-L'),
 )
 
 BY_ID = {r.id:r for r in RULES}
 
-def typed(rule, captures):
+def typed(rule, captures, *, audit_v1=False):
     a={k:v for k,v in captures.items() if v is not None}
     a.pop('neg',None)
     for k in ('id','level','first','last','bits','asn','stratum','minutes','seconds','count','index'):
@@ -202,16 +232,34 @@ def typed(rule, captures):
         if key in a: a[key]=a[key].split()
     if 'algorithms' in a:
         a['algorithms']=a['algorithms'].split()
-        if len(set(a['algorithms']))!=len(a['algorithms']): raise ValueError('duplicate algorithm')
+        if audit_v1:
+            a['algorithms'] = list(dict.fromkeys(a['algorithms']))
+        elif len(set(a['algorithms']))!=len(a['algorithms']):
+            raise ValueError('duplicate algorithm')
     if 'area' in a:
         a['area']=str(IPv4Address(a['area'])) if '.' in a['area'] else str(IPv4Address(int(a['area'])))
-    if rule.id=='vty' and a['first']>a['last']: raise ValueError('interval')
+    if rule.id=='vty' and not 0 <= a['first'] <= a['last'] <= 20:
+        raise ValueError('interval')
+    if rule.id in ('vty_max','vty_threshold') and not 0 <= a['count'] <= 21:
+        raise ValueError('vty count')
+    if rule.id in ('user_level','vty_privilege','console_privilege') and not 0 <= a['level'] <= 15:
+        raise ValueError('privilege')
+    if rule.id == 'telnet_dscp' and not 0 <= a['count'] <= 63:
+        raise ValueError('dscp')
+    for field in ('rd','rt'):
+        if field in a:
+            a[field] = route_tag(a[field])
     if rule.id in ('vlan','access_vlan','trunk_vlan_single') and not 1<=a['id']<=4094: raise ValueError('vlan')
+    if rule.id == 'trunk_vlan_list':
+        ids = [int(value) for value in a['vlans'].split()]
+        if any(not 1 <= value <= 4094 for value in ids) or len(ids) != len(set(ids)):
+            raise ValueError('vlan list')
+        a['vlans'] = ids
     if 'asn' in a and not 1<=a['asn']<=4294967295: raise ValueError('asn')
     if rule.id=='ipv6':
         a['prefix_length']=int(a['prefix_length']); a['address']=str(IPv6Address(a.pop('ipv6')))
         if not 0<=a['prefix_length']<=128: raise ValueError('prefix')
-    if rule.id in ('ipv4','dhcp_gateway','nat_section'):
+    if rule.id in ('ipv4','ipv4_secondary','dhcp_gateway','nat_section'):
         # ipaddress accepts host masks too: explicitly reject non-contiguous netmasks.
         a['prefix_length']=prefix_length(a.pop('mask')); a['address']=str(IPv4Address(a['address']))
     if rule.id=='static_route':
@@ -235,9 +283,46 @@ def typed(rule, captures):
             raise ValueError('offset')
         a['offset_seconds'] = (hours * 3600 + minutes * 60 + seconds) * (-1 if a.pop('direction') == 'minus' else 1)
     if 'wildcard' in a: a['wildcard']=str(IPv4Address('0.0.0.0' if a['wildcard']=='0' else a['wildcard']))
+    if rule.id.startswith('v1_'):
+        for field in ('window', 'percent', 'flow', 'rate', 'minimum', 'maximum', 'length', 'precedence'):
+            if field in a:
+                a[field] = int(a[field])
+        if 'percent' in a and not 0 <= a['percent'] <= 100:
+            raise ValueError('percent')
+        if 'code' in a and a['code'] != 'all':
+            a['code'] = int(a['code'])
+            if a['code'] > 255:
+                raise ValueError('code')
+        if 'source6' in a:
+            a['source6'] = str(IPv6Address(a['source6']))
+            if a['length'] > 128:
+                raise ValueError('length')
+        for field in ('destination4', 'destination_mask'):
+            if field in a:
+                a[field] = str(IPv4Address('0.0.0.0' if a[field] == '0' else a[field]))
     if rule.sensitive:
-        a=({'id':a['id'],'algorithm':a['algorithm']} if rule.id=='ntp_key' else {'access':a['access']} if rule.id=='snmp_community' else {}) | {'credential_directive_present':True}
+        fields = {'ntp_key': ('id','algorithm'), 'snmp_community': ('access',),
+                  'snmp_v3_auth_cipher': ('name','algorithm'), 'snmp_v3_privacy_cipher': ('name','algorithm')}
+        a = {field: a[field] for field in fields.get(rule.id, ())}
+        a['credential_directive_present'] = True
     return a
+
+
+def route_tag(value):
+    first, second = value.split(':')
+    second = int(second)
+    if '.' in first:
+        first = str(IPv4Address(first))
+        maximum = 65535
+    else:
+        asn = int(first)
+        if asn > 4294967295:
+            raise ValueError('ASN')
+        first = str(asn)
+        maximum = 4294967295 if asn <= 65535 else 65535
+    if second > maximum:
+        raise ValueError('route tag')
+    return f'{first}:{second}'
 
 def prefix_length(mask):
     if '.' not in mask:

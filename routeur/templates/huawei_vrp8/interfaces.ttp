@@ -14,6 +14,11 @@ R_11 = "[0-9]{1,4}"
 NEW_1_TEXT = '[^\\r\\n]{1,255}'
 NEW_2_MTU = '[0-9]{1,5}'
 NEW_3_MTU = '[0-9]{1,5}'
+H27_27_ADDRESS = '[0-9.]{7,15}'
+H27_27_MASK = '(?:[0-9.]{7,15}|[0-9]{1,2})'
+H27_29_IPV6 = '[0-9A-Fa-f:]{2,39}'
+H27_29_PREFIX_LENGTH = '[0-9]{1,3}'
+H27_VLAN_IDS = '[0-9]{1,4}(?:[ ]+[0-9]{1,4}){1,9}'
 </vars>
 
 <group name="interface*" method="table">
@@ -30,6 +35,7 @@ VRPROW interface {{ row_id | re("ROW_NUMBER") }} ip address {{ address | re("R_3
 
 <group name="ipv6*" method="table">
 VRPROW interface {{ row_id | re("ROW_NUMBER") }} ipv6 address {{ ipv6 | re("R_5") }} {{ prefix_length | re("R_6") }} VRPEND
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} ipv6 address {{ ipv6 | re("H27_29_IPV6") }}/{{ prefix_length | re("H27_29_PREFIX_LENGTH") }} VRPEND
 </group>
 
 <group name="shutdown_undo*" method="table">
@@ -98,4 +104,12 @@ VRPROW interface {{ row_id | re("ROW_NUMBER") }} enable snmp trap updown VRPEND
 
 <group name="interface_trap_disable*" method="table">
 VRPROW interface {{ row_id | re("ROW_NUMBER") }} undo enable snmp trap updown VRPEND
+</group>
+
+<group name="ipv4_secondary*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} ip address {{ address | re("H27_27_ADDRESS") }} {{ mask | re("H27_27_MASK") }} sub VRPEND
+</group>
+
+<group name="trunk_vlan_list*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} port trunk allow-pass vlan {{ vlans | re("H27_VLAN_IDS") }} VRPEND
 </group>

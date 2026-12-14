@@ -1,0 +1,147 @@
+"""Explicit VRP forms added for the V1 audit path.
+
+These groups use the same physical-row and ancestry checks as the base templates.
+Only bounded tokens are captured. Secret slots are removed in ttp_engine.
+"""
+from collections import defaultdict
+from functools import lru_cache
+import re
+
+from .catalog import Rule
+
+# One entry per typed declaration. Multiple rows in a group are alternate forms.
+FORMS = """
+weak_disable root crypto weak-algorithm disable
+weak_enable root undo crypto weak-algorithm disable
+telnet6_enable root telnet ipv6 server enable
+console_auth console authentication-mode {mode:aaa|password}
+ftp_disable root undo ftp server
+ftp6_enable root ftp ipv6 server enable
+ftp6_disable root undo ftp ipv6 server
+usm_inline root snmp-agent usm-user v3 {name} {group} authentication-mode {auth} {discard_secret}
+usm_inline root snmp-agent usm-user v3 {name} {group} authentication-mode {auth} {discard_secret} privacy-mode {privacy} {discard_privacy}
+ssl_policy root ssl policy {name}
+loghost_tls root info-center loghost {address} transport tcp ssl-policy {name}
+loghost_udp root info-center loghost {address} transport udp
+snmp_listen_all root snmp-agent protocol source-status all-interface
+ntp_key_extra root ntp-service authentication-keyid {id:n} authentication-mode {algorithm:md5|aes-128-cmac|aes-256-cmac} {discard_secret}
+ntp_key_extra root ntp-service authentication-keyid {id:n} authentication-mode {algorithm:md5|aes-128-cmac|aes-256-cmac} cipher {discard_secret}
+ntp_listen_all root ntp-service server source-interface all enable
+ntp_peer_acl root ntp-service access peer {id:n}
+usm_block_on root undo snmp-agent blacklist user-block disable
+usm_block_off root snmp-agent blacklist user-block disable
+usm_failures root snmp-agent blacklist user-block failed-times {count:n} period {window:n}
+usm_lock root snmp-agent blacklist user-block reactive {count:n}
+usm_password_min root snmp-agent password min-length {count:n}
+netconf_ssh root snetconf {family:ipv4|ipv6} server enable
+netconf_view root netconf
+netconf_port netconf_view protocol inbound ssh port 830
+netconf_port netconf_view protocol inbound ssh {family:ipv4|ipv6} port 830
+bgp_multicast bgp ipv4-family multicast
+mbgp_limit bgp_family peer {address} route-limit {count:n}
+mbgp_limit bgp_family peer {address} route-limit {count:n} {percent:n}
+mbgp_limit bgp_family peer {address} route-limit {count:n} {mode:alert-only|idle-forever}
+mbgp_limit bgp_family peer {address} route-limit {count:n} {percent:n} {mode:alert-only|idle-forever}
+mbgp_limit bgp_family peer {address} route-limit {count:n} idle-timeout {minutes:n}
+mbgp_limit bgp_family peer {address} route-limit {count:n} {percent:n} idle-timeout {minutes:n}
+mbgp_import bgp_family peer {address} filter-policy {id:n} import
+mbgp_export bgp_family peer {address} filter-policy {id:n} export
+dcn interface dcn
+dcn_auth interface dcn ospf authentication-mode {mode:null|md5|hmac-md5|hmac-sha256|simple}
+dcn_auth interface dcn ospf authentication-mode {mode:md5|hmac-md5|hmac-sha256} {id:n} {discard_secret}
+dcn_auth interface dcn ospf authentication-mode {mode:md5|hmac-md5|hmac-sha256} {id:n} {encoding:plain|cipher} {discard_secret}
+dcn_auth interface dcn ospf authentication-mode {mode:simple} {discard_secret}
+dcn_auth interface dcn ospf authentication-mode {mode:simple} {encoding:plain|cipher} {discard_secret}
+pim_neighbor interface pim neighbor-policy {id:n}
+pim_join interface pim join-policy {id:n}
+pim_view root pim
+pim_register pim_view register-policy {id:n}
+msdp_view root msdp
+msdp_peer msdp_view peer {address} connect-interface {name:interface}
+msdp_import msdp_view peer {address} sa-policy import acl {id:n}
+msdp_export msdp_view peer {address} sa-policy export acl {id:n}
+msdp_limit msdp_view peer {address} sa-cache-maximum {count:n}
+igmp_policy interface igmp group-policy {id:n}
+mld_on interface mld enable
+mld_policy interface mld group-policy {id:n}
+acl6 root acl ipv6 {id:n}
+acl6 root acl ipv6 number {id:n}
+acl6_rule acl6 rule {action:permit|deny}
+acl6_rule acl6 rule {id:n} {action:permit|deny}
+acl6_rule acl6 rule {action:permit|deny} source {source6} {length:n}
+acl6_rule acl6 rule {id:n} {action:permit|deny} source {source6} {length:n}
+acl_advanced_source acl rule {id:n} {action:permit|deny} ip source {address} {wildcard}
+acl_advanced_pair acl rule {id:n} permit ip source {address} {wildcard} destination {destination4} {destination_mask}
+ospf_export ospf filter-policy acl {id:n} export
+bgp_export bgp_family filter-policy acl {id:n} export
+cpu_policy root cpu-defend policy {name}
+cpu_white cpu_policy whitelist acl {id:n}
+cpu_black cpu_policy blacklist acl {id:n}
+cpu_flow cpu_policy user-defined-flow {flow:n} acl {id:n}
+traffic_in interface traffic-policy {name} inbound
+traffic_shared root traffic policy {name} share-mode
+traffic_pair traffic_policy classifier {classifier} behavior {name} precedence {precedence:n}
+traffic_class root traffic classifier {name} operator {operator:and|or}
+traffic_class_acl traffic_class if-match acl {id:n}
+arp_cap root arp broadcast-send maximum {count:n}
+arp_cap_local interface arp broadcast-send maximum {count:n}
+stp_guard interface stp {guard:root-protection|loop-protection}
+vsi_static root vsi {name} static
+vsi_limit vsi_static mac-limit maximum {count:n} rate {rate:n}
+ra_hops root ipv6 nd hop-limit {count:n}
+ra_on interface undo ipv6 nd ra halt
+send_on interface ipv6 nd security strict
+send_off interface undo ipv6 nd security strict
+ipv4_reassembly root ipv4 reassembling timeout {count:n}
+tcp_min root tcp min-mss {count:n}
+tcp_max root tcp max-mss {count:n}
+nd_neighbors interface ipv6 nd neighbor-limit {count:n}
+nd_rate interface ipv6 nd {kind:na|ns|ra|rs} anti-attack rate-limit {count:n}
+nd_rate_global root ipv6 nd {kind:na|ns|ra|rs} anti-attack rate-limit {count:n}
+dad_rate root ipv6 nd dad detect rate-limit {count:n}
+dad_off root ipv6 nd dad detect disable
+route_header root ipv6 extension-header routing routing-type {code:code} {action:permit|deny}
+route_header_local interface ipv6 extension-header routing routing-type {code:code} {action:permit|deny}
+hop_header root ipv6 extension-header hop-by-hop option-code {code:code} {action:permit|deny}
+hop_header_local interface ipv6 extension-header hop-by-hop option-code {code:code} {action:permit|deny}
+dest_header root ipv6 extension-header destination option-code {code:code} {action:permit|deny}
+dest_header_local interface ipv6 extension-header destination option-code {code:code} {action:permit|deny}
+send_key interface ipv6 nd security key-length minimum {minimum:n}
+send_key interface ipv6 nd security key-length maximum {maximum:n}
+send_key interface ipv6 nd security key-length minimum {minimum:n} maximum {maximum:n}
+send_key interface ipv6 nd security key-length maximum {maximum:n} minimum {minimum:n}
+"""
+
+TOKEN = re.compile(r'\{(\w+)(?::([^}]+))?\}')
+PATTERNS = {'n': r'[0-9]{1,10}', 'interface': r'[A-Za-z][A-Za-z-]*(?: )?[0-9][A-Za-z0-9./:-]*',
+            'code': r'(?:all|[0-9]{1,3})'}
+
+
+@lru_cache(maxsize=1)
+def audit_template():
+    groups = defaultdict(list)
+    rules, dispatch = {}, defaultdict(set)
+    for row in FORMS.strip().splitlines():
+        key, context, form = row.split(' ', 2)
+        key = 'v1_' + key
+        context = 'v1_' + context if context in {
+            'netconf_view', 'pim_view', 'msdp_view', 'acl6', 'cpu_policy',
+            'traffic_class', 'vsi_static',
+        } else context
+        rules[key] = Rule(key, context, 'Huawei Audit Control Catalog V1.0')
+        dispatch[form.split()[0]].add(context)
+
+        def capture(match):
+            field, pattern = match.groups()
+            pattern = PATTERNS.get(pattern, f'(?:{pattern})') if pattern else '[^ ]+'
+            return '{{ ' + field + ' | re("' + pattern + '") }}'
+
+        groups[key].append(
+            'VRPROW ' + context + ' {{ row_id | re("[0-9]+") }} '
+            + TOKEN.sub(capture, form) + ' VRPEND'
+        )
+    source = '\n'.join(
+        f'<group name="{key}*" method="table">\n' + '\n'.join(rows) + '\n</group>'
+        for key, rows in groups.items()
+    )
+    return rules, dispatch, source

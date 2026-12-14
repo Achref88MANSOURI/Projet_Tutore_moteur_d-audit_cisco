@@ -1,0 +1,168 @@
+﻿input_group,input_id,decision,control_ids,deferred_id,justification
+CORE61,MP-01,RETAIN_SCOPED,"[""MP-01""]",,La forme positive interdit les primitives faibles. La forme undo les autorise. Ne déduire aucune négociation ni présence de paquet logiciel.
+CORE61,MP-02,RETAIN_SCOPED,"[""MP-02""]",,"La première forme désactive le serveur, la seconde l’active. Ignorer le client, les ACL et les autres familles. SFTP est distinct de FTP."
+CORE61,MP-03,RETAIN_SCOPED,"[""MP-03""]",,"La première forme désactive le serveur, la seconde l’active. Ignorer le client, les ACL et les autres familles. SFTP est distinct de FTP."
+CORE61,MP-04,RETAIN_SCOPED,"[""MP-04""]",,Comparer le mode déclaré à AAA lorsque le profil nominatif est imposé. Password désigne une authentification partagée. Ne pas conclure sur la disponibilité des serveurs AAA.
+CORE61,MP-05,RETAIN_SCOPED,"[""MP-05""]",,Telnet et all autorisent un protocole non chiffré. Les indicateurs sortants et la disponibilité réseau restent hors champ.
+CORE61,MP-06,RETAIN_SCOPED,"[""MP-06""]",,Comparer le mode déclaré à AAA lorsque le profil nominatif est imposé. Password désigne une authentification partagée. Ne pas conclure sur la disponibilité des serveurs AAA.
+CORE61,MP-07,RETAIN_SCOPED,"[""MP-07""]",,Calculer 60 × minutes + secondes. Exiger les deux composantes si l’omission des secondes est ambiguë. Zéro total désigne une session sans limite et échoue.
+CORE61,MP-08,RETAIN_SCOPED,"[""MP-08""]",,"La première forme désactive le serveur, la seconde l’active. Ignorer le client, les ACL et les autres familles. SFTP est distinct de FTP."
+CORE61,MP-09,RETAIN_SCOPED,"[""MP-09""]",,"La première forme désactive le serveur, la seconde l’active. Ignorer le client, les ACL et les autres familles. SFTP est distinct de FTP."
+CORE61,MP-10,RETAIN_SCOPED,"[""MP-10""]",,"Corréler le nom de compte local. La V1 couvre les déclarations explicites à un service. Cumul, remplacement ou liste composite indécidables donnent NV."
+CORE61,MP-12,RETAIN_SCOPED,"[""MP-12""]",,Lire uniquement authentication-mode de la même identité USM locale. Exclure remote-engineid. Les autres méthodes reconnues sont faibles selon M p. 532. Une méthode absente donne NV. Ne conserver aucun secret.
+CORE61,MP-13,RETAIN_SCOPED,"[""MP-13""]",,Lire uniquement privacy-mode de la même identité USM locale. Exclure remote-engineid. Les autres méthodes reconnues sont faibles selon M p. 532. Une méthode absente donne NV. Ne conserver aucun secret.
+CORE61,MP-14,RETAIN_SCOPED,"[""MP-14""]",,La configuration du groupe exige authPriv avec privacy. Les vues et ACL optionnelles ne changent pas le niveau déclaré. Les clés restent à contrôler séparément.
+CORE61,MP-17,RETAIN_SCOPED,"[""MP-17""]",,"Contrôler chaque définition de clé, même sans serveur associé. MD5 est explicitement déconseillé. Écarter le contenu du secret."
+CORE61,MP-18,RETAIN_SCOPED,"[""MP-18""]",,"Joindre le serveur IPv4 public à sa clé puis à la déclaration trusted. Résoudre aussi la clé prévue. L’absence de confiance explicite donne NV. Comparer les identifiants uniquement après résolution. Si l’activation globale n’est pas établie, NV pour la relation de confiance. Sans identifiant de clé visible, NV."
+CORE61,MP-19,RETAIN_SCOPED,"[""MP-19""]",,"Au moins une destination du réseau public doit appartenir à la liste approuvée. Une liste observée non vide, complète et disjointe échoue. Exclure les profils frontière exigeant une redondance et les formes domaine ou VPN non résolues."
+CORE61,MP-20,RETAIN_SCOPED,"[""MP-20""]",,Le transport TCP et une politique SSL locale résolue établissent tcp_ssl_bound. UDP explicite échoue. TCP sans indication suffisante donne NV. Accepter les options documentées sans en inférer une version TLS.
+CORE61,MP-21,RETAIN_SCOPED,"[""MP-21""]",,Dédupliquer la liste serveur complète sans la confondre avec la liste client. Les jetons cités sont attestés dans les exemples de la release. Une liste partielle ou un jeton non qualifié donne NV. Aucun jugement FIPS ni négociation déduite.
+CORE61,MP-22,RETAIN_SCOPED,"[""MP-22""]",,Dédupliquer la liste serveur complète sans la confondre avec la liste client. Les jetons cités sont attestés dans les exemples de la release. Une liste partielle ou un jeton non qualifié donne NV. Aucun jugement FIPS ni négociation déduite.
+CORE61,MP-23,RETAIN_SCOPED,"[""MP-23""]",,Dédupliquer la liste serveur complète sans la confondre avec la liste client. Les jetons cités sont attestés dans les exemples de la release. Une liste partielle ou un jeton non qualifié donne NV. Aucun jugement FIPS ni négociation déduite.
+CORE61,MP-24,RETAIN_SCOPED,"[""MP-24""]",,Dédupliquer la liste serveur complète sans la confondre avec la liste client. Les jetons cités sont attestés dans les exemples de la release. Une liste partielle ou un jeton non qualifié donne NV. Aucun jugement FIPS ni négociation déduite.
+CORE61,MP-25,RETAIN_SCOPED,"[""MP-25""]",,"Vérifier la liaison IPv4 du serveur SSH, distincte de celle des VTY."
+CORE61,MP-26,RETAIN_SCOPED,"[""MP-26""]",,Limiter la comparaison à inbound et à la même ligne VTY.
+CORE61,MP-27,RETAIN_SCOPED,"[""MP-27""]",,"La forme globale produit ALL, toujours interdit par ce profil. Comparer le nom canonique de l’interface déclarée. Ne pas assimiler un retrait de ALL à une sélection. Séparer la famille IPv6 et les adresses clientes. Le retrait de all-interface est distinct de la désactivation du serveur."
+CORE61,MP-28,RETAIN_SCOPED,"[""MP-28""]",,"La forme globale produit ALL, toujours interdit par ce profil. Comparer le nom canonique de l’interface déclarée. Ne pas assimiler un retrait de ALL à une sélection. Séparer la famille IPv6 et les adresses clientes."
+CORE61,MP-29,RETAIN_SCOPED,"[""MP-29""]",,"La forme globale produit ALL, toujours interdit par ce profil. Comparer le nom canonique de l’interface déclarée. Ne pas assimiler un retrait de ALL à une sélection. Séparer la famille IPv6 et les adresses clientes."
+CORE61,MP-30,RETAIN_SCOPED,"[""MP-30""]",,"Comparer chaque adresse publique de serveur unicast IPv4, avec ou sans identifiant de clé. Si une variante peut changer la portée, NV. Ne pas conclure sur la qualité du temps."
+CORE61,MP-31,RETAIN_SCOPED,"[""MP-31""]",,Niveau peer IPv4 seulement. Aucune extrapolation aux autres permissions NTP.
+CORE61,MP-32,RETAIN_SCOPED,"[""MP-32""]",,Comparer le compteur uniquement à fenêtre identique. Toute autre fenêtre donne NV. La fonction user-block doit être déterminée active. Ne pas confondre ip-block et user-block.
+CORE61,MP-33,RETAIN_SCOPED,"[""MP-33""]",,"Seule la durée USM est évaluée, à condition que le blocage soit établi actif. Un déverrouillage manuel reste invisible."
+CORE61,MP-34,RETAIN_SCOPED,"[""MP-34""]",,Le seuil est celui des nouveaux mots de passe SNMP. Ne pas mesurer le chiffré ni transposer la politique au domaine AAA.
+CORE61,MP-35,RETAIN_SCOPED,"[""MP-35""]",,Identité SSH distincte du compte AAA. Méthodes combinées non couvertes. Aucune attestation de présence ou de taille de la clé.
+CORE61,MP-36,DEFER,[],BL-MP-36,GNE et DCN SSL spécialisés. Un mode de connexion isolé ne suffit pas à qualifier les chemins et certificats actifs.
+CORE61,MP-37,DEFER,[],BL-MP-37,Vérification bilatérale GNE spécialisée. La sélection de politique SSL ou DTLS et les modes de compatibilité exigent un profil distinct.
+CORE61,CP-03,RETAIN_SCOPED,"[""CP-03""]",,"Pair public explicite activé dans la famille multicast IPv4. Si groupe, VPN ou surcharge non résolue, NV. Comparer le maximum, indépendamment du seuil d’alerte. En MBGP, alert-only maintient la session mais bloque les routes supplémentaires après dépassement. Les modes idle ont un autre impact. Ne pas généraliser au BGP unicast."
+CORE61,CP-04,RETAIN_SCOPED,"[""CP-04""]",,"Pair public explicite activé dans la famille multicast IPv4. Si groupe, VPN ou surcharge non résolue, NV. Lier la direction exacte. Ne pas traiter comme une preuve du rejet des préfixes."
+CORE61,CP-05,RETAIN_SCOPED,"[""CP-05""]",,"Pair public explicite activé dans la famille multicast IPv4. Si groupe, VPN ou surcharge non résolue, NV. Lier la direction exacte. Ne pas traiter comme une preuve du rejet des préfixes."
+CORE61,CP-06,RETAIN_SCOPED,"[""CP-06""]",,"Portée du mode de l’interface DCN. Les suffixes de clé autorisés restent locaux au mode, ne jamais stocker leur contenu. Une entrée d’aire, un mode VLAN ou OSPFv3 ne remplace pas cette directive. Ne pas conclure sur la concordance du secret."
+CORE61,CP-09,RETAIN_SCOPED,"[""CP-09""]",,Interface PIM-SM en instance publique. Séparer voisins et demandes Join.
+CORE61,CP-11,RETAIN_SCOPED,"[""CP-11""]",,Forme sans sélecteur asm ou ssm. Un filtre par variante ne garantit pas les deux modes.
+CORE61,CP-12,RETAIN_SCOPED,"[""CP-12""]",,Vue PIM publique. Le rôle RP doit provenir du profil. Une configuration PIM seule ne le prouve pas.
+CORE61,CP-13,DEFER,[],BL-CP-13,Le seuil SPT infinity seul écarterait d’autres seuils valides. Dimensionnement du DR à documenter.
+CORE61,CP-14,RETAIN_SCOPED,"[""CP-14""]",,Résoudre le pair MSDP par son adresse et sa liaison locale. Seule la forme avec ACL numérique est traitée. La direction opposée reste indépendante.
+CORE61,CP-15,RETAIN_SCOPED,"[""CP-15""]",,Résoudre le pair MSDP par son adresse et sa liaison locale. Seule la forme avec ACL numérique est traitée. La direction opposée reste indépendante.
+CORE61,CP-16,RETAIN_SCOPED,"[""CP-16""]",,Comparer la limite configurée par pair. Le matériel peut imposer une limite inférieure. Ne pas assimiler un nombre d’entrées à un débit.
+CORE61,CP-17,RETAIN_SCOPED,"[""CP-17""]",,Exiger igmp enable. Exclure les variantes propres à une version et les politiques de source. Interdire la résolution dans la mauvaise famille.
+CORE61,CP-18,DEFER,[],BL-CP-18,Filtrage par émetteur IGMP réservé à un profil multicast détaillé. Le premier lot privilégie les groupes et les liaisons de routage.
+CORE61,CP-19,DEFER,[],BL-CP-19,"L’élection du querier et les exceptions de sources requièrent un inventaire spécifique, secondaire pour cette version."
+CORE61,CP-20,RETAIN_SCOPED,"[""CP-20""]",,Exiger mld enable. Exclure les variantes propres à une version et les politiques de source. Interdire la résolution dans la mauvaise famille.
+CORE61,CP-21,DEFER,[],BL-CP-21,Politique par émetteur MLD distincte de la politique de groupes. Prévoir une liste d’émetteurs autorisés et les exceptions.
+CORE61,CP-22,DEFER,[],BL-CP-22,Sélection des interrogateurs MLD spécialisée. Le rôle et les adresses doivent être qualifiés séparément.
+CORE61,DP-01,RETAIN_SCOPED,"[""DP-01""]",,"shutdown place l’interface hors service, undo shutdown l’active. Ne pas déduire le rôle de l’absence d’IP ou de l’état du lien. Ports de secours et agrégats à exclure sauf inventaire spécifique."
+CORE61,DP-04,RETAIN_SCOPED,"[""DP-04""]",,Vérifier la consigne système de réplication ARP. Comparer dans l’unité du paramètre CLI. Aucun calcul du débit réellement traité par la carte.
+CORE61,DP-06,RETAIN_SCOPED,"[""DP-06""]",,"Un seul des deux types explicitement déclaré est comparable. Si les deux coexistent, NV. Comparer root-protection pour un port désigné ou loop-protection pour un port racine ou alternatif selon le profil."
+CORE61,DP-08,RETAIN_SCOPED,"[""DP-08""]",,VSI statique. Lire maximum indépendamment de rate. La déclaration ne prouve pas que les trames excédentaires seront rejetées. Préserver rate et les options existantes.
+CORE61,DP-09,RETAIN_SCOPED,"[""DP-09""]",,Déclaration système. Exiger au moins une interface SLAAC ciblée avec activation IPv6 et émission RA explicite. Zéro spécial ou émission unicast seule non résolue donnent NV. Aucune conclusion sur RA Guard.
+CORE61,DP-10,RETAIN_SCOPED,"[""DP-10""]",,Nom exact dans la même configuration. Ne pas inférer les Route Targets ou les routes visibles.
+CORE61,DP-11,RETAIN_SCOPED,"[""DP-11""]",,Comparer les deux composantes numériques dans la même famille. Exclure les formats à adresse IPv4 ou ASN32 et ne pas tester l’unicité entre routeurs.
+CORE61,DP-12,RETAIN_SCOPED,"[""DP-12""]",,"La directive positive impose le mode strict, son retrait lève la contrainte. Restreindre aux réseaux compatibles SEND. Aucune inférence sur la validité des clés ou des adresses CGA."
+CORE61,DP-13,DEFER,[],BL-DP-13,Le mode de restauration DHCPv6 dépend de l’origine de la sauvegarde et des migrations de clés. Hors priorité du contrôle statique courant.
+CORE61,DP-14,RETAIN_SCOPED,"[""DP-14""]",,"Comparer les dix premiers bits de l’adresse hôte, quel que soit le masque installé. Ne pas confondre avec ULA ou link-local. Exclure les formes automatiques et CGA de ce contrôle. Le préfixe interdit provient de la section 4 de la RFC 3879. La règle porte sur la déclaration statique."
+GAP34,MP-11,DEFER,[],BL-MP-11,"M p. 508, 517 et 533 décrivent les versions. Une déclaration v3 ne suffit pas à exclure v1 et v2c."
+GAP34,MP-14u,DEFER,[],BL-MP-14u,"MP-14 évalue le groupe. Les lignes locales, distantes et composites ne garantissent pas une couverture utilisateur exhaustive."
+GAP34,MP-15,DEFER,[],BL-MP-15,Le niveau du groupe MP-14 et l’algorithme MP-13 ne suffisent pas à valider toutes les identités.
+GAP34,MP-16,SPLIT_SCOPE,"[""MP-18""]",BL-MP-16,La directive positive peut servir de prérequis. La représentation négative sur cette cible reste insuffisamment documentée.
+GAP34,MP-18t,DEFER,[],BL-MP-18t,MP-18 se limite à une association explicite. Le retrait ou l’absence d’une relation est ambigu.
+GAP34,MP-X1,DEFER,[],BL-MP-X1,"Retrait explicite documenté, preuve inverse et négociation absentes."
+GAP34,MP-X2,DEFER,[],BL-MP-X2,Les valeurs USM ne sont pas transposables à AAA.
+GAP34,MP-X3,DEFER,[],BL-MP-X3,La complexité ne se déduit pas d’un chiffré. Portée des règles non confirmée.
+GAP34,MP-X4,DEFER,[],BL-MP-X4,Secret masqué et droits effectifs non assimilables à une directive isolée.
+GAP34,MP-X5,SPLIT_SCOPE,"[""MP-38""]",BL-MP-X5,"Les chemins positifs sont qualifiés. Le retrait, les redéfinitions et l’exclusivité de toutes les familles restent à établir."
+GAP34,MP-X6,DEFER,[],BL-MP-X6,Sécurité de la session et variantes du service non établies.
+GAP34,MP-X7,DEFER,[],BL-MP-X7,Un loghost ne prouve ni la sélection de tous les événements ni leur livraison.
+GAP34,MP-X8,DEFER,[],BL-MP-X8,MP-20 vérifie la liaison. Validité du certificat et négociation non observables.
+GAP34,CP-01,DEFER,[],BL-CP-01,"Les exemples MBGP ne couvrent pas les méthodes, groupes et dérogations en unicast."
+GAP34,CP-02,DEFER,[],BL-CP-02,"Famille, distance et valeurs dépendantes du peering."
+GAP34,CP-GEN,SPLIT_SCOPE,"[""CP-03"",""CP-04"",""CP-05"",""CP-24""]",BL-CP-GEN,"La vue BGP unicast prouve le filtre global. Les variantes par voisin, les groupes et leurs limites restent à qualifier."
+GAP34,CP-06g,DEFER,[],BL-CP-06g,"La preuve se limite au mode DCN, sans priorité entre aire et interface ordinaire."
+GAP34,CP-07,DEFER,[],BL-CP-07,"Le passage R023 concerne virtual-access. Aucune généralisation aux interfaces ordinaires, aires ou domaines."
+GAP34,CP-08,DEFER,[],BL-CP-08,Distinguer sessions directes et ciblées. Guide MPLS exact manquant.
+GAP34,CP-10,DEFER,[],BL-CP-10,"MD5, keychain et TCP-AO existent. Une simple référence ne garantit pas une chaîne de clés exploitable. MD5 reste une authentification."
+GAP34,CP-X1,DEFER,[],BL-CP-X1,La recommandation ne donne pas les syntaxes R023 propres à chaque protocole.
+GAP34,CP-X2,DEFER,[],BL-CP-X2,La distance admissible dépend des voisins.
+GAP34,CP-X3,SPLIT_SCOPE,"[""CP-25"",""CP-26"",""CP-27""]",BL-CP-X3,"Les liaisons dans une politique sont observables. L’application aux cartes, les seuils et les dérogations ne sont pas établis."
+GAP34,CP-X4,SPLIT_SCOPE,"[""CP-04"",""CP-05"",""CP-23"",""CP-24""]",BL-CP-X4,L’existence du filtre ne prouve pas les routes acceptées après combinaison des politiques.
+GAP34,DP-02,DEFER,[],BL-DP-02,La référence NE40E ne qualifie pas la cible. La validation simple de source du guide IP Services ne vérifie pas le chemin retour.
+GAP34,DP-03,SPLIT_SCOPE,"[""DP-03""]",BL-DP-03,"La V1 couvre un chemin entrant simple. Les critères combinés, les actions et la priorité des classes multiples demandent une analyse sémantique."
+GAP34,DP-05,DEFER,[],BL-DP-05,Activation et rôle edge à corréler. État négatif fiable non établi.
+GAP34,DP-09r,SPLIT_SCOPE,"[""DP-09""]",BL-DP-09r,La réactivation et les annonces unicast sont distinctes. Il manque une preuve de suppression complète et du filtrage entrant par rôle.
+GAP34,DP-X1,DEFER,[],BL-DP-X1,Interaction système et interface non qualifiée sur la cible.
+GAP34,DP-X2,DEFER,[],BL-DP-X2,Rôle de confiance et direction de chaque port requis.
+GAP34,DP-X3,DEFER,[],BL-DP-X3,Seuils et unités dépendants du matériel et du débit.
+GAP34,DP-X4,SPLIT_SCOPE,"[""DP-20"",""DP-21"",""DP-22""]",BL-DP-X4,La V1 vérifie une décision sur un code explicite. Les fragments incomplets et les combinaisons de plusieurs extensions ne sont pas entièrement qualifiés.
+GAP34,DP-X5,DEFER,[],BL-DP-X5,Le RD et le rattachement ne démontrent pas la séparation des flux.
+GAP34,DP-X6,DEFER,[],BL-DP-X6,DP-06 évalue un choix explicite. Aucune inférence depuis un port sans directive.
+EV72,EV-001,DEFER_EVIDENCE,[],BL-MP-X1,"Retrait explicite documenté, preuve inverse et négociation absentes."
+EV72,EV-002,DEFER_EVIDENCE,[],BL-MP-SSH-RSA,"Un exemple à 3072 ne documente pas seul le domaine des valeurs, les contraintes et les autres formes."
+EV72,EV-003,DEFER_EVIDENCE,[],BL-MP-SSH-DH,Seuil à 3072 repéré. Domaine de paramètres et interaction avec les méthodes sans échange de groupe à confirmer.
+EV72,EV-004,MERGE,"[""MP-25""]",,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Aucun comptage séparé."
+EV72,EV-005,MERGE,"[""MP-05""]",,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Aucun comptage séparé."
+EV72,EV-006,MERGE,"[""MP-06""]",,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Aucun comptage séparé."
+EV72,EV-007,MERGE,"[""MP-07""]",,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Aucun comptage séparé."
+EV72,EV-008,DEFER_EVIDENCE,[],BL-CP-01,"Justification ou piste R022 uniquement, sans admission technique R023."
+EV72,EV-009,DEFER_EVIDENCE,[],BL-CP-02,"Justification ou piste R022 uniquement, sans admission technique R023."
+EV72,EV-010,DEFER_EVIDENCE,[],BL-CP-02,"Autre gamme ou release non prouvée, piste uniquement."
+EV72,EV-011,DEFER_EVIDENCE,[],BL-CP-GEN,"Autre gamme ou release non prouvée, piste uniquement."
+EV72,EV-012,MERGE_AND_LIMIT,"[""CP-23"",""CP-24""]",BL-CP-GEN,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Le périmètre résiduel reste différé."
+EV72,EV-013,MERGE_AND_LIMIT,"[""CP-23"",""CP-24""]",BL-CP-X4,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Le périmètre résiduel reste différé."
+EV72,EV-014,DEFER_EVIDENCE,[],BL-CP-06g,"Justification ou piste R022 uniquement, sans admission technique R023."
+EV72,EV-015,DEFER_EVIDENCE,[],BL-CP-06g,"Autre gamme ou release non prouvée, piste uniquement."
+EV72,EV-016,DEFER_EVIDENCE,[],BL-CP-06g,"Justification ou piste R022 uniquement, sans admission technique R023."
+EV72,EV-017,DEFER_EVIDENCE,[],BL-CP-07,"Justification ou piste R022 uniquement, sans admission technique R023."
+EV72,EV-018,DEFER_EVIDENCE,[],BL-CP-07,"Le passage R023 concerne virtual-access. Aucune généralisation aux interfaces ordinaires, aires ou domaines."
+EV72,EV-019,DEFER_EVIDENCE,[],BL-CP-08,"Justification ou piste R022 uniquement, sans admission technique R023."
+EV72,EV-020,DEFER_EVIDENCE,[],BL-CP-X1,"Justification ou piste R022 uniquement, sans admission technique R023."
+EV72,EV-021,DEFER_EVIDENCE,[],BL-CP-X2,"Justification ou piste R022 uniquement, sans admission technique R023."
+EV72,EV-022,MERGE_AND_LIMIT,"[""CP-25"",""CP-26"",""CP-27""]",BL-CP-X3,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Le périmètre résiduel reste différé."
+EV72,EV-023,DEFER_EVIDENCE,[],BL-CP-X3,"Justification ou piste R022 uniquement, sans admission technique R023."
+EV72,EV-024,MERGE_AND_LIMIT,"[""DP-03""]",BL-DP-03,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Le périmètre résiduel reste différé."
+EV72,EV-025,MERGE_AND_LIMIT,"[""DP-09""]",BL-DP-09r,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Le périmètre résiduel reste différé."
+EV72,EV-026,MERGE,"[""DP-04""]",,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Aucun comptage séparé."
+EV72,EV-027,DEFER_EVIDENCE,[],BL-DP-02,"Autre gamme ou release non prouvée, piste uniquement."
+EV72,EV-028,MERGE_AND_LIMIT,"[""MP-18""]",BL-MP-16,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Le périmètre résiduel reste différé."
+EV72,EV-029,MERGE_AND_LIMIT,"[""MP-18"",""MP-30""]",BL-MP-18t,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Le périmètre résiduel reste différé."
+EV72,EV-030,DEFER_EVIDENCE,[],BL-MP-11,"M p. 508, 517 et 533 décrivent les versions. Une déclaration v3 ne suffit pas à exclure v1 et v2c."
+EV72,EV-031,MERGE_AND_LIMIT,"[""MP-12"",""MP-13""]",BL-MP-14u,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Le périmètre résiduel reste différé."
+EV72,EV-032,MERGE_AND_LIMIT,"[""MP-13"",""MP-14""]",BL-MP-15,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Le périmètre résiduel reste différé."
+EV72,EV-033,MERGE_AND_LIMIT,"[""MP-38""]",BL-MP-X5,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Le périmètre résiduel reste différé."
+EV72,EV-034,MERGE_AND_LIMIT,"[""MP-19"",""MP-20""]",BL-MP-X7,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Le périmètre résiduel reste différé."
+EV72,EV-035,MERGE_AND_LIMIT,"[""MP-20""]",BL-MP-X8,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Le périmètre résiduel reste différé."
+EV72,EV-036,DEFER_EVIDENCE,[],BL-IP-SR,Seule la forme de désactivation est prouvée. Le défaut actif ne garantit pas une représentation explicite inverse.
+EV72,EV-037,DEFER_EVIDENCE,[],BL-IP-RR,Aucune forme active certaine dans la collecte.
+EV72,EV-038,DEFER_EVIDENCE,[],BL-IP-TS,"Portée de la commande de retrait connue, contre-exemple observable non établi."
+EV72,EV-039,DEFER_EVIDENCE,[],BL-IP-ALERT,Des protocoles autorisés peuvent exiger le traitement. Inventaire des exceptions insuffisant.
+EV72,EV-040,DEFER_EVIDENCE,[],BL-IP-SRC,L’activation est observable. La forme négative ne peut pas être reconstruite par symétrie. Ce mécanisme est distinct d’URPF.
+EV72,EV-041,MERGE,"[""DP-15""]",,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Aucun comptage séparé."
+EV72,EV-042,DEFER_EVIDENCE,[],BL-IP-BCAST,Une activation avec ou sans ACL est visible. La désactivation explicite et les exceptions ne sont pas résolues.
+EV72,EV-043,MERGE,"[""DP-04""]",,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Aucun comptage séparé."
+EV72,EV-044,MERGE,"[""DP-09""]",,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Aucun comptage séparé."
+EV72,EV-045,DEFER_EVIDENCE,[],BL-DP-09r,La réactivation et les annonces unicast sont distinctes. Il manque une preuve de suppression complète et du filtrage entrant par rôle.
+EV72,EV-046,DEFER_EVIDENCE,[],BL-RA-PFX,La suppression du préfixe par défaut ne prouve pas la suppression des annonces explicites.
+EV72,EV-047,DEFER_EVIDENCE,[],BL-IP6-FRAG,La permission est documentée mais sa négation et la priorité locale restent à établir.
+EV72,EV-048,MERGE,"[""DP-20"",""DP-21"",""DP-22""]",,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Aucun comptage séparé."
+EV72,EV-049,DEFER_EVIDENCE,[],BL-IP6-UDP,Le défaut de vérification ne prouve pas le réglage. Les modes VS et les exceptions doivent être qualifiés.
+EV72,EV-050,DEFER_EVIDENCE,[],BL-IP6-TIME,"Unité, bornes et défaut incomplets. Ne pas transposer les paramètres IPv4."
+EV72,EV-051,MERGE,"[""DP-16""]",,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Aucun comptage séparé."
+EV72,EV-052,DEFER_EVIDENCE,[],BL-IP4-CONFLICT,Détection et préemption obéissent à des conditions différentes. Rôle et migration à préciser.
+EV72,EV-053,DEFER_EVIDENCE,[],BL-IP6-CONFLICT,Les options globales ne permettent pas de déduire le DAD des interfaces.
+EV72,EV-054,MERGE,"[""DP-17""]",,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Aucun comptage séparé."
+EV72,EV-055,DEFER_EVIDENCE,[],BL-NA,Les fonctions anti-attaque et apprentissage ont des effets distincts. Les formes inverses et les exceptions de service manquent.
+EV72,EV-056,MERGE,"[""DP-18""]",,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Aucun comptage séparé."
+EV72,EV-057,DEFER_EVIDENCE,[],BL-DAD-INIT,La valeur zéro et la plage ne sont pas suffisamment qualifiées. Le réglage de reprise contrôlé par DP-19 est distinct.
+EV72,EV-058,MERGE,"[""DP-19""]",,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Aucun comptage séparé."
+EV72,EV-059,MERGE,"[""DP-12"",""DP-23""]",,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Aucun comptage séparé."
+EV72,EV-060,MERGE,"[""DP-03""]",,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Aucun comptage séparé."
+EV72,EV-061,MERGE,"[""CP-23"",""CP-24""]",,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Aucun comptage séparé."
+EV72,EV-062,MERGE,"[""CP-25"",""CP-26"",""CP-27""]",,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Aucun comptage séparé."
+EV72,EV-063,DEFER_EVIDENCE,[],BL-ACL-IF,"Définition seule, sans preuve d’application et de direction."
+EV72,EV-064,MERGE,"[""MP-25"",""MP-26""]",,"Preuve de portée limitée, fusionnée avec les fiches indiquées. Aucun comptage séparé."
+EV72,EV-065,DEFER_EVIDENCE,[],BL-OPT82,Insertion et reconstruction ne démontrent pas la confiance du port. Profil du relais requis.
+EV72,EV-066,DEFER_EVIDENCE,[],BL-CP-02,"Autre gamme ou release non prouvée, piste uniquement."
+EV72,EV-067,DEFER_EVIDENCE,[],BL-CP-GEN,"Autre gamme ou release non prouvée, piste uniquement."
+EV72,EV-068,DEFER_EVIDENCE,[],BL-CP-X4,"Autre gamme ou release non prouvée, piste uniquement."
+EV72,EV-069,DEFER_EVIDENCE,[],BL-CP-GEN,"Autre gamme ou release non prouvée, piste uniquement."
+EV72,EV-070,DEFER_EVIDENCE,[],BL-CP-07,"Autre gamme ou release non prouvée, piste uniquement."
+EV72,EV-071,DEFER_EVIDENCE,[],BL-CP-X1,"Autre gamme ou release non prouvée, piste uniquement."
+EV72,EV-072,DEFER_EVIDENCE,[],BL-DP-X5,"Autre gamme ou release non prouvée, piste uniquement."

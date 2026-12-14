@@ -41,8 +41,9 @@ def test_missing_ref():
     d=run('interface LoopBack0\n ip binding vpn-instance MISSING\nreturn'); assert fact(d,'vpn_binding_reference').state=='unresolved'
 def test_other_release():
     d=normalize_huawei(parse_huawei('sysname A\nreturn',platform='NE40E',release='V800R023C00SPC500',export_kind='include-default')); assert d.common is None;assert fact(d,'hostname').state=='unresolved'
-def test_candidate():
-    d=run('bgp 65001\n peer 192.0.2.1 as-number 65002\nreturn');assert fact(d,'bgp_peer').state=='unresolved'
+def test_bgp_peer_target_release_declaration():
+    # R023 IP Services, BGP configuration files, pp. 437 and 601.
+    d=run('bgp 65001\n peer 192.0.2.1 as-number 65002\nreturn');assert fact(d,'bgp_peer').state=='declared'
 def test_vty_overlap():
     d=run('user-interface vty 0 4\n protocol inbound ssh\nuser-interface vty 3 8\n protocol inbound telnet\nreturn');assert any(x.startswith('VTY_OVERLAP') for x in d.issues)
 def test_order():
@@ -107,10 +108,11 @@ def test_ssh_source_contradiction():
     d=run('ssh server-source all-interface\nundo ssh server-source all-interface\nreturn')
     assert fact(d,'ssh_source_all').state=='conflict'
 
-def test_ospf_candidate_context():
+def test_ospf_target_release_context():
     d=run('ospf 1\n area 0\n  network 192.0.2.0 0.0.0.255\nreturn')
     assert fact(d,'ospf_area').value['area']=='0.0.0.0'
-    assert fact(d,'ospf_network').state=='unresolved'
+    # R023 IP Services documents the process/area/network hierarchy.
+    assert fact(d,'ospf_network').state=='declared'
 
 @pytest.mark.parametrize('line',['ssh server cipher aes128_ctr unknown','ssh server hmac sha2_256 sha2_256'])
 def test_bad_algorithm_list(line):

@@ -1209,5 +1209,215 @@
       "snmp-agent"
     ],
     "template": "supervision.ttp"
+  },
+  "telnet_enable": {
+    "template": "management.ttp",
+    "context": "root",
+    "prefixes": [
+      "telnet"
+    ]
+  },
+  "telnet_v6_disable": {
+    "template": "management.ttp",
+    "context": "root",
+    "prefixes": [
+      "undo"
+    ]
+  },
+  "telnet_all_interfaces": {
+    "template": "management.ttp",
+    "context": "root",
+    "prefixes": [
+      "telnet"
+    ]
+  },
+  "telnet_port": {
+    "template": "management.ttp",
+    "context": "root",
+    "prefixes": [
+      "telnet"
+    ]
+  },
+  "telnet_dscp": {
+    "template": "management.ttp",
+    "context": "root",
+    "prefixes": [
+      "telnet"
+    ]
+  },
+  "ftp_enable": {
+    "template": "management.ttp",
+    "context": "root",
+    "prefixes": [
+      "ftp"
+    ]
+  },
+  "ftp_all_interfaces": {
+    "template": "management.ttp",
+    "context": "root",
+    "prefixes": [
+      "ftp"
+    ]
+  },
+  "ftp_max_sessions": {
+    "template": "management.ttp",
+    "context": "root",
+    "prefixes": [
+      "ftp"
+    ]
+  },
+  "ftp_timeout": {
+    "template": "management.ttp",
+    "context": "root",
+    "prefixes": [
+      "ftp"
+    ]
+  },
+  "vty_threshold": {
+    "template": "management.ttp",
+    "context": "root",
+    "prefixes": [
+      "user-interface"
+    ]
+  },
+  "console_privilege": {
+    "template": "management.ttp",
+    "context": "console",
+    "prefixes": [
+      "user"
+    ]
+  },
+  "vty_privilege": {
+    "template": "management.ttp",
+    "context": "vty",
+    "prefixes": [
+      "user"
+    ]
+  },
+  "console_screen_length": {
+    "template": "management.ttp",
+    "context": "console",
+    "prefixes": [
+      "screen-length"
+    ]
+  },
+  "console_history_size": {
+    "template": "management.ttp",
+    "context": "console",
+    "prefixes": [
+      "history-command"
+    ]
+  },
+  "ssh_source_interface": {
+    "template": "management.ttp",
+    "context": "root",
+    "prefixes": [
+      "ssh"
+    ]
+  },
+  "user_ftp_directory": {
+    "template": "aaa.ttp",
+    "context": "aaa",
+    "prefixes": [
+      "local-user"
+    ]
+  },
+  "ntp_server_disabled": {
+    "template": "supervision.ttp",
+    "context": "root",
+    "prefixes": [
+      "ntp-service"
+    ]
+  },
+  "snmp_v3_auth_cipher": {
+    "template": "supervision.ttp",
+    "context": "root",
+    "prefixes": [
+      "snmp-agent"
+    ]
+  },
+  "snmp_v3_privacy_cipher": {
+    "template": "supervision.ttp",
+    "context": "root",
+    "prefixes": [
+      "snmp-agent"
+    ]
+  },
+  "mpls_lsr_id": {
+    "template": "mpls.ttp",
+    "context": "root",
+    "prefixes": [
+      "mpls"
+    ]
+  },
+  "mpls_ldp_ipv4": {
+    "template": "mpls.ttp",
+    "context": "mpls_ldp",
+    "prefixes": [
+      "ipv4-family"
+    ]
+  },
+  "interface_mpls": {
+    "template": "mpls.ttp",
+    "context": "interface",
+    "prefixes": [
+      "mpls"
+    ]
+  },
+  "interface_ldp": {
+    "template": "mpls.ttp",
+    "context": "interface",
+    "prefixes": [
+      "mpls"
+    ]
+  },
+  "bgp_peer_source": {
+    "template": "routing.ttp",
+    "context": "bgp",
+    "prefixes": [
+      "peer"
+    ]
+  },
+  "bgp_sync_disable": {
+    "template": "routing.ttp",
+    "context": "bgp_family",
+    "prefixes": [
+      "undo"
+    ]
+  },
+  "bgp_import_direct": {
+    "template": "routing.ttp",
+    "context": "bgp_vpn",
+    "prefixes": [
+      "import-route"
+    ]
+  },
+  "multicast_enable": {
+    "template": "ip_services.ttp",
+    "context": "root",
+    "prefixes": [
+      "multicast"
+    ]
+  },
+  "ipv4_secondary": {
+    "template": "interfaces.ttp",
+    "context": "interface",
+    "prefixes": [
+      "ip"
+    ]
+  },
+  "acl_bare": {
+    "template": "acl.ttp",
+    "context": "acl",
+    "prefixes": [
+      "rule"
+    ]
+  },
+  "trunk_vlan_list": {
+    "template": "interfaces.ttp",
+    "context": "interface",
+    "prefixes": [
+      "port"
+    ]
   }
 }

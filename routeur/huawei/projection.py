@@ -44,6 +44,7 @@ def build_projection(parsed,facts):
     for f in root:
         if f.key in ('interface','vpn_instance'): objects[(f.key,f.value['name'])].append(f)
     interfaces=[]; vrfs=[]
+    interface_names = {f.lines[0]: f.value['name'] for f in root if f.key == 'interface'}
     opaque_roots={s.parents[0] for s in parsed.statements if s.parents and (s.status in ('unknown','invalid') or s.marker)}
     opaque_roots.update(f.scope[0] for f in facts if f.scope and f.state in ('unresolved','conflict','offline'))
     all_objects=defaultdict(int)
@@ -59,15 +60,23 @@ def build_projection(parsed,facts):
         if name.lower().startswith('eth-trunk'): i['kind']='lag'
         # Keep address inventory unknown if any unrecognized child exists; otherwise project positive declarations.
         if scope[0] not in opaque_roots:
-            addresses=[{'address':v.value['address'],'prefix_length':v.value['prefix_length']} for v in by_scope[scope] if v.key=='ipv4']
+            addresses=[dict(v.value, **({'secondary':True} if v.key=='ipv4_secondary' else {}))
+                       for v in by_scope[scope] if v.key in ('ipv4','ipv4_secondary')]
+            addresses=list({(address['address'], address['prefix_length'], address.get('secondary')):address
+                            for address in addresses}.values())
             if addresses: i['ipv4']={'addresses':addresses,'assignment_method':'static'}
             addresses6=[{'address':v.value['address'],'prefix_length':v.value['prefix_length']} for v in by_scope[scope] if v.key=='ipv6']
             if addresses6: i['ipv6']={'addresses':addresses6}
             local={v.key:v.value for v in by_scope[scope] if v.key not in ('ipv4','ipv6')}
             if 'interface_description' in local: i['description']=local['interface_description']
+            if 'shutdown_undo' in local: i['admin_enabled']=local['shutdown_undo']
             if 'interface_mtu' in local and 'interface_ipv6_mtu' not in local: i['mtu']=local['interface_mtu']
             if local.get('ipv6_enable') is True: i.setdefault('ipv6',{})['enabled']=True
             if local.get('vpn_binding_reference') is not None and 'vpn_binding' in local: i['vrf']=local['vpn_binding']
+            if local.get('eth_trunk_reference') is not None:
+                target_line = local['eth_trunk_reference']['target_line']
+                if target_line in interface_names:
+                    i['lag'] = interface_names[target_line]
             mode=local.get('switchport_mode',{}).get('mode')
             if mode and local.get('portswitch') is True: i['switchport_mode']=mode
             if mode=='access' and local.get('portswitch') is True and 'access_vlan_reference' in local and 'access_vlan' in local: i['switchport_access_vlan']=local['access_vlan']['id']

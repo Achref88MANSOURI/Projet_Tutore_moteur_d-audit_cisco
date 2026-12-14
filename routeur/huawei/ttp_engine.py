@@ -41,7 +41,7 @@ def load_templates():
     except Exception:
         raise TTPError('TTP_TEMPLATE_LOAD_FAILED') from None
 
-def extract_candidates(rows, *, root_lines=None, credentials=None):
+def extract_candidates(rows, *, root_lines=None, credentials=None, audit_v1=False):
     """Rows are (physical line, command text). Output keyed by (line, context).
     Candidate context is not authority: parser.py checks actual parent context.
     TTP receives locally prepared data, never an input pathname or user template.
@@ -51,6 +51,20 @@ def extract_candidates(rows, *, root_lines=None, credentials=None):
     except ImportError:
         raise TTPError('TTP_DEPENDENCY_MISSING') from None
     manifest,dispatch,templates=load_templates()
+    rules = BY_ID
+    if audit_v1:
+        from .v1_syntax import audit_template
+        extra_rules, extra_dispatch, source = audit_template()
+        rules = {**rules, **extra_rules}
+        templates = {**templates, 'audit_v1.ttp': source}
+        manifest = {**manifest, **{
+            key: {'template': 'audit_v1.ttp', 'context': rule.context}
+            for key, rule in extra_rules.items()
+        }}
+        dispatch = {**dispatch, **{
+            prefix: dispatch.get(prefix, set()) | {('audit_v1.ttp', ctx) for ctx in contexts}
+            for prefix, contexts in extra_dispatch.items()
+        }}
     batches=defaultdict(list)
     for line,command in rows:
         if not command or '\n' in command or '\r' in command: continue
@@ -84,11 +98,12 @@ def extract_candidates(rows, *, root_lines=None, credentials=None):
                         if not isinstance(record,dict): raise ValueError()
                         a=dict(record);line=int(a.pop('row_id'))
                         if (line,context) not in allowed: raise ValueError()
-                        secret = a.pop('discard_secret', None)
-                        if secret and credentials is not None:
-                            credentials.add(secret)
+                        for slot in ('discard_secret', 'discard_privacy'):
+                            secret = a.pop(slot, None)
+                            if secret and credentials is not None:
+                                credentials.add(secret)
                         if any(not isinstance(v,str) for v in a.values()): raise ValueError()
-                        result[(line,context)].append((BY_ID[command],a))
+                        result[(line,context)].append((rules[command],a))
         except (Exception, SystemExit):
             raise TTPError('TTP_EXECUTION_OR_RESULT_FAILED') from None
     return result

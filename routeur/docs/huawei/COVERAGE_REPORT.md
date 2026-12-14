@@ -1,5 +1,7 @@
 # Couverture Huawei VRP 8
 
+Les chiffres ci-dessous décrivent la livraison H26. Le [rapport H27](h27/VALIDATION_REPORT.md) et sa [matrice](h27/COVERAGE_MATRIX.json) donnent l'inventaire actuel de 203 signatures et la validation du corpus indépendant.
+
 Le dépôt implémente 173 signatures et 195 variantes physiques dans 11 templates. Les 108 signatures hors statut candidat comprennent 95 formes reprises et 13 ajouts documentaires. Les 65 candidates restent non résolues. Le dénominateur du langage VRP 8 est inconnu. Le [catalogue](COMMAND_CATALOG.json) associe chaque signature à sa source, son contexte, son template et son statut. Le [manifeste des variantes](TTP_MIGRATION_MANIFEST.json) décrit les formes vérifiées par le test statique.
 
 | Template | Signatures / candidates | Sources et modèles | Normalisation et projection | Validation et limite |

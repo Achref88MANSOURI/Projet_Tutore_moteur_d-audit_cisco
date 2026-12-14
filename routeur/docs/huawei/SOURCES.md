@@ -1,5 +1,7 @@
 # Sources Huawei et portée des preuves
 
+Les références H27-B, H27-S, H27-P, H27-I, H27-L, H27-M et H27-CE sont détaillées avec leurs décisions de qualification dans les [corrections H27](h27/CORRECTIONS.md).
+
 La release documentaire principale est `V800R023C00SPC500` sur NetEngine 8000 M14, M8 et M4. Huawei Info-Finder confirme le périmètre de la documentation produit. L'interface Commands Query consultée ne fournit pas un inventaire complet exploitable des commandes de cette release. Les anciens identifiants S1 à S17 figurent dans la [référence H0](REFERENCE_PARSEUR_HUAWEI_VRP8_H0.md). [Huawei Info-Finder](https://info.support.huawei.com/info-finder/vue/en/enterprise/openSearch?keyword=CR8PM1DBASA0).
 
 | Identifiants | Source vérifiée ou héritée | Portée |

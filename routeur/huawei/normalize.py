@@ -16,22 +16,61 @@ BLOCKS.update({'snmp_v3_group', 'snmp_v3_user'})
 SCALARS.update({'clock_timezone', 'interface_description', 'interface_mtu', 'interface_ipv6_mtu',
                 'interface_trap_enable', 'interface_trap_disable'})
 BOOLEAN.update({'interface_trap_enable': True, 'interface_trap_disable': False})
+SCALAR_ALIASES = {
+    'ssh_source_all_positive': 'ssh_source_all', 'shutdown':'shutdown_undo',
+    'portswitch_undo':'portswitch', 'interface_trap_disable':'interface_trap_enable',
+    'telnet_enable':'telnet_disable', 'ntp_server_disabled':'ntp_server_enabled',
+}
+SCALARS.update({'ipv4', 'telnet_enable', 'telnet_v6_disable', 'telnet_all_interfaces', 'telnet_port',
+                'telnet_dscp', 'ftp_enable', 'ftp_all_interfaces', 'ftp_max_sessions', 'ftp_timeout',
+                'ntp_server_disabled', 'ssh_source_interface', 'vty_threshold', 'console_privilege',
+                'console_screen_length', 'console_history_size', 'vty_privilege', 'mpls_lsr_id',
+                'bgp_sync_disable', 'snmp_versions'})
+BOOLEAN.update({'telnet_enable': True, 'telnet_v6_disable': False, 'telnet_all_interfaces': True,
+                'ftp_enable': True, 'ftp_all_interfaces': True, 'ntp_server_disabled': False,
+                'interface_mpls': True, 'interface_ldp': True, 'multicast_enable': True,
+                'bgp_sync_disable': False})
 REFERENCES.update({'snmp_v3_user_group': ('snmp_v3_group', 'group'),
                    'snmp_v3_user_acl': ('acl', 'id'),
                    'ntp_source_interface': ('interface', 'name'),
-                   'snmp_source_interface': ('interface', 'name')})
+                   'snmp_source_interface': ('interface', 'name'),
+                   'ssh_source_interface': ('interface', 'name'),
+                   'bgp_peer_source': ('interface', 'name')})
 
-def normalize_huawei(parsed: Parsed, *, validate_common=True):
+PER_OBJECT_KEY = {
+    'vrrp_priority': 'id', 'vrrp_preempt': 'id', 'dhcp_range': 'id', 'backup_id': 'id',
+    'snmp_v3_user_group': 'name', 'snmp_v3_user_acl': 'name',
+    'snmp_v3_auth_cipher': 'name', 'snmp_v3_privacy_cipher': 'name',
+    'ssh_user_auth': 'name', 'ssh_user_service': 'name', 'user_ftp_directory': 'name',
+    'user_level': 'name', 'user_service': 'name', 'bgp_peer': 'address',
+    'bgp_peer_vpn': 'address', 'bgp_peer_source': 'address',
+}
+
+
+def interface_identity(name):
+    return name.replace(' ', '').casefold()
+
+def normalize_huawei(parsed: Parsed, *, validate_common=True, audit_v1=False):
     if not isinstance(parsed,Parsed): raise TypeError('EXPECTED_PARSED')
     issues=list(parsed.issues); facts=[]; scalars=defaultdict(list); refs=[]; scopes=defaultdict(list)
     by_line={s.line:s for s in parsed.statements}
+    rules = BY_ID
+    qualified_candidates = set()
+    if audit_v1:
+        from .v1_syntax import audit_template
+        rules = {**rules, **audit_template()[0]}
+        qualified_candidates = {'traffic_behavior', 'traffic_classifier_binding'}
+
+    def qualified(command):
+        return command in rules and (not rules[command].candidate_only or command in qualified_candidates)
+
     for s in parsed.statements:
         if s.status!='recognized': continue
         scope=s.parents
         # Qualification is documentation scope only, not device authentication.
-        rule=BY_ID.get(s.command)
+        rule=rules.get(s.command)
         if not rule: continue
-        state='declared' if parsed.platform_qualified and parsed.export_kind=='include-default' and not rule.candidate_only and not s.marker and all(p in by_line and by_line[p].status=='recognized' and not by_line[p].marker and not BY_ID[by_line[p].command].candidate_only for p in scope) else 'unresolved'
+        state='declared' if parsed.platform_qualified and parsed.export_kind=='include-default' and qualified(s.command) and not s.marker and all(p in by_line and by_line[p].status=='recognized' and not by_line[p].marker and qualified(by_line[p].command) for p in scope) else 'unresolved'
         origin='marker_unqualified' if s.marker or any(by_line[p].marker for p in scope if p in by_line) else 'unmarked'
         if parsed.platform_qualified and parsed.export_kind in ('all', 'inactive') and (s.marker=='*' or any(by_line[p].marker=='*' for p in scope if p in by_line)):
             state='offline'; origin='offline_marker'
@@ -43,10 +82,7 @@ def normalize_huawei(parsed: Parsed, *, validate_common=True):
         if s.command in ('authentication','protocol'): value=next(iter(s.args.values()))
         f=Fact(scope=scope,key=s.command,value=value,lines=(s.line,),state=state,origin=origin)
         if s.command in SCALARS:
-            if s.command=='ssh_source_all_positive': f=f.model_copy(update={'key':'ssh_source_all'})
-            if s.command=='shutdown': f=f.model_copy(update={'key':'shutdown_undo'})
-            if s.command=='portswitch_undo': f=f.model_copy(update={'key':'portswitch'})
-            if s.command=='interface_trap_disable': f=f.model_copy(update={'key':'interface_trap_enable'})
+            if s.command in SCALAR_ALIASES: f=f.model_copy(update={'key': SCALAR_ALIASES[s.command]})
             scalars[(scope,f.key)].append(f)
         else: facts.append(f)
         if s.command in BLOCKS: scopes[s.command].append(s)
@@ -61,7 +97,7 @@ def normalize_huawei(parsed: Parsed, *, validate_common=True):
     # Repeated numbered ACL rules are ambiguous, even when their forms differ.
     acl_ids=defaultdict(list)
     for j,f in enumerate(facts):
-        if f.key in ('acl_rule','acl_any') and f.value.get('id') is not None:
+        if f.key in ('acl_rule','acl_any','acl_bare') and f.value.get('id') is not None:
             acl_ids[(f.scope,f.value['id'])].append(j)
     for group in acl_ids.values():
         if len(group)>1:
@@ -69,8 +105,8 @@ def normalize_huawei(parsed: Parsed, *, validate_common=True):
             for j in group: facts[j]=facts[j].model_copy(update={'state':'conflict'})
     keyed=defaultdict(list)
     for j,f in enumerate(facts):
-        if f.key in ('vrrp_priority','vrrp_preempt','dhcp_range','backup_id') and isinstance(f.value,dict):
-            keyed[(f.scope,f.key,f.value['id'])].append(j)
+        if f.key in PER_OBJECT_KEY and isinstance(f.value,dict):
+            keyed[(f.scope,f.key,f.value[PER_OBJECT_KEY[f.key]])].append(j)
     for group in keyed.values():
         if len(group)>1 and any(facts[j].value!=facts[group[0]].value for j in group):
             issues.append(f'KEYED_CONFLICT:{facts[group[0]].lines[0]}')
@@ -87,9 +123,12 @@ def normalize_huawei(parsed: Parsed, *, validate_common=True):
     # Resolve identity existence only, not effective activation or policy.
     index=defaultdict(list)
     for kind,field in [('vpn_instance','name'),('acl','id'),('interface','name'),('auth_scheme','name'),('authz_scheme','name'),('acct_scheme','name'),('radius_group','name'),('tacacs_template','name'),('backup_service','name'),('backup_profile','name'),('vlan','id'),('isis','id'),('command_group','name'),('snmp_v3_group','name'),('snmp_v3_user','name')]:
-        for s in scopes[kind]: index[(kind,s.args[field])].append(s)
+        for s in scopes[kind]:
+            identity = interface_identity(s.args[field]) if kind == 'interface' else s.args[field]
+            index[(kind,identity)].append(s)
     for s in parsed.statements:
-        if s.status=='recognized' and s.command=='ntp_key': index[('ntp_key',s.args['id'])].append(s)
+        if s.status == 'recognized' and (s.command == 'ntp_key' or (audit_v1 and s.command == 'v1_ntp_key_extra')):
+            index[('ntp_key', s.args['id'])].append(s)
     duplicate_scopes=set()
     for group in index.values():
         if len(group)>1:
@@ -98,15 +137,36 @@ def normalize_huawei(parsed: Parsed, *, validate_common=True):
     if duplicate_scopes:
         facts=[f.model_copy(update={'state':'conflict'}) if f.state=='declared' and (f.lines[0] in duplicate_scopes or any(p in duplicate_scopes for p in f.scope)) else f for f in facts]
     declared_lines={line for f in facts if f.state=='declared' for line in f.lines}
+    peers = defaultdict(list)
+    for statement in parsed.statements:
+        if statement.status == 'recognized' and statement.command == 'bgp_peer':
+            peers[(statement.parents, statement.args['address'])].append(statement)
     for s in refs:
         kind,field=REFERENCES[s.command]
         target='Eth-Trunk'+str(s.args[field]) if s.command=='eth_trunk' else s.args[field]
+        if kind == 'interface': target = interface_identity(target)
         matches=index.get((kind,target),[])
         users = index.get(('snmp_v3_user',s.args['name']), []) if s.command.startswith('snmp_v3_user_') else []
         source_ok = not s.command.startswith('snmp_v3_user_') or (len(users)==1 and users[0].line in declared_lines)
+        if s.command == 'bgp_peer_source':
+            users = peers[(s.parents, s.args['address'])]
+            source_ok = len(users)==1 and users[0].line in declared_lines
         resolved=source_ok and len(matches)==1 and s.line in declared_lines and matches[0].line in declared_lines
         if not resolved: issues.append(f'UNRESOLVED_REFERENCE:{s.line}')
         facts.append(Fact(scope=s.parents,key=s.command+'_reference',value={'target_line':matches[0].line} if resolved else None,lines=(s.line,)+tuple(t.line for t in matches+users),state='declared' if resolved else 'unresolved',origin='marker_unqualified' if s.marker else 'unmarked'))
+    for statement in parsed.statements:
+        if statement.status != 'recognized' or statement.command != 'trunk_vlan_list':
+            continue
+        targets = [index.get(('vlan', number), []) for number in statement.args['vlans']]
+        target_lines = [target.line for group in targets for target in group]
+        resolved = (statement.line in declared_lines and all(len(group) == 1 for group in targets)
+                    and all(line in declared_lines for line in target_lines))
+        if not resolved:
+            issues.append(f'UNRESOLVED_REFERENCE:{statement.line}')
+        facts.append(Fact(scope=statement.parents, key='trunk_vlan_list_reference',
+                          value={'target_lines':target_lines} if resolved else None,
+                          lines=(statement.line, *target_lines), state='declared' if resolved else 'unresolved',
+                          origin='marker_unqualified' if statement.marker else 'unmarked'))
     policy_nodes = defaultdict(list)
     for statement in scopes['route_policy']:
         policy_nodes[statement.args['name']].append(statement.line)

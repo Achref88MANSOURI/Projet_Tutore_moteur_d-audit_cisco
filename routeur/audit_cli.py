@@ -12,6 +12,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 from cis_operation import analyze
 from audit.catalog.xe17_loader import BENCHMARK_ID, LEGACY_ID, BenchmarkMismatch
 from juniper import BENCHMARK_ID as JUNIPER_ID
+from huawei.audit_v1.catalogue import BENCHMARK_ID as HUAWEI_ID
+from huawei.parser import PLATFORMS as HUAWEI_MODELS
 
 
 def _finding_html(finding):
@@ -45,10 +47,13 @@ def _finding_html(finding):
 
 
 def _report_html(hostname, normalized, audit):
-    title = f'Rapport d’audit CIS · {escape(hostname)}'
+    huawei = audit['profile'].get('benchmark') == HUAWEI_ID
+    name = 'Huawei V1.0' if huawei else 'CIS'
+    title = f'Rapport d’audit {name} · {escape(hostname)}'
     profile = escape(audit['profile']['name'])
-    configured = normalized.get('common', normalized)
-    version = escape(configured.get('device', {}).get('software_version') or 'Version non renseignée')
+    configured = normalized.get('common') or normalized
+    version = escape((audit['source']['release'] if huawei else configured.get('device', {}).get('software_version'))
+                     or 'Version non renseignée')
     mode = 'Audit enrichi' if audit['profile'].get('audit_mode') == 'enriched' else 'Configuration seule'
     counts = ''.join(f'<li>{escape(status)} <strong>{count}</strong></li>' for status, count in audit['counts'].items())
     findings = ''.join(_finding_html(finding) for finding in audit['findings'])
@@ -64,13 +69,13 @@ dd{{white-space:pre-wrap}} h3{{font-size:1rem}} @page{{size:A4;margin:13mm}}
 @media print{{header{{background:white;color:#111;padding:0}}summary,h2,h3{{break-after:avoid}}}}
 </style></head><body><main>
 <header><h1>{title}</h1><p>{profile} · {version} · {mode}</p></header>
-<section><h2>Synthèse des verdicts CIS</h2><ul>{counts}</ul></section>
+<section><h2>Synthèse des verdicts {name}</h2><ul>{counts}</ul></section>
 <section><h2>Résultats détaillés</h2>{findings}</section></main></body></html>
 """
 
 
 def _write_archive(output, normalized, audit, *, operational_evidence=None):
-    configured = normalized.get('common', normalized)
+    configured = normalized.get('common') or normalized
     hostname = configured.get('system', {}).get('identity', {}).get('hostname') or 'equipement'
     slug = re.sub(r'[^A-Za-z0-9_.-]', '_', hostname.strip())[:120].rstrip('.') or 'equipement'
     name = f'Audit_{slug}.zip'
@@ -91,8 +96,11 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('input', type=Path)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--benchmark', choices=(BENCHMARK_ID, LEGACY_ID, JUNIPER_ID), required=True)
-    parser.add_argument('--os-family', choices=('ios', 'iosxe', 'junos'), required=True)
+    parser.add_argument('--benchmark', choices=(BENCHMARK_ID, LEGACY_ID, JUNIPER_ID, HUAWEI_ID), required=True)
+    parser.add_argument('--os-family', choices=('ios', 'iosxe', 'junos', 'huawei_vrp8'), required=True)
+    parser.add_argument('--huawei-model', choices=sorted(HUAWEI_MODELS))
+    parser.add_argument('--huawei-release')
+    parser.add_argument('--huawei-policy', type=Path, help='Local Huawei V1.0 policy JSON')
     parser.add_argument('--configuration-source',choices=('unknown','committed','candidate'),default='unknown')
     parser.add_argument('--source-format',choices=('hierarchical','set','xml'))
     parser.add_argument('--context',type=Path,help='Local JSON business/network context')
@@ -101,13 +109,29 @@ def main(argv=None) -> int:
     parser.add_argument('--profile-level', choices=(1, 2), type=int, default=2)
     parser.add_argument('--only-level', action='store_true')
     args = parser.parse_args(argv)
+    huawei = args.benchmark == HUAWEI_ID
+    if huawei != (args.os_family == 'huawei_vrp8'):
+        parser.error('Huawei V1.0 requires --os-family huawei_vrp8 and its matching benchmark')
+    if huawei and (args.profile_level != 2 or args.only_level or args.observations or args.context
+                   or args.configuration_source != 'unknown' or args.source_format):
+        parser.error('Huawei V1.0 uses configuration only with an optional --huawei-policy')
+    if not huawei and (args.huawei_model or args.huawei_release or args.huawei_policy):
+        parser.error('Huawei options require the Huawei V1.0 benchmark')
     if args.benchmark == LEGACY_ID and (args.profile_level != 2 or args.only_level):
         parser.error('IOS 15 uses the cumulative Level 1 + Level 2 profile')
     source, output = args.input.resolve(), args.output.resolve()
     if output.exists() or output == source or output in source.parents:
         parser.error('Output must be a new directory separate from input')
     try:
-        if args.os_family=='junos' or args.benchmark==JUNIPER_ID:
+        if huawei:
+            from huawei.audit_v1 import analyze_configuration
+            from huawei.audit_v1.policy import read_policy
+            result = analyze_configuration(
+                source.read_text(encoding='utf-8-sig'), platform=args.huawei_model,
+                release=args.huawei_release, declared_complete=args.input_completeness == 'complete',
+                policy=read_policy(args.huawei_policy) if args.huawei_policy else None,
+            )
+        elif args.os_family=='junos' or args.benchmark==JUNIPER_ID:
             from juniper.operation import analyze_request
             result=analyze_request(dict(configuration=source.read_text(encoding='utf-8-sig'),os_family=args.os_family,
                 input_completeness=args.input_completeness,profile_level=args.profile_level,include_lower=not args.only_level,

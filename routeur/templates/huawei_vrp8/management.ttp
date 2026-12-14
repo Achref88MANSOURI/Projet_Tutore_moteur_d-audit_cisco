@@ -28,6 +28,16 @@ R_25 = "[A-Za-z0-9_.:/-]{1,128}"
 R_26 = "rsa|password"
 R_27 = "[A-Za-z0-9_.:/-]{1,128}"
 R_28 = "stelnet|sftp"
+H27_3_PORT = '[0-9]{1,5}'
+H27_4_COUNT = '[0-9]{1,2}'
+H27_7_COUNT = '[0-9]{1,5}'
+H27_8_MINUTES = '[0-9]{1,5}'
+H27_9_COUNT = '[0-9]{1,5}'
+H27_10_LEVEL = '[0-9]{1,2}'
+H27_11_LEVEL = '[0-9]{1,2}'
+H27_12_COUNT = '[0-9]{1,5}'
+H27_13_COUNT = '[0-9]{1,5}'
+H27_14_NAME = '[A-Za-z0-9_.:/-]{1,128}'
 </vars>
 
 <group name="vty*" method="table">
@@ -150,4 +160,64 @@ VRPROW root {{ row_id | re("ROW_NUMBER") }} ssh user {{ name | re("R_27") }} ser
 
 <group name="sftp_enable*" method="table">
 VRPROW root {{ row_id | re("ROW_NUMBER") }} sftp server enable VRPEND
+</group>
+
+<group name="telnet_enable*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} telnet server enable VRPEND
+</group>
+
+<group name="telnet_v6_disable*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} undo telnet ipv6 server enable VRPEND
+</group>
+
+<group name="telnet_all_interfaces*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} telnet server-source all-interface VRPEND
+</group>
+
+<group name="telnet_port*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} telnet server port {{ port | re("H27_3_PORT") }} VRPEND
+</group>
+
+<group name="telnet_dscp*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} telnet server dscp {{ count | re("H27_4_COUNT") }} VRPEND
+</group>
+
+<group name="ftp_enable*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} ftp server enable VRPEND
+</group>
+
+<group name="ftp_all_interfaces*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} ftp server-source all-interface VRPEND
+</group>
+
+<group name="ftp_max_sessions*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} ftp server max-sessions {{ count | re("H27_7_COUNT") }} VRPEND
+</group>
+
+<group name="ftp_timeout*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} ftp timeout {{ minutes | re("H27_8_MINUTES") }} VRPEND
+</group>
+
+<group name="vty_threshold*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} user-interface vty available-vty-threshold {{ count | re("H27_9_COUNT") }} VRPEND
+</group>
+
+<group name="console_privilege*" method="table">
+VRPROW console {{ row_id | re("ROW_NUMBER") }} user privilege level {{ level | re("H27_10_LEVEL") }} VRPEND
+</group>
+
+<group name="vty_privilege*" method="table">
+VRPROW vty {{ row_id | re("ROW_NUMBER") }} user privilege level {{ level | re("H27_11_LEVEL") }} VRPEND
+</group>
+
+<group name="console_screen_length*" method="table">
+VRPROW console {{ row_id | re("ROW_NUMBER") }} screen-length {{ count | re("H27_12_COUNT") }} VRPEND
+</group>
+
+<group name="console_history_size*" method="table">
+VRPROW console {{ row_id | re("ROW_NUMBER") }} history-command max-size {{ count | re("H27_13_COUNT") }} VRPEND
+</group>
+
+<group name="ssh_source_interface*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} ssh server-source -i {{ name | re("H27_14_NAME") }} VRPEND
 </group>

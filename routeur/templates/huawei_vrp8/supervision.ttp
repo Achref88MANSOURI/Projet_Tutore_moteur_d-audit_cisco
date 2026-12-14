@@ -25,6 +25,12 @@ NEW_9_NAME = '[A-Za-z0-9_.:/-]{1,128}'
 NEW_9_ID = '[0-9]{1,5}'
 NEW_10_SETTING = 'enable|disable'
 SOURCE_INTERFACE_NAME = "[A-Za-z0-9_.:/-]{1,128}"
+H27_17_NAME = '[A-Za-z0-9_.:/-]{1,128}'
+H27_17_ALGORITHM = 'md5|sha|sha2-224|sha2-256|sha2-384|sha2-512'
+H27_17_DISCARD_SECRET = '[^\\r\\n]+'
+H27_18_NAME = '[A-Za-z0-9_.:/-]{1,128}'
+H27_18_ALGORITHM = 'des56|3des168|aes128|aes192|aes256'
+H27_18_DISCARD_SECRET = '[^\\r\\n]+'
 </vars>
 
 <group name="snmp_source_all*" method="table">
@@ -133,4 +139,16 @@ VRPROW root {{ row_id | re("ROW_NUMBER") }} ntp-service server source-interface 
 
 <group name="snmp_source_interface*" method="table">
 VRPROW root {{ row_id | re("ROW_NUMBER") }} snmp-agent protocol source-interface {{ name | re("SOURCE_INTERFACE_NAME") }} VRPEND
+</group>
+
+<group name="ntp_server_disabled*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} ntp-service server disable VRPEND
+</group>
+
+<group name="snmp_v3_auth_cipher*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} snmp-agent usm-user v3 {{ name | re("H27_17_NAME") }} authentication-mode {{ algorithm | re("H27_17_ALGORITHM") }} cipher {{ discard_secret | re("H27_17_DISCARD_SECRET") }} VRPEND
+</group>
+
+<group name="snmp_v3_privacy_cipher*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} snmp-agent usm-user v3 {{ name | re("H27_18_NAME") }} privacy-mode {{ algorithm | re("H27_18_ALGORITHM") }} cipher {{ discard_secret | re("H27_18_DISCARD_SECRET") }} VRPEND
 </group>

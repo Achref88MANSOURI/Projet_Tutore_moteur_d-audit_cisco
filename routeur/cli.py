@@ -28,8 +28,6 @@ def normalize(text, *, os_family='ios', official=True, platform=None, release=No
     if family is None:
         raise ValueError('Unknown configuration platform; specify the family for ambiguous input')
     if family == 'huawei_vrp8':
-        if detected in ('ios', 'iosxe', 'junos'):
-            raise ValueError('Input conflicts with the selected Huawei family')
         from huawei import normalize_configuration
         return normalize_configuration(text, platform=platform, release=release,
                                        export_kind=export_kind, declared_complete=declared_complete).model_dump(mode='json')

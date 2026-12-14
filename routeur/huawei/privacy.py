@@ -20,10 +20,11 @@ _PRIVATE_START = re.compile(r'(?:-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:^| )priva
 _CIPHER_MARKER = '%+%#'
 
 
-def opens_opaque_cipher(line):
+def opens_opaque_cipher(line, *, audit_v1=False):
     """Detect an unfinished exported cipher token, without interpreting its payload."""
     head, marker, value = line.partition(' cipher ')
-    if not marker or not (head.startswith('ntp-service authentication-keyid ') or _SLOT.search(head)):
+    if not marker or not (head.startswith('ntp-service authentication-keyid ')
+                          or (audit_v1 and head.startswith('dcn ospf authentication-mode ')) or _SLOT.search(head)):
         return False
     return value == '%+' or (value.startswith(_CIPHER_MARKER) and value.count(_CIPHER_MARKER) % 2 == 1)
 
@@ -31,10 +32,11 @@ def opens_opaque_cipher(line):
 class Credentials:
     """Transaction-local index. There is no raw input in a public model or cache."""
 
-    def __init__(self):
+    def __init__(self, *, audit_v1=False):
         self._trie = {}
         self._pem = False
         self._cipher = False
+        self._audit_v1 = audit_v1
 
     def add(self, tail):
         values = [next(v for v in match.groups() if v is not None) for match in _TOKEN.finditer(tail)]
@@ -60,7 +62,7 @@ class Credentials:
             if line:
                 self._insert(line)
             return
-        self._cipher = opens_opaque_cipher(line)
+        self._cipher = opens_opaque_cipher(line, audit_v1=self._audit_v1)
         if self._pem:
             if line.startswith('-----END ') and line.endswith('PRIVATE KEY-----'):
                 self._pem = False

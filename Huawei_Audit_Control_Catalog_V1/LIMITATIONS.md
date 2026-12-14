@@ -1,0 +1,8 @@
+# Limites de validité
+
+- NETENGINE 8000 M14, M8 et M4, VRP 8 V800R023C00SPC500 uniquement. Les trois modèles apparaissent dans les volumes de la série. La présence du matériel, des licences, des fonctions facultatives et la prise en charge par carte n’ont pas été établies sur site.
+- L’export include-default peut omettre une valeur ou transformer une directive de retrait. Les fiches décrivent un sous-ensemble explicite et les conditions nécessaires pour conclure. En dehors de ce domaine, utiliser NOT_VERIFIABLE lorsque l’objet est applicable.
+- Plusieurs références de Basic Configuration, Interface and Data Link, LAN Access et IP Multicast proviennent de transcriptions de copies identifiées. Elles ne disposent pas d’une authentification directe par l’éditeur. Les formes et listes documentées ne constituent pas une grammaire complète de VRP.
+- Les associations ACL et les modes déclarés ne garantissent pas le comportement en exploitation. La livraison des journaux, la sélection des clés, les sessions, les capacités matérielles et la validité PKI restent hors du périmètre. Les gabarits de correction ne fournissent ni secrets ni séquence de déploiement.
+- Le périmètre reste incomplet pour BGP, GTSM, OSPF ordinaire, OSPFv3, IS-IS, LDP, URPF et la protection effective du CPU. Voir BACKLOG.csv. Les contrôles DCN, MBGP et les vérifications d’ACL ne les remplacent pas.
+- Aucune validation par capture réelle, tests synthétiques, exécution de règles, inspection de couverture H27 ou intégration. Les résultats indiquent une qualification documentaire et logique, indépendante de la disponibilité des champs.

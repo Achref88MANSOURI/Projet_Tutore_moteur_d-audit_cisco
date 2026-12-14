@@ -1,5 +1,6 @@
 <vars>
 ROW_NUMBER = "[0-9]{1,6}"
+H27_19_ADDRESS = '[0-9.]{7,15}'
 </vars>
 
 <group name="mpls*" method="table">
@@ -36,4 +37,20 @@ VRPROW mpls {{ row_id | re("ROW_NUMBER") }} mpls te cspf VRPEND
 
 <group name="mpls_oam*" method="table">
 VRPROW mpls {{ row_id | re("ROW_NUMBER") }} mpls oam based-itu VRPEND
+</group>
+
+<group name="mpls_lsr_id*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} mpls lsr-id {{ address | re("H27_19_ADDRESS") }} VRPEND
+</group>
+
+<group name="mpls_ldp_ipv4*" method="table">
+VRPROW mpls_ldp {{ row_id | re("ROW_NUMBER") }} ipv4-family VRPEND
+</group>
+
+<group name="interface_mpls*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} mpls VRPEND
+</group>
+
+<group name="interface_ldp*" method="table">
+VRPROW interface {{ row_id | re("ROW_NUMBER") }} mpls ldp VRPEND
 </group>

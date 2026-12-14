@@ -107,6 +107,24 @@
           "prefix_length",
           "[0-9]{1,3}"
         ]
+      ],
+      [
+        [
+          "literal",
+          "ipv6 address "
+        ],
+        [
+          "ipv6",
+          "[0-9A-Fa-f:]{2,39}"
+        ],
+        [
+          "literal",
+          "/"
+        ],
+        [
+          "prefix_length",
+          "[0-9]{1,3}"
+        ]
       ]
     ]
   },
@@ -4170,6 +4188,596 @@
         [
           "name",
           "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "telnet_enable": {
+    "template": "management.ttp",
+    "context": "root",
+    "prefixes": [
+      "telnet"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "telnet server enable"
+        ]
+      ]
+    ]
+  },
+  "telnet_v6_disable": {
+    "template": "management.ttp",
+    "context": "root",
+    "prefixes": [
+      "undo"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "undo telnet ipv6 server enable"
+        ]
+      ]
+    ]
+  },
+  "telnet_all_interfaces": {
+    "template": "management.ttp",
+    "context": "root",
+    "prefixes": [
+      "telnet"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "telnet server-source all-interface"
+        ]
+      ]
+    ]
+  },
+  "telnet_port": {
+    "template": "management.ttp",
+    "context": "root",
+    "prefixes": [
+      "telnet"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "telnet server port "
+        ],
+        [
+          "port",
+          "[0-9]{1,5}"
+        ]
+      ]
+    ]
+  },
+  "telnet_dscp": {
+    "template": "management.ttp",
+    "context": "root",
+    "prefixes": [
+      "telnet"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "telnet server dscp "
+        ],
+        [
+          "count",
+          "[0-9]{1,2}"
+        ]
+      ]
+    ]
+  },
+  "ftp_enable": {
+    "template": "management.ttp",
+    "context": "root",
+    "prefixes": [
+      "ftp"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ftp server enable"
+        ]
+      ]
+    ]
+  },
+  "ftp_all_interfaces": {
+    "template": "management.ttp",
+    "context": "root",
+    "prefixes": [
+      "ftp"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ftp server-source all-interface"
+        ]
+      ]
+    ]
+  },
+  "ftp_max_sessions": {
+    "template": "management.ttp",
+    "context": "root",
+    "prefixes": [
+      "ftp"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ftp server max-sessions "
+        ],
+        [
+          "count",
+          "[0-9]{1,5}"
+        ]
+      ]
+    ]
+  },
+  "ftp_timeout": {
+    "template": "management.ttp",
+    "context": "root",
+    "prefixes": [
+      "ftp"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ftp timeout "
+        ],
+        [
+          "minutes",
+          "[0-9]{1,5}"
+        ]
+      ]
+    ]
+  },
+  "vty_threshold": {
+    "template": "management.ttp",
+    "context": "root",
+    "prefixes": [
+      "user-interface"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "user-interface vty available-vty-threshold "
+        ],
+        [
+          "count",
+          "[0-9]{1,5}"
+        ]
+      ]
+    ]
+  },
+  "console_privilege": {
+    "template": "management.ttp",
+    "context": "console",
+    "prefixes": [
+      "user"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "user privilege level "
+        ],
+        [
+          "level",
+          "[0-9]{1,2}"
+        ]
+      ]
+    ]
+  },
+  "vty_privilege": {
+    "template": "management.ttp",
+    "context": "vty",
+    "prefixes": [
+      "user"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "user privilege level "
+        ],
+        [
+          "level",
+          "[0-9]{1,2}"
+        ]
+      ]
+    ]
+  },
+  "console_screen_length": {
+    "template": "management.ttp",
+    "context": "console",
+    "prefixes": [
+      "screen-length"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "screen-length "
+        ],
+        [
+          "count",
+          "[0-9]{1,5}"
+        ]
+      ]
+    ]
+  },
+  "console_history_size": {
+    "template": "management.ttp",
+    "context": "console",
+    "prefixes": [
+      "history-command"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "history-command max-size "
+        ],
+        [
+          "count",
+          "[0-9]{1,5}"
+        ]
+      ]
+    ]
+  },
+  "ssh_source_interface": {
+    "template": "management.ttp",
+    "context": "root",
+    "prefixes": [
+      "ssh"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ssh server-source -i "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "user_ftp_directory": {
+    "template": "aaa.ttp",
+    "context": "aaa",
+    "prefixes": [
+      "local-user"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "local-user "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " ftp-directory "
+        ],
+        [
+          "directory",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ]
+      ]
+    ]
+  },
+  "ntp_server_disabled": {
+    "template": "supervision.ttp",
+    "context": "root",
+    "prefixes": [
+      "ntp-service"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ntp-service server disable"
+        ]
+      ]
+    ]
+  },
+  "snmp_v3_auth_cipher": {
+    "template": "supervision.ttp",
+    "context": "root",
+    "prefixes": [
+      "snmp-agent"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "snmp-agent usm-user v3 "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " authentication-mode "
+        ],
+        [
+          "algorithm",
+          "md5|sha|sha2-224|sha2-256|sha2-384|sha2-512"
+        ],
+        [
+          "literal",
+          " cipher "
+        ],
+        [
+          "discard_secret",
+          "[^\\r\\n]+"
+        ]
+      ]
+    ]
+  },
+  "snmp_v3_privacy_cipher": {
+    "template": "supervision.ttp",
+    "context": "root",
+    "prefixes": [
+      "snmp-agent"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "snmp-agent usm-user v3 "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}"
+        ],
+        [
+          "literal",
+          " privacy-mode "
+        ],
+        [
+          "algorithm",
+          "des56|3des168|aes128|aes192|aes256"
+        ],
+        [
+          "literal",
+          " cipher "
+        ],
+        [
+          "discard_secret",
+          "[^\\r\\n]+"
+        ]
+      ]
+    ]
+  },
+  "mpls_lsr_id": {
+    "template": "mpls.ttp",
+    "context": "root",
+    "prefixes": [
+      "mpls"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "mpls lsr-id "
+        ],
+        [
+          "address",
+          "[0-9.]{7,15}"
+        ]
+      ]
+    ]
+  },
+  "mpls_ldp_ipv4": {
+    "template": "mpls.ttp",
+    "context": "mpls_ldp",
+    "prefixes": [
+      "ipv4-family"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ipv4-family"
+        ]
+      ]
+    ]
+  },
+  "interface_mpls": {
+    "template": "mpls.ttp",
+    "context": "interface",
+    "prefixes": [
+      "mpls"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "mpls"
+        ]
+      ]
+    ]
+  },
+  "interface_ldp": {
+    "template": "mpls.ttp",
+    "context": "interface",
+    "prefixes": [
+      "mpls"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "mpls ldp"
+        ]
+      ]
+    ]
+  },
+  "bgp_peer_source": {
+    "template": "routing.ttp",
+    "context": "bgp",
+    "prefixes": [
+      "peer"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "peer "
+        ],
+        [
+          "address",
+          "[0-9.]{7,15}"
+        ],
+        [
+          "literal",
+          " connect-interface "
+        ],
+        [
+          "name",
+          "[A-Za-z0-9_.:/-]{1,128}(?:[ ]+[0-9][0-9/.]{0,30})?"
+        ]
+      ]
+    ]
+  },
+  "bgp_sync_disable": {
+    "template": "routing.ttp",
+    "context": "bgp_family",
+    "prefixes": [
+      "undo"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "undo synchronization"
+        ]
+      ]
+    ]
+  },
+  "bgp_import_direct": {
+    "template": "routing.ttp",
+    "context": "bgp_vpn",
+    "prefixes": [
+      "import-route"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "import-route direct"
+        ]
+      ]
+    ]
+  },
+  "multicast_enable": {
+    "template": "ip_services.ttp",
+    "context": "root",
+    "prefixes": [
+      "multicast"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "multicast routing-enable"
+        ]
+      ]
+    ]
+  },
+  "ipv4_secondary": {
+    "template": "interfaces.ttp",
+    "context": "interface",
+    "prefixes": [
+      "ip"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "ip address "
+        ],
+        [
+          "address",
+          "[0-9.]{7,15}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "mask",
+          "(?:[0-9.]{7,15}|[0-9]{1,2})"
+        ],
+        [
+          "literal",
+          " sub"
+        ]
+      ]
+    ]
+  },
+  "acl_bare": {
+    "template": "acl.ttp",
+    "context": "acl",
+    "prefixes": [
+      "rule"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "rule "
+        ],
+        [
+          "id",
+          "[0-9]{1,9}"
+        ],
+        [
+          "literal",
+          " "
+        ],
+        [
+          "action",
+          "permit|deny"
+        ]
+      ]
+    ]
+  },
+  "trunk_vlan_list": {
+    "template": "interfaces.ttp",
+    "context": "interface",
+    "prefixes": [
+      "port"
+    ],
+    "variants": [
+      [
+        [
+          "literal",
+          "port trunk allow-pass vlan "
+        ],
+        [
+          "vlans",
+          "[0-9]{1,4}(?:[ ]+[0-9]{1,4}){1,9}"
         ]
       ]
     ]

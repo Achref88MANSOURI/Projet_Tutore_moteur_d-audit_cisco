@@ -95,3 +95,7 @@ VRPROW interface {{ row_id | re("ROW_NUMBER") }} pim sm VRPEND
 <group name="igmp_enable*" method="table">
 VRPROW interface {{ row_id | re("ROW_NUMBER") }} igmp enable VRPEND
 </group>
+
+<group name="multicast_enable*" method="table">
+VRPROW root {{ row_id | re("ROW_NUMBER") }} multicast routing-enable VRPEND
+</group>

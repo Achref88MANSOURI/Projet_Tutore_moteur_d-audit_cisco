@@ -42,7 +42,7 @@
     "sensitive": false,
     "candidate_only": false,
     "template": "interfaces.ttp",
-    "variants": 1
+    "variants": 2
   },
   {
     "id": "static_route",
@@ -290,9 +290,9 @@
   {
     "id": "shutdown_undo",
     "context": "interface",
-    "source": "S6",
+    "source": "H27-P",
     "sensitive": false,
-    "candidate_only": true,
+    "candidate_only": false,
     "template": "interfaces.ttp",
     "variants": 1
   },
@@ -371,9 +371,9 @@
   {
     "id": "snmp",
     "context": "root",
-    "source": "S6",
+    "source": "H27-S",
     "sensitive": false,
-    "candidate_only": true,
+    "candidate_only": false,
     "template": "supervision.ttp",
     "variants": 1
   },
@@ -389,27 +389,27 @@
   {
     "id": "bgp",
     "context": "root",
-    "source": "S7",
+    "source": "H27-P",
     "sensitive": false,
-    "candidate_only": true,
+    "candidate_only": false,
     "template": "routing.ttp",
     "variants": 1
   },
   {
     "id": "bgp_vpn",
     "context": "bgp",
-    "source": "S7",
+    "source": "H27-P",
     "sensitive": false,
-    "candidate_only": true,
+    "candidate_only": false,
     "template": "routing.ttp",
     "variants": 1
   },
   {
     "id": "bgp_peer",
     "context": "bgp",
-    "source": "S7",
+    "source": "H27-P",
     "sensitive": false,
-    "candidate_only": true,
+    "candidate_only": false,
     "template": "routing.ttp",
     "variants": 1
   },
@@ -461,9 +461,9 @@
   {
     "id": "console_timeout",
     "context": "console",
-    "source": "S19",
+    "source": "H27-B",
     "sensitive": false,
-    "candidate_only": true,
+    "candidate_only": false,
     "template": "management.ttp",
     "variants": 2
   },
@@ -578,36 +578,36 @@
   {
     "id": "ospf",
     "context": "root",
-    "source": "S20",
+    "source": "H27-P",
     "sensitive": false,
-    "candidate_only": true,
+    "candidate_only": false,
     "template": "routing.ttp",
     "variants": 1
   },
   {
     "id": "ospf_area",
     "context": "ospf",
-    "source": "S20",
+    "source": "H27-P",
     "sensitive": false,
-    "candidate_only": true,
+    "candidate_only": false,
     "template": "routing.ttp",
     "variants": 1
   },
   {
     "id": "ospf_network",
     "context": "ospf_area",
-    "source": "S20",
+    "source": "H27-P",
     "sensitive": false,
-    "candidate_only": true,
+    "candidate_only": false,
     "template": "routing.ttp",
     "variants": 1
   },
   {
     "id": "mpls",
     "context": "root",
-    "source": "S19",
+    "source": "H27-P",
     "sensitive": false,
-    "candidate_only": true,
+    "candidate_only": false,
     "template": "mpls.ttp",
     "variants": 1
   },
@@ -632,9 +632,9 @@
   {
     "id": "mpls_ldp",
     "context": "root",
-    "source": "S19",
+    "source": "H27-P",
     "sensitive": false,
-    "candidate_only": true,
+    "candidate_only": false,
     "template": "mpls.ttp",
     "variants": 1
   },
@@ -875,18 +875,18 @@
   {
     "id": "shutdown",
     "context": "interface",
-    "source": "S21",
+    "source": "H27-P",
     "sensitive": false,
-    "candidate_only": true,
+    "candidate_only": false,
     "template": "interfaces.ttp",
     "variants": 1
   },
   {
     "id": "eth_trunk",
     "context": "interface",
-    "source": "S22",
+    "source": "H27-I",
     "sensitive": false,
-    "candidate_only": true,
+    "candidate_only": false,
     "template": "interfaces.ttp",
     "variants": 1
   },
@@ -938,9 +938,9 @@
   {
     "id": "bgp_family",
     "context": "bgp",
-    "source": "S23",
+    "source": "H27-P",
     "sensitive": false,
-    "candidate_only": true,
+    "candidate_only": false,
     "template": "routing.ttp",
     "variants": 1
   },
@@ -956,9 +956,9 @@
   {
     "id": "bgp_peer_enable",
     "context": "bgp_family",
-    "source": "S23",
+    "source": "H27-P",
     "sensitive": false,
-    "candidate_only": true,
+    "candidate_only": false,
     "template": "routing.ttp",
     "variants": 1
   },
@@ -1019,18 +1019,18 @@
   {
     "id": "vpn_rd",
     "context": "vpn_family",
-    "source": "S24",
+    "source": "H27-P",
     "sensitive": false,
-    "candidate_only": true,
+    "candidate_only": false,
     "template": "vpn.ttp",
     "variants": 1
   },
   {
     "id": "vpn_target",
     "context": "vpn_family",
-    "source": "S24",
+    "source": "H27-P",
     "sensitive": false,
-    "candidate_only": true,
+    "candidate_only": false,
     "template": "vpn.ttp",
     "variants": 1
   },
@@ -1091,27 +1091,27 @@
   {
     "id": "snmp_versions",
     "context": "root",
-    "source": "S11",
+    "source": "H27-S",
     "sensitive": false,
-    "candidate_only": true,
+    "candidate_only": false,
     "template": "supervision.ttp",
     "variants": 1
   },
   {
     "id": "snmp_community",
     "context": "root",
-    "source": "S6",
+    "source": "H27-S",
     "sensitive": true,
-    "candidate_only": true,
+    "candidate_only": false,
     "template": "supervision.ttp",
     "variants": 1
   },
   {
     "id": "syslog_host",
     "context": "root",
-    "source": "S6",
+    "source": "H27-S",
     "sensitive": false,
-    "candidate_only": true,
+    "candidate_only": false,
     "template": "supervision.ttp",
     "variants": 1
   },
@@ -1554,6 +1554,276 @@
     "sensitive": false,
     "candidate_only": false,
     "template": "supervision.ttp",
+    "variants": 1
+  },
+  {
+    "id": "telnet_enable",
+    "context": "root",
+    "source": "H27-B",
+    "sensitive": false,
+    "candidate_only": false,
+    "template": "management.ttp",
+    "variants": 1
+  },
+  {
+    "id": "telnet_v6_disable",
+    "context": "root",
+    "source": "H27-B",
+    "sensitive": false,
+    "candidate_only": false,
+    "template": "management.ttp",
+    "variants": 1
+  },
+  {
+    "id": "telnet_all_interfaces",
+    "context": "root",
+    "source": "H27-B",
+    "sensitive": false,
+    "candidate_only": false,
+    "template": "management.ttp",
+    "variants": 1
+  },
+  {
+    "id": "telnet_port",
+    "context": "root",
+    "source": "H27-B",
+    "sensitive": false,
+    "candidate_only": false,
+    "template": "management.ttp",
+    "variants": 1
+  },
+  {
+    "id": "telnet_dscp",
+    "context": "root",
+    "source": "H27-B",
+    "sensitive": false,
+    "candidate_only": false,
+    "template": "management.ttp",
+    "variants": 1
+  },
+  {
+    "id": "ftp_enable",
+    "context": "root",
+    "source": "H27-B",
+    "sensitive": false,
+    "candidate_only": false,
+    "template": "management.ttp",
+    "variants": 1
+  },
+  {
+    "id": "ftp_all_interfaces",
+    "context": "root",
+    "source": "H27-B",
+    "sensitive": false,
+    "candidate_only": false,
+    "template": "management.ttp",
+    "variants": 1
+  },
+  {
+    "id": "ftp_max_sessions",
+    "context": "root",
+    "source": "H27-B",
+    "sensitive": false,
+    "candidate_only": false,
+    "template": "management.ttp",
+    "variants": 1
+  },
+  {
+    "id": "ftp_timeout",
+    "context": "root",
+    "source": "H27-B",
+    "sensitive": false,
+    "candidate_only": false,
+    "template": "management.ttp",
+    "variants": 1
+  },
+  {
+    "id": "vty_threshold",
+    "context": "root",
+    "source": "H27-B",
+    "sensitive": false,
+    "candidate_only": false,
+    "template": "management.ttp",
+    "variants": 1
+  },
+  {
+    "id": "console_privilege",
+    "context": "console",
+    "source": "H27-B",
+    "sensitive": false,
+    "candidate_only": false,
+    "template": "management.ttp",
+    "variants": 1
+  },
+  {
+    "id": "vty_privilege",
+    "context": "vty",
+    "source": "H27-B",
+    "sensitive": false,
+    "candidate_only": false,
+    "template": "management.ttp",
+    "variants": 1
+  },
+  {
+    "id": "console_screen_length",
+    "context": "console",
+    "source": "H27-B",
+    "sensitive": false,
+    "candidate_only": false,
+    "template": "management.ttp",
+    "variants": 1
+  },
+  {
+    "id": "console_history_size",
+    "context": "console",
+    "source": "H27-B",
+    "sensitive": false,
+    "candidate_only": false,
+    "template": "management.ttp",
+    "variants": 1
+  },
+  {
+    "id": "ssh_source_interface",
+    "context": "root",
+    "source": "H27-B",
+    "sensitive": false,
+    "candidate_only": false,
+    "template": "management.ttp",
+    "variants": 1
+  },
+  {
+    "id": "user_ftp_directory",
+    "context": "aaa",
+    "source": "H27-B",
+    "sensitive": false,
+    "candidate_only": false,
+    "template": "aaa.ttp",
+    "variants": 1
+  },
+  {
+    "id": "ntp_server_disabled",
+    "context": "root",
+    "source": "H27-S",
+    "sensitive": false,
+    "candidate_only": false,
+    "template": "supervision.ttp",
+    "variants": 1
+  },
+  {
+    "id": "snmp_v3_auth_cipher",
+    "context": "root",
+    "source": "H27-S",
+    "sensitive": true,
+    "candidate_only": false,
+    "template": "supervision.ttp",
+    "variants": 1
+  },
+  {
+    "id": "snmp_v3_privacy_cipher",
+    "context": "root",
+    "source": "H27-S",
+    "sensitive": true,
+    "candidate_only": false,
+    "template": "supervision.ttp",
+    "variants": 1
+  },
+  {
+    "id": "mpls_lsr_id",
+    "context": "root",
+    "source": "H27-P",
+    "sensitive": false,
+    "candidate_only": false,
+    "template": "mpls.ttp",
+    "variants": 1
+  },
+  {
+    "id": "mpls_ldp_ipv4",
+    "context": "mpls_ldp",
+    "source": "H27-P",
+    "sensitive": false,
+    "candidate_only": false,
+    "template": "mpls.ttp",
+    "variants": 1
+  },
+  {
+    "id": "interface_mpls",
+    "context": "interface",
+    "source": "H27-P",
+    "sensitive": false,
+    "candidate_only": false,
+    "template": "mpls.ttp",
+    "variants": 1
+  },
+  {
+    "id": "interface_ldp",
+    "context": "interface",
+    "source": "H27-P",
+    "sensitive": false,
+    "candidate_only": false,
+    "template": "mpls.ttp",
+    "variants": 1
+  },
+  {
+    "id": "bgp_peer_source",
+    "context": "bgp",
+    "source": "H27-P",
+    "sensitive": false,
+    "candidate_only": false,
+    "template": "routing.ttp",
+    "variants": 1
+  },
+  {
+    "id": "bgp_sync_disable",
+    "context": "bgp_family",
+    "source": "H27-P",
+    "sensitive": false,
+    "candidate_only": false,
+    "template": "routing.ttp",
+    "variants": 1
+  },
+  {
+    "id": "bgp_import_direct",
+    "context": "bgp_vpn",
+    "source": "H27-P",
+    "sensitive": false,
+    "candidate_only": false,
+    "template": "routing.ttp",
+    "variants": 1
+  },
+  {
+    "id": "multicast_enable",
+    "context": "root",
+    "source": "H27-M",
+    "sensitive": false,
+    "candidate_only": false,
+    "template": "ip_services.ttp",
+    "variants": 1
+  },
+  {
+    "id": "ipv4_secondary",
+    "context": "interface",
+    "source": "H27-P",
+    "sensitive": false,
+    "candidate_only": false,
+    "template": "interfaces.ttp",
+    "variants": 1
+  },
+  {
+    "id": "acl_bare",
+    "context": "acl",
+    "source": "H27-CE",
+    "sensitive": false,
+    "candidate_only": true,
+    "template": "acl.ttp",
+    "variants": 1
+  },
+  {
+    "id": "trunk_vlan_list",
+    "context": "interface",
+    "source": "H27-L",
+    "sensitive": false,
+    "candidate_only": false,
+    "template": "interfaces.ttp",
     "variants": 1
   }
 ]

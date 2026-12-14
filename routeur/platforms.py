@@ -22,17 +22,24 @@ def is_huawei(text):
     return bool(_VRP_HEADER.search(text) or (_VRP_NAME.search(text) and _VRP_COMMAND.search(text)))
 
 
-def identify(text):
+def candidate_families(text):
+    """Return positive signatures so a mixed export remains distinguishable."""
     if not isinstance(text, str):
-        return None
+        return ()
     text = text.removeprefix('\ufeff')
     junos = bool(re.search(r'<(?:\w+:)?configuration(?:\s|>)', text) or _JUNOS.search(text))
     huawei = is_huawei(text)
     ios = bool(_IOS_COMMAND.search(text))
-    if sum((junos, huawei, ios)) != 1:
-        return None
+    found = []
     if junos:
-        return 'junos'
+        found.append('junos')
     if huawei:
-        return 'huawei_vrp8'
-    return 'iosxe' if _IOS_XE_VERSION.search(text) else 'ios'
+        found.append('huawei_vrp8')
+    if ios:
+        found.append('iosxe' if _IOS_XE_VERSION.search(text) else 'ios')
+    return tuple(found)
+
+
+def identify(text):
+    found = candidate_families(text)
+    return found[0] if len(found) == 1 else None

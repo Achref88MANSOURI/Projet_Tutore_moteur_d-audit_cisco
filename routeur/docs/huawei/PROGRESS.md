@@ -1,4 +1,16 @@
-# Checkpoint Huawei — 12 décembre 2026
+# Checkpoint Huawei — 14 décembre 2026
+
+## Catalogue d’audit V1.0
+
+Les 69 fiches NetEngine 8000 sont intégrées dans l’audit CLI local avec les quatre verdicts et des politiques CORE-B par cible. La matrice recense 63 contrôles couverts pour les entrées nécessaires et 6 avec des variantes partielles. Le comparateur Cisco retrouve les 528 couples verdict/applicabilité de référence. La prochaine phase attend les captures de l’équipe pour la validation fonctionnelle. Voir le [rapport d’intégration](v1/HUAWEI_IMPLEMENTATION_REPORT.md) et le [guide](v1/HUAWEI_AUDIT_USAGE.md).
+
+La suite complète compte 1 010 réussites, 5 ignorés et les mêmes 10 échecs qu’au lancement. Voir le [rapport de régression](v1/HUAWEI_REGRESSION_REPORT.md).
+
+## H27
+
+Les six configurations originales ont été rejouées depuis des snapshots séparés. Le catalogue contient 203 signatures et 226 variantes. La campagne satisfait 337 assertions qualifiées, avec six réserves documentaires, 166 tests Huawei réussis et aucun changement parmi les 859 tests Cisco et Junos. Les écarts, corrections et preuves sont dans le [rapport H27](h27/VALIDATION_REPORT.md).
+
+## H15 à H26
 
 Les phases H15 à H26 ont livré l'intégration locale de `huawei_vrp8`. Les fichiers sont disponibles dans le dossier `routeur`. Le contrat commun, le chargeur Cisco et le pipeline Junos ont été vérifiés dans la validation de non-régression. Les résultats détaillés et les commandes sont dans le [rapport](VALIDATION_REPORT.md).
 

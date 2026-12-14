@@ -28,6 +28,8 @@ R_25 = "[0-9.]{7,15}"
 R_26 = "[0-9.]{7,15}"
 R_27 = "[0-9.]{7,15}"
 R_28 = "[^\\r\\n]+"
+H27_15_NAME = '[A-Za-z0-9_.:/-]{1,128}'
+H27_15_DIRECTORY = '[A-Za-z0-9_.:/-]{1,128}'
 </vars>
 
 <group name="aaa*" method="table">
@@ -121,4 +123,8 @@ VRPROW tacacs_template {{ row_id | re("ROW_NUMBER") }} hwtacacs-server accountin
 
 <group name="tacacs_secret*" method="table">
 VRPROW tacacs_template {{ row_id | re("ROW_NUMBER") }} hwtacacs-server shared-key {{ discard_secret | re("R_28") }} VRPEND
+</group>
+
+<group name="user_ftp_directory*" method="table">
+VRPROW aaa {{ row_id | re("ROW_NUMBER") }} local-user {{ name | re("H27_15_NAME") }} ftp-directory {{ directory | re("H27_15_DIRECTORY") }} VRPEND
 </group>

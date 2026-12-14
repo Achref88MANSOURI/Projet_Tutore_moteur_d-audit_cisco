@@ -1,5 +1,6 @@
 import re
 
+from platforms import candidate_families
 from .catalog import typed
 from .models import Parsed, Statement
 from .privacy import Credentials, opens_opaque_cipher
@@ -20,7 +21,8 @@ _BLOCK_PREFIXES = ('command group ', 'header ', 'rsa peer-public-key ', 'dsa pee
 _NON_EXPORT = ('---- More', 'Error:', '% Error', '[', '<', 'display ')
 
 
-def parse_huawei(text: str, *, platform=None, release=None, export_kind='unknown', declared_complete=False):
+def parse_huawei(text: str, *, platform=None, release=None, export_kind='unknown',
+                 declared_complete=False, audit_v1=False, _credentials=None):
     if not isinstance(text, str) or len(text) > MAX_CHARS:
         raise ValueError('INPUT_LIMIT')
     if type(declared_complete) is not bool:
@@ -35,7 +37,7 @@ def parse_huawei(text: str, *, platform=None, release=None, export_kind='unknown
         raise ValueError('LINE_LIMIT')
 
     rows, malformed, root_lines = [], set(), set()
-    credentials = Credentials()
+    credentials = _credentials if _credentials is not None else Credentials(audit_v1=audit_v1)
     for i, raw in enumerate(lines, 1):
         if len(raw) > MAX_LINE:
             raise ValueError('LINE_LENGTH_LIMIT')
@@ -51,7 +53,7 @@ def parse_huawei(text: str, *, platform=None, release=None, export_kind='unknown
             rows.append((i, command))
             if not raw.startswith(' '):
                 root_lines.add(i)
-    candidates = extract_candidates(rows, root_lines=root_lines, credentials=credentials)
+    candidates = extract_candidates(rows, root_lines=root_lines, credentials=credentials, audit_v1=audit_v1)
     del rows
 
     statements, issues, stack = [], [], []
@@ -144,25 +146,33 @@ def parse_huawei(text: str, *, platform=None, release=None, export_kind='unknown
         context = 'root'
         if stack:
             context = stack[-1].command if stack[-1].status == 'recognized' else 'opaque'
+            if context == 'v1_bgp_multicast':
+                context = 'bgp_family'
+            if context == 'v1_traffic_shared':
+                context = 'traffic_policy'
         elif indent:
             context = 'opaque'
             issues.append(f'ORPHAN_INDENT:{i}')
 
         matches = candidates.get((i, context), ())
-        if opens_opaque_cipher(s):
+        if opens_opaque_cipher(s, audit_v1=audit_v1):
             issues.append(f'OPAQUE_MULTILINE:{i}')
             group = i
             is_command_group = False
             opaque_cipher = True
             statements.append(Statement(line=i, parents=parents, indent=indent, marker=marker, status='unknown'))
             continue
-        statement = _statement(i, parents, indent, marker, s, matches, credentials, issues)
+        statement = _statement(i, parents, indent, marker, s, matches, credentials, issues, audit_v1=audit_v1)
         if statement.status == 'recognized' and statement.command in ('interface_mtu', 'interface_ipv6_mtu'):
             if stack[-1].args['name'].lower().startswith(('loopback', 'null')):
                 issues.append(f'INVALID_CONTEXT:{i}')
                 statement = statement.model_copy(update={'status': 'invalid', 'args': {}})
-        if statement.status == 'recognized' and statement.command in ('acl_any', 'acl_rule'):
+        if statement.status == 'recognized' and statement.command in ('acl_any', 'acl_rule', 'acl_bare'):
             if not 2000 <= stack[-1].args['id'] <= 2999:
+                issues.append(f'INVALID_CONTEXT:{i}')
+                statement = statement.model_copy(update={'status': 'invalid', 'args': {}})
+        if statement.status == 'recognized' and statement.command in ('v1_acl_advanced_source', 'v1_acl_advanced_pair'):
+            if not 3000 <= stack[-1].args['id'] <= 3999:
                 issues.append(f'INVALID_CONTEXT:{i}')
                 statement = statement.model_copy(update={'status': 'invalid', 'args': {}})
         statements.append(statement)
@@ -185,6 +195,12 @@ def parse_huawei(text: str, *, platform=None, release=None, export_kind='unknown
         issues.append('MISSING_RETURN')
     if not statements:
         issues.append('EMPTY_INPUT')
+    # Opaque bodies are excluded from family detection. A recognizable foreign
+    # line there is text belonging to its enclosing declaration.
+    foreign_input = '\n'.join(lines[s.line-1] for s in statements
+                              if not s.parents and s.line not in malformed)
+    if any(family != 'huawei_vrp8' for family in candidate_families(foreign_input)):
+        raise ValueError('HUAWEI_FOREIGN_CONFIGURATION_SIGNATURE')
     if any(credentials.matches(value) for value in (platform, release, header_version)):
         platform = release = header_version = None
         qualified = False
@@ -198,7 +214,7 @@ def parse_huawei(text: str, *, platform=None, release=None, export_kind='unknown
                   platform_qualified=qualified, observed_release=header_version, capture_echo_seen=capture)
 
 
-def _statement(line, parents, indent, marker, text, matches, credentials, issues):
+def _statement(line, parents, indent, marker, text, matches, credentials, issues, *, audit_v1=False):
     fields = dict(line=line, parents=parents, indent=indent, marker=marker, undo=text.startswith('undo '))
     if len(matches) > 1:
         issues.append(f'AMBIGUOUS_TTP_MATCH:{line}')
@@ -207,7 +223,7 @@ def _statement(line, parents, indent, marker, text, matches, credentials, issues
         return Statement(status='unknown', **fields)
     rule, captures = matches[0]
     try:
-        args = typed(rule, captures)
+        args = typed(rule, captures, audit_v1=audit_v1)
     except (ValueError, KeyError, TypeError):
         issues.append(f'INVALID_ARGUMENT:{line}')
         return Statement(status='invalid', command=rule.id, **fields)
