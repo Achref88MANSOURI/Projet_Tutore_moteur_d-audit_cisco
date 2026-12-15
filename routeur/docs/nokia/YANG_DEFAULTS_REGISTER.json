@@ -1,0 +1,321 @@
+{
+  "target_release": "25.7",
+  "application": "effective_if_qualified",
+  "guard": [
+    "Contrat d’entrée assumed_complete et assumed_release 25.7.",
+    "Objet et contexte d’application qualifiés.",
+    "Valeur explicite et héritage prioritaires. Une lacune technique bloque le défaut."
+  ],
+  "entries": {
+    "system/login-control/ssh/inbound-max-sessions": {
+      "value": 5,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html#inbound-max-sessions-number",
+      "context": "Paramètre global de gestion en l’absence de surcharge valide."
+    },
+    "system/login-control/ssh/outbound-max-sessions": {
+      "value": 5,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html#outbound-max-sessions-number",
+      "context": "Paramètre global de gestion en l’absence de surcharge valide."
+    },
+    "system/login-control/idle-timeout": {
+      "value": "30",
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html#idle-timeout-keyword-number",
+      "context": "Paramètre global de gestion en l’absence de surcharge valide."
+    },
+    "system/security/user-params/attempts/lockout": {
+      "value": 10,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html",
+      "context": "Paramètre de gestion global, après héritage de configuration."
+    },
+    "system/security/user-params/attempts/count": {
+      "value": 3,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html",
+      "context": "Paramètre de gestion global, après héritage de configuration."
+    },
+    "system/security/user-params/authentication-order/order": {
+      "value": [
+        "radius",
+        "tacplus",
+        "ldap",
+        "local"
+      ],
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html",
+      "context": "Paramètre de gestion global, après héritage de configuration."
+    },
+    "system/security/user-params/local-user/password/complexity-rules/minimum-length": {
+      "value": 6,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html#minimum-length-number",
+      "context": "Paramètre de gestion global, après héritage de configuration."
+    },
+    "system/security/user-params/local-user/password/minimum-change": {
+      "value": 5,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html#minimum-change-number",
+      "context": "Paramètre de gestion global, après héritage de configuration."
+    },
+    "system/security/user-params/local-user/password/hashing": {
+      "value": "bcrypt",
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html#hashing-keyword",
+      "context": "Paramètre de gestion global, après héritage de configuration."
+    },
+    "system/security/telnet-server": {
+      "value": false,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html#telnet-server-boolean",
+      "context": "Service de gestion global, après héritage de configuration."
+    },
+    "system/security/telnet6-server": {
+      "value": false,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html#telnet6-server-boolean",
+      "context": "Service de gestion global, après héritage de configuration."
+    },
+    "system/security/ftp-server": {
+      "value": false,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html#ftp-server-boolean",
+      "context": "Service de gestion global, après héritage de configuration."
+    },
+    "system/time/ntp/admin-state": {
+      "value": "disable",
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html",
+      "context": "État de configuration utilisé par les exigences NTP obligatoires."
+    },
+    "log/log-id/admin-state": {
+      "value": "enable",
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/log-log_0.html",
+      "context": "Uniquement pour une entrée log-id présente."
+    },
+    "log/log-id/time-format": {
+      "value": "utc",
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/log-log_0.html",
+      "context": "Uniquement pour une entrée log-id présente."
+    },
+    "system/security/cpm-filter/default-action": {
+      "value": "accept",
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html",
+      "context": "Paramètre de filtrage. Un défaut ne prouve pas la présence des entrées obligatoires."
+    },
+    "system/security/cpm-filter/ip-filter/admin-state": {
+      "value": "disable",
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html",
+      "context": "Paramètre de filtrage. Un défaut ne prouve pas la présence des entrées obligatoires."
+    },
+    "router/interface/ipv4/allow-directed-broadcasts": {
+      "value": false,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html",
+      "context": "Interface L3 Base applicable."
+    },
+    "service/vprn/interface/ipv4/allow-directed-broadcasts": {
+      "value": false,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/service-service_0.html",
+      "context": "Interface L3 de VPRN applicable."
+    },
+    "router/bgp/enforce-first-as": {
+      "value": false,
+      "reference": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-router-bgp.yang",
+      "context": "Processus Base et voisin eBGP applicable, après résolution voisin/groupe/processus."
+    },
+    "router/bgp/family/ipv4": {
+      "value": true,
+      "reference": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-router-bgp.yang",
+      "context": "Processus Base et voisin eBGP applicable, après résolution voisin/groupe/processus."
+    },
+    "router/bgp/family/ipv6": {
+      "value": false,
+      "reference": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-router-bgp.yang",
+      "context": "Processus Base et voisin eBGP applicable, après résolution voisin/groupe/processus."
+    },
+    "router/bgp/group/family/ipv4": {
+      "value": false,
+      "reference": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-router-bgp.yang",
+      "context": "Conteneur AF de groupe retenu avec identité résolue."
+    },
+    "router/bgp/group/family/ipv6": {
+      "value": false,
+      "reference": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-router-bgp.yang",
+      "context": "Conteneur AF de groupe retenu avec identité résolue."
+    },
+    "router/bgp/neighbor/family/ipv4": {
+      "value": false,
+      "reference": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-router-bgp.yang",
+      "context": "Conteneur AF de voisin retenu avec identité résolue."
+    },
+    "router/bgp/neighbor/family/ipv6": {
+      "value": false,
+      "reference": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-router-bgp.yang",
+      "context": "Conteneur AF de voisin retenu avec identité résolue."
+    },
+    "router/bgp/group/prefix-limit/log-only": {
+      "value": false,
+      "reference": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-router-bgp.yang",
+      "context": "Limite BGP présente dans le groupe, pour cette clé de famille."
+    },
+    "router/bgp/neighbor/prefix-limit/log-only": {
+      "value": false,
+      "reference": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-router-bgp.yang",
+      "context": "Limite BGP présente sur le voisin, pour cette clé de famille."
+    },
+    "router/rsvp/msg-pacing/max-burst": {
+      "value": 650,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html",
+      "context": "Uniquement si le conteneur msg-pacing est configuré dans un périmètre RSVP applicable."
+    },
+    "router/rsvp/msg-pacing/period": {
+      "value": 100,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html",
+      "context": "Uniquement si le conteneur msg-pacing est configuré dans un périmètre RSVP applicable."
+    },
+    "router/ipv6/router-advertisement/interface/current-hop-limit": {
+      "value": 64,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html",
+      "context": "Interface donnant lieu à une évaluation RA dans Base."
+    },
+    "router/ldp/interface-parameters/ipv4/transport-address": {
+      "value": "system",
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html",
+      "context": "Lien et famille LDP actifs sans autre sélecteur. Résoudre l’adresse system de cette famille."
+    },
+    "router/ldp/interface-parameters/ipv6/transport-address": {
+      "value": "system",
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html",
+      "context": "Lien et famille LDP actifs sans autre sélecteur. Résoudre l’adresse system de cette famille."
+    },
+    "router/mpls/shortcut-local-ttl-propagate": {
+      "value": true,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html",
+      "context": "Périmètre de raccourci MPLS applicable."
+    },
+    "router/mpls/shortcut-transit-ttl-propagate": {
+      "value": true,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html",
+      "context": "Périmètre de raccourci MPLS applicable."
+    },
+    "router/ldp/shortcut-local-ttl-propagate": {
+      "value": true,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html",
+      "context": "Périmètre de raccourci LDP applicable."
+    },
+    "router/ldp/shortcut-transit-ttl-propagate": {
+      "value": true,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html",
+      "context": "Périmètre de raccourci LDP applicable."
+    },
+    "system/security/ssh/server-admin-state": {
+      "value": "enable",
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html#server-admin-state-keyword",
+      "context": "Après résolution des valeurs explicites et des groupes qualifiés."
+    },
+    "system/security/ssh/permit-empty-passwords": {
+      "value": true,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html#permit-empty-passwords-boolean",
+      "context": "Après résolution des valeurs explicites et des groupes qualifiés."
+    },
+    "system/security/user-params/local-user/user/restricted-to-home": {
+      "value": true,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html#restricted-to-home-boolean",
+      "context": "Uniquement pour une entrée locale existante du tableau user."
+    },
+    "system/security/user-params/local-user/user/access/console": {
+      "value": false,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html",
+      "context": "Uniquement pour une entrée locale existante du tableau user."
+    },
+    "system/security/user-params/local-user/user/access/console-port-cli": {
+      "value": false,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html",
+      "context": "Uniquement pour une entrée locale existante du tableau user."
+    },
+    "system/security/user-params/local-user/user/access/ssh-cli": {
+      "value": false,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html",
+      "context": "Uniquement pour une entrée locale existante du tableau user."
+    },
+    "system/security/user-params/local-user/user/access/telnet-cli": {
+      "value": false,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html",
+      "context": "Uniquement pour une entrée locale existante du tableau user."
+    },
+    "system/security/user-params/local-user/user/access/ftp": {
+      "value": false,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html",
+      "context": "Uniquement pour une entrée locale existante du tableau user."
+    },
+    "system/security/user-params/local-user/user/access/scp-sftp": {
+      "value": false,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html",
+      "context": "Uniquement pour une entrée locale existante du tableau user."
+    },
+    "system/security/user-params/local-user/user/access/bluetooth": {
+      "value": false,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html",
+      "context": "Uniquement pour une entrée locale existante du tableau user."
+    },
+    "system/security/user-params/local-user/user/access/grpc": {
+      "value": false,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html",
+      "context": "Uniquement pour une entrée locale existante du tableau user."
+    },
+    "system/security/user-params/local-user/user/access/netconf": {
+      "value": false,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html",
+      "context": "Uniquement pour une entrée locale existante du tableau user."
+    },
+    "system/security/aaa/remote-servers/radius/admin-state": {
+      "value": "enable",
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html",
+      "context": "Après résolution des valeurs explicites et des groupes qualifiés."
+    },
+    "system/security/aaa/remote-servers/tacplus/admin-state": {
+      "value": "enable",
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html",
+      "context": "Après résolution des valeurs explicites et des groupes qualifiés."
+    },
+    "system/security/aaa/remote-servers/ldap/admin-state": {
+      "value": "enable",
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html",
+      "context": "Après résolution des valeurs explicites et des groupes qualifiés."
+    },
+    "system/security/aaa/remote-servers/radius/interactive-authentication": {
+      "value": false,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html",
+      "context": "Après résolution des valeurs explicites et des groupes qualifiés."
+    },
+    "system/security/aaa/remote-servers/tacplus/interactive-authentication": {
+      "value": false,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html",
+      "context": "Après résolution des valeurs explicites et des groupes qualifiés."
+    },
+    "system/security/aaa/remote-servers/radius/accounting": {
+      "value": false,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html",
+      "context": "Après résolution des valeurs explicites et des groupes qualifiés."
+    },
+    "system/security/aaa/remote-servers/radius/authorization": {
+      "value": false,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html",
+      "context": "Après résolution des valeurs explicites et des groupes qualifiés."
+    },
+    "system/security/aaa/remote-servers/tacplus/accounting/record-type": {
+      "value": "stop-only",
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html",
+      "context": "Uniquement si le conteneur de présence correspondant est configuré."
+    },
+    "system/security/aaa/remote-servers/tacplus/authorization/use-priv-lvl": {
+      "value": false,
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html",
+      "context": "Uniquement si le conteneur de présence correspondant est configuré."
+    },
+    "service/vprn/admin-state": {
+      "value": "disable",
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/service-service_0.html",
+      "context": "Uniquement pour une entrée VPRN. Le défaut ne crée pas un service actif."
+    },
+    "service/vprn/bgp-ipvpn/mpls/admin-state": {
+      "value": "disable",
+      "reference": "https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/service-service_0.html",
+      "context": "Uniquement pour une entrée VPRN. Le défaut ne crée pas un service actif."
+    }
+  },
+  "excluded": {
+    "fdb-table-size": "Le STIG exige une limite configurée pour le VPLS.",
+    "bgp-prefix-limit": "Le déclencheur doit être configuré par famille. Seul log-only a un défaut.",
+    "ssh-mac-list": "Mode FIPS et liste effective non établis par la configuration du corpus."
+  }
+}

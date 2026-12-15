@@ -27,17 +27,20 @@ async function main() {
     await page.setInputFiles('#file', 'tests/nokia_fixtures/audit_input.json');
     await page.click('#normalize');
     await page.locator('#nokia-panel').waitFor({state:'visible'});
-    assert.equal(await page.locator('#nokia-results [data-verdict="PASS"]:visible').count(), 42);
-    assert.equal(await page.locator('#nokia-missing li').count(), 90);
+    assert.equal(await page.locator('#nokia-results [data-verdict="PASS"]:visible').count(), 41);
+    assert.equal(await page.locator('#nokia-missing li').count(), 86);
     assert.equal(await page.locator('#supplement-panel').isVisible(), false);
     assert.equal(await page.locator('#code').isVisible(), true);
     assert.match(await page.locator('#code').textContent(), /nokia-conf:configure/);
     await page.selectOption('#nokia-verdict', 'FAIL');
-    assert.equal(await page.locator('#nokia-results [data-verdict]:visible').count(), 0);
+    assert.equal(await page.locator('#nokia-results [data-verdict]:visible').count(), 6);
+    await page.selectOption('#nokia-severity', 'local');
+    assert.equal(await page.locator('#nokia-results [data-verdict]:visible').count(), 3);
+    assert.equal(await page.getByText(/NOK-HARD-SSH-EMPTY/).first().isVisible(), true);
     await page.selectOption('#nokia-verdict', 'PASS');
     await page.selectOption('#nokia-severity', 'high');
     const high = await page.locator('#nokia-results [data-verdict]:visible').count();
-    assert.ok(high > 0 && high < 42);
+    assert.ok(high > 0 && high < 40);
     const finding = page.locator('#nokia-results [data-verdict]:visible').first();
     await finding.locator('summary').click();
     assert.equal(await finding.getByText('Preuves et motifs', {exact:true}).isVisible(), true);
@@ -49,7 +52,10 @@ async function main() {
       assert.equal(download.suggestedFilename(), name);
       const content = await readFile(await download.path(), 'utf8');
       assert.doesNotMatch(content, /test-only-/);
-      if (name === 'audit.json') assert.equal(JSON.parse(content).summary.PASS, 42);
+      if (name === 'audit.json') {
+        assert.equal(JSON.parse(content).summary.PASS, 41);
+        assert.deepEqual(JSON.parse(content).summary_by_source.LOCAL_HARDENING, {FAIL:3, NEEDS_REVIEW:1});
+      }
       if (name === 'normalized.json') assert.ok(JSON.parse(content).native['nokia-conf:configure']);
       if (name === 'report.html') assert.match(content, /Nokia SR OS 25.7/);
     }

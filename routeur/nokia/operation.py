@@ -47,6 +47,10 @@ def analyze_configuration(configuration: str | bytes, *, benchmark=BENCHMARK_ID,
                      plane: dict(Counter(row['status'] for row in audit['results'] if row['plane'] == plane))
                      for plane in planes
                  })
+    audit['summary_by_source'] = {
+        source: dict(Counter(row['status'] for row in audit['results'] if row['control_source'] == source))
+        for source in ('DISA_STIG', 'LOCAL_HARDENING')
+    }
     return OperationResult(normalized, audit)
 
 

@@ -1,209 +1,124 @@
+"""Run the selected Nokia profile against a directory of native JSON files."""
+import argparse
 import csv
 import json
 import subprocess
 import sys
-import zipfile
-from pathlib import Path
 from datetime import datetime
+from pathlib import Path
+from zipfile import BadZipFile, ZipFile
+
+from routeur.nokia.catalogue import BENCHMARK_ID, manifest
 
 ROOT = Path(__file__).resolve().parent
 ROUTEUR = ROOT / "routeur"
-INPUT_DIR = ROOT / "02_adapted"
+REPORTS = ("normalized.json", "audit.json", "report.html")
+VERDICTS = ("PASS", "FAIL", "NEEDS_REVIEW", "NOT_APPLICABLE")
 
-OUTPUT_DIR = ROOT / "nokia_batch_results" / datetime.now().strftime(
-    "%Y%m%d_%H%M%S"
-)
 
-BENCHMARK = "DISA_NOKIA_SR_OS_25X_V1R1"
+def expected_ids(benchmark):
+    profile = manifest()
+    if profile["metadata"]["benchmark_id"] != benchmark:
+        raise ValueError("Profil Nokia inconnu.")
+    identifiers = [row["id"] for row in profile["rules"]]
+    if (not identifiers or len(identifiers) != len(set(identifiers))
+            or len(identifiers) != profile["metadata"]["predicate_count"]):
+        raise ValueError("Manifest Nokia incohérent.")
+    return set(identifiers)
 
-if not INPUT_DIR.is_dir():
-    sys.exit(f"Dossier introuvable : {INPUT_DIR}")
 
-configs = sorted(INPUT_DIR.glob("*.json"))
+def read_reports(destination):
+    for archive in destination.rglob("*.zip"):
+        with ZipFile(archive) as bundle:
+            for member in bundle.infolist():
+                filename = Path(member.filename).name
+                if filename in REPORTS:
+                    target = destination / filename
+                    with target.open("xb") as output:
+                        output.write(bundle.read(member))
+    for filename in REPORTS:
+        target = destination / filename
+        if not target.exists():
+            source = next(destination.rglob(filename), None)
+            if source:
+                target.write_bytes(source.read_bytes())
+        if not target.is_file() or not target.stat().st_size:
+            raise ValueError(f"Rapport manquant ou vide : {filename}")
+    return json.loads((destination / "audit.json").read_text(encoding="utf-8"))
 
-if not configs:
-    sys.exit("Aucune configuration JSON trouvee.")
 
-OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+def count_results(report, benchmark, expected):
+    if not isinstance(report, dict) or report.get("benchmark_id") != benchmark:
+        raise ValueError("Profil du rapport différent du profil sélectionné.")
+    findings = report.get("results")
+    if not isinstance(findings, list):
+        raise ValueError("Structure des verdicts non reconnue.")
+    counts = dict.fromkeys(VERDICTS, 0)
+    observed = set()
+    for finding in findings:
+        if not isinstance(finding, dict):
+            raise ValueError("Structure du verdict non reconnue.")
+        identifier, status = finding.get("id"), finding.get("status")
+        if not isinstance(identifier, str) or identifier not in expected:
+            raise ValueError("Identifiant de contrôle absent du manifest.")
+        if identifier in observed:
+            raise ValueError("Identifiant de contrôle dupliqué.")
+        if not isinstance(status, str) or status not in counts:
+            raise ValueError("Verdict inattendu.")
+        counts[status] += 1
+        observed.add(identifier)
+    if observed != expected:
+        raise ValueError("Contrôles manquants par rapport au manifest.")
+    return counts
 
-summary = []
 
-for index, config in enumerate(configs, 1):
-
-    print(f"\n[{index}/{len(configs)}] {config.name}")
-
-    destination = OUTPUT_DIR / config.stem
+def run_configuration(config, destination, benchmark, expected):
     destination.mkdir()
-
     command = [
-        sys.executable,
-        str(ROUTEUR / "audit_cli.py"),
-        str(config),
-        "--os-family", "nokia_sros",
-        "--benchmark", BENCHMARK,
+        sys.executable, str(ROUTEUR / "audit_cli.py"), str(config),
+        "--os-family", "nokia_sros", "--benchmark", benchmark,
         "--output", str(destination / "execution"),
     ]
-
-    row = {
-        "configuration": config.name,
-        "execution": "ERROR",
-        "PASS": 0,
-        "FAIL": 0,
-        "NEEDS_REVIEW": 0,
-        "NOT_APPLICABLE": 0,
-        "total": 0,
-        "error": "",
-    }
-
+    row = dict(configuration=config.name, execution="ERROR", **dict.fromkeys(VERDICTS, 0),
+               total=0, error="")
     try:
-        result = subprocess.run(
-            command,
-            cwd=ROUTEUR,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            timeout=180,
-        )
+        process = subprocess.run(command, cwd=ROUTEUR, stdout=subprocess.DEVNULL,
+                                 stderr=subprocess.DEVNULL, timeout=180)
+        if process.returncode:
+            raise RuntimeError(f"Code de sortie : {process.returncode}")
+        counts = count_results(read_reports(destination), benchmark, expected)
+        row.update(counts, total=sum(counts.values()), execution="SUCCESS")
+    except (OSError, ValueError, RuntimeError, BadZipFile, subprocess.TimeoutExpired) as error:
+        row["error"] = str(error)
+    return row
 
-        if result.returncode != 0:
-            raise RuntimeError(
-                f"Code de sortie : {result.returncode}"
-            )
 
-        # Extraction des rapports depuis le ZIP produit.
-        expected = {
-            "normalized.json",
-            "audit.json",
-            "report.html",
-        }
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input-dir", type=Path, default=ROOT / "02_adapted")
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--benchmark", choices=(BENCHMARK_ID,), default=BENCHMARK_ID)
+    args = parser.parse_args(argv)
+    configs = sorted(args.input_dir.resolve().glob("*.json"))
+    if not configs:
+        parser.error(f"Aucune configuration JSON dans {args.input_dir}")
+    expected = expected_ids(args.benchmark)
+    output = (args.output_dir or ROOT / "nokia_batch_results" /
+              datetime.now().strftime("%Y%m%d_%H%M%S_%f")).resolve()
+    output.mkdir(parents=True)
+    summary = []
+    for index, config in enumerate(configs, 1):
+        row = run_configuration(config, output / config.stem, args.benchmark, expected)
+        summary.append(row)
+        print(f"[{index}/{len(configs)}] {config.name} : {row['execution']} ({row['total']}/{len(expected)})")
+        with (output / "summary.csv").open("w", newline="", encoding="utf-8-sig") as destination:
+            writer = csv.DictWriter(destination, fieldnames=list(row), delimiter=";")
+            writer.writeheader()
+            writer.writerows(summary)
+        (output / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"Résultats : {output}")
+    return int(any(row["execution"] != "SUCCESS" for row in summary))
 
-        for archive in destination.rglob("*.zip"):
-            with zipfile.ZipFile(archive) as z:
-                for member in z.namelist():
-                    filename = Path(member).name
-                    if filename in expected:
-                        (destination / filename).write_bytes(
-                            z.read(member)
-                        )
 
-        # Prise en charge des rapports non archives.
-        for filename in expected:
-            target = destination / filename
-            if not target.exists():
-                source = next(
-                    destination.rglob(filename), None
-                )
-                if source:
-                    target.write_bytes(source.read_bytes())
-
-        missing = [
-            name for name in expected
-            if not (destination / name).is_file()
-        ]
-
-        if missing:
-            raise RuntimeError(
-                f"Rapports manquants : {', '.join(missing)}"
-            )
-
-        report = json.loads(
-            (destination / "audit.json").read_text(
-                encoding="utf-8"
-            )
-        )
-
-        # Recherche de la liste des resultats.
-        findings = None
-
-        for container in (report, report.get("audit", {})):
-            if not isinstance(container, dict):
-                continue
-
-            for key in ("findings", "results", "controls"):
-                candidate = container.get(key)
-
-                if isinstance(candidate, list) and candidate:
-                    if all(
-                        isinstance(item, dict)
-                        and "status" in item
-                        for item in candidate
-                    ):
-                        findings = candidate
-                        break
-
-            if findings is not None:
-                break
-
-        if findings is None:
-            raise RuntimeError(
-                "Structure des verdicts non reconnue."
-            )
-
-        for finding in findings:
-            status = finding.get("status")
-
-            if status not in (
-                "PASS", "FAIL",
-                "NEEDS_REVIEW", "NOT_APPLICABLE"
-            ):
-                raise RuntimeError(
-                    f"Verdict inattendu : {status}"
-                )
-
-            row[status] += 1
-
-        row["total"] = len(findings)
-        row["execution"] = (
-            "SUCCESS" if len(findings) == 42
-            else "COUNT_MISMATCH"
-        )
-
-        print(
-            f"  {row['execution']} | "
-            f"PASS={row['PASS']} | "
-            f"FAIL={row['FAIL']} | "
-            f"REVIEW={row['NEEDS_REVIEW']} | "
-            f"N/A={row['NOT_APPLICABLE']}"
-        )
-
-    except Exception as exc:
-        row["error"] = str(exc)
-        print(f"  ERROR : {exc}")
-
-    summary.append(row)
-
-    # Sauvegarde progressive.
-    with (OUTPUT_DIR / "summary.csv").open(
-        "w", newline="", encoding="utf-8-sig"
-    ) as f:
-        writer = csv.DictWriter(
-            f, fieldnames=list(summary[0]), delimiter=";"
-        )
-        writer.writeheader()
-        writer.writerows(summary)
-
-    (OUTPUT_DIR / "summary.json").write_text(
-        json.dumps(summary, indent=2, ensure_ascii=False),
-        encoding="utf-8",
-    )
-
-successful = sum(
-    item["execution"] == "SUCCESS"
-    for item in summary
-)
-
-print("\n" + "=" * 60)
-print("CAMPAGNE TERMINEE")
-print(f"Configurations : {len(configs)}")
-print(f"Executions reussies : {successful}")
-print(f"Executions a verifier : {len(configs) - successful}")
-
-for status in (
-    "PASS", "FAIL", "NEEDS_REVIEW", "NOT_APPLICABLE"
-):
-    print(f"{status} : {sum(r[status] for r in summary)}")
-
-print(f"\nResultats : {OUTPUT_DIR}")
-
-sys.exit(0 if successful == len(configs) else 1)
+if __name__ == "__main__":
+    raise SystemExit(main())

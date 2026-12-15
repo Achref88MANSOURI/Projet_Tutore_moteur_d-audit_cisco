@@ -61,7 +61,31 @@ KEYS.update({
  'router/ipv6/router-advertisement/interface':('ip-int-name',),
  'system/security/cpm-filter/ip-filter/entry':('entry-id',), 'system/security/cpm-filter/ipv6-filter/entry':('entry-id',), 'system/security/cpm-filter/mac-filter/entry':('entry-id',),
  'filter/log':('log-id',),
+ 'router/ldp/interface-parameters/interface':('ip-int-name',),
+ 'router/ldp/tcp-session-parameters/peer-transport':('ip-address',),
+ 'router/rsvp/interface':('ip-int-name',),
+ 'router/msdp/group':('group-name',), 'router/msdp/group/peer':('ip-address',),
+ 'router/msdp/peer':('ip-address',),
 })
+
+# Containers read by qualified decisions and whose absence is semantically
+# significant. Preserve unrecognized keys in the normalized native tree.
+AUDIT_CONTAINERS = frozenset((
+ 'system/security/ssh', 'system/security/user-params/local-user',
+ 'system/security/user-params/local-user/user/access', 'system/security/user-params/local-user/user/console',
+ 'system/security/aaa', 'system/security/aaa/local-profiles', 'system/security/aaa/remote-servers',
+ 'system/security/aaa/remote-servers/radius', 'system/security/aaa/remote-servers/tacplus',
+ 'system/security/aaa/remote-servers/ldap', 'service/vprn/bgp-ipvpn', 'service/vprn/bgp-ipvpn/mpls',
+ 'system', 'system/login-control', 'system/security', 'system/security/user-params',
+ 'system/security/pki', 'system/security/cpm-filter', 'system/security/cpm-filter/ip-filter',
+ 'system/security/cpm-filter/ipv6-filter', 'system/security/cpm-filter/mac-filter',
+ 'system/time', 'system/time/ntp', 'service', 'log', 'filter',
+ 'router/bgp', 'router/ldp', 'router/rsvp', 'router/msdp', 'router/mpls', 'router/igmp', 'router/mld',
+ 'router/pim', 'router/ipv6', 'router/ipv6/router-advertisement', 'service/vprn/bgp',
+ 'service/vprn/ldp', 'service/vprn/rsvp', 'service/vprn/msdp', 'service/vprn/mpls',
+ 'router/ldp/interface-parameters', 'router/ldp/tcp-session-parameters',
+ 'service/vpls/fdb', 'service/vpls/fdb/table', 'service/vpls/igmp-snooping', 'service/vpls/mld-snooping',
+))
 # Reference-only defaults: never fill missing fields on this basis.
 YANG='https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/'
 DEFAULT_REFERENCES=[{'schema_path':p,'yang_default':v,'source':YANG+m+'.yang','status':status,'applied':False} for p,v,m,status in [
@@ -87,6 +111,8 @@ def build_inventory(native,diagnostics):
         schema='/'.join(s)
         if schema in KEYS and not isinstance(p[-1],int) and not isinstance(x,list):
             diagnostics.append({'code':'EXPECTED_LIST_SHAPE','paths':[pointer(p)]})
+        if schema in AUDIT_CONTAINERS and not isinstance(x,dict):
+            diagnostics.append({'code':'EXPECTED_CONTAINER_SHAPE','paths':[pointer(p)]})
         if isinstance(x,dict):
             if x.get('$redacted') is True and set(x)=={'$redacted','nonempty_in_export'}:return
             for k,v in x.items():visit(v,p+(k,),s+(schema_name(k),))

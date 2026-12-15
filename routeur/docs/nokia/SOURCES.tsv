@@ -37,3 +37,9 @@ https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/no
 https://github.com/nokia/sros-docs-lab/tree/main/service_config_qrg	README and partial lab file inventory	NA	MD-CLI flat, not JSON test corpus
 https://github.com/h4ndzdatm0ld/ttp_sros_parser	README / srosparser.py	NA	text parser comparison; no runtime dependency
 https://containerlab.dev/manual/kinds/sros/	Nokia SR OS environment	NA	qualification plan only
+https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html	SR OS 25.7 MD-CLI system	NA	V1.4 SSH defaults, local user access, profile leafref and remote AAA presence/defaults
+https://documentation.nokia.com/sr/25-7/7x50-shared/system-management/model-driven-management-interfaces.html	SR OS 25.7 model-driven management interfaces	NA	V1.4 deletable administrative/default profiles and get-config visibility
+https://documentation.nokia.com/sr/25-7/7x50-shared/system-management/security-system-management.html	SR OS 25.7 security	NA	V1.4 local versus external authorization and accounting, file access and DCP applicability
+https://documentation.nokia.com/sr/25-7/7x50-shared/unicast-routing-protocols/bgp.html	SR OS 25.7 BGP	NA	V1.4 eBGP rejection inheritance and default behavior by origin, configuration mode and release history
+https://documentation.nokia.com/sr/25-7/7750-sr/cli-books/classic-cli-command-reference/classic-r-commands-retr-3.html	SR OS 25.7 route-distinguisher	NA	V1.4 VPRN MPLS RD encodings and auto-rd availability
+https://documentation.nokia.com/sr/25-7/7x50-shared/layer-3-services/vprn-service.html	SR OS 25.7 VPRN	NA	V1.4 VPRN activation and MPLS IP-VPN examples

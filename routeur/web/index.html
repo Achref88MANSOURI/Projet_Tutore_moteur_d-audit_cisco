@@ -158,7 +158,7 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 <p id="nokia-disclaimer" class="proof-note">Les verdicts portent sur les prédicats de configuration. La conformité STIG intégrale reste non évaluée.</p>
 <div class="actions">
 <label>Verdict <select id="nokia-verdict"><option value="">Tous</option><option>PASS</option><option>FAIL</option><option>NEEDS_REVIEW</option><option>NOT_APPLICABLE</option></select></label>
-<label>Gravité DISA <select id="nokia-severity"><option value="">Toutes</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+<label>Gravité DISA <select id="nokia-severity"><option value="">Toutes</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option><option value="local">Durcissement local</option></select></label>
 </div>
 <div id="nokia-results"></div>
 <details><summary id="nokia-missing-title">Exigences sans prédicat</summary><ul id="nokia-missing"></ul></details>
@@ -846,8 +846,9 @@ function showNokia(payload, catalog) {
       const item = node('details', '');
       item.dataset.verdict = row.status;
       item.dataset.severity = row.severity;
-      item.append(node('summary', [row.stig_id, row.severity, row.status, row.title].join(' · ')),
-        node('p', row.criterion + ' · STIG ' + row.stig_status),
+      const source = row.stig_id ? 'STIG ' + row.stig_status : row.control_source;
+      item.append(node('summary', [row.stig_id || row.id, row.severity, row.status, row.title].join(' · ')),
+        node('p', row.criterion + ' · ' + source),
         node('h4', 'Preuves et motifs'), node('pre', JSON.stringify(row.checks, null, 2)),
         node('h4', 'Remédiation de référence'), node('p', row.remediation_reference));
       results.append(item);

@@ -1,0 +1,527 @@
+configuration,control,baseline,expected,category,justification,source,stig,normative_rule
+nokia_sros.json,CFG-760,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,"Plafonds SSH effectifs 5/5, supérieurs à 3.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283760,SV-283760r1203325_rule
+nokia_sros.json,CFG-763,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Trois tentatives mais verrouillage à 10 minutes au lieu de 15.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283763,SV-283763r1203595_rule
+nokia_sros.json,CFG-764,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Bannière préalable obligatoire absente.,,V-283764,SV-283764r1223368_rule
+nokia_sros.json,CFG-765,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"Aucune politique de collecte des événements main, security et change.",,V-283765,SV-283765r1203340_rule
+nokia_sros.json,CFG-768,NEEDS_REVIEW,PASS,COMPLIANT_EFFECTIVE_DEFAULT,"Telnet IPv4, Telnet IPv6 et FTP désactivés par défaut.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283768,SV-283768r1203574_rule
+nokia_sros.json,CFG-769,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun compte local explicite pouvant remplir le rôle de secours.,,V-283769,SV-283769r1203576_rule
+nokia_sros.json,CFG-770,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Longueur minimale effective de 6 au lieu de 15.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283770,SV-283770r1203355_rule
+nokia_sros.json,CFG-771,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune exigence configurée pour les quatre classes de caractères.,,V-283771,SV-283771r1203358_rule
+nokia_sros.json,CFG-772,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Distance effective de 5 au lieu de 8.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283772,SV-283772r1203361_rule
+nokia_sros.json,CFG-773,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,"Hachage bcrypt par défaut, absent des deux algorithmes prescrits.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283773,SV-283773r1203364_rule
+nokia_sros.json,CFG-775,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Inactivité effective de 30 minutes au lieu de 5 au maximum.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283775,SV-283775r1203370_rule
+nokia_sros.json,CFG-778,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune politique de journalisation dans le sous-critère de format horaire.,,V-283778,SV-283778r1203581_rule
+nokia_sros.json,CFG-779,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune destination Syslog définie.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/log-log_0.html,V-283779,SV-283779r1203583_rule
+nokia_sros.json,CFG-780,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun compte SNMP dans l’inventaire local.,,V-283780,SV-283780r1203385_rule
+nokia_sros.json,CFG-781,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun mécanisme d’authentification NTP configuré.,,V-283781,SV-283781r1203388_rule
+nokia_sros.json,CFG-782,NEEDS_REVIEW,NEEDS_REVIEW,EXTERNAL_EVIDENCE_REQUIRED,Listes MAC effectives et mode FIPS non établis par le JSON natif.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283782,SV-283782r1223371_rule
+nokia_sros.json,CFG-784,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune politique active ne lie un Syslog distant.,,V-283784,SV-283784r1203397_rule
+nokia_sros.json,CFG-785,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune paire de serveurs AAA configurée pour l’authentification primaire.,,V-283785,SV-283785r1203604_rule
+nokia_sros.json,CFG-788,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"Zéro destinataire Syslog qualifié et associé à une politique, seuil de deux.",,V-283788,SV-283788r1203409_rule
+nokia_sros.json,CFG-791,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun profil CA configuré dans le périmètre OCSP statique.,,V-283791,SV-283791r1203418_rule
+nokia_sros.json,CFG-794,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,NTP obligatoire absent.,,V-283794,SV-283794r1203427_rule
+nokia_sros.json,CFG-825,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun VPLS.,,V-283825,SV-283825r1203724_rule
+nokia_sros.json,CFG-827,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283827,SV-283827r1203730_rule
+nokia_sros.json,CFG-830,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun iBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283830,SV-283830r1203739_rule
+nokia_sros.json,CFG-831,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283831,SV-283831r1203742_rule
+nokia_sros.json,CFG-832,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun lien LDP ni SDP ciblé.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283832,SV-283832r1203745_rule
+nokia_sros.json,CFG-834,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283834,SV-283834r1203751_rule
+nokia_sros.json,CFG-841,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune protection CPM de réception configurée.,,V-283841,SV-283841r1203772_rule
+nokia_sros.json,CFG-849,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune interface d’annonce de routeur IPv6 dans Base.,,V-283849,SV-283849r1203796_rule
+nokia_sros.json,CFG-854,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun contexte MPLS ou raccourci LDP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283854,SV-283854r1203811_rule
+nokia_sros.json,CFG-856,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283856,SV-283856r1203817_rule
+nokia_sros.json,CFG-857,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre configuré IGMP/MLD.,,V-283857,SV-283857r1203820_rule
+nokia_sros.json,CFG-858,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre configuré PIM.,,V-283858,SV-283858r1203823_rule
+nokia_sros.json,CFG-860,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun RSVP configuré.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283860,SV-283860r1203829_rule
+nokia_sros.json,CFG-874,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283874,SV-283874r1203871_rule
+nokia_sros.json,CFG-878,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre VPLS/SDP LDP ciblé dans la configuration.,,V-283878,SV-283878r1203883_rule
+nokia_sros.json,CFG-882,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun VPLS.,,V-283882,SV-283882r1203895_rule
+nokia_sros.json,CFG-890,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283890,SV-283890r1203919_rule
+nokia_sros.json,CFG-891,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun filtre CPM rejetant les fragments ICMP IPv4.,,V-283891,SV-283891r1203922_rule
+nokia_sros.json,CFG-898,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune règle explicite de rejet ni attachement aux interfaces ou SAP dans le périmètre.,,V-283898,SV-283898r1203943_rule
+nokia_sros.json,CFG-899,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune adresse IPv6 dans le périmètre.,,V-283899,SV-283899r1203946_rule
+nokia_sros.json,CFG-902,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune interface applicable.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283902,SV-283902r1204027_rule
+P1.json,CFG-760,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,"Plafonds SSH effectifs 5/5, supérieurs à 3.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283760,SV-283760r1203325_rule
+P1.json,CFG-763,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Trois tentatives mais verrouillage à 10 minutes au lieu de 15.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283763,SV-283763r1203595_rule
+P1.json,CFG-764,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Bannière préalable obligatoire absente.,,V-283764,SV-283764r1223368_rule
+P1.json,CFG-765,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"Aucune politique de collecte des événements main, security et change.",,V-283765,SV-283765r1203340_rule
+P1.json,CFG-768,NEEDS_REVIEW,PASS,COMPLIANT_EFFECTIVE_DEFAULT,"Telnet IPv4, Telnet IPv6 et FTP désactivés par défaut.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283768,SV-283768r1203574_rule
+P1.json,CFG-769,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun compte local explicite pouvant remplir le rôle de secours.,,V-283769,SV-283769r1203576_rule
+P1.json,CFG-770,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Longueur minimale effective de 6 au lieu de 15.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283770,SV-283770r1203355_rule
+P1.json,CFG-771,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune exigence configurée pour les quatre classes de caractères.,,V-283771,SV-283771r1203358_rule
+P1.json,CFG-772,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Distance effective de 5 au lieu de 8.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283772,SV-283772r1203361_rule
+P1.json,CFG-773,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,"Hachage bcrypt par défaut, absent des deux algorithmes prescrits.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283773,SV-283773r1203364_rule
+P1.json,CFG-775,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Inactivité effective de 30 minutes au lieu de 5 au maximum.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283775,SV-283775r1203370_rule
+P1.json,CFG-778,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune politique de journalisation dans le sous-critère de format horaire.,,V-283778,SV-283778r1203581_rule
+P1.json,CFG-779,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Format explicite millisecond absent.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/log-log_0.html,V-283779,SV-283779r1203583_rule
+P1.json,CFG-780,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun compte SNMP dans l’inventaire local.,,V-283780,SV-283780r1203385_rule
+P1.json,CFG-781,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun mécanisme d’authentification NTP configuré.,,V-283781,SV-283781r1203388_rule
+P1.json,CFG-782,NEEDS_REVIEW,NEEDS_REVIEW,EXTERNAL_EVIDENCE_REQUIRED,Listes MAC effectives et mode FIPS non établis par le JSON natif.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283782,SV-283782r1223371_rule
+P1.json,CFG-784,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune politique active ne lie un Syslog distant.,,V-283784,SV-283784r1203397_rule
+P1.json,CFG-785,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune paire de serveurs AAA configurée pour l’authentification primaire.,,V-283785,SV-283785r1203604_rule
+P1.json,CFG-788,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"Zéro destinataire Syslog qualifié et associé à une politique, seuil de deux.",,V-283788,SV-283788r1203409_rule
+P1.json,CFG-791,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun profil CA configuré dans le périmètre OCSP statique.,,V-283791,SV-283791r1203418_rule
+P1.json,CFG-825,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun VPLS.,,V-283825,SV-283825r1203724_rule
+P1.json,CFG-827,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283827,SV-283827r1203730_rule
+P1.json,CFG-830,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun iBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283830,SV-283830r1203739_rule
+P1.json,CFG-831,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283831,SV-283831r1203742_rule
+P1.json,CFG-832,NEEDS_REVIEW,PASS,COMPLIANT_EFFECTIVE_DEFAULT,"Transport LDP system par défaut, adresses présentes pour les familles actives.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283832,SV-283832r1203745_rule
+P1.json,CFG-834,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283834,SV-283834r1203751_rule
+P1.json,CFG-841,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune protection CPM de réception configurée.,,V-283841,SV-283841r1203772_rule
+P1.json,CFG-849,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune interface d’annonce de routeur IPv6 dans Base.,,V-283849,SV-283849r1203796_rule
+P1.json,CFG-854,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Propagation TTL locale et transit actives par défaut dans le périmètre raccourcis.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283854,SV-283854r1203811_rule
+P1.json,CFG-856,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283856,SV-283856r1203817_rule
+P1.json,CFG-857,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre configuré IGMP/MLD.,,V-283857,SV-283857r1203820_rule
+P1.json,CFG-858,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre configuré PIM.,,V-283858,SV-283858r1203823_rule
+P1.json,CFG-860,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Ni pacing ni réduction de rafraîchissement dans le périmètre RSVP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283860,SV-283860r1203829_rule
+P1.json,CFG-874,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283874,SV-283874r1203871_rule
+P1.json,CFG-878,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre VPLS/SDP LDP ciblé dans la configuration.,,V-283878,SV-283878r1203883_rule
+P1.json,CFG-882,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun VPLS.,,V-283882,SV-283882r1203895_rule
+P1.json,CFG-890,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283890,SV-283890r1203919_rule
+P1.json,CFG-891,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun filtre CPM rejetant les fragments ICMP IPv4.,,V-283891,SV-283891r1203922_rule
+P1.json,CFG-898,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune règle explicite de rejet ni attachement aux interfaces ou SAP dans le périmètre.,,V-283898,SV-283898r1203943_rule
+P1.json,CFG-902,NEEDS_REVIEW,PASS,COMPLIANT_EFFECTIVE_DEFAULT,Diffusion dirigée IPv4 désactivée par défaut.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283902,SV-283902r1204027_rule
+P2.json,CFG-760,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,"Plafonds SSH effectifs 5/5, supérieurs à 3.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283760,SV-283760r1203325_rule
+P2.json,CFG-763,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Trois tentatives mais verrouillage à 10 minutes au lieu de 15.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283763,SV-283763r1203595_rule
+P2.json,CFG-764,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Bannière préalable obligatoire absente.,,V-283764,SV-283764r1223368_rule
+P2.json,CFG-765,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"Aucune politique de collecte des événements main, security et change.",,V-283765,SV-283765r1203340_rule
+P2.json,CFG-768,NEEDS_REVIEW,PASS,COMPLIANT_EFFECTIVE_DEFAULT,"Telnet IPv4, Telnet IPv6 et FTP désactivés par défaut.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283768,SV-283768r1203574_rule
+P2.json,CFG-769,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun compte local explicite pouvant remplir le rôle de secours.,,V-283769,SV-283769r1203576_rule
+P2.json,CFG-770,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Longueur minimale effective de 6 au lieu de 15.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283770,SV-283770r1203355_rule
+P2.json,CFG-771,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune exigence configurée pour les quatre classes de caractères.,,V-283771,SV-283771r1203358_rule
+P2.json,CFG-772,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Distance effective de 5 au lieu de 8.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283772,SV-283772r1203361_rule
+P2.json,CFG-773,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,"Hachage bcrypt par défaut, absent des deux algorithmes prescrits.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283773,SV-283773r1203364_rule
+P2.json,CFG-775,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Inactivité effective de 30 minutes au lieu de 5 au maximum.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283775,SV-283775r1203370_rule
+P2.json,CFG-778,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune politique de journalisation dans le sous-critère de format horaire.,,V-283778,SV-283778r1203581_rule
+P2.json,CFG-779,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Format explicite millisecond absent.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/log-log_0.html,V-283779,SV-283779r1203583_rule
+P2.json,CFG-780,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun compte SNMP dans l’inventaire local.,,V-283780,SV-283780r1203385_rule
+P2.json,CFG-781,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun mécanisme d’authentification NTP configuré.,,V-283781,SV-283781r1203388_rule
+P2.json,CFG-782,NEEDS_REVIEW,NEEDS_REVIEW,EXTERNAL_EVIDENCE_REQUIRED,Listes MAC effectives et mode FIPS non établis par le JSON natif.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283782,SV-283782r1223371_rule
+P2.json,CFG-784,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune politique active ne lie un Syslog distant.,,V-283784,SV-283784r1203397_rule
+P2.json,CFG-785,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune paire de serveurs AAA configurée pour l’authentification primaire.,,V-283785,SV-283785r1203604_rule
+P2.json,CFG-788,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"Zéro destinataire Syslog qualifié et associé à une politique, seuil de deux.",,V-283788,SV-283788r1203409_rule
+P2.json,CFG-791,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun profil CA configuré dans le périmètre OCSP statique.,,V-283791,SV-283791r1203418_rule
+P2.json,CFG-825,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun VPLS.,,V-283825,SV-283825r1203724_rule
+P2.json,CFG-827,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283827,SV-283827r1203730_rule
+P2.json,CFG-830,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun iBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283830,SV-283830r1203739_rule
+P2.json,CFG-831,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283831,SV-283831r1203742_rule
+P2.json,CFG-832,NEEDS_REVIEW,PASS,COMPLIANT_EFFECTIVE_DEFAULT,"Transport LDP system par défaut, adresses présentes pour les familles actives.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283832,SV-283832r1203745_rule
+P2.json,CFG-834,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283834,SV-283834r1203751_rule
+P2.json,CFG-841,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune protection CPM de réception configurée.,,V-283841,SV-283841r1203772_rule
+P2.json,CFG-849,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune interface d’annonce de routeur IPv6 dans Base.,,V-283849,SV-283849r1203796_rule
+P2.json,CFG-854,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Propagation TTL locale et transit actives par défaut dans le périmètre raccourcis.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283854,SV-283854r1203811_rule
+P2.json,CFG-856,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283856,SV-283856r1203817_rule
+P2.json,CFG-857,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre configuré IGMP/MLD.,,V-283857,SV-283857r1203820_rule
+P2.json,CFG-858,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre configuré PIM.,,V-283858,SV-283858r1203823_rule
+P2.json,CFG-860,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Ni pacing ni réduction de rafraîchissement dans le périmètre RSVP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283860,SV-283860r1203829_rule
+P2.json,CFG-874,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283874,SV-283874r1203871_rule
+P2.json,CFG-878,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre VPLS/SDP LDP ciblé dans la configuration.,,V-283878,SV-283878r1203883_rule
+P2.json,CFG-882,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun VPLS.,,V-283882,SV-283882r1203895_rule
+P2.json,CFG-890,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283890,SV-283890r1203919_rule
+P2.json,CFG-891,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun filtre CPM rejetant les fragments ICMP IPv4.,,V-283891,SV-283891r1203922_rule
+P2.json,CFG-898,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune règle explicite de rejet ni attachement aux interfaces ou SAP dans le périmètre.,,V-283898,SV-283898r1203943_rule
+P2.json,CFG-902,NEEDS_REVIEW,PASS,COMPLIANT_EFFECTIVE_DEFAULT,Diffusion dirigée IPv4 désactivée par défaut.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283902,SV-283902r1204027_rule
+P3.json,CFG-760,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,"Plafonds SSH effectifs 5/5, supérieurs à 3.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283760,SV-283760r1203325_rule
+P3.json,CFG-763,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Trois tentatives mais verrouillage à 10 minutes au lieu de 15.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283763,SV-283763r1203595_rule
+P3.json,CFG-764,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Bannière préalable obligatoire absente.,,V-283764,SV-283764r1223368_rule
+P3.json,CFG-765,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"Aucune politique de collecte des événements main, security et change.",,V-283765,SV-283765r1203340_rule
+P3.json,CFG-768,NEEDS_REVIEW,PASS,COMPLIANT_EFFECTIVE_DEFAULT,"Telnet IPv4, Telnet IPv6 et FTP désactivés par défaut.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283768,SV-283768r1203574_rule
+P3.json,CFG-769,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun compte local explicite pouvant remplir le rôle de secours.,,V-283769,SV-283769r1203576_rule
+P3.json,CFG-770,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Longueur minimale effective de 6 au lieu de 15.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283770,SV-283770r1203355_rule
+P3.json,CFG-771,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune exigence configurée pour les quatre classes de caractères.,,V-283771,SV-283771r1203358_rule
+P3.json,CFG-772,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Distance effective de 5 au lieu de 8.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283772,SV-283772r1203361_rule
+P3.json,CFG-773,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,"Hachage bcrypt par défaut, absent des deux algorithmes prescrits.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283773,SV-283773r1203364_rule
+P3.json,CFG-775,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Inactivité effective de 30 minutes au lieu de 5 au maximum.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283775,SV-283775r1203370_rule
+P3.json,CFG-778,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune politique de journalisation dans le sous-critère de format horaire.,,V-283778,SV-283778r1203581_rule
+P3.json,CFG-779,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Format explicite millisecond absent.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/log-log_0.html,V-283779,SV-283779r1203583_rule
+P3.json,CFG-780,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun compte SNMP dans l’inventaire local.,,V-283780,SV-283780r1203385_rule
+P3.json,CFG-781,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun mécanisme d’authentification NTP configuré.,,V-283781,SV-283781r1203388_rule
+P3.json,CFG-782,NEEDS_REVIEW,NEEDS_REVIEW,EXTERNAL_EVIDENCE_REQUIRED,Listes MAC effectives et mode FIPS non établis par le JSON natif.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283782,SV-283782r1223371_rule
+P3.json,CFG-784,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune politique active ne lie un Syslog distant.,,V-283784,SV-283784r1203397_rule
+P3.json,CFG-785,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune paire de serveurs AAA configurée pour l’authentification primaire.,,V-283785,SV-283785r1203604_rule
+P3.json,CFG-788,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"Zéro destinataire Syslog qualifié et associé à une politique, seuil de deux.",,V-283788,SV-283788r1203409_rule
+P3.json,CFG-791,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun profil CA configuré dans le périmètre OCSP statique.,,V-283791,SV-283791r1203418_rule
+P3.json,CFG-825,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun VPLS.,,V-283825,SV-283825r1203724_rule
+P3.json,CFG-827,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283827,SV-283827r1203730_rule
+P3.json,CFG-830,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun iBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283830,SV-283830r1203739_rule
+P3.json,CFG-831,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283831,SV-283831r1203742_rule
+P3.json,CFG-832,NEEDS_REVIEW,PASS,COMPLIANT_EFFECTIVE_DEFAULT,"Transport LDP system par défaut, adresses présentes pour les familles actives.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283832,SV-283832r1203745_rule
+P3.json,CFG-834,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283834,SV-283834r1203751_rule
+P3.json,CFG-841,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune protection CPM de réception configurée.,,V-283841,SV-283841r1203772_rule
+P3.json,CFG-849,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune interface d’annonce de routeur IPv6 dans Base.,,V-283849,SV-283849r1203796_rule
+P3.json,CFG-854,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Propagation TTL locale et transit actives par défaut dans le périmètre raccourcis.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283854,SV-283854r1203811_rule
+P3.json,CFG-856,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283856,SV-283856r1203817_rule
+P3.json,CFG-857,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre configuré IGMP/MLD.,,V-283857,SV-283857r1203820_rule
+P3.json,CFG-858,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre configuré PIM.,,V-283858,SV-283858r1203823_rule
+P3.json,CFG-860,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Ni pacing ni réduction de rafraîchissement dans le périmètre RSVP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283860,SV-283860r1203829_rule
+P3.json,CFG-874,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283874,SV-283874r1203871_rule
+P3.json,CFG-878,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre VPLS/SDP LDP ciblé dans la configuration.,,V-283878,SV-283878r1203883_rule
+P3.json,CFG-882,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun VPLS.,,V-283882,SV-283882r1203895_rule
+P3.json,CFG-890,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283890,SV-283890r1203919_rule
+P3.json,CFG-891,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun filtre CPM rejetant les fragments ICMP IPv4.,,V-283891,SV-283891r1203922_rule
+P3.json,CFG-898,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune règle explicite de rejet ni attachement aux interfaces ou SAP dans le périmètre.,,V-283898,SV-283898r1203943_rule
+P3.json,CFG-902,NEEDS_REVIEW,PASS,COMPLIANT_EFFECTIVE_DEFAULT,Diffusion dirigée IPv4 désactivée par défaut.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283902,SV-283902r1204027_rule
+P4.json,CFG-760,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,"Plafonds SSH effectifs 5/5, supérieurs à 3.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283760,SV-283760r1203325_rule
+P4.json,CFG-763,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Trois tentatives mais verrouillage à 10 minutes au lieu de 15.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283763,SV-283763r1203595_rule
+P4.json,CFG-764,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Bannière préalable obligatoire absente.,,V-283764,SV-283764r1223368_rule
+P4.json,CFG-765,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"Aucune politique de collecte des événements main, security et change.",,V-283765,SV-283765r1203340_rule
+P4.json,CFG-768,NEEDS_REVIEW,PASS,COMPLIANT_EFFECTIVE_DEFAULT,"Telnet IPv4, Telnet IPv6 et FTP désactivés par défaut.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283768,SV-283768r1203574_rule
+P4.json,CFG-769,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun compte local explicite pouvant remplir le rôle de secours.,,V-283769,SV-283769r1203576_rule
+P4.json,CFG-770,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Longueur minimale effective de 6 au lieu de 15.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283770,SV-283770r1203355_rule
+P4.json,CFG-771,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune exigence configurée pour les quatre classes de caractères.,,V-283771,SV-283771r1203358_rule
+P4.json,CFG-772,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Distance effective de 5 au lieu de 8.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283772,SV-283772r1203361_rule
+P4.json,CFG-773,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,"Hachage bcrypt par défaut, absent des deux algorithmes prescrits.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283773,SV-283773r1203364_rule
+P4.json,CFG-775,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Inactivité effective de 30 minutes au lieu de 5 au maximum.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283775,SV-283775r1203370_rule
+P4.json,CFG-778,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune politique de journalisation dans le sous-critère de format horaire.,,V-283778,SV-283778r1203581_rule
+P4.json,CFG-779,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Format explicite millisecond absent.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/log-log_0.html,V-283779,SV-283779r1203583_rule
+P4.json,CFG-780,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun compte SNMP dans l’inventaire local.,,V-283780,SV-283780r1203385_rule
+P4.json,CFG-781,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun mécanisme d’authentification NTP configuré.,,V-283781,SV-283781r1203388_rule
+P4.json,CFG-782,NEEDS_REVIEW,NEEDS_REVIEW,EXTERNAL_EVIDENCE_REQUIRED,Listes MAC effectives et mode FIPS non établis par le JSON natif.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283782,SV-283782r1223371_rule
+P4.json,CFG-784,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune politique active ne lie un Syslog distant.,,V-283784,SV-283784r1203397_rule
+P4.json,CFG-785,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune paire de serveurs AAA configurée pour l’authentification primaire.,,V-283785,SV-283785r1203604_rule
+P4.json,CFG-788,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"Zéro destinataire Syslog qualifié et associé à une politique, seuil de deux.",,V-283788,SV-283788r1203409_rule
+P4.json,CFG-791,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun profil CA configuré dans le périmètre OCSP statique.,,V-283791,SV-283791r1203418_rule
+P4.json,CFG-825,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun VPLS.,,V-283825,SV-283825r1203724_rule
+P4.json,CFG-827,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283827,SV-283827r1203730_rule
+P4.json,CFG-830,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun iBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283830,SV-283830r1203739_rule
+P4.json,CFG-831,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283831,SV-283831r1203742_rule
+P4.json,CFG-832,NEEDS_REVIEW,PASS,COMPLIANT_EFFECTIVE_DEFAULT,"Transport LDP system par défaut, adresses présentes pour les familles actives.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283832,SV-283832r1203745_rule
+P4.json,CFG-834,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283834,SV-283834r1203751_rule
+P4.json,CFG-841,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune protection CPM de réception configurée.,,V-283841,SV-283841r1203772_rule
+P4.json,CFG-849,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune interface d’annonce de routeur IPv6 dans Base.,,V-283849,SV-283849r1203796_rule
+P4.json,CFG-854,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Propagation TTL locale et transit actives par défaut dans le périmètre raccourcis.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283854,SV-283854r1203811_rule
+P4.json,CFG-856,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283856,SV-283856r1203817_rule
+P4.json,CFG-857,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre configuré IGMP/MLD.,,V-283857,SV-283857r1203820_rule
+P4.json,CFG-858,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre configuré PIM.,,V-283858,SV-283858r1203823_rule
+P4.json,CFG-860,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Ni pacing ni réduction de rafraîchissement dans le périmètre RSVP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283860,SV-283860r1203829_rule
+P4.json,CFG-874,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283874,SV-283874r1203871_rule
+P4.json,CFG-878,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre VPLS/SDP LDP ciblé dans la configuration.,,V-283878,SV-283878r1203883_rule
+P4.json,CFG-882,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun VPLS.,,V-283882,SV-283882r1203895_rule
+P4.json,CFG-890,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283890,SV-283890r1203919_rule
+P4.json,CFG-891,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun filtre CPM rejetant les fragments ICMP IPv4.,,V-283891,SV-283891r1203922_rule
+P4.json,CFG-898,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune règle explicite de rejet ni attachement aux interfaces ou SAP dans le périmètre.,,V-283898,SV-283898r1203943_rule
+P4.json,CFG-902,NEEDS_REVIEW,PASS,COMPLIANT_EFFECTIVE_DEFAULT,Diffusion dirigée IPv4 désactivée par défaut.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283902,SV-283902r1204027_rule
+PE1.json,CFG-760,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,"Plafonds SSH effectifs 5/5, supérieurs à 3.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283760,SV-283760r1203325_rule
+PE1.json,CFG-763,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Trois tentatives mais verrouillage à 10 minutes au lieu de 15.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283763,SV-283763r1203595_rule
+PE1.json,CFG-764,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Bannière préalable obligatoire absente.,,V-283764,SV-283764r1223368_rule
+PE1.json,CFG-765,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"Aucune politique de collecte des événements main, security et change.",,V-283765,SV-283765r1203340_rule
+PE1.json,CFG-768,NEEDS_REVIEW,PASS,COMPLIANT_EFFECTIVE_DEFAULT,"Telnet IPv4, Telnet IPv6 et FTP désactivés par défaut.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283768,SV-283768r1203574_rule
+PE1.json,CFG-769,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun compte local explicite pouvant remplir le rôle de secours.,,V-283769,SV-283769r1203576_rule
+PE1.json,CFG-770,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Longueur minimale effective de 6 au lieu de 15.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283770,SV-283770r1203355_rule
+PE1.json,CFG-771,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune exigence configurée pour les quatre classes de caractères.,,V-283771,SV-283771r1203358_rule
+PE1.json,CFG-772,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Distance effective de 5 au lieu de 8.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283772,SV-283772r1203361_rule
+PE1.json,CFG-773,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,"Hachage bcrypt par défaut, absent des deux algorithmes prescrits.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283773,SV-283773r1203364_rule
+PE1.json,CFG-775,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Inactivité effective de 30 minutes au lieu de 5 au maximum.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283775,SV-283775r1203370_rule
+PE1.json,CFG-778,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune politique de journalisation dans le sous-critère de format horaire.,,V-283778,SV-283778r1203581_rule
+PE1.json,CFG-779,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Format explicite millisecond absent.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/log-log_0.html,V-283779,SV-283779r1203583_rule
+PE1.json,CFG-780,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun compte SNMP dans l’inventaire local.,,V-283780,SV-283780r1203385_rule
+PE1.json,CFG-781,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun mécanisme d’authentification NTP configuré.,,V-283781,SV-283781r1203388_rule
+PE1.json,CFG-782,NEEDS_REVIEW,NEEDS_REVIEW,EXTERNAL_EVIDENCE_REQUIRED,Listes MAC effectives et mode FIPS non établis par le JSON natif.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283782,SV-283782r1223371_rule
+PE1.json,CFG-784,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune politique active ne lie un Syslog distant.,,V-283784,SV-283784r1203397_rule
+PE1.json,CFG-785,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune paire de serveurs AAA configurée pour l’authentification primaire.,,V-283785,SV-283785r1203604_rule
+PE1.json,CFG-788,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"Zéro destinataire Syslog qualifié et associé à une politique, seuil de deux.",,V-283788,SV-283788r1203409_rule
+PE1.json,CFG-791,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun profil CA configuré dans le périmètre OCSP statique.,,V-283791,SV-283791r1203418_rule
+PE1.json,CFG-825,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun VPLS.,,V-283825,SV-283825r1203724_rule
+PE1.json,CFG-827,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,First AS faux sans surcharge eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283827,SV-283827r1203730_rule
+PE1.json,CFG-831,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283831,SV-283831r1203742_rule
+PE1.json,CFG-832,NEEDS_REVIEW,PASS,COMPLIANT_EFFECTIVE_DEFAULT,"Transport LDP system par défaut, adresses présentes pour les familles actives.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283832,SV-283832r1203745_rule
+PE1.json,CFG-834,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283834,SV-283834r1203751_rule
+PE1.json,CFG-841,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune protection CPM de réception configurée.,,V-283841,SV-283841r1203772_rule
+PE1.json,CFG-849,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune interface d’annonce de routeur IPv6 dans Base.,,V-283849,SV-283849r1203796_rule
+PE1.json,CFG-854,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Propagation TTL locale et transit actives par défaut dans le périmètre raccourcis.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283854,SV-283854r1203811_rule
+PE1.json,CFG-856,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Limite par famille eBGP absente.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283856,SV-283856r1203817_rule
+PE1.json,CFG-857,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre configuré IGMP/MLD.,,V-283857,SV-283857r1203820_rule
+PE1.json,CFG-858,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre configuré PIM.,,V-283858,SV-283858r1203823_rule
+PE1.json,CFG-860,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Ni pacing ni réduction de rafraîchissement dans le périmètre RSVP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283860,SV-283860r1203829_rule
+PE1.json,CFG-874,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283874,SV-283874r1203871_rule
+PE1.json,CFG-878,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre VPLS/SDP LDP ciblé dans la configuration.,,V-283878,SV-283878r1203883_rule
+PE1.json,CFG-882,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun VPLS.,,V-283882,SV-283882r1203895_rule
+PE1.json,CFG-890,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,GTSM absent des voisins eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283890,SV-283890r1203919_rule
+PE1.json,CFG-891,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun filtre CPM rejetant les fragments ICMP IPv4.,,V-283891,SV-283891r1203922_rule
+PE1.json,CFG-898,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune règle explicite de rejet ni attachement aux interfaces ou SAP dans le périmètre.,,V-283898,SV-283898r1203943_rule
+PE1.json,CFG-902,NEEDS_REVIEW,PASS,COMPLIANT_EFFECTIVE_DEFAULT,Diffusion dirigée IPv4 désactivée par défaut.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283902,SV-283902r1204027_rule
+PE2.json,CFG-760,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,"Plafonds SSH effectifs 5/5, supérieurs à 3.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283760,SV-283760r1203325_rule
+PE2.json,CFG-763,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Trois tentatives mais verrouillage à 10 minutes au lieu de 15.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283763,SV-283763r1203595_rule
+PE2.json,CFG-764,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Bannière préalable obligatoire absente.,,V-283764,SV-283764r1223368_rule
+PE2.json,CFG-765,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"Aucune politique de collecte des événements main, security et change.",,V-283765,SV-283765r1203340_rule
+PE2.json,CFG-768,NEEDS_REVIEW,PASS,COMPLIANT_EFFECTIVE_DEFAULT,"Telnet IPv4, Telnet IPv6 et FTP désactivés par défaut.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283768,SV-283768r1203574_rule
+PE2.json,CFG-769,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun compte local explicite pouvant remplir le rôle de secours.,,V-283769,SV-283769r1203576_rule
+PE2.json,CFG-770,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Longueur minimale effective de 6 au lieu de 15.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283770,SV-283770r1203355_rule
+PE2.json,CFG-771,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune exigence configurée pour les quatre classes de caractères.,,V-283771,SV-283771r1203358_rule
+PE2.json,CFG-772,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Distance effective de 5 au lieu de 8.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283772,SV-283772r1203361_rule
+PE2.json,CFG-773,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,"Hachage bcrypt par défaut, absent des deux algorithmes prescrits.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283773,SV-283773r1203364_rule
+PE2.json,CFG-775,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Inactivité effective de 30 minutes au lieu de 5 au maximum.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283775,SV-283775r1203370_rule
+PE2.json,CFG-778,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune politique de journalisation dans le sous-critère de format horaire.,,V-283778,SV-283778r1203581_rule
+PE2.json,CFG-779,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Format explicite millisecond absent.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/log-log_0.html,V-283779,SV-283779r1203583_rule
+PE2.json,CFG-780,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun compte SNMP dans l’inventaire local.,,V-283780,SV-283780r1203385_rule
+PE2.json,CFG-781,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun mécanisme d’authentification NTP configuré.,,V-283781,SV-283781r1203388_rule
+PE2.json,CFG-782,NEEDS_REVIEW,NEEDS_REVIEW,EXTERNAL_EVIDENCE_REQUIRED,Listes MAC effectives et mode FIPS non établis par le JSON natif.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283782,SV-283782r1223371_rule
+PE2.json,CFG-784,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune politique active ne lie un Syslog distant.,,V-283784,SV-283784r1203397_rule
+PE2.json,CFG-785,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune paire de serveurs AAA configurée pour l’authentification primaire.,,V-283785,SV-283785r1203604_rule
+PE2.json,CFG-788,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"Zéro destinataire Syslog qualifié et associé à une politique, seuil de deux.",,V-283788,SV-283788r1203409_rule
+PE2.json,CFG-791,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun profil CA configuré dans le périmètre OCSP statique.,,V-283791,SV-283791r1203418_rule
+PE2.json,CFG-825,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun VPLS.,,V-283825,SV-283825r1203724_rule
+PE2.json,CFG-827,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,First AS faux sans surcharge eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283827,SV-283827r1203730_rule
+PE2.json,CFG-831,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283831,SV-283831r1203742_rule
+PE2.json,CFG-832,NEEDS_REVIEW,PASS,COMPLIANT_EFFECTIVE_DEFAULT,"Transport LDP system par défaut, adresses présentes pour les familles actives.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283832,SV-283832r1203745_rule
+PE2.json,CFG-834,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283834,SV-283834r1203751_rule
+PE2.json,CFG-841,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune protection CPM de réception configurée.,,V-283841,SV-283841r1203772_rule
+PE2.json,CFG-849,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune interface d’annonce de routeur IPv6 dans Base.,,V-283849,SV-283849r1203796_rule
+PE2.json,CFG-854,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Propagation TTL locale et transit actives par défaut dans le périmètre raccourcis.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283854,SV-283854r1203811_rule
+PE2.json,CFG-856,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Limite par famille eBGP absente.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283856,SV-283856r1203817_rule
+PE2.json,CFG-857,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre configuré IGMP/MLD.,,V-283857,SV-283857r1203820_rule
+PE2.json,CFG-858,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre configuré PIM.,,V-283858,SV-283858r1203823_rule
+PE2.json,CFG-860,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Ni pacing ni réduction de rafraîchissement dans le périmètre RSVP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283860,SV-283860r1203829_rule
+PE2.json,CFG-874,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283874,SV-283874r1203871_rule
+PE2.json,CFG-878,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre VPLS/SDP LDP ciblé dans la configuration.,,V-283878,SV-283878r1203883_rule
+PE2.json,CFG-882,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun VPLS.,,V-283882,SV-283882r1203895_rule
+PE2.json,CFG-890,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,GTSM absent des voisins eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283890,SV-283890r1203919_rule
+PE2.json,CFG-891,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun filtre CPM rejetant les fragments ICMP IPv4.,,V-283891,SV-283891r1203922_rule
+PE2.json,CFG-898,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune règle explicite de rejet ni attachement aux interfaces ou SAP dans le périmètre.,,V-283898,SV-283898r1203943_rule
+PE2.json,CFG-902,NEEDS_REVIEW,PASS,COMPLIANT_EFFECTIVE_DEFAULT,Diffusion dirigée IPv4 désactivée par défaut.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283902,SV-283902r1204027_rule
+PE3.json,CFG-760,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,"Plafonds SSH effectifs 5/5, supérieurs à 3.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283760,SV-283760r1203325_rule
+PE3.json,CFG-763,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Trois tentatives mais verrouillage à 10 minutes au lieu de 15.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283763,SV-283763r1203595_rule
+PE3.json,CFG-764,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Bannière préalable obligatoire absente.,,V-283764,SV-283764r1223368_rule
+PE3.json,CFG-765,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"Aucune politique de collecte des événements main, security et change.",,V-283765,SV-283765r1203340_rule
+PE3.json,CFG-768,NEEDS_REVIEW,PASS,COMPLIANT_EFFECTIVE_DEFAULT,"Telnet IPv4, Telnet IPv6 et FTP désactivés par défaut.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283768,SV-283768r1203574_rule
+PE3.json,CFG-769,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun compte local explicite pouvant remplir le rôle de secours.,,V-283769,SV-283769r1203576_rule
+PE3.json,CFG-770,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Longueur minimale effective de 6 au lieu de 15.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283770,SV-283770r1203355_rule
+PE3.json,CFG-771,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune exigence configurée pour les quatre classes de caractères.,,V-283771,SV-283771r1203358_rule
+PE3.json,CFG-772,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Distance effective de 5 au lieu de 8.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283772,SV-283772r1203361_rule
+PE3.json,CFG-773,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,"Hachage bcrypt par défaut, absent des deux algorithmes prescrits.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283773,SV-283773r1203364_rule
+PE3.json,CFG-775,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Inactivité effective de 30 minutes au lieu de 5 au maximum.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283775,SV-283775r1203370_rule
+PE3.json,CFG-778,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune politique de journalisation dans le sous-critère de format horaire.,,V-283778,SV-283778r1203581_rule
+PE3.json,CFG-779,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Format explicite millisecond absent.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/log-log_0.html,V-283779,SV-283779r1203583_rule
+PE3.json,CFG-780,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun compte SNMP dans l’inventaire local.,,V-283780,SV-283780r1203385_rule
+PE3.json,CFG-781,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun mécanisme d’authentification NTP configuré.,,V-283781,SV-283781r1203388_rule
+PE3.json,CFG-782,NEEDS_REVIEW,NEEDS_REVIEW,EXTERNAL_EVIDENCE_REQUIRED,Listes MAC effectives et mode FIPS non établis par le JSON natif.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283782,SV-283782r1223371_rule
+PE3.json,CFG-784,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune politique active ne lie un Syslog distant.,,V-283784,SV-283784r1203397_rule
+PE3.json,CFG-785,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune paire de serveurs AAA configurée pour l’authentification primaire.,,V-283785,SV-283785r1203604_rule
+PE3.json,CFG-788,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"Zéro destinataire Syslog qualifié et associé à une politique, seuil de deux.",,V-283788,SV-283788r1203409_rule
+PE3.json,CFG-791,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun profil CA configuré dans le périmètre OCSP statique.,,V-283791,SV-283791r1203418_rule
+PE3.json,CFG-825,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun VPLS.,,V-283825,SV-283825r1203724_rule
+PE3.json,CFG-827,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,First AS faux sans surcharge eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283827,SV-283827r1203730_rule
+PE3.json,CFG-831,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283831,SV-283831r1203742_rule
+PE3.json,CFG-832,NEEDS_REVIEW,PASS,COMPLIANT_EFFECTIVE_DEFAULT,"Transport LDP system par défaut, adresses présentes pour les familles actives.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283832,SV-283832r1203745_rule
+PE3.json,CFG-834,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283834,SV-283834r1203751_rule
+PE3.json,CFG-841,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune protection CPM de réception configurée.,,V-283841,SV-283841r1203772_rule
+PE3.json,CFG-849,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune interface d’annonce de routeur IPv6 dans Base.,,V-283849,SV-283849r1203796_rule
+PE3.json,CFG-854,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Propagation TTL locale et transit actives par défaut dans le périmètre raccourcis.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283854,SV-283854r1203811_rule
+PE3.json,CFG-856,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Limite par famille eBGP absente.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283856,SV-283856r1203817_rule
+PE3.json,CFG-857,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre configuré IGMP/MLD.,,V-283857,SV-283857r1203820_rule
+PE3.json,CFG-858,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre configuré PIM.,,V-283858,SV-283858r1203823_rule
+PE3.json,CFG-860,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Ni pacing ni réduction de rafraîchissement dans le périmètre RSVP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283860,SV-283860r1203829_rule
+PE3.json,CFG-874,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283874,SV-283874r1203871_rule
+PE3.json,CFG-878,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre VPLS/SDP LDP ciblé dans la configuration.,,V-283878,SV-283878r1203883_rule
+PE3.json,CFG-882,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun VPLS.,,V-283882,SV-283882r1203895_rule
+PE3.json,CFG-890,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,GTSM absent des voisins eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283890,SV-283890r1203919_rule
+PE3.json,CFG-891,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun filtre CPM rejetant les fragments ICMP IPv4.,,V-283891,SV-283891r1203922_rule
+PE3.json,CFG-898,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune règle explicite de rejet ni attachement aux interfaces ou SAP dans le périmètre.,,V-283898,SV-283898r1203943_rule
+PE3.json,CFG-902,NEEDS_REVIEW,PASS,COMPLIANT_EFFECTIVE_DEFAULT,Diffusion dirigée IPv4 désactivée par défaut.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283902,SV-283902r1204027_rule
+PE4.json,CFG-760,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,"Plafonds SSH effectifs 5/5, supérieurs à 3.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283760,SV-283760r1203325_rule
+PE4.json,CFG-763,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Trois tentatives mais verrouillage à 10 minutes au lieu de 15.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283763,SV-283763r1203595_rule
+PE4.json,CFG-764,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Bannière préalable obligatoire absente.,,V-283764,SV-283764r1223368_rule
+PE4.json,CFG-765,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"Aucune politique de collecte des événements main, security et change.",,V-283765,SV-283765r1203340_rule
+PE4.json,CFG-768,NEEDS_REVIEW,PASS,COMPLIANT_EFFECTIVE_DEFAULT,"Telnet IPv4, Telnet IPv6 et FTP désactivés par défaut.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283768,SV-283768r1203574_rule
+PE4.json,CFG-769,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun compte local explicite pouvant remplir le rôle de secours.,,V-283769,SV-283769r1203576_rule
+PE4.json,CFG-770,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Longueur minimale effective de 6 au lieu de 15.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283770,SV-283770r1203355_rule
+PE4.json,CFG-771,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune exigence configurée pour les quatre classes de caractères.,,V-283771,SV-283771r1203358_rule
+PE4.json,CFG-772,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Distance effective de 5 au lieu de 8.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283772,SV-283772r1203361_rule
+PE4.json,CFG-773,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,"Hachage bcrypt par défaut, absent des deux algorithmes prescrits.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283773,SV-283773r1203364_rule
+PE4.json,CFG-775,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Inactivité effective de 30 minutes au lieu de 5 au maximum.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283775,SV-283775r1203370_rule
+PE4.json,CFG-778,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune politique de journalisation dans le sous-critère de format horaire.,,V-283778,SV-283778r1203581_rule
+PE4.json,CFG-779,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Format explicite millisecond absent.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/log-log_0.html,V-283779,SV-283779r1203583_rule
+PE4.json,CFG-780,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun compte SNMP dans l’inventaire local.,,V-283780,SV-283780r1203385_rule
+PE4.json,CFG-781,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun mécanisme d’authentification NTP configuré.,,V-283781,SV-283781r1203388_rule
+PE4.json,CFG-782,NEEDS_REVIEW,NEEDS_REVIEW,EXTERNAL_EVIDENCE_REQUIRED,Listes MAC effectives et mode FIPS non établis par le JSON natif.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283782,SV-283782r1223371_rule
+PE4.json,CFG-784,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune politique active ne lie un Syslog distant.,,V-283784,SV-283784r1203397_rule
+PE4.json,CFG-785,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune paire de serveurs AAA configurée pour l’authentification primaire.,,V-283785,SV-283785r1203604_rule
+PE4.json,CFG-788,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"Zéro destinataire Syslog qualifié et associé à une politique, seuil de deux.",,V-283788,SV-283788r1203409_rule
+PE4.json,CFG-791,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun profil CA configuré dans le périmètre OCSP statique.,,V-283791,SV-283791r1203418_rule
+PE4.json,CFG-825,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun VPLS.,,V-283825,SV-283825r1203724_rule
+PE4.json,CFG-827,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,First AS faux sans surcharge eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283827,SV-283827r1203730_rule
+PE4.json,CFG-831,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283831,SV-283831r1203742_rule
+PE4.json,CFG-832,NEEDS_REVIEW,PASS,COMPLIANT_EFFECTIVE_DEFAULT,"Transport LDP system par défaut, adresses présentes pour les familles actives.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283832,SV-283832r1203745_rule
+PE4.json,CFG-834,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283834,SV-283834r1203751_rule
+PE4.json,CFG-841,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune protection CPM de réception configurée.,,V-283841,SV-283841r1203772_rule
+PE4.json,CFG-849,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune interface d’annonce de routeur IPv6 dans Base.,,V-283849,SV-283849r1203796_rule
+PE4.json,CFG-854,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Propagation TTL locale et transit actives par défaut dans le périmètre raccourcis.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283854,SV-283854r1203811_rule
+PE4.json,CFG-856,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Limite par famille eBGP absente.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283856,SV-283856r1203817_rule
+PE4.json,CFG-857,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre configuré IGMP/MLD.,,V-283857,SV-283857r1203820_rule
+PE4.json,CFG-858,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre configuré PIM.,,V-283858,SV-283858r1203823_rule
+PE4.json,CFG-860,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Ni pacing ni réduction de rafraîchissement dans le périmètre RSVP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283860,SV-283860r1203829_rule
+PE4.json,CFG-874,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283874,SV-283874r1203871_rule
+PE4.json,CFG-878,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre VPLS/SDP LDP ciblé dans la configuration.,,V-283878,SV-283878r1203883_rule
+PE4.json,CFG-882,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun VPLS.,,V-283882,SV-283882r1203895_rule
+PE4.json,CFG-890,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,GTSM absent des voisins eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283890,SV-283890r1203919_rule
+PE4.json,CFG-891,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun filtre CPM rejetant les fragments ICMP IPv4.,,V-283891,SV-283891r1203922_rule
+PE4.json,CFG-898,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune règle explicite de rejet ni attachement aux interfaces ou SAP dans le périmètre.,,V-283898,SV-283898r1203943_rule
+PE4.json,CFG-902,NEEDS_REVIEW,PASS,COMPLIANT_EFFECTIVE_DEFAULT,Diffusion dirigée IPv4 désactivée par défaut.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283902,SV-283902r1204027_rule
+VPLS-100-svc_adapted.json,CFG-760,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,"Plafonds SSH effectifs 5/5, supérieurs à 3.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283760,SV-283760r1203325_rule
+VPLS-100-svc_adapted.json,CFG-763,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Trois tentatives mais verrouillage à 10 minutes au lieu de 15.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283763,SV-283763r1203595_rule
+VPLS-100-svc_adapted.json,CFG-764,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Bannière préalable obligatoire absente.,,V-283764,SV-283764r1223368_rule
+VPLS-100-svc_adapted.json,CFG-765,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"Aucune politique de collecte des événements main, security et change.",,V-283765,SV-283765r1203340_rule
+VPLS-100-svc_adapted.json,CFG-768,NEEDS_REVIEW,PASS,COMPLIANT_EFFECTIVE_DEFAULT,"Telnet IPv4, Telnet IPv6 et FTP désactivés par défaut.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283768,SV-283768r1203574_rule
+VPLS-100-svc_adapted.json,CFG-769,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun compte local explicite pouvant remplir le rôle de secours.,,V-283769,SV-283769r1203576_rule
+VPLS-100-svc_adapted.json,CFG-770,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Longueur minimale effective de 6 au lieu de 15.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283770,SV-283770r1203355_rule
+VPLS-100-svc_adapted.json,CFG-771,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune exigence configurée pour les quatre classes de caractères.,,V-283771,SV-283771r1203358_rule
+VPLS-100-svc_adapted.json,CFG-772,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Distance effective de 5 au lieu de 8.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283772,SV-283772r1203361_rule
+VPLS-100-svc_adapted.json,CFG-773,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,"Hachage bcrypt par défaut, absent des deux algorithmes prescrits.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283773,SV-283773r1203364_rule
+VPLS-100-svc_adapted.json,CFG-775,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Inactivité effective de 30 minutes au lieu de 5 au maximum.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283775,SV-283775r1203370_rule
+VPLS-100-svc_adapted.json,CFG-778,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune politique de journalisation dans le sous-critère de format horaire.,,V-283778,SV-283778r1203581_rule
+VPLS-100-svc_adapted.json,CFG-779,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune destination Syslog définie.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/log-log_0.html,V-283779,SV-283779r1203583_rule
+VPLS-100-svc_adapted.json,CFG-780,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun compte SNMP dans l’inventaire local.,,V-283780,SV-283780r1203385_rule
+VPLS-100-svc_adapted.json,CFG-781,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun mécanisme d’authentification NTP configuré.,,V-283781,SV-283781r1203388_rule
+VPLS-100-svc_adapted.json,CFG-782,NEEDS_REVIEW,NEEDS_REVIEW,EXTERNAL_EVIDENCE_REQUIRED,Listes MAC effectives et mode FIPS non établis par le JSON natif.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283782,SV-283782r1223371_rule
+VPLS-100-svc_adapted.json,CFG-784,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune politique active ne lie un Syslog distant.,,V-283784,SV-283784r1203397_rule
+VPLS-100-svc_adapted.json,CFG-785,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune paire de serveurs AAA configurée pour l’authentification primaire.,,V-283785,SV-283785r1203604_rule
+VPLS-100-svc_adapted.json,CFG-788,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"Zéro destinataire Syslog qualifié et associé à une politique, seuil de deux.",,V-283788,SV-283788r1203409_rule
+VPLS-100-svc_adapted.json,CFG-791,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun profil CA configuré dans le périmètre OCSP statique.,,V-283791,SV-283791r1203418_rule
+VPLS-100-svc_adapted.json,CFG-794,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,NTP obligatoire absent.,,V-283794,SV-283794r1203427_rule
+VPLS-100-svc_adapted.json,CFG-825,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Limite FDB explicite absente.,,V-283825,SV-283825r1203724_rule
+VPLS-100-svc_adapted.json,CFG-827,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283827,SV-283827r1203730_rule
+VPLS-100-svc_adapted.json,CFG-830,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun iBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283830,SV-283830r1203739_rule
+VPLS-100-svc_adapted.json,CFG-831,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283831,SV-283831r1203742_rule
+VPLS-100-svc_adapted.json,CFG-832,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"SDP LDP utilisé par VPLS, sans configuration Base de source LDP.",https://documentation.nokia.com/sr/25-7/7750-sr/books/services-overview/service-entities.html,V-283832,SV-283832r1203745_rule
+VPLS-100-svc_adapted.json,CFG-834,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283834,SV-283834r1203751_rule
+VPLS-100-svc_adapted.json,CFG-841,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune protection CPM de réception configurée.,,V-283841,SV-283841r1203772_rule
+VPLS-100-svc_adapted.json,CFG-849,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune interface d’annonce de routeur IPv6 dans Base.,,V-283849,SV-283849r1203796_rule
+VPLS-100-svc_adapted.json,CFG-854,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun contexte MPLS ou raccourci LDP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283854,SV-283854r1203811_rule
+VPLS-100-svc_adapted.json,CFG-856,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283856,SV-283856r1203817_rule
+VPLS-100-svc_adapted.json,CFG-857,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre configuré IGMP/MLD.,,V-283857,SV-283857r1203820_rule
+VPLS-100-svc_adapted.json,CFG-858,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre configuré PIM.,,V-283858,SV-283858r1203823_rule
+VPLS-100-svc_adapted.json,CFG-860,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun RSVP configuré.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283860,SV-283860r1203829_rule
+VPLS-100-svc_adapted.json,CFG-874,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283874,SV-283874r1203871_rule
+VPLS-100-svc_adapted.json,CFG-878,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"SDP LDP utilisé par VPLS, sans authentification TCP ciblée.",https://documentation.nokia.com/sr/25-7/7750-sr/books/services-overview/service-entities.html,V-283878,SV-283878r1203883_rule
+VPLS-100-svc_adapted.json,CFG-882,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Configuration de snooping des familles absente.,,V-283882,SV-283882r1203895_rule
+VPLS-100-svc_adapted.json,CFG-890,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283890,SV-283890r1203919_rule
+VPLS-100-svc_adapted.json,CFG-891,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun filtre CPM rejetant les fragments ICMP IPv4.,,V-283891,SV-283891r1203922_rule
+VPLS-100-svc_adapted.json,CFG-898,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune règle explicite de rejet ni attachement aux interfaces ou SAP dans le périmètre.,,V-283898,SV-283898r1203943_rule
+VPLS-100-svc_adapted.json,CFG-899,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune adresse IPv6 dans le périmètre.,,V-283899,SV-283899r1203946_rule
+VPLS-100-svc_adapted.json,CFG-902,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune interface applicable.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283902,SV-283902r1204027_rule
+VPLS-500-svc_adapted.json,CFG-760,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,"Plafonds SSH effectifs 5/5, supérieurs à 3.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283760,SV-283760r1203325_rule
+VPLS-500-svc_adapted.json,CFG-763,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Trois tentatives mais verrouillage à 10 minutes au lieu de 15.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283763,SV-283763r1203595_rule
+VPLS-500-svc_adapted.json,CFG-764,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Bannière préalable obligatoire absente.,,V-283764,SV-283764r1223368_rule
+VPLS-500-svc_adapted.json,CFG-765,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"Aucune politique de collecte des événements main, security et change.",,V-283765,SV-283765r1203340_rule
+VPLS-500-svc_adapted.json,CFG-768,NEEDS_REVIEW,PASS,COMPLIANT_EFFECTIVE_DEFAULT,"Telnet IPv4, Telnet IPv6 et FTP désactivés par défaut.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283768,SV-283768r1203574_rule
+VPLS-500-svc_adapted.json,CFG-769,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun compte local explicite pouvant remplir le rôle de secours.,,V-283769,SV-283769r1203576_rule
+VPLS-500-svc_adapted.json,CFG-770,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Longueur minimale effective de 6 au lieu de 15.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283770,SV-283770r1203355_rule
+VPLS-500-svc_adapted.json,CFG-771,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune exigence configurée pour les quatre classes de caractères.,,V-283771,SV-283771r1203358_rule
+VPLS-500-svc_adapted.json,CFG-772,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Distance effective de 5 au lieu de 8.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283772,SV-283772r1203361_rule
+VPLS-500-svc_adapted.json,CFG-773,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,"Hachage bcrypt par défaut, absent des deux algorithmes prescrits.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283773,SV-283773r1203364_rule
+VPLS-500-svc_adapted.json,CFG-775,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Inactivité effective de 30 minutes au lieu de 5 au maximum.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283775,SV-283775r1203370_rule
+VPLS-500-svc_adapted.json,CFG-778,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune politique de journalisation dans le sous-critère de format horaire.,,V-283778,SV-283778r1203581_rule
+VPLS-500-svc_adapted.json,CFG-779,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune destination Syslog définie.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/log-log_0.html,V-283779,SV-283779r1203583_rule
+VPLS-500-svc_adapted.json,CFG-780,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun compte SNMP dans l’inventaire local.,,V-283780,SV-283780r1203385_rule
+VPLS-500-svc_adapted.json,CFG-781,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun mécanisme d’authentification NTP configuré.,,V-283781,SV-283781r1203388_rule
+VPLS-500-svc_adapted.json,CFG-782,NEEDS_REVIEW,NEEDS_REVIEW,EXTERNAL_EVIDENCE_REQUIRED,Listes MAC effectives et mode FIPS non établis par le JSON natif.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283782,SV-283782r1223371_rule
+VPLS-500-svc_adapted.json,CFG-784,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune politique active ne lie un Syslog distant.,,V-283784,SV-283784r1203397_rule
+VPLS-500-svc_adapted.json,CFG-785,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune paire de serveurs AAA configurée pour l’authentification primaire.,,V-283785,SV-283785r1203604_rule
+VPLS-500-svc_adapted.json,CFG-788,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"Zéro destinataire Syslog qualifié et associé à une politique, seuil de deux.",,V-283788,SV-283788r1203409_rule
+VPLS-500-svc_adapted.json,CFG-791,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun profil CA configuré dans le périmètre OCSP statique.,,V-283791,SV-283791r1203418_rule
+VPLS-500-svc_adapted.json,CFG-794,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,NTP obligatoire absent.,,V-283794,SV-283794r1203427_rule
+VPLS-500-svc_adapted.json,CFG-825,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Limite FDB explicite absente.,,V-283825,SV-283825r1203724_rule
+VPLS-500-svc_adapted.json,CFG-827,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283827,SV-283827r1203730_rule
+VPLS-500-svc_adapted.json,CFG-830,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun iBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283830,SV-283830r1203739_rule
+VPLS-500-svc_adapted.json,CFG-831,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283831,SV-283831r1203742_rule
+VPLS-500-svc_adapted.json,CFG-832,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"SDP LDP utilisé par VPLS, sans configuration Base de source LDP.",https://documentation.nokia.com/sr/25-7/7750-sr/books/services-overview/service-entities.html,V-283832,SV-283832r1203745_rule
+VPLS-500-svc_adapted.json,CFG-834,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283834,SV-283834r1203751_rule
+VPLS-500-svc_adapted.json,CFG-841,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune protection CPM de réception configurée.,,V-283841,SV-283841r1203772_rule
+VPLS-500-svc_adapted.json,CFG-849,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune interface d’annonce de routeur IPv6 dans Base.,,V-283849,SV-283849r1203796_rule
+VPLS-500-svc_adapted.json,CFG-854,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun contexte MPLS ou raccourci LDP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283854,SV-283854r1203811_rule
+VPLS-500-svc_adapted.json,CFG-856,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283856,SV-283856r1203817_rule
+VPLS-500-svc_adapted.json,CFG-857,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre configuré IGMP/MLD.,,V-283857,SV-283857r1203820_rule
+VPLS-500-svc_adapted.json,CFG-858,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre configuré PIM.,,V-283858,SV-283858r1203823_rule
+VPLS-500-svc_adapted.json,CFG-860,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun RSVP configuré.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283860,SV-283860r1203829_rule
+VPLS-500-svc_adapted.json,CFG-874,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283874,SV-283874r1203871_rule
+VPLS-500-svc_adapted.json,CFG-878,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"SDP LDP utilisé par VPLS, sans authentification TCP ciblée.",https://documentation.nokia.com/sr/25-7/7750-sr/books/services-overview/service-entities.html,V-283878,SV-283878r1203883_rule
+VPLS-500-svc_adapted.json,CFG-882,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Configuration de snooping des familles absente.,,V-283882,SV-283882r1203895_rule
+VPLS-500-svc_adapted.json,CFG-890,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283890,SV-283890r1203919_rule
+VPLS-500-svc_adapted.json,CFG-891,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun filtre CPM rejetant les fragments ICMP IPv4.,,V-283891,SV-283891r1203922_rule
+VPLS-500-svc_adapted.json,CFG-898,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune règle explicite de rejet ni attachement aux interfaces ou SAP dans le périmètre.,,V-283898,SV-283898r1203943_rule
+VPLS-500-svc_adapted.json,CFG-899,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune adresse IPv6 dans le périmètre.,,V-283899,SV-283899r1203946_rule
+VPLS-500-svc_adapted.json,CFG-902,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune interface applicable.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283902,SV-283902r1204027_rule
+VPLS-700-svc_adapted.json,CFG-760,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,"Plafonds SSH effectifs 5/5, supérieurs à 3.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283760,SV-283760r1203325_rule
+VPLS-700-svc_adapted.json,CFG-763,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Trois tentatives mais verrouillage à 10 minutes au lieu de 15.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283763,SV-283763r1203595_rule
+VPLS-700-svc_adapted.json,CFG-764,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Bannière préalable obligatoire absente.,,V-283764,SV-283764r1223368_rule
+VPLS-700-svc_adapted.json,CFG-765,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"Aucune politique de collecte des événements main, security et change.",,V-283765,SV-283765r1203340_rule
+VPLS-700-svc_adapted.json,CFG-768,NEEDS_REVIEW,PASS,COMPLIANT_EFFECTIVE_DEFAULT,"Telnet IPv4, Telnet IPv6 et FTP désactivés par défaut.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283768,SV-283768r1203574_rule
+VPLS-700-svc_adapted.json,CFG-769,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun compte local explicite pouvant remplir le rôle de secours.,,V-283769,SV-283769r1203576_rule
+VPLS-700-svc_adapted.json,CFG-770,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Longueur minimale effective de 6 au lieu de 15.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283770,SV-283770r1203355_rule
+VPLS-700-svc_adapted.json,CFG-771,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune exigence configurée pour les quatre classes de caractères.,,V-283771,SV-283771r1203358_rule
+VPLS-700-svc_adapted.json,CFG-772,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Distance effective de 5 au lieu de 8.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283772,SV-283772r1203361_rule
+VPLS-700-svc_adapted.json,CFG-773,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,"Hachage bcrypt par défaut, absent des deux algorithmes prescrits.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283773,SV-283773r1203364_rule
+VPLS-700-svc_adapted.json,CFG-775,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Inactivité effective de 30 minutes au lieu de 5 au maximum.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283775,SV-283775r1203370_rule
+VPLS-700-svc_adapted.json,CFG-778,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune politique de journalisation dans le sous-critère de format horaire.,,V-283778,SV-283778r1203581_rule
+VPLS-700-svc_adapted.json,CFG-779,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune destination Syslog définie.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/log-log_0.html,V-283779,SV-283779r1203583_rule
+VPLS-700-svc_adapted.json,CFG-780,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun compte SNMP dans l’inventaire local.,,V-283780,SV-283780r1203385_rule
+VPLS-700-svc_adapted.json,CFG-781,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun mécanisme d’authentification NTP configuré.,,V-283781,SV-283781r1203388_rule
+VPLS-700-svc_adapted.json,CFG-782,NEEDS_REVIEW,NEEDS_REVIEW,EXTERNAL_EVIDENCE_REQUIRED,Listes MAC effectives et mode FIPS non établis par le JSON natif.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283782,SV-283782r1223371_rule
+VPLS-700-svc_adapted.json,CFG-784,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune politique active ne lie un Syslog distant.,,V-283784,SV-283784r1203397_rule
+VPLS-700-svc_adapted.json,CFG-785,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune paire de serveurs AAA configurée pour l’authentification primaire.,,V-283785,SV-283785r1203604_rule
+VPLS-700-svc_adapted.json,CFG-788,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"Zéro destinataire Syslog qualifié et associé à une politique, seuil de deux.",,V-283788,SV-283788r1203409_rule
+VPLS-700-svc_adapted.json,CFG-791,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun profil CA configuré dans le périmètre OCSP statique.,,V-283791,SV-283791r1203418_rule
+VPLS-700-svc_adapted.json,CFG-794,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,NTP obligatoire absent.,,V-283794,SV-283794r1203427_rule
+VPLS-700-svc_adapted.json,CFG-825,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Limite FDB explicite absente.,,V-283825,SV-283825r1203724_rule
+VPLS-700-svc_adapted.json,CFG-827,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283827,SV-283827r1203730_rule
+VPLS-700-svc_adapted.json,CFG-830,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun iBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283830,SV-283830r1203739_rule
+VPLS-700-svc_adapted.json,CFG-831,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283831,SV-283831r1203742_rule
+VPLS-700-svc_adapted.json,CFG-832,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"SDP LDP utilisé par VPLS, sans configuration Base de source LDP.",https://documentation.nokia.com/sr/25-7/7750-sr/books/services-overview/service-entities.html,V-283832,SV-283832r1203745_rule
+VPLS-700-svc_adapted.json,CFG-834,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283834,SV-283834r1203751_rule
+VPLS-700-svc_adapted.json,CFG-841,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune protection CPM de réception configurée.,,V-283841,SV-283841r1203772_rule
+VPLS-700-svc_adapted.json,CFG-849,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune interface d’annonce de routeur IPv6 dans Base.,,V-283849,SV-283849r1203796_rule
+VPLS-700-svc_adapted.json,CFG-854,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun contexte MPLS ou raccourci LDP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283854,SV-283854r1203811_rule
+VPLS-700-svc_adapted.json,CFG-856,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283856,SV-283856r1203817_rule
+VPLS-700-svc_adapted.json,CFG-857,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre configuré IGMP/MLD.,,V-283857,SV-283857r1203820_rule
+VPLS-700-svc_adapted.json,CFG-858,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre configuré PIM.,,V-283858,SV-283858r1203823_rule
+VPLS-700-svc_adapted.json,CFG-860,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun RSVP configuré.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283860,SV-283860r1203829_rule
+VPLS-700-svc_adapted.json,CFG-874,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283874,SV-283874r1203871_rule
+VPLS-700-svc_adapted.json,CFG-878,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"SDP LDP utilisé par VPLS, sans authentification TCP ciblée.",https://documentation.nokia.com/sr/25-7/7750-sr/books/services-overview/service-entities.html,V-283878,SV-283878r1203883_rule
+VPLS-700-svc_adapted.json,CFG-882,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Configuration de snooping des familles absente.,,V-283882,SV-283882r1203895_rule
+VPLS-700-svc_adapted.json,CFG-890,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283890,SV-283890r1203919_rule
+VPLS-700-svc_adapted.json,CFG-891,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun filtre CPM rejetant les fragments ICMP IPv4.,,V-283891,SV-283891r1203922_rule
+VPLS-700-svc_adapted.json,CFG-898,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune règle explicite de rejet ni attachement aux interfaces ou SAP dans le périmètre.,,V-283898,SV-283898r1203943_rule
+VPLS-700-svc_adapted.json,CFG-899,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune adresse IPv6 dans le périmètre.,,V-283899,SV-283899r1203946_rule
+VPLS-700-svc_adapted.json,CFG-902,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune interface applicable.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283902,SV-283902r1204027_rule
+VPLS_adapted.json,CFG-760,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,"Plafonds SSH effectifs 5/5, supérieurs à 3.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283760,SV-283760r1203325_rule
+VPLS_adapted.json,CFG-763,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Trois tentatives mais verrouillage à 10 minutes au lieu de 15.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283763,SV-283763r1203595_rule
+VPLS_adapted.json,CFG-764,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Bannière préalable obligatoire absente.,,V-283764,SV-283764r1223368_rule
+VPLS_adapted.json,CFG-765,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"Aucune politique de collecte des événements main, security et change.",,V-283765,SV-283765r1203340_rule
+VPLS_adapted.json,CFG-768,NEEDS_REVIEW,PASS,COMPLIANT_EFFECTIVE_DEFAULT,"Telnet IPv4, Telnet IPv6 et FTP désactivés par défaut.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283768,SV-283768r1203574_rule
+VPLS_adapted.json,CFG-769,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun compte local explicite pouvant remplir le rôle de secours.,,V-283769,SV-283769r1203576_rule
+VPLS_adapted.json,CFG-770,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Longueur minimale effective de 6 au lieu de 15.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283770,SV-283770r1203355_rule
+VPLS_adapted.json,CFG-771,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune exigence configurée pour les quatre classes de caractères.,,V-283771,SV-283771r1203358_rule
+VPLS_adapted.json,CFG-772,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Distance effective de 5 au lieu de 8.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283772,SV-283772r1203361_rule
+VPLS_adapted.json,CFG-773,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,"Hachage bcrypt par défaut, absent des deux algorithmes prescrits.",https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283773,SV-283773r1203364_rule
+VPLS_adapted.json,CFG-775,NEEDS_REVIEW,FAIL,NONCOMPLIANT_EFFECTIVE_DEFAULT,Inactivité effective de 30 minutes au lieu de 5 au maximum.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283775,SV-283775r1203370_rule
+VPLS_adapted.json,CFG-778,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune politique de journalisation dans le sous-critère de format horaire.,,V-283778,SV-283778r1203581_rule
+VPLS_adapted.json,CFG-779,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune destination Syslog définie.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/log-log_0.html,V-283779,SV-283779r1203583_rule
+VPLS_adapted.json,CFG-780,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun compte SNMP dans l’inventaire local.,,V-283780,SV-283780r1203385_rule
+VPLS_adapted.json,CFG-781,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun mécanisme d’authentification NTP configuré.,,V-283781,SV-283781r1203388_rule
+VPLS_adapted.json,CFG-782,NEEDS_REVIEW,NEEDS_REVIEW,EXTERNAL_EVIDENCE_REQUIRED,Listes MAC effectives et mode FIPS non établis par le JSON natif.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/system-system_0.html,V-283782,SV-283782r1223371_rule
+VPLS_adapted.json,CFG-784,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune politique active ne lie un Syslog distant.,,V-283784,SV-283784r1203397_rule
+VPLS_adapted.json,CFG-785,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune paire de serveurs AAA configurée pour l’authentification primaire.,,V-283785,SV-283785r1203604_rule
+VPLS_adapted.json,CFG-788,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"Zéro destinataire Syslog qualifié et associé à une politique, seuil de deux.",,V-283788,SV-283788r1203409_rule
+VPLS_adapted.json,CFG-791,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun profil CA configuré dans le périmètre OCSP statique.,,V-283791,SV-283791r1203418_rule
+VPLS_adapted.json,CFG-794,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,NTP obligatoire absent.,,V-283794,SV-283794r1203427_rule
+VPLS_adapted.json,CFG-825,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Limite FDB explicite absente.,,V-283825,SV-283825r1203724_rule
+VPLS_adapted.json,CFG-827,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283827,SV-283827r1203730_rule
+VPLS_adapted.json,CFG-830,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun iBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283830,SV-283830r1203739_rule
+VPLS_adapted.json,CFG-831,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283831,SV-283831r1203742_rule
+VPLS_adapted.json,CFG-832,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"SDP LDP utilisé par VPLS, sans configuration Base de source LDP.",https://documentation.nokia.com/sr/25-7/7750-sr/books/services-overview/service-entities.html,V-283832,SV-283832r1203745_rule
+VPLS_adapted.json,CFG-834,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283834,SV-283834r1203751_rule
+VPLS_adapted.json,CFG-841,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucune protection CPM de réception configurée.,,V-283841,SV-283841r1203772_rule
+VPLS_adapted.json,CFG-849,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune interface d’annonce de routeur IPv6 dans Base.,,V-283849,SV-283849r1203796_rule
+VPLS_adapted.json,CFG-854,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun contexte MPLS ou raccourci LDP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283854,SV-283854r1203811_rule
+VPLS_adapted.json,CFG-856,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283856,SV-283856r1203817_rule
+VPLS_adapted.json,CFG-857,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre configuré IGMP/MLD.,,V-283857,SV-283857r1203820_rule
+VPLS_adapted.json,CFG-858,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun périmètre configuré PIM.,,V-283858,SV-283858r1203823_rule
+VPLS_adapted.json,CFG-860,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun RSVP configuré.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283860,SV-283860r1203829_rule
+VPLS_adapted.json,CFG-874,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun pair MSDP.,,V-283874,SV-283874r1203871_rule
+VPLS_adapted.json,CFG-878,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,"SDP LDP utilisé par VPLS, sans authentification TCP ciblée.",https://documentation.nokia.com/sr/25-7/7750-sr/books/services-overview/service-entities.html,V-283878,SV-283878r1203883_rule
+VPLS_adapted.json,CFG-882,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Configuration de snooping des familles absente.,,V-283882,SV-283882r1203895_rule
+VPLS_adapted.json,CFG-890,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucun eBGP.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283890,SV-283890r1203919_rule
+VPLS_adapted.json,CFG-891,NEEDS_REVIEW,FAIL,MANDATORY_CONFIGURATION_MISSING,Aucun filtre CPM rejetant les fragments ICMP IPv4.,,V-283891,SV-283891r1203922_rule
+VPLS_adapted.json,CFG-898,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune règle explicite de rejet ni attachement aux interfaces ou SAP dans le périmètre.,,V-283898,SV-283898r1203943_rule
+VPLS_adapted.json,CFG-899,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune adresse IPv6 dans le périmètre.,,V-283899,SV-283899r1203946_rule
+VPLS_adapted.json,CFG-902,NEEDS_REVIEW,NOT_APPLICABLE,NOT_APPLICABLE,Aucune interface applicable.,https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html,V-283902,SV-283902r1204027_rule

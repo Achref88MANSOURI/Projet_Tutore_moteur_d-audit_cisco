@@ -115,7 +115,7 @@ def normalize_bytes(raw:bytes):
         if isinstance(v,dict):
             canon=[schema_name(k) for k in v]
             if len(canon)!=len(set(canon)): diagnostics.append({'code':'AMBIGUOUS_NAMESPACE_ALIAS','paths':[pointer(p)]})
-            if any(local(k) in {'apply-groups','apply-groups-exclude'} and bool(w) for k,w in v.items()): groups.append(pointer(p))
+            if any(local(k) in {'apply-groups','apply-groups-exclude'} and w != [] for k,w in v.items()): groups.append(pointer(p))
             if not v: facts.append({'path':pointer(p),'schema_path':schema_path(p),'type':'object','value':{},'presence':'present','origin':'unknown','domains':domains(p[1:])})
             return {k:walk(w,p+(k,),sensitive(k,w,p)) for k,w in v.items()}
         if isinstance(v,list):

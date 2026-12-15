@@ -26,8 +26,9 @@ def source_documents():
 
 def catalogue():
     from .audit import RULES
+    from .audit_v14 import LOCAL_REMEDIATION, LOCAL_RULES
 
-    rules = {f'V-283{key}': (key, *rule) for key, rule in RULES.items()}
+    rules = {f'V-283{key}': (key, *rule) for key, rule in RULES.items() if key not in LOCAL_RULES}
     controls = []
     sources = []
     for document in source_documents():
@@ -39,7 +40,7 @@ def catalogue():
             rule = rules.get(stig_id)
             execution = 'IMPLEMENTED_CONFIG_SUBSET' if rule else 'NOT_IMPLEMENTED'
             control = dict(stig_id=stig_id, rule_id=source['ruleId'],
-                           source_benchmark_id=source_id, title=source['ruleTitle'],
+                           source_benchmark_id=source_id, title=source['ruleTitle'], control_source='DISA_STIG',
                            severity=source['ruleSeverity'], execution_status=execution,
                            stig_status='NOT_EVALUATED', check=source['ruleCheckContent'],
                            remediation=source['ruleFixText'],
@@ -49,14 +50,21 @@ def catalogue():
                 control.update(id=f'CFG-{key}', plane=plane, predicate_title=title,
                                criterion=criterion, yang_module=module)
             controls.append(control)
+    local_controls = [
+        dict(id=key, control_source='LOCAL_HARDENING', plane=plane, title=title,
+             criterion=criterion, yang_module=module, severity='local',
+             execution_status='IMPLEMENTED_CONFIG_SUBSET', remediation=LOCAL_REMEDIATION[key])
+        for key, (plane, title, criterion, module) in LOCAL_RULES.items()
+    ]
     metadata = dict(benchmark_id=BENCHMARK_ID, name='Nokia SR OS 25.7 — DISA STIG V1R1',
                     internal_profile=True, sources=sources, total_controls=len(controls),
-                    predicate_count=len(rules), without_predicate=len(controls)-len(rules))
-    return dict(metadata=metadata, controls=controls)
+                    predicate_count=len(rules) + len(local_controls), stig_predicate_count=len(rules),
+                    local_predicate_count=len(local_controls), without_predicate=len(controls)-len(rules))
+    return dict(metadata=metadata, controls=controls, local_controls=local_controls)
 
 
 def manifest():
     profile = catalogue()
     return dict(metadata=profile['metadata'], rules=[
         row for row in profile['controls'] if 'id' in row
-    ])
+    ] + profile['local_controls'])

@@ -4,19 +4,30 @@ import subprocess
 import sys
 import threading
 from contextlib import closing
+from collections import Counter
 from pathlib import Path
 from zipfile import ZipFile
 
 import pytest
 
 from nokia.core import ConfigError, ROOT, lookup
+from nokia.catalogue import manifest
 from nokia.operation import BENCHMARK_ID, analyze_configuration
 from nokia.report import report_html
 from platforms import identify
 from webapp import Handler, LocalServer
+from test_nokia_audit import V13_IDS
 
 APP = Path(__file__).resolve().parents[1]
 INPUT = APP / 'tests/nokia_fixtures/audit_input.json'
+V13_PUBLIC_IDS = {f'CFG-{key}' for key in V13_IDS}
+V14_FIXTURE_SUMMARY = {'PASS': 41, 'NEEDS_REVIEW': 2, 'FAIL': 6, 'NOT_APPLICABLE': 1}
+
+
+def historical_summary(audit, plane=None):
+    rows = [row for row in audit['results'] if row['id'] in V13_PUBLIC_IDS]
+    assert {row['id'] for row in rows} == V13_PUBLIC_IDS
+    return dict(Counter(row['status'] for row in rows if plane is None or row['plane'] == plane))
 
 
 @pytest.mark.parametrize('text', [
@@ -32,13 +43,12 @@ def test_invalid_nokia_input(text):
         analyze_configuration(text)
 
 
-def test_operation_matches_original(monkeypatch):
+def test_operation_preserves_normalization_and_qualified_verdicts(monkeypatch):
     reference = APP.parent / 'Nokia_Audit_V1_1'
     if not reference.is_dir():
         pytest.skip('Standalone comparison requires the original V1.1 archive')
     monkeypatch.syspath_prepend(str(reference))
     from nokia_sros import normalize_bytes
-    from nokia_sros.audit import audit_normalized
 
     original = INPUT.read_bytes()
     cases = [original, (INPUT.parent / 'router_all_planes.json').read_bytes()]
@@ -52,16 +62,28 @@ def test_operation_matches_original(monkeypatch):
         config = json.loads(original)
         changes(config[ROOT])
         cases.append(json.dumps(config).encode())
-    for raw in cases:
+    # The V1.3 input contract changes verdicts but preserves the source facts.
+    expected_summaries = (
+        {'PASS': 40, 'NEEDS_REVIEW': 1, 'FAIL': 1},
+        {'FAIL': 21, 'PASS': 4, 'NOT_APPLICABLE': 15, 'NEEDS_REVIEW': 2},
+        {'NEEDS_REVIEW': 42},
+        {'PASS': 23, 'NOT_APPLICABLE': 18, 'FAIL': 1},
+        {'PASS': 36, 'NEEDS_REVIEW': 5, 'FAIL': 1},
+        {'FAIL': 2, 'PASS': 39, 'NEEDS_REVIEW': 1},
+        {'FAIL': 1, 'PASS': 39, 'NEEDS_REVIEW': 2},
+    )
+    for raw, summary in zip(cases, expected_summaries, strict=True):
         result = analyze_configuration(raw)
         expected = normalize_bytes(raw)
-        assert result.normalized == expected
-        assert result.audit['results'] == audit_normalized(expected)['results']
-        assert all(check['stig_status'] == 'NOT_EVALUATED' for check in result.audit['results'])
+        assert result.normalized['native'] == expected['native']
+        assert result.normalized['source'] == expected['source']
+        assert result.audit['source']['completeness'] == 'assumed_complete'
+        assert historical_summary(result.audit) == summary
+        assert all(check['stig_status'] == 'NOT_EVALUATED' for check in result.audit['results'] if check['stig_id'])
     positive = analyze_configuration(original)
-    assert positive.audit['summary'] == {'PASS': 42}
-    assert positive.audit['summary_by_plane'] == {
-        'management': {'PASS': 21}, 'control': {'PASS': 15}, 'data': {'PASS': 6},
+    assert historical_summary(positive.audit) == {'PASS': 40, 'NEEDS_REVIEW': 1, 'FAIL': 1}
+    assert {plane: historical_summary(positive.audit, plane) for plane in ('management', 'control', 'data')} == {
+        'management': {'PASS': 21}, 'control': {'PASS': 14, 'NEEDS_REVIEW': 1}, 'data': {'PASS': 5, 'FAIL': 1},
     }
     for row in positive.audit['results']:
         for check in row['checks']:
@@ -72,7 +94,9 @@ def test_operation_matches_original(monkeypatch):
 def test_conflicting_namespaces_require_review():
     raw = '{"nokia-conf:configure":{"system":{},"nokia-conf:system":{}}}'
     assert identify(raw) is None
-    assert analyze_configuration(raw).audit['summary'] == {'NEEDS_REVIEW': 42}
+    audit = analyze_configuration(raw).audit
+    assert historical_summary(audit) == {'NEEDS_REVIEW': 42}
+    assert audit['summary'] == {'NEEDS_REVIEW': len(manifest()['rules'])}
 
 
 def test_credentials_are_removed_from_public_artifacts():
@@ -133,9 +157,11 @@ def test_http_native_transaction_and_privacy(request_http):
     status, body = http('/api/analyze', data)
     assert status == 200
     payload = json.loads(body)
-    assert payload['audit']['summary'] == {'PASS': 42}
+    assert payload['audit']['summary'] == V14_FIXTURE_SUMMARY
+    assert historical_summary(payload['audit']) == {'PASS': 40, 'NEEDS_REVIEW': 1, 'FAIL': 1}
+    assert payload['audit']['summary_by_source']['LOCAL_HARDENING'] == {'FAIL': 3, 'NEEDS_REVIEW': 1}
     assert 'Remédiation de référence' in payload['html']
-    for endpoint, field, count in (('catalog', 'controls', 132), ('manifest', 'rules', 42)):
+    for endpoint, field, count in (('catalog', 'controls', 132), ('manifest', 'rules', 50)):
         status, body = http(f'/api/{endpoint}?benchmark={BENCHMARK_ID}')
         assert status == 200
         assert len(json.loads(body)[field]) == count
@@ -163,5 +189,8 @@ def test_cli_normalized_and_archive(tmp_path):
     with ZipFile(next(report.glob('*.zip'))) as archive:
         assert set(archive.namelist()) == {'normalized.json', 'audit.json', 'report.html'}
         assert json.loads(raw) == json.loads(archive.read('normalized.json'))
-        assert json.loads(archive.read('audit.json'))['summary'] == {'PASS': 42}
+        audit = json.loads(archive.read('audit.json'))
+        assert audit['summary'] == V14_FIXTURE_SUMMARY
+        assert historical_summary(audit) == {'PASS': 40, 'NEEDS_REVIEW': 1, 'FAIL': 1}
+        assert b'LOCAL_HARDENING' in archive.read('report.html')
         assert all(b'test-only-' not in archive.read(name) for name in archive.namelist())
