@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="9" time="14.010" timestamp="2026-12-15T18:14:05.530416+01:00" hostname="PCach"><testcase classname="iosxe17_audit.overlay.tests.test_cis_xe17_audit" name="test_catalog_and_versioned_ids" time="0.004" /><testcase classname="iosxe17_audit.overlay.tests.test_cis_xe17_audit" name="test_full_transaction" time="1.722"><failure message="AssertionError: assert 'NEEDS_REVIEW' == 'PASS'&#10;  &#10;  - PASS&#10;  + NEEDS_REVIEW">iosxe17_audit\overlay\tests\test_cis_xe17_audit.py:54: in test_full_transaction
+    assert f['1.2.9'].status.value=='PASS'
+E   AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E     
+E     - PASS
+E     + NEEDS_REVIEW</failure></testcase><testcase classname="iosxe17_audit.overlay.tests.test_cis_xe17_audit" name="test_negative_witnesses_and_collision" time="1.349" /><testcase classname="iosxe17_audit.overlay.tests.test_cis_xe17_audit" name="test_both_servers_off_and_partial" time="1.186"><failure message="AssertionError: assert 'NEEDS_REVIEW' == 'PASS'&#10;  &#10;  - PASS&#10;  + NEEDS_REVIEW">iosxe17_audit\overlay\tests\test_cis_xe17_audit.py:80: in test_both_servers_off_and_partial
+    assert full[cid].status.value=='PASS'
+E   AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E     
+E     - PASS
+E     + NEEDS_REVIEW</failure></testcase><testcase classname="iosxe17_audit.overlay.tests.test_cis_xe17_audit" name="test_unknown_rewrite_blocks_old_value" time="1.232" /><testcase classname="iosxe17_audit.overlay.tests.test_cis_xe17_audit" name="test_imported_json_does_not_authorize_pass" time="1.208" /><testcase classname="iosxe17_audit.overlay.tests.test_cis_xe17_audit" name="test_profile_2_manual_only" time="1.379" /><testcase classname="iosxe17_audit.overlay.tests.test_cis_xe17_audit" name="test_no_silent_platform_switch_or_enriched" time="2.624"><failure message="Failed: DID NOT RAISE &lt;class 'ValueError'&gt;">iosxe17_audit\overlay\tests\test_cis_xe17_audit.py:104: in test_no_silent_platform_switch_or_enriched
+    with pytest.raises(ValueError):run(audit_mode='enriched')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE &lt;class 'ValueError'&gt;</failure></testcase><testcase classname="iosxe17_audit.overlay.tests.test_cis_xe17_audit" name="test_old_dispatch_unchanged" time="1.097" /></testsuite></testsuites>

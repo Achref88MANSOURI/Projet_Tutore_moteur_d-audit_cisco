@@ -1,0 +1,132 @@
+[
+  {
+    "configuration": "nokia_sros.json",
+    "execution": "SUCCESS",
+    "PASS": 0,
+    "FAIL": 0,
+    "NEEDS_REVIEW": 42,
+    "NOT_APPLICABLE": 0,
+    "total": 42,
+    "error": ""
+  },
+  {
+    "configuration": "P1.json",
+    "execution": "SUCCESS",
+    "PASS": 3,
+    "FAIL": 0,
+    "NEEDS_REVIEW": 39,
+    "NOT_APPLICABLE": 0,
+    "total": 42,
+    "error": ""
+  },
+  {
+    "configuration": "P2.json",
+    "execution": "SUCCESS",
+    "PASS": 3,
+    "FAIL": 0,
+    "NEEDS_REVIEW": 39,
+    "NOT_APPLICABLE": 0,
+    "total": 42,
+    "error": ""
+  },
+  {
+    "configuration": "P3.json",
+    "execution": "SUCCESS",
+    "PASS": 3,
+    "FAIL": 0,
+    "NEEDS_REVIEW": 39,
+    "NOT_APPLICABLE": 0,
+    "total": 42,
+    "error": ""
+  },
+  {
+    "configuration": "P4.json",
+    "execution": "SUCCESS",
+    "PASS": 3,
+    "FAIL": 0,
+    "NEEDS_REVIEW": 39,
+    "NOT_APPLICABLE": 0,
+    "total": 42,
+    "error": ""
+  },
+  {
+    "configuration": "PE1.json",
+    "execution": "SUCCESS",
+    "PASS": 3,
+    "FAIL": 1,
+    "NEEDS_REVIEW": 38,
+    "NOT_APPLICABLE": 0,
+    "total": 42,
+    "error": ""
+  },
+  {
+    "configuration": "PE2.json",
+    "execution": "SUCCESS",
+    "PASS": 3,
+    "FAIL": 1,
+    "NEEDS_REVIEW": 38,
+    "NOT_APPLICABLE": 0,
+    "total": 42,
+    "error": ""
+  },
+  {
+    "configuration": "PE3.json",
+    "execution": "SUCCESS",
+    "PASS": 3,
+    "FAIL": 1,
+    "NEEDS_REVIEW": 38,
+    "NOT_APPLICABLE": 0,
+    "total": 42,
+    "error": ""
+  },
+  {
+    "configuration": "PE4.json",
+    "execution": "SUCCESS",
+    "PASS": 3,
+    "FAIL": 1,
+    "NEEDS_REVIEW": 38,
+    "NOT_APPLICABLE": 0,
+    "total": 42,
+    "error": ""
+  },
+  {
+    "configuration": "VPLS-100-svc_adapted.json",
+    "execution": "SUCCESS",
+    "PASS": 0,
+    "FAIL": 0,
+    "NEEDS_REVIEW": 42,
+    "NOT_APPLICABLE": 0,
+    "total": 42,
+    "error": ""
+  },
+  {
+    "configuration": "VPLS-500-svc_adapted.json",
+    "execution": "SUCCESS",
+    "PASS": 0,
+    "FAIL": 0,
+    "NEEDS_REVIEW": 42,
+    "NOT_APPLICABLE": 0,
+    "total": 42,
+    "error": ""
+  },
+  {
+    "configuration": "VPLS-700-svc_adapted.json",
+    "execution": "SUCCESS",
+    "PASS": 0,
+    "FAIL": 0,
+    "NEEDS_REVIEW": 42,
+    "NOT_APPLICABLE": 0,
+    "total": 42,
+    "error": ""
+  },
+  {
+    "configuration": "VPLS_adapted.json",
+    "execution": "SUCCESS",
+    "PASS": 0,
+    "FAIL": 0,
+    "NEEDS_REVIEW": 42,
+    "NOT_APPLICABLE": 0,
+    "total": 42,
+    "error": ""
+  }
+]

@@ -1,0 +1,14 @@
+﻿configuration;execution;PASS;FAIL;NEEDS_REVIEW;NOT_APPLICABLE;total;error
+nokia_sros.json;SUCCESS;0;0;42;0;42;
+P1.json;SUCCESS;3;0;39;0;42;
+P2.json;SUCCESS;3;0;39;0;42;
+P3.json;SUCCESS;3;0;39;0;42;
+P4.json;SUCCESS;3;0;39;0;42;
+PE1.json;SUCCESS;3;1;38;0;42;
+PE2.json;SUCCESS;3;1;38;0;42;
+PE3.json;SUCCESS;3;1;38;0;42;
+PE4.json;SUCCESS;3;1;38;0;42;
+VPLS-100-svc_adapted.json;SUCCESS;0;0;42;0;42;
+VPLS-500-svc_adapted.json;SUCCESS;0;0;42;0;42;
+VPLS-700-svc_adapted.json;SUCCESS;0;0;42;0;42;
+VPLS_adapted.json;SUCCESS;0;0;42;0;42;

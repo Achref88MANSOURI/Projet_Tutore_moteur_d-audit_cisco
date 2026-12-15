@@ -1,0 +1,477 @@
+{
+  "schema_version": "1.0.0",
+  "source": {
+    "format": "nokia-sros-native-json",
+    "target_release": "25.7",
+    "observed_release": null,
+    "datastore": "unknown",
+    "completeness": "unknown",
+    "sha256": "887222a56ee8a358368d29e70232374e59ef5e341487958153ac1ce7566319ee"
+  },
+  "native": {
+    "nokia-conf:configure": {
+      "card": [
+        {
+          "slot-number": 1,
+          "mda": [
+            {
+              "mda-slot": 1,
+              "mda-type": "s36-100gb-qsfp28"
+            }
+          ],
+          "fp": [
+            {
+              "fp-number": 1
+            },
+            {
+              "fp-number": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "facts": [
+    {
+      "path": "/nokia-conf:configure/card/0/slot-number",
+      "schema_path": "card/slot-number",
+      "type": "integer",
+      "value": 1,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "system"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/card/0/mda/0/mda-slot",
+      "schema_path": "card/mda/mda-slot",
+      "type": "integer",
+      "value": 1,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "system"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/card/0/mda/0/mda-type",
+      "schema_path": "card/mda/mda-type",
+      "type": "string",
+      "value": "s36-100gb-qsfp28",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "system"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/card/0/fp/0/fp-number",
+      "schema_path": "card/fp/fp-number",
+      "type": "integer",
+      "value": 1,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "system"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/card/0/fp/1/fp-number",
+      "schema_path": "card/fp/fp-number",
+      "type": "integer",
+      "value": 2,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "system"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    }
+  ],
+  "domain_counts": {
+    "data": 5,
+    "system": 5
+  },
+  "common": {
+    "management": {
+      "identity": {
+        "hostname": {
+          "value": null,
+          "source": null,
+          "qualification": "unknown",
+          "effective_status": "unqualified"
+        }
+      },
+      "ssh": {
+        "enabled": {
+          "value": null,
+          "source": null,
+          "qualification": "unknown",
+          "effective_status": "unqualified"
+        },
+        "protocol_version": {
+          "value": null,
+          "source": null,
+          "qualification": "unknown",
+          "effective_status": "unqualified"
+        },
+        "permit_empty_passwords": {
+          "value": null,
+          "source": null,
+          "qualification": "unknown",
+          "effective_status": "unqualified"
+        },
+        "listening_port": {
+          "value": null,
+          "source": null,
+          "qualification": "unknown",
+          "effective_status": "unqualified"
+        }
+      },
+      "telnet_enabled": {
+        "value": null,
+        "source": null,
+        "qualification": "unknown",
+        "effective_status": "unqualified"
+      },
+      "ftp_enabled": {
+        "value": null,
+        "source": null,
+        "qualification": "unknown",
+        "effective_status": "unqualified"
+      },
+      "ntp": {
+        "enabled": {
+          "value": null,
+          "source": null,
+          "qualification": "unknown",
+          "effective_status": "unqualified"
+        },
+        "servers": []
+      },
+      "native_sections": {}
+    },
+    "control": {
+      "routing_instances": []
+    },
+    "data": {
+      "interfaces": [],
+      "ports": [],
+      "lags": [],
+      "filters": [],
+      "services": []
+    },
+    "references": [],
+    "collection_completeness": "unknown",
+    "effective_values_qualified": false,
+    "additional": {
+      "objects": {
+        "users": [],
+        "aaa_servers": [],
+        "aaa_profiles": [],
+        "snmp_communities": [],
+        "snmp_views": [],
+        "syslog_servers": [],
+        "log_policies": [],
+        "static_routes": [],
+        "routing_protocols": [],
+        "service_interfaces": [],
+        "service_access_points": [],
+        "sdp": [],
+        "routing_policies": [],
+        "prefix_lists": [],
+        "qos_policies": [],
+        "ipsec_policies": [],
+        "ipsec_transforms": [],
+        "security_filters": [],
+        "other_entities": [
+          {
+            "source": "/nokia-conf:configure/card/0",
+            "schema_path": "card",
+            "identity": null,
+            "identity_status": "unknown",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/card/0/mda/0",
+            "schema_path": "card/mda",
+            "identity": null,
+            "identity_status": "unknown",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/card/0/fp/0",
+            "schema_path": "card/fp",
+            "identity": null,
+            "identity_status": "unknown",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/card/0/fp/1",
+            "schema_path": "card/fp",
+            "identity": null,
+            "identity_status": "unknown",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          }
+        ]
+      },
+      "references": [],
+      "completeness": "unknown",
+      "note": "Native facts are the full structural representation; semantic records are selective views."
+    }
+  },
+  "inventory": {
+    "sections": [
+      {
+        "name": "card",
+        "source": "/nokia-conf:configure/card",
+        "domains": [
+          "data",
+          "system"
+        ]
+      }
+    ],
+    "collections": [
+      {
+        "source": "/nokia-conf:configure/card",
+        "schema_path": "card",
+        "count": 1,
+        "identity_keys": [],
+        "domains": [
+          "data",
+          "system"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/card/0/mda",
+        "schema_path": "card/mda",
+        "count": 1,
+        "identity_keys": [],
+        "domains": [
+          "data",
+          "system"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/card/0/fp",
+        "schema_path": "card/fp",
+        "count": 2,
+        "identity_keys": [],
+        "domains": [
+          "data",
+          "system"
+        ],
+        "completeness": "unknown"
+      }
+    ],
+    "entities": [
+      {
+        "source": "/nokia-conf:configure/card/0",
+        "schema_path": "card",
+        "identity": null,
+        "identity_status": "unknown",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "system"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/card/0/mda/0",
+        "schema_path": "card/mda",
+        "identity": null,
+        "identity_status": "unknown",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "system"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/card/0/fp/0",
+        "schema_path": "card/fp",
+        "identity": null,
+        "identity_status": "unknown",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "system"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/card/0/fp/1",
+        "schema_path": "card/fp",
+        "identity": null,
+        "identity_status": "unknown",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "system"
+        ]
+      }
+    ]
+  },
+  "documented_defaults": [
+    {
+      "schema_path": "system/security/ssh/server-admin-state",
+      "yang_default": "enable",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-system-security-ssh.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "system/security/ssh/permit-empty-passwords",
+      "yang_default": true,
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-system-security-ssh.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "system/security/ssh/preserve-key",
+      "yang_default": false,
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-system-security-ssh.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "system/security/ssh/listening-port",
+      "yang_default": 22,
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-system-security-ssh.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "system/security/ssh/version",
+      "yang_default": "2",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-system-security-ssh.yang",
+      "status": "obsolete",
+      "applied": false
+    },
+    {
+      "schema_path": "system/security/telnet-server",
+      "yang_default": false,
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-system-security.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "system/security/ftp-server",
+      "yang_default": false,
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-system-security.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "system/time/ntp/admin-state",
+      "yang_default": "disable",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-system-time.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "router/bgp/admin-state",
+      "yang_default": "enable",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-router-bgp.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "router/bgp/group/admin-state",
+      "yang_default": "enable",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-router-bgp.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "router/bgp/neighbor/admin-state",
+      "yang_default": "enable",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-router-bgp.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "router/ospf/admin-state",
+      "yang_default": "disable",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-router-ospf.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "router/isis/admin-state",
+      "yang_default": "disable",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-router-isis.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "service/vprn/admin-state",
+      "yang_default": "disable",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-svc-vprn.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "lag/admin-state",
+      "yang_default": "disable",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-lag.yang",
+      "status": "current",
+      "applied": false
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "EXPORT_ORIGIN_COMPLETENESS_RELEASE_UNVERIFIED",
+      "paths": [
+        "/nokia-conf:configure"
+      ]
+    },
+    {
+      "code": "MISSING_VALUES_NOT_INFERRED",
+      "paths": [
+        "/nokia-conf:configure"
+      ]
+    }
+  ],
+  "statistics": {
+    "nodes_visited": 13,
+    "fact_records": 5,
+    "redacted_subtrees": 0,
+    "typed_fact_records": 0,
+    "unqualified_fact_records": 5,
+    "invalid_or_unsupported_fact_records": 0,
+    "identified_entities": 0
+  },
+  "limitations": {
+    "yang_full_validation": false,
+    "inheritance_resolved": false,
+    "operational_state_verified": false,
+    "router_contract_v1_validated": false,
+    "secret_redaction_guaranteed": false
+  }
+}

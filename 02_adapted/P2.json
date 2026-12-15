@@ -1,0 +1,486 @@
+{
+  "nokia-conf:configure": {
+    "card": [
+      {
+        "slot-number": 1,
+        "admin-state": "enable",
+        "card-type": "iom-1",
+        "mda": [
+          {
+            "mda-slot": 1,
+            "admin-state": "enable",
+            "mda-type": "me6-100gb-qsfp28"
+          }
+        ]
+      }
+    ],
+    "system": {
+      "name": "P2",
+      "time": {
+        "ntp": {
+          "admin-state": "enable",
+          "server": [
+            {
+              "ip-address": "200.160.0.8",
+              "router-instance": "Base"
+            },
+            {
+              "ip-address": "2001:12f8:9:1::8",
+              "router-instance": "Base"
+            },
+            {
+              "ip-address": "200.189.40.8",
+              "router-instance": "Base"
+            },
+            {
+              "ip-address": "2001:12f8:b:1::8",
+              "router-instance": "Base"
+            }
+          ]
+        }
+      }
+    },
+    "log": {
+      "syslog": [
+        {
+          "syslog-name": "1",
+          "address": "10.10.20.14",
+          "port": 1514,
+          "facility": "local7",
+          "severity": "info",
+          "hostname": {
+            "use-system-name": {}
+          }
+        }
+      ]
+    },
+    "policy-options": {
+      "policy-statement": [
+        {
+          "name": "IMPORT-ALL",
+          "entry": [
+            {
+              "entry-id": 10,
+              "action": {
+                "action-type": "accept"
+              }
+            }
+          ]
+        },
+        {
+          "name": "EXPORT-ALL",
+          "entry": [
+            {
+              "entry-id": 10,
+              "action": {
+                "action-type": "accept"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "port": [
+      {
+        "port-id": "1/1/c1",
+        "admin-state": "enable",
+        "connector": {
+          "breakout": "c4-10g"
+        }
+      },
+      {
+        "port-id": "1/1/c1/1",
+        "admin-state": "enable",
+        "ethernet": {
+          "mode": "network",
+          "mtu": 9192,
+          "lldp": {
+            "dest-mac": [
+              {
+                "mac-type": "nearest-bridge",
+                "notification": true,
+                "receive": true,
+                "transmit": true,
+                "tx-tlvs": {
+                  "port-desc": true,
+                  "sys-name": true,
+                  "sys-desc": true,
+                  "sys-cap": true
+                },
+                "tx-mgmt-address": [
+                  {
+                    "mgmt-address-system-type": "system-ipv6",
+                    "admin-state": "enable"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "port-id": "1/1/c1/2",
+        "admin-state": "enable",
+        "ethernet": {
+          "mode": "network",
+          "mtu": 9192,
+          "lldp": {
+            "dest-mac": [
+              {
+                "mac-type": "nearest-bridge",
+                "notification": true,
+                "receive": true,
+                "transmit": true,
+                "tx-tlvs": {
+                  "port-desc": true,
+                  "sys-name": true,
+                  "sys-desc": true,
+                  "sys-cap": true
+                },
+                "tx-mgmt-address": [
+                  {
+                    "mgmt-address-system-type": "system-ipv6",
+                    "admin-state": "enable"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "port-id": "1/1/c1/3",
+        "admin-state": "enable",
+        "ethernet": {
+          "mode": "network",
+          "mtu": 9192,
+          "lldp": {
+            "dest-mac": [
+              {
+                "mac-type": "nearest-bridge",
+                "notification": true,
+                "receive": true,
+                "transmit": true,
+                "tx-tlvs": {
+                  "port-desc": true,
+                  "sys-name": true,
+                  "sys-desc": true,
+                  "sys-cap": true
+                },
+                "tx-mgmt-address": [
+                  {
+                    "mgmt-address-system-type": "system-ipv6",
+                    "admin-state": "enable"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "port-id": "1/1/c1/4",
+        "admin-state": "enable",
+        "ethernet": {
+          "mode": "network",
+          "mtu": 9192,
+          "lldp": {
+            "dest-mac": [
+              {
+                "mac-type": "nearest-bridge",
+                "notification": true,
+                "receive": true,
+                "transmit": true,
+                "tx-tlvs": {
+                  "port-desc": true,
+                  "sys-name": true,
+                  "sys-desc": true,
+                  "sys-cap": true
+                },
+                "tx-mgmt-address": [
+                  {
+                    "mgmt-address-system-type": "system-ipv6",
+                    "admin-state": "enable"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "router": [
+      {
+        "router-name": "Base",
+        "autonomous-system": 65500,
+        "router-id": "192.168.100.2",
+        "mpls-labels": {
+          "sr-labels": {
+            "start": 20000,
+            "end": 22000
+          }
+        },
+        "interface": [
+          {
+            "interface-name": "TO_P1",
+            "port": "1/1/c1/1",
+            "ipv4": {
+              "primary": {
+                "address": "10.0.0.1",
+                "prefix-length": 31
+              }
+            },
+            "ipv6": {
+              "address": [
+                {
+                  "ipv6-address": "2001:db8::1",
+                  "prefix-length": 127
+                }
+              ]
+            }
+          },
+          {
+            "interface-name": "TO_P4",
+            "port": "1/1/c1/2",
+            "ipv4": {
+              "primary": {
+                "address": "10.0.0.4",
+                "prefix-length": 31
+              }
+            },
+            "ipv6": {
+              "address": [
+                {
+                  "ipv6-address": "2001:db8::4",
+                  "prefix-length": 127
+                }
+              ]
+            }
+          },
+          {
+            "interface-name": "TO_PE2",
+            "port": "1/1/c1/3",
+            "ipv4": {
+              "primary": {
+                "address": "10.0.1.4",
+                "prefix-length": 31
+              }
+            },
+            "ipv6": {
+              "address": [
+                {
+                  "ipv6-address": "2001:db8:0:1::4",
+                  "prefix-length": 127
+                }
+              ]
+            }
+          },
+          {
+            "interface-name": "system",
+            "ipv4": {
+              "primary": {
+                "address": "192.168.100.2",
+                "prefix-length": 32
+              }
+            },
+            "ipv6": {
+              "address": [
+                {
+                  "ipv6-address": "2001:db8:cafe::2",
+                  "prefix-length": 128
+                }
+              ]
+            }
+          }
+        ],
+        "isis": [
+          {
+            "isis-instance": 0,
+            "admin-state": "enable",
+            "ipv4-routing": true,
+            "ipv6-routing": "native",
+            "level-capability": "2",
+            "prefix-attributes-tlv": true,
+            "reference-bandwidth": "1000000000",
+            "standard-multi-instance": true,
+            "system-id": "0000.0000.0002",
+            "area-address": [
+              "49.0000"
+            ],
+            "overload-on-boot": {
+              "timeout": 180
+            },
+            "timers": {
+              "spf-wait": {
+                "spf-max-wait": 1000,
+                "spf-initial-wait": 50,
+                "spf-second-wait": 100
+              },
+              "lsp-wait": {
+                "lsp-max-wait": 1000,
+                "lsp-second-wait": 200
+              }
+            },
+            "traffic-engineering-options": {
+              "ipv6": true,
+              "advertise-delay": true
+            },
+            "interface": [
+              {
+                "interface-name": "TO_P1",
+                "admin-state": "enable",
+                "interface-type": "point-to-point"
+              },
+              {
+                "interface-name": "TO_P4",
+                "admin-state": "enable",
+                "interface-type": "point-to-point"
+              },
+              {
+                "interface-name": "TO_PE2",
+                "admin-state": "enable",
+                "interface-type": "point-to-point"
+              },
+              {
+                "interface-name": "system",
+                "passive": true,
+                "admin-state": "enable",
+                "ipv4-node-sid": {
+                  "label": "21002"
+                },
+                "ipv6-node-sid": {
+                  "label": "21302"
+                }
+              }
+            ],
+            "level": [
+              {
+                "level-number": "2",
+                "wide-metrics-only": true
+              }
+            ],
+            "advertise-router-capability": "area",
+            "traffic-engineering": true,
+            "loopfree-alternate": {
+              "ti-lfa": {
+                "node-protect": {}
+              }
+            },
+            "segment-routing": {
+              "admin-state": "enable",
+              "tunnel-table-pref": 8,
+              "multi-topology": {
+                "mt2": true
+              },
+              "prefix-sid-range": {
+                "global": [
+                  null
+                ]
+              }
+            }
+          }
+        ],
+        "ldp": {
+          "admin-state": "enable",
+          "ldp-shortcut": {
+            "ipv4": true,
+            "ipv6": true
+          },
+          "interface-parameters": {
+            "interface": [
+              {
+                "ip-int-name": "TO_P1",
+                "admin-state": "enable",
+                "ipv4": {
+                  "admin-state": "enable",
+                  "fec-type-capability": {
+                    "p2mp-ipv6": false,
+                    "prefix-ipv6": false
+                  }
+                },
+                "ipv6": {
+                  "admin-state": "enable",
+                  "fec-type-capability": {
+                    "p2mp-ipv4": false,
+                    "prefix-ipv4": false
+                  }
+                }
+              },
+              {
+                "ip-int-name": "TO_P4",
+                "admin-state": "enable",
+                "ipv4": {
+                  "admin-state": "enable",
+                  "fec-type-capability": {
+                    "p2mp-ipv6": false,
+                    "prefix-ipv6": false
+                  }
+                },
+                "ipv6": {
+                  "admin-state": "enable",
+                  "fec-type-capability": {
+                    "p2mp-ipv4": false,
+                    "prefix-ipv4": false
+                  }
+                }
+              },
+              {
+                "ip-int-name": "TO_PE2",
+                "admin-state": "enable",
+                "ipv4": {
+                  "admin-state": "enable",
+                  "fec-type-capability": {
+                    "p2mp-ipv6": false,
+                    "prefix-ipv6": false
+                  }
+                },
+                "ipv6": {
+                  "admin-state": "enable",
+                  "fec-type-capability": {
+                    "p2mp-ipv4": false,
+                    "prefix-ipv4": false
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "mpls": {
+          "admin-state": "enable",
+          "interface": [
+            {
+              "interface-name": "system"
+            },
+            {
+              "interface-name": "TO_P1"
+            },
+            {
+              "interface-name": "TO_P4"
+            },
+            {
+              "interface-name": "TO_PE2"
+            }
+          ]
+        },
+        "rsvp": {
+          "admin-state": "enable",
+          "include-node-id-in-rro": true,
+          "interface": [
+            {
+              "interface-name": "system"
+            },
+            {
+              "interface-name": "TO_P1"
+            },
+            {
+              "interface-name": "TO_P4"
+            },
+            {
+              "interface-name": "TO_PE2"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -23,10 +23,18 @@ def _normalize_model(text, *, os_family='ios', official=True):
 def normalize(text, *, os_family='ios', official=True, platform=None, release=None,
               export_kind='unknown', declared_complete=False):
     """Return configured business facts. Parsing state is local to this call."""
+    if os_family == 'nokia_sros':
+        from nokia.operation import normalize as normalize_nokia
+        return normalize_nokia(text)
     detected = identify(text)
     family = detected if os_family == 'auto' else os_family
     if family is None:
         raise ValueError('Unknown configuration platform; specify the family for ambiguous input')
+    if detected == 'nokia_sros':
+        if os_family == 'auto':
+            from nokia.operation import normalize as normalize_nokia
+            return normalize_nokia(text)
+        raise ValueError('Native Nokia input requires the Nokia pipeline')
     if family == 'huawei_vrp8':
         from huawei import normalize_configuration
         return normalize_configuration(text, platform=platform, release=release,
@@ -97,6 +105,11 @@ def convert_file(source, output, *, os_family='ios', official=True, platform=Non
     source,output=Path(source),Path(output)
     if output.resolve()==source.resolve() or output.resolve() in source.resolve().parents or (output/'normalized.json').resolve()==source.resolve():
         raise ValueError('Output must not replace an input file or its parent')
+    if os_family == 'nokia_sros':
+        from nokia import normalize_file
+        document = normalize_file(source)
+        write_json(output/'normalized.json', document)
+        return document
     if os_family in ('junos','huawei_vrp8','auto'):
         document=normalize(source.read_text(encoding='utf-8-sig'), os_family=os_family, official=official,
                            platform=platform, release=release, export_kind=export_kind,
@@ -128,17 +141,20 @@ def analyze_with_evidence(text, *, os_family='ios', official=True, profile_level
 def main(argv=None):
     p=argparse.ArgumentParser(description='Cisco IOS/IOS-XE, Juniper Junos et Huawei VRP 8 → normalized.json')
     p.add_argument('input',type=Path);p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--os-family',choices=('ios','iosxe','junos','huawei_vrp8','auto'),default='ios')
+    p.add_argument('--os-family',choices=('ios','iosxe','junos','huawei_vrp8','nokia_sros','auto'),default='ios')
     p.add_argument('--platform', help='Modèle déclaré pour Huawei')
     p.add_argument('--release', help='Version déclarée pour Huawei')
     p.add_argument('--export-kind', choices=('unknown','include-default','current-configuration','all','inactive'), default='unknown')
     p.add_argument('--declared-complete', action='store_true', help='Indication de complétude fournie par le collecteur Huawei')
     args=p.parse_args(argv)
+    if args.os_family == 'nokia_sros' and (args.platform or args.release
+                                         or args.export_kind != 'unknown' or args.declared_complete):
+        p.error('Nokia uses only the native JSON configuration')
     try:
         convert_file(args.input,args.output,os_family=args.os_family,platform=args.platform,release=args.release,
                      export_kind=args.export_kind,declared_complete=args.declared_complete)
     except (ValueError, OSError, RuntimeError):
-        if args.os_family in ('huawei_vrp8','auto'):
+        if args.os_family in ('huawei_vrp8','nokia_sros','auto'):
             p.exit(2, 'Normalisation impossible. Vérifier la famille, le fichier et les dépendances.\n')
         raise
     print(args.output/'normalized.json')

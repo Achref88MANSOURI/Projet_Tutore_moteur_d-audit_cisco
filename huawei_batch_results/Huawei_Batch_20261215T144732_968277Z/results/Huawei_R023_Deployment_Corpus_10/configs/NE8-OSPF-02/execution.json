@@ -1,0 +1,19 @@
+{
+  "source": "Huawei_R023_Deployment_Corpus_10/configs/NE8-OSPF-02.cfg",
+  "sha256": "f35776dd0e9b5a4102e1275cf6c15eef261385478d73512f40229d1368e75828",
+  "status": "OK",
+  "return_code": 0,
+  "error": "",
+  "findings": 69,
+  "controls_examined": 69,
+  "controls_with_comparison": 34,
+  "comparisons_executed": 99,
+  "declared_facts": 197,
+  "unresolved_references": 0,
+  "technical_errors": 0,
+  "PASS": 31,
+  "FAIL": 2,
+  "NOT_APPLICABLE": 32,
+  "UNKNOWN": 4,
+  "seconds": 3.235
+}

@@ -1,0 +1,449 @@
+{
+  "audit_version": "1.0.0",
+  "profile": "Nokia SR OS 25.7 configuration-only",
+  "source": {
+    "format": "nokia-sros-native-json",
+    "target_release": "25.7",
+    "observed_release": null,
+    "datastore": "unknown",
+    "completeness": "unknown",
+    "sha256": "b440fc75f2e9fa06824ed2b2c401178d3d49d3f74de942c4dbd63e5d5ce45637"
+  },
+  "results": [
+    {
+      "id": "CFG-760",
+      "stig_id": "V-283760",
+      "plane": "management",
+      "title": "SSH session limits",
+      "criterion": "SSH inbound/outbound <= 3",
+      "yang_module": "system-login-control",
+      "status": "NEEDS_REVIEW",
+      "stig_status": "NOT_EVALUATED",
+      "scope": "observed_configuration_subset",
+      "checks": [
+        {
+          "status": "NEEDS_REVIEW",
+          "evidence": [],
+          "expected": "<=3",
+          "observed": null
+        },
+        {
+          "status": "NEEDS_REVIEW",
+          "evidence": [],
+          "expected": "<=3",
+          "observed": null
+        }
+      ],
+      "review_reason": null
+    },
+    {
+      "id": "CFG-763",
+      "stig_id": "V-283763",
+      "plane": "management",
+      "title": "Login lockout",
+      "criterion": "attempt count = 3; lockout = 15 minutes",
+      "yang_module": "system-security-user-parameters",
+      "status": "NEEDS_REVIEW",
+      "stig_status": "NOT_EVALUATED",
+      "scope": "observed_configuration_subset",
+      "checks": [
+        {
+          "status": "NEEDS_REVIEW",
+          "evidence": [],
+          "expected": 3,
+          "observed": null
+        },
+        {
+          "status": "NEEDS_REVIEW",
+          "evidence": [],
+          "expected": 15,
+          "observed": null
+        }
+      ],
+      "review_reason": null
+    },
+    {
+      "id": "CFG-770",
+      "stig_id": "V-283770",
+      "plane": "management",
+      "title": "Local password length",
+      "criterion": "minimum length >= 15",
+      "yang_module": "system-security-user-parameters",
+      "status": "NEEDS_REVIEW",
+      "stig_status": "NOT_EVALUATED",
+      "scope": "observed_configuration_subset",
+      "checks": [
+        {
+          "status": "NEEDS_REVIEW",
+          "evidence": [],
+          "expected": ">=15",
+          "observed": null
+        }
+      ],
+      "review_reason": null
+    },
+    {
+      "id": "CFG-771",
+      "stig_id": "V-283771",
+      "plane": "management",
+      "title": "Local password complexity",
+      "criterion": "each of four required classes >= 1",
+      "yang_module": "system-security-user-parameters",
+      "status": "NEEDS_REVIEW",
+      "stig_status": "NOT_EVALUATED",
+      "scope": "observed_configuration_subset",
+      "checks": [
+        {
+          "status": "NEEDS_REVIEW",
+          "evidence": [],
+          "expected": ">=1",
+          "observed": null
+        },
+        {
+          "status": "NEEDS_REVIEW",
+          "evidence": [],
+          "expected": ">=1",
+          "observed": null
+        },
+        {
+          "status": "NEEDS_REVIEW",
+          "evidence": [],
+          "expected": ">=1",
+          "observed": null
+        },
+        {
+          "status": "NEEDS_REVIEW",
+          "evidence": [],
+          "expected": ">=1",
+          "observed": null
+        }
+      ],
+      "review_reason": null
+    },
+    {
+      "id": "CFG-772",
+      "stig_id": "V-283772",
+      "plane": "management",
+      "title": "Password change distance",
+      "criterion": "minimum change >= 8",
+      "yang_module": "system-security-user-parameters",
+      "status": "NEEDS_REVIEW",
+      "stig_status": "NOT_EVALUATED",
+      "scope": "observed_configuration_subset",
+      "checks": [
+        {
+          "status": "NEEDS_REVIEW",
+          "evidence": [],
+          "expected": ">=8",
+          "observed": null
+        }
+      ],
+      "review_reason": null
+    },
+    {
+      "id": "CFG-773",
+      "stig_id": "V-283773",
+      "plane": "management",
+      "title": "Password hashing policy",
+      "criterion": "sha2-pbkdf2 or sha3-pbkdf2",
+      "yang_module": "system-security-user-parameters",
+      "status": "NEEDS_REVIEW",
+      "stig_status": "NOT_EVALUATED",
+      "scope": "observed_configuration_subset",
+      "checks": [
+        {
+          "status": "NEEDS_REVIEW",
+          "evidence": [],
+          "expected": "sha2-pbkdf2 or sha3-pbkdf2",
+          "observed": null
+        }
+      ],
+      "review_reason": null
+    },
+    {
+      "id": "CFG-775",
+      "stig_id": "V-283775",
+      "plane": "management",
+      "title": "Idle timeout",
+      "criterion": "1\u20135 minutes; no exception assumed",
+      "yang_module": "system-login-control",
+      "status": "NEEDS_REVIEW",
+      "stig_status": "NOT_EVALUATED",
+      "scope": "observed_configuration_subset",
+      "checks": [
+        {
+          "status": "NEEDS_REVIEW",
+          "evidence": [],
+          "expected": "1\u20135 minutes",
+          "observed": null
+        }
+      ],
+      "review_reason": null
+    },
+    {
+      "id": "CFG-768",
+      "stig_id": "V-283768",
+      "plane": "management",
+      "title": "Insecure administrative servers",
+      "criterion": "Telnet and FTP IPv4 server disabled (subset)",
+      "yang_module": "system-security",
+      "status": "PASS",
+      "stig_status": "NOT_EVALUATED",
+      "scope": "observed_configuration_subset",
+      "checks": [
+        {
+          "status": "PASS",
+          "evidence": [
+            "/nokia-conf:configure/system/security/telnet-server"
+          ],
+          "expected": false,
+          "observed": false
+        },
+        {
+          "status": "PASS",
+          "evidence": [
+            "/nokia-conf:configure/system/security/ftp-server"
+          ],
+          "expected": false,
+          "observed": false
+        }
+      ],
+      "review_reason": null
+    },
+    {
+      "id": "CFG-780",
+      "stig_id": "V-283780",
+      "plane": "management",
+      "title": "SNMP authentication algorithm",
+      "criterion": "observed local SNMP user HMAC-SHA2 algorithm (algorithm selection only)",
+      "yang_module": "system-security-user-parameters",
+      "status": "NEEDS_REVIEW",
+      "stig_status": "NOT_EVALUATED",
+      "scope": "observed_configuration_subset",
+      "checks": [
+        {
+          "status": "NEEDS_REVIEW",
+          "evidence": [],
+          "reason": "No qualified observed target"
+        }
+      ],
+      "review_reason": null
+    },
+    {
+      "id": "CFG-779",
+      "stig_id": "V-283779",
+      "plane": "management",
+      "title": "Syslog timestamp precision",
+      "criterion": "millisecond format on observed Syslog targets",
+      "yang_module": "log",
+      "status": "NEEDS_REVIEW",
+      "stig_status": "NOT_EVALUATED",
+      "scope": "observed_configuration_subset",
+      "checks": [
+        {
+          "status": "NEEDS_REVIEW",
+          "evidence": [],
+          "expected": "millisecond",
+          "observed": null
+        }
+      ],
+      "review_reason": null
+    },
+    {
+      "id": "CFG-788",
+      "stig_id": "V-283788",
+      "plane": "management",
+      "title": "Remote log configuration",
+      "criterion": "two distinct IP destinations bound to enabled log policies",
+      "yang_module": "log",
+      "status": "NEEDS_REVIEW",
+      "stig_status": "NOT_EVALUATED",
+      "scope": "observed_configuration_subset",
+      "checks": [
+        {
+          "status": "NEEDS_REVIEW",
+          "observed": 1,
+          "expected": ">=2 distinct bound enabled destinations",
+          "evidence": [
+            "/nokia-conf:configure/log/log-id/0/destination/syslog",
+            "/nokia-conf:configure/log/syslog/0",
+            "/nokia-conf:configure/log/log-id/0/admin-state"
+          ]
+        }
+      ],
+      "review_reason": null
+    },
+    {
+      "id": "CFG-834",
+      "stig_id": "V-283834",
+      "plane": "control",
+      "title": "MSDP source-active limit",
+      "criterion": "explicit positive effective limit on observed MSDP peers",
+      "yang_module": "router-msdp",
+      "status": "NEEDS_REVIEW",
+      "stig_status": "NOT_EVALUATED",
+      "scope": "observed_configuration_subset",
+      "checks": [
+        {
+          "status": "NEEDS_REVIEW",
+          "evidence": [],
+          "reason": "No qualified observed target"
+        }
+      ],
+      "review_reason": null
+    },
+    {
+      "id": "CFG-849",
+      "stig_id": "V-283849",
+      "plane": "control",
+      "title": "Router advertisement hop limit",
+      "criterion": "observed configured RA hop limit >= 32",
+      "yang_module": "router",
+      "status": "NEEDS_REVIEW",
+      "stig_status": "NOT_EVALUATED",
+      "scope": "observed_configuration_subset",
+      "checks": [
+        {
+          "status": "NEEDS_REVIEW",
+          "evidence": [],
+          "reason": "No qualified observed target"
+        }
+      ],
+      "review_reason": null
+    },
+    {
+      "id": "CFG-825",
+      "stig_id": "V-283825",
+      "plane": "data",
+      "title": "VPLS FDB limit",
+      "criterion": "observed FDB size in valid range",
+      "yang_module": "svc-vpls",
+      "status": "NEEDS_REVIEW",
+      "stig_status": "NOT_EVALUATED",
+      "scope": "observed_configuration_subset",
+      "checks": [
+        {
+          "status": "NEEDS_REVIEW",
+          "evidence": [],
+          "reason": "No qualified observed target"
+        }
+      ],
+      "review_reason": null
+    },
+    {
+      "id": "CFG-827",
+      "stig_id": "V-283827",
+      "plane": "control",
+      "title": "BGP first AS",
+      "criterion": "effective enforce-first-as on observed eBGP neighbors",
+      "yang_module": "router-bgp; svc-vprn",
+      "status": "NEEDS_REVIEW",
+      "stig_status": "NOT_EVALUATED",
+      "scope": "observed_configuration_subset",
+      "checks": [
+        {
+          "status": "NEEDS_REVIEW",
+          "observed": null,
+          "expected": true,
+          "evidence": []
+        }
+      ],
+      "review_reason": null
+    },
+    {
+      "id": "CFG-830",
+      "stig_id": "V-283830",
+      "plane": "control",
+      "title": "iBGP source address",
+      "criterion": "explicit local address matches system IPv4 loopback",
+      "yang_module": "router-bgp; router",
+      "status": "NEEDS_REVIEW",
+      "stig_status": "NOT_EVALUATED",
+      "scope": "observed_configuration_subset",
+      "checks": [
+        {
+          "status": "NEEDS_REVIEW",
+          "evidence": [],
+          "reason": "No qualified observed target"
+        }
+      ],
+      "review_reason": null
+    },
+    {
+      "id": "CFG-890",
+      "stig_id": "V-283890",
+      "plane": "control",
+      "title": "BGP TTL security",
+      "criterion": "effective TTL security value 1\u2013255 on observed eBGP neighbors; threshold suitability not established",
+      "yang_module": "router-bgp; svc-vprn",
+      "status": "NEEDS_REVIEW",
+      "stig_status": "NOT_EVALUATED",
+      "scope": "observed_configuration_subset",
+      "checks": [
+        {
+          "status": "NEEDS_REVIEW",
+          "observed": null,
+          "expected": "1\u2013255",
+          "evidence": []
+        }
+      ],
+      "review_reason": null
+    },
+    {
+      "id": "CFG-902",
+      "stig_id": "V-283902",
+      "plane": "data",
+      "title": "Directed broadcast",
+      "criterion": "false on observed applicable L3 interfaces",
+      "yang_module": "router; svc-vprn",
+      "status": "NEEDS_REVIEW",
+      "stig_status": "NOT_EVALUATED",
+      "scope": "observed_configuration_subset",
+      "checks": [
+        {
+          "status": "NEEDS_REVIEW",
+          "evidence": [],
+          "expected": false,
+          "observed": null
+        },
+        {
+          "status": "NEEDS_REVIEW",
+          "evidence": [],
+          "expected": false,
+          "observed": null
+        },
+        {
+          "status": "NEEDS_REVIEW",
+          "evidence": [],
+          "expected": false,
+          "observed": null
+        }
+      ],
+      "review_reason": null
+    },
+    {
+      "id": "CFG-899",
+      "stig_id": "V-283899",
+      "plane": "data",
+      "title": "IPv6 site-local address",
+      "criterion": "no FEC0::/10 on observed interface IPv6 addresses",
+      "yang_module": "router",
+      "status": "NEEDS_REVIEW",
+      "stig_status": "NOT_EVALUATED",
+      "scope": "observed_configuration_subset",
+      "checks": [
+        {
+          "status": "NEEDS_REVIEW",
+          "evidence": [],
+          "reason": "No qualified observed target"
+        }
+      ],
+      "review_reason": null
+    }
+  ],
+  "summary": {
+    "NEEDS_REVIEW": 18,
+    "PASS": 1
+  },
+  "disclaimer": "PASS means observed configuration predicate only, not full STIG compliance or proof of export completeness."
+}

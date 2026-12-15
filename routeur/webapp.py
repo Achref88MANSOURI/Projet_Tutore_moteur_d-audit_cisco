@@ -28,6 +28,7 @@ from audit.diagnostics import evaluate_configuration_diagnostics
 from schemas.router_contract_v1 import RouterContractV1
 from web_analysis_limits import MAX_CONFIG_BYTES, MAX_REQUEST_BYTES, TIMEOUT_SECONDS
 from juniper import BENCHMARK_ID as JUNIPER_ID
+from nokia.catalogue import BENCHMARK_ID as NOKIA_ID
 from huawei.audit_v2.catalogue import ID as HUAWEI_ID, catalogue as huawei_catalogue
 from cis_operation import (
     CUMULATIVE_INCLUDE_LOWER, CUMULATIVE_PROFILE_LEVEL,
@@ -83,6 +84,15 @@ def analyze(configuration: str, *, os_family='ios', profile_level=2, include_low
     """
     from web_analysis import (AnalysisInputError, AnalysisResponse, AnalysisOutputTooLarge, validate_public_response,
                               OUTPUT_LIMIT_EXIT, BENCHMARK_MISMATCH_EXIT, SOURCE_INPUT_EXIT)
+    if os_family == 'nokia_sros' or benchmark == NOKIA_ID:
+        from nokia.web import produce
+        if (os_family != 'nokia_sros' or benchmark not in (None, NOKIA_ID)
+                or audit_mode != 'configuration_only' or show_outputs or security_context is not None
+                or business_context is not None or source_format is not None or platform is not None
+                or profile_level != 2 or not include_lower or input_completeness != 'unknown'
+                or configuration_source != 'unknown' or include_coverage_diagnostics):
+            raise AnalysisInputError('Nokia requiert son profil DISA STIG en configuration seule.')
+        return produce(configuration)
     if os_family == 'huawei_vrp8':
         from huawei.audit_v2.web import produce
         if benchmark not in (None,HUAWEI_ID) or audit_mode != 'configuration_only' or show_outputs:
@@ -119,6 +129,10 @@ def analyze(configuration: str, *, os_family='ios', profile_level=2, include_low
 
 def normalize(configuration: str, *, os_family: str = 'ios') -> dict:
     """Call cli.normalize in an isolated process, with the existing timeout."""
+    from platforms import identify
+    if os_family == 'nokia_sros' or (os_family == 'auto' and identify(configuration) == 'nokia_sros'):
+        from nokia.web import produce
+        return produce(configuration, analysis=False)
     worker = (
         'import json,sys; from cli import normalize; '
         'request=json.load(sys.stdin); '
@@ -234,12 +248,15 @@ def _xe17_catalog_metadata():
 
 def _query_benchmark(path):
     values = parse_qs(urlsplit(path).query, keep_blank_values=True).get('benchmark', [LEGACY_ID])
-    if len(values) != 1 or values[0] not in (LEGACY_ID, BENCHMARK_ID, JUNIPER_ID, HUAWEI_ID):
-        raise ValueError('Référentiel CIS invalide.')
+    if len(values) != 1 or values[0] not in (LEGACY_ID, BENCHMARK_ID, JUNIPER_ID, HUAWEI_ID, NOKIA_ID):
+        raise ValueError('Référentiel invalide.')
     return values[0]
 
 
 def get_catalog_metadata(benchmark=LEGACY_ID) -> dict:
+    if benchmark == NOKIA_ID:
+        from nokia.catalogue import catalogue
+        return catalogue()
     if benchmark == HUAWEI_ID:
         return {'benchmark_id':HUAWEI_ID,'name':'Huawei NetEngine 8000 V2.0','controls':len(huawei_catalogue())}
     """Get CIS catalog metadata for dashboard."""
@@ -337,6 +354,9 @@ def get_catalog_metadata(benchmark=LEGACY_ID) -> dict:
 
 
 def get_manifest(benchmark=LEGACY_ID) -> dict:
+    if benchmark == NOKIA_ID:
+        from nokia.catalogue import manifest
+        return manifest()
     if benchmark == HUAWEI_ID:
         return {'metadata':get_catalog_metadata(benchmark),'rules':list(huawei_catalogue().values())}
     """Get the CIS rule manifest."""
@@ -475,7 +495,14 @@ class Handler(BaseHTTPRequestHandler):
         try:
             self.connection.settimeout(TIMEOUT_SECONDS)
             payload = decode_request(self.rfile.read(length).decode('utf-8'))
-            if isinstance(payload,dict) and payload.get('os_family') == 'huawei_vrp8':
+            if isinstance(payload, dict) and (payload.get('os_family') == 'nokia_sros' or payload.get('benchmark') == NOKIA_ID):
+                from nokia.web import Request
+                try:
+                    request = Request.model_validate(payload)
+                except ValueError:
+                    self.send_json(400, {'error': 'Nokia requiert son profil DISA STIG, le mode configuration_only et le JSON natif seul.'})
+                    return
+            elif isinstance(payload,dict) and payload.get('os_family') == 'huawei_vrp8':
                 from huawei.audit_v2.web import Request
                 try:
                     request = Request.model_validate(payload)
@@ -495,7 +522,7 @@ class Handler(BaseHTTPRequestHandler):
         except (UnicodeError, AnalysisInputError):
             self.send_json(400, {'error': 'Paramètres d’analyse invalides.'})
             return
-        if request.os_family not in ('junos','huawei_vrp8') and unsupported_platform(request.configuration):
+        if request.os_family not in ('junos','huawei_vrp8','nokia_sros') and unsupported_platform(request.configuration):
             self.send_json(422, {'error': 'Plateforme Cisco IOS/IOS-XE requise.'})
             return
         if not CLI.is_file():
@@ -520,8 +547,12 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(504, {'error': 'L’analyse a dépassé le délai autorisé.'})
         except BenchmarkMismatch as exc:
             self.send_json(422, {'error': str(exc)})
+        except AnalysisInputTooLarge:
+            self.send_json(413, {'error': 'Les données dépassent la limite autorisée.'})
         except AnalysisInputError as exc:
-            if request.os_family == 'huawei_vrp8':
+            if request.os_family == 'nokia_sros':
+                self.send_json(400, {'error': str(exc), 'code': 'INVALID_NOKIA_INPUT'})
+            elif request.os_family == 'huawei_vrp8':
                 self.send_json(400, {'error':str(exc),'code':'INVALID_HUAWEI_INPUT'})
             else:
                 self.send_json(400, {'error': str(exc), 'code': 'INVALID_RUN_ALL_SOURCE'})
@@ -534,6 +565,7 @@ class Handler(BaseHTTPRequestHandler):
                 held.release()
 
     def handle_normalize(self) -> None:
+        from web_analysis import AnalysisInputError, AnalysisOutputTooLarge, decode_request
         if not self.local_request():
             self.send_json(403, {"error": "Utilisez l'interface depuis le serveur local."})
             return
@@ -549,7 +581,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(415, {"error": "Content-Type doit être application/json."})
             return
         try:
-            payload = json.loads(self.rfile.read(length).decode("utf-8"))
+            payload = decode_request(self.rfile.read(length).decode("utf-8"))
             if not isinstance(payload, dict):
                 raise ValueError("Le corps doit être un objet JSON.")
             configuration = payload.get("configuration")
@@ -562,8 +594,14 @@ class Handler(BaseHTTPRequestHandler):
             if len(configuration.encode("utf-8")) > MAX_CONFIG_BYTES:
                 self.send_json(413, {"error": "La configuration dépasse 2 Mio."})
                 return
-            if os_family not in ("ios", "iosxe", "junos", "auto"):
+            if os_family not in ("ios", "iosxe", "junos", "nokia_sros", "auto"):
                 raise ValueError("Famille de configuration non prise en charge.")
+            if os_family == 'nokia_sros' or payload.get('benchmark') == NOKIA_ID:
+                from nokia.web import Request
+                try:
+                    Request.model_validate(payload)
+                except ValueError:
+                    raise ValueError('Paramètres de normalisation Nokia invalides.') from None
         except UnicodeError:
             self.send_json(400, {"error": "La configuration doit être du texte UTF-8 valide."})
             return
@@ -571,7 +609,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(400, {"error": str(exc)})
             return
 
-        if unsupported_platform(configuration):
+        if os_family != 'nokia_sros' and unsupported_platform(configuration):
             self.send_json(422, {"error": "Cette plateforme n'est pas prise en charge. Utilisez une configuration Cisco IOS ou IOS-XE."})
             return
 
@@ -587,10 +625,15 @@ class Handler(BaseHTTPRequestHandler):
         try:
             normalized = normalize(configuration, os_family=os_family)
             duration = round((time.perf_counter() - started) * 1000)
-            self.send_json(200, {"normalized": normalized, "duration_ms": duration})
+            is_nokia = normalized.get('source', {}).get('format') == 'nokia-sros-native-json'
+            self.send_json(200, {"normalized": normalized, "duration_ms": duration}, escape_html=is_nokia)
             print(f"[OK] {os_family}, {len(configuration)} caractères, {duration} ms")
         except subprocess.TimeoutExpired:
             self.send_json(504, {"error": "Le moteur a dépassé 120 secondes."})
+        except AnalysisOutputTooLarge:
+            self.send_json(413, {"error": "Résultat de normalisation trop volumineux."})
+        except AnalysisInputError as exc:
+            self.send_json(400, {"error": str(exc)})
         except Exception:
             self.send_json(500, {"error": "La normalisation a échoué. Vérifiez la configuration et réessayez."})
         finally:

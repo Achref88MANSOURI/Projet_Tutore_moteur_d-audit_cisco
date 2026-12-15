@@ -1,0 +1,42 @@
+{
+  "nokia-conf:configure": {
+    "system": {
+      "name": "LAB-PE1",
+      "security": {
+        "telnet-server": false,
+        "ftp-server": false,
+        "ssh": {"server-admin-state": "enable", "permit-empty-passwords": false, "listening-port": 22},
+        "user-params": {"local-user": {"user": [{"user-name": "lab-user", "password": "SYNTHETIC_SECRET_NOT_REAL"}]}},
+        "aaa": {"remote-servers": {"radius": {"server": [{"index": 1, "address": "192.0.2.10", "secret": "SYNTHETIC_RADIUS_KEY"}]}}},
+        "snmp": {"community": [{"community-string": "SYNTHETIC_COMMUNITY", "access-permissions": "r", "version": "v2c"}]},
+        "management-access-filter": {"ip-filter": {"entry": [{"entry-id": 10}]}}
+      },
+      "time": {"ntp": {"admin-state": "enable", "server": [{"ip-address": "192.0.2.20", "router-instance": "Base", "version": 4, "prefer": true}]}}
+    },
+    "log": {
+      "syslog": [{"syslog-name": "central", "address": "192.0.2.30", "port": 514}],
+      "log-id": [{"name": "security", "admin-state": "enable", "destination": {"syslog": "central"}}]
+    },
+    "router": [{
+      "router-name": "Base", "autonomous-system": 64512,
+      "interface": [
+        {"interface-name": "system", "ipv4": {"primary": {"address": "192.0.2.1", "prefix-length": 32}}},
+        {"interface-name": "WAN", "port": "1/1/c1/1", "admin-state": "enable", "ipv4": {"primary": {"address": "198.51.100.1", "prefix-length": 30}}}
+      ],
+      "bgp": {"admin-state": "enable", "router-id": "192.0.2.1", "group": [{"group-name": "PEERS", "peer-as": 64513}], "neighbor": [{"ip-address": "198.51.100.2", "group": "PEERS", "authentication-key": "SYNTHETIC_BGP_KEY"}]},
+      "ospf": [{"ospf-instance": 0, "admin-state": "enable", "area": [{"area-id": "0.0.0.0", "interface": [{"interface-name": "WAN"}]}]}],
+      "isis": [{"isis-instance": 0, "admin-state": "disable"}],
+      "static-routes": {"route": [{"ip-prefix": "203.0.113.0/24", "route-type": "unicast", "next-hop": [{"ip-address": "198.51.100.2", "admin-state": "enable"}]}]},
+      "mpls": {"admin-state": "enable"}, "ldp": {"admin-state": "enable"}
+    }],
+    "port": [{"port-id": "1/1/c1/1", "admin-state": "enable"}],
+    "lag": [{"lag-name": "lag-1", "admin-state": "disable", "port": [{"port-id": "1/1/c1/1"}]}],
+    "filter": {"ip-filter": [{"filter-name": "WAN-IN", "filter-id": 10, "entry": [{"entry-id": 10, "match": {"protocol": "icmp"}, "action": {"accept": [null]}}]}]},
+    "policy-options": {"prefix-list": [{"name": "PL-1"}], "policy-statement": [{"name": "ALLOW-PEERS"}]},
+    "service": {"vprn": [{"service-name": "CUSTOMER", "service-id": 100, "admin-state": "enable", "interface": [{"interface-name": "CE", "sap": [{"sap-id": "1/1/c1/1:100"}]}]}], "epipe": [{"service-name": "L2", "service-id": 101, "sap": [{"sap-id": "1/1/c1/1:101"}]}], "sdp": [{"sdp-id": 100}]},
+    "qos": {"sap-ingress": [{"sap-ingress-policy-name": "POLICY", "policy-id": 10}]},
+    "ipsec": {"ike-policy": [{"id": 1}], "ipsec-transform": [{"id": 1, "esp-encryption-algorithm": "aes128"}]},
+    "card": [{"slot-number": 1, "card-type": "iom-1"}],
+    "future-feature": {"arbitrary-leaf": "preserved", "list": [{"custom-key": "X", "value": 42}]}
+  }
+}

@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Config Studio — Audit CIS Level 1 + Level 2</title><link rel="icon" href="data:,">
+<title>Config Studio — Audit de configuration</title><link rel="icon" href="data:,">
 <style>
 :root{
   --ink:#182e30; --muted:#647577; --green:#136d57; --green-light:#eef5ef;
@@ -97,7 +97,7 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 <header><div class="brand"><span class="logo" aria-hidden="true">{ }</span>Config Studio</div><span class="badge" id="server-badge"><span class="dot" id="server-dot"></span><span id="server-status">Vérification du serveur…</span></span></header>
 <main>
 <h1>Analyse de configuration</h1>
-<p class="intro">Choisissez votre système, puis importez ou collez la configuration complète. Pour IOS XE 17, utilisez <code>show running-config all</code> sans filtre.</p>
+<p class="intro">Choisissez votre système, puis importez ou collez la configuration complète. <span id="xe-input-hint" hidden>Utilisez <code>show running-config all</code> sans filtre.</span></p>
 
 <!-- Section 1: Upload & Normalize -->
 <section class="panel" aria-labelledby="upload-title" style="margin-bottom:20px">
@@ -105,7 +105,7 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 <div style="padding:18px;display:flex;flex-direction:column;gap:14px">
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
 <label for="family" style="font-size:11px;font-weight:600">Système réseau</label>
-<select id="family"><option value="ios">Cisco IOS 15.x — CIS v4.1.1</option><option value="iosxe">Cisco IOS XE 17.x — CIS v2.2.2</option><option value="junos">Juniper MX / vMX — CIS Juniper OS v2.1.0</option><option value="huawei_vrp8">Huawei NetEngine 8000 — V2.0</option></select>
+<select id="family"><option value="ios">Cisco IOS 15.x — CIS v4.1.1</option><option value="iosxe">Cisco IOS XE 17.x — CIS v2.2.2</option><option value="junos">Juniper MX / vMX — CIS Juniper OS v2.1.0</option><option value="huawei_vrp8">Huawei NetEngine 8000 — V2.0</option><option value="nokia_sros">Nokia SR OS 25.7 — DISA STIG V1R1</option></select>
 </div>
 <details id="junos-options" hidden><summary>Options Juniper : source, profil et contexte</summary>
 <p class="proof-note">Pour Junos classique : export hiérarchique, set ou XML. Déclarez la source et la portée ; une capture manuelle ne prouve pas l'origine ni la fraîcheur.</p>
@@ -116,7 +116,7 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 <label style="display:block">Contexte métier et réseau JSON (optionnel)<textarea id="junos-context" rows="4" style="width:100%" placeholder='{"required_management_services":["ssh"],"oob_management_interfaces":["fxp0.0"]}'></textarea></label>
 </details>
 <input type="file" id="file" accept=".cfg,.conf,.config,.txt,text/plain" hidden>
-<div class="drop" id="drop" role="button" tabindex="0" aria-label="Importer une configuration"><span style="font-size:22px;line-height:1;display:block;color:var(--green);margin-bottom:8px">↥</span><strong id="filename">Glissez votre fichier ici ou parcourez les fichiers</strong><small>.cfg, .conf, .config, .txt · UTF-8 · 2 Mio maximum</small></div>
+<div class="drop" id="drop" role="button" tabindex="0" aria-label="Importer une configuration"><span style="font-size:22px;line-height:1;display:block;color:var(--green);margin-bottom:8px">↥</span><strong id="filename">Glissez votre fichier ici ou parcourez les fichiers</strong><small id="input-formats">.cfg, .conf, .config, .txt · UTF-8 · 2 Mio maximum</small></div>
 <div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;flex:1;display:flex;flex-direction:column;min-height:180px">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:#f8faf7;border-bottom:1px solid var(--border);font-size:10px;color:var(--muted)">
 <label for="source" style="margin:0">Configuration à analyser</label><span id="lines">0 ligne</span>
@@ -151,6 +151,19 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 <div class="panel-head"><h2>Audit Huawei NetEngine 8000 V2.0</h2></div>
 <div class="actions" id="huawei-files" style="padding:12px 18px"></div>
 <iframe id="huawei-report" title="Rapport de conformité Huawei" sandbox style="border:0;width:100%;height:72vh"></iframe>
+</section>
+<section id="nokia-panel" class="panel" hidden>
+<div class="panel-head"><h2>Audit Nokia DISA STIG</h2></div>
+<div style="padding:12px 18px">
+<p id="nokia-disclaimer" class="proof-note">Les verdicts portent sur les prédicats de configuration. La conformité STIG intégrale reste non évaluée.</p>
+<div class="actions">
+<label>Verdict <select id="nokia-verdict"><option value="">Tous</option><option>PASS</option><option>FAIL</option><option>NEEDS_REVIEW</option><option>NOT_APPLICABLE</option></select></label>
+<label>Gravité DISA <select id="nokia-severity"><option value="">Toutes</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+</div>
+<div id="nokia-results"></div>
+<details><summary id="nokia-missing-title">Exigences sans prédicat</summary><ul id="nokia-missing"></ul></details>
+<div class="actions" id="nokia-files" style="margin-top:12px"></div>
+</div>
 </section>
 
 <!-- Section 3: CIS Audit -->
@@ -253,7 +266,7 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 'use strict';
 const $ = id => document.getElementById(id);
 const source = $('source');
-const benchmarks = Object.freeze({ios:'CIS_IOS15_V4_1_1', iosxe:'CIS_IOS_XE_17_V2_2_2', junos:'CIS_JUNIPER_OS_V2_1_0', huawei_vrp8:'huawei-netengine-v2.0'});
+const benchmarks = Object.freeze({ios:'CIS_IOS15_V4_1_1', iosxe:'CIS_IOS_XE_17_V2_2_2', junos:'CIS_JUNIPER_OS_V2_1_0', huawei_vrp8:'huawei-netengine-v2.0', nokia_sros:'DISA_NOKIA_SR_OS_25X_V1R1'});
 const benchmarkLabels = Object.freeze({
   [benchmarks.ios]:'Cisco IOS 15.x — CIS v4.1.1',
   [benchmarks.iosxe]:'Cisco IOS XE 17.x — CIS v2.2.2',
@@ -296,6 +309,9 @@ function updateNormalizeButton() {
 }
 
 function resetNormalized() {
+  $('nokia-panel').hidden = true;
+  for (const id of ['nokia-results','nokia-missing','nokia-files']) $(id).replaceChildren();
+  $('nokia-verdict').value = $('nokia-severity').value = '';
   $('huawei-panel').hidden = true;
   $('huawei-files').replaceChildren();
   $('huawei-report').srcdoc = '';
@@ -337,8 +353,12 @@ $('family').addEventListener('change', () => {
   $('filter-family').replaceChildren(new Option('Toutes les familles', ''));
   resetFindingFilters();
   $('junos-options').hidden = $('family').value !== 'junos';
+  $('xe-input-hint').hidden = $('family').value !== 'iosxe';
+  const nokia = $('family').value === 'nokia_sros';
+  $('file').accept = nokia ? '.json,application/json' : '.cfg,.conf,.config,.txt,text/plain';
+  $('input-formats').textContent = (nokia ? '.json' : '.cfg, .conf, .config, .txt') + ' · UTF-8 · 2 Mio maximum';
   changed();
-  if ($('family').value !== 'huawei_vrp8') loadManifestAndCatalog(benchmarks[$('family').value]);
+  if (!nokia && $('family').value !== 'huawei_vrp8') loadManifestAndCatalog(benchmarks[$('family').value]);
 });
 
 $('drop').addEventListener('click', () => $('file').click());
@@ -702,9 +722,25 @@ async function runNormalize(refresh = false) {
   const hadResult = report !== null;
   message(''); setBusy(true);
   $('norm-empty-title').textContent = 'Normalisation en cours…';
-  $('norm-empty-desc').textContent = 'Lecture des commandes et construction du modèle JSON.';
+  $('norm-empty-desc').textContent = family === 'nokia_sros' ? 'Lecture du JSON natif Nokia.' : 'Lecture des commandes et construction du modèle JSON.';
   $('norm-status').textContent = 'Traitement en cours…';
   try {
+    if (family === 'nokia_sros') {
+      const query = '?benchmark=' + encodeURIComponent(benchmark);
+      const [payload, catalog] = await Promise.all([
+        fetchJson('/api/analyze', {method:'POST', signal:controller.signal, headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({configuration, os_family:family, benchmark, audit_mode:'configuration_only'})}),
+        fetchJson('/api/catalog' + query, {signal:controller.signal})
+      ]);
+      if (currentVersion !== version || run !== auditRun) return;
+      if (payload.os_family !== family || payload.audit?.benchmark_id !== benchmark ||
+          catalog.metadata?.benchmark_id !== benchmark || !Array.isArray(catalog.controls) ||
+          !Array.isArray(payload.audit.results) || !payload.normalized || !payload.html)
+        throw new UserMessage('Résultat Nokia incomplet.');
+      showNokia(payload, catalog);
+      message('Analyse Nokia terminée.');
+      return;
+    }
     if (family === 'huawei_vrp8') {
       const payload = await fetchJson('/api/analyze', {method:'POST', signal:controller.signal,
         headers:{'Content-Type':'application/json'}, body:JSON.stringify({configuration, os_family:family, benchmark})});
@@ -784,6 +820,64 @@ async function runNormalize(refresh = false) {
     $('norm-status').textContent = hadResult ? 'Échec du réaudit · dernier résultat conservé' : 'Échec de la normalisation';
     message(expired ? 'Analyse expirée. Réessayez dans quelques instants.' : error.name === 'AbortError' ? 'Analyse annulée.' : error instanceof UserMessage ? error.message : 'Affichage impossible. Relancez l’analyse.', 'error');
   } finally { clearTimeout(timeout); if (run === auditRun) { activeController = null; setBusy(false); } }
+}
+
+function filterNokia() {
+  const verdict = $('nokia-verdict').value, severity = $('nokia-severity').value;
+  for (const row of $('nokia-results').querySelectorAll('[data-verdict]'))
+    row.hidden = Boolean((verdict && row.dataset.verdict !== verdict) ||
+                         (severity && row.dataset.severity !== severity));
+}
+
+for (const id of ['nokia-verdict','nokia-severity']) $(id).addEventListener('change', filterNokia);
+
+function showNokia(payload, catalog) {
+  const node = (tag, text) => {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    return element;
+  };
+  const {audit, normalized: configuration, html} = payload;
+  const results = $('nokia-results');
+  for (const [plane, title] of Object.entries({management:'Management', control:'Control', data:'Data Plane'})) {
+    const counts = Object.entries(audit.summary_by_plane[plane]).map(([status, count]) => count + ' ' + status);
+    results.append(node('h3', [title, ...counts].join(' · ')));
+    for (const row of audit.results.filter(item => item.plane === plane)) {
+      const item = node('details', '');
+      item.dataset.verdict = row.status;
+      item.dataset.severity = row.severity;
+      item.append(node('summary', [row.stig_id, row.severity, row.status, row.title].join(' · ')),
+        node('p', row.criterion + ' · STIG ' + row.stig_status),
+        node('h4', 'Preuves et motifs'), node('pre', JSON.stringify(row.checks, null, 2)),
+        node('h4', 'Remédiation de référence'), node('p', row.remediation_reference));
+      results.append(item);
+    }
+  }
+  const missing = catalog.controls.filter(row => !row.id);
+  $('nokia-missing-title').textContent = missing.length + ' exigences sans prédicat';
+  $('nokia-missing').replaceChildren(...missing.map(row => node('li', [row.stig_id, row.severity, row.title].join(' · '))));
+  normalized = configuration;
+  const json = JSON.stringify(configuration, null, 2);
+  renderCode(json);
+  $('tree').replaceChildren(treeNode('configuration', configuration));
+  $('norm-empty').hidden = true;
+  switchView(view);
+  $('norm-status').textContent = 'Normalisation Nokia terminée';
+  $('norm-size').textContent = new TextEncoder().encode(json).length.toLocaleString('fr-FR') + ' octets';
+  document.querySelector('[aria-labelledby="norm-title"]').hidden = false;
+  const files = {'normalized.json':json, 'audit.json':JSON.stringify(audit, null, 2), 'report.html':html};
+  for (const [name, content] of Object.entries(files)) {
+    const button = node('button', name);
+    button.className = 'secondary';
+    button.onclick = () => downloadBlob(new Blob([content], {type:name.endsWith('.json') ?
+      'application/json' : 'text/html;charset=utf-8'}), name);
+    $('nokia-files').append(button);
+  }
+  const zip = node('button', 'Audit complet (ZIP)');
+  zip.className = 'secondary';
+  zip.onclick = () => downloadBlob(auditZip(Object.entries(files)), 'Audit_Nokia_SR_OS.zip');
+  $('nokia-files').append(zip);
+  $('nokia-panel').hidden = false;
 }
 
 function loadManifestAndCatalog(benchmark) {

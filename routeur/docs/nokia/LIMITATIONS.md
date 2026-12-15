@@ -1,0 +1,8 @@
+# Limites d’évaluation
+
+- Cible SR OS 25.7, principalement Nokia 7750 SR. Le JSON détaillé de configuration est l’unique entrée. La version réellement observée, le datastore et la complétude restent inconnus.
+- Le résultat décrit des sous-critères statiques. Même avec 42 PASS, les 132 exigences gardent `stig_status = NOT_EVALUATED` au sens de la conformité intégrale. Les 90 exigences sans prédicat n’obtiennent aucun verdict de configuration.
+- Le registre autonome mentionne huit candidats supplémentaires sans permettre une correspondance vérifiable par identifiant. Le catalogue conserve donc leur statut non implémenté sans leur attribuer d’identifiants de candidats. Les dépendances explicites de huit exigences ont été relevées séparément dans les textes de vérification. Un champ `evidence_dependencies` nul indique une qualification encore à faire.
+- Les groupes ne sont pas développés, les valeurs par défaut omises restent inconnues et la validation YANG est partielle. Les résolutions locales couvrent les cas documentés dans [COVERAGE.md](COVERAGE.md). Les tests utilisent des configurations synthétiques.
+- Les secrets reconnus par le moteur sont masqués avant indexation. Du texte libre ou des feuilles non reconnues peuvent contenir des données sensibles que le masque ne sait pas identifier. Garder les fichiers et exports en local.
+- Les fichiers directs sont limités à 32 Mio par le décodeur, avec des plafonds de profondeur et de nombre de nœuds. HTTP et le dashboard limitent la configuration à 2 Mio et la réponse à 12 Mio. Un export expansif peut dépasser la limite de réponse même quand son entrée respecte le plafond.

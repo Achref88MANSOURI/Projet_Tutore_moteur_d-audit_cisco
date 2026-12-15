@@ -1,0 +1,3976 @@
+{
+  "schema_version": "1.0.0",
+  "source": {
+    "format": "nokia-sros-native-json",
+    "target_release": "25.7",
+    "observed_release": null,
+    "datastore": "unknown",
+    "completeness": "unknown",
+    "sha256": "f0213463d47c29fe3de4e65a414974a8ccf782a76ea48b34e5386292c500348e"
+  },
+  "native": {
+    "nokia-conf:configure": {
+      "system": {
+        "login-control": {
+          "idle-timeout": "5",
+          "ssh": {
+            "inbound-max-sessions": 3,
+            "outbound-max-sessions": 3
+          },
+          "pre-login-message": {
+            "message": "Authorized access only"
+          }
+        },
+        "security": {
+          "telnet-server": false,
+          "ftp-server": false,
+          "user-params": {
+            "attempts": {
+              "count": 3,
+              "lockout": 15
+            },
+            "local-user": {
+              "password": {
+                "hashing": "sha2-pbkdf2",
+                "minimum-change": 8,
+                "complexity-rules": {
+                  "minimum-length": 15,
+                  "required": {
+                    "lowercase": 1,
+                    "uppercase": 1,
+                    "numeric": 1,
+                    "special-character": 1
+                  }
+                }
+              },
+              "user": [
+                {
+                  "user-name": "u",
+                  "snmp": {
+                    "authentication": {
+                      "authentication-protocol": "hmac-sha2-256"
+                    }
+                  },
+                  "access": {
+                    "console": true
+                  }
+                }
+              ]
+            },
+            "authentication-order": {
+              "order": [
+                "radius",
+                "local"
+              ]
+            }
+          },
+          "telnet6-server": false,
+          "aaa": {
+            "remote-servers": {
+              "radius": {
+                "server": [
+                  {
+                    "index": 1,
+                    "address": "192.0.2.50"
+                  },
+                  {
+                    "index": 2,
+                    "address": "192.0.2.51"
+                  }
+                ]
+              }
+            }
+          },
+          "ssh": {
+            "client-mac-list-v2": {
+              "mac": [
+                {
+                  "index": 1,
+                  "name": "hmac-sha2-256"
+                }
+              ]
+            },
+            "server-mac-list-v2": {
+              "mac": [
+                {
+                  "index": 1,
+                  "name": "hmac-sha2-256"
+                }
+              ]
+            }
+          },
+          "pki": {
+            "ca-profile": [
+              {
+                "ca-profile-name": "ca",
+                "ocsp": {
+                  "responder-url": "https://ocsp.example.invalid",
+                  "transmission-profile": "ocsp-t"
+                }
+              }
+            ]
+          },
+          "cpm-filter": {
+            "ip-filter": {
+              "admin-state": "enable",
+              "entry": [
+                {
+                  "entry-id": 10,
+                  "match": {
+                    "protocol": "icmp",
+                    "fragment": "true"
+                  },
+                  "action": {
+                    "drop": [
+                      null
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "time": {
+          "ntp": {
+            "admin-state": "enable",
+            "server": [
+              {
+                "ip-address": "192.0.2.10",
+                "router-instance": "Base",
+                "key-id": 1
+              }
+            ],
+            "authentication-check": true,
+            "authentication-key": [
+              {
+                "key-id": 1,
+                "key": {
+                  "$redacted": true,
+                  "nonempty_in_export": true
+                },
+                "type": "message-digest"
+              }
+            ]
+          }
+        },
+        "transmission-profile": [
+          {
+            "name": "ocsp-t"
+          }
+        ]
+      },
+      "log": {
+        "syslog": [
+          {
+            "syslog-name": "a",
+            "address": "192.0.2.1",
+            "timestamp-format": "millisecond"
+          },
+          {
+            "syslog-name": "b",
+            "address": "192.0.2.2",
+            "timestamp-format": "millisecond"
+          }
+        ],
+        "log-id": [
+          {
+            "name": "a",
+            "admin-state": "enable",
+            "destination": {
+              "syslog": "a"
+            },
+            "source": {
+              "main": true,
+              "security": true,
+              "change": true
+            },
+            "time-format": "utc"
+          },
+          {
+            "name": "b",
+            "admin-state": "enable",
+            "destination": {
+              "syslog": "b"
+            },
+            "source": {
+              "main": true,
+              "security": true,
+              "change": true
+            },
+            "time-format": "utc"
+          }
+        ]
+      },
+      "router": [
+        {
+          "router-name": "Base",
+          "autonomous-system": 64512,
+          "interface": [
+            {
+              "interface-name": "system",
+              "ipv4": {
+                "primary": {
+                  "address": "192.0.2.3",
+                  "prefix-length": 32
+                },
+                "allow-directed-broadcasts": false
+              }
+            },
+            {
+              "interface-name": "WAN",
+              "ipv4": {
+                "allow-directed-broadcasts": false
+              },
+              "ipv6": {
+                "address": [
+                  {
+                    "ipv6-address": "2001:db8::1",
+                    "prefix-length": 64
+                  }
+                ]
+              }
+            }
+          ],
+          "ipv6": {
+            "router-advertisement": {
+              "interface": [
+                {
+                  "ip-int-name": "WAN",
+                  "current-hop-limit": 64
+                }
+              ]
+            }
+          },
+          "msdp": {
+            "active-source-limit": 10,
+            "peer": [
+              {
+                "ip-address": "192.0.2.4",
+                "authentication-key": {
+                  "$redacted": true,
+                  "nonempty_in_export": true
+                }
+              }
+            ],
+            "local-address": "192.0.2.3"
+          },
+          "bgp": {
+            "group": [
+              {
+                "group-name": "e",
+                "peer-as": 64513,
+                "enforce-first-as": true,
+                "ttl-security": 255,
+                "family": {
+                  "ipv4": true,
+                  "ipv6": true
+                },
+                "prefix-limit": [
+                  {
+                    "family": "ipv4",
+                    "maximum": 500,
+                    "log-only": false
+                  },
+                  {
+                    "family": "ipv6",
+                    "maximum": 500,
+                    "log-only": false
+                  }
+                ]
+              },
+              {
+                "group-name": "i",
+                "peer-as": 64512,
+                "local-address": "192.0.2.3"
+              }
+            ],
+            "neighbor": [
+              {
+                "ip-address": "192.0.2.5",
+                "group": "e"
+              },
+              {
+                "ip-address": "192.0.2.6",
+                "group": "i"
+              }
+            ]
+          },
+          "ldp": {
+            "tcp-session-parameters": {
+              "authentication-key": {
+                "$redacted": true,
+                "nonempty_in_export": true
+              }
+            }
+          },
+          "mpls": {
+            "shortcut-local-ttl-propagate": false,
+            "shortcut-transit-ttl-propagate": false
+          },
+          "rsvp": {
+            "msg-pacing": {
+              "max-burst": 200,
+              "period": 200
+            }
+          },
+          "igmp": {
+            "interface": [
+              {
+                "ip-interface-name": "WAN",
+                "maximum-number-groups": 200,
+                "maximum-number-group-sources": 400
+              }
+            ]
+          },
+          "mld": {
+            "interface": [
+              {
+                "ip-interface-name": "WAN",
+                "maximum-number-groups": 200,
+                "maximum-number-group-sources": 400
+              }
+            ]
+          },
+          "pim": {
+            "spt-switchover": [
+              {
+                "ip-prefix": "239.4.4.0/24",
+                "threshold": "infinity"
+              }
+            ]
+          }
+        }
+      ],
+      "service": {
+        "vpls": [
+          {
+            "service-name": "v",
+            "fdb": {
+              "table": {
+                "size": 500
+              }
+            },
+            "igmp-snooping": {
+              "admin-state": "enable"
+            },
+            "mld-snooping": {
+              "admin-state": "enable"
+            }
+          }
+        ]
+      },
+      "filter": {
+        "log": [
+          {
+            "log-id": 101
+          }
+        ],
+        "ip-filter": [
+          {
+            "filter-name": "test",
+            "entry": [
+              {
+                "entry-id": 10,
+                "action": {
+                  "drop": [
+                    null
+                  ]
+                },
+                "log": 101
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "facts": [
+    {
+      "path": "/nokia-conf:configure/system/login-control/idle-timeout",
+      "schema_path": "system/login-control/idle-timeout",
+      "type": "string",
+      "value": "5",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/login-control/ssh/inbound-max-sessions",
+      "schema_path": "system/login-control/ssh/inbound-max-sessions",
+      "type": "integer",
+      "value": 3,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/login-control/ssh/outbound-max-sessions",
+      "schema_path": "system/login-control/ssh/outbound-max-sessions",
+      "type": "integer",
+      "value": 3,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/login-control/pre-login-message/message",
+      "schema_path": "system/login-control/pre-login-message/message",
+      "type": "string",
+      "value": "Authorized access only",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/telnet-server",
+      "schema_path": "system/security/telnet-server",
+      "type": "boolean",
+      "value": false,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "mapped",
+      "normalized_value": false,
+      "matches_documented_default": true
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/ftp-server",
+      "schema_path": "system/security/ftp-server",
+      "type": "boolean",
+      "value": false,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "mapped",
+      "normalized_value": false,
+      "matches_documented_default": true
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/user-params/attempts/count",
+      "schema_path": "system/security/user-params/attempts/count",
+      "type": "integer",
+      "value": 3,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/user-params/attempts/lockout",
+      "schema_path": "system/security/user-params/attempts/lockout",
+      "type": "integer",
+      "value": 15,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/user-params/local-user/password/hashing",
+      "schema_path": "system/security/user-params/local-user/password/hashing",
+      "type": "string",
+      "value": "sha2-pbkdf2",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/user-params/local-user/password/minimum-change",
+      "schema_path": "system/security/user-params/local-user/password/minimum-change",
+      "type": "integer",
+      "value": 8,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/user-params/local-user/password/complexity-rules/minimum-length",
+      "schema_path": "system/security/user-params/local-user/password/complexity-rules/minimum-length",
+      "type": "integer",
+      "value": 15,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/user-params/local-user/password/complexity-rules/required/lowercase",
+      "schema_path": "system/security/user-params/local-user/password/complexity-rules/required/lowercase",
+      "type": "integer",
+      "value": 1,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/user-params/local-user/password/complexity-rules/required/uppercase",
+      "schema_path": "system/security/user-params/local-user/password/complexity-rules/required/uppercase",
+      "type": "integer",
+      "value": 1,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/user-params/local-user/password/complexity-rules/required/numeric",
+      "schema_path": "system/security/user-params/local-user/password/complexity-rules/required/numeric",
+      "type": "integer",
+      "value": 1,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/user-params/local-user/password/complexity-rules/required/special-character",
+      "schema_path": "system/security/user-params/local-user/password/complexity-rules/required/special-character",
+      "type": "integer",
+      "value": 1,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/user-params/local-user/user/0/user-name",
+      "schema_path": "system/security/user-params/local-user/user/user-name",
+      "type": "string",
+      "value": "u",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/user-params/local-user/user/0/snmp/authentication/authentication-protocol",
+      "schema_path": "system/security/user-params/local-user/user/snmp/authentication/authentication-protocol",
+      "type": "string",
+      "value": "hmac-sha2-256",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/user-params/local-user/user/0/access/console",
+      "schema_path": "system/security/user-params/local-user/user/access/console",
+      "type": "boolean",
+      "value": true,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/user-params/authentication-order/order/0",
+      "schema_path": "system/security/user-params/authentication-order/order",
+      "type": "string",
+      "value": "radius",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/user-params/authentication-order/order/1",
+      "schema_path": "system/security/user-params/authentication-order/order",
+      "type": "string",
+      "value": "local",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/telnet6-server",
+      "schema_path": "system/security/telnet6-server",
+      "type": "boolean",
+      "value": false,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/aaa/remote-servers/radius/server/0/index",
+      "schema_path": "system/security/aaa/remote-servers/radius/server/index",
+      "type": "integer",
+      "value": 1,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/aaa/remote-servers/radius/server/0/address",
+      "schema_path": "system/security/aaa/remote-servers/radius/server/address",
+      "type": "string",
+      "value": "192.0.2.50",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "mapped",
+      "normalized_value": "192.0.2.50"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/aaa/remote-servers/radius/server/1/index",
+      "schema_path": "system/security/aaa/remote-servers/radius/server/index",
+      "type": "integer",
+      "value": 2,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/aaa/remote-servers/radius/server/1/address",
+      "schema_path": "system/security/aaa/remote-servers/radius/server/address",
+      "type": "string",
+      "value": "192.0.2.51",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "mapped",
+      "normalized_value": "192.0.2.51"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/ssh/client-mac-list-v2/mac/0/index",
+      "schema_path": "system/security/ssh/client-mac-list-v2/mac/index",
+      "type": "integer",
+      "value": 1,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/ssh/client-mac-list-v2/mac/0/name",
+      "schema_path": "system/security/ssh/client-mac-list-v2/mac/name",
+      "type": "string",
+      "value": "hmac-sha2-256",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/ssh/server-mac-list-v2/mac/0/index",
+      "schema_path": "system/security/ssh/server-mac-list-v2/mac/index",
+      "type": "integer",
+      "value": 1,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/ssh/server-mac-list-v2/mac/0/name",
+      "schema_path": "system/security/ssh/server-mac-list-v2/mac/name",
+      "type": "string",
+      "value": "hmac-sha2-256",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/pki/ca-profile/0/ca-profile-name",
+      "schema_path": "system/security/pki/ca-profile/ca-profile-name",
+      "type": "string",
+      "value": "ca",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/pki/ca-profile/0/ocsp/responder-url",
+      "schema_path": "system/security/pki/ca-profile/ocsp/responder-url",
+      "type": "string",
+      "value": "https://ocsp.example.invalid",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/pki/ca-profile/0/ocsp/transmission-profile",
+      "schema_path": "system/security/pki/ca-profile/ocsp/transmission-profile",
+      "type": "string",
+      "value": "ocsp-t",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/cpm-filter/ip-filter/admin-state",
+      "schema_path": "system/security/cpm-filter/ip-filter/admin-state",
+      "type": "string",
+      "value": "enable",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/cpm-filter/ip-filter/entry/0/entry-id",
+      "schema_path": "system/security/cpm-filter/ip-filter/entry/entry-id",
+      "type": "integer",
+      "value": 10,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/cpm-filter/ip-filter/entry/0/match/protocol",
+      "schema_path": "system/security/cpm-filter/ip-filter/entry/match/protocol",
+      "type": "string",
+      "value": "icmp",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/cpm-filter/ip-filter/entry/0/match/fragment",
+      "schema_path": "system/security/cpm-filter/ip-filter/entry/match/fragment",
+      "type": "string",
+      "value": "true",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/security/cpm-filter/ip-filter/entry/0/action/drop/0",
+      "schema_path": "system/security/cpm-filter/ip-filter/entry/action/drop",
+      "type": "null",
+      "value": null,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/time/ntp/admin-state",
+      "schema_path": "system/time/ntp/admin-state",
+      "type": "string",
+      "value": "enable",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "mapped",
+      "normalized_value": true,
+      "matches_documented_default": false
+    },
+    {
+      "path": "/nokia-conf:configure/system/time/ntp/server/0/ip-address",
+      "schema_path": "system/time/ntp/server/ip-address",
+      "type": "string",
+      "value": "192.0.2.10",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/time/ntp/server/0/router-instance",
+      "schema_path": "system/time/ntp/server/router-instance",
+      "type": "string",
+      "value": "Base",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/time/ntp/server/0/key-id",
+      "schema_path": "system/time/ntp/server/key-id",
+      "type": "integer",
+      "value": 1,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/time/ntp/authentication-check",
+      "schema_path": "system/time/ntp/authentication-check",
+      "type": "boolean",
+      "value": true,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/time/ntp/authentication-key/0/key-id",
+      "schema_path": "system/time/ntp/authentication-key/key-id",
+      "type": "integer",
+      "value": 1,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/time/ntp/authentication-key/0/key",
+      "schema_path": "system/time/ntp/authentication-key/key",
+      "type": "redacted",
+      "value": null,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management"
+      ],
+      "nonempty_in_export": true,
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/time/ntp/authentication-key/0/type",
+      "schema_path": "system/time/ntp/authentication-key/type",
+      "type": "string",
+      "value": "message-digest",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/system/transmission-profile/0/name",
+      "schema_path": "system/transmission-profile/name",
+      "type": "string",
+      "value": "ocsp-t",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/log/syslog/0/syslog-name",
+      "schema_path": "log/syslog/syslog-name",
+      "type": "string",
+      "value": "a",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/log/syslog/0/address",
+      "schema_path": "log/syslog/address",
+      "type": "string",
+      "value": "192.0.2.1",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "mapped",
+      "normalized_value": "192.0.2.1"
+    },
+    {
+      "path": "/nokia-conf:configure/log/syslog/0/timestamp-format",
+      "schema_path": "log/syslog/timestamp-format",
+      "type": "string",
+      "value": "millisecond",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/log/syslog/1/syslog-name",
+      "schema_path": "log/syslog/syslog-name",
+      "type": "string",
+      "value": "b",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/log/syslog/1/address",
+      "schema_path": "log/syslog/address",
+      "type": "string",
+      "value": "192.0.2.2",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "mapped",
+      "normalized_value": "192.0.2.2"
+    },
+    {
+      "path": "/nokia-conf:configure/log/syslog/1/timestamp-format",
+      "schema_path": "log/syslog/timestamp-format",
+      "type": "string",
+      "value": "millisecond",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/log/log-id/0/name",
+      "schema_path": "log/log-id/name",
+      "type": "string",
+      "value": "a",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/log/log-id/0/admin-state",
+      "schema_path": "log/log-id/admin-state",
+      "type": "string",
+      "value": "enable",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "mapped",
+      "normalized_value": true
+    },
+    {
+      "path": "/nokia-conf:configure/log/log-id/0/destination/syslog",
+      "schema_path": "log/log-id/destination/syslog",
+      "type": "string",
+      "value": "a",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/log/log-id/0/source/main",
+      "schema_path": "log/log-id/source/main",
+      "type": "boolean",
+      "value": true,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/log/log-id/0/source/security",
+      "schema_path": "log/log-id/source/security",
+      "type": "boolean",
+      "value": true,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/log/log-id/0/source/change",
+      "schema_path": "log/log-id/source/change",
+      "type": "boolean",
+      "value": true,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/log/log-id/0/time-format",
+      "schema_path": "log/log-id/time-format",
+      "type": "string",
+      "value": "utc",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/log/log-id/1/name",
+      "schema_path": "log/log-id/name",
+      "type": "string",
+      "value": "b",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/log/log-id/1/admin-state",
+      "schema_path": "log/log-id/admin-state",
+      "type": "string",
+      "value": "enable",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "mapped",
+      "normalized_value": true
+    },
+    {
+      "path": "/nokia-conf:configure/log/log-id/1/destination/syslog",
+      "schema_path": "log/log-id/destination/syslog",
+      "type": "string",
+      "value": "b",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/log/log-id/1/source/main",
+      "schema_path": "log/log-id/source/main",
+      "type": "boolean",
+      "value": true,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/log/log-id/1/source/security",
+      "schema_path": "log/log-id/source/security",
+      "type": "boolean",
+      "value": true,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/log/log-id/1/source/change",
+      "schema_path": "log/log-id/source/change",
+      "type": "boolean",
+      "value": true,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/log/log-id/1/time-format",
+      "schema_path": "log/log-id/time-format",
+      "type": "string",
+      "value": "utc",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "management"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/router-name",
+      "schema_path": "router/router-name",
+      "type": "string",
+      "value": "Base",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/autonomous-system",
+      "schema_path": "router/autonomous-system",
+      "type": "integer",
+      "value": 64512,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "mapped",
+      "normalized_value": 64512
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/interface/0/interface-name",
+      "schema_path": "router/interface/interface-name",
+      "type": "string",
+      "value": "system",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/interface/0/ipv4/primary/address",
+      "schema_path": "router/interface/ipv4/primary/address",
+      "type": "string",
+      "value": "192.0.2.3",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "mapped",
+      "normalized_value": "192.0.2.3"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/interface/0/ipv4/primary/prefix-length",
+      "schema_path": "router/interface/ipv4/primary/prefix-length",
+      "type": "integer",
+      "value": 32,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "mapped",
+      "normalized_value": 32
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/interface/0/ipv4/allow-directed-broadcasts",
+      "schema_path": "router/interface/ipv4/allow-directed-broadcasts",
+      "type": "boolean",
+      "value": false,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/interface/1/interface-name",
+      "schema_path": "router/interface/interface-name",
+      "type": "string",
+      "value": "WAN",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/interface/1/ipv4/allow-directed-broadcasts",
+      "schema_path": "router/interface/ipv4/allow-directed-broadcasts",
+      "type": "boolean",
+      "value": false,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/interface/1/ipv6/address/0/ipv6-address",
+      "schema_path": "router/interface/ipv6/address/ipv6-address",
+      "type": "string",
+      "value": "2001:db8::1",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/interface/1/ipv6/address/0/prefix-length",
+      "schema_path": "router/interface/ipv6/address/prefix-length",
+      "type": "integer",
+      "value": 64,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/ipv6/router-advertisement/interface/0/ip-int-name",
+      "schema_path": "router/ipv6/router-advertisement/interface/ip-int-name",
+      "type": "string",
+      "value": "WAN",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/ipv6/router-advertisement/interface/0/current-hop-limit",
+      "schema_path": "router/ipv6/router-advertisement/interface/current-hop-limit",
+      "type": "integer",
+      "value": 64,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/msdp/active-source-limit",
+      "schema_path": "router/msdp/active-source-limit",
+      "type": "integer",
+      "value": 10,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/msdp/peer/0/ip-address",
+      "schema_path": "router/msdp/peer/ip-address",
+      "type": "string",
+      "value": "192.0.2.4",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/msdp/peer/0/authentication-key",
+      "schema_path": "router/msdp/peer/authentication-key",
+      "type": "redacted",
+      "value": null,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "nonempty_in_export": true,
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/msdp/local-address",
+      "schema_path": "router/msdp/local-address",
+      "type": "string",
+      "value": "192.0.2.3",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/bgp/group/0/group-name",
+      "schema_path": "router/bgp/group/group-name",
+      "type": "string",
+      "value": "e",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/bgp/group/0/peer-as",
+      "schema_path": "router/bgp/group/peer-as",
+      "type": "integer",
+      "value": 64513,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "mapped",
+      "normalized_value": 64513
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/bgp/group/0/enforce-first-as",
+      "schema_path": "router/bgp/group/enforce-first-as",
+      "type": "boolean",
+      "value": true,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/bgp/group/0/ttl-security",
+      "schema_path": "router/bgp/group/ttl-security",
+      "type": "integer",
+      "value": 255,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/bgp/group/0/family/ipv4",
+      "schema_path": "router/bgp/group/family/ipv4",
+      "type": "boolean",
+      "value": true,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/bgp/group/0/family/ipv6",
+      "schema_path": "router/bgp/group/family/ipv6",
+      "type": "boolean",
+      "value": true,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/bgp/group/0/prefix-limit/0/family",
+      "schema_path": "router/bgp/group/prefix-limit/family",
+      "type": "string",
+      "value": "ipv4",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/bgp/group/0/prefix-limit/0/maximum",
+      "schema_path": "router/bgp/group/prefix-limit/maximum",
+      "type": "integer",
+      "value": 500,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/bgp/group/0/prefix-limit/0/log-only",
+      "schema_path": "router/bgp/group/prefix-limit/log-only",
+      "type": "boolean",
+      "value": false,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/bgp/group/0/prefix-limit/1/family",
+      "schema_path": "router/bgp/group/prefix-limit/family",
+      "type": "string",
+      "value": "ipv6",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/bgp/group/0/prefix-limit/1/maximum",
+      "schema_path": "router/bgp/group/prefix-limit/maximum",
+      "type": "integer",
+      "value": 500,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/bgp/group/0/prefix-limit/1/log-only",
+      "schema_path": "router/bgp/group/prefix-limit/log-only",
+      "type": "boolean",
+      "value": false,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/bgp/group/1/group-name",
+      "schema_path": "router/bgp/group/group-name",
+      "type": "string",
+      "value": "i",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/bgp/group/1/peer-as",
+      "schema_path": "router/bgp/group/peer-as",
+      "type": "integer",
+      "value": 64512,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "mapped",
+      "normalized_value": 64512
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/bgp/group/1/local-address",
+      "schema_path": "router/bgp/group/local-address",
+      "type": "string",
+      "value": "192.0.2.3",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/bgp/neighbor/0/ip-address",
+      "schema_path": "router/bgp/neighbor/ip-address",
+      "type": "string",
+      "value": "192.0.2.5",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/bgp/neighbor/0/group",
+      "schema_path": "router/bgp/neighbor/group",
+      "type": "string",
+      "value": "e",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/bgp/neighbor/1/ip-address",
+      "schema_path": "router/bgp/neighbor/ip-address",
+      "type": "string",
+      "value": "192.0.2.6",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/bgp/neighbor/1/group",
+      "schema_path": "router/bgp/neighbor/group",
+      "type": "string",
+      "value": "i",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/ldp/tcp-session-parameters/authentication-key",
+      "schema_path": "router/ldp/tcp-session-parameters/authentication-key",
+      "type": "redacted",
+      "value": null,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "nonempty_in_export": true,
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/mpls/shortcut-local-ttl-propagate",
+      "schema_path": "router/mpls/shortcut-local-ttl-propagate",
+      "type": "boolean",
+      "value": false,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/mpls/shortcut-transit-ttl-propagate",
+      "schema_path": "router/mpls/shortcut-transit-ttl-propagate",
+      "type": "boolean",
+      "value": false,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/rsvp/msg-pacing/max-burst",
+      "schema_path": "router/rsvp/msg-pacing/max-burst",
+      "type": "integer",
+      "value": 200,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/rsvp/msg-pacing/period",
+      "schema_path": "router/rsvp/msg-pacing/period",
+      "type": "integer",
+      "value": 200,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/igmp/interface/0/ip-interface-name",
+      "schema_path": "router/igmp/interface/ip-interface-name",
+      "type": "string",
+      "value": "WAN",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/igmp/interface/0/maximum-number-groups",
+      "schema_path": "router/igmp/interface/maximum-number-groups",
+      "type": "integer",
+      "value": 200,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/igmp/interface/0/maximum-number-group-sources",
+      "schema_path": "router/igmp/interface/maximum-number-group-sources",
+      "type": "integer",
+      "value": 400,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/mld/interface/0/ip-interface-name",
+      "schema_path": "router/mld/interface/ip-interface-name",
+      "type": "string",
+      "value": "WAN",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/mld/interface/0/maximum-number-groups",
+      "schema_path": "router/mld/interface/maximum-number-groups",
+      "type": "integer",
+      "value": 200,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/mld/interface/0/maximum-number-group-sources",
+      "schema_path": "router/mld/interface/maximum-number-group-sources",
+      "type": "integer",
+      "value": 400,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/pim/spt-switchover/0/ip-prefix",
+      "schema_path": "router/pim/spt-switchover/ip-prefix",
+      "type": "string",
+      "value": "239.4.4.0/24",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/router/0/pim/spt-switchover/0/threshold",
+      "schema_path": "router/pim/spt-switchover/threshold",
+      "type": "string",
+      "value": "infinity",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/0/service-name",
+      "schema_path": "service/vpls/service-name",
+      "type": "string",
+      "value": "v",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/0/fdb/table/size",
+      "schema_path": "service/vpls/fdb/table/size",
+      "type": "integer",
+      "value": 500,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/0/igmp-snooping/admin-state",
+      "schema_path": "service/vpls/igmp-snooping/admin-state",
+      "type": "string",
+      "value": "enable",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/0/mld-snooping/admin-state",
+      "schema_path": "service/vpls/mld-snooping/admin-state",
+      "type": "string",
+      "value": "enable",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/filter/log/0/log-id",
+      "schema_path": "filter/log/log-id",
+      "type": "integer",
+      "value": 101,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/filter/ip-filter/0/filter-name",
+      "schema_path": "filter/ip-filter/filter-name",
+      "type": "string",
+      "value": "test",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/filter/ip-filter/0/entry/0/entry-id",
+      "schema_path": "filter/ip-filter/entry/entry-id",
+      "type": "integer",
+      "value": 10,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/filter/ip-filter/0/entry/0/action/drop/0",
+      "schema_path": "filter/ip-filter/entry/action/drop",
+      "type": "null",
+      "value": null,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/filter/ip-filter/0/entry/0/log",
+      "schema_path": "filter/ip-filter/entry/log",
+      "type": "integer",
+      "value": 101,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "security"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    }
+  ],
+  "domain_counts": {
+    "control": 41,
+    "data": 57,
+    "management": 66,
+    "security": 42,
+    "services": 4
+  },
+  "common": {
+    "management": {
+      "identity": {
+        "hostname": {
+          "value": null,
+          "source": null,
+          "qualification": "unknown",
+          "effective_status": "unqualified"
+        }
+      },
+      "ssh": {
+        "enabled": {
+          "value": null,
+          "source": null,
+          "qualification": "unknown",
+          "effective_status": "unqualified"
+        },
+        "protocol_version": {
+          "value": null,
+          "source": null,
+          "qualification": "unknown",
+          "effective_status": "unqualified"
+        },
+        "permit_empty_passwords": {
+          "value": null,
+          "source": null,
+          "qualification": "unknown",
+          "effective_status": "unqualified"
+        },
+        "listening_port": {
+          "value": null,
+          "source": null,
+          "qualification": "unknown",
+          "effective_status": "unqualified"
+        }
+      },
+      "telnet_enabled": {
+        "value": false,
+        "source": "/nokia-conf:configure/system/security/telnet-server",
+        "qualification": "observed_in_export",
+        "effective_status": "unqualified"
+      },
+      "ftp_enabled": {
+        "value": false,
+        "source": "/nokia-conf:configure/system/security/ftp-server",
+        "qualification": "observed_in_export",
+        "effective_status": "unqualified"
+      },
+      "ntp": {
+        "enabled": {
+          "value": true,
+          "source": "/nokia-conf:configure/system/time/ntp/admin-state",
+          "qualification": "observed_in_export",
+          "effective_status": "unqualified"
+        },
+        "servers": [
+          {
+            "address": {
+              "value": "192.0.2.10",
+              "source": "/nokia-conf:configure/system/time/ntp/server/0/ip-address",
+              "qualification": "observed_in_export",
+              "effective_status": "unqualified"
+            },
+            "network_instance": {
+              "value": "Base",
+              "source": "/nokia-conf:configure/system/time/ntp/server/0/router-instance",
+              "qualification": "observed_in_export",
+              "effective_status": "unqualified"
+            }
+          }
+        ]
+      },
+      "native_sections": {
+        "system": "/nokia-conf:configure/system",
+        "log": "/nokia-conf:configure/log"
+      }
+    },
+    "control": {
+      "routing_instances": [
+        {
+          "name": {
+            "value": "Base",
+            "source": "/nokia-conf:configure/router/0/router-name",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "autonomous_system": {
+            "value": 64512,
+            "source": "/nokia-conf:configure/router/0/autonomous-system",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "router_id": {
+            "value": null,
+            "source": null,
+            "qualification": "unknown",
+            "effective_status": "unqualified"
+          },
+          "protocols": {
+            "bgp": "/nokia-conf:configure/router/0/bgp",
+            "ldp": "/nokia-conf:configure/router/0/ldp",
+            "mpls": "/nokia-conf:configure/router/0/mpls",
+            "rsvp": "/nokia-conf:configure/router/0/rsvp",
+            "pim": "/nokia-conf:configure/router/0/pim",
+            "igmp": "/nokia-conf:configure/router/0/igmp",
+            "mld": "/nokia-conf:configure/router/0/mld"
+          },
+          "source": "/nokia-conf:configure/router/0",
+          "bgp": {
+            "admin_enabled": {
+              "value": null,
+              "source": null,
+              "qualification": "unknown",
+              "effective_status": "unqualified"
+            },
+            "router_id": {
+              "value": null,
+              "source": null,
+              "qualification": "unknown",
+              "effective_status": "unqualified"
+            },
+            "groups": [
+              {
+                "name": {
+                  "value": "e",
+                  "source": "/nokia-conf:configure/router/0/bgp/group/0/group-name",
+                  "qualification": "observed_in_export",
+                  "effective_status": "unqualified"
+                },
+                "peer_as": {
+                  "value": 64513,
+                  "source": "/nokia-conf:configure/router/0/bgp/group/0/peer-as",
+                  "qualification": "observed_in_export",
+                  "effective_status": "unqualified"
+                },
+                "source": "/nokia-conf:configure/router/0/bgp/group/0"
+              },
+              {
+                "name": {
+                  "value": "i",
+                  "source": "/nokia-conf:configure/router/0/bgp/group/1/group-name",
+                  "qualification": "observed_in_export",
+                  "effective_status": "unqualified"
+                },
+                "peer_as": {
+                  "value": 64512,
+                  "source": "/nokia-conf:configure/router/0/bgp/group/1/peer-as",
+                  "qualification": "observed_in_export",
+                  "effective_status": "unqualified"
+                },
+                "source": "/nokia-conf:configure/router/0/bgp/group/1"
+              }
+            ],
+            "neighbors": [
+              {
+                "address": {
+                  "value": "192.0.2.5",
+                  "source": "/nokia-conf:configure/router/0/bgp/neighbor/0/ip-address",
+                  "qualification": "observed_in_export",
+                  "effective_status": "unqualified"
+                },
+                "group": {
+                  "value": "e",
+                  "source": "/nokia-conf:configure/router/0/bgp/neighbor/0/group",
+                  "qualification": "observed_in_export",
+                  "effective_status": "unqualified"
+                },
+                "peer_as": {
+                  "value": null,
+                  "source": null,
+                  "qualification": "unknown",
+                  "effective_status": "unqualified"
+                },
+                "admin_enabled": {
+                  "value": null,
+                  "source": null,
+                  "qualification": "unknown",
+                  "effective_status": "unqualified"
+                },
+                "source": "/nokia-conf:configure/router/0/bgp/neighbor/0"
+              },
+              {
+                "address": {
+                  "value": "192.0.2.6",
+                  "source": "/nokia-conf:configure/router/0/bgp/neighbor/1/ip-address",
+                  "qualification": "observed_in_export",
+                  "effective_status": "unqualified"
+                },
+                "group": {
+                  "value": "i",
+                  "source": "/nokia-conf:configure/router/0/bgp/neighbor/1/group",
+                  "qualification": "observed_in_export",
+                  "effective_status": "unqualified"
+                },
+                "peer_as": {
+                  "value": null,
+                  "source": null,
+                  "qualification": "unknown",
+                  "effective_status": "unqualified"
+                },
+                "admin_enabled": {
+                  "value": null,
+                  "source": null,
+                  "qualification": "unknown",
+                  "effective_status": "unqualified"
+                },
+                "source": "/nokia-conf:configure/router/0/bgp/neighbor/1"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "data": {
+      "interfaces": [
+        {
+          "name": {
+            "value": "system",
+            "source": "/nokia-conf:configure/router/0/interface/0/interface-name",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "routing_instance": {
+            "value": "Base",
+            "source": "/nokia-conf:configure/router/0/router-name",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "admin_enabled": {
+            "value": null,
+            "source": null,
+            "qualification": "unknown",
+            "effective_status": "unqualified"
+          },
+          "port_reference": {
+            "value": null,
+            "source": null,
+            "qualification": "unknown",
+            "effective_status": "unqualified"
+          },
+          "description": {
+            "value": null,
+            "source": null,
+            "qualification": "unknown",
+            "effective_status": "unqualified"
+          },
+          "ipv4_primary": {
+            "address": {
+              "value": "192.0.2.3",
+              "source": "/nokia-conf:configure/router/0/interface/0/ipv4/primary/address",
+              "qualification": "observed_in_export",
+              "effective_status": "unqualified"
+            },
+            "prefix_length": {
+              "value": 32,
+              "source": "/nokia-conf:configure/router/0/interface/0/ipv4/primary/prefix-length",
+              "qualification": "observed_in_export",
+              "effective_status": "unqualified"
+            }
+          },
+          "source": "/nokia-conf:configure/router/0/interface/0"
+        },
+        {
+          "name": {
+            "value": "WAN",
+            "source": "/nokia-conf:configure/router/0/interface/1/interface-name",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "routing_instance": {
+            "value": "Base",
+            "source": "/nokia-conf:configure/router/0/router-name",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "admin_enabled": {
+            "value": null,
+            "source": null,
+            "qualification": "unknown",
+            "effective_status": "unqualified"
+          },
+          "port_reference": {
+            "value": null,
+            "source": null,
+            "qualification": "unknown",
+            "effective_status": "unqualified"
+          },
+          "description": {
+            "value": null,
+            "source": null,
+            "qualification": "unknown",
+            "effective_status": "unqualified"
+          },
+          "ipv4_primary": {
+            "address": {
+              "value": null,
+              "source": null,
+              "qualification": "unknown",
+              "effective_status": "unqualified"
+            },
+            "prefix_length": {
+              "value": null,
+              "source": null,
+              "qualification": "unknown",
+              "effective_status": "unqualified"
+            }
+          },
+          "source": "/nokia-conf:configure/router/0/interface/1"
+        }
+      ],
+      "ports": [],
+      "lags": [],
+      "filters": [
+        {
+          "kind": "ip-filter",
+          "name": {
+            "value": "test",
+            "source": "/nokia-conf:configure/filter/ip-filter/0/filter-name",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "filter_id": {
+            "value": null,
+            "source": null,
+            "qualification": "unknown",
+            "effective_status": "unqualified"
+          },
+          "entries": [
+            {
+              "id": {
+                "value": 10,
+                "source": "/nokia-conf:configure/filter/ip-filter/0/entry/0/entry-id",
+                "qualification": "observed_in_export",
+                "effective_status": "unqualified"
+              },
+              "source": "/nokia-conf:configure/filter/ip-filter/0/entry/0"
+            }
+          ],
+          "source": "/nokia-conf:configure/filter/ip-filter/0"
+        }
+      ],
+      "services": [
+        {
+          "kind": "vpls",
+          "name": {
+            "value": "v",
+            "source": "/nokia-conf:configure/service/vpls/0/service-name",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "service_id": {
+            "value": null,
+            "source": null,
+            "qualification": "unknown",
+            "effective_status": "unqualified"
+          },
+          "admin_enabled": {
+            "value": null,
+            "source": null,
+            "qualification": "unknown",
+            "effective_status": "unqualified"
+          },
+          "source": "/nokia-conf:configure/service/vpls/0"
+        }
+      ]
+    },
+    "references": [
+      {
+        "source": "/nokia-conf:configure/router/0/bgp/neighbor/0/group",
+        "target_kind": "bgp_group",
+        "target": "e",
+        "status": "observed_target",
+        "candidate_sources": [
+          "/nokia-conf:configure/router/0/bgp/group/0"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/router/0/bgp/neighbor/1/group",
+        "target_kind": "bgp_group",
+        "target": "i",
+        "status": "observed_target",
+        "candidate_sources": [
+          "/nokia-conf:configure/router/0/bgp/group/1"
+        ]
+      }
+    ],
+    "collection_completeness": "unknown",
+    "effective_values_qualified": false,
+    "additional": {
+      "objects": {
+        "users": [
+          {
+            "source": "/nokia-conf:configure/system/security/user-params/local-user/user/0",
+            "schema_path": "system/security/user-params/local-user/user",
+            "identity": {
+              "user-name": "u"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified",
+            "user-name": "u",
+            "password_material_present": null
+          }
+        ],
+        "aaa_servers": [
+          {
+            "source": "/nokia-conf:configure/system/security/aaa/remote-servers/radius/server/0",
+            "schema_path": "system/security/aaa/remote-servers/radius/server",
+            "identity": {
+              "index": 1
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified",
+            "index": 1,
+            "address": "192.0.2.50",
+            "protocol": "radius",
+            "secret_material_present": null
+          },
+          {
+            "source": "/nokia-conf:configure/system/security/aaa/remote-servers/radius/server/1",
+            "schema_path": "system/security/aaa/remote-servers/radius/server",
+            "identity": {
+              "index": 2
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified",
+            "index": 2,
+            "address": "192.0.2.51",
+            "protocol": "radius",
+            "secret_material_present": null
+          }
+        ],
+        "aaa_profiles": [],
+        "snmp_communities": [],
+        "snmp_views": [],
+        "syslog_servers": [
+          {
+            "source": "/nokia-conf:configure/log/syslog/0",
+            "schema_path": "log/syslog",
+            "identity": {
+              "syslog-name": "a"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified",
+            "syslog-name": "a",
+            "address": "192.0.2.1"
+          },
+          {
+            "source": "/nokia-conf:configure/log/syslog/1",
+            "schema_path": "log/syslog",
+            "identity": {
+              "syslog-name": "b"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified",
+            "syslog-name": "b",
+            "address": "192.0.2.2"
+          }
+        ],
+        "log_policies": [
+          {
+            "source": "/nokia-conf:configure/log/log-id/0",
+            "schema_path": "log/log-id",
+            "identity": {
+              "name": "a"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified",
+            "name": "a",
+            "admin-state": "enable",
+            "syslog_reference": "a"
+          },
+          {
+            "source": "/nokia-conf:configure/log/log-id/1",
+            "schema_path": "log/log-id",
+            "identity": {
+              "name": "b"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified",
+            "name": "b",
+            "admin-state": "enable",
+            "syslog_reference": "b"
+          }
+        ],
+        "static_routes": [],
+        "routing_protocols": [],
+        "service_interfaces": [],
+        "service_access_points": [],
+        "sdp": [],
+        "routing_policies": [],
+        "prefix_lists": [],
+        "qos_policies": [],
+        "ipsec_policies": [],
+        "ipsec_transforms": [],
+        "security_filters": [
+          {
+            "source": "/nokia-conf:configure/filter/ip-filter/0",
+            "schema_path": "filter/ip-filter",
+            "identity": {
+              "filter-name": "test"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          }
+        ],
+        "other_entities": [
+          {
+            "source": "/nokia-conf:configure/system/security/ssh/client-mac-list-v2/mac/0",
+            "schema_path": "system/security/ssh/client-mac-list-v2/mac",
+            "identity": {
+              "index": 1
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/system/security/ssh/server-mac-list-v2/mac/0",
+            "schema_path": "system/security/ssh/server-mac-list-v2/mac",
+            "identity": {
+              "index": 1
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/system/security/pki/ca-profile/0",
+            "schema_path": "system/security/pki/ca-profile",
+            "identity": {
+              "ca-profile-name": "ca"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/system/security/cpm-filter/ip-filter/entry/0",
+            "schema_path": "system/security/cpm-filter/ip-filter/entry",
+            "identity": {
+              "entry-id": 10
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/system/time/ntp/server/0",
+            "schema_path": "system/time/ntp/server",
+            "identity": {
+              "ip-address": "192.0.2.10",
+              "router-instance": "Base"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/system/time/ntp/authentication-key/0",
+            "schema_path": "system/time/ntp/authentication-key",
+            "identity": {
+              "key-id": 1
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/system/transmission-profile/0",
+            "schema_path": "system/transmission-profile",
+            "identity": {
+              "name": "ocsp-t"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/router/0",
+            "schema_path": "router",
+            "identity": {
+              "router-name": "Base"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/router/0/interface/0",
+            "schema_path": "router/interface",
+            "identity": {
+              "interface-name": "system"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/router/0/interface/1",
+            "schema_path": "router/interface",
+            "identity": {
+              "interface-name": "WAN"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/router/0/interface/1/ipv6/address/0",
+            "schema_path": "router/interface/ipv6/address",
+            "identity": {
+              "ipv6-address": "2001:db8::1"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/router/0/ipv6/router-advertisement/interface/0",
+            "schema_path": "router/ipv6/router-advertisement/interface",
+            "identity": {
+              "ip-int-name": "WAN"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/router/0/msdp/peer/0",
+            "schema_path": "router/msdp/peer",
+            "identity": null,
+            "identity_status": "unknown",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/router/0/bgp/group/0",
+            "schema_path": "router/bgp/group",
+            "identity": {
+              "group-name": "e"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/router/0/bgp/group/0/prefix-limit/0",
+            "schema_path": "router/bgp/group/prefix-limit",
+            "identity": {
+              "family": "ipv4"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/router/0/bgp/group/0/prefix-limit/1",
+            "schema_path": "router/bgp/group/prefix-limit",
+            "identity": {
+              "family": "ipv6"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/router/0/bgp/group/1",
+            "schema_path": "router/bgp/group",
+            "identity": {
+              "group-name": "i"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/router/0/bgp/neighbor/0",
+            "schema_path": "router/bgp/neighbor",
+            "identity": {
+              "ip-address": "192.0.2.5"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/router/0/bgp/neighbor/1",
+            "schema_path": "router/bgp/neighbor",
+            "identity": {
+              "ip-address": "192.0.2.6"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/router/0/igmp/interface/0",
+            "schema_path": "router/igmp/interface",
+            "identity": {
+              "ip-interface-name": "WAN"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/router/0/mld/interface/0",
+            "schema_path": "router/mld/interface",
+            "identity": {
+              "ip-interface-name": "WAN"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/router/0/pim/spt-switchover/0",
+            "schema_path": "router/pim/spt-switchover",
+            "identity": {
+              "ip-prefix": "239.4.4.0/24"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/0",
+            "schema_path": "service/vpls",
+            "identity": {
+              "service-name": "v"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/filter/log/0",
+            "schema_path": "filter/log",
+            "identity": {
+              "log-id": 101
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/filter/ip-filter/0/entry/0",
+            "schema_path": "filter/ip-filter/entry",
+            "identity": {
+              "entry-id": 10
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          }
+        ]
+      },
+      "references": [
+        {
+          "source": "/nokia-conf:configure/log/log-id/0",
+          "target_kind": "syslog_server",
+          "target": "a",
+          "candidate_sources": [
+            "/nokia-conf:configure/log/syslog/0"
+          ],
+          "status": "observed_target"
+        },
+        {
+          "source": "/nokia-conf:configure/log/log-id/1",
+          "target_kind": "syslog_server",
+          "target": "b",
+          "candidate_sources": [
+            "/nokia-conf:configure/log/syslog/1"
+          ],
+          "status": "observed_target"
+        }
+      ],
+      "completeness": "unknown",
+      "note": "Native facts are the full structural representation; semantic records are selective views."
+    }
+  },
+  "inventory": {
+    "sections": [
+      {
+        "name": "system",
+        "source": "/nokia-conf:configure/system",
+        "domains": [
+          "management"
+        ]
+      },
+      {
+        "name": "log",
+        "source": "/nokia-conf:configure/log",
+        "domains": [
+          "management"
+        ]
+      },
+      {
+        "name": "router",
+        "source": "/nokia-conf:configure/router",
+        "domains": [
+          "data"
+        ]
+      },
+      {
+        "name": "service",
+        "source": "/nokia-conf:configure/service",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "name": "filter",
+        "source": "/nokia-conf:configure/filter",
+        "domains": [
+          "data",
+          "security"
+        ]
+      }
+    ],
+    "collections": [
+      {
+        "source": "/nokia-conf:configure/system/security/user-params/local-user/user",
+        "schema_path": "system/security/user-params/local-user/user",
+        "count": 1,
+        "identity_keys": [
+          "user-name"
+        ],
+        "domains": [
+          "management",
+          "security"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/system/security/user-params/authentication-order/order",
+        "schema_path": "system/security/user-params/authentication-order/order",
+        "count": 2,
+        "identity_keys": [],
+        "domains": [
+          "management",
+          "security"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/system/security/aaa/remote-servers/radius/server",
+        "schema_path": "system/security/aaa/remote-servers/radius/server",
+        "count": 2,
+        "identity_keys": [
+          "index"
+        ],
+        "domains": [
+          "management",
+          "security"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/system/security/ssh/client-mac-list-v2/mac",
+        "schema_path": "system/security/ssh/client-mac-list-v2/mac",
+        "count": 1,
+        "identity_keys": [
+          "index"
+        ],
+        "domains": [
+          "management",
+          "security"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/system/security/ssh/server-mac-list-v2/mac",
+        "schema_path": "system/security/ssh/server-mac-list-v2/mac",
+        "count": 1,
+        "identity_keys": [
+          "index"
+        ],
+        "domains": [
+          "management",
+          "security"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/system/security/pki/ca-profile",
+        "schema_path": "system/security/pki/ca-profile",
+        "count": 1,
+        "identity_keys": [
+          "ca-profile-name"
+        ],
+        "domains": [
+          "management",
+          "security"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/system/security/cpm-filter/ip-filter/entry",
+        "schema_path": "system/security/cpm-filter/ip-filter/entry",
+        "count": 1,
+        "identity_keys": [
+          "entry-id"
+        ],
+        "domains": [
+          "control",
+          "management",
+          "security"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/system/security/cpm-filter/ip-filter/entry/0/action/drop",
+        "schema_path": "system/security/cpm-filter/ip-filter/entry/action/drop",
+        "count": 1,
+        "identity_keys": [],
+        "domains": [
+          "control",
+          "management",
+          "security"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/system/time/ntp/server",
+        "schema_path": "system/time/ntp/server",
+        "count": 1,
+        "identity_keys": [
+          "ip-address",
+          "router-instance"
+        ],
+        "domains": [
+          "management"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/system/time/ntp/authentication-key",
+        "schema_path": "system/time/ntp/authentication-key",
+        "count": 1,
+        "identity_keys": [
+          "key-id"
+        ],
+        "domains": [
+          "management"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/system/transmission-profile",
+        "schema_path": "system/transmission-profile",
+        "count": 1,
+        "identity_keys": [
+          "name"
+        ],
+        "domains": [
+          "management"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/log/syslog",
+        "schema_path": "log/syslog",
+        "count": 2,
+        "identity_keys": [
+          "syslog-name"
+        ],
+        "domains": [
+          "management"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/log/log-id",
+        "schema_path": "log/log-id",
+        "count": 2,
+        "identity_keys": [
+          "name"
+        ],
+        "domains": [
+          "management"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/router",
+        "schema_path": "router",
+        "count": 1,
+        "identity_keys": [
+          "router-name"
+        ],
+        "domains": [
+          "data"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/router/0/interface",
+        "schema_path": "router/interface",
+        "count": 2,
+        "identity_keys": [
+          "interface-name"
+        ],
+        "domains": [
+          "data"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/router/0/interface/1/ipv6/address",
+        "schema_path": "router/interface/ipv6/address",
+        "count": 1,
+        "identity_keys": [
+          "ipv6-address"
+        ],
+        "domains": [
+          "data"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/router/0/ipv6/router-advertisement/interface",
+        "schema_path": "router/ipv6/router-advertisement/interface",
+        "count": 1,
+        "identity_keys": [
+          "ip-int-name"
+        ],
+        "domains": [
+          "data"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/router/0/msdp/peer",
+        "schema_path": "router/msdp/peer",
+        "count": 1,
+        "identity_keys": [],
+        "domains": [
+          "control",
+          "data"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/router/0/bgp/group",
+        "schema_path": "router/bgp/group",
+        "count": 2,
+        "identity_keys": [
+          "group-name"
+        ],
+        "domains": [
+          "control",
+          "data"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/router/0/bgp/group/0/prefix-limit",
+        "schema_path": "router/bgp/group/prefix-limit",
+        "count": 2,
+        "identity_keys": [
+          "family"
+        ],
+        "domains": [
+          "control",
+          "data"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/router/0/bgp/neighbor",
+        "schema_path": "router/bgp/neighbor",
+        "count": 2,
+        "identity_keys": [
+          "ip-address"
+        ],
+        "domains": [
+          "control",
+          "data"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/router/0/igmp/interface",
+        "schema_path": "router/igmp/interface",
+        "count": 1,
+        "identity_keys": [
+          "ip-interface-name"
+        ],
+        "domains": [
+          "control",
+          "data"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/router/0/mld/interface",
+        "schema_path": "router/mld/interface",
+        "count": 1,
+        "identity_keys": [
+          "ip-interface-name"
+        ],
+        "domains": [
+          "control",
+          "data"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/router/0/pim/spt-switchover",
+        "schema_path": "router/pim/spt-switchover",
+        "count": 1,
+        "identity_keys": [
+          "ip-prefix"
+        ],
+        "domains": [
+          "control",
+          "data"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls",
+        "schema_path": "service/vpls",
+        "count": 1,
+        "identity_keys": [
+          "service-name"
+        ],
+        "domains": [
+          "data",
+          "services"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/filter/log",
+        "schema_path": "filter/log",
+        "count": 1,
+        "identity_keys": [
+          "log-id"
+        ],
+        "domains": [
+          "data",
+          "security"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/filter/ip-filter",
+        "schema_path": "filter/ip-filter",
+        "count": 1,
+        "identity_keys": [
+          "filter-name"
+        ],
+        "domains": [
+          "data",
+          "security"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/filter/ip-filter/0/entry",
+        "schema_path": "filter/ip-filter/entry",
+        "count": 1,
+        "identity_keys": [
+          "entry-id"
+        ],
+        "domains": [
+          "data",
+          "security"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/filter/ip-filter/0/entry/0/action/drop",
+        "schema_path": "filter/ip-filter/entry/action/drop",
+        "count": 1,
+        "identity_keys": [],
+        "domains": [
+          "data",
+          "security"
+        ],
+        "completeness": "unknown"
+      }
+    ],
+    "entities": [
+      {
+        "source": "/nokia-conf:configure/system/security/user-params/local-user/user/0",
+        "schema_path": "system/security/user-params/local-user/user",
+        "identity": {
+          "user-name": "u"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "management",
+          "security"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/system/security/aaa/remote-servers/radius/server/0",
+        "schema_path": "system/security/aaa/remote-servers/radius/server",
+        "identity": {
+          "index": 1
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "management",
+          "security"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/system/security/aaa/remote-servers/radius/server/1",
+        "schema_path": "system/security/aaa/remote-servers/radius/server",
+        "identity": {
+          "index": 2
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "management",
+          "security"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/system/security/ssh/client-mac-list-v2/mac/0",
+        "schema_path": "system/security/ssh/client-mac-list-v2/mac",
+        "identity": {
+          "index": 1
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "management",
+          "security"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/system/security/ssh/server-mac-list-v2/mac/0",
+        "schema_path": "system/security/ssh/server-mac-list-v2/mac",
+        "identity": {
+          "index": 1
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "management",
+          "security"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/system/security/pki/ca-profile/0",
+        "schema_path": "system/security/pki/ca-profile",
+        "identity": {
+          "ca-profile-name": "ca"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "management",
+          "security"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/system/security/cpm-filter/ip-filter/entry/0",
+        "schema_path": "system/security/cpm-filter/ip-filter/entry",
+        "identity": {
+          "entry-id": 10
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "control",
+          "management",
+          "security"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/system/time/ntp/server/0",
+        "schema_path": "system/time/ntp/server",
+        "identity": {
+          "ip-address": "192.0.2.10",
+          "router-instance": "Base"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "management"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/system/time/ntp/authentication-key/0",
+        "schema_path": "system/time/ntp/authentication-key",
+        "identity": {
+          "key-id": 1
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "management"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/system/transmission-profile/0",
+        "schema_path": "system/transmission-profile",
+        "identity": {
+          "name": "ocsp-t"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "management"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/log/syslog/0",
+        "schema_path": "log/syslog",
+        "identity": {
+          "syslog-name": "a"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "management"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/log/syslog/1",
+        "schema_path": "log/syslog",
+        "identity": {
+          "syslog-name": "b"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "management"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/log/log-id/0",
+        "schema_path": "log/log-id",
+        "identity": {
+          "name": "a"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "management"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/log/log-id/1",
+        "schema_path": "log/log-id",
+        "identity": {
+          "name": "b"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "management"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/router/0",
+        "schema_path": "router",
+        "identity": {
+          "router-name": "Base"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/router/0/interface/0",
+        "schema_path": "router/interface",
+        "identity": {
+          "interface-name": "system"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/router/0/interface/1",
+        "schema_path": "router/interface",
+        "identity": {
+          "interface-name": "WAN"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/router/0/interface/1/ipv6/address/0",
+        "schema_path": "router/interface/ipv6/address",
+        "identity": {
+          "ipv6-address": "2001:db8::1"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/router/0/ipv6/router-advertisement/interface/0",
+        "schema_path": "router/ipv6/router-advertisement/interface",
+        "identity": {
+          "ip-int-name": "WAN"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/router/0/msdp/peer/0",
+        "schema_path": "router/msdp/peer",
+        "identity": null,
+        "identity_status": "unknown",
+        "scope": "configuration_export",
+        "domains": [
+          "control",
+          "data"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/router/0/bgp/group/0",
+        "schema_path": "router/bgp/group",
+        "identity": {
+          "group-name": "e"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "control",
+          "data"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/router/0/bgp/group/0/prefix-limit/0",
+        "schema_path": "router/bgp/group/prefix-limit",
+        "identity": {
+          "family": "ipv4"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "control",
+          "data"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/router/0/bgp/group/0/prefix-limit/1",
+        "schema_path": "router/bgp/group/prefix-limit",
+        "identity": {
+          "family": "ipv6"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "control",
+          "data"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/router/0/bgp/group/1",
+        "schema_path": "router/bgp/group",
+        "identity": {
+          "group-name": "i"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "control",
+          "data"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/router/0/bgp/neighbor/0",
+        "schema_path": "router/bgp/neighbor",
+        "identity": {
+          "ip-address": "192.0.2.5"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "control",
+          "data"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/router/0/bgp/neighbor/1",
+        "schema_path": "router/bgp/neighbor",
+        "identity": {
+          "ip-address": "192.0.2.6"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "control",
+          "data"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/router/0/igmp/interface/0",
+        "schema_path": "router/igmp/interface",
+        "identity": {
+          "ip-interface-name": "WAN"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "control",
+          "data"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/router/0/mld/interface/0",
+        "schema_path": "router/mld/interface",
+        "identity": {
+          "ip-interface-name": "WAN"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "control",
+          "data"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/router/0/pim/spt-switchover/0",
+        "schema_path": "router/pim/spt-switchover",
+        "identity": {
+          "ip-prefix": "239.4.4.0/24"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "control",
+          "data"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/0",
+        "schema_path": "service/vpls",
+        "identity": {
+          "service-name": "v"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/filter/log/0",
+        "schema_path": "filter/log",
+        "identity": {
+          "log-id": 101
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "security"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/filter/ip-filter/0",
+        "schema_path": "filter/ip-filter",
+        "identity": {
+          "filter-name": "test"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "security"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/filter/ip-filter/0/entry/0",
+        "schema_path": "filter/ip-filter/entry",
+        "identity": {
+          "entry-id": 10
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "security"
+        ]
+      }
+    ]
+  },
+  "documented_defaults": [
+    {
+      "schema_path": "system/security/ssh/server-admin-state",
+      "yang_default": "enable",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-system-security-ssh.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "system/security/ssh/permit-empty-passwords",
+      "yang_default": true,
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-system-security-ssh.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "system/security/ssh/preserve-key",
+      "yang_default": false,
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-system-security-ssh.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "system/security/ssh/listening-port",
+      "yang_default": 22,
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-system-security-ssh.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "system/security/ssh/version",
+      "yang_default": "2",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-system-security-ssh.yang",
+      "status": "obsolete",
+      "applied": false
+    },
+    {
+      "schema_path": "system/security/telnet-server",
+      "yang_default": false,
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-system-security.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "system/security/ftp-server",
+      "yang_default": false,
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-system-security.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "system/time/ntp/admin-state",
+      "yang_default": "disable",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-system-time.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "router/bgp/admin-state",
+      "yang_default": "enable",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-router-bgp.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "router/bgp/group/admin-state",
+      "yang_default": "enable",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-router-bgp.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "router/bgp/neighbor/admin-state",
+      "yang_default": "enable",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-router-bgp.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "router/ospf/admin-state",
+      "yang_default": "disable",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-router-ospf.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "router/isis/admin-state",
+      "yang_default": "disable",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-router-isis.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "service/vprn/admin-state",
+      "yang_default": "disable",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-svc-vprn.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "lag/admin-state",
+      "yang_default": "disable",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-lag.yang",
+      "status": "current",
+      "applied": false
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "EXPORT_ORIGIN_COMPLETENESS_RELEASE_UNVERIFIED",
+      "paths": [
+        "/nokia-conf:configure"
+      ]
+    },
+    {
+      "code": "MISSING_VALUES_NOT_INFERRED",
+      "paths": [
+        "/nokia-conf:configure"
+      ]
+    }
+  ],
+  "statistics": {
+    "nodes_visited": 244,
+    "fact_records": 123,
+    "redacted_subtrees": 3,
+    "typed_fact_records": 14,
+    "unqualified_fact_records": 109,
+    "invalid_or_unsupported_fact_records": 0,
+    "identified_entities": 32
+  },
+  "limitations": {
+    "yang_full_validation": false,
+    "inheritance_resolved": false,
+    "operational_state_verified": false,
+    "router_contract_v1_validated": false,
+    "secret_redaction_guaranteed": false
+  }
+}

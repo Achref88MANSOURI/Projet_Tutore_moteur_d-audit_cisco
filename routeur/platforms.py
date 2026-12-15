@@ -27,6 +27,16 @@ def candidate_families(text):
     if not isinstance(text, str):
         return ()
     text = text.removeprefix('\ufeff')
+    if text.lstrip().startswith('{'):
+        from nokia.core import ROOT, ConfigError, load
+
+        if ROOT in text or '\\' in text:
+            try:
+                load(text.encode('utf-8'), reject_aliases=True)
+            except (ConfigError, UnicodeError):
+                pass
+            else:
+                return ('nokia_sros',)
     junos = bool(re.search(r'<(?:\w+:)?configuration(?:\s|>)', text) or _JUNOS.search(text))
     huawei = is_huawei(text)
     ios = bool(_IOS_COMMAND.search(text))

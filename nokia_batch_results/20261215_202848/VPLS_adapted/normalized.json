@@ -1,0 +1,3172 @@
+{
+  "schema_version": "1.0.0",
+  "source": {
+    "format": "nokia-sros-native-json",
+    "target_release": "25.7",
+    "observed_release": null,
+    "datastore": "unknown",
+    "completeness": "unknown",
+    "sha256": "e65c42c325565ecb7eb678efd20417be52b75ccad7ee8165fd3a9c1c3a0c4f8a"
+  },
+  "native": {
+    "nokia-conf:configure": {
+      "port": [
+        {
+          "port-id": "1/1/c1/1",
+          "ethernet": {
+            "mode": "hybrid"
+          }
+        },
+        {
+          "port-id": "1/1/c2/1",
+          "ethernet": {
+            "mode": "hybrid"
+          }
+        }
+      ],
+      "service": {
+        "sdp": [
+          {
+            "sdp-id": 1,
+            "admin-state": "enable",
+            "delivery-type": "mpls",
+            "ldp": true,
+            "far-end": {
+              "ip-address": "99.99.99.1"
+            }
+          }
+        ],
+        "vpls": [
+          {
+            "service-name": "service1",
+            "service-id": 1,
+            "description": "aa",
+            "customer": "1",
+            "spoke-sdp": [
+              {
+                "sdp-bind-id": "1:1",
+                "description": "This Is MPLS-Params-01 PlaceHolder-1-"
+              }
+            ],
+            "sap": [
+              {
+                "sap-id": "1/1/c2/1:1",
+                "description": "This Is MPLS-Params-02 PlaceHolder-1-"
+              }
+            ]
+          },
+          {
+            "service-name": "service2",
+            "service-id": 2,
+            "description": "aa",
+            "customer": "1",
+            "spoke-sdp": [
+              {
+                "sdp-bind-id": "1:2",
+                "description": "This Is MPLS-Params-01 PlaceHolder-2-"
+              }
+            ],
+            "sap": [
+              {
+                "sap-id": "1/1/c2/1:2",
+                "description": "This Is MPLS-Params-02 PlaceHolder-2-"
+              }
+            ]
+          },
+          {
+            "service-name": "service3",
+            "service-id": 3,
+            "description": "aa",
+            "customer": "1",
+            "spoke-sdp": [
+              {
+                "sdp-bind-id": "1:3",
+                "description": "This Is MPLS-Params-01 PlaceHolder-3-"
+              }
+            ],
+            "sap": [
+              {
+                "sap-id": "1/1/c2/1:3",
+                "description": "This Is MPLS-Params-02 PlaceHolder-3-"
+              }
+            ]
+          },
+          {
+            "service-name": "service4",
+            "service-id": 4,
+            "description": "aa",
+            "customer": "1",
+            "spoke-sdp": [
+              {
+                "sdp-bind-id": "1:4",
+                "description": "This Is MPLS-Params-01 PlaceHolder-4-"
+              }
+            ],
+            "sap": [
+              {
+                "sap-id": "1/1/c2/1:4",
+                "description": "This Is MPLS-Params-02 PlaceHolder-4-"
+              }
+            ]
+          },
+          {
+            "service-name": "service5",
+            "service-id": 5,
+            "description": "aa",
+            "customer": "1",
+            "spoke-sdp": [
+              {
+                "sdp-bind-id": "1:5",
+                "description": "This Is MPLS-Params-01 PlaceHolder-5-"
+              }
+            ],
+            "sap": [
+              {
+                "sap-id": "1/1/c2/1:5",
+                "description": "This Is MPLS-Params-02 PlaceHolder-5-"
+              }
+            ]
+          },
+          {
+            "service-name": "service6",
+            "service-id": 6,
+            "description": "aa",
+            "customer": "1",
+            "spoke-sdp": [
+              {
+                "sdp-bind-id": "1:6",
+                "description": "This Is MPLS-Params-01 PlaceHolder-6-"
+              }
+            ],
+            "sap": [
+              {
+                "sap-id": "1/1/c2/1:6",
+                "description": "This Is MPLS-Params-02 PlaceHolder-6-"
+              }
+            ]
+          },
+          {
+            "service-name": "service7",
+            "service-id": 7,
+            "description": "aa",
+            "customer": "1",
+            "spoke-sdp": [
+              {
+                "sdp-bind-id": "1:7",
+                "description": "This Is MPLS-Params-01 PlaceHolder-7-"
+              }
+            ],
+            "sap": [
+              {
+                "sap-id": "1/1/c2/1:7",
+                "description": "This Is MPLS-Params-02 PlaceHolder-7-"
+              }
+            ]
+          },
+          {
+            "service-name": "service8",
+            "service-id": 8,
+            "description": "aa",
+            "customer": "1",
+            "spoke-sdp": [
+              {
+                "sdp-bind-id": "1:8",
+                "description": "This Is MPLS-Params-01 PlaceHolder-8-"
+              }
+            ],
+            "sap": [
+              {
+                "sap-id": "1/1/c2/1:8",
+                "description": "This Is MPLS-Params-02 PlaceHolder-8-"
+              }
+            ]
+          },
+          {
+            "service-name": "service9",
+            "service-id": 9,
+            "description": "aa",
+            "customer": "1",
+            "spoke-sdp": [
+              {
+                "sdp-bind-id": "1:9",
+                "description": "This Is MPLS-Params-01 PlaceHolder-9-"
+              }
+            ],
+            "sap": [
+              {
+                "sap-id": "1/1/c2/1:9",
+                "description": "This Is MPLS-Params-02 PlaceHolder-9-"
+              }
+            ]
+          },
+          {
+            "service-name": "service10",
+            "service-id": 10,
+            "description": "aa",
+            "customer": "1",
+            "spoke-sdp": [
+              {
+                "sdp-bind-id": "1:10",
+                "description": "This Is MPLS-Params-01 PlaceHolder-10-"
+              }
+            ],
+            "sap": [
+              {
+                "sap-id": "1/1/c2/1:10",
+                "description": "This Is MPLS-Params-02 PlaceHolder-10-"
+              }
+            ]
+          }
+        ],
+        "customer": [
+          {
+            "customer-name": "1",
+            "customer-id": 1
+          }
+        ]
+      }
+    }
+  },
+  "facts": [
+    {
+      "path": "/nokia-conf:configure/port/0/port-id",
+      "schema_path": "port/port-id",
+      "type": "string",
+      "value": "1/1/c1/1",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/port/0/ethernet/mode",
+      "schema_path": "port/ethernet/mode",
+      "type": "string",
+      "value": "hybrid",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/port/1/port-id",
+      "schema_path": "port/port-id",
+      "type": "string",
+      "value": "1/1/c2/1",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/port/1/ethernet/mode",
+      "schema_path": "port/ethernet/mode",
+      "type": "string",
+      "value": "hybrid",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/sdp/0/sdp-id",
+      "schema_path": "service/sdp/sdp-id",
+      "type": "integer",
+      "value": 1,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/sdp/0/admin-state",
+      "schema_path": "service/sdp/admin-state",
+      "type": "string",
+      "value": "enable",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/sdp/0/delivery-type",
+      "schema_path": "service/sdp/delivery-type",
+      "type": "string",
+      "value": "mpls",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/sdp/0/ldp",
+      "schema_path": "service/sdp/ldp",
+      "type": "boolean",
+      "value": true,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "control",
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/sdp/0/far-end/ip-address",
+      "schema_path": "service/sdp/far-end/ip-address",
+      "type": "string",
+      "value": "99.99.99.1",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/0/service-name",
+      "schema_path": "service/vpls/service-name",
+      "type": "string",
+      "value": "service1",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/0/service-id",
+      "schema_path": "service/vpls/service-id",
+      "type": "integer",
+      "value": 1,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/0/description",
+      "schema_path": "service/vpls/description",
+      "type": "string",
+      "value": "aa",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/0/customer",
+      "schema_path": "service/vpls/customer",
+      "type": "string",
+      "value": "1",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/0/spoke-sdp/0/sdp-bind-id",
+      "schema_path": "service/vpls/spoke-sdp/sdp-bind-id",
+      "type": "string",
+      "value": "1:1",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/0/spoke-sdp/0/description",
+      "schema_path": "service/vpls/spoke-sdp/description",
+      "type": "string",
+      "value": "This Is MPLS-Params-01 PlaceHolder-1-",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/0/sap/0/sap-id",
+      "schema_path": "service/vpls/sap/sap-id",
+      "type": "string",
+      "value": "1/1/c2/1:1",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/0/sap/0/description",
+      "schema_path": "service/vpls/sap/description",
+      "type": "string",
+      "value": "This Is MPLS-Params-02 PlaceHolder-1-",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/1/service-name",
+      "schema_path": "service/vpls/service-name",
+      "type": "string",
+      "value": "service2",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/1/service-id",
+      "schema_path": "service/vpls/service-id",
+      "type": "integer",
+      "value": 2,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/1/description",
+      "schema_path": "service/vpls/description",
+      "type": "string",
+      "value": "aa",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/1/customer",
+      "schema_path": "service/vpls/customer",
+      "type": "string",
+      "value": "1",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/1/spoke-sdp/0/sdp-bind-id",
+      "schema_path": "service/vpls/spoke-sdp/sdp-bind-id",
+      "type": "string",
+      "value": "1:2",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/1/spoke-sdp/0/description",
+      "schema_path": "service/vpls/spoke-sdp/description",
+      "type": "string",
+      "value": "This Is MPLS-Params-01 PlaceHolder-2-",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/1/sap/0/sap-id",
+      "schema_path": "service/vpls/sap/sap-id",
+      "type": "string",
+      "value": "1/1/c2/1:2",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/1/sap/0/description",
+      "schema_path": "service/vpls/sap/description",
+      "type": "string",
+      "value": "This Is MPLS-Params-02 PlaceHolder-2-",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/2/service-name",
+      "schema_path": "service/vpls/service-name",
+      "type": "string",
+      "value": "service3",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/2/service-id",
+      "schema_path": "service/vpls/service-id",
+      "type": "integer",
+      "value": 3,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/2/description",
+      "schema_path": "service/vpls/description",
+      "type": "string",
+      "value": "aa",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/2/customer",
+      "schema_path": "service/vpls/customer",
+      "type": "string",
+      "value": "1",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/2/spoke-sdp/0/sdp-bind-id",
+      "schema_path": "service/vpls/spoke-sdp/sdp-bind-id",
+      "type": "string",
+      "value": "1:3",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/2/spoke-sdp/0/description",
+      "schema_path": "service/vpls/spoke-sdp/description",
+      "type": "string",
+      "value": "This Is MPLS-Params-01 PlaceHolder-3-",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/2/sap/0/sap-id",
+      "schema_path": "service/vpls/sap/sap-id",
+      "type": "string",
+      "value": "1/1/c2/1:3",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/2/sap/0/description",
+      "schema_path": "service/vpls/sap/description",
+      "type": "string",
+      "value": "This Is MPLS-Params-02 PlaceHolder-3-",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/3/service-name",
+      "schema_path": "service/vpls/service-name",
+      "type": "string",
+      "value": "service4",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/3/service-id",
+      "schema_path": "service/vpls/service-id",
+      "type": "integer",
+      "value": 4,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/3/description",
+      "schema_path": "service/vpls/description",
+      "type": "string",
+      "value": "aa",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/3/customer",
+      "schema_path": "service/vpls/customer",
+      "type": "string",
+      "value": "1",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/3/spoke-sdp/0/sdp-bind-id",
+      "schema_path": "service/vpls/spoke-sdp/sdp-bind-id",
+      "type": "string",
+      "value": "1:4",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/3/spoke-sdp/0/description",
+      "schema_path": "service/vpls/spoke-sdp/description",
+      "type": "string",
+      "value": "This Is MPLS-Params-01 PlaceHolder-4-",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/3/sap/0/sap-id",
+      "schema_path": "service/vpls/sap/sap-id",
+      "type": "string",
+      "value": "1/1/c2/1:4",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/3/sap/0/description",
+      "schema_path": "service/vpls/sap/description",
+      "type": "string",
+      "value": "This Is MPLS-Params-02 PlaceHolder-4-",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/4/service-name",
+      "schema_path": "service/vpls/service-name",
+      "type": "string",
+      "value": "service5",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/4/service-id",
+      "schema_path": "service/vpls/service-id",
+      "type": "integer",
+      "value": 5,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/4/description",
+      "schema_path": "service/vpls/description",
+      "type": "string",
+      "value": "aa",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/4/customer",
+      "schema_path": "service/vpls/customer",
+      "type": "string",
+      "value": "1",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/4/spoke-sdp/0/sdp-bind-id",
+      "schema_path": "service/vpls/spoke-sdp/sdp-bind-id",
+      "type": "string",
+      "value": "1:5",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/4/spoke-sdp/0/description",
+      "schema_path": "service/vpls/spoke-sdp/description",
+      "type": "string",
+      "value": "This Is MPLS-Params-01 PlaceHolder-5-",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/4/sap/0/sap-id",
+      "schema_path": "service/vpls/sap/sap-id",
+      "type": "string",
+      "value": "1/1/c2/1:5",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/4/sap/0/description",
+      "schema_path": "service/vpls/sap/description",
+      "type": "string",
+      "value": "This Is MPLS-Params-02 PlaceHolder-5-",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/5/service-name",
+      "schema_path": "service/vpls/service-name",
+      "type": "string",
+      "value": "service6",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/5/service-id",
+      "schema_path": "service/vpls/service-id",
+      "type": "integer",
+      "value": 6,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/5/description",
+      "schema_path": "service/vpls/description",
+      "type": "string",
+      "value": "aa",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/5/customer",
+      "schema_path": "service/vpls/customer",
+      "type": "string",
+      "value": "1",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/5/spoke-sdp/0/sdp-bind-id",
+      "schema_path": "service/vpls/spoke-sdp/sdp-bind-id",
+      "type": "string",
+      "value": "1:6",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/5/spoke-sdp/0/description",
+      "schema_path": "service/vpls/spoke-sdp/description",
+      "type": "string",
+      "value": "This Is MPLS-Params-01 PlaceHolder-6-",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/5/sap/0/sap-id",
+      "schema_path": "service/vpls/sap/sap-id",
+      "type": "string",
+      "value": "1/1/c2/1:6",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/5/sap/0/description",
+      "schema_path": "service/vpls/sap/description",
+      "type": "string",
+      "value": "This Is MPLS-Params-02 PlaceHolder-6-",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/6/service-name",
+      "schema_path": "service/vpls/service-name",
+      "type": "string",
+      "value": "service7",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/6/service-id",
+      "schema_path": "service/vpls/service-id",
+      "type": "integer",
+      "value": 7,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/6/description",
+      "schema_path": "service/vpls/description",
+      "type": "string",
+      "value": "aa",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/6/customer",
+      "schema_path": "service/vpls/customer",
+      "type": "string",
+      "value": "1",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/6/spoke-sdp/0/sdp-bind-id",
+      "schema_path": "service/vpls/spoke-sdp/sdp-bind-id",
+      "type": "string",
+      "value": "1:7",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/6/spoke-sdp/0/description",
+      "schema_path": "service/vpls/spoke-sdp/description",
+      "type": "string",
+      "value": "This Is MPLS-Params-01 PlaceHolder-7-",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/6/sap/0/sap-id",
+      "schema_path": "service/vpls/sap/sap-id",
+      "type": "string",
+      "value": "1/1/c2/1:7",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/6/sap/0/description",
+      "schema_path": "service/vpls/sap/description",
+      "type": "string",
+      "value": "This Is MPLS-Params-02 PlaceHolder-7-",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/7/service-name",
+      "schema_path": "service/vpls/service-name",
+      "type": "string",
+      "value": "service8",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/7/service-id",
+      "schema_path": "service/vpls/service-id",
+      "type": "integer",
+      "value": 8,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/7/description",
+      "schema_path": "service/vpls/description",
+      "type": "string",
+      "value": "aa",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/7/customer",
+      "schema_path": "service/vpls/customer",
+      "type": "string",
+      "value": "1",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/7/spoke-sdp/0/sdp-bind-id",
+      "schema_path": "service/vpls/spoke-sdp/sdp-bind-id",
+      "type": "string",
+      "value": "1:8",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/7/spoke-sdp/0/description",
+      "schema_path": "service/vpls/spoke-sdp/description",
+      "type": "string",
+      "value": "This Is MPLS-Params-01 PlaceHolder-8-",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/7/sap/0/sap-id",
+      "schema_path": "service/vpls/sap/sap-id",
+      "type": "string",
+      "value": "1/1/c2/1:8",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/7/sap/0/description",
+      "schema_path": "service/vpls/sap/description",
+      "type": "string",
+      "value": "This Is MPLS-Params-02 PlaceHolder-8-",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/8/service-name",
+      "schema_path": "service/vpls/service-name",
+      "type": "string",
+      "value": "service9",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/8/service-id",
+      "schema_path": "service/vpls/service-id",
+      "type": "integer",
+      "value": 9,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/8/description",
+      "schema_path": "service/vpls/description",
+      "type": "string",
+      "value": "aa",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/8/customer",
+      "schema_path": "service/vpls/customer",
+      "type": "string",
+      "value": "1",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/8/spoke-sdp/0/sdp-bind-id",
+      "schema_path": "service/vpls/spoke-sdp/sdp-bind-id",
+      "type": "string",
+      "value": "1:9",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/8/spoke-sdp/0/description",
+      "schema_path": "service/vpls/spoke-sdp/description",
+      "type": "string",
+      "value": "This Is MPLS-Params-01 PlaceHolder-9-",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/8/sap/0/sap-id",
+      "schema_path": "service/vpls/sap/sap-id",
+      "type": "string",
+      "value": "1/1/c2/1:9",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/8/sap/0/description",
+      "schema_path": "service/vpls/sap/description",
+      "type": "string",
+      "value": "This Is MPLS-Params-02 PlaceHolder-9-",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/9/service-name",
+      "schema_path": "service/vpls/service-name",
+      "type": "string",
+      "value": "service10",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/9/service-id",
+      "schema_path": "service/vpls/service-id",
+      "type": "integer",
+      "value": 10,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/9/description",
+      "schema_path": "service/vpls/description",
+      "type": "string",
+      "value": "aa",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/9/customer",
+      "schema_path": "service/vpls/customer",
+      "type": "string",
+      "value": "1",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/9/spoke-sdp/0/sdp-bind-id",
+      "schema_path": "service/vpls/spoke-sdp/sdp-bind-id",
+      "type": "string",
+      "value": "1:10",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/9/spoke-sdp/0/description",
+      "schema_path": "service/vpls/spoke-sdp/description",
+      "type": "string",
+      "value": "This Is MPLS-Params-01 PlaceHolder-10-",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/9/sap/0/sap-id",
+      "schema_path": "service/vpls/sap/sap-id",
+      "type": "string",
+      "value": "1/1/c2/1:10",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/vpls/9/sap/0/description",
+      "schema_path": "service/vpls/sap/description",
+      "type": "string",
+      "value": "This Is MPLS-Params-02 PlaceHolder-10-",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/customer/0/customer-name",
+      "schema_path": "service/customer/customer-name",
+      "type": "string",
+      "value": "1",
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    },
+    {
+      "path": "/nokia-conf:configure/service/customer/0/customer-id",
+      "schema_path": "service/customer/customer-id",
+      "type": "integer",
+      "value": 1,
+      "presence": "present",
+      "origin": "unknown",
+      "domains": [
+        "data",
+        "services"
+      ],
+      "scope": "configuration_export",
+      "effective_status": "unqualified",
+      "semantic_validation": "not_qualified"
+    }
+  ],
+  "domain_counts": {
+    "control": 1,
+    "data": 91,
+    "services": 87
+  },
+  "common": {
+    "management": {
+      "identity": {
+        "hostname": {
+          "value": null,
+          "source": null,
+          "qualification": "unknown",
+          "effective_status": "unqualified"
+        }
+      },
+      "ssh": {
+        "enabled": {
+          "value": null,
+          "source": null,
+          "qualification": "unknown",
+          "effective_status": "unqualified"
+        },
+        "protocol_version": {
+          "value": null,
+          "source": null,
+          "qualification": "unknown",
+          "effective_status": "unqualified"
+        },
+        "permit_empty_passwords": {
+          "value": null,
+          "source": null,
+          "qualification": "unknown",
+          "effective_status": "unqualified"
+        },
+        "listening_port": {
+          "value": null,
+          "source": null,
+          "qualification": "unknown",
+          "effective_status": "unqualified"
+        }
+      },
+      "telnet_enabled": {
+        "value": null,
+        "source": null,
+        "qualification": "unknown",
+        "effective_status": "unqualified"
+      },
+      "ftp_enabled": {
+        "value": null,
+        "source": null,
+        "qualification": "unknown",
+        "effective_status": "unqualified"
+      },
+      "ntp": {
+        "enabled": {
+          "value": null,
+          "source": null,
+          "qualification": "unknown",
+          "effective_status": "unqualified"
+        },
+        "servers": []
+      },
+      "native_sections": {}
+    },
+    "control": {
+      "routing_instances": []
+    },
+    "data": {
+      "interfaces": [],
+      "ports": [
+        {
+          "id": {
+            "value": "1/1/c1/1",
+            "source": "/nokia-conf:configure/port/0/port-id",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "admin_enabled": {
+            "value": null,
+            "source": null,
+            "qualification": "unknown",
+            "effective_status": "unqualified"
+          },
+          "description": {
+            "value": null,
+            "source": null,
+            "qualification": "unknown",
+            "effective_status": "unqualified"
+          },
+          "source": "/nokia-conf:configure/port/0"
+        },
+        {
+          "id": {
+            "value": "1/1/c2/1",
+            "source": "/nokia-conf:configure/port/1/port-id",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "admin_enabled": {
+            "value": null,
+            "source": null,
+            "qualification": "unknown",
+            "effective_status": "unqualified"
+          },
+          "description": {
+            "value": null,
+            "source": null,
+            "qualification": "unknown",
+            "effective_status": "unqualified"
+          },
+          "source": "/nokia-conf:configure/port/1"
+        }
+      ],
+      "lags": [],
+      "filters": [],
+      "services": [
+        {
+          "kind": "vpls",
+          "name": {
+            "value": "service1",
+            "source": "/nokia-conf:configure/service/vpls/0/service-name",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "service_id": {
+            "value": 1,
+            "source": "/nokia-conf:configure/service/vpls/0/service-id",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "admin_enabled": {
+            "value": null,
+            "source": null,
+            "qualification": "unknown",
+            "effective_status": "unqualified"
+          },
+          "source": "/nokia-conf:configure/service/vpls/0"
+        },
+        {
+          "kind": "vpls",
+          "name": {
+            "value": "service2",
+            "source": "/nokia-conf:configure/service/vpls/1/service-name",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "service_id": {
+            "value": 2,
+            "source": "/nokia-conf:configure/service/vpls/1/service-id",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "admin_enabled": {
+            "value": null,
+            "source": null,
+            "qualification": "unknown",
+            "effective_status": "unqualified"
+          },
+          "source": "/nokia-conf:configure/service/vpls/1"
+        },
+        {
+          "kind": "vpls",
+          "name": {
+            "value": "service3",
+            "source": "/nokia-conf:configure/service/vpls/2/service-name",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "service_id": {
+            "value": 3,
+            "source": "/nokia-conf:configure/service/vpls/2/service-id",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "admin_enabled": {
+            "value": null,
+            "source": null,
+            "qualification": "unknown",
+            "effective_status": "unqualified"
+          },
+          "source": "/nokia-conf:configure/service/vpls/2"
+        },
+        {
+          "kind": "vpls",
+          "name": {
+            "value": "service4",
+            "source": "/nokia-conf:configure/service/vpls/3/service-name",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "service_id": {
+            "value": 4,
+            "source": "/nokia-conf:configure/service/vpls/3/service-id",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "admin_enabled": {
+            "value": null,
+            "source": null,
+            "qualification": "unknown",
+            "effective_status": "unqualified"
+          },
+          "source": "/nokia-conf:configure/service/vpls/3"
+        },
+        {
+          "kind": "vpls",
+          "name": {
+            "value": "service5",
+            "source": "/nokia-conf:configure/service/vpls/4/service-name",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "service_id": {
+            "value": 5,
+            "source": "/nokia-conf:configure/service/vpls/4/service-id",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "admin_enabled": {
+            "value": null,
+            "source": null,
+            "qualification": "unknown",
+            "effective_status": "unqualified"
+          },
+          "source": "/nokia-conf:configure/service/vpls/4"
+        },
+        {
+          "kind": "vpls",
+          "name": {
+            "value": "service6",
+            "source": "/nokia-conf:configure/service/vpls/5/service-name",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "service_id": {
+            "value": 6,
+            "source": "/nokia-conf:configure/service/vpls/5/service-id",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "admin_enabled": {
+            "value": null,
+            "source": null,
+            "qualification": "unknown",
+            "effective_status": "unqualified"
+          },
+          "source": "/nokia-conf:configure/service/vpls/5"
+        },
+        {
+          "kind": "vpls",
+          "name": {
+            "value": "service7",
+            "source": "/nokia-conf:configure/service/vpls/6/service-name",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "service_id": {
+            "value": 7,
+            "source": "/nokia-conf:configure/service/vpls/6/service-id",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "admin_enabled": {
+            "value": null,
+            "source": null,
+            "qualification": "unknown",
+            "effective_status": "unqualified"
+          },
+          "source": "/nokia-conf:configure/service/vpls/6"
+        },
+        {
+          "kind": "vpls",
+          "name": {
+            "value": "service8",
+            "source": "/nokia-conf:configure/service/vpls/7/service-name",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "service_id": {
+            "value": 8,
+            "source": "/nokia-conf:configure/service/vpls/7/service-id",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "admin_enabled": {
+            "value": null,
+            "source": null,
+            "qualification": "unknown",
+            "effective_status": "unqualified"
+          },
+          "source": "/nokia-conf:configure/service/vpls/7"
+        },
+        {
+          "kind": "vpls",
+          "name": {
+            "value": "service9",
+            "source": "/nokia-conf:configure/service/vpls/8/service-name",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "service_id": {
+            "value": 9,
+            "source": "/nokia-conf:configure/service/vpls/8/service-id",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "admin_enabled": {
+            "value": null,
+            "source": null,
+            "qualification": "unknown",
+            "effective_status": "unqualified"
+          },
+          "source": "/nokia-conf:configure/service/vpls/8"
+        },
+        {
+          "kind": "vpls",
+          "name": {
+            "value": "service10",
+            "source": "/nokia-conf:configure/service/vpls/9/service-name",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "service_id": {
+            "value": 10,
+            "source": "/nokia-conf:configure/service/vpls/9/service-id",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          "admin_enabled": {
+            "value": null,
+            "source": null,
+            "qualification": "unknown",
+            "effective_status": "unqualified"
+          },
+          "source": "/nokia-conf:configure/service/vpls/9"
+        }
+      ]
+    },
+    "references": [],
+    "collection_completeness": "unknown",
+    "effective_values_qualified": false,
+    "additional": {
+      "objects": {
+        "users": [],
+        "aaa_servers": [],
+        "aaa_profiles": [],
+        "snmp_communities": [],
+        "snmp_views": [],
+        "syslog_servers": [],
+        "log_policies": [],
+        "static_routes": [],
+        "routing_protocols": [],
+        "service_interfaces": [],
+        "service_access_points": [
+          {
+            "source": "/nokia-conf:configure/service/vpls/0/sap/0",
+            "schema_path": "service/vpls/sap",
+            "identity": {
+              "sap-id": "1/1/c2/1:1"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified",
+            "sap-id": "1/1/c2/1:1",
+            "description": "This Is MPLS-Params-02 PlaceHolder-1-"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/1/sap/0",
+            "schema_path": "service/vpls/sap",
+            "identity": {
+              "sap-id": "1/1/c2/1:2"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified",
+            "sap-id": "1/1/c2/1:2",
+            "description": "This Is MPLS-Params-02 PlaceHolder-2-"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/2/sap/0",
+            "schema_path": "service/vpls/sap",
+            "identity": {
+              "sap-id": "1/1/c2/1:3"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified",
+            "sap-id": "1/1/c2/1:3",
+            "description": "This Is MPLS-Params-02 PlaceHolder-3-"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/3/sap/0",
+            "schema_path": "service/vpls/sap",
+            "identity": {
+              "sap-id": "1/1/c2/1:4"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified",
+            "sap-id": "1/1/c2/1:4",
+            "description": "This Is MPLS-Params-02 PlaceHolder-4-"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/4/sap/0",
+            "schema_path": "service/vpls/sap",
+            "identity": {
+              "sap-id": "1/1/c2/1:5"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified",
+            "sap-id": "1/1/c2/1:5",
+            "description": "This Is MPLS-Params-02 PlaceHolder-5-"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/5/sap/0",
+            "schema_path": "service/vpls/sap",
+            "identity": {
+              "sap-id": "1/1/c2/1:6"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified",
+            "sap-id": "1/1/c2/1:6",
+            "description": "This Is MPLS-Params-02 PlaceHolder-6-"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/6/sap/0",
+            "schema_path": "service/vpls/sap",
+            "identity": {
+              "sap-id": "1/1/c2/1:7"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified",
+            "sap-id": "1/1/c2/1:7",
+            "description": "This Is MPLS-Params-02 PlaceHolder-7-"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/7/sap/0",
+            "schema_path": "service/vpls/sap",
+            "identity": {
+              "sap-id": "1/1/c2/1:8"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified",
+            "sap-id": "1/1/c2/1:8",
+            "description": "This Is MPLS-Params-02 PlaceHolder-8-"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/8/sap/0",
+            "schema_path": "service/vpls/sap",
+            "identity": {
+              "sap-id": "1/1/c2/1:9"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified",
+            "sap-id": "1/1/c2/1:9",
+            "description": "This Is MPLS-Params-02 PlaceHolder-9-"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/9/sap/0",
+            "schema_path": "service/vpls/sap",
+            "identity": {
+              "sap-id": "1/1/c2/1:10"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified",
+            "sap-id": "1/1/c2/1:10",
+            "description": "This Is MPLS-Params-02 PlaceHolder-10-"
+          }
+        ],
+        "sdp": [
+          {
+            "source": "/nokia-conf:configure/service/sdp/0",
+            "schema_path": "service/sdp",
+            "identity": {
+              "sdp-id": 1
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified",
+            "sdp-id": 1,
+            "admin-state": "enable"
+          }
+        ],
+        "routing_policies": [],
+        "prefix_lists": [],
+        "qos_policies": [],
+        "ipsec_policies": [],
+        "ipsec_transforms": [],
+        "security_filters": [],
+        "other_entities": [
+          {
+            "source": "/nokia-conf:configure/port/0",
+            "schema_path": "port",
+            "identity": {
+              "port-id": "1/1/c1/1"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/port/1",
+            "schema_path": "port",
+            "identity": {
+              "port-id": "1/1/c2/1"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/0",
+            "schema_path": "service/vpls",
+            "identity": {
+              "service-name": "service1"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/0/spoke-sdp/0",
+            "schema_path": "service/vpls/spoke-sdp",
+            "identity": null,
+            "identity_status": "unknown",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/1",
+            "schema_path": "service/vpls",
+            "identity": {
+              "service-name": "service2"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/1/spoke-sdp/0",
+            "schema_path": "service/vpls/spoke-sdp",
+            "identity": null,
+            "identity_status": "unknown",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/2",
+            "schema_path": "service/vpls",
+            "identity": {
+              "service-name": "service3"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/2/spoke-sdp/0",
+            "schema_path": "service/vpls/spoke-sdp",
+            "identity": null,
+            "identity_status": "unknown",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/3",
+            "schema_path": "service/vpls",
+            "identity": {
+              "service-name": "service4"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/3/spoke-sdp/0",
+            "schema_path": "service/vpls/spoke-sdp",
+            "identity": null,
+            "identity_status": "unknown",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/4",
+            "schema_path": "service/vpls",
+            "identity": {
+              "service-name": "service5"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/4/spoke-sdp/0",
+            "schema_path": "service/vpls/spoke-sdp",
+            "identity": null,
+            "identity_status": "unknown",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/5",
+            "schema_path": "service/vpls",
+            "identity": {
+              "service-name": "service6"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/5/spoke-sdp/0",
+            "schema_path": "service/vpls/spoke-sdp",
+            "identity": null,
+            "identity_status": "unknown",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/6",
+            "schema_path": "service/vpls",
+            "identity": {
+              "service-name": "service7"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/6/spoke-sdp/0",
+            "schema_path": "service/vpls/spoke-sdp",
+            "identity": null,
+            "identity_status": "unknown",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/7",
+            "schema_path": "service/vpls",
+            "identity": {
+              "service-name": "service8"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/7/spoke-sdp/0",
+            "schema_path": "service/vpls/spoke-sdp",
+            "identity": null,
+            "identity_status": "unknown",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/8",
+            "schema_path": "service/vpls",
+            "identity": {
+              "service-name": "service9"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/8/spoke-sdp/0",
+            "schema_path": "service/vpls/spoke-sdp",
+            "identity": null,
+            "identity_status": "unknown",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/9",
+            "schema_path": "service/vpls",
+            "identity": {
+              "service-name": "service10"
+            },
+            "identity_status": "observed",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/service/vpls/9/spoke-sdp/0",
+            "schema_path": "service/vpls/spoke-sdp",
+            "identity": null,
+            "identity_status": "unknown",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          },
+          {
+            "source": "/nokia-conf:configure/service/customer/0",
+            "schema_path": "service/customer",
+            "identity": null,
+            "identity_status": "unknown",
+            "qualification": "observed_in_export",
+            "effective_status": "unqualified"
+          }
+        ]
+      },
+      "references": [],
+      "completeness": "unknown",
+      "note": "Native facts are the full structural representation; semantic records are selective views."
+    }
+  },
+  "inventory": {
+    "sections": [
+      {
+        "name": "port",
+        "source": "/nokia-conf:configure/port",
+        "domains": [
+          "data"
+        ]
+      },
+      {
+        "name": "service",
+        "source": "/nokia-conf:configure/service",
+        "domains": [
+          "data",
+          "services"
+        ]
+      }
+    ],
+    "collections": [
+      {
+        "source": "/nokia-conf:configure/port",
+        "schema_path": "port",
+        "count": 2,
+        "identity_keys": [
+          "port-id"
+        ],
+        "domains": [
+          "data"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/service/sdp",
+        "schema_path": "service/sdp",
+        "count": 1,
+        "identity_keys": [
+          "sdp-id"
+        ],
+        "domains": [
+          "data",
+          "services"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls",
+        "schema_path": "service/vpls",
+        "count": 10,
+        "identity_keys": [
+          "service-name"
+        ],
+        "domains": [
+          "data",
+          "services"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/0/spoke-sdp",
+        "schema_path": "service/vpls/spoke-sdp",
+        "count": 1,
+        "identity_keys": [],
+        "domains": [
+          "data",
+          "services"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/0/sap",
+        "schema_path": "service/vpls/sap",
+        "count": 1,
+        "identity_keys": [
+          "sap-id"
+        ],
+        "domains": [
+          "data",
+          "services"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/1/spoke-sdp",
+        "schema_path": "service/vpls/spoke-sdp",
+        "count": 1,
+        "identity_keys": [],
+        "domains": [
+          "data",
+          "services"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/1/sap",
+        "schema_path": "service/vpls/sap",
+        "count": 1,
+        "identity_keys": [
+          "sap-id"
+        ],
+        "domains": [
+          "data",
+          "services"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/2/spoke-sdp",
+        "schema_path": "service/vpls/spoke-sdp",
+        "count": 1,
+        "identity_keys": [],
+        "domains": [
+          "data",
+          "services"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/2/sap",
+        "schema_path": "service/vpls/sap",
+        "count": 1,
+        "identity_keys": [
+          "sap-id"
+        ],
+        "domains": [
+          "data",
+          "services"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/3/spoke-sdp",
+        "schema_path": "service/vpls/spoke-sdp",
+        "count": 1,
+        "identity_keys": [],
+        "domains": [
+          "data",
+          "services"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/3/sap",
+        "schema_path": "service/vpls/sap",
+        "count": 1,
+        "identity_keys": [
+          "sap-id"
+        ],
+        "domains": [
+          "data",
+          "services"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/4/spoke-sdp",
+        "schema_path": "service/vpls/spoke-sdp",
+        "count": 1,
+        "identity_keys": [],
+        "domains": [
+          "data",
+          "services"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/4/sap",
+        "schema_path": "service/vpls/sap",
+        "count": 1,
+        "identity_keys": [
+          "sap-id"
+        ],
+        "domains": [
+          "data",
+          "services"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/5/spoke-sdp",
+        "schema_path": "service/vpls/spoke-sdp",
+        "count": 1,
+        "identity_keys": [],
+        "domains": [
+          "data",
+          "services"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/5/sap",
+        "schema_path": "service/vpls/sap",
+        "count": 1,
+        "identity_keys": [
+          "sap-id"
+        ],
+        "domains": [
+          "data",
+          "services"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/6/spoke-sdp",
+        "schema_path": "service/vpls/spoke-sdp",
+        "count": 1,
+        "identity_keys": [],
+        "domains": [
+          "data",
+          "services"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/6/sap",
+        "schema_path": "service/vpls/sap",
+        "count": 1,
+        "identity_keys": [
+          "sap-id"
+        ],
+        "domains": [
+          "data",
+          "services"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/7/spoke-sdp",
+        "schema_path": "service/vpls/spoke-sdp",
+        "count": 1,
+        "identity_keys": [],
+        "domains": [
+          "data",
+          "services"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/7/sap",
+        "schema_path": "service/vpls/sap",
+        "count": 1,
+        "identity_keys": [
+          "sap-id"
+        ],
+        "domains": [
+          "data",
+          "services"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/8/spoke-sdp",
+        "schema_path": "service/vpls/spoke-sdp",
+        "count": 1,
+        "identity_keys": [],
+        "domains": [
+          "data",
+          "services"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/8/sap",
+        "schema_path": "service/vpls/sap",
+        "count": 1,
+        "identity_keys": [
+          "sap-id"
+        ],
+        "domains": [
+          "data",
+          "services"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/9/spoke-sdp",
+        "schema_path": "service/vpls/spoke-sdp",
+        "count": 1,
+        "identity_keys": [],
+        "domains": [
+          "data",
+          "services"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/9/sap",
+        "schema_path": "service/vpls/sap",
+        "count": 1,
+        "identity_keys": [
+          "sap-id"
+        ],
+        "domains": [
+          "data",
+          "services"
+        ],
+        "completeness": "unknown"
+      },
+      {
+        "source": "/nokia-conf:configure/service/customer",
+        "schema_path": "service/customer",
+        "count": 1,
+        "identity_keys": [],
+        "domains": [
+          "data",
+          "services"
+        ],
+        "completeness": "unknown"
+      }
+    ],
+    "entities": [
+      {
+        "source": "/nokia-conf:configure/port/0",
+        "schema_path": "port",
+        "identity": {
+          "port-id": "1/1/c1/1"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/port/1",
+        "schema_path": "port",
+        "identity": {
+          "port-id": "1/1/c2/1"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/sdp/0",
+        "schema_path": "service/sdp",
+        "identity": {
+          "sdp-id": 1
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/0",
+        "schema_path": "service/vpls",
+        "identity": {
+          "service-name": "service1"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/0/spoke-sdp/0",
+        "schema_path": "service/vpls/spoke-sdp",
+        "identity": null,
+        "identity_status": "unknown",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/0/sap/0",
+        "schema_path": "service/vpls/sap",
+        "identity": {
+          "sap-id": "1/1/c2/1:1"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/1",
+        "schema_path": "service/vpls",
+        "identity": {
+          "service-name": "service2"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/1/spoke-sdp/0",
+        "schema_path": "service/vpls/spoke-sdp",
+        "identity": null,
+        "identity_status": "unknown",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/1/sap/0",
+        "schema_path": "service/vpls/sap",
+        "identity": {
+          "sap-id": "1/1/c2/1:2"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/2",
+        "schema_path": "service/vpls",
+        "identity": {
+          "service-name": "service3"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/2/spoke-sdp/0",
+        "schema_path": "service/vpls/spoke-sdp",
+        "identity": null,
+        "identity_status": "unknown",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/2/sap/0",
+        "schema_path": "service/vpls/sap",
+        "identity": {
+          "sap-id": "1/1/c2/1:3"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/3",
+        "schema_path": "service/vpls",
+        "identity": {
+          "service-name": "service4"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/3/spoke-sdp/0",
+        "schema_path": "service/vpls/spoke-sdp",
+        "identity": null,
+        "identity_status": "unknown",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/3/sap/0",
+        "schema_path": "service/vpls/sap",
+        "identity": {
+          "sap-id": "1/1/c2/1:4"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/4",
+        "schema_path": "service/vpls",
+        "identity": {
+          "service-name": "service5"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/4/spoke-sdp/0",
+        "schema_path": "service/vpls/spoke-sdp",
+        "identity": null,
+        "identity_status": "unknown",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/4/sap/0",
+        "schema_path": "service/vpls/sap",
+        "identity": {
+          "sap-id": "1/1/c2/1:5"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/5",
+        "schema_path": "service/vpls",
+        "identity": {
+          "service-name": "service6"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/5/spoke-sdp/0",
+        "schema_path": "service/vpls/spoke-sdp",
+        "identity": null,
+        "identity_status": "unknown",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/5/sap/0",
+        "schema_path": "service/vpls/sap",
+        "identity": {
+          "sap-id": "1/1/c2/1:6"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/6",
+        "schema_path": "service/vpls",
+        "identity": {
+          "service-name": "service7"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/6/spoke-sdp/0",
+        "schema_path": "service/vpls/spoke-sdp",
+        "identity": null,
+        "identity_status": "unknown",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/6/sap/0",
+        "schema_path": "service/vpls/sap",
+        "identity": {
+          "sap-id": "1/1/c2/1:7"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/7",
+        "schema_path": "service/vpls",
+        "identity": {
+          "service-name": "service8"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/7/spoke-sdp/0",
+        "schema_path": "service/vpls/spoke-sdp",
+        "identity": null,
+        "identity_status": "unknown",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/7/sap/0",
+        "schema_path": "service/vpls/sap",
+        "identity": {
+          "sap-id": "1/1/c2/1:8"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/8",
+        "schema_path": "service/vpls",
+        "identity": {
+          "service-name": "service9"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/8/spoke-sdp/0",
+        "schema_path": "service/vpls/spoke-sdp",
+        "identity": null,
+        "identity_status": "unknown",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/8/sap/0",
+        "schema_path": "service/vpls/sap",
+        "identity": {
+          "sap-id": "1/1/c2/1:9"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/9",
+        "schema_path": "service/vpls",
+        "identity": {
+          "service-name": "service10"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/9/spoke-sdp/0",
+        "schema_path": "service/vpls/spoke-sdp",
+        "identity": null,
+        "identity_status": "unknown",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/vpls/9/sap/0",
+        "schema_path": "service/vpls/sap",
+        "identity": {
+          "sap-id": "1/1/c2/1:10"
+        },
+        "identity_status": "observed",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      },
+      {
+        "source": "/nokia-conf:configure/service/customer/0",
+        "schema_path": "service/customer",
+        "identity": null,
+        "identity_status": "unknown",
+        "scope": "configuration_export",
+        "domains": [
+          "data",
+          "services"
+        ]
+      }
+    ]
+  },
+  "documented_defaults": [
+    {
+      "schema_path": "system/security/ssh/server-admin-state",
+      "yang_default": "enable",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-system-security-ssh.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "system/security/ssh/permit-empty-passwords",
+      "yang_default": true,
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-system-security-ssh.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "system/security/ssh/preserve-key",
+      "yang_default": false,
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-system-security-ssh.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "system/security/ssh/listening-port",
+      "yang_default": 22,
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-system-security-ssh.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "system/security/ssh/version",
+      "yang_default": "2",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-system-security-ssh.yang",
+      "status": "obsolete",
+      "applied": false
+    },
+    {
+      "schema_path": "system/security/telnet-server",
+      "yang_default": false,
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-system-security.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "system/security/ftp-server",
+      "yang_default": false,
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-system-security.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "system/time/ntp/admin-state",
+      "yang_default": "disable",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-system-time.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "router/bgp/admin-state",
+      "yang_default": "enable",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-router-bgp.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "router/bgp/group/admin-state",
+      "yang_default": "enable",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-router-bgp.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "router/bgp/neighbor/admin-state",
+      "yang_default": "enable",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-router-bgp.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "router/ospf/admin-state",
+      "yang_default": "disable",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-router-ospf.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "router/isis/admin-state",
+      "yang_default": "disable",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-router-isis.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "service/vprn/admin-state",
+      "yang_default": "disable",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-svc-vprn.yang",
+      "status": "current",
+      "applied": false
+    },
+    {
+      "schema_path": "lag/admin-state",
+      "yang_default": "disable",
+      "source": "https://github.com/nokia-steward/7x50_YangModels/blob/master/latest_sros_25.7/nokia-submodule/nokia-conf-lag.yang",
+      "status": "current",
+      "applied": false
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "EXPORT_ORIGIN_COMPLETENESS_RELEASE_UNVERIFIED",
+      "paths": [
+        "/nokia-conf:configure"
+      ]
+    },
+    {
+      "code": "MISSING_VALUES_NOT_INFERRED",
+      "paths": [
+        "/nokia-conf:configure"
+      ]
+    }
+  ],
+  "statistics": {
+    "nodes_visited": 154,
+    "fact_records": 91,
+    "redacted_subtrees": 0,
+    "typed_fact_records": 0,
+    "unqualified_fact_records": 91,
+    "invalid_or_unsupported_fact_records": 0,
+    "identified_entities": 23
+  },
+  "limitations": {
+    "yang_full_validation": false,
+    "inheritance_resolved": false,
+    "operational_state_verified": false,
+    "router_contract_v1_validated": false,
+    "secret_redaction_guaranteed": false
+  }
+}

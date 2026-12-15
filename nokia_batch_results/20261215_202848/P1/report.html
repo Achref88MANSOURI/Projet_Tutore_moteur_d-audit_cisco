@@ -1,0 +1,729 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Nokia SR OS 25.7 — DISA STIG V1R1</title><style>body{font:16px system-ui;margin:2rem;max-width:85rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer}details{padding:.4rem}</style><h1>Nokia SR OS 25.7 — DISA STIG V1R1</h1><p>PASS means observed configuration predicate only, not full STIG compliance or proof of export completeness.</p><pre>{
+  &quot;management&quot;: {
+    &quot;NEEDS_REVIEW&quot;: 20,
+    &quot;PASS&quot;: 1
+  },
+  &quot;control&quot;: {
+    &quot;NEEDS_REVIEW&quot;: 14,
+    &quot;PASS&quot;: 1
+  },
+  &quot;data&quot;: {
+    &quot;NEEDS_REVIEW&quot;: 5,
+    &quot;PASS&quot;: 1
+  }
+}</pre><h2>Management</h2><details><summary>CFG-760 · V-283760 · medium · NEEDS_REVIEW · SSH session limits</summary><p>SSH inbound/outbound &lt;= 3 · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;expected&quot;: &quot;&lt;=3&quot;,
+    &quot;observed&quot;: null
+  },
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;expected&quot;: &quot;&lt;=3&quot;,
+    &quot;observed&quot;: null
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure the Nokia router to limit the number of concurrent management sessions to a maximum of &quot;3&quot; sessions, as shown in the example below:
+
+SSH example:
+- configure system login-control ssh inbound-max-sessions 3
+
+- configure system login-control ssh outbound-max-sessions 3</pre></details><details><summary>CFG-763 · V-283763 · medium · NEEDS_REVIEW · Login lockout</summary><p>attempt count = 3; lockout = 15 minutes · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;expected&quot;: 3,
+    &quot;observed&quot;: null
+  },
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;expected&quot;: 15,
+    &quot;observed&quot;: null
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure the Nokia router using the command below:
+
+- configure system security password attempts 3 lockout 15</pre></details><details><summary>CFG-770 · V-283770 · medium · NEEDS_REVIEW · Local password length</summary><p>minimum length &gt;= 15 · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;expected&quot;: &quot;&gt;=15&quot;,
+    &quot;observed&quot;: null
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure the Nokia router with a minimum 15-character password length using the command below:
+
+- configure system security password complexity-rules minimum-length 15</pre></details><details><summary>CFG-771 · V-283771 · medium · NEEDS_REVIEW · Local password complexity</summary><p>each of four required classes &gt;= 1 · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;expected&quot;: &quot;&gt;=1&quot;,
+    &quot;observed&quot;: null
+  },
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;expected&quot;: &quot;&gt;=1&quot;,
+    &quot;observed&quot;: null
+  },
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;expected&quot;: &quot;&gt;=1&quot;,
+    &quot;observed&quot;: null
+  },
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;expected&quot;: &quot;&gt;=1&quot;,
+    &quot;observed&quot;: null
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure the Nokia router using the command below:
+
+- configure system security password complexity-rules required uppercase 1 lowercase 1 numeric 1 special-character 1</pre></details><details><summary>CFG-772 · V-283772 · medium · NEEDS_REVIEW · Password change distance</summary><p>minimum change &gt;= 8 · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;expected&quot;: &quot;&gt;=8&quot;,
+    &quot;observed&quot;: null
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure the Nokia router to enforce password complexity by requiring that when a password is changed, the characters are changed in at least eight of the positions within the password, using the command below:
+
+- configure system security password minimum-change 8</pre></details><details><summary>CFG-773 · V-283773 · high · NEEDS_REVIEW · Password hashing policy</summary><p>sha2-pbkdf2 or sha3-pbkdf2 · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;expected&quot;: &quot;sha2-pbkdf2 or sha3-pbkdf2&quot;,
+    &quot;observed&quot;: null
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure the Nokia router to encrypt all passwords using the command below: 
+
+- configure system security password hashing sha2-pbkdf2</pre></details><details><summary>CFG-775 · V-283775 · high · NEEDS_REVIEW · Idle timeout</summary><p>1–5 minutes; no exception assumed · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;expected&quot;: &quot;1–5 minutes&quot;,
+    &quot;observed&quot;: null
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure the Nokia router to terminate the connection associated with a device management session at the end of the session or after five minutes of inactivity using the command below:
+
+- configure system login-control idle-timeout 5</pre></details><details><summary>CFG-768 · V-283768 · high · NEEDS_REVIEW · Insecure administrative servers</summary><p>Telnet IPv4/IPv6 and FTP servers disabled (server subset) · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;expected&quot;: false,
+    &quot;observed&quot;: null
+  },
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;expected&quot;: false,
+    &quot;observed&quot;: null
+  },
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;expected&quot;: false,
+    &quot;observed&quot;: null
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure the Nokia router to prohibit the use of all unnecessary and/or nonsecure functions, ports, protocols, and/or services.
+
+Disable FTP:
+
+- configure system security no ftp-server
+- configure system security no allow-ftp
+
+Disable telnet:
+
+- configure system security no telnet-server
+- configure system security no allow-telnet
+- configure system security no telnet6-server
+- configure system security no allow-telnet6
+
+Disable any other port/protocol using the management access filter:
+
+- configure system security management-access-filter ip-filter
+- default-action &lt;permit | deny| deny-host-unreachable&gt;
+- entry &lt;entry id&gt;
+- &lt;match criteria&gt; &lt;match value&gt;
+- action &lt;permit | deny| deny-host-unreachable&gt;
+
+Enable the management access ip filter: 
+
+- configure system security management-access-filter ip-filter no shutdown
+
+Example of management-access-filter ipv6 filter configuration:
+
+- configure system security management-access-filter ipv6-filter
+- default-action &lt;permit | deny| deny-host-unreachable&gt;
+- entry &lt;entry id&gt;
+- &lt;match criteria&gt; &lt;match value&gt;
+- action &lt;permit | deny| deny-host-unreachable&gt;
+
+Enable the management access ipv6 filter:
+ 
+- configure system security management-access-filter ipv6-filter no shutdown
+
+Disable any other port/protocol using the CPM filter:
+
+Example of cpm ipv6 filter configuration:
+
+- configure system security cpm-filter ipv6-filter
+- entry &lt;id&gt; create
+- match &lt;match criteria&gt; &lt;match value&gt;
+- action &lt;action&gt;
+
+Enable the cpm ipv6 filter:
+
+- configure system security cpm-filter ipv6-filter no shutdown
+
+Example of cpm ipv4 filter configuration:
+
+- configure system security cpm-filter ip-filter
+- entry &lt;id&gt; create
+- match &lt;match criteria&gt; &lt;match value&gt;
+- action &lt;action&gt;
+
+Enable the cpm ipv4 filter:
+
+- configure system security cpm-filter ip-filter no shutdown
+
+Example of ipv4 cpm filter to block HTTP:
+
+- configure system security cpm-filter ip-filter
+- entry 1 create
+- match protocol tcp port 80
+- action drop</pre></details><details><summary>CFG-780 · V-283780 · medium · NEEDS_REVIEW · SNMP authentication algorithm</summary><p>observed local SNMP user HMAC-SHA2 algorithm (algorithm selection only) · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;reason&quot;: &quot;No qualified observed target&quot;
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure the Nokia router to authenticate SNMP messages using authentication with FIPS-compliant algorithms, as shown in the example below:
+
+- configure system security user &lt;user name&gt; snmp authentication hmac-sha2-256  &lt;authentication key&gt;</pre></details><details><summary>CFG-794 · V-283794 · medium · PASS · NTP configuration</summary><p>NTP enabled with at least one configured IP server · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;PASS&quot;,
+    &quot;evidence&quot;: [
+      &quot;/nokia-conf:configure/system/time/ntp/admin-state&quot;
+    ],
+    &quot;expected&quot;: &quot;enable&quot;,
+    &quot;observed&quot;: &quot;enable&quot;
+  },
+  {
+    &quot;status&quot;: &quot;PASS&quot;,
+    &quot;evidence&quot;: [
+      &quot;/nokia-conf:configure/system/time/ntp/server/0/ip-address&quot;,
+      &quot;/nokia-conf:configure/system/time/ntp/server/1/ip-address&quot;,
+      &quot;/nokia-conf:configure/system/time/ntp/server/2/ip-address&quot;,
+      &quot;/nokia-conf:configure/system/time/ntp/server/3/ip-address&quot;
+    ],
+    &quot;expected&quot;: &quot;at least one IP server&quot;
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure the Nokia router to synchronize system clocks within and between systems or system components.
+
+Configure NTP server to be used for timing using the command below:
+
+- configure system time ntp server &lt;NTP server ip address&gt;authentication-key &lt;key id&gt; key &lt;key&gt; type message-digest</pre></details><details><summary>CFG-779 · V-283779 · medium · NEEDS_REVIEW · Syslog timestamp precision</summary><p>millisecond format on observed Syslog targets · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;expected&quot;: &quot;millisecond&quot;,
+    &quot;observed&quot;: null
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure the Nokia router to record time stamps for audit records that meet a granularity of one second for a minimum degree of precision.
+
+Configure the syslog for millisecond granularity using the command below:
+
+- configure log syslog timestamp-format millisecond
+
+Other log files use millisecond granularity by default.</pre></details><details><summary>CFG-788 · V-283788 · high · NEEDS_REVIEW · Remote log configuration</summary><p>two distinct IP destinations each bound to enabled main/security/change log policies · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;observed&quot;: 0,
+    &quot;expected&quot;: &quot;&gt;=2 distinct bound enabled destinations&quot;,
+    &quot;evidence&quot;: []
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure the Nokia router to send log data to at least two central log servers:
+
+- configure log syslog &lt;syslog id&gt;
+- address &lt;syslog server ip address&gt;
+- level &lt;messages with severity level equal or higher to be reported- recommend warning&gt;
+- prefix &lt;prefix message that will show up for each log entry&gt;
+- timestamp-format millisecond
+
+Configure the log file that will be off-loaded to the syslog server:
+
+- configure log log-id &lt;log id&gt;
+- from main change security 
+- to syslog &lt;syslog id&gt;</pre></details><details><summary>CFG-764 · V-283764 · medium · NEEDS_REVIEW · Pre-login banner</summary><p>nonempty configured pre-login message; approved wording/display not evaluated · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;expected&quot;: &quot;nonempty message&quot;,
+    &quot;observed&quot;: null
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure the Nokia router to display the Standard Mandatory DOD Notice and Consent Banner before granting access, as shown in the example below:
+
+- exit all
+- configure system login-control pre-login-message &quot;I&#x27;ve read &amp; consent to terms in IS user agreem&#x27;t.&quot;</pre></details><details><summary>CFG-765 · V-283765 · medium · NEEDS_REVIEW · Audit event streams</summary><p>enabled log policy with main/security/change and a configured destination · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;expected&quot;: &quot;enabled log with all three streams and destination&quot;,
+    &quot;observed&quot;: null
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure appropriate logs:
+
+- exit all
+- configure log log-id &lt;id&gt;
+- from main, security, and change
+- to &lt;console, syslog-id, snmp, log-file-id, memory, session, netconf, cli&gt;
+
+Note: Select the appropriate location for the log event data from the options above.</pre></details><details><summary>CFG-778 · V-283778 · medium · NEEDS_REVIEW · UTC log format</summary><p>observed log policies use UTC (stricter configuration subset) · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;reason&quot;: &quot;No qualified observed target&quot;
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure the Nokia router to record time stamps for audit records that can be mapped to UTC or GMT using the commands below:
+
+- configure log log-id &lt;log id&gt;
+- time-format utc</pre></details><details><summary>CFG-781 · V-283781 · medium · NEEDS_REVIEW · NTP authentication configuration</summary><p>authentication check enabled and observed server key references resolved; FIPS not evaluated · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;expected&quot;: true,
+    &quot;observed&quot;: null
+  },
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;reason&quot;: &quot;Server authentication reference unresolved&quot;
+  },
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;reason&quot;: &quot;Server authentication reference unresolved&quot;
+  },
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;reason&quot;: &quot;Server authentication reference unresolved&quot;
+  },
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;reason&quot;: &quot;Server authentication reference unresolved&quot;
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure the Nokia router to authenticate NTP sources using authentication that is cryptographically based.
+
+Configure NTP for authentication with MD-5, as shown in the example below:
+
+- configure system time ntp server &lt;NTP server ip address&gt; authentication-key &lt;key id&gt; key &lt;key&gt; type message-digest</pre></details><details><summary>CFG-784 · V-283784 · medium · NEEDS_REVIEW · Remote audit logging</summary><p>at least one enabled security/main/change log bound to valid remote Syslog target · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;expected&quot;: &quot;bound remote Syslog&quot;,
+    &quot;observed&quot;: null
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure the Nokia router to off-load audit records onto a different system or media than the system being audited.
+
+One option for off-loading audit records onto a different system is syslog. Configure syslog and the log file to be off-loaded to a syslog server as shown below:
+
+- configure log syslog &lt;syslog id&gt;
+- address &lt;syslog server ip address&gt;
+- level &lt;messages with severity level equal or higher to be reported- recommend warning&gt;
+- prefix &lt;prefix message that will show up for each log entry&gt;
+
+Configure the log file that will be off-loaded to syslog server:
+
+- configure log log-id &lt;log id&gt;
+- from &lt;select any combination of: main change security or debug&gt;
+- to syslog &lt;syslog id&gt;</pre></details><details><summary>CFG-785 · V-283785 · high · NEEDS_REVIEW · AAA redundancy configuration</summary><p>at least two distinct RADIUS/TACACS IP servers on primary method; LDAP and availability not evaluated · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;reason&quot;: &quot;No qualified observed target&quot;
+  }
+]</pre><h3>Remédiation de référence</h3><pre>1. Configure the Nokia router to use at least two authentication servers.
+
+Nokia router supports RADIUS, TACACS+, and LDAP for user authentication. Multiple authentication servers can be configured. The example below is for the TACACS configuration:
+
+- configure system security tacplus server &lt;index&gt; address &lt;tacacs+ server ip address&gt;
+
+2. Configure the authentication order to use the authentication servers as the primary source for authentication. Up to four methods of authentication order can be configured:
+
+- configure system security password authentication-order &lt;first order can be: local, radius, tacplus or ldap&gt; &lt;2nd order can be: local, radius, tacplus or ldap&gt; &lt;3rd order can be: local, radius, tacplus or ldap&gt; &lt;4th order can be: local, radius, tacplus or ldap&gt; 
+
+3. Configure all network connections associated with a device management to use the authentication servers for login authentication.</pre></details><details><summary>CFG-769 · V-283769 · medium · NEEDS_REVIEW · Local console account count</summary><p>one observed console-capable local account; emergency role not evaluated · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;reason&quot;: &quot;No qualified observed target&quot;
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure one  local account to be used as the account of last resort and remove all other local accounts.
+
+For each unnecessary local user, first shut down the account and then remove it completely as shown in the example below:
+
+- configure system security user &quot;unnecessary_acct&quot; shutdown
+- no configure system security user &quot;unnecessary_acct&quot;
+
+Configure account of last resort as shown in the example below:
+
+- configure system security user &quot;admin&quot; password
+Enter New Password:
+Re-enter New Password:
+
+- configure system security user &quot;admin&quot; access console ftp
+- configure system security user &quot;admin&quot; no shutdown</pre></details><details><summary>CFG-782 · V-283782 · high · NEEDS_REVIEW · SSH MAC lists</summary><p>observed client and server MAC lists restricted to HMAC-SHA2-256/512; FIPS validation not evaluated · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;reason&quot;: &quot;server MAC list not observed&quot;
+  },
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;reason&quot;: &quot;client MAC list not observed&quot;
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure the Nokia router to use FIPS-validated HMAC to protect the integrity of nonlocal maintenance and diagnostic communications.
+
+When in FIPS mode, the non-FIPS algorithms are removed. To remove any of SSH ciphers, use the command below:
+
+- configure system security ssh
+
+Use the command below to view all ciphers available for &quot;client-cipher-list&quot;, &quot;server-cipher-list&quot;, &quot;client-mac-list&quot;, and &quot;server-mac-list&quot;:
+
+- info detail
+
+Remove any unwanted cipher from any of the lists above using the command below. For example, to remove cipher id 190 from server-cipher-list, use the following:
+ 
+- server-cipher-list no cipher 190</pre></details><details><summary>CFG-791 · V-283791 · medium · NEEDS_REVIEW · OCSP configuration</summary><p>observed responder and resolved transmission-profile; cache not evaluated · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;reason&quot;: &quot;No qualified observed target&quot;
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure the Nokia router to implement a local cache of revocation data using the command below:
+
+- configure system security pki ca-profile ocsp
+- responder-url &lt;OCSCP responder URL&gt;
+- transmission-profile &lt;profile name&gt;</pre></details><h2>Control</h2><details><summary>CFG-834 · V-283834 · low · NEEDS_REVIEW · MSDP source-active limit</summary><p>explicit positive effective limit on observed MSDP peers · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;reason&quot;: &quot;No qualified observed target&quot;
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure the MSDP router to limit the amount of source-active messages it accepts from each peer.
+
+Configure the active-source limit, as shown in the example below: 
+
+- configure router msdp active-source-limit 2</pre></details><details><summary>CFG-849 · V-283849 · low · NEEDS_REVIEW · Router advertisement hop limit</summary><p>observed configured RA hop limit &gt;= 32 · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;reason&quot;: &quot;No qualified observed target&quot;
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure the router to advertise a hop limit of at least 32 in Router Advertisement messages, as shown in the example below: 
+
+- configure router router-advertisement interface &quot;TO-PE2&quot; current-hop-limit 32</pre></details><details><summary>CFG-827 · V-283827 · low · NEEDS_REVIEW · BGP first AS</summary><p>effective enforce-first-as on observed eBGP neighbors · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;reason&quot;: &quot;No qualified observed target&quot;
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure all ASBRs to deny updates received from eBGP peers that do not list their AS number as the first AS in the AS_PATH attribute:
+
+- configure router bgp group &quot;eBGP&quot;
+- config&gt;router&gt;bgp&gt;group# enforce-first-as</pre></details><details><summary>CFG-830 · V-283830 · low · NEEDS_REVIEW · iBGP source address</summary><p>explicit local address matches system IPv4 loopback · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;reason&quot;: &quot;No qualified observed target&quot;
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Ensure the router&#x27;s loopback address is used as the source address when originating traffic.
+
+Configure the local address, as shown in the example below: 
+
+- configure router bgp
+- config&gt;router&gt;bgp# group &quot;iBGP&quot;
+- config&gt;router&gt;bgp&gt;group# local-address 3.3.3.3
+- config&gt;router&gt;bgp&gt;group# exit all</pre></details><details><summary>CFG-890 · V-283890 · low · NEEDS_REVIEW · BGP TTL security</summary><p>effective TTL security value 1–255 on observed eBGP neighbors; threshold suitability not established · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;reason&quot;: &quot;No qualified observed target&quot;
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure all Exterior Border Gateway Protocol peering sessions to use GTSM using the example below: 
+
+- configure router bgp group &quot;eBGP&quot; ttl-security 1</pre></details><details><summary>CFG-831 · V-283831 · low · NEEDS_REVIEW · MSDP source address</summary><p>observed effective peer source matches configured system/loopback IPv4 · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;reason&quot;: &quot;No qualified observed target&quot;
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Ensure the router&#x27;s loopback address is used as the source address when originating traffic.
+
+Configure the local address for the MSDP, as shown in the example below:
+
+- configure router msdp local-address 3.3.3.3</pre></details><details><summary>CFG-832 · V-283832 · low · PASS · LDP system source prerequisite</summary><p>configured system IPv4 address for observed LDP; source overrides not evaluated · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;PASS&quot;,
+    &quot;evidence&quot;: [
+      &quot;/nokia-conf:configure/router/0/interface/3&quot;
+    ],
+    &quot;expected&quot;: &quot;system IPv4 configured&quot;,
+    &quot;observed&quot;: 1
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure MPLS routers to use their loopback address as the source address for LDP peering sessions.
+
+Note: By default, the Nokia router uses the system/loopback address as the source for LDP peering sessions. Ensure the system address is configured. 
+
+Configure the system address, as shown in the example below: 
+
+- configure router interface system address 3.3.3.3/32</pre></details><details><summary>CFG-856 · V-283856 · medium · NEEDS_REVIEW · BGP prefix limits</summary><p>observed eBGP IPv4/IPv6 enabled families have finite enforced limits; adequacy not evaluated · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;reason&quot;: &quot;No qualified observed target&quot;
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure all eBGP routers to use the maximum prefixes feature to protect against route table flooding and prefix deaggregation attacks, as shown in the example below: 
+
+- configure router bgp group &quot;eBGP&quot; prefix-limit 500 ipv4
+- configure router bgp group &quot;eBGP&quot; prefix-limit 500 ipv6</pre></details><details><summary>CFG-860 · V-283860 · low · NEEDS_REVIEW · RSVP pacing</summary><p>observed RSVP pacing presence and valid max-burst/period; sizing not evaluated · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;reason&quot;: &quot;Pacing absent; refresh reduction alternative not evaluated&quot;
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Ensure all routers with RSVP-TE enabled have message pacing configured that will adjust maximum burst and maximum number of RSVP messages to an output queue based on the link speed and input queue size of adjacent core routers.
+
+Configure to enable message pacing for RSVP with a specified number of RSVP messages in the max-burst command, as shown in the example below:  
+
+- configure router rsvp msg-pacing max-burst 200
+- configure router rsvp msg-pacing period 200</pre></details><details><summary>CFG-874 · V-283874 · medium · NEEDS_REVIEW · MSDP authentication</summary><p>observed peer authentication-key nonempty; algorithm/operation not evaluated · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;reason&quot;: &quot;No qualified observed target&quot;
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure the MSDP router to authenticate all MSDP packets received, as shown in the example below:
+
+- configure router msdp peer 1.1.1.1 authentication-key pass123</pre></details><details><summary>CFG-878 · V-283878 · medium · NEEDS_REVIEW · LDP authentication prerequisite</summary><p>observed global TCP authentication key nonempty; targeted overrides/FIPS not evaluated · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;reason&quot;: &quot;Secret presence not qualified&quot;
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure all targeted LDP sessions using a FIPS-approved message authentication code algorithm, as shown in the example below:
+
+- configure router ldp tcp-session-parameters authentication-key pass123</pre></details><details><summary>CFG-841 · V-283841 · high · NEEDS_REVIEW · CPM filter configuration</summary><p>observed enabled filter with entries; authorization and rule semantics not evaluated · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;reason&quot;: &quot;No qualified observed target&quot;
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure all routers with receive path filters to restrict traffic destined to the router.
+
+Create a cpm-filter to control traffic to the control plane module, as shown below:
+
+CPM-filter for IPv4 traffic:
+
+- configure system security cpm-filter
+- config&gt;sys&gt;security&gt;cpm-filter# default-action accept
+- config&gt;sys&gt;security&gt;cpm-filter# ip-filter
+- config&gt;sys&gt;sec&gt;cpm&gt;ip-filter# entry 10 create
+- cfg&gt;sys&gt;sec&gt;cpm&gt;ip-filter&gt;entry# match src-ip 100.100.100.100/32
+- cfg&gt;sys&gt;sec&gt;cpm&gt;ip-filter&gt;entry# match protocol &quot;icmp&quot;
+- cfg&gt;sys&gt;sec&gt;cpm&gt;ip-filter&gt;entry&gt;match# back
+- cfg&gt;sys&gt;sec&gt;cpm&gt;ip-filter&gt;entry# action accept
+- cfg&gt;sys&gt;sec&gt;cpm&gt;ip-filter&gt;entry# action drop
+- cfg&gt;sys&gt;sec&gt;cpm&gt;ip-filter&gt;entry# exit
+- config&gt;sys&gt;sec&gt;cpm&gt;ip-filter# no shutdown
+- config&gt;sys&gt;sec&gt;cpm&gt;ip-filter# exit all
+
+CPM-Filter for IPv6 traffic: 
+
+- configure system security cpm-filter
+- config&gt;sys&gt;security&gt;cpm-filter# default-action accept
+- config&gt;sys&gt;security&gt;cpm-filter# ipv6-filter
+- config&gt;sys&gt;sec&gt;cpm&gt;ipv6-filter# entry 20 create
+- cfg&gt;sys&gt;sec&gt;cpm&gt;ipv6-filter&gt;entry# match src-ip 2001:acad:1234:200::2/128
+- cfg&gt;sys&gt;sec&gt;cpm&gt;ipv6-filter&gt;entry# action drop
+- cfg&gt;sys&gt;sec&gt;cpm&gt;ipv6-filter&gt;entry# exit
+- config&gt;sys&gt;sec&gt;cpm&gt;ipv6-filter# no shutdown
+- config&gt;sys&gt;sec&gt;cpm&gt;ipv6-filter# exit all</pre></details><details><summary>CFG-891 · V-283891 · medium · NEEDS_REVIEW · Fragmented ICMP first-rule filter</summary><p>first IPv4 CPM entry unconditionally drops fragmented ICMP; other paths not evaluated · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;reason&quot;: &quot;No qualified observed target&quot;
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure the CPM filter to drop all fragmented ICMP packets destined to itself, as shown in the example below:
+
+- configure system security cpm-filter
+- config&gt;sys&gt;security&gt;cpm-filter# default-action accept
+- config&gt;sys&gt;security&gt;cpm-filter# ip-filter
+- config&gt;sys&gt;sec&gt;cpm&gt;ip-filter# entry 10 create
+- cfg&gt;sys&gt;sec&gt;cpm&gt;ip-filter&gt;entry# match protocol &quot;icmp&quot;
+- cfg&gt;sys&gt;sec&gt;cpm&gt;ip-filter&gt;entry&gt;match# fragment true
+- cfg&gt;sys&gt;sec&gt;cpm&gt;ip-filter&gt;entry&gt;match# exit
+- cfg&gt;sys&gt;sec&gt;cpm&gt;ip-filter&gt;entry# action drop
+- cfg&gt;sys&gt;sec&gt;cpm&gt;ip-filter&gt;entry# exit
+- config&gt;sys&gt;sec&gt;cpm&gt;ip-filter# no shutdown
+- config&gt;sys&gt;sec&gt;cpm&gt;ip-filter# exit
+- config&gt;sys&gt;security&gt;cpm-filter# exit all</pre></details><details><summary>CFG-857 · V-283857 · medium · NEEDS_REVIEW · IGMP/MLD interface limits</summary><p>observed interfaces have positive group and group-source limits; DR role not evaluated · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;reason&quot;: &quot;No qualified observed target&quot;
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure the DR on a global or interface basis to limit the number of mroute states resulting from IGMP or MLD membership reports, as shown in the example below: 
+
+- configure router igmp interface &quot;TO-CE&quot; max-groups 200
+- configure router mld interface &quot;TO-CE&quot; max-groups 200</pre></details><details><summary>CFG-858 · V-283858 · medium · NEEDS_REVIEW · PIM SPT threshold</summary><p>observed prefix threshold positive or infinity; ASM coverage not evaluated · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;reason&quot;: &quot;No qualified observed target&quot;
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure the multicast router to increase the SPT threshold or set it to infinity to minimize the source-group state within the multicast topology where ASM is deployed, as shown in the example below: 
+
+- configure router pim spt-switchover-threshold 239.4.4.0/24 &quot;infinity&quot;</pre></details><h2>Data Plane</h2><details><summary>CFG-825 · V-283825 · medium · NEEDS_REVIEW · VPLS FDB limit</summary><p>observed finite FDB limit in valid range; suitability not evaluated · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;reason&quot;: &quot;No qualified observed target&quot;
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure a MAC address learning limit for each VPLS bridge domain:
+
+- configure service vpls 20 fdb-table-size 500</pre></details><details><summary>CFG-902 · V-283902 · low · NEEDS_REVIEW · Directed broadcast</summary><p>false on observed applicable L3 interfaces · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;expected&quot;: false,
+    &quot;observed&quot;: null
+  },
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;expected&quot;: false,
+    &quot;observed&quot;: null
+  },
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;expected&quot;: false,
+    &quot;observed&quot;: null
+  },
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;expected&quot;: false,
+    &quot;observed&quot;: null
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Disable IP directed broadcasts on all layer 3 interfaces using the configuration below: 
+
+- configure router interface &quot;TO-PE2&quot; no allow-directed-broadcasts</pre></details><details><summary>CFG-899 · V-283899 · medium · PASS · IPv6 site-local address</summary><p>no FEC0::/10 on observed interface IPv6 addresses · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;PASS&quot;,
+    &quot;evidence&quot;: [
+      &quot;/nokia-conf:configure/router/0/interface/0/ipv6/address/0/ipv6-address&quot;
+    ],
+    &quot;expected&quot;: &quot;outside fec0::/10&quot;,
+    &quot;observed&quot;: &quot;2001:db8::&quot;
+  },
+  {
+    &quot;status&quot;: &quot;PASS&quot;,
+    &quot;evidence&quot;: [
+      &quot;/nokia-conf:configure/router/0/interface/1/ipv6/address/0/ipv6-address&quot;
+    ],
+    &quot;expected&quot;: &quot;outside fec0::/10&quot;,
+    &quot;observed&quot;: &quot;2001:db8::2&quot;
+  },
+  {
+    &quot;status&quot;: &quot;PASS&quot;,
+    &quot;evidence&quot;: [
+      &quot;/nokia-conf:configure/router/0/interface/2/ipv6/address/0/ipv6-address&quot;
+    ],
+    &quot;expected&quot;: &quot;outside fec0::/10&quot;,
+    &quot;observed&quot;: &quot;2001:db8:0:1::&quot;
+  },
+  {
+    &quot;status&quot;: &quot;PASS&quot;,
+    &quot;evidence&quot;: [
+      &quot;/nokia-conf:configure/router/0/interface/3/ipv6/address/0/ipv6-address&quot;
+    ],
+    &quot;expected&quot;: &quot;outside fec0::/10&quot;,
+    &quot;observed&quot;: &quot;2001:db8:cafe::1&quot;
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure the router using authorized IPv6 addresses using the example below: 
+
+- configure router interface TO-CORE
+- config&gt;router&gt;if$ ipv6 address 2001:db8:100:1::1/64
+- config&gt;router&gt;if$ port 1/1/c8/1
+- config&gt;router&gt;if$ exit all</pre></details><details><summary>CFG-854 · V-283854 · medium · NEEDS_REVIEW · MPLS TTL propagation</summary><p>both local and transit shortcut TTL propagation disabled · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;expected&quot;: false,
+    &quot;observed&quot;: null
+  },
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;expected&quot;: false,
+    &quot;observed&quot;: null
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Disable the propagation of the TTL for locally generated packets and transit packets for all LSP shortcuts originating on this ingress LER, as shown in the configuration below: 
+
+- configure router mpls no shortcut-local-ttl-propagate
+- configure router mpls no shortcut-transit-ttl-propagate</pre></details><details><summary>CFG-898 · V-283898 · low · NEEDS_REVIEW · Explicit drop logging references</summary><p>observed IPv4/IPv6 drop entries reference defined filter log; defaults and attachment not evaluated · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;reason&quot;: &quot;No qualified observed target&quot;
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure an IP filter to log all deny statements using the example below: 
+
+Create an IP filter:
+
+- configure filter ip-filter 60 create
+- config&gt;filter&gt;ip-filter$ entry 10 create
+- config&gt;filter&gt;ip-filter&gt;entry$ action drop
+- config&gt;filter&gt;ip-filter&gt;entry$ log 101
+- config&gt;filter&gt;ip-filter&gt;entry$ exit
+- config&gt;filter&gt;ip-filter$ exit all
+
+Apply the IP filter on the interface:
+
+- configure router interface &quot;TO-PE2&quot; ingress filter ip 10</pre></details><details><summary>CFG-882 · V-283882 · low · NEEDS_REVIEW · VPLS multicast snooping</summary><p>both IGMP and MLD explicitly enabled (strict dual-stack subset) · STIG NOT_EVALUATED</p><h3>Preuves et motifs</h3><pre>[
+  {
+    &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+    &quot;evidence&quot;: [],
+    &quot;reason&quot;: &quot;No qualified observed target&quot;
+  }
+]</pre><h3>Remédiation de référence</h3><pre>Configure IGMP or MLD snooping for IPv4 and IPv6 multicast traffic, respectively, for each VPLS bridge domain, as shown in the example below: 
+
+- configure service vpls 10 igmp-snooping no shutdown
+
+- configure service vpls 10 mld-snooping no shutdown</pre></details><h2>Exigences sans prédicat</h2><ol><li>V-283761 · high · The Nokia router must be configured to assign appropriate user roles or access levels to authenticated users.</li><li>V-283762 · medium · The Nokia router must enforce approved authorizations for controlling the flow of management information within the network device based on information flow control policies.</li><li>V-283766 · medium · The Nokia router must protect audit information from unauthorized modification.</li><li>V-283767 · medium · The Nokia router must prevent the installation of patches, service packs, or application components without verification the software component has been digitally signed using a certificate that is recognized and approved by the organization.</li><li>V-283790 · medium · The Nokia router must be configured to alert organization-defined personnel or roles upon detection of unauthorized access, modification, or deletion of audit information.</li><li>V-283774 · high · The Nokia router must use Federal Information Processing Standard (FIPS) 140-3-approved algorithms for authentication to a cryptographic module.</li><li>V-283776 · medium · The Nokia router must allocate audit record storage capacity in accordance with organization-defined audit record storage requirements.</li><li>V-283777 · medium · The Nokia router must generate an immediate real-time alert for all audit failure events requiring real-time alerts.</li><li>V-283783 · medium · The Nokia router must be configured to protect against known types of denial-of-service (DoS) attacks by employing organization-defined security safeguards.</li><li>V-283786 · medium · The Nokia router must be configured to conduct backups of system-level information contained in the information system when changes occur.</li><li>V-283787 · medium · The Nokia router must obtain its public key certificates from an appropriate certificate policy through an approved service provider.</li><li>V-283789 · high · The Nokia router must be running an operating system release that is currently supported by the vendor.</li><li>V-283792 · medium · The Nokia router must be configured to protect nonlocal maintenance sessions by separating the maintenance session from other network sessions within the system by logically separated communications paths.</li><li>V-283793 · medium · The Nokia router must be configured to include only approved trust anchors in trust stores or certificate stores managed by the organization.</li><li>V-283795 · medium · The Nokia router must be configured to compare the internal system clocks on an organization-defined frequency with an organization-defined authoritative time source.</li><li>V-283799 · medium · The Nokia router must be configured to implement multifactor authentication for local, network, and/or remote access to privileged and nonprivileged accounts such that the device meets organization-defined strength of mechanism requirements.</li><li>V-283846 · medium · The Nokia perimeter router must be configured to drop IPv6 packets containing an extension header with the Endpoint Identification option.</li><li>V-283853 · medium · The Nokia router must be configured to have Internet Control Message Protocol (ICMP) unreachable notifications disabled on all external interfaces.</li><li>V-283885 · medium · The Nokia router must be configured to use keys with a duration not exceeding 180 days for authenticating routing protocol messages.</li><li>V-283821 · medium · The Nokia perimeter router must be configured to have Proxy ARP disabled on all external interfaces.</li><li>V-283822 · medium · The multicast Rendezvous Point (RP) must be configured to rate limit the number of Protocol Independent Multicast (PIM) register messages.</li><li>V-283823 · medium · The Nokia perimeter router must be configured to filter traffic destined to the enclave in accordance with the guidelines contained in DOD Instruction (DODI) 8551.1.</li><li>V-283845 · medium · The Nokia perimeter router must be configured to drop IPv6 packets containing a Hop-by-Hop or Destination Option extension header with an undefined option type.</li><li>V-283824 · high · The Nokia Provider Edge (PE) router providing Multiprotocol Label Switching (MPLS) Virtual Private Wire Service (VPWS) must be configured to have the appropriate virtual circuit identification (VC ID) for each attachment circuit.</li><li>V-283852 · medium · The Nokia router must be configured to have Internet Control Message Protocol (ICMP) mask replies disabled on all external interfaces.</li><li>V-283826 · high · The Nokia Provider Edge (PE) router providing virtual private local area network services (VPLS) must be configured to have all attachment circuits defined to the virtual forwarding instance (VFI) with the globally unique VPN ID assigned for each customer VLAN.</li><li>V-283828 · low · The Nokia Border Gateway Protocol (BGP) router must be configured to reject route advertisements from CE routers with an originating AS in the AS_PATH attribute that does not belong to that customer.</li><li>V-283829 · medium · The Nokia out-of-band management (OOBM) gateway must be configured to transport management traffic to the Network Operations Center (NOC) via dedicated circuit, Multiprotocol Label Switching/Virtual Private Network (MPLS/VPN) service, or IPsec tunnel.</li><li>V-283833 · medium · The Nokia perimeter router must be configured to only allow incoming communications from authorized sources to be routed to authorized destinations.</li><li>V-283840 · medium · The Nokia perimeter router must be configured drop IPv6 packets with a Routing Header type of 0, 1, or 3-255.</li><li>V-283835 · low · The Nokia Multicast Source Discovery Protocol (MSDP) router must be configured to filter source-active multicast advertisements to external MSDP peers to avoid global visibility of local-only multicast sources and groups.</li><li>V-283836 · medium · The Nokia perimeter router must be configured to drop IPv6 packets that contain a Destination Option header with invalid option type values.</li><li>V-283837 · medium · The perimeter router must be configured to drop IPv6 packets containing a Hop-by-Hop header with invalid option type values.</li><li>V-283838 · low · The Nokia router must be configured to power off Bluetooth and disable the auxiliary port unless it is connected to a secured modem providing encryption and authentication.</li><li>V-283839 · medium · The Nokia Provider Edge (PE) router must be configured with Unicast Reverse Path Forwarding (uRPF) loose mode enabled on all Customer Edge (CE)-facing interfaces.</li><li>V-283842 · medium · The Nokia router must be configured to protect against or limit the effects of denial-of-service (DoS) attacks by employing control plane protection.</li><li>V-283843 · high · The Nokia Provider Edge (PE) router must be configured to have each Virtual Routing and Forwarding (VRF) instance bound to the appropriate physical or logical interfaces to maintain traffic separation between all Multiprotocol Label Switching (MPLS) layer 3 virtual private networks (L3VPNs).</li><li>V-283844 · high · The Nokia Provider Edge (PE) router must be configured to have each Virtual Routing and Forwarding (VRF) instance with the appropriate Route Target (RT).</li><li>V-283847 · medium · The Nokia perimeter router must be configured to drop IPv6 packets containing the network service access point (NSAP) address option within the Destination Option header.</li><li>V-283848 · medium · The Nokia out-of-band management (OOBM) gateway router must be configured to forward only authorized management traffic to the Network Operations Center (NOC).</li><li>V-283850 · low · The Nokia Multicast Source Discovery Protocol (MSDP) router must be configured to filter received source-active multicast advertisements for any undesirable multicast groups and sources.</li><li>V-283851 · medium · The Nokia router must be configured to have Internet Control Message Protocol (ICMP) redirects disabled on all external interfaces.</li><li>V-283855 · low · The Nokia Border Gateway Protocol (BGP) router must be configured to limit the prefix size on any inbound route advertisement to /24 or the least significant prefixes issued to the customer.</li><li>V-283880 · high · The Nokia Provider Edge (PE) router must be configured to block any traffic that is destined to Internet Protocol (IP) core infrastructure.</li><li>V-283859 · medium · The Nokia router must implement physically or logically separate subnetworks to isolate organization-defined critical system components and functions.</li><li>V-283861 · medium · The Nokia router must be configured to have Address Resolution Protocol (ARP) Learn Unsolicited disabled on all external interfaces.</li><li>V-283870 · medium · The Nokia Border Gateway Protocol (BGP) router must be configured to reject outbound route advertisements for any prefixes belonging to the IP core.</li><li>V-283862 · low · The Nokia multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join only multicast groups that have been approved by the organization.</li><li>V-283863 · medium · The Nokia multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join a multicast group only from sources that have been approved by the organization.</li><li>V-283864 · low · The Nokia multicast Rendezvous Point (RP) router must be configured to filter Protocol Independent Multicast (PIM) Join messages received from the Designated Router (DR) for any undesirable multicast groups.</li><li>V-283865 · low · The Nokia multicast Rendezvous Point (RP) router must be configured to filter Protocol Independent Multicast (PIM) Register messages received from the Designated Router (DR) for any undesirable multicast groups and sources.</li><li>V-283866 · medium · The Nokia multicast router must be configured to bind a Protocol Independent Multicast (PIM) neighbor filter to interfaces that have PIM enabled.</li><li>V-283867 · medium · The Nokia Provider Edge (PE) router must be configured to ignore or block all packets with any IP options.</li><li>V-283868 · medium · The Nokia perimeter router must be configured to block all packets with any IP options.</li><li>V-283869 · low · The Nokia Multiprotocol Label Switching (MPLS) router must be configured to synchronize Interior Gateway Protocol (IGP) and Label Distribution Protocol (LDP) to minimize packet loss when an IGP adjacency is established prior to LDP peers completing label exchange.</li><li>V-283871 · medium · The Nokia perimeter router must be configured to drop IPv6 undetermined transport packets.</li><li>V-283872 · medium · The Nokia router must not be configured to have the auto-boot feature enabled when connected to an operational network.</li><li>V-283873 · medium · The Nokia Multicast Source Discovery Protocol (MSDP) router must be configured to only accept MSDP packets from known MSDP peers.</li><li>V-283875 · low · The Nokia multicast Rendezvous Point (RP) router must be configured to limit the multicast forwarding cache so that its resources are not saturated by managing an overwhelming number of Protocol Independent Multicast (PIM) and Multicast Source Discovery Protocol (MSDP) source-active entries.</li><li>V-283876 · medium · The Nokia perimeter router must be configured to suppress Router Advertisements on all external IPv6-enabled interfaces.</li><li>V-283877 · low · The Nokia perimeter router must be configured to have Link Layer Discovery Protocols (LLDPs) disabled on all external interfaces and ensure LLDPs are not included in the system level.</li><li>V-283879 · high · The Nokia perimeter router must be configured to not be a Border Gateway Protocol (BGP) peer to an alternate gateway service provider.</li><li>V-283881 · medium · The Nokia router must be configured to enforce approved authorizations for controlling the flow of information within the network based on organization-defined information flow control policies.</li><li>V-283883 · low · The Nokia perimeter router must be configured to not redistribute static routes to an alternate gateway service provider into Border Gateway Protocol (BGP) or an Interior Gateway Protocol (IGP) peering with the NIPRNet or to other autonomous systems.</li><li>V-283884 · medium · The Nokia Border Gateway Protocol (BGP) router must be configured to use a unique key for each autonomous system (AS) that it peers with.</li><li>V-283886 · medium · The Nokia out-of-band management (OOBM) gateway router must be configured to not redistribute routes between the management network routing domain and the managed network routing domain.</li><li>V-283887 · medium · The Nokia out-of-band management (OOBM) gateway router must be configured to block any traffic destined to itself that is not sourced from the OOBM network or the Network Operations Center (NOC).</li><li>V-283888 · low · The Nokia multicast edge router must be configured to establish boundaries for administratively scoped multicast traffic.</li><li>V-283889 · medium · The Nokia multicast router must be configured to disable Protocol Independent Multicast (PIM) on all interfaces that are not required to support multicast routing.</li><li>V-283892 · medium · The Nokia perimeter router must be configured to block all outbound management traffic.</li><li>V-283893 · high · The Nokia perimeter router must be configured to protect an enclave connected to an alternate gateway by using an inbound filter that only permits packets with destination addresses within the site&#x27;s address space.</li><li>V-283894 · medium · The Nokia Provider Edge (PE) router must be configured to enforce a Quality-of-Service (QoS) policy to limit the effects of packet flooding denial-of-service (DoS) attacks.</li><li>V-283895 · medium · The Nokia router must employ organization-defined controls by type of denial of service (DoS) to achieve the DoS objective.</li><li>V-283897 · medium · The Nokia perimeter router must be configured to block inbound packets with source Bogon IP address prefixes.</li><li>V-283900 · medium · The Nokia Border Gateway Protocol (BGP) router must be configured to reject inbound route advertisements from a customer edge (CE) router for prefixes that are not allocated to that customer.</li><li>V-283901 · medium · The Nokia Provider Edge (PE) router must be configured to have each Virtual Routing and Forwarding (VRF) instance with the appropriate Route Distinguisher (RD).</li><li>V-283903 · low · The Nokia router must be configured to have all inactive interfaces disabled.</li><li>V-283904 · medium · The Nokia Border Gateway Protocol (BGP) router must be configured to reject outbound route advertisements for any prefixes that do not belong to any customers or the local autonomous system (AS).</li><li>V-283905 · medium · The Nokia perimeter router must be configured to filter egress traffic at the internal interface on an inbound direction.</li><li>V-283906 · medium · The Nokia perimeter router must be configured to filter ingress traffic at the external interface on an inbound direction.</li><li>V-283907 · medium · The Nokia Border Gateway Protocol (BGP) router must be configured to reject inbound route advertisements for any Bogon prefixes.</li><li>V-283908 · medium · The Nokia Border Gateway Protocol (BGP) router must be configured to reject inbound route advertisements for any prefixes belonging to the local autonomous system (AS).</li><li>V-283909 · low · The Nokia Provider Edge (PE) router must be configured to enforce the split-horizon rule for all pseudowires within a virtual private local area network services (VPLS) bridge domain.</li><li>V-283910 · medium · The Nokia Provider Edge (PE) router providing virtual private local area network services (VPLS) must be configured to have traffic broadcast storm thresholds on customer edge-facing interfaces.</li><li>V-283911 · medium · The Nokia router must be configured to authenticate all routing protocol messages using National Institute of Standards and Technology (NIST)-validated Federal Information Processing Standards (FIPS) 198-1 message authentication code algorithm.</li><li>V-283912 · medium · The Nokia router must be configured to implement message authentication for all control plane protocols.</li><li>V-283913 · high · The Nokia perimeter router must be configured to deny network traffic by default and allow network traffic by exception.</li><li>V-283914 · high · The Nokia perimeter router must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling Unicast Reverse Path Forwarding (uRPF).</li><li>V-283915 · medium · The Nokia router must establish organization-defined alternate communications paths for system operations organizational command and control.</li><li>V-283916 · medium · The Nokia router providing connectivity to the Network Operations Center (NOC) must be configured to forward all in-band management traffic via a Media Access Control Security (MACsec) tunnel.</li></ol><h2>Diagnostics et limites</h2><pre>[
+  {
+    &quot;code&quot;: &quot;EXPORT_ORIGIN_COMPLETENESS_RELEASE_UNVERIFIED&quot;,
+    &quot;paths&quot;: [
+      &quot;/nokia-conf:configure&quot;
+    ]
+  },
+  {
+    &quot;code&quot;: &quot;MISSING_VALUES_NOT_INFERRED&quot;,
+    &quot;paths&quot;: [
+      &quot;/nokia-conf:configure&quot;
+    ]
+  }
+]</pre><pre>{
+  &quot;yang_full_validation&quot;: false,
+  &quot;inheritance_resolved&quot;: false,
+  &quot;operational_state_verified&quot;: false,
+  &quot;router_contract_v1_validated&quot;: false,
+  &quot;secret_redaction_guaranteed&quot;: false
+}</pre></html>

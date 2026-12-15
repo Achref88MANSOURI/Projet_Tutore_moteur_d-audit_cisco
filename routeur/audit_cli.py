@@ -12,6 +12,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 from cis_operation import analyze
 from audit.catalog.xe17_loader import BENCHMARK_ID, LEGACY_ID, BenchmarkMismatch
 from juniper import BENCHMARK_ID as JUNIPER_ID
+from nokia.catalogue import BENCHMARK_ID as NOKIA_ID
+from nokia.core import ConfigError as NokiaInputError
 from huawei.audit_v1.catalogue import BENCHMARK_ID as HUAWEI_ID, BENCHMARK_IDS as HUAWEI_HISTORY
 from huawei.audit_v2 import InputError as HuaweiInputError
 from huawei.audit_v2.catalogue import ID as HUAWEI_V2
@@ -103,13 +105,20 @@ dd{{white-space:pre-wrap}} h3{{font-size:1rem}} @page{{size:A4;margin:13mm}}
 def _write_archive(output, normalized, audit, *, operational_evidence=None):
     configured = normalized.get('common') or normalized
     hostname = configured.get('system', {}).get('identity', {}).get('hostname') or 'equipement'
+    if audit.get('benchmark_id') == NOKIA_ID:
+        from nokia.catalogue import catalogue
+        from nokia.report import report_html
+        hostname = 'Nokia_SR_OS'
+        html = report_html(audit, catalogue())
+    else:
+        html = _report_html(hostname, normalized, audit)
     slug = re.sub(r'[^A-Za-z0-9_.-]', '_', hostname.strip())[:120].rstrip('.') or 'equipement'
     name = f'Audit_{slug}.zip'
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent, prefix='.audit-') as staging:
         staged = Path(staging) / name
         with ZipFile(staged, 'w', compression=ZIP_DEFLATED) as archive:
-            archive.writestr('report.html', _report_html(hostname, normalized, audit))
+            archive.writestr('report.html', html)
             if operational_evidence is not None:
                 archive.writestr('operational_evidence.json',json.dumps(operational_evidence,ensure_ascii=False,indent=2))
             for filename, value in (('normalized.json', normalized), ('audit.json', audit)):
@@ -122,8 +131,8 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('input', type=Path)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--benchmark', choices=(BENCHMARK_ID, LEGACY_ID, JUNIPER_ID, *HUAWEI_IDS))
-    parser.add_argument('--os-family', choices=('ios', 'iosxe', 'junos', 'huawei_vrp8'), required=True)
+    parser.add_argument('--benchmark', choices=(BENCHMARK_ID, LEGACY_ID, JUNIPER_ID, NOKIA_ID, *HUAWEI_IDS))
+    parser.add_argument('--os-family', choices=('ios', 'iosxe', 'junos', 'huawei_vrp8', 'nokia_sros'), required=True)
     parser.add_argument('--huawei-model', help='Optional Huawei metadata')
     parser.add_argument('--huawei-release', help='Optional Huawei metadata')
     parser.add_argument('--huawei-policy', type=Path, help='Local Huawei V1.0 policy JSON')
@@ -136,9 +145,17 @@ def main(argv=None) -> int:
     parser.add_argument('--only-level', action='store_true')
     args = parser.parse_args(argv)
     if args.benchmark is None:
-        if args.os_family != 'huawei_vrp8':
+        defaults = {'huawei_vrp8': HUAWEI_V2, 'nokia_sros': NOKIA_ID}
+        if args.os_family not in defaults:
             parser.error('--benchmark is required for this platform')
-        args.benchmark = HUAWEI_V2
+        args.benchmark = defaults[args.os_family]
+    nokia = args.os_family == 'nokia_sros'
+    if nokia != (args.benchmark == NOKIA_ID):
+        parser.error('Nokia requires --os-family nokia_sros and its DISA STIG benchmark')
+    if nokia and (args.profile_level != 2 or args.only_level or args.observations or args.context
+                  or args.configuration_source != 'unknown' or args.source_format
+                  or args.input_completeness != 'unknown'):
+        parser.error('Nokia uses native JSON configuration only')
     huawei = args.benchmark in HUAWEI_IDS
     if huawei != (args.os_family == 'huawei_vrp8'):
         parser.error('Huawei requires --os-family huawei_vrp8 and a matching benchmark')
@@ -155,6 +172,13 @@ def main(argv=None) -> int:
     if output.exists() or output == source or output in source.parents:
         parser.error('Output must be a new directory separate from input')
     try:
+        if nokia:
+            from nokia.operation import analyze_file
+            result = analyze_file(source, benchmark=args.benchmark)
+            archive = _write_archive(output, result.normalized, result.audit)
+            print(json.dumps(result.audit['summary'], sort_keys=True))
+            print(archive)
+            return 0
         if huawei:
             from huawei import analyze_configuration
             from huawei.audit_v1.policy import read_policy
@@ -178,6 +202,9 @@ def main(argv=None) -> int:
                              include_lower=not args.only_level, benchmark=args.benchmark)
         observations = result.operational_evidence.model_dump(mode='json') if args.os_family=='junos' and result.operational_evidence is not None else None
         archive = _write_archive(output, result.normalized, result.audit.model_dump(mode='json'),operational_evidence=observations)
+    except NokiaInputError as exc:
+        print('Configuration Nokia invalide / ' + str(exc))
+        return 2
     except HuaweiInputError as exc:
         print('Configuration Huawei inexploitable / ' + str(exc))
         return 2

@@ -1,0 +1,194 @@
+{
+  "python_tests": {
+    "baseline_environment_retry.xml": {
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 17,
+      "seconds": 10.515,
+      "failures_or_errors": []
+    },
+    "baseline_tests.xml": {
+      "tests": 1412,
+      "failures": 10,
+      "errors": 17,
+      "skipped": 5,
+      "passed": 1380,
+      "seconds": 786.438,
+      "failures_or_errors": [
+        "tests.test_aaa_ntp_lab_reliability::test_group_source_overrides_global_and_missing_interface_fails[iosxe]",
+        "tests.test_audit_evidence_extensions::test_html_export_contains_escaped_manual_evidence",
+        "tests.test_audit_evidence_extensions::test_frontend_submits_complete_configuration_and_displays_manual_counts",
+        "tests.test_cis_targeted_reliability::test_ios_specific_syslog_default_requires_a_qualified_release_and_inventory",
+        "tests.test_huawei_autonomous::test_cli_exports_matching_statuses_and_policy_restriction",
+        "tests.test_huawei_integration::test_credential_reuse_stays_private[aaa\\n local-user tester password irreversible-cipher VALUE]",
+        "tests.test_huawei_integration::test_credential_reuse_stays_private[radius-server group R\\n radius-server shared-key cipher VALUE]",
+        "tests.test_huawei_integration::test_credential_reuse_stays_private[hwtacacs-server template T\\n hwtacacs-server shared-key cipher VALUE]",
+        "tests.test_huawei_integration::test_credential_reuse_stays_private[snmp-agent community read cipher VALUE]",
+        "tests.test_huawei_integration::test_credential_reuse_stays_private[snmp-agent usm-user v3 U authentication-mode sha2-256 cipher VALUE]",
+        "tests.test_huawei_integration::test_credential_reuse_stays_private[ntp-service authentication-keyid 12 authentication-mode hmac-sha256 VALUE]",
+        "tests.test_huawei_integration::test_credential_reuse_stays_private[ike peer TEST\\n pre-shared-key cipher VALUE]",
+        "tests.test_huawei_integration::test_credential_reuse_stays_private[opaque-key-store\\n secret reference SLOT cipher \"VALUE\"]",
+        "tests.test_huawei_integration::test_credential_reuse_stays_private[bgp 64512\\n peer 192.0.2.3 password cipher VALUE]",
+        "tests.test_huawei_integration::test_credential_reuse_stays_private[-----BEGIN PRIVATE KEY-----\\nVALUE\\n-----END PRIVATE KEY-----]",
+        "tests.test_huawei_integration::test_local_cli_surfaces_use_the_same_confidentiality_policy",
+        "tests.test_huawei_integration::test_template_mutation_and_missing_file",
+        "tests.test_huawei_v1_robustness::test_malformed_policy_json",
+        "tests.test_huawei_v2::test_archive_and_web_api",
+        "tests.test_juniper_consolidation::test_cli_normalize_audit_json_html_zip_are_protected",
+        "tests.test_juniper_j142_privacy::test_opaque_cli_json_html_zip_before_harness",
+        "tests.test_operational_evidence::test_unqualified_inputs[input_data10-NO_ADAPTER]",
+        "tests.test_operational_evidence::test_configuration_only_and_enriched_public_results",
+        "tests.test_operational_ios_services::test_trap_reset_guards_and_conflicting_severity",
+        "tests.test_operational_ios_services::test_unqualified_defaults_and_partial_negative_witness",
+        "tests.test_operational_tty::test_complete_transaction_and_configuration_only",
+        "tests.test_phase6_audit_reliability::test_dashboard_uses_text_content_and_html_export_escapes_diagnostics"
+      ]
+    },
+    "baseline_xe_audit_package.xml": {
+      "tests": 27,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 27,
+      "seconds": 0.294,
+      "failures_or_errors": []
+    },
+    "baseline_xe_normalization_package.xml": {
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 16,
+      "seconds": 0.13,
+      "failures_or_errors": []
+    },
+    "baseline_xe_overlay_audit.xml": {
+      "tests": 9,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 6,
+      "seconds": 14.01,
+      "failures_or_errors": [
+        "iosxe17_audit.overlay.tests.test_cis_xe17_audit::test_full_transaction",
+        "iosxe17_audit.overlay.tests.test_cis_xe17_audit::test_both_servers_off_and_partial",
+        "iosxe17_audit.overlay.tests.test_cis_xe17_audit::test_no_silent_platform_switch_or_enriched"
+      ]
+    },
+    "baseline_xe_overlay_normalization.xml": {
+      "tests": 13,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 12,
+      "seconds": 22.715,
+      "failures_or_errors": [
+        "iosxe17_update.overlay.tests.test_iosxe17_normalization::test_ssh_lists_and_reset"
+      ]
+    },
+    "baseline_xe_package_tests.xml": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 0,
+      "passed": 0,
+      "seconds": 1.719,
+      "failures_or_errors": [
+        "::iosxe17_update.local_checks.test_package"
+      ]
+    }
+  },
+  "ios15_labs": {
+    "findings": 528,
+    "differences": 0,
+    "verdicts": {
+      "PASS": 302,
+      "NEEDS_REVIEW": 48,
+      "NOT_APPLICABLE": 60,
+      "FAIL": 118
+    }
+  },
+  "xe17_campaigns": {
+    "XE17_Campagne_Lot01": {
+      "OK": 2,
+      "ASSERTION_FAILED": 2
+    },
+    "XE17_Campagne_Lot02": {
+      "OK": 4,
+      "ASSERTION_FAILED": 2
+    },
+    "XE17_Campagne_Lot03": {
+      "OK": 5
+    }
+  },
+  "xe17_normalization": {
+    "statuses": {
+      "PASS": 11,
+      "FAIL": 1
+    },
+    "cases": {
+      "XE01_BRANCH_HARDENED": {
+        "status": "PASS",
+        "stage": "completed",
+        "normalized_sha256": "acf40d61914bab90719c83f84ef6961cf913ee552a5fa546bc8527c71e4662ed"
+      },
+      "XE02_BRANCH_LEGACY": {
+        "status": "PASS",
+        "stage": "completed",
+        "normalized_sha256": "a53d4c93ef16fd0b2ef1172964566452ec169ae0ce08ea1995b0e800162cd29d"
+      },
+      "XE03_HQ_AAA_HTTPS": {
+        "status": "FAIL",
+        "stage": "completed",
+        "normalized_sha256": "cc4284607dbaddaa65bf7f211e14d43382f3ed149c2112f0d06a537c85410d69"
+      },
+      "XE04_DC_BGP": {
+        "status": "PASS",
+        "stage": "completed",
+        "normalized_sha256": "c3f956bff2bb6aa2e1671dd210385f821badb2e411fb29be0b80066aab107412"
+      },
+      "XE05_CORE_OSPF": {
+        "status": "PASS",
+        "stage": "completed",
+        "normalized_sha256": "4a2416e5ddfeaafefc0351bf81935d7e55ff83b76f1bc2cfb6e75928391ffce4"
+      },
+      "XE06_EIGRP_QOS": {
+        "status": "PASS",
+        "stage": "completed",
+        "normalized_sha256": "cf6b0e135a70a57d767b7f9e249c44826efe36de7a69ebc08c01103ddd6b3c39"
+      },
+      "XE07_CLOUD_VRF": {
+        "status": "PASS",
+        "stage": "completed",
+        "normalized_sha256": "bca0aac10d547a429ddfa5132c070b789503e6b81d670dafbfa40739398b4d82"
+      },
+      "XE08_MONITORING": {
+        "status": "PASS",
+        "stage": "completed",
+        "normalized_sha256": "c3cb6710b3db2cb992a3ae072ce5d897913c2e144e5112c92f6bdeb99ac48134"
+      },
+      "XE09_IPSEC": {
+        "status": "PASS",
+        "stage": "completed",
+        "normalized_sha256": "246d15d4978de64c004c3a9757ae3e23a474731fa0bed063eabab4c869fbc244"
+      },
+      "XE10_DUAL_WAN": {
+        "status": "PASS",
+        "stage": "completed",
+        "normalized_sha256": "014c9b3da697b77a3d163927c0218fb12f3b2a7b025c02fad038def93ba8da37"
+      },
+      "XE11_HTTP_VALID_LIMITS": {
+        "status": "PASS",
+        "stage": "completed",
+        "normalized_sha256": "71dcdfebad8e9a6b38bc2a0f98f3d2124200057cb6195b577d7dc3c2c68b8fca"
+      },
+      "XE17_NTP_VARIANTS": {
+        "status": "PASS",
+        "stage": "completed",
+        "normalized_sha256": "2997d62c5a4112df9d81afc76bf378c932bc67b6b13a9655d53aa556fa89d8b5"
+      }
+    }
+  }
+}

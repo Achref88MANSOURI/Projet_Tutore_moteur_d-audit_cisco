@@ -124,8 +124,11 @@ def validate_request(payload):
     from cis_operation import (CUMULATIVE_INCLUDE_LOWER, CUMULATIVE_PROFILE_LEVEL, check_benchmark_request,
                                resolve_configuration_source)
     from platforms import identify
-    if identify(request.configuration)=='junos':
+    detected = identify(request.configuration)
+    if detected == 'junos':
         raise AnalysisInputError('Junos configuration requires the Juniper platform and benchmark')
+    if detected == 'nokia_sros':
+        raise AnalysisInputError('Nokia configuration requires the Nokia platform and DISA STIG profile')
     check_benchmark_request(request.benchmark, request.os_family, request.audit_mode)
     try:
         source = resolve_configuration_source(request.benchmark, request.configuration_source)

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:project-tutore:nokia-sros-native-normalized:1.0.0",
+  "title": "Nokia native JSON normalized evidence envelope",
+  "type": "object",
+  "required": ["schema_version", "source", "native", "facts", "domain_counts", "common", "inventory", "documented_defaults", "diagnostics", "statistics", "limitations"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const":"1.0.0"},
+    "source":{"type":"object","required":["format","target_release","observed_release","datastore","completeness","sha256"],"additionalProperties":false,"properties":{"format":{"const":"nokia-sros-native-json"},"target_release":{"const":"25.7"},"observed_release":{"type":["string","null"]},"datastore":{"const":"unknown"},"completeness":{"const":"unknown"},"sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"}}},
+    "native":{"type":"object","required":["nokia-conf:configure"],"additionalProperties":false,"properties":{"nokia-conf:configure":{"type":"object"}}},
+    "facts":{"type":"array","items":{"$ref":"#/$defs/fact"}},
+    "domain_counts":{"type":"object","additionalProperties":{"type":"integer","minimum":0}},
+    "common":{"type":"object","required":["management","control","data","references","collection_completeness","effective_values_qualified","additional"],"properties":{"management":{"type":"object"},"control":{"type":"object"},"data":{"type":"object"},"references":{"type":"array"},"collection_completeness":{"const":"unknown"},"effective_values_qualified":{"const":false},"additional":{"type":"object"}},"additionalProperties":false},
+    "inventory":{"type":"object","required":["sections","collections","entities"],"additionalProperties":false,"properties":{"sections":{"type":"array"},"collections":{"type":"array"},"entities":{"type":"array","items":{"type":"object","required":["source","schema_path","identity","identity_status","domains","scope"],"properties":{"source":{"type":"string"},"schema_path":{"type":"string"},"identity":{"type":["object","null"]},"identity_status":{"enum":["observed","unknown"]},"domains":{"type":"array","items":{"type":"string"}},"scope":{"enum":["configuration_export","group_template"]}},"additionalProperties":false}}}},
+    "documented_defaults":{"type":"array","items":{"type":"object","required":["schema_path","yang_default","source","status","applied"],"properties":{"schema_path":{"type":"string"},"yang_default":{},"source":{"type":"string"},"status":{"enum":["current","obsolete"]},"applied":{"const":false}},"additionalProperties":false}},
+    "diagnostics":{"type":"array","items":{"type":"object","required":["code","paths"],"properties":{"code":{"type":"string"},"paths":{"type":"array","items":{"type":"string"}}},"additionalProperties":false}},
+    "statistics":{"type":"object","additionalProperties":{"type":"integer","minimum":0}},
+    "limitations":{"type":"object","required":["yang_full_validation","inheritance_resolved","operational_state_verified","router_contract_v1_validated","secret_redaction_guaranteed"],"additionalProperties":{"const":false}}
+  },
+  "$defs":{
+    "fact":{"type":"object","required":["path","schema_path","type","value","presence","origin","domains","scope","effective_status","semantic_validation"],"properties":{
+      "path":{"type":"string","pattern":"^/nokia-conf:configure(?:/|$)"},"schema_path":{"type":"string"},"type":{"enum":["string","integer","boolean","number","null","object","array","redacted"]},"value":{},"presence":{"const":"present"},"origin":{"const":"unknown"},"domains":{"type":"array","minItems":1,"items":{"enum":["management","control","data","security","system","services","other"]}},"scope":{"enum":["configuration_export","group_template"]},"effective_status":{"const":"unqualified"},"semantic_validation":{"enum":["mapped","invalid_or_unsupported","not_qualified"]},"normalized_value":{},"matches_documented_default":{"type":"boolean"},"nonempty_in_export":{"type":["boolean","null"]}},"additionalProperties":false}
+  }
+}

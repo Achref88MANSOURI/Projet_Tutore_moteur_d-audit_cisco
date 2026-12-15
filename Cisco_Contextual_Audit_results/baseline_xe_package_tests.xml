@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="1.719" timestamp="2026-12-15T18:08:42.002649+01:00" hostname="PCach"><testcase classname="" name="iosxe17_update.local_checks.test_package" time="0.000"><error message="collection failure">ImportError while importing test module 'C:\Users\achre\tutoré\network-config-normalizer-ttp\routeur\iosxe17_update\local_checks\test_package.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+..\..\..\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\importlib\__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+iosxe17_update\local_checks\test_package.py:10: in &lt;module&gt;
+    from parser.xe17_rules import validate, context_allowed, consume_webauth, mask_webauth_for_official, WEB_PREFIX, WEB_TEXT, WEB_FILE
+E   ImportError: cannot import name 'consume_webauth' from 'parser.xe17_rules' (C:\Users\achre\tutoré\network-config-normalizer-ttp\routeur\parser\xe17_rules.py)</error></testcase></testsuite></testsuites>
