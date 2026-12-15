@@ -105,7 +105,7 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 <div style="padding:18px;display:flex;flex-direction:column;gap:14px">
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
 <label for="family" style="font-size:11px;font-weight:600">Système réseau</label>
-<select id="family"><option value="ios">Cisco IOS 15.x — CIS v4.1.1</option><option value="iosxe">Cisco IOS XE 17.x — CIS v2.2.2</option><option value="junos">Juniper MX / vMX — CIS Juniper OS v2.1.0</option></select>
+<select id="family"><option value="ios">Cisco IOS 15.x — CIS v4.1.1</option><option value="iosxe">Cisco IOS XE 17.x — CIS v2.2.2</option><option value="junos">Juniper MX / vMX — CIS Juniper OS v2.1.0</option><option value="huawei_vrp8">Huawei NetEngine 8000 — V2.0</option></select>
 </div>
 <details id="junos-options" hidden><summary>Options Juniper : source, profil et contexte</summary>
 <p class="proof-note">Pour Junos classique : export hiérarchique, set ou XML. Déclarez la source et la portée ; une capture manuelle ne prouve pas l'origine ni la fraîcheur.</p>
@@ -145,6 +145,12 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 <div class="tree" id="tree" role="tabpanel" aria-labelledby="tree-tab" tabindex="0" hidden></div>
 </div>
 <div class="result-foot"><span id="norm-status" role="status">En attente</span><span id="norm-size">normalized.json</span></div>
+</section>
+
+<section id="huawei-panel" class="panel" hidden>
+<div class="panel-head"><h2>Audit Huawei NetEngine 8000 V2.0</h2></div>
+<div class="actions" id="huawei-files" style="padding:12px 18px"></div>
+<iframe id="huawei-report" title="Rapport de conformité Huawei" sandbox style="border:0;width:100%;height:72vh"></iframe>
 </section>
 
 <!-- Section 3: CIS Audit -->
@@ -247,7 +253,7 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 'use strict';
 const $ = id => document.getElementById(id);
 const source = $('source');
-const benchmarks = Object.freeze({ios:'CIS_IOS15_V4_1_1', iosxe:'CIS_IOS_XE_17_V2_2_2', junos:'CIS_JUNIPER_OS_V2_1_0'});
+const benchmarks = Object.freeze({ios:'CIS_IOS15_V4_1_1', iosxe:'CIS_IOS_XE_17_V2_2_2', junos:'CIS_JUNIPER_OS_V2_1_0', huawei_vrp8:'huawei-netengine-v2.0'});
 const benchmarkLabels = Object.freeze({
   [benchmarks.ios]:'Cisco IOS 15.x — CIS v4.1.1',
   [benchmarks.iosxe]:'Cisco IOS XE 17.x — CIS v2.2.2',
@@ -290,6 +296,9 @@ function updateNormalizeButton() {
 }
 
 function resetNormalized() {
+  $('huawei-panel').hidden = true;
+  $('huawei-files').replaceChildren();
+  $('huawei-report').srcdoc = '';
   normalized = null; report = null; diagnostics = []; provenance = null;
   exportableReport = null;
   $('code').replaceChildren(); $('tree').replaceChildren(); $('code').hidden = $('tree').hidden = true;
@@ -329,7 +338,7 @@ $('family').addEventListener('change', () => {
   resetFindingFilters();
   $('junos-options').hidden = $('family').value !== 'junos';
   changed();
-  loadManifestAndCatalog(benchmarks[$('family').value]);
+  if ($('family').value !== 'huawei_vrp8') loadManifestAndCatalog(benchmarks[$('family').value]);
 });
 
 $('drop').addEventListener('click', () => $('file').click());
@@ -380,6 +389,9 @@ async function fetchJson(url, options = {}) {
   let payload;
   try { payload = await response.json(); }
   catch { throw new UserMessage(`Réponse invalide du serveur (HTTP ${response.status}).`); }
+  if (response.status === 400 && payload?.code === 'INVALID_HUAWEI_INPUT') {
+    throw new UserMessage('Configuration Huawei invalide ou inexploitable.');
+  }
   if (response.status === 400 && payload?.code === 'INVALID_RUN_ALL_SOURCE') {
     throw new UserMessage('Importez la sortie texte non filtrée de show running-config all.');
   }
@@ -693,6 +705,28 @@ async function runNormalize(refresh = false) {
   $('norm-empty-desc').textContent = 'Lecture des commandes et construction du modèle JSON.';
   $('norm-status').textContent = 'Traitement en cours…';
   try {
+    if (family === 'huawei_vrp8') {
+      const payload = await fetchJson('/api/analyze', {method:'POST', signal:controller.signal,
+        headers:{'Content-Type':'application/json'}, body:JSON.stringify({configuration, os_family:family, benchmark})});
+      if (currentVersion !== version || run !== auditRun) return;
+      if (payload.audit?.profile?.benchmark !== benchmark || !payload.normalized || !payload.html)
+        throw new UserMessage('Résultat Huawei incomplet.');
+      const files = $('huawei-files');
+      files.replaceChildren();
+      for (const [name, data] of Object.entries({'normalized.json':payload.normalized, 'audit.json':payload.audit, 'report.html':payload.html})) {
+        const button = document.createElement('button');
+        button.className = 'secondary';
+        button.textContent = name;
+        const html = name.endsWith('.html');
+        button.onclick = () => downloadBlob(new Blob([html ? data : JSON.stringify(data, null, 2)],
+          {type:html ? 'text/html;charset=utf-8' : 'application/json'}), name);
+        files.append(button);
+      }
+      $('huawei-report').srcdoc = payload.html;
+      $('huawei-panel').hidden = false;
+      message('Analyse Huawei terminée.');
+      return;
+    }
     const show_outputs = enriched ? [...showCaptures.values()].map(({command, output, declared_completeness}) => family === 'junos' ? {command, output, device_hostname:$('junos-capture-host').value || null} : {command, output, declared_completeness}) : [];
     const contextValue = id => $(id).value === '' ? null : $(id).value === 'true';
     const security_context = family === 'ios' ? {snmp_required:contextValue('snmp-required'), snmp_notifications_required:contextValue('snmp-notifications-required')} : null;

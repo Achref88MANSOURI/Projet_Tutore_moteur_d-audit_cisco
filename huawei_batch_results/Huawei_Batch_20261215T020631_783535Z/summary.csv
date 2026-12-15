@@ -1,0 +1,11 @@
+﻿source,sha256,status,return_code,error,findings,controls_examined,controls_with_comparison,comparisons_executed,declared_facts,unresolved_references,technical_errors,PASS,FAIL,NOT_APPLICABLE,UNKNOWN,seconds
+Huawei_R023_Deployment_Corpus_10/configs/NE14-BORDER-03.cfg,a79c0086258da40fc751be9059c92f517c956bfc03df296859346a1ba6380a3f,OK,0,,69,69,34,98,194,0,0,27,6,33,3,5.25
+Huawei_R023_Deployment_Corpus_10/configs/NE14-CORE-08.cfg,15568ef8c136950e0be436f316a9cd4825b0565016b5861e7e34e6313bd17930,OK,0,,69,69,36,100,211,0,0,33,2,30,4,7.391
+Huawei_R023_Deployment_Corpus_10/configs/NE14-PE-04.cfg,592ea43b88dc07782cfdfaebee5cf7ef1dc3e2818fdf825528dbb58a6b861652,OK,0,,69,69,35,103,237,0,0,33,1,31,4,4.282
+Huawei_R023_Deployment_Corpus_10/configs/NE4-BRANCH-01.cfg,a5756b278343eda8582f0d5a064208b77f5c6c8f76b1b086d5f01e0d719d501a,OK,0,,69,69,34,58,178,0,0,30,3,33,3,4.609
+Huawei_R023_Deployment_Corpus_10/configs/NE4-LEGACY-10.cfg,45065412f9d00a465eadaa0c814e5683fd1b70224cc77981d7bbb3c6a37f9581,OK,0,,69,69,32,55,154,0,0,17,14,34,4,4.75
+Huawei_R023_Deployment_Corpus_10/configs/NE4-METRO-06.cfg,66bab3d26ad6aa86858f89a814cdc7c02d46d0bada96c3eb148f4bf8fd9141e4,OK,0,,69,69,33,56,196,0,0,30,2,32,5,4.422
+Huawei_R023_Deployment_Corpus_10/configs/NE8-IPV6-07.cfg,27d9c15e6b93fc56ca0179f5060c9a9fdaacef39a60d0182d10827a332c224eb,OK,0,,69,69,36,67,193,0,0,32,3,24,10,4.266
+Huawei_R023_Deployment_Corpus_10/configs/NE8-MCAST-05.cfg,8e1a02dda190ccd7e7afaf5ad316b8536149f475bd213d1ab9d6b809af887724,OK,0,,69,69,36,101,208,0,0,30,3,29,7,4.375
+Huawei_R023_Deployment_Corpus_10/configs/NE8-OSPF-02.cfg,f35776dd0e9b5a4102e1275cf6c15eef261385478d73512f40229d1368e75828,OK,0,,69,69,34,98,197,0,0,31,2,32,4,4.234
+Huawei_R023_Deployment_Corpus_10/configs/NE8-SERVICES-09.cfg,8bb34ac88a2c2edc53dc5bde26608dc84ba36f7ff75e960a8fcaed4468b1f16a,OK,0,,69,69,36,106,222,0,0,33,2,31,3,4.422

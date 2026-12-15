@@ -89,7 +89,7 @@ def index_vlan_batches(facts, statements, index):
                 detailed.extend(islice(active.values(), 2))
 
 
-def normalize_huawei(parsed: Parsed, *, validate_common=True, audit_v1=False):
+def normalize_huawei(parsed: Parsed, *, validate_common=True, audit_v1=False, v2=False):
     if not isinstance(parsed,Parsed): raise TypeError('EXPECTED_PARSED')
     issues=list(parsed.issues); facts=[]; scalars=defaultdict(list); refs=[]; scopes=defaultdict(list)
     by_line={s.line:s for s in parsed.statements}
@@ -98,9 +98,23 @@ def normalize_huawei(parsed: Parsed, *, validate_common=True, audit_v1=False):
     qualified_candidates = set()
     if audit_v1:
         from .v1_syntax import audit_template
-        rules = {**rules, **audit_template()[0]}
+        rules = {**rules, **audit_template(v2)[0]}
         references = {**references, **AUDIT_REFERENCES}
         qualified_candidates = {'traffic_policy', 'traffic_behavior', 'traffic_classifier_binding'}
+
+    if v2:
+        qualified_candidates.update({
+            'acl_bare', 'info_center', 'ospf_router_id', 'bgp_router_id', 'stelnet_undo',
+            'route_policy', 'policy_prefix', 'policy_cost', 'policy_local_pref', 'bgp_peer_policy',
+            'vpn_import_ospf', 'bgp_peer_vpn', 'domain_auth', 'domain_authz', 'domain_acct',
+            'ntp_trust', 'traffic_share_undo', 'traffic_statistics',
+        })
+        references.update({
+            'v1_ntp_vpn': ('ntp_key', 'id'), 'v1_ntp_peer': ('ntp_key', 'id'),
+            'v1_snmp_group_acl': ('acl', 'id'), 'v1_policy_acl': ('acl', 'id'),
+            'v1_log6': ('v1_ssl_policy', 'ssl_policy'), 'v1_log_dns': ('v1_ssl_policy', 'ssl_policy'),
+            'v1_ssh6_source': ('interface', 'name'), 'v1_ssh6_acl': ('v1_acl6', 'id'),
+        })
 
     def qualified(command):
         return command in rules and (not rules[command].candidate_only or command in qualified_candidates)
@@ -124,13 +138,19 @@ def normalize_huawei(parsed: Parsed, *, validate_common=True, audit_v1=False):
         if s.command in ('interface_mtu','interface_ipv6_mtu'): value=s.args['mtu']
         if s.command in ('ssh_rsa_min','ssh_dh_min'): value=s.args['bits']
         if s.command in ('authentication','protocol'): value=next(iter(s.args.values()))
-        f=Fact(scope=scope,key=s.command,value=value,lines=(s.line,),state=state,origin=origin)
+        key = {'v1_acl_named': 'acl', 'v1_snmp_group_acl': 'snmp_v3_group',
+               'v1_acl_terminal': 'acl_bare', 'v1_ssh_auth': 'ssh_user_auth'}.get(s.command, s.command)
+        f=Fact(scope=scope,key=key,value=value,lines=(s.line,),state=state,origin=origin)
+        if v2 and scope and by_line[scope[0]].command == 'command_group':
+            facts.append(f.model_copy(update={'key':'group_member',
+                                              'value':{'key':key,'value':value}}))
+            continue
         if s.command in SCALARS:
             if s.command in SCALAR_ALIASES: f=f.model_copy(update={'key': SCALAR_ALIASES[s.command]})
             scalars[(scope,f.key)].append(f)
         else: facts.append(f)
-        if s.command in BLOCKS or (audit_v1 and s.command in ('v1_acl6', 'v1_traffic_shared', 'v1_ssl_policy')):
-            scopes[s.command].append(s)
+        if key in BLOCKS or (audit_v1 and s.command in ('v1_acl6', 'v1_traffic_shared', 'v1_ssl_policy')):
+            scopes[key].append(s)
         if s.command in references and references[s.command][1] in s.args:
             refs.append(s)
     for (_,key),group in scalars.items():
@@ -160,8 +180,8 @@ def normalize_huawei(parsed: Parsed, *, validate_common=True, audit_v1=False):
             for j in group: facts[j]=facts[j].model_copy(update={'state':'conflict'})
     ntp_servers = defaultdict(list)
     for j, fact in enumerate(facts):
-        if fact.key in ('ntp_server', 'ntp_server_plain'):
-            ntp_servers[fact.value['address']].append(j)
+        if fact.key in ('ntp_server', 'ntp_server_plain', 'v1_ntp_vpn', 'v1_ntp_peer'):
+            ntp_servers[(fact.value.get('vpn_instance'), fact.value['address'], fact.key == 'v1_ntp_peer')].append(j)
     for group in ntp_servers.values():
         if len({facts[j].value.get('id') for j in group}) > 1:
             issues.append(f'NTP_ASSOCIATION_CONFLICT:{facts[group[0]].lines[0]}')
@@ -228,16 +248,24 @@ def normalize_huawei(parsed: Parsed, *, validate_common=True, audit_v1=False):
     for statement in parsed.statements:
         if statement.status == 'recognized' and statement.command in ('bgp_peer_policy', 'vpn_import_ospf'):
             related = policy_nodes[statement.args['name']]
-            issues.append(f'UNRESOLVED_REFERENCE:{statement.line}')
-            facts.append(Fact(scope=statement.parents, key=statement.command+'_reference', value=None,
-                              lines=(statement.line, *related), state='unresolved',
+            nodes = [by_line[line] for line in related]
+            resolved = (v2 and bool(nodes) and statement.line in declared_lines
+                        and all(node.line in declared_lines for node in nodes)
+                        and len({node.args['id'] for node in nodes}) == len(nodes))
+            if not resolved:
+                issues.append(f'UNRESOLVED_REFERENCE:{statement.line}')
+            facts.append(Fact(scope=statement.parents, key=statement.command+'_reference',
+                              value={'target_lines': related} if resolved else None,
+                              lines=(statement.line, *related), state='declared' if resolved else 'unresolved',
                               origin='marker_unqualified' if statement.marker else 'unmarked'))
     for s in parsed.statements:
         if s.command not in ('apply_group_root','apply_group_interface') or s.status!='recognized': continue
+        if v2 and s.parents and by_line[s.parents[0]].command == 'command_group':
+            continue
         for name in s.args['groups']:
             matches=index.get(('command_group',name),[])
             if len(matches)!=1: issues.append(f'GROUP_REFERENCE_UNRESOLVED:{s.line}')
-            facts.append(Fact(scope=s.parents,key='group_reference',value={'target_line':matches[0].line} if len(matches)==1 else None,lines=(s.line,)+tuple(t.line for t in matches),state='unresolved',origin='marker_unqualified' if s.marker else 'unmarked'))
+            facts.append(Fact(scope=s.parents,key='group_reference',value={'target_line':matches[0].line} if len(matches)==1 else None,lines=(s.line,)+tuple(t.line for t in matches),state='declared' if v2 and len(matches)==1 and matches[0].line in declared_lines else 'unresolved',origin='marker_unqualified' if s.marker else 'unmarked'))
     # Detect VTY overlaps with a sweep, without expanding ranges.
     intervals=sorted((s.args['first'],s.args['last'],s.line) for s in scopes['vty']); max_end=-1
     for start,end,line in intervals:

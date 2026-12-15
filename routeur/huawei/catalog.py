@@ -316,6 +316,9 @@ def typed(rule, captures, *, audit_v1=False):
             a.update(loghost_options(a.pop('options')))
         if rule.id == 'v1_log_channel' and not 0 <= a['id'] <= 9:
             raise ValueError('channel')
+    if rule.source == 'Huawei NetEngine V2':
+        from .v2_syntax import typed_extra
+        typed_extra(rule.id, a)
     if rule.sensitive:
         fields = {'ntp_key': ('id','algorithm'), 'snmp_community': ('access',),
                   'snmp_v3_auth_cipher': ('name','algorithm'), 'snmp_v3_privacy_cipher': ('name','algorithm')}
@@ -343,7 +346,7 @@ def batch_vlan_ranges(value):
     return ranges
 
 
-def loghost_options(value):
+def loghost_options(value, *, ipv6=False):
     from .v1_syntax import LOG_OPTIONS
 
     tokens = iter(value.split())
@@ -371,7 +374,7 @@ def loghost_options(value):
         if not 1 <= options['port'] <= 65535:
             raise ValueError('invalid loghost port')
     if 'source-ip' in options:
-        options['source_ip'] = str(IPv4Address(options.pop('source-ip')))
+        options['source_ip'] = str((IPv6Address if ipv6 else IPv4Address)(options.pop('source-ip')))
     if 'vpn-instance' in options:
         options['vpn_instance'] = options.pop('vpn-instance')
     if 'ssl-policy' in options:

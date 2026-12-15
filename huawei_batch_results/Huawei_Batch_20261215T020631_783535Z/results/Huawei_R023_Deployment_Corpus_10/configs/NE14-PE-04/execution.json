@@ -1,0 +1,19 @@
+{
+  "source": "Huawei_R023_Deployment_Corpus_10/configs/NE14-PE-04.cfg",
+  "sha256": "592ea43b88dc07782cfdfaebee5cf7ef1dc3e2818fdf825528dbb58a6b861652",
+  "status": "OK",
+  "return_code": 0,
+  "error": "",
+  "findings": 69,
+  "controls_examined": 69,
+  "controls_with_comparison": 35,
+  "comparisons_executed": 103,
+  "declared_facts": 237,
+  "unresolved_references": 0,
+  "technical_errors": 0,
+  "PASS": 33,
+  "FAIL": 1,
+  "NOT_APPLICABLE": 31,
+  "UNKNOWN": 4,
+  "seconds": 4.282
+}

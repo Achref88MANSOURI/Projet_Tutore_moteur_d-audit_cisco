@@ -1,0 +1,19 @@
+{
+  "source": "Huawei_R023_Deployment_Corpus_10/configs/NE8-IPV6-07.cfg",
+  "sha256": "27d9c15e6b93fc56ca0179f5060c9a9fdaacef39a60d0182d10827a332c224eb",
+  "status": "OK",
+  "return_code": 0,
+  "error": "",
+  "findings": 69,
+  "controls_examined": 69,
+  "controls_with_comparison": 36,
+  "comparisons_executed": 67,
+  "declared_facts": 193,
+  "unresolved_references": 0,
+  "technical_errors": 0,
+  "PASS": 32,
+  "FAIL": 3,
+  "NOT_APPLICABLE": 24,
+  "UNKNOWN": 10,
+  "seconds": 4.266
+}

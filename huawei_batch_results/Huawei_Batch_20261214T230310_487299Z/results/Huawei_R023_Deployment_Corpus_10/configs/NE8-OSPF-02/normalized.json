@@ -1,0 +1,6110 @@
+{
+  "envelope_version": "0.4.0",
+  "vendor": "huawei",
+  "parsed": {
+    "statements": [
+      {
+        "line": 1,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 2,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "hostname",
+        "args": {
+          "name": "NE8-OSPF-02"
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "sysname"
+      },
+      {
+        "line": 3,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 4,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_weak_disable",
+        "args": {},
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "crypto"
+      },
+      {
+        "line": 5,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 6,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "lldp",
+        "args": {},
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "lldp"
+      },
+      {
+        "line": 7,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 8,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "telnet_disable",
+        "args": {},
+        "undo": true,
+        "source": "S1",
+        "impact_namespace": "telnet"
+      },
+      {
+        "line": 9,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "telnet_v6_disable",
+        "args": {},
+        "undo": true,
+        "source": "H27-B",
+        "impact_namespace": "telnet"
+      },
+      {
+        "line": 10,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 11,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "icmp_timestamp",
+        "args": {},
+        "undo": true,
+        "source": "S1"
+      },
+      {
+        "line": 12,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 13,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_ftp_disable",
+        "args": {},
+        "undo": true,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "ftp"
+      },
+      {
+        "line": 14,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_ftp6_disable",
+        "args": {},
+        "undo": true,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "ftp"
+      },
+      {
+        "line": 15,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 16,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "vpn_instance",
+        "args": {
+          "name": "__LOCAL_OAM_VPN__"
+        },
+        "undo": false,
+        "source": "S12",
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 17,
+        "parents": [
+          16
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "vpn_family",
+        "args": {
+          "family": "ipv4-family"
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "ipv4-family"
+      },
+      {
+        "line": 18,
+        "parents": [],
+        "indent": 1,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 19,
+        "parents": [
+          16
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "vpn_family",
+        "args": {
+          "family": "ipv6-family"
+        },
+        "undo": false,
+        "source": "S1"
+      },
+      {
+        "line": 20,
+        "parents": [],
+        "indent": 1,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 21,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 22,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl",
+        "args": {
+          "id": 2000
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "acl"
+      },
+      {
+        "line": 23,
+        "parents": [
+          22
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl_rule",
+        "args": {
+          "id": 5,
+          "action": "permit",
+          "address": "10.102.0.20",
+          "wildcard": "0.0.0.0"
+        },
+        "undo": false,
+        "source": "S1/S18",
+        "impact_namespace": "rule"
+      },
+      {
+        "line": 24,
+        "parents": [
+          22
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl_rule",
+        "args": {
+          "id": 10,
+          "action": "permit",
+          "address": "10.102.0.21",
+          "wildcard": "0.0.0.0"
+        },
+        "undo": false,
+        "source": "S1/S18",
+        "impact_namespace": "rule"
+      },
+      {
+        "line": 25,
+        "parents": [
+          22
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl_rule",
+        "args": {
+          "id": 15,
+          "action": "permit",
+          "address": "172.31.2.20",
+          "wildcard": "0.0.0.0"
+        },
+        "undo": false,
+        "source": "S1/S18",
+        "impact_namespace": "rule"
+      },
+      {
+        "line": 26,
+        "parents": [
+          22
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl_any",
+        "args": {
+          "id": 100,
+          "action": "deny"
+        },
+        "undo": false,
+        "source": "S18",
+        "impact_namespace": "rule"
+      },
+      {
+        "line": 27,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 28,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl",
+        "args": {
+          "id": 2001
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "acl"
+      },
+      {
+        "line": 29,
+        "parents": [
+          28
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl_rule",
+        "args": {
+          "id": 5,
+          "action": "permit",
+          "address": "10.102.0.30",
+          "wildcard": "0.0.0.0"
+        },
+        "undo": false,
+        "source": "S1/S18",
+        "impact_namespace": "rule"
+      },
+      {
+        "line": 30,
+        "parents": [
+          28
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl_rule",
+        "args": {
+          "id": 10,
+          "action": "permit",
+          "address": "10.102.0.31",
+          "wildcard": "0.0.0.0"
+        },
+        "undo": false,
+        "source": "S1/S18",
+        "impact_namespace": "rule"
+      },
+      {
+        "line": 31,
+        "parents": [
+          28
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl_any",
+        "args": {
+          "id": 100,
+          "action": "deny"
+        },
+        "undo": false,
+        "source": "S18",
+        "impact_namespace": "rule"
+      },
+      {
+        "line": 32,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 33,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl",
+        "args": {
+          "id": 2002
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "acl"
+      },
+      {
+        "line": 34,
+        "parents": [
+          33
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl_rule",
+        "args": {
+          "id": 5,
+          "action": "permit",
+          "address": "10.102.0.50",
+          "wildcard": "0.0.0.0"
+        },
+        "undo": false,
+        "source": "S1/S18",
+        "impact_namespace": "rule"
+      },
+      {
+        "line": 35,
+        "parents": [
+          33
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl_rule",
+        "args": {
+          "id": 10,
+          "action": "permit",
+          "address": "10.102.0.51",
+          "wildcard": "0.0.0.0"
+        },
+        "undo": false,
+        "source": "S1/S18",
+        "impact_namespace": "rule"
+      },
+      {
+        "line": 36,
+        "parents": [
+          33
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl_any",
+        "args": {
+          "id": 100,
+          "action": "deny"
+        },
+        "undo": false,
+        "source": "S18",
+        "impact_namespace": "rule"
+      },
+      {
+        "line": 37,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 38,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl",
+        "args": {
+          "id": 2003
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "acl"
+      },
+      {
+        "line": 39,
+        "parents": [
+          38
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl_rule",
+        "args": {
+          "id": 5,
+          "action": "permit",
+          "address": "10.102.0.22",
+          "wildcard": "0.0.0.0"
+        },
+        "undo": false,
+        "source": "S1/S18",
+        "impact_namespace": "rule"
+      },
+      {
+        "line": 40,
+        "parents": [
+          38
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl_any",
+        "args": {
+          "id": 100,
+          "action": "deny"
+        },
+        "undo": false,
+        "source": "S18",
+        "impact_namespace": "rule"
+      },
+      {
+        "line": 41,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 42,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "aaa",
+        "args": {},
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "aaa"
+      },
+      {
+        "line": 43,
+        "parents": [
+          42
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "auth_scheme",
+        "args": {
+          "name": "default"
+        },
+        "undo": false,
+        "source": "S21",
+        "impact_namespace": "authentication-scheme"
+      },
+      {
+        "line": 44,
+        "parents": [
+          42,
+          43
+        ],
+        "indent": 2,
+        "marker": "",
+        "status": "recognized",
+        "command": "aaa_auth_modes",
+        "args": {
+          "modes": [
+            "local"
+          ]
+        },
+        "undo": false,
+        "source": "S21",
+        "impact_namespace": "authentication-mode"
+      },
+      {
+        "line": 45,
+        "parents": [],
+        "indent": 1,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 46,
+        "parents": [
+          42
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "authz_scheme",
+        "args": {
+          "name": "default"
+        },
+        "undo": false,
+        "source": "S21",
+        "impact_namespace": "authorization-scheme"
+      },
+      {
+        "line": 47,
+        "parents": [],
+        "indent": 1,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 48,
+        "parents": [
+          42
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "acct_scheme",
+        "args": {
+          "name": "default0"
+        },
+        "undo": false,
+        "source": "S21",
+        "impact_namespace": "accounting-scheme"
+      },
+      {
+        "line": 49,
+        "parents": [],
+        "indent": 1,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 50,
+        "parents": [
+          42
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "acct_scheme",
+        "args": {
+          "name": "default1"
+        },
+        "undo": false,
+        "source": "S21",
+        "impact_namespace": "accounting-scheme"
+      },
+      {
+        "line": 51,
+        "parents": [],
+        "indent": 1,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 52,
+        "parents": [
+          42
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "aaa_domain",
+        "args": {
+          "name": "default0"
+        },
+        "undo": false,
+        "source": "S21",
+        "impact_namespace": "domain"
+      },
+      {
+        "line": 53,
+        "parents": [],
+        "indent": 1,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 54,
+        "parents": [
+          42
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "aaa_domain",
+        "args": {
+          "name": "default1"
+        },
+        "undo": false,
+        "source": "S21",
+        "impact_namespace": "domain"
+      },
+      {
+        "line": 55,
+        "parents": [],
+        "indent": 1,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 56,
+        "parents": [
+          42
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "aaa_domain",
+        "args": {
+          "name": "default_admin"
+        },
+        "undo": false,
+        "source": "S21",
+        "impact_namespace": "domain"
+      },
+      {
+        "line": 57,
+        "parents": [
+          42,
+          56
+        ],
+        "indent": 2,
+        "marker": "",
+        "status": "recognized",
+        "command": "domain_auth",
+        "args": {
+          "name": "default"
+        },
+        "undo": false,
+        "source": "S21",
+        "impact_namespace": "authentication-scheme"
+      },
+      {
+        "line": 58,
+        "parents": [],
+        "indent": 1,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 59,
+        "parents": [
+          42
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "user_password",
+        "args": {
+          "credential_directive_present": true
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "local-user"
+      },
+      {
+        "line": 60,
+        "parents": [
+          42
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "user_service",
+        "args": {
+          "name": "ops02",
+          "service": "ssh"
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "local-user"
+      },
+      {
+        "line": 61,
+        "parents": [
+          42
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "user_level",
+        "args": {
+          "name": "ops02",
+          "level": 3
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "local-user"
+      },
+      {
+        "line": 62,
+        "parents": [
+          42
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "user_password",
+        "args": {
+          "credential_directive_present": true
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "local-user"
+      },
+      {
+        "line": 63,
+        "parents": [
+          42
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "user_service",
+        "args": {
+          "name": "audit02",
+          "service": "ssh"
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "local-user"
+      },
+      {
+        "line": 64,
+        "parents": [
+          42
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "user_level",
+        "args": {
+          "name": "audit02",
+          "level": 1
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "local-user"
+      },
+      {
+        "line": 65,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 66,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "Ethernet0/0/0"
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "interface"
+      },
+      {
+        "line": 67,
+        "parents": [
+          66
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface_description",
+        "args": {
+          "text": "OOB-NOC"
+        },
+        "undo": false,
+        "source": "S31",
+        "impact_namespace": "description"
+      },
+      {
+        "line": 68,
+        "parents": [
+          66
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "shutdown_undo",
+        "args": {},
+        "undo": true,
+        "source": "H27-P",
+        "impact_namespace": "shutdown"
+      },
+      {
+        "line": 69,
+        "parents": [
+          66
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "vpn_binding",
+        "args": {
+          "name": "__LOCAL_OAM_VPN__"
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 70,
+        "parents": [
+          66
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ipv4",
+        "args": {
+          "address": "172.31.2.1",
+          "prefix_length": 24
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 71,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 72,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "GigabitEthernet0/1/1"
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "interface"
+      },
+      {
+        "line": 73,
+        "parents": [
+          72
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface_description",
+        "args": {
+          "text": "INBAND-NMS-AND-SERVICES"
+        },
+        "undo": false,
+        "source": "S31",
+        "impact_namespace": "description"
+      },
+      {
+        "line": 74,
+        "parents": [
+          72
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "shutdown_undo",
+        "args": {},
+        "undo": true,
+        "source": "H27-P",
+        "impact_namespace": "shutdown"
+      },
+      {
+        "line": 75,
+        "parents": [
+          72
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ipv4",
+        "args": {
+          "address": "10.102.0.1",
+          "prefix_length": 24
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 76,
+        "parents": [
+          72
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_arp_age",
+        "args": {
+          "count": 600
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "arp"
+      },
+      {
+        "line": 77,
+        "parents": [
+          72
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_arp_proxy_off",
+        "args": {},
+        "undo": true,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "arp-proxy"
+      },
+      {
+        "line": 78,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 79,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "LoopBack0"
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "interface"
+      },
+      {
+        "line": 80,
+        "parents": [
+          79
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface_description",
+        "args": {
+          "text": "ROUTER-ID"
+        },
+        "undo": false,
+        "source": "S31",
+        "impact_namespace": "description"
+      },
+      {
+        "line": 81,
+        "parents": [
+          79
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ipv4",
+        "args": {
+          "address": "10.102.255.1",
+          "prefix_length": 32
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 82,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 83,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "NULL0"
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "interface"
+      },
+      {
+        "line": 84,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 85,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "GigabitEthernet0/1/2"
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "interface"
+      },
+      {
+        "line": 86,
+        "parents": [
+          85
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface_description",
+        "args": {
+          "text": "CORE-A"
+        },
+        "undo": false,
+        "source": "S31",
+        "impact_namespace": "description"
+      },
+      {
+        "line": 87,
+        "parents": [
+          85
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "shutdown_undo",
+        "args": {},
+        "undo": true,
+        "source": "H27-P",
+        "impact_namespace": "shutdown"
+      },
+      {
+        "line": 88,
+        "parents": [
+          85
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ipv4",
+        "args": {
+          "address": "10.102.1.1",
+          "prefix_length": 30
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 89,
+        "parents": [
+          85
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_arp_age",
+        "args": {
+          "count": 600
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "arp"
+      },
+      {
+        "line": 90,
+        "parents": [
+          85
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_arp_proxy_off",
+        "args": {},
+        "undo": true,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "arp-proxy"
+      },
+      {
+        "line": 91,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 92,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "GigabitEthernet0/1/3"
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "interface"
+      },
+      {
+        "line": 93,
+        "parents": [
+          92
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface_description",
+        "args": {
+          "text": "CORE-B"
+        },
+        "undo": false,
+        "source": "S31",
+        "impact_namespace": "description"
+      },
+      {
+        "line": 94,
+        "parents": [
+          92
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "shutdown_undo",
+        "args": {},
+        "undo": true,
+        "source": "H27-P",
+        "impact_namespace": "shutdown"
+      },
+      {
+        "line": 95,
+        "parents": [
+          92
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ipv4",
+        "args": {
+          "address": "10.102.2.1",
+          "prefix_length": 30
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 96,
+        "parents": [
+          92
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_arp_age",
+        "args": {
+          "count": 600
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "arp"
+      },
+      {
+        "line": 97,
+        "parents": [
+          92
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_arp_proxy_off",
+        "args": {},
+        "undo": true,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "arp-proxy"
+      },
+      {
+        "line": 98,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 99,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "GigabitEthernet0/1/4"
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "interface"
+      },
+      {
+        "line": 100,
+        "parents": [
+          99
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface_description",
+        "args": {
+          "text": "REGIONAL-AREA10-A"
+        },
+        "undo": false,
+        "source": "S31",
+        "impact_namespace": "description"
+      },
+      {
+        "line": 101,
+        "parents": [
+          99
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "shutdown_undo",
+        "args": {},
+        "undo": true,
+        "source": "H27-P",
+        "impact_namespace": "shutdown"
+      },
+      {
+        "line": 102,
+        "parents": [
+          99
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ipv4",
+        "args": {
+          "address": "10.102.3.1",
+          "prefix_length": 30
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 103,
+        "parents": [
+          99
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_arp_age",
+        "args": {
+          "count": 600
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "arp"
+      },
+      {
+        "line": 104,
+        "parents": [
+          99
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_arp_proxy_off",
+        "args": {},
+        "undo": true,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "arp-proxy"
+      },
+      {
+        "line": 105,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 106,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "GigabitEthernet0/1/5"
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "interface"
+      },
+      {
+        "line": 107,
+        "parents": [
+          106
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface_description",
+        "args": {
+          "text": "REGIONAL-AREA10-B"
+        },
+        "undo": false,
+        "source": "S31",
+        "impact_namespace": "description"
+      },
+      {
+        "line": 108,
+        "parents": [
+          106
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "shutdown_undo",
+        "args": {},
+        "undo": true,
+        "source": "H27-P",
+        "impact_namespace": "shutdown"
+      },
+      {
+        "line": 109,
+        "parents": [
+          106
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ipv4",
+        "args": {
+          "address": "10.102.4.1",
+          "prefix_length": 30
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 110,
+        "parents": [
+          106
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_arp_age",
+        "args": {
+          "count": 600
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "arp"
+      },
+      {
+        "line": 111,
+        "parents": [
+          106
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_arp_proxy_off",
+        "args": {},
+        "undo": true,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "arp-proxy"
+      },
+      {
+        "line": 112,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 113,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "GigabitEthernet0/1/6"
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "interface"
+      },
+      {
+        "line": 114,
+        "parents": [
+          113
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface_description",
+        "args": {
+          "text": "REGIONAL-SERVICE-LAN"
+        },
+        "undo": false,
+        "source": "S31",
+        "impact_namespace": "description"
+      },
+      {
+        "line": 115,
+        "parents": [
+          113
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "shutdown_undo",
+        "args": {},
+        "undo": true,
+        "source": "H27-P",
+        "impact_namespace": "shutdown"
+      },
+      {
+        "line": 116,
+        "parents": [
+          113
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ipv4",
+        "args": {
+          "address": "10.102.10.1",
+          "prefix_length": 24
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 117,
+        "parents": [
+          113
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_arp_age",
+        "args": {
+          "count": 600
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "arp"
+      },
+      {
+        "line": 118,
+        "parents": [
+          113
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_arp_proxy_off",
+        "args": {},
+        "undo": true,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "arp-proxy"
+      },
+      {
+        "line": 119,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 120,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "GigabitEthernet0/1/7"
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "interface"
+      },
+      {
+        "line": 121,
+        "parents": [
+          120
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface_description",
+        "args": {
+          "text": "SPARE"
+        },
+        "undo": false,
+        "source": "S31",
+        "impact_namespace": "description"
+      },
+      {
+        "line": 122,
+        "parents": [
+          120
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "shutdown",
+        "args": {},
+        "undo": false,
+        "source": "H27-P",
+        "impact_namespace": "shutdown"
+      },
+      {
+        "line": 123,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 124,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface",
+        "args": {
+          "name": "GigabitEthernet0/1/8"
+        },
+        "undo": false,
+        "source": "S1/S11",
+        "impact_namespace": "interface"
+      },
+      {
+        "line": 125,
+        "parents": [
+          124
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "interface_description",
+        "args": {
+          "text": "SPARE"
+        },
+        "undo": false,
+        "source": "S31",
+        "impact_namespace": "description"
+      },
+      {
+        "line": 126,
+        "parents": [
+          124
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "shutdown",
+        "args": {},
+        "undo": false,
+        "source": "H27-P",
+        "impact_namespace": "shutdown"
+      },
+      {
+        "line": 127,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 128,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl",
+        "args": {
+          "id": 2100
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "acl"
+      },
+      {
+        "line": 129,
+        "parents": [
+          128
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl_rule",
+        "args": {
+          "id": 5,
+          "action": "permit",
+          "address": "10.210.10.0",
+          "wildcard": "0.0.0.255"
+        },
+        "undo": false,
+        "source": "S1/S18",
+        "impact_namespace": "rule"
+      },
+      {
+        "line": 130,
+        "parents": [
+          128
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl_rule",
+        "args": {
+          "id": 10,
+          "action": "permit",
+          "address": "10.210.20.0",
+          "wildcard": "0.0.0.255"
+        },
+        "undo": false,
+        "source": "S1/S18",
+        "impact_namespace": "rule"
+      },
+      {
+        "line": 131,
+        "parents": [
+          128
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "acl_any",
+        "args": {
+          "id": 100,
+          "action": "deny"
+        },
+        "undo": false,
+        "source": "S18",
+        "impact_namespace": "rule"
+      },
+      {
+        "line": 132,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 133,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "ospf",
+        "args": {
+          "id": 1
+        },
+        "undo": false,
+        "source": "H27-P",
+        "impact_namespace": "ospf"
+      },
+      {
+        "line": 134,
+        "parents": [
+          133
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ospf_router_id",
+        "args": {
+          "address": "10.102.255.1"
+        },
+        "undo": false,
+        "source": "S23",
+        "impact_namespace": "router-id"
+      },
+      {
+        "line": 135,
+        "parents": [
+          133
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_ospf_static_import",
+        "args": {},
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "import-route"
+      },
+      {
+        "line": 136,
+        "parents": [
+          133
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_ospf_export",
+        "args": {
+          "id": 2100
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "filter-policy"
+      },
+      {
+        "line": 137,
+        "parents": [
+          133
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ospf_area",
+        "args": {
+          "area": "0.0.0.0"
+        },
+        "undo": false,
+        "source": "H27-P",
+        "impact_namespace": "area"
+      },
+      {
+        "line": 138,
+        "parents": [
+          133,
+          137
+        ],
+        "indent": 2,
+        "marker": "",
+        "status": "recognized",
+        "command": "ospf_network",
+        "args": {
+          "address": "10.102.255.1",
+          "wildcard": "0.0.0.0"
+        },
+        "undo": false,
+        "source": "H27-P",
+        "impact_namespace": "network"
+      },
+      {
+        "line": 139,
+        "parents": [
+          133,
+          137
+        ],
+        "indent": 2,
+        "marker": "",
+        "status": "recognized",
+        "command": "ospf_network",
+        "args": {
+          "address": "10.102.1.0",
+          "wildcard": "0.0.0.3"
+        },
+        "undo": false,
+        "source": "H27-P",
+        "impact_namespace": "network"
+      },
+      {
+        "line": 140,
+        "parents": [
+          133,
+          137
+        ],
+        "indent": 2,
+        "marker": "",
+        "status": "recognized",
+        "command": "ospf_network",
+        "args": {
+          "address": "10.102.2.0",
+          "wildcard": "0.0.0.3"
+        },
+        "undo": false,
+        "source": "H27-P",
+        "impact_namespace": "network"
+      },
+      {
+        "line": 141,
+        "parents": [
+          133,
+          137
+        ],
+        "indent": 2,
+        "marker": "",
+        "status": "recognized",
+        "command": "ospf_network",
+        "args": {
+          "address": "10.102.0.0",
+          "wildcard": "0.0.0.255"
+        },
+        "undo": false,
+        "source": "H27-P",
+        "impact_namespace": "network"
+      },
+      {
+        "line": 142,
+        "parents": [],
+        "indent": 1,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 143,
+        "parents": [
+          133
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "ospf_area",
+        "args": {
+          "area": "0.0.0.10"
+        },
+        "undo": false,
+        "source": "H27-P",
+        "impact_namespace": "area"
+      },
+      {
+        "line": 144,
+        "parents": [
+          133,
+          143
+        ],
+        "indent": 2,
+        "marker": "",
+        "status": "recognized",
+        "command": "ospf_network",
+        "args": {
+          "address": "10.102.3.0",
+          "wildcard": "0.0.0.3"
+        },
+        "undo": false,
+        "source": "H27-P",
+        "impact_namespace": "network"
+      },
+      {
+        "line": 145,
+        "parents": [
+          133,
+          143
+        ],
+        "indent": 2,
+        "marker": "",
+        "status": "recognized",
+        "command": "ospf_network",
+        "args": {
+          "address": "10.102.4.0",
+          "wildcard": "0.0.0.3"
+        },
+        "undo": false,
+        "source": "H27-P",
+        "impact_namespace": "network"
+      },
+      {
+        "line": 146,
+        "parents": [
+          133,
+          143
+        ],
+        "indent": 2,
+        "marker": "",
+        "status": "recognized",
+        "command": "ospf_network",
+        "args": {
+          "address": "10.102.10.0",
+          "wildcard": "0.0.0.255"
+        },
+        "undo": false,
+        "source": "H27-P",
+        "impact_namespace": "network"
+      },
+      {
+        "line": 147,
+        "parents": [],
+        "indent": 1,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 148,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 149,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "static_route",
+        "args": {
+          "next_hop": "10.102.3.2",
+          "destination": "10.210.10.0/24"
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 150,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "static_route",
+        "args": {
+          "next_hop": "10.102.4.2",
+          "destination": "10.210.20.0/24"
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 151,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "unknown",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null,
+        "impact_namespace": "ip"
+      },
+      {
+        "line": 152,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 153,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "stelnet",
+        "args": {},
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "stelnet"
+      },
+      {
+        "line": 154,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "ssh_legacy",
+        "args": {},
+        "undo": true,
+        "source": "S1",
+        "impact_namespace": "ssh"
+      },
+      {
+        "line": 155,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "ssh_user",
+        "args": {
+          "name": "audit02"
+        },
+        "undo": false,
+        "source": "S19",
+        "impact_namespace": "ssh"
+      },
+      {
+        "line": 156,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "ssh_user_auth",
+        "args": {
+          "name": "audit02",
+          "mode": "password"
+        },
+        "undo": false,
+        "source": "S19",
+        "impact_namespace": "ssh"
+      },
+      {
+        "line": 157,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "ssh_user_service",
+        "args": {
+          "name": "audit02",
+          "service": "stelnet"
+        },
+        "undo": false,
+        "source": "S19",
+        "impact_namespace": "ssh"
+      },
+      {
+        "line": 158,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "ssh_user",
+        "args": {
+          "name": "ops02"
+        },
+        "undo": false,
+        "source": "S19",
+        "impact_namespace": "ssh"
+      },
+      {
+        "line": 159,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "ssh_user_auth",
+        "args": {
+          "name": "ops02",
+          "mode": "password"
+        },
+        "undo": false,
+        "source": "S19",
+        "impact_namespace": "ssh"
+      },
+      {
+        "line": 160,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "ssh_user_service",
+        "args": {
+          "name": "ops02",
+          "service": "stelnet"
+        },
+        "undo": false,
+        "source": "S19",
+        "impact_namespace": "ssh"
+      },
+      {
+        "line": 161,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "ssh_source_interface",
+        "args": {
+          "name": "GigabitEthernet0/1/1"
+        },
+        "undo": false,
+        "source": "H27-B",
+        "impact_namespace": "ssh"
+      },
+      {
+        "line": 162,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "ssh_source_all_v6",
+        "args": {},
+        "undo": true,
+        "source": "S1",
+        "impact_namespace": "ssh"
+      },
+      {
+        "line": 163,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "ssh_acl",
+        "args": {
+          "id": 2000
+        },
+        "undo": false,
+        "source": "S19",
+        "impact_namespace": "ssh"
+      },
+      {
+        "line": 164,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 165,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "ssh_cipher",
+        "args": {
+          "algorithms": [
+            "aes256_ctr",
+            "aes128_ctr"
+          ]
+        },
+        "undo": false,
+        "source": "S19",
+        "impact_namespace": "ssh"
+      },
+      {
+        "line": 166,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "ssh_hmac",
+        "args": {
+          "algorithms": [
+            "sha2_512",
+            "sha2_256"
+          ]
+        },
+        "undo": false,
+        "source": "S19",
+        "impact_namespace": "ssh"
+      },
+      {
+        "line": 167,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "ssh_kex",
+        "args": {
+          "algorithms": [
+            "dh_group_exchange_sha256"
+          ]
+        },
+        "undo": false,
+        "source": "S19",
+        "impact_namespace": "ssh"
+      },
+      {
+        "line": 168,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "ssh_publickey",
+        "args": {
+          "algorithms": [
+            "rsa_sha2_256",
+            "rsa_sha2_512"
+          ]
+        },
+        "undo": false,
+        "source": "S19",
+        "impact_namespace": "ssh"
+      },
+      {
+        "line": 169,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "ssh_dh_min",
+        "args": {
+          "bits": 3072
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "ssh"
+      },
+      {
+        "line": 170,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "ssh_rsa_min",
+        "args": {
+          "bits": 3072
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "ssh"
+      },
+      {
+        "line": 171,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 172,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "unknown",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null,
+        "impact_namespace": "ssh"
+      },
+      {
+        "line": 173,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "unknown",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null,
+        "impact_namespace": "ssh"
+      },
+      {
+        "line": 174,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "unknown",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null,
+        "impact_namespace": "ssh"
+      },
+      {
+        "line": 175,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "unknown",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null,
+        "impact_namespace": "ssh"
+      },
+      {
+        "line": 176,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 177,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "unknown",
+        "command": null,
+        "args": {},
+        "undo": true,
+        "source": null,
+        "impact_namespace": "snetconf"
+      },
+      {
+        "line": 178,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 179,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "vty_max",
+        "args": {
+          "count": 15
+        },
+        "undo": false,
+        "source": "S19",
+        "impact_namespace": "user-interface"
+      },
+      {
+        "line": 180,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 181,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "console",
+        "args": {
+          "index": 0
+        },
+        "undo": false,
+        "source": "S19",
+        "impact_namespace": "user-interface"
+      },
+      {
+        "line": 182,
+        "parents": [
+          181
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_console_auth",
+        "args": {
+          "mode": "aaa"
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "authentication-mode"
+      },
+      {
+        "line": 183,
+        "parents": [
+          181
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "console_timeout",
+        "args": {
+          "minutes": 10,
+          "seconds": 0,
+          "timeout_seconds": 600
+        },
+        "undo": false,
+        "source": "H27-B",
+        "impact_namespace": "idle-timeout"
+      },
+      {
+        "line": 184,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 185,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "vty",
+        "args": {
+          "first": 0,
+          "last": 4
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "user-interface"
+      },
+      {
+        "line": 186,
+        "parents": [
+          185
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "authentication",
+        "args": {
+          "mode": "aaa"
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "authentication-mode"
+      },
+      {
+        "line": 187,
+        "parents": [
+          185
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "protocol",
+        "args": {
+          "protocol": "ssh"
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "protocol"
+      },
+      {
+        "line": 188,
+        "parents": [
+          185
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "vty_timeout",
+        "args": {
+          "minutes": 10,
+          "seconds": 0,
+          "timeout_seconds": 600
+        },
+        "undo": false,
+        "source": "S19",
+        "impact_namespace": "idle-timeout"
+      },
+      {
+        "line": 189,
+        "parents": [
+          185
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "vty_acl",
+        "args": {
+          "id": 2000
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "acl"
+      },
+      {
+        "line": 190,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 191,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "vty",
+        "args": {
+          "first": 5,
+          "last": 9
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "user-interface"
+      },
+      {
+        "line": 192,
+        "parents": [
+          191
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "authentication",
+        "args": {
+          "mode": "aaa"
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "authentication-mode"
+      },
+      {
+        "line": 193,
+        "parents": [
+          191
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "protocol",
+        "args": {
+          "protocol": "ssh"
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "protocol"
+      },
+      {
+        "line": 194,
+        "parents": [
+          191
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "vty_timeout",
+        "args": {
+          "minutes": 10,
+          "seconds": 0,
+          "timeout_seconds": 600
+        },
+        "undo": false,
+        "source": "S19",
+        "impact_namespace": "idle-timeout"
+      },
+      {
+        "line": 195,
+        "parents": [
+          191
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "vty_acl",
+        "args": {
+          "id": 2000
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "acl"
+      },
+      {
+        "line": 196,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 197,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "vty",
+        "args": {
+          "first": 10,
+          "last": 14
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "user-interface"
+      },
+      {
+        "line": 198,
+        "parents": [
+          197
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "authentication",
+        "args": {
+          "mode": "aaa"
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "authentication-mode"
+      },
+      {
+        "line": 199,
+        "parents": [
+          197
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "protocol",
+        "args": {
+          "protocol": "ssh"
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "protocol"
+      },
+      {
+        "line": 200,
+        "parents": [
+          197
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "vty_timeout",
+        "args": {
+          "minutes": 10,
+          "seconds": 0,
+          "timeout_seconds": 600
+        },
+        "undo": false,
+        "source": "S19",
+        "impact_namespace": "idle-timeout"
+      },
+      {
+        "line": 201,
+        "parents": [
+          197
+        ],
+        "indent": 1,
+        "marker": "",
+        "status": "recognized",
+        "command": "vty_acl",
+        "args": {
+          "id": 2003
+        },
+        "undo": false,
+        "source": "S1",
+        "impact_namespace": "acl"
+      },
+      {
+        "line": 202,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 203,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "ntp_server_disabled",
+        "args": {},
+        "undo": false,
+        "source": "H27-S",
+        "impact_namespace": "ntp-service"
+      },
+      {
+        "line": 204,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "ntp_auth",
+        "args": {},
+        "undo": false,
+        "source": "S18",
+        "impact_namespace": "ntp-service"
+      },
+      {
+        "line": 205,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "ntp_key",
+        "args": {
+          "id": 42,
+          "algorithm": "hmac-sha256",
+          "credential_directive_present": true
+        },
+        "undo": false,
+        "source": "S18",
+        "impact_namespace": "ntp-service"
+      },
+      {
+        "line": 206,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "ntp_trusted",
+        "args": {
+          "id": 42
+        },
+        "undo": false,
+        "source": "S18",
+        "impact_namespace": "ntp-service"
+      },
+      {
+        "line": 207,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "ntp_server",
+        "args": {
+          "address": "10.102.0.30",
+          "id": 42
+        },
+        "undo": false,
+        "source": "S18",
+        "impact_namespace": "ntp-service"
+      },
+      {
+        "line": 208,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "ntp_key",
+        "args": {
+          "id": 43,
+          "algorithm": "hmac-sha256",
+          "credential_directive_present": true
+        },
+        "undo": false,
+        "source": "S18",
+        "impact_namespace": "ntp-service"
+      },
+      {
+        "line": 209,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "ntp_trusted",
+        "args": {
+          "id": 43
+        },
+        "undo": false,
+        "source": "S18",
+        "impact_namespace": "ntp-service"
+      },
+      {
+        "line": 210,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "ntp_server",
+        "args": {
+          "address": "10.102.0.31",
+          "id": 43
+        },
+        "undo": false,
+        "source": "S18",
+        "impact_namespace": "ntp-service"
+      },
+      {
+        "line": 211,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_ntp_aux_acl",
+        "args": {
+          "mode": "limited",
+          "id": 2001
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "ntp-service"
+      },
+      {
+        "line": 212,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_ntp_discard",
+        "args": {
+          "minimum": 4,
+          "average": 4
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "ntp-service"
+      },
+      {
+        "line": 213,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_ntp_kod",
+        "args": {},
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "ntp-service"
+      },
+      {
+        "line": 214,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 215,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_ssl_policy",
+        "args": {
+          "name": "NMS-TLS"
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "ssl"
+      },
+      {
+        "line": 216,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 217,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "info_center",
+        "args": {},
+        "undo": false,
+        "source": "S6",
+        "impact_namespace": "info-center"
+      },
+      {
+        "line": 218,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_log_selector",
+        "args": {
+          "name": "cli",
+          "channel": "loghost",
+          "severity": "notification"
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "info-center"
+      },
+      {
+        "line": 219,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_log_selector",
+        "args": {
+          "name": "aaa",
+          "channel": "loghost",
+          "severity": "warning"
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "info-center"
+      },
+      {
+        "line": 220,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_loghost_source",
+        "args": {
+          "name": "GigabitEthernet0/1/1"
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "info-center"
+      },
+      {
+        "line": 221,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_loghost_options",
+        "args": {
+          "address": "10.102.0.40",
+          "channel": "loghost",
+          "facility": "local2",
+          "transport": "tcp",
+          "ssl_policy": "NMS-TLS"
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "info-center"
+      },
+      {
+        "line": 222,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_loghost_options",
+        "args": {
+          "address": "10.102.0.41",
+          "channel": "loghost",
+          "facility": "local2",
+          "transport": "tcp",
+          "ssl_policy": "NMS-TLS"
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "info-center"
+      },
+      {
+        "line": 223,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 224,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "snmp",
+        "args": {},
+        "undo": false,
+        "source": "H27-S",
+        "impact_namespace": "snmp-agent"
+      },
+      {
+        "line": 225,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "snmp_versions",
+        "args": {
+          "versions": "v3"
+        },
+        "undo": false,
+        "source": "H27-S",
+        "impact_namespace": "snmp-agent"
+      },
+      {
+        "line": 226,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "snmp_source_all",
+        "args": {},
+        "undo": true,
+        "source": "S1",
+        "impact_namespace": "snmp-agent"
+      },
+      {
+        "line": 227,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "snmp_source_interface",
+        "args": {
+          "name": "GigabitEthernet0/1/1"
+        },
+        "undo": false,
+        "source": "S32",
+        "impact_namespace": "snmp-agent"
+      },
+      {
+        "line": 228,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_usm_password_min",
+        "args": {
+          "count": 12
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "snmp-agent"
+      },
+      {
+        "line": 229,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_snmp_mib_view",
+        "args": {
+          "mode": "included",
+          "name": "NMS-READ",
+          "subtree": "iso"
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "snmp-agent"
+      },
+      {
+        "line": 230,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "unknown",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null,
+        "impact_namespace": "snmp-agent"
+      },
+      {
+        "line": 231,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "recognized",
+        "command": "v1_usm_inline",
+        "args": {
+          "name": "nms02",
+          "group": "NMS-GROUP",
+          "auth": "sha2-256",
+          "privacy": "aes128"
+        },
+        "undo": false,
+        "source": "Huawei Audit Control Catalog V1.0",
+        "impact_namespace": "snmp-agent"
+      },
+      {
+        "line": 232,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      },
+      {
+        "line": 233,
+        "parents": [],
+        "indent": 0,
+        "marker": "",
+        "status": "structure",
+        "command": null,
+        "args": {},
+        "undo": false,
+        "source": null
+      }
+    ],
+    "issues": [
+      "PLATFORM_NOT_DOCUMENTED",
+      "EXPORT_KIND_UNKNOWN"
+    ],
+    "platform": null,
+    "release": null,
+    "export_kind": "unknown",
+    "declared_complete": false,
+    "terminator_seen": true,
+    "platform_qualified": false,
+    "observed_release": null,
+    "capture_echo_seen": false
+  },
+  "facts": [
+    {
+      "scope": [],
+      "key": "hostname",
+      "value": "NE8-OSPF-02",
+      "lines": [
+        2
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "v1_weak_disable",
+      "value": {},
+      "lines": [
+        4
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "lldp",
+      "value": true,
+      "lines": [
+        6
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "telnet_disable",
+      "value": false,
+      "lines": [
+        8
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "telnet_v6_disable",
+      "value": false,
+      "lines": [
+        9
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "icmp_timestamp",
+      "value": false,
+      "lines": [
+        11
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "v1_ftp_disable",
+      "value": {},
+      "lines": [
+        13
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "v1_ftp6_disable",
+      "value": {},
+      "lines": [
+        14
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "vpn_instance",
+      "value": {
+        "name": "__LOCAL_OAM_VPN__"
+      },
+      "lines": [
+        16
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        16
+      ],
+      "key": "vpn_family",
+      "value": {
+        "family": "ipv4-family"
+      },
+      "lines": [
+        17
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        16
+      ],
+      "key": "vpn_family",
+      "value": {
+        "family": "ipv6-family"
+      },
+      "lines": [
+        19
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "acl",
+      "value": {
+        "id": 2000
+      },
+      "lines": [
+        22
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        22
+      ],
+      "key": "acl_rule",
+      "value": {
+        "id": 5,
+        "action": "permit",
+        "address": "10.102.0.20",
+        "wildcard": "0.0.0.0"
+      },
+      "lines": [
+        23
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        22
+      ],
+      "key": "acl_rule",
+      "value": {
+        "id": 10,
+        "action": "permit",
+        "address": "10.102.0.21",
+        "wildcard": "0.0.0.0"
+      },
+      "lines": [
+        24
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        22
+      ],
+      "key": "acl_rule",
+      "value": {
+        "id": 15,
+        "action": "permit",
+        "address": "172.31.2.20",
+        "wildcard": "0.0.0.0"
+      },
+      "lines": [
+        25
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        22
+      ],
+      "key": "acl_any",
+      "value": {
+        "id": 100,
+        "action": "deny"
+      },
+      "lines": [
+        26
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "acl",
+      "value": {
+        "id": 2001
+      },
+      "lines": [
+        28
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        28
+      ],
+      "key": "acl_rule",
+      "value": {
+        "id": 5,
+        "action": "permit",
+        "address": "10.102.0.30",
+        "wildcard": "0.0.0.0"
+      },
+      "lines": [
+        29
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        28
+      ],
+      "key": "acl_rule",
+      "value": {
+        "id": 10,
+        "action": "permit",
+        "address": "10.102.0.31",
+        "wildcard": "0.0.0.0"
+      },
+      "lines": [
+        30
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        28
+      ],
+      "key": "acl_any",
+      "value": {
+        "id": 100,
+        "action": "deny"
+      },
+      "lines": [
+        31
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "acl",
+      "value": {
+        "id": 2002
+      },
+      "lines": [
+        33
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        33
+      ],
+      "key": "acl_rule",
+      "value": {
+        "id": 5,
+        "action": "permit",
+        "address": "10.102.0.50",
+        "wildcard": "0.0.0.0"
+      },
+      "lines": [
+        34
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        33
+      ],
+      "key": "acl_rule",
+      "value": {
+        "id": 10,
+        "action": "permit",
+        "address": "10.102.0.51",
+        "wildcard": "0.0.0.0"
+      },
+      "lines": [
+        35
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        33
+      ],
+      "key": "acl_any",
+      "value": {
+        "id": 100,
+        "action": "deny"
+      },
+      "lines": [
+        36
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "acl",
+      "value": {
+        "id": 2003
+      },
+      "lines": [
+        38
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        38
+      ],
+      "key": "acl_rule",
+      "value": {
+        "id": 5,
+        "action": "permit",
+        "address": "10.102.0.22",
+        "wildcard": "0.0.0.0"
+      },
+      "lines": [
+        39
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        38
+      ],
+      "key": "acl_any",
+      "value": {
+        "id": 100,
+        "action": "deny"
+      },
+      "lines": [
+        40
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "aaa",
+      "value": {},
+      "lines": [
+        42
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        42
+      ],
+      "key": "auth_scheme",
+      "value": {
+        "name": "default"
+      },
+      "lines": [
+        43
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        42,
+        43
+      ],
+      "key": "aaa_auth_modes",
+      "value": {
+        "modes": [
+          "local"
+        ]
+      },
+      "lines": [
+        44
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        42
+      ],
+      "key": "authz_scheme",
+      "value": {
+        "name": "default"
+      },
+      "lines": [
+        46
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        42
+      ],
+      "key": "acct_scheme",
+      "value": {
+        "name": "default0"
+      },
+      "lines": [
+        48
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        42
+      ],
+      "key": "acct_scheme",
+      "value": {
+        "name": "default1"
+      },
+      "lines": [
+        50
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        42
+      ],
+      "key": "aaa_domain",
+      "value": {
+        "name": "default0"
+      },
+      "lines": [
+        52
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        42
+      ],
+      "key": "aaa_domain",
+      "value": {
+        "name": "default1"
+      },
+      "lines": [
+        54
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        42
+      ],
+      "key": "aaa_domain",
+      "value": {
+        "name": "default_admin"
+      },
+      "lines": [
+        56
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        42,
+        56
+      ],
+      "key": "domain_auth",
+      "value": {
+        "name": "default"
+      },
+      "lines": [
+        57
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        42,
+        56
+      ],
+      "key": "domain_auth_reference",
+      "value": null,
+      "lines": [
+        57,
+        43
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        42
+      ],
+      "key": "user_password",
+      "value": {
+        "credential_directive_present": true
+      },
+      "lines": [
+        59
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        42
+      ],
+      "key": "user_service",
+      "value": {
+        "name": "ops02",
+        "service": "ssh"
+      },
+      "lines": [
+        60
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        42
+      ],
+      "key": "user_level",
+      "value": {
+        "name": "ops02",
+        "level": 3
+      },
+      "lines": [
+        61
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        42
+      ],
+      "key": "user_password",
+      "value": {
+        "credential_directive_present": true
+      },
+      "lines": [
+        62
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        42
+      ],
+      "key": "user_service",
+      "value": {
+        "name": "audit02",
+        "service": "ssh"
+      },
+      "lines": [
+        63
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        42
+      ],
+      "key": "user_level",
+      "value": {
+        "name": "audit02",
+        "level": 1
+      },
+      "lines": [
+        64
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "Ethernet0/0/0"
+      },
+      "lines": [
+        66
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        66
+      ],
+      "key": "interface_description",
+      "value": "OOB-NOC",
+      "lines": [
+        67
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        66
+      ],
+      "key": "shutdown_undo",
+      "value": true,
+      "lines": [
+        68
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        66
+      ],
+      "key": "vpn_binding",
+      "value": "__LOCAL_OAM_VPN__",
+      "lines": [
+        69
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        66
+      ],
+      "key": "vpn_binding_reference",
+      "value": {
+        "target_line": 16
+      },
+      "lines": [
+        69,
+        16
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        66
+      ],
+      "key": "ipv4",
+      "value": {
+        "address": "172.31.2.1",
+        "prefix_length": 24
+      },
+      "lines": [
+        70
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "GigabitEthernet0/1/1"
+      },
+      "lines": [
+        72
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        72
+      ],
+      "key": "interface_description",
+      "value": "INBAND-NMS-AND-SERVICES",
+      "lines": [
+        73
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        72
+      ],
+      "key": "shutdown_undo",
+      "value": true,
+      "lines": [
+        74
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        72
+      ],
+      "key": "ipv4",
+      "value": {
+        "address": "10.102.0.1",
+        "prefix_length": 24
+      },
+      "lines": [
+        75
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        72
+      ],
+      "key": "v1_arp_age",
+      "value": {
+        "count": 600
+      },
+      "lines": [
+        76
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        72
+      ],
+      "key": "v1_arp_proxy_off",
+      "value": {},
+      "lines": [
+        77
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "LoopBack0"
+      },
+      "lines": [
+        79
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        79
+      ],
+      "key": "interface_description",
+      "value": "ROUTER-ID",
+      "lines": [
+        80
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        79
+      ],
+      "key": "ipv4",
+      "value": {
+        "address": "10.102.255.1",
+        "prefix_length": 32
+      },
+      "lines": [
+        81
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "NULL0"
+      },
+      "lines": [
+        83
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "GigabitEthernet0/1/2"
+      },
+      "lines": [
+        85
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        85
+      ],
+      "key": "interface_description",
+      "value": "CORE-A",
+      "lines": [
+        86
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        85
+      ],
+      "key": "shutdown_undo",
+      "value": true,
+      "lines": [
+        87
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        85
+      ],
+      "key": "ipv4",
+      "value": {
+        "address": "10.102.1.1",
+        "prefix_length": 30
+      },
+      "lines": [
+        88
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        85
+      ],
+      "key": "v1_arp_age",
+      "value": {
+        "count": 600
+      },
+      "lines": [
+        89
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        85
+      ],
+      "key": "v1_arp_proxy_off",
+      "value": {},
+      "lines": [
+        90
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "GigabitEthernet0/1/3"
+      },
+      "lines": [
+        92
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        92
+      ],
+      "key": "interface_description",
+      "value": "CORE-B",
+      "lines": [
+        93
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        92
+      ],
+      "key": "shutdown_undo",
+      "value": true,
+      "lines": [
+        94
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        92
+      ],
+      "key": "ipv4",
+      "value": {
+        "address": "10.102.2.1",
+        "prefix_length": 30
+      },
+      "lines": [
+        95
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        92
+      ],
+      "key": "v1_arp_age",
+      "value": {
+        "count": 600
+      },
+      "lines": [
+        96
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        92
+      ],
+      "key": "v1_arp_proxy_off",
+      "value": {},
+      "lines": [
+        97
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "GigabitEthernet0/1/4"
+      },
+      "lines": [
+        99
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        99
+      ],
+      "key": "interface_description",
+      "value": "REGIONAL-AREA10-A",
+      "lines": [
+        100
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        99
+      ],
+      "key": "shutdown_undo",
+      "value": true,
+      "lines": [
+        101
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        99
+      ],
+      "key": "ipv4",
+      "value": {
+        "address": "10.102.3.1",
+        "prefix_length": 30
+      },
+      "lines": [
+        102
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        99
+      ],
+      "key": "v1_arp_age",
+      "value": {
+        "count": 600
+      },
+      "lines": [
+        103
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        99
+      ],
+      "key": "v1_arp_proxy_off",
+      "value": {},
+      "lines": [
+        104
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "GigabitEthernet0/1/5"
+      },
+      "lines": [
+        106
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        106
+      ],
+      "key": "interface_description",
+      "value": "REGIONAL-AREA10-B",
+      "lines": [
+        107
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        106
+      ],
+      "key": "shutdown_undo",
+      "value": true,
+      "lines": [
+        108
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        106
+      ],
+      "key": "ipv4",
+      "value": {
+        "address": "10.102.4.1",
+        "prefix_length": 30
+      },
+      "lines": [
+        109
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        106
+      ],
+      "key": "v1_arp_age",
+      "value": {
+        "count": 600
+      },
+      "lines": [
+        110
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        106
+      ],
+      "key": "v1_arp_proxy_off",
+      "value": {},
+      "lines": [
+        111
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "GigabitEthernet0/1/6"
+      },
+      "lines": [
+        113
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        113
+      ],
+      "key": "interface_description",
+      "value": "REGIONAL-SERVICE-LAN",
+      "lines": [
+        114
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        113
+      ],
+      "key": "shutdown_undo",
+      "value": true,
+      "lines": [
+        115
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        113
+      ],
+      "key": "ipv4",
+      "value": {
+        "address": "10.102.10.1",
+        "prefix_length": 24
+      },
+      "lines": [
+        116
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        113
+      ],
+      "key": "v1_arp_age",
+      "value": {
+        "count": 600
+      },
+      "lines": [
+        117
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        113
+      ],
+      "key": "v1_arp_proxy_off",
+      "value": {},
+      "lines": [
+        118
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "GigabitEthernet0/1/7"
+      },
+      "lines": [
+        120
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        120
+      ],
+      "key": "interface_description",
+      "value": "SPARE",
+      "lines": [
+        121
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        120
+      ],
+      "key": "shutdown_undo",
+      "value": false,
+      "lines": [
+        122
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "interface",
+      "value": {
+        "name": "GigabitEthernet0/1/8"
+      },
+      "lines": [
+        124
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        124
+      ],
+      "key": "interface_description",
+      "value": "SPARE",
+      "lines": [
+        125
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        124
+      ],
+      "key": "shutdown_undo",
+      "value": false,
+      "lines": [
+        126
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "acl",
+      "value": {
+        "id": 2100
+      },
+      "lines": [
+        128
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        128
+      ],
+      "key": "acl_rule",
+      "value": {
+        "id": 5,
+        "action": "permit",
+        "address": "10.210.10.0",
+        "wildcard": "0.0.0.255"
+      },
+      "lines": [
+        129
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        128
+      ],
+      "key": "acl_rule",
+      "value": {
+        "id": 10,
+        "action": "permit",
+        "address": "10.210.20.0",
+        "wildcard": "0.0.0.255"
+      },
+      "lines": [
+        130
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        128
+      ],
+      "key": "acl_any",
+      "value": {
+        "id": 100,
+        "action": "deny"
+      },
+      "lines": [
+        131
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ospf",
+      "value": {
+        "id": 1
+      },
+      "lines": [
+        133
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        133
+      ],
+      "key": "ospf_router_id",
+      "value": {
+        "address": "10.102.255.1"
+      },
+      "lines": [
+        134
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        133
+      ],
+      "key": "v1_ospf_static_import",
+      "value": {},
+      "lines": [
+        135
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        133
+      ],
+      "key": "v1_ospf_export",
+      "value": {
+        "id": 2100
+      },
+      "lines": [
+        136
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        133
+      ],
+      "key": "v1_ospf_export_reference",
+      "value": {
+        "target_line": 128
+      },
+      "lines": [
+        136,
+        128
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        133
+      ],
+      "key": "ospf_area",
+      "value": {
+        "area": "0.0.0.0"
+      },
+      "lines": [
+        137
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        133,
+        137
+      ],
+      "key": "ospf_network",
+      "value": {
+        "address": "10.102.255.1",
+        "wildcard": "0.0.0.0"
+      },
+      "lines": [
+        138
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        133,
+        137
+      ],
+      "key": "ospf_network",
+      "value": {
+        "address": "10.102.1.0",
+        "wildcard": "0.0.0.3"
+      },
+      "lines": [
+        139
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        133,
+        137
+      ],
+      "key": "ospf_network",
+      "value": {
+        "address": "10.102.2.0",
+        "wildcard": "0.0.0.3"
+      },
+      "lines": [
+        140
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        133,
+        137
+      ],
+      "key": "ospf_network",
+      "value": {
+        "address": "10.102.0.0",
+        "wildcard": "0.0.0.255"
+      },
+      "lines": [
+        141
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        133
+      ],
+      "key": "ospf_area",
+      "value": {
+        "area": "0.0.0.10"
+      },
+      "lines": [
+        143
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        133,
+        143
+      ],
+      "key": "ospf_network",
+      "value": {
+        "address": "10.102.3.0",
+        "wildcard": "0.0.0.3"
+      },
+      "lines": [
+        144
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        133,
+        143
+      ],
+      "key": "ospf_network",
+      "value": {
+        "address": "10.102.4.0",
+        "wildcard": "0.0.0.3"
+      },
+      "lines": [
+        145
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        133,
+        143
+      ],
+      "key": "ospf_network",
+      "value": {
+        "address": "10.102.10.0",
+        "wildcard": "0.0.0.255"
+      },
+      "lines": [
+        146
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "static_route",
+      "value": {
+        "next_hop": "10.102.3.2",
+        "destination": "10.210.10.0/24"
+      },
+      "lines": [
+        149
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "static_route",
+      "value": {
+        "next_hop": "10.102.4.2",
+        "destination": "10.210.20.0/24"
+      },
+      "lines": [
+        150
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "stelnet",
+      "value": true,
+      "lines": [
+        153
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ssh_legacy",
+      "value": false,
+      "lines": [
+        154
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ssh_user",
+      "value": {
+        "name": "audit02"
+      },
+      "lines": [
+        155
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ssh_user_auth",
+      "value": {
+        "name": "audit02",
+        "mode": "password"
+      },
+      "lines": [
+        156
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ssh_user_service",
+      "value": {
+        "name": "audit02",
+        "service": "stelnet"
+      },
+      "lines": [
+        157
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ssh_user",
+      "value": {
+        "name": "ops02"
+      },
+      "lines": [
+        158
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ssh_user_auth",
+      "value": {
+        "name": "ops02",
+        "mode": "password"
+      },
+      "lines": [
+        159
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ssh_user_service",
+      "value": {
+        "name": "ops02",
+        "service": "stelnet"
+      },
+      "lines": [
+        160
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ssh_source_interface",
+      "value": {
+        "name": "GigabitEthernet0/1/1"
+      },
+      "lines": [
+        161
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ssh_source_interface_reference",
+      "value": {
+        "target_line": 72
+      },
+      "lines": [
+        161,
+        72
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ssh_source_all_v6",
+      "value": false,
+      "lines": [
+        162
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ssh_acl",
+      "value": {
+        "id": 2000
+      },
+      "lines": [
+        163
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ssh_acl_reference",
+      "value": {
+        "target_line": 22
+      },
+      "lines": [
+        163,
+        22
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ssh_cipher",
+      "value": {
+        "algorithms": [
+          "aes256_ctr",
+          "aes128_ctr"
+        ]
+      },
+      "lines": [
+        165
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ssh_hmac",
+      "value": {
+        "algorithms": [
+          "sha2_512",
+          "sha2_256"
+        ]
+      },
+      "lines": [
+        166
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ssh_kex",
+      "value": {
+        "algorithms": [
+          "dh_group_exchange_sha256"
+        ]
+      },
+      "lines": [
+        167
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ssh_publickey",
+      "value": {
+        "algorithms": [
+          "rsa_sha2_256",
+          "rsa_sha2_512"
+        ]
+      },
+      "lines": [
+        168
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ssh_dh_min",
+      "value": 3072,
+      "lines": [
+        169
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ssh_rsa_min",
+      "value": 3072,
+      "lines": [
+        170
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "vty_max",
+      "value": {
+        "count": 15
+      },
+      "lines": [
+        179
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "console",
+      "value": {
+        "index": 0
+      },
+      "lines": [
+        181
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        181
+      ],
+      "key": "v1_console_auth",
+      "value": {
+        "mode": "aaa"
+      },
+      "lines": [
+        182
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        181
+      ],
+      "key": "console_timeout",
+      "value": {
+        "minutes": 10,
+        "seconds": 0,
+        "timeout_seconds": 600
+      },
+      "lines": [
+        183
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "vty",
+      "value": {
+        "first": 0,
+        "last": 4
+      },
+      "lines": [
+        185
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        185
+      ],
+      "key": "authentication",
+      "value": "aaa",
+      "lines": [
+        186
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        185
+      ],
+      "key": "protocol",
+      "value": "ssh",
+      "lines": [
+        187
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        185
+      ],
+      "key": "vty_timeout",
+      "value": {
+        "minutes": 10,
+        "seconds": 0,
+        "timeout_seconds": 600
+      },
+      "lines": [
+        188
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        185
+      ],
+      "key": "vty_acl",
+      "value": {
+        "id": 2000
+      },
+      "lines": [
+        189
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        185
+      ],
+      "key": "vty_acl_reference",
+      "value": {
+        "target_line": 22
+      },
+      "lines": [
+        189,
+        22
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "vty",
+      "value": {
+        "first": 5,
+        "last": 9
+      },
+      "lines": [
+        191
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        191
+      ],
+      "key": "authentication",
+      "value": "aaa",
+      "lines": [
+        192
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        191
+      ],
+      "key": "protocol",
+      "value": "ssh",
+      "lines": [
+        193
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        191
+      ],
+      "key": "vty_timeout",
+      "value": {
+        "minutes": 10,
+        "seconds": 0,
+        "timeout_seconds": 600
+      },
+      "lines": [
+        194
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        191
+      ],
+      "key": "vty_acl",
+      "value": {
+        "id": 2000
+      },
+      "lines": [
+        195
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        191
+      ],
+      "key": "vty_acl_reference",
+      "value": {
+        "target_line": 22
+      },
+      "lines": [
+        195,
+        22
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "vty",
+      "value": {
+        "first": 10,
+        "last": 14
+      },
+      "lines": [
+        197
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        197
+      ],
+      "key": "authentication",
+      "value": "aaa",
+      "lines": [
+        198
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        197
+      ],
+      "key": "protocol",
+      "value": "ssh",
+      "lines": [
+        199
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        197
+      ],
+      "key": "vty_timeout",
+      "value": {
+        "minutes": 10,
+        "seconds": 0,
+        "timeout_seconds": 600
+      },
+      "lines": [
+        200
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        197
+      ],
+      "key": "vty_acl",
+      "value": {
+        "id": 2003
+      },
+      "lines": [
+        201
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [
+        197
+      ],
+      "key": "vty_acl_reference",
+      "value": {
+        "target_line": 38
+      },
+      "lines": [
+        201,
+        38
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ntp_server_enabled",
+      "value": false,
+      "lines": [
+        203
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ntp_auth",
+      "value": true,
+      "lines": [
+        204
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ntp_key",
+      "value": {
+        "id": 42,
+        "algorithm": "hmac-sha256",
+        "credential_directive_present": true
+      },
+      "lines": [
+        205
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ntp_trusted",
+      "value": {
+        "id": 42
+      },
+      "lines": [
+        206
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ntp_trusted_reference",
+      "value": {
+        "target_line": 205
+      },
+      "lines": [
+        206,
+        205
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ntp_server",
+      "value": {
+        "address": "10.102.0.30",
+        "id": 42
+      },
+      "lines": [
+        207
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ntp_server_reference",
+      "value": {
+        "target_line": 205
+      },
+      "lines": [
+        207,
+        205
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ntp_key",
+      "value": {
+        "id": 43,
+        "algorithm": "hmac-sha256",
+        "credential_directive_present": true
+      },
+      "lines": [
+        208
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ntp_trusted",
+      "value": {
+        "id": 43
+      },
+      "lines": [
+        209
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ntp_trusted_reference",
+      "value": {
+        "target_line": 208
+      },
+      "lines": [
+        209,
+        208
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ntp_server",
+      "value": {
+        "address": "10.102.0.31",
+        "id": 43
+      },
+      "lines": [
+        210
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "ntp_server_reference",
+      "value": {
+        "target_line": 208
+      },
+      "lines": [
+        210,
+        208
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "v1_ntp_aux_acl",
+      "value": {
+        "mode": "limited",
+        "id": 2001
+      },
+      "lines": [
+        211
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "v1_ntp_aux_acl_reference",
+      "value": {
+        "target_line": 28
+      },
+      "lines": [
+        211,
+        28
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "v1_ntp_discard",
+      "value": {
+        "minimum": 4,
+        "average": 4
+      },
+      "lines": [
+        212
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "v1_ntp_kod",
+      "value": {},
+      "lines": [
+        213
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "v1_ssl_policy",
+      "value": {
+        "name": "NMS-TLS"
+      },
+      "lines": [
+        215
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "info_center",
+      "value": true,
+      "lines": [
+        217
+      ],
+      "state": "unresolved",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "v1_log_selector",
+      "value": {
+        "name": "cli",
+        "channel": "loghost",
+        "severity": "notification"
+      },
+      "lines": [
+        218
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "v1_log_selector",
+      "value": {
+        "name": "aaa",
+        "channel": "loghost",
+        "severity": "warning"
+      },
+      "lines": [
+        219
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "v1_loghost_source",
+      "value": {
+        "name": "GigabitEthernet0/1/1"
+      },
+      "lines": [
+        220
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "v1_loghost_source_reference",
+      "value": {
+        "target_line": 72
+      },
+      "lines": [
+        220,
+        72
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "v1_loghost_options",
+      "value": {
+        "address": "10.102.0.40",
+        "channel": "loghost",
+        "facility": "local2",
+        "transport": "tcp",
+        "ssl_policy": "NMS-TLS"
+      },
+      "lines": [
+        221
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "v1_loghost_options_reference",
+      "value": {
+        "target_line": 215
+      },
+      "lines": [
+        221,
+        215
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "v1_loghost_options",
+      "value": {
+        "address": "10.102.0.41",
+        "channel": "loghost",
+        "facility": "local2",
+        "transport": "tcp",
+        "ssl_policy": "NMS-TLS"
+      },
+      "lines": [
+        222
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "v1_loghost_options_reference",
+      "value": {
+        "target_line": 215
+      },
+      "lines": [
+        222,
+        215
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "snmp",
+      "value": true,
+      "lines": [
+        224
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "snmp_versions",
+      "value": {
+        "versions": "v3"
+      },
+      "lines": [
+        225
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "snmp_source_all",
+      "value": false,
+      "lines": [
+        226
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "snmp_source_interface",
+      "value": {
+        "name": "GigabitEthernet0/1/1"
+      },
+      "lines": [
+        227
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "snmp_source_interface_reference",
+      "value": {
+        "target_line": 72
+      },
+      "lines": [
+        227,
+        72
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "v1_usm_password_min",
+      "value": {
+        "count": 12
+      },
+      "lines": [
+        228
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "v1_snmp_mib_view",
+      "value": {
+        "mode": "included",
+        "name": "NMS-READ",
+        "subtree": "iso"
+      },
+      "lines": [
+        229
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    },
+    {
+      "scope": [],
+      "key": "v1_usm_inline",
+      "value": {
+        "name": "nms02",
+        "group": "NMS-GROUP",
+        "auth": "sha2-256",
+        "privacy": "aes128"
+      },
+      "lines": [
+        231
+      ],
+      "state": "declared",
+      "origin": "unmarked"
+    }
+  ],
+  "issues": [
+    "PLATFORM_NOT_DOCUMENTED",
+    "EXPORT_KIND_UNKNOWN",
+    "UNRESOLVED_REFERENCE:57"
+  ],
+  "coverage": {
+    "nonempty_lines": 233,
+    "line_status": {
+      "recognized": 174,
+      "structure": 52,
+      "unknown": 7
+    },
+    "native_facts": 191,
+    "declared_facts": 185,
+    "unresolved_facts": 6,
+    "conflicts": 0,
+    "effective_facts": 0,
+    "offline_facts": 0,
+    "unresolved_references": 1,
+    "recognized_signatures": 81
+  },
+  "common": {
+    "contract_version": "1.0.0",
+    "device": {
+      "vendor": "huawei",
+      "platform": null,
+      "software_version": null
+    },
+    "system": {
+      "identity": {
+        "hostname": "NE8-OSPF-02"
+      },
+      "management": {
+        "telnet": {
+          "enabled": false
+        }
+      },
+      "ntp": {
+        "servers": [
+          {
+            "address": "10.102.0.30",
+            "key_id": 42
+          },
+          {
+            "address": "10.102.0.31",
+            "key_id": 43
+          }
+        ],
+        "authentication_enabled": true
+      }
+    },
+    "interfaces": [
+      {
+        "name": "Ethernet0/0/0",
+        "kind": "unknown",
+        "description": "OOB-NOC",
+        "admin_enabled": true,
+        "vrf": "__LOCAL_OAM_VPN__",
+        "ipv4": {
+          "assignment_method": "static",
+          "addresses": [
+            {
+              "address": "172.31.2.1",
+              "prefix_length": 24
+            }
+          ]
+        }
+      },
+      {
+        "name": "GigabitEthernet0/1/1",
+        "kind": "unknown",
+        "description": "INBAND-NMS-AND-SERVICES",
+        "admin_enabled": true,
+        "ipv4": {
+          "assignment_method": "static",
+          "addresses": [
+            {
+              "address": "10.102.0.1",
+              "prefix_length": 24
+            }
+          ]
+        }
+      },
+      {
+        "name": "LoopBack0",
+        "kind": "loopback",
+        "description": "ROUTER-ID",
+        "ipv4": {
+          "assignment_method": "static",
+          "addresses": [
+            {
+              "address": "10.102.255.1",
+              "prefix_length": 32
+            }
+          ]
+        }
+      },
+      {
+        "name": "NULL0",
+        "kind": "unknown"
+      },
+      {
+        "name": "GigabitEthernet0/1/2",
+        "kind": "unknown",
+        "description": "CORE-A",
+        "admin_enabled": true,
+        "ipv4": {
+          "assignment_method": "static",
+          "addresses": [
+            {
+              "address": "10.102.1.1",
+              "prefix_length": 30
+            }
+          ]
+        }
+      },
+      {
+        "name": "GigabitEthernet0/1/3",
+        "kind": "unknown",
+        "description": "CORE-B",
+        "admin_enabled": true,
+        "ipv4": {
+          "assignment_method": "static",
+          "addresses": [
+            {
+              "address": "10.102.2.1",
+              "prefix_length": 30
+            }
+          ]
+        }
+      },
+      {
+        "name": "GigabitEthernet0/1/4",
+        "kind": "unknown",
+        "description": "REGIONAL-AREA10-A",
+        "admin_enabled": true,
+        "ipv4": {
+          "assignment_method": "static",
+          "addresses": [
+            {
+              "address": "10.102.3.1",
+              "prefix_length": 30
+            }
+          ]
+        }
+      },
+      {
+        "name": "GigabitEthernet0/1/5",
+        "kind": "unknown",
+        "description": "REGIONAL-AREA10-B",
+        "admin_enabled": true,
+        "ipv4": {
+          "assignment_method": "static",
+          "addresses": [
+            {
+              "address": "10.102.4.1",
+              "prefix_length": 30
+            }
+          ]
+        }
+      },
+      {
+        "name": "GigabitEthernet0/1/6",
+        "kind": "unknown",
+        "description": "REGIONAL-SERVICE-LAN",
+        "admin_enabled": true,
+        "ipv4": {
+          "assignment_method": "static",
+          "addresses": [
+            {
+              "address": "10.102.10.1",
+              "prefix_length": 24
+            }
+          ]
+        }
+      },
+      {
+        "name": "GigabitEthernet0/1/7",
+        "kind": "unknown",
+        "description": "SPARE",
+        "admin_enabled": false
+      },
+      {
+        "name": "GigabitEthernet0/1/8",
+        "kind": "unknown",
+        "description": "SPARE",
+        "admin_enabled": false
+      }
+    ],
+    "interface_aggregations": null,
+    "network_instances": [
+      {
+        "name": "__LOCAL_OAM_VPN__",
+        "kind": "L3VRF"
+      }
+    ],
+    "routing": {
+      "static_routes": [
+        {
+          "destination": "10.210.10.0/24",
+          "next_hop": "10.102.3.2"
+        },
+        {
+          "destination": "10.210.20.0/24",
+          "next_hop": "10.102.4.2"
+        }
+      ]
+    },
+    "routing_policies": {},
+    "security": {},
+    "nat": {},
+    "vpn": {},
+    "qos": {},
+    "mpls": {},
+    "multicast": {},
+    "pki": {},
+    "extensions": {}
+  },
+  "projection_status": "validated_partial_declarations",
+  "inheritance_status": "not_observed",
+  "effective_facts": [],
+  "effective_status": "not_qualified"
+}

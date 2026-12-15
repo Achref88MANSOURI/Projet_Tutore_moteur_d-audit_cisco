@@ -1,0 +1,20 @@
+﻿case,control,method,original,mutation,expected,mutant,detected
+acces-faible,MP-21,management,set(algos)<=set(d.current['expected']),True,FAIL,PASS,True
+acces-protege,MP-02,management,cid == 'MP-01',cid != 'MP-01',PASS,FAIL,True
+usm-seuil,MP-32,snmp,<= 5,<= 6,FAIL,PASS,True
+usm-fenetre,MP-32,snmp,>= 5,>= 3,FAIL,PASS,True
+temps-non-fiable,MP-18,time_and_logs,trusted=bool(trust),trusted=True,FAIL,PASS,True
+timeout-nul,MP-07,terminals,0 < (v.value or 0),0 <= (v.value or 0),FAIL,PASS,True
+acces-faible,MP-25,acl_path,"return False, 'Liaison absente'","return True, 'Liaison absente'",FAIL,PASS,True
+ecoute-ouverte,MP-25,acl_path,"return False, 'Autorisation générale'","return True, 'Autorisation générale'",FAIL,PASS,True
+bgp-alerte,CP-03,bgp,args.get('mode')!='alert-only',True,FAIL,UNKNOWN,True
+journaux-mixtes,MP-19,aggregate,quantifier == 'exists',False,PASS,FAIL,True
+mixte,MP-05,aggregate,if decisive in statuses:,if decisive in statuses and not errors:,FAIL,NO_DECISION,True
+ipv6-faible,DP-14,forwarding,not in IPv6Network,in IPv6Network,FAIL,PASS,True
+ipv6-faible,DP-15,forwarding,state.value==30,state.value>=30,FAIL,PASS,True
+filtrage-permit,DP-03,traffic,behavior[0].key=='v1_traffic_deny',True,FAIL,PASS,True
+ssh-off,MP-21,management,if not state.value:,if False:,NOT_APPLICABLE,FAIL,True
+cpu-exemption-generale,CP-25,acl_path,not remaining and not targeted_deny,False,FAIL,PASS,True
+acl-sans-service,MP-25,management,if not state.value:,if False:,NOT_APPLICABLE,FAIL,True
+acl-permit-masque,MP-25,acl_path,selected |= hit,selected = True,FAIL,PASS,True
+netconf-v6-acl-v4,MP-38,management,"family = args.get('family', 'ipv4')",family = 'ipv4',FAIL,PASS,True

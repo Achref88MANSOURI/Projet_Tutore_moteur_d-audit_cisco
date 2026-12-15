@@ -12,7 +12,11 @@ from zipfile import ZIP_DEFLATED, ZipFile
 from cis_operation import analyze
 from audit.catalog.xe17_loader import BENCHMARK_ID, LEGACY_ID, BenchmarkMismatch
 from juniper import BENCHMARK_ID as JUNIPER_ID
-from huawei.audit_v1.catalogue import BENCHMARK_ID as HUAWEI_ID, BENCHMARK_IDS as HUAWEI_IDS
+from huawei.audit_v1.catalogue import BENCHMARK_ID as HUAWEI_ID, BENCHMARK_IDS as HUAWEI_HISTORY
+from huawei.audit_v2 import InputError as HuaweiInputError
+from huawei.audit_v2.catalogue import ID as HUAWEI_V2
+
+HUAWEI_IDS = (*HUAWEI_HISTORY, HUAWEI_V2)
 
 
 def _finding_html(finding):
@@ -25,6 +29,17 @@ def _finding_html(finding):
     show_reason = finding['reason'] and (not technical_na or finding.get('review_reason'))
     if show_reason:
         body.append(f"<p>{escape(finding['reason'])}</p>")
+    if 'aggregation_logic' in finding and finding.get('aggregation_logic') in ('exists','global','all'):
+        body.append(f"<p>{escape(finding['requirement'])}</p>")
+        for row in finding['objects']:
+            body.append('<h3>' + escape(str(row['object'])) + ' · ' + row['status'] + '</h3>')
+            body.append('<p>' + escape(row['explanation']) + '</p>')
+            for key, label in [('observed','Observation'),('expected','Attendu'),('origin','Origine'),
+                               ('lines','Lignes'),('resolution','Résolution'),('missing_external','Contexte requis')]:
+                if row[key] is not None and row[key] != []:
+                    value = json.dumps(row[key],ensure_ascii=False)
+                    body.append(f'<div><strong>{label}</strong> {escape(value)}</div>')
+        body.append('<h3>Recommandation</h3><p>' + escape(finding['recommendation']) + '</p>')
     if revision := finding.get('revision'):
         body.append(f"<h3>Exigence évaluée</h3><p>{escape(finding['requirement'])}</p>")
         body.append(f"<p>{escape(revision['boundary'])}</p>")
@@ -58,6 +73,15 @@ def _report_html(hostname, normalized, audit):
                      or 'Version non renseignée')
     mode = 'Audit enrichi' if audit['profile'].get('audit_mode') == 'enriched' else 'Configuration seule'
     counts = ''.join(f'<li>{escape(status)} <strong>{count}</strong></li>' for status, count in audit['counts'].items())
+    if audit['profile'].get('benchmark') == HUAWEI_V2:
+        for key, label in [('compliance','Conformité parmi PASS et FAIL'),('coverage','Couverture sur le catalogue')]:
+            metric = audit['metrics'][key]
+            n, total = metric['numerator'],metric['denominator']
+            rate = f'{100*n/total:.1f} %' if total else 'sans dénominateur'
+            counts += f'<li>{label} <strong>{n}/{total} ({rate})</strong></li>'
+        counts += f"<li>Erreurs techniques {len(audit['technical_errors'])}</li>"
+        for item in audit['technical_errors']:
+            counts += '<li>' + escape(json.dumps(item,ensure_ascii=False)) + '</li>'
     findings = ''.join(_finding_html(finding) for finding in audit['findings'])
     return f"""<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -98,7 +122,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('input', type=Path)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--benchmark', choices=(BENCHMARK_ID, LEGACY_ID, JUNIPER_ID, *HUAWEI_IDS), required=True)
+    parser.add_argument('--benchmark', choices=(BENCHMARK_ID, LEGACY_ID, JUNIPER_ID, *HUAWEI_IDS))
     parser.add_argument('--os-family', choices=('ios', 'iosxe', 'junos', 'huawei_vrp8'), required=True)
     parser.add_argument('--huawei-model', help='Optional Huawei metadata')
     parser.add_argument('--huawei-release', help='Optional Huawei metadata')
@@ -111,6 +135,10 @@ def main(argv=None) -> int:
     parser.add_argument('--profile-level', choices=(1, 2), type=int, default=2)
     parser.add_argument('--only-level', action='store_true')
     args = parser.parse_args(argv)
+    if args.benchmark is None:
+        if args.os_family != 'huawei_vrp8':
+            parser.error('--benchmark is required for this platform')
+        args.benchmark = HUAWEI_V2
     huawei = args.benchmark in HUAWEI_IDS
     if huawei != (args.os_family == 'huawei_vrp8'):
         parser.error('Huawei requires --os-family huawei_vrp8 and a matching benchmark')
@@ -128,7 +156,7 @@ def main(argv=None) -> int:
         parser.error('Output must be a new directory separate from input')
     try:
         if huawei:
-            from huawei.audit_v1 import analyze_configuration
+            from huawei import analyze_configuration
             from huawei.audit_v1.policy import read_policy
             result = analyze_configuration(
                 source.read_text(encoding='utf-8-sig'), platform=args.huawei_model,
@@ -150,6 +178,9 @@ def main(argv=None) -> int:
                              include_lower=not args.only_level, benchmark=args.benchmark)
         observations = result.operational_evidence.model_dump(mode='json') if args.os_family=='junos' and result.operational_evidence is not None else None
         archive = _write_archive(output, result.normalized, result.audit.model_dump(mode='json'),operational_evidence=observations)
+    except HuaweiInputError as exc:
+        print('Configuration Huawei inexploitable / ' + str(exc))
+        return 2
     except BenchmarkMismatch as exc:
         parser.error(str(exc))
     except Exception:

@@ -13,6 +13,17 @@ MAX_CHARS = 16_000_000
 MAX_LINES = 200_000
 MAX_LINE = 8192
 MAX_DEPTH = 64
+IMPACT_PREFIXES = tuple(tuple(value.split()) for value in (
+    'ipv6 nd ra', 'ipv6 nd dad', 'ipv6 nd security', 'ipv6 nd neighbor-limit', 'ipv6 nd hop-limit',
+    'ipv6 extension-header routing', 'ipv6 extension-header hop-by-hop', 'ipv6 extension-header destination',
+    'ipv6 nd', 'ipv6 address', 'ipv6 extension-header', 'ssh server cipher',
+    'ssh server hmac', 'ssh server publickey', 'ssh server key-exchange', 'ssh server acl',
+    'ssh server-source', 'ssh user', 'snmp-agent group', 'snmp-agent usm-user',
+    'snmp-agent local-user', 'snmp-agent blacklist', 'snmp-agent protocol',
+    'info-center loghost', 'ntp-service unicast-server', 'ntp-service authentication-keyid',
+    'authentication-mode', 'idle-timeout', 'protocol inbound', 'user-interface', 'rule',
+    'traffic-policy', 'filter-policy', 'peer', 'description', 'ip address', 'ip binding',
+))
 _RELEASE = re.compile(r'V800R\d{3}C\d{2}(?:SPC\d{3})?', re.ASCII)
 _ECHO = re.compile(r'<[^<>]{1,128}> *display current-configuration(?: (?P<kind>include-default|all|inactive))?')
 _PROMPT = re.compile(r'<[^<>]{1,128}>')
@@ -39,7 +50,7 @@ def _impact_namespace(text, credentials):
 
 
 def parse_huawei(text: str, *, platform=None, release=None, export_kind='unknown',
-                 declared_complete=False, audit_v1=False, _credentials=None, _audit_foreign=False):
+                 declared_complete=False, audit_v1=False, _credentials=None, _audit_foreign=False, v2=False):
     if not isinstance(text, str) or len(text) > MAX_CHARS:
         raise ValueError('INPUT_LIMIT')
     if type(declared_complete) is not bool:
@@ -74,13 +85,14 @@ def parse_huawei(text: str, *, platform=None, release=None, export_kind='unknown
             rows.append((i, command))
             if not raw.startswith(' '):
                 root_lines.add(i)
-    candidates = extract_candidates(rows, root_lines=root_lines, credentials=credentials, audit_v1=audit_v1)
+    candidates = extract_candidates(rows, root_lines=root_lines, credentials=credentials, audit_v1=audit_v1, v2=v2)
     del rows
 
     statements, issues, stack = [], [], []
     ended, capture, configuration_seen = False, False, False
     group, multiline_end, header_version = None, None, None
     is_command_group = False
+    template_line = None
     opaque_cipher = False
     for i, raw in enumerate(lines, 1):
         s = raw.strip(' ')
@@ -95,6 +107,14 @@ def parse_huawei(text: str, *, platform=None, release=None, export_kind='unknown
             continue
         if not s:
             continue
+        if template_line is not None:
+            if s == 'end-group' and not indent:
+                statements.append(Statement(line=i, parents=(template_line,), status='structure'))
+                template_line = None
+                stack.clear()
+                continue
+            if not indent and s != '#':
+                raise ValueError('INVALID_COMMAND_GROUP_BOUNDARY')
         if group is not None:
             if (s == multiline_end and not indent) or (opaque_cipher and s.endswith('%+%#')):
                 statements.append(Statement(line=i, parents=(group,), status='structure'))
@@ -170,6 +190,10 @@ def parse_huawei(text: str, *, platform=None, release=None, export_kind='unknown
         context = 'root'
         if stack:
             context = stack[-1].command if stack[-1].status == 'recognized' else 'opaque'
+            if context == 'v1_group_link':
+                context = 'interface'
+            if context == 'v1_acl_named':
+                context = 'acl'
             if context == 'v1_bgp_multicast':
                 context = 'bgp_family'
             if context == 'v1_traffic_shared':
@@ -189,7 +213,7 @@ def parse_huawei(text: str, *, platform=None, release=None, export_kind='unknown
             continue
         statement = _statement(i, parents, indent, marker, s, matches, credentials, issues, audit_v1=audit_v1)
         if statement.status == 'recognized' and statement.command in ('interface_mtu', 'interface_ipv6_mtu'):
-            if stack[-1].args['name'].lower().startswith(('loopback', 'null')):
+            if stack[-1].args.get('name','').lower().startswith(('loopback', 'null')):
                 issues.append(f'INVALID_CONTEXT:{i}')
                 statement = statement.model_copy(update={'status': 'invalid', 'args': {}})
         if statement.status == 'recognized' and statement.command in ('acl_any', 'acl_rule', 'acl_bare'):
@@ -203,17 +227,26 @@ def parse_huawei(text: str, *, platform=None, release=None, export_kind='unknown
                 statement = statement.model_copy(update={'status': 'invalid', 'args': {}})
         if statement.status == 'recognized' and (
             (statement.command in ('v1_mbgp_limit', 'v1_mbgp_import', 'v1_mbgp_export')
-             and stack[-1].command != 'v1_bgp_multicast')
+             and stack[-1].command != 'v1_bgp_multicast' and not (v2 and statement.command != 'v1_mbgp_limit'))
             or (statement.command == 'v1_bgp_export' and stack[-1].args.get('family') != 'unicast')
         ):
             issues.append(f'INVALID_CONTEXT:{i}')
             statement = statement.model_copy(update={'status': 'invalid', 'args': {}})
         if audit_v1:
             namespace = _impact_namespace(s, credentials)
+            if v2 and statement.status != 'recognized':
+                # Only public grammar keywords can qualify the impact of an opaque row.
+                tokens = s.removeprefix('undo ').split()
+                for prefix in IMPACT_PREFIXES:
+                    if tokens[:len(prefix)] == list(prefix):
+                        namespace = '.'.join(prefix)
+                        break
             statement = statement.model_copy(update={'impact_namespace': namespace})
         statements.append(statement)
         stack.append(statement)
-        if not parents and not indent and s.startswith(_BLOCK_PREFIXES):
+        if v2 and statement.command == 'command_group' and statement.status == 'recognized':
+            template_line = i
+        elif not parents and not indent and s.startswith(_BLOCK_PREFIXES):
             group = i
             is_command_group = s.startswith('command group ')
             multiline_end = 'end-group' if is_command_group else None
@@ -222,9 +255,11 @@ def parse_huawei(text: str, *, platform=None, release=None, export_kind='unknown
             if s.startswith('-----BEGIN ') and s.endswith('PRIVATE KEY-----'):
                 multiline_end = s.replace('BEGIN', 'END', 1)
             issues.append(f'INHERITANCE_UNRESOLVED:{i}' if is_command_group else f'OPAQUE_MULTILINE:{i}')
-        if s.startswith(('apply-command-group', 'undo apply-command-group')):
+        if not v2 and s.startswith(('apply-command-group', 'undo apply-command-group')):
             issues.append(f'INHERITANCE_UNRESOLVED:{i}')
 
+    if template_line is not None:
+        issues.append(f'GROUP_BOUNDARY_UNVERIFIED:{template_line}')
     if group is not None:
         issues.append(f'GROUP_BOUNDARY_UNVERIFIED:{group}')
     if not ended:

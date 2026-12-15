@@ -1,0 +1,19 @@
+{
+  "files": 10,
+  "lines": 2364,
+  "directives": 1833,
+  "interface_blocks": 110,
+  "acl_blocks": 53,
+  "vrfs": 14,
+  "explicit_factory_derived_declarations": 196,
+  "selected_expectations": 227,
+  "distinct_selected_control_ids": 32,
+  "expectations_by_verdict": {
+    "PASS": 209,
+    "FAIL": 18
+  },
+  "references_checked": 99,
+  "vendor_cli_validated": false,
+  "production_pipeline_executed": false,
+  "exhaustive_include_default": false
+}

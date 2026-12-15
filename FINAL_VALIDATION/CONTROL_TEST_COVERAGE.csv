@@ -1,0 +1,70 @@
+﻿control,classification,cases,PASS,FAIL,NOT_APPLICABLE,UNKNOWN
+MP-01,autonomous,acces-protege | acces-faible,1,1,0,0
+MP-02,autonomous,acces-protege | acces-faible | inactifs,1,2,0,0
+MP-03,autonomous,acces-protege | acces-faible | inactifs,2,1,0,0
+MP-04,autonomous,acces-protege | acces-faible | inactifs,1,1,1,0
+MP-05,autonomous,acces-protege | acces-faible | inactifs | mixte | vty-fermee,1,2,2,0
+MP-06,autonomous,acces-protege | acces-faible | inactifs | vty-fermee,1,1,2,0
+MP-07,autonomous,acces-protege | acces-faible | inactifs | timeout-nul,1,2,1,0
+MP-08,autonomous,acces-protege | acces-faible | inactifs,2,1,0,0
+MP-09,autonomous,acces-protege | acces-faible | inactifs,2,1,0,0
+MP-10,autonomous,acces-protege | acces-faible | inactifs,1,1,1,0
+MP-12,autonomous,inactifs | usm-natif | usm-faible | local-snmp | fenetre-limite | usm-prioritaire,3,2,1,0
+MP-13,autonomous,inactifs | usm-natif | usm-faible | local-snmp | fenetre-limite | usm-prioritaire,3,2,1,0
+MP-14,autonomous,inactifs | usm-natif | usm-faible,1,1,1,0
+MP-17,autonomous,inactifs | temps | temps-local,1,1,1,0
+MP-18,autonomous,inactifs | temps | temps-non-fiable | temps-local,1,2,1,0
+MP-19,autonomous,inactifs | journaux | journaux-mixtes | journaux-implicites,3,1,0,0
+MP-20,autonomous,inactifs | journaux | journaux-mixtes | journaux-implicites,1,2,1,0
+MP-21,autonomous,acces-protege | acces-faible | inactifs | ssh-off,1,1,2,0
+MP-22,autonomous,acces-protege | acces-faible | inactifs,1,1,1,0
+MP-23,autonomous,acces-protege | acces-faible | inactifs,1,1,1,0
+MP-24,autonomous,acces-protege | acces-faible | inactifs,1,1,1,0
+MP-25,autonomous,acces-protege | acces-faible | inactifs | ecoute-ouverte | acl-vide | acl-nommee | acl-absente | ssh-off | acl-couverture-totale | acl-permit-masque | netconf-v6 | netconf-v6-acl-v4 | acl-sans-service | acl-isolee,4,7,3,0
+MP-26,autonomous,acces-protege | acces-faible | inactifs | vty-fermee,1,1,2,0
+MP-27,autonomous,acces-protege | acces-faible | inactifs | ecoute-ouverte | netconf-v6 | netconf-v6-acl-v4,2,3,1,0
+MP-28,autonomous,inactifs | usm-natif | usm-faible,1,1,1,0
+MP-29,autonomous,inactifs | temps | temps-local | temps-ecoute,1,1,2,0
+MP-30,autonomous,inactifs | temps | temps-local,1,2,0,0
+MP-31,autonomous,inactifs | temps | temps-local,1,1,1,0
+MP-32,autonomous,inactifs | usm-natif | usm-faible | usm-fenetre | usm-seuil | local-snmp | fenetre-limite,2,3,2,0
+MP-33,autonomous,inactifs | usm-natif | usm-faible | usm-fenetre | fenetre-limite,2,2,1,0
+MP-34,autonomous,inactifs | usm-natif | usm-faible,1,1,1,0
+MP-35,contextual,acces-protege | acces-faible | inactifs | ecoute-ouverte,1,1,1,1
+MP-38,autonomous,acces-protege | acces-faible | inactifs | netconf-v6 | netconf-v6-acl-v4,2,2,1,0
+CP-03,contextual,inactifs | bgp-familles | bgp-alerte | bgp-hors-famille,0,1,2,1
+CP-04,autonomous,inactifs | bgp-familles | bgp-alerte | bgp-hors-famille,1,1,2,0
+CP-05,autonomous,inactifs | bgp-familles | bgp-alerte | bgp-hors-famille,1,1,2,0
+CP-06,autonomous,inactifs | multicast | multicast-rompu,1,1,1,0
+CP-09,contextual,inactifs | multicast | multicast-rompu | multicast-contexte,1,1,1,1
+CP-11,contextual,inactifs | multicast | multicast-rompu | multicast-contexte,1,1,1,1
+CP-12,contextual,inactifs | multicast | multicast-rompu | multicast-contexte,1,1,1,1
+CP-14,contextual,inactifs | multicast | multicast-rompu | multicast-contexte,1,1,1,1
+CP-15,contextual,inactifs | multicast | multicast-rompu | multicast-contexte,1,1,1,1
+CP-16,contextual,inactifs | multicast | multicast-rompu,0,1,1,1
+CP-17,contextual,inactifs | multicast | multicast-rompu | multicast-contexte,1,1,1,1
+CP-20,contextual,inactifs | multicast | multicast-rompu | multicast-contexte,1,1,1,1
+CP-23,autonomous,inactifs | multicast | multicast-rompu,1,1,1,0
+CP-24,autonomous,inactifs | bgp-familles | bgp-alerte | bgp-hors-famille,1,1,2,0
+CP-25,autonomous,inactifs | multicast | multicast-rompu | cpu-exemption-generale,1,2,1,0
+CP-26,autonomous,inactifs | multicast | multicast-rompu,1,1,1,0
+CP-27,autonomous,inactifs | multicast | multicast-rompu,1,1,1,0
+DP-01,contextual,inactifs | multicast-contexte | vpn,1,0,1,1
+DP-03,contextual,inactifs | multicast-contexte | filtrage | filtrage-permit | filtrage-sans-acl | filtrage-deny-acl,1,3,1,1
+DP-04,contextual,inactifs | multicast-contexte | arp-heritage | bornes-nulles-laboratoire,0,1,1,2
+DP-06,contextual,inactifs | pont | stp-protections-incompatibles,0,1,1,1
+DP-08,contextual,inactifs | pont | bornes-nulles-laboratoire,0,1,1,1
+DP-09,autonomous,inactifs | ipv6 | ipv6-faible,1,1,1,0
+DP-10,autonomous,inactifs | vpn | vpn-incomplet,1,1,1,0
+DP-11,autonomous,inactifs | vpn | vpn-incomplet,1,1,1,0
+DP-12,contextual,inactifs | multicast-contexte | ipv6,1,0,1,1
+DP-14,autonomous,inactifs | ipv6 | ipv6-faible | nd-isole | ipv6-heritage,2,2,1,0
+DP-15,autonomous,inactifs | ipv6 | ipv6-faible,2,1,0,0
+DP-16,autonomous,inactifs | ipv6 | ipv6-faible,1,1,1,0
+DP-17,contextual,inactifs | multicast-contexte | bornes-nulles-laboratoire,0,1,1,1
+DP-18,contextual,inactifs | multicast-contexte | bornes-nulles-laboratoire | nd-portee,0,1,1,2
+DP-19,contextual,inactifs | multicast-contexte | bornes-nulles-laboratoire | nd-portee,0,1,2,1
+DP-20,autonomous,inactifs | ipv6 | ipv6-faible,1,1,1,0
+DP-21,contextual,inactifs | multicast-contexte,0,0,1,1
+DP-22,contextual,inactifs | multicast-contexte | ipv6 | ipv6-faible,1,1,1,1
+DP-23,autonomous,inactifs | ipv6 | ipv6-faible,1,1,1,0

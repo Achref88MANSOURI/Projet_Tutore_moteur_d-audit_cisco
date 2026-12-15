@@ -1,0 +1,18 @@
+{
+  "source": "Huawei_R023_Deployment_Corpus_10/configs/NE4-LEGACY-10.cfg",
+  "sha256": "45065412f9d00a465eadaa0c814e5683fd1b70224cc77981d7bbb3c6a37f9581",
+  "status": "OK",
+  "return_code": 0,
+  "error": "",
+  "findings": 69,
+  "controls_examined": 69,
+  "controls_with_comparison": 8,
+  "comparisons_executed": 10,
+  "declared_facts": 140,
+  "unresolved_references": 1,
+  "PASS": 2,
+  "FAIL": 5,
+  "NOT_APPLICABLE": 20,
+  "NOT_VERIFIABLE": 42,
+  "seconds": 1.985
+}

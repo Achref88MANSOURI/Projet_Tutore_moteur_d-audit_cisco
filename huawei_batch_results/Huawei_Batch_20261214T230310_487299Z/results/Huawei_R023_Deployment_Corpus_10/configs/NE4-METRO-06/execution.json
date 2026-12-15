@@ -1,0 +1,18 @@
+{
+  "source": "Huawei_R023_Deployment_Corpus_10/configs/NE4-METRO-06.cfg",
+  "sha256": "66bab3d26ad6aa86858f89a814cdc7c02d46d0bada96c3eb148f4bf8fd9141e4",
+  "status": "OK",
+  "return_code": 0,
+  "error": "",
+  "findings": 69,
+  "controls_examined": 69,
+  "controls_with_comparison": 12,
+  "comparisons_executed": 27,
+  "declared_facts": 182,
+  "unresolved_references": 1,
+  "PASS": 11,
+  "FAIL": 1,
+  "NOT_APPLICABLE": 19,
+  "NOT_VERIFIABLE": 38,
+  "seconds": 2.781
+}

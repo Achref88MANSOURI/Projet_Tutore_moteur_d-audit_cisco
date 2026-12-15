@@ -1,0 +1,19 @@
+{
+  "source": "NE4-METRO-06.cfg",
+  "sha256": "66bab3d26ad6aa86858f89a814cdc7c02d46d0bada96c3eb148f4bf8fd9141e4",
+  "status": "OK",
+  "return_code": 0,
+  "error": "",
+  "findings": 69,
+  "controls_examined": 69,
+  "controls_with_comparison": 33,
+  "comparisons_executed": 56,
+  "declared_facts": 196,
+  "unresolved_references": 0,
+  "technical_errors": 0,
+  "PASS": 30,
+  "FAIL": 2,
+  "NOT_APPLICABLE": 32,
+  "UNKNOWN": 5,
+  "seconds": 2.781
+}

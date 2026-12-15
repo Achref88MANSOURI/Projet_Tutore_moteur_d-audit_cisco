@@ -68,7 +68,7 @@ def load_templates():
     except Exception:
         raise TTPError('TTP_TEMPLATE_LOAD_FAILED') from None
 
-def extract_candidates(rows, *, root_lines=None, credentials=None, audit_v1=False):
+def extract_candidates(rows, *, root_lines=None, credentials=None, audit_v1=False, v2=False):
     """Rows are (physical line, command text). Output keyed by (line, context).
     Candidate context is not authority: parser.py checks actual parent context.
     TTP receives locally prepared data, never an input pathname or user template.
@@ -81,9 +81,12 @@ def extract_candidates(rows, *, root_lines=None, credentials=None, audit_v1=Fals
     rules = BY_ID
     if audit_v1:
         from .v1_syntax import audit_template
-        extra_rules, extra_dispatch, source = audit_template()
+        extra_rules, extra_dispatch, source = audit_template(v2)
         rules = {**rules, **extra_rules}
         templates = {file: exact_literals(template) for file, template in templates.items()}
+        if v2:
+            from .v2_syntax import management_template
+            templates['management.ttp'] = management_template(templates['management.ttp'])
         templates['audit_v1.ttp'] = source
         manifest = {**manifest, **{
             key: {'template': 'audit_v1.ttp', 'context': rule.context}

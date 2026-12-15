@@ -1,0 +1,228 @@
+﻿file,control_id,expected,witness,basis,scope,source_lines
+NE4-BRANCH-01.cfg,MP-01,PASS,crypto weak-algorithm disable,Explicit weak-algorithm configuration.,"V1.1 declarative; independent selected property, not entire equipment",4
+NE4-BRANCH-01.cfg,MP-02,PASS,undo telnet server enable,Explicit IPv4 Telnet state.,"V1.1 declarative; independent selected property, not entire equipment",8
+NE4-BRANCH-01.cfg,MP-03,PASS,undo telnet ipv6 server enable,Explicit IPv6 Telnet disabled.,"V1.1 declarative; independent selected property, not entire equipment",9
+NE4-BRANCH-01.cfg,MP-04,PASS,user-interface con 0,Console explicitly AAA.,"V1.1 declarative; independent selected property, not entire equipment",176
+NE4-BRANCH-01.cfg,MP-05,PASS,protocol inbound ssh,All declared VTY ranges use the stated protocol.,"V1.1 declarative; independent selected property, not entire equipment",182
+NE4-BRANCH-01.cfg,MP-06,PASS,authentication-mode aaa,All VTY ranges declare the stated mode.,"V1.1 declarative; independent selected property, not entire equipment",177;181
+NE4-BRANCH-01.cfg,MP-08,PASS,undo ftp server,Explicit FTP IPv4 state.,"V1.1 declarative; independent selected property, not entire equipment",13
+NE4-BRANCH-01.cfg,MP-09,PASS,undo ftp ipv6 server,Explicit FTP IPv6 disabled.,"V1.1 declarative; independent selected property, not entire equipment",14
+NE4-BRANCH-01.cfg,MP-14,PASS,snmp-agent group v3 NMS-GROUP privacy,Explicit SNMPv3 group security.,"V1.1 declarative; independent selected property, not entire equipment",211
+NE4-BRANCH-01.cfg,MP-18,PASS,ntp-service authentication enable,"Authentication and key links declared for both servers, or explicitly disabled.","V1.1 declarative; independent selected property, not entire equipment",187
+NE4-BRANCH-01.cfg,MP-19,PASS,info-center loghost 10.101.0.40,Two valid remote destinations; delivery not assessed.,"V1.1 declarative; independent selected property, not entire equipment",202
+NE4-BRANCH-01.cfg,MP-20,FAIL,info-center loghost 10.101.0.40,Declared TCP SSL binding or explicit UDP; actual TLS trust not assessed.,"V1.1 declarative; independent selected property, not entire equipment",202
+NE4-BRANCH-01.cfg,MP-21,PASS,ssh server cipher ,Approved cipher subset.,"V1.1 declarative; independent selected property, not entire equipment",160
+NE4-BRANCH-01.cfg,MP-22,PASS,ssh server hmac sha2_512 sha2_256,Approved MAC subset.,"V1.1 declarative; independent selected property, not entire equipment",161
+NE4-BRANCH-01.cfg,MP-23,PASS,ssh server key-exchange dh_group_exchange_sha256,Approved KEX.,"V1.1 declarative; independent selected property, not entire equipment",162
+NE4-BRANCH-01.cfg,MP-24,PASS,ssh server publickey rsa_sha2_256 rsa_sha2_512,Approved public-key algorithms.,"V1.1 declarative; independent selected property, not entire equipment",163
+NE4-BRANCH-01.cfg,MP-27,PASS,ssh server-source -i GigabitEthernet0/1/1,Explicit broad or restricted SSH listening source.,"V1.1 declarative; independent selected property, not entire equipment",156
+NE4-BRANCH-01.cfg,MP-28,PASS,snmp-agent protocol source-interface GigabitEthernet0/1/1,Explicit interface restriction.,"V1.1 declarative; independent selected property, not entire equipment",208
+NE4-BRANCH-01.cfg,MP-30,PASS,ntp-service unicast-server 10.101.0.30,Both destinations distinct from local IPs.,"V1.1 declarative; independent selected property, not entire equipment",190
+NE4-BRANCH-01.cfg,MP-17,PASS,ntp-service authentication-keyid 42 authentication-mode hmac-sha256,All declared NTP keys use HMAC-SHA256.,"V1.1 declarative; independent selected property, not entire equipment",188
+NE4-BRANCH-01.cfg,MP-25,PASS,ssh server acl 2000,Basic ACL declared and non-empty; exact safety policy not proven.,"V1.1 declarative; independent selected property, not entire equipment",158
+NE4-BRANCH-01.cfg,MP-26,PASS,user-interface vty 0 4,All open VTY ranges have bound ACLs except the deliberately unprotected first range.,"V1.1 declarative; independent selected property, not entire equipment",180
+NE8-OSPF-02.cfg,CP-23,PASS,filter-policy acl 2100 export,Liaison ACL définie et non vide; pas une preuve de politique métier.,"V1.1 declarative; independent selected property, not entire equipment",136
+NE8-OSPF-02.cfg,MP-01,PASS,crypto weak-algorithm disable,Explicit weak-algorithm configuration.,"V1.1 declarative; independent selected property, not entire equipment",4
+NE8-OSPF-02.cfg,MP-02,PASS,undo telnet server enable,Explicit IPv4 Telnet state.,"V1.1 declarative; independent selected property, not entire equipment",8
+NE8-OSPF-02.cfg,MP-03,PASS,undo telnet ipv6 server enable,Explicit IPv6 Telnet disabled.,"V1.1 declarative; independent selected property, not entire equipment",9
+NE8-OSPF-02.cfg,MP-04,PASS,user-interface con 0,Console explicitly AAA.,"V1.1 declarative; independent selected property, not entire equipment",181
+NE8-OSPF-02.cfg,MP-05,PASS,protocol inbound ssh,All declared VTY ranges use the stated protocol.,"V1.1 declarative; independent selected property, not entire equipment",187;193;199
+NE8-OSPF-02.cfg,MP-06,PASS,authentication-mode aaa,All VTY ranges declare the stated mode.,"V1.1 declarative; independent selected property, not entire equipment",182;186;192;198
+NE8-OSPF-02.cfg,MP-08,PASS,undo ftp server,Explicit FTP IPv4 state.,"V1.1 declarative; independent selected property, not entire equipment",13
+NE8-OSPF-02.cfg,MP-09,PASS,undo ftp ipv6 server,Explicit FTP IPv6 disabled.,"V1.1 declarative; independent selected property, not entire equipment",14
+NE8-OSPF-02.cfg,MP-14,PASS,snmp-agent group v3 NMS-GROUP privacy,Explicit SNMPv3 group security.,"V1.1 declarative; independent selected property, not entire equipment",230
+NE8-OSPF-02.cfg,MP-18,PASS,ntp-service authentication enable,"Authentication and key links declared for both servers, or explicitly disabled.","V1.1 declarative; independent selected property, not entire equipment",204
+NE8-OSPF-02.cfg,MP-19,PASS,info-center loghost 10.102.0.40,Two valid remote destinations; delivery not assessed.,"V1.1 declarative; independent selected property, not entire equipment",221
+NE8-OSPF-02.cfg,MP-20,PASS,info-center loghost 10.102.0.40,Declared TCP SSL binding or explicit UDP; actual TLS trust not assessed.,"V1.1 declarative; independent selected property, not entire equipment",221
+NE8-OSPF-02.cfg,MP-21,PASS,ssh server cipher ,Approved cipher subset.,"V1.1 declarative; independent selected property, not entire equipment",165
+NE8-OSPF-02.cfg,MP-22,PASS,ssh server hmac sha2_512 sha2_256,Approved MAC subset.,"V1.1 declarative; independent selected property, not entire equipment",166
+NE8-OSPF-02.cfg,MP-23,PASS,ssh server key-exchange dh_group_exchange_sha256,Approved KEX.,"V1.1 declarative; independent selected property, not entire equipment",167
+NE8-OSPF-02.cfg,MP-24,PASS,ssh server publickey rsa_sha2_256 rsa_sha2_512,Approved public-key algorithms.,"V1.1 declarative; independent selected property, not entire equipment",168
+NE8-OSPF-02.cfg,MP-27,PASS,ssh server-source -i GigabitEthernet0/1/1,Explicit broad or restricted SSH listening source.,"V1.1 declarative; independent selected property, not entire equipment",161
+NE8-OSPF-02.cfg,MP-28,PASS,snmp-agent protocol source-interface GigabitEthernet0/1/1,Explicit interface restriction.,"V1.1 declarative; independent selected property, not entire equipment",227
+NE8-OSPF-02.cfg,MP-30,PASS,ntp-service unicast-server 10.102.0.30,Both destinations distinct from local IPs.,"V1.1 declarative; independent selected property, not entire equipment",207
+NE8-OSPF-02.cfg,MP-17,PASS,ntp-service authentication-keyid 42 authentication-mode hmac-sha256,All declared NTP keys use HMAC-SHA256.,"V1.1 declarative; independent selected property, not entire equipment",205
+NE8-OSPF-02.cfg,MP-25,PASS,ssh server acl 2000,Basic ACL declared and non-empty; exact safety policy not proven.,"V1.1 declarative; independent selected property, not entire equipment",163
+NE8-OSPF-02.cfg,MP-26,PASS,user-interface vty 0 4,All open VTY ranges have bound ACLs except the deliberately unprotected first range.,"V1.1 declarative; independent selected property, not entire equipment",185
+NE14-BORDER-03.cfg,CP-24,PASS,filter-policy acl 2100 export,Liaison ACL BGP définie; pas une preuve des routes effectivement annoncées.,"V1.1 declarative; independent selected property, not entire equipment",158
+NE14-BORDER-03.cfg,MP-01,PASS,crypto weak-algorithm disable,Explicit weak-algorithm configuration.,"V1.1 declarative; independent selected property, not entire equipment",4
+NE14-BORDER-03.cfg,MP-02,PASS,undo telnet server enable,Explicit IPv4 Telnet state.,"V1.1 declarative; independent selected property, not entire equipment",8
+NE14-BORDER-03.cfg,MP-03,PASS,undo telnet ipv6 server enable,Explicit IPv6 Telnet disabled.,"V1.1 declarative; independent selected property, not entire equipment",9
+NE14-BORDER-03.cfg,MP-04,PASS,user-interface con 0,Console explicitly AAA.,"V1.1 declarative; independent selected property, not entire equipment",191
+NE14-BORDER-03.cfg,MP-05,PASS,protocol inbound ssh,All declared VTY ranges use the stated protocol.,"V1.1 declarative; independent selected property, not entire equipment",197;202;208
+NE14-BORDER-03.cfg,MP-06,PASS,authentication-mode aaa,All VTY ranges declare the stated mode.,"V1.1 declarative; independent selected property, not entire equipment",192;196;201;207
+NE14-BORDER-03.cfg,MP-08,PASS,undo ftp server,Explicit FTP IPv4 state.,"V1.1 declarative; independent selected property, not entire equipment",13
+NE14-BORDER-03.cfg,MP-09,PASS,undo ftp ipv6 server,Explicit FTP IPv6 disabled.,"V1.1 declarative; independent selected property, not entire equipment",14
+NE14-BORDER-03.cfg,MP-14,PASS,snmp-agent group v3 NMS-GROUP privacy,Explicit SNMPv3 group security.,"V1.1 declarative; independent selected property, not entire equipment",233
+NE14-BORDER-03.cfg,MP-18,FAIL,undo ntp-service authentication enable,"Authentication and key links declared for both servers, or explicitly disabled.","V1.1 declarative; independent selected property, not entire equipment",213
+NE14-BORDER-03.cfg,MP-19,PASS,info-center loghost 10.103.0.40,Two valid remote destinations; delivery not assessed.,"V1.1 declarative; independent selected property, not entire equipment",224
+NE14-BORDER-03.cfg,MP-20,FAIL,info-center loghost 10.103.0.40,Declared TCP SSL binding or explicit UDP; actual TLS trust not assessed.,"V1.1 declarative; independent selected property, not entire equipment",224
+NE14-BORDER-03.cfg,MP-21,PASS,ssh server cipher ,Approved cipher subset.,"V1.1 declarative; independent selected property, not entire equipment",175
+NE14-BORDER-03.cfg,MP-22,PASS,ssh server hmac sha2_512 sha2_256,Approved MAC subset.,"V1.1 declarative; independent selected property, not entire equipment",176
+NE14-BORDER-03.cfg,MP-23,PASS,ssh server key-exchange dh_group_exchange_sha256,Approved KEX.,"V1.1 declarative; independent selected property, not entire equipment",177
+NE14-BORDER-03.cfg,MP-24,PASS,ssh server publickey rsa_sha2_256 rsa_sha2_512,Approved public-key algorithms.,"V1.1 declarative; independent selected property, not entire equipment",178
+NE14-BORDER-03.cfg,MP-27,FAIL,ssh server-source all-interface,Explicit broad or restricted SSH listening source.,"V1.1 declarative; independent selected property, not entire equipment",171
+NE14-BORDER-03.cfg,MP-28,PASS,snmp-agent protocol source-interface GigabitEthernet0/1/1,Explicit interface restriction.,"V1.1 declarative; independent selected property, not entire equipment",230
+NE14-BORDER-03.cfg,MP-30,PASS,ntp-service unicast-server 10.103.0.30,Both destinations distinct from local IPs.,"V1.1 declarative; independent selected property, not entire equipment",214
+NE14-BORDER-03.cfg,MP-25,PASS,ssh server acl 2000,Basic ACL declared and non-empty; exact safety policy not proven.,"V1.1 declarative; independent selected property, not entire equipment",173
+NE14-BORDER-03.cfg,MP-26,FAIL,user-interface vty 0 4,All open VTY ranges have bound ACLs except the deliberately unprotected first range.,"V1.1 declarative; independent selected property, not entire equipment",195
+NE14-PE-04.cfg,DP-10,PASS,ip binding vpn-instance CORP-A,"Les VRF référencées, y compris OAM, sont définies; pas de preuve d’isolation opérationnelle.","V1.1 declarative; independent selected property, not entire equipment",126;134
+NE14-PE-04.cfg,MP-01,PASS,crypto weak-algorithm disable,Explicit weak-algorithm configuration.,"V1.1 declarative; independent selected property, not entire equipment",4
+NE14-PE-04.cfg,MP-02,PASS,undo telnet server enable,Explicit IPv4 Telnet state.,"V1.1 declarative; independent selected property, not entire equipment",8
+NE14-PE-04.cfg,MP-03,PASS,undo telnet ipv6 server enable,Explicit IPv6 Telnet disabled.,"V1.1 declarative; independent selected property, not entire equipment",9
+NE14-PE-04.cfg,MP-04,PASS,user-interface con 0,Console explicitly AAA.,"V1.1 declarative; independent selected property, not entire equipment",224
+NE14-PE-04.cfg,MP-05,PASS,protocol inbound ssh,All declared VTY ranges use the stated protocol.,"V1.1 declarative; independent selected property, not entire equipment",230;236;242
+NE14-PE-04.cfg,MP-06,PASS,authentication-mode aaa,All VTY ranges declare the stated mode.,"V1.1 declarative; independent selected property, not entire equipment",225;229;235;241
+NE14-PE-04.cfg,MP-08,PASS,undo ftp server,Explicit FTP IPv4 state.,"V1.1 declarative; independent selected property, not entire equipment",13
+NE14-PE-04.cfg,MP-09,PASS,undo ftp ipv6 server,Explicit FTP IPv6 disabled.,"V1.1 declarative; independent selected property, not entire equipment",14
+NE14-PE-04.cfg,MP-14,PASS,snmp-agent group v3 NMS-GROUP privacy,Explicit SNMPv3 group security.,"V1.1 declarative; independent selected property, not entire equipment",273
+NE14-PE-04.cfg,MP-18,PASS,ntp-service authentication enable,"Authentication and key links declared for both servers, or explicitly disabled.","V1.1 declarative; independent selected property, not entire equipment",247
+NE14-PE-04.cfg,MP-19,PASS,info-center loghost 10.104.0.40,Two valid remote destinations; delivery not assessed.,"V1.1 declarative; independent selected property, not entire equipment",264
+NE14-PE-04.cfg,MP-20,PASS,info-center loghost 10.104.0.40,Declared TCP SSL binding or explicit UDP; actual TLS trust not assessed.,"V1.1 declarative; independent selected property, not entire equipment",264
+NE14-PE-04.cfg,MP-21,PASS,ssh server cipher ,Approved cipher subset.,"V1.1 declarative; independent selected property, not entire equipment",208
+NE14-PE-04.cfg,MP-22,PASS,ssh server hmac sha2_512 sha2_256,Approved MAC subset.,"V1.1 declarative; independent selected property, not entire equipment",209
+NE14-PE-04.cfg,MP-23,PASS,ssh server key-exchange dh_group_exchange_sha256,Approved KEX.,"V1.1 declarative; independent selected property, not entire equipment",210
+NE14-PE-04.cfg,MP-24,PASS,ssh server publickey rsa_sha2_256 rsa_sha2_512,Approved public-key algorithms.,"V1.1 declarative; independent selected property, not entire equipment",211
+NE14-PE-04.cfg,MP-27,PASS,ssh server-source -i GigabitEthernet0/1/1,Explicit broad or restricted SSH listening source.,"V1.1 declarative; independent selected property, not entire equipment",204
+NE14-PE-04.cfg,MP-28,PASS,snmp-agent protocol source-interface GigabitEthernet0/1/1,Explicit interface restriction.,"V1.1 declarative; independent selected property, not entire equipment",270
+NE14-PE-04.cfg,MP-30,PASS,ntp-service unicast-server 10.104.0.30,Both destinations distinct from local IPs.,"V1.1 declarative; independent selected property, not entire equipment",250
+NE14-PE-04.cfg,MP-17,PASS,ntp-service authentication-keyid 42 authentication-mode hmac-sha256,All declared NTP keys use HMAC-SHA256.,"V1.1 declarative; independent selected property, not entire equipment",248
+NE14-PE-04.cfg,MP-25,PASS,ssh server acl 2000,Basic ACL declared and non-empty; exact safety policy not proven.,"V1.1 declarative; independent selected property, not entire equipment",206
+NE14-PE-04.cfg,MP-26,PASS,user-interface vty 0 4,All open VTY ranges have bound ACLs except the deliberately unprotected first range.,"V1.1 declarative; independent selected property, not entire equipment",228
+NE8-MCAST-05.cfg,CP-09,PASS,pim neighbor-policy 2200,Filtre de voisin déclaré et référencé; pas de preuve de rôle métier.,"V1.1 declarative; independent selected property, not entire equipment",105;114
+NE8-MCAST-05.cfg,CP-17,PASS,igmp group-policy 2201,ACL de groupes déclarée et définie.,"V1.1 declarative; independent selected property, not entire equipment",132;143
+NE8-MCAST-05.cfg,MP-01,PASS,crypto weak-algorithm disable,Explicit weak-algorithm configuration.,"V1.1 declarative; independent selected property, not entire equipment",4
+NE8-MCAST-05.cfg,MP-02,PASS,undo telnet server enable,Explicit IPv4 Telnet state.,"V1.1 declarative; independent selected property, not entire equipment",8
+NE8-MCAST-05.cfg,MP-03,PASS,undo telnet ipv6 server enable,Explicit IPv6 Telnet disabled.,"V1.1 declarative; independent selected property, not entire equipment",9
+NE8-MCAST-05.cfg,MP-04,PASS,user-interface con 0,Console explicitly AAA.,"V1.1 declarative; independent selected property, not entire equipment",193
+NE8-MCAST-05.cfg,MP-05,PASS,protocol inbound ssh,All declared VTY ranges use the stated protocol.,"V1.1 declarative; independent selected property, not entire equipment",199;205;211
+NE8-MCAST-05.cfg,MP-06,PASS,authentication-mode aaa,All VTY ranges declare the stated mode.,"V1.1 declarative; independent selected property, not entire equipment",194;198;204;210
+NE8-MCAST-05.cfg,MP-08,PASS,undo ftp server,Explicit FTP IPv4 state.,"V1.1 declarative; independent selected property, not entire equipment",13
+NE8-MCAST-05.cfg,MP-09,PASS,undo ftp ipv6 server,Explicit FTP IPv6 disabled.,"V1.1 declarative; independent selected property, not entire equipment",14
+NE8-MCAST-05.cfg,MP-14,PASS,snmp-agent group v3 NMS-GROUP privacy,Explicit SNMPv3 group security.,"V1.1 declarative; independent selected property, not entire equipment",240
+NE8-MCAST-05.cfg,MP-18,PASS,ntp-service authentication enable,"Authentication and key links declared for both servers, or explicitly disabled.","V1.1 declarative; independent selected property, not entire equipment",216
+NE8-MCAST-05.cfg,MP-19,PASS,info-center loghost 10.105.0.40,Two valid remote destinations; delivery not assessed.,"V1.1 declarative; independent selected property, not entire equipment",231
+NE8-MCAST-05.cfg,MP-20,FAIL,info-center loghost 10.105.0.40,Declared TCP SSL binding or explicit UDP; actual TLS trust not assessed.,"V1.1 declarative; independent selected property, not entire equipment",231
+NE8-MCAST-05.cfg,MP-21,PASS,ssh server cipher ,Approved cipher subset.,"V1.1 declarative; independent selected property, not entire equipment",177
+NE8-MCAST-05.cfg,MP-22,PASS,ssh server hmac sha2_512 sha2_256,Approved MAC subset.,"V1.1 declarative; independent selected property, not entire equipment",178
+NE8-MCAST-05.cfg,MP-23,PASS,ssh server key-exchange dh_group_exchange_sha256,Approved KEX.,"V1.1 declarative; independent selected property, not entire equipment",179
+NE8-MCAST-05.cfg,MP-24,PASS,ssh server publickey rsa_sha2_256 rsa_sha2_512,Approved public-key algorithms.,"V1.1 declarative; independent selected property, not entire equipment",180
+NE8-MCAST-05.cfg,MP-27,PASS,ssh server-source -i GigabitEthernet0/1/1,Explicit broad or restricted SSH listening source.,"V1.1 declarative; independent selected property, not entire equipment",173
+NE8-MCAST-05.cfg,MP-28,PASS,snmp-agent protocol source-interface GigabitEthernet0/1/1,Explicit interface restriction.,"V1.1 declarative; independent selected property, not entire equipment",237
+NE8-MCAST-05.cfg,MP-30,PASS,ntp-service unicast-server 10.105.0.30,Both destinations distinct from local IPs.,"V1.1 declarative; independent selected property, not entire equipment",219
+NE8-MCAST-05.cfg,MP-17,PASS,ntp-service authentication-keyid 42 authentication-mode hmac-sha256,All declared NTP keys use HMAC-SHA256.,"V1.1 declarative; independent selected property, not entire equipment",217
+NE8-MCAST-05.cfg,MP-25,PASS,ssh server acl 2000,Basic ACL declared and non-empty; exact safety policy not proven.,"V1.1 declarative; independent selected property, not entire equipment",175
+NE8-MCAST-05.cfg,MP-26,PASS,user-interface vty 0 4,All open VTY ranges have bound ACLs except the deliberately unprotected first range.,"V1.1 declarative; independent selected property, not entire equipment",197
+NE4-METRO-06.cfg,MP-01,PASS,crypto weak-algorithm disable,Explicit weak-algorithm configuration.,"V1.1 declarative; independent selected property, not entire equipment",4
+NE4-METRO-06.cfg,MP-02,PASS,undo telnet server enable,Explicit IPv4 Telnet state.,"V1.1 declarative; independent selected property, not entire equipment",8
+NE4-METRO-06.cfg,MP-03,PASS,undo telnet ipv6 server enable,Explicit IPv6 Telnet disabled.,"V1.1 declarative; independent selected property, not entire equipment",9
+NE4-METRO-06.cfg,MP-04,PASS,user-interface con 0,Console explicitly AAA.,"V1.1 declarative; independent selected property, not entire equipment",195
+NE4-METRO-06.cfg,MP-05,PASS,protocol inbound ssh,All declared VTY ranges use the stated protocol.,"V1.1 declarative; independent selected property, not entire equipment",201
+NE4-METRO-06.cfg,MP-06,PASS,authentication-mode aaa,All VTY ranges declare the stated mode.,"V1.1 declarative; independent selected property, not entire equipment",196;200
+NE4-METRO-06.cfg,MP-08,PASS,undo ftp server,Explicit FTP IPv4 state.,"V1.1 declarative; independent selected property, not entire equipment",13
+NE4-METRO-06.cfg,MP-09,PASS,undo ftp ipv6 server,Explicit FTP IPv6 disabled.,"V1.1 declarative; independent selected property, not entire equipment",14
+NE4-METRO-06.cfg,MP-14,PASS,snmp-agent group v3 NMS-GROUP privacy,Explicit SNMPv3 group security.,"V1.1 declarative; independent selected property, not entire equipment",230
+NE4-METRO-06.cfg,MP-18,PASS,ntp-service authentication enable,"Authentication and key links declared for both servers, or explicitly disabled.","V1.1 declarative; independent selected property, not entire equipment",206
+NE4-METRO-06.cfg,MP-19,PASS,info-center loghost 10.106.0.40,Two valid remote destinations; delivery not assessed.,"V1.1 declarative; independent selected property, not entire equipment",221
+NE4-METRO-06.cfg,MP-20,FAIL,info-center loghost 10.106.0.40,Declared TCP SSL binding or explicit UDP; actual TLS trust not assessed.,"V1.1 declarative; independent selected property, not entire equipment",221
+NE4-METRO-06.cfg,MP-21,PASS,ssh server cipher ,Approved cipher subset.,"V1.1 declarative; independent selected property, not entire equipment",179
+NE4-METRO-06.cfg,MP-22,PASS,ssh server hmac sha2_512 sha2_256,Approved MAC subset.,"V1.1 declarative; independent selected property, not entire equipment",180
+NE4-METRO-06.cfg,MP-23,PASS,ssh server key-exchange dh_group_exchange_sha256,Approved KEX.,"V1.1 declarative; independent selected property, not entire equipment",181
+NE4-METRO-06.cfg,MP-24,PASS,ssh server publickey rsa_sha2_256 rsa_sha2_512,Approved public-key algorithms.,"V1.1 declarative; independent selected property, not entire equipment",182
+NE4-METRO-06.cfg,MP-27,PASS,ssh server-source -i GigabitEthernet0/1/1,Explicit broad or restricted SSH listening source.,"V1.1 declarative; independent selected property, not entire equipment",175
+NE4-METRO-06.cfg,MP-28,PASS,snmp-agent protocol source-interface GigabitEthernet0/1/1,Explicit interface restriction.,"V1.1 declarative; independent selected property, not entire equipment",227
+NE4-METRO-06.cfg,MP-30,PASS,ntp-service unicast-server 10.106.0.30,Both destinations distinct from local IPs.,"V1.1 declarative; independent selected property, not entire equipment",209
+NE4-METRO-06.cfg,MP-17,PASS,ntp-service authentication-keyid 42 authentication-mode hmac-sha256,All declared NTP keys use HMAC-SHA256.,"V1.1 declarative; independent selected property, not entire equipment",207
+NE4-METRO-06.cfg,MP-25,PASS,ssh server acl 2000,Basic ACL declared and non-empty; exact safety policy not proven.,"V1.1 declarative; independent selected property, not entire equipment",177
+NE4-METRO-06.cfg,MP-26,PASS,user-interface vty 0 4,All open VTY ranges have bound ACLs except the deliberately unprotected first range.,"V1.1 declarative; independent selected property, not entire equipment",199
+NE8-IPV6-07.cfg,DP-14,PASS,ipv6 address 2001:db8:107:1::1/64,Toutes les adresses IPv6 statiques explicites sont hors site-local.,"V1.1 declarative; independent selected property, not entire equipment",99
+NE8-IPV6-07.cfg,DP-20,PASS,ipv6 extension-header routing routing-type 0 deny,"RH0 interdit au niveau système, aucune surcharge locale déclarée.","V1.1 declarative; independent selected property, not entire equipment",90
+NE8-IPV6-07.cfg,MP-01,PASS,crypto weak-algorithm disable,Explicit weak-algorithm configuration.,"V1.1 declarative; independent selected property, not entire equipment",4
+NE8-IPV6-07.cfg,MP-02,PASS,undo telnet server enable,Explicit IPv4 Telnet state.,"V1.1 declarative; independent selected property, not entire equipment",8
+NE8-IPV6-07.cfg,MP-03,PASS,undo telnet ipv6 server enable,Explicit IPv6 Telnet disabled.,"V1.1 declarative; independent selected property, not entire equipment",9
+NE8-IPV6-07.cfg,MP-04,PASS,user-interface con 0,Console explicitly AAA.,"V1.1 declarative; independent selected property, not entire equipment",191
+NE8-IPV6-07.cfg,MP-05,PASS,protocol inbound ssh,All declared VTY ranges use the stated protocol.,"V1.1 declarative; independent selected property, not entire equipment",197
+NE8-IPV6-07.cfg,MP-06,PASS,authentication-mode aaa,All VTY ranges declare the stated mode.,"V1.1 declarative; independent selected property, not entire equipment",192;196
+NE8-IPV6-07.cfg,MP-08,PASS,undo ftp server,Explicit FTP IPv4 state.,"V1.1 declarative; independent selected property, not entire equipment",13
+NE8-IPV6-07.cfg,MP-09,PASS,undo ftp ipv6 server,Explicit FTP IPv6 disabled.,"V1.1 declarative; independent selected property, not entire equipment",14
+NE8-IPV6-07.cfg,MP-14,PASS,snmp-agent group v3 NMS-GROUP privacy,Explicit SNMPv3 group security.,"V1.1 declarative; independent selected property, not entire equipment",226
+NE8-IPV6-07.cfg,MP-18,PASS,ntp-service authentication enable,"Authentication and key links declared for both servers, or explicitly disabled.","V1.1 declarative; independent selected property, not entire equipment",202
+NE8-IPV6-07.cfg,MP-19,PASS,info-center loghost 10.107.0.40,Two valid remote destinations; delivery not assessed.,"V1.1 declarative; independent selected property, not entire equipment",217
+NE8-IPV6-07.cfg,MP-20,FAIL,info-center loghost 10.107.0.40,Declared TCP SSL binding or explicit UDP; actual TLS trust not assessed.,"V1.1 declarative; independent selected property, not entire equipment",217
+NE8-IPV6-07.cfg,MP-21,PASS,ssh server cipher ,Approved cipher subset.,"V1.1 declarative; independent selected property, not entire equipment",175
+NE8-IPV6-07.cfg,MP-22,PASS,ssh server hmac sha2_512 sha2_256,Approved MAC subset.,"V1.1 declarative; independent selected property, not entire equipment",176
+NE8-IPV6-07.cfg,MP-23,PASS,ssh server key-exchange dh_group_exchange_sha256,Approved KEX.,"V1.1 declarative; independent selected property, not entire equipment",177
+NE8-IPV6-07.cfg,MP-24,PASS,ssh server publickey rsa_sha2_256 rsa_sha2_512,Approved public-key algorithms.,"V1.1 declarative; independent selected property, not entire equipment",178
+NE8-IPV6-07.cfg,MP-27,PASS,ssh server-source -i GigabitEthernet0/1/1,Explicit broad or restricted SSH listening source.,"V1.1 declarative; independent selected property, not entire equipment",171
+NE8-IPV6-07.cfg,MP-28,PASS,snmp-agent protocol source-interface GigabitEthernet0/1/1,Explicit interface restriction.,"V1.1 declarative; independent selected property, not entire equipment",223
+NE8-IPV6-07.cfg,MP-30,PASS,ntp-service unicast-server 10.107.0.30,Both destinations distinct from local IPs.,"V1.1 declarative; independent selected property, not entire equipment",205
+NE8-IPV6-07.cfg,MP-17,PASS,ntp-service authentication-keyid 42 authentication-mode hmac-sha256,All declared NTP keys use HMAC-SHA256.,"V1.1 declarative; independent selected property, not entire equipment",203
+NE8-IPV6-07.cfg,MP-25,PASS,ssh server acl 2000,Basic ACL declared and non-empty; exact safety policy not proven.,"V1.1 declarative; independent selected property, not entire equipment",173
+NE8-IPV6-07.cfg,MP-26,PASS,user-interface vty 0 4,All open VTY ranges have bound ACLs except the deliberately unprotected first range.,"V1.1 declarative; independent selected property, not entire equipment",195
+NE14-CORE-08.cfg,CP-25,PASS,whitelist acl 2300,ACL déclarée et non vide; activation matérielle et effet de filtrage non démontrés.,"V1.1 declarative; independent selected property, not entire equipment",102
+NE14-CORE-08.cfg,CP-26,PASS,blacklist acl 2301,ACL déclarée et non vide; activation matérielle et effet de filtrage non démontrés.,"V1.1 declarative; independent selected property, not entire equipment",103
+NE14-CORE-08.cfg,CP-27,PASS,user-defined-flow 1 acl 2302,ACL déclarée et non vide; activation matérielle et effet de filtrage non démontrés.,"V1.1 declarative; independent selected property, not entire equipment",104
+NE14-CORE-08.cfg,MP-01,PASS,crypto weak-algorithm disable,Explicit weak-algorithm configuration.,"V1.1 declarative; independent selected property, not entire equipment",4
+NE14-CORE-08.cfg,MP-02,PASS,undo telnet server enable,Explicit IPv4 Telnet state.,"V1.1 declarative; independent selected property, not entire equipment",8
+NE14-CORE-08.cfg,MP-03,PASS,undo telnet ipv6 server enable,Explicit IPv6 Telnet disabled.,"V1.1 declarative; independent selected property, not entire equipment",9
+NE14-CORE-08.cfg,MP-04,PASS,user-interface con 0,Console explicitly AAA.,"V1.1 declarative; independent selected property, not entire equipment",195
+NE14-CORE-08.cfg,MP-05,PASS,protocol inbound ssh,All declared VTY ranges use the stated protocol.,"V1.1 declarative; independent selected property, not entire equipment",201;207;213
+NE14-CORE-08.cfg,MP-06,PASS,authentication-mode aaa,All VTY ranges declare the stated mode.,"V1.1 declarative; independent selected property, not entire equipment",196;200;206;212
+NE14-CORE-08.cfg,MP-08,PASS,undo ftp server,Explicit FTP IPv4 state.,"V1.1 declarative; independent selected property, not entire equipment",13
+NE14-CORE-08.cfg,MP-09,PASS,undo ftp ipv6 server,Explicit FTP IPv6 disabled.,"V1.1 declarative; independent selected property, not entire equipment",14
+NE14-CORE-08.cfg,MP-14,PASS,snmp-agent group v3 NMS-GROUP privacy,Explicit SNMPv3 group security.,"V1.1 declarative; independent selected property, not entire equipment",244
+NE14-CORE-08.cfg,MP-18,PASS,ntp-service authentication enable,"Authentication and key links declared for both servers, or explicitly disabled.","V1.1 declarative; independent selected property, not entire equipment",218
+NE14-CORE-08.cfg,MP-19,PASS,info-center loghost 10.108.0.40,Two valid remote destinations; delivery not assessed.,"V1.1 declarative; independent selected property, not entire equipment",235
+NE14-CORE-08.cfg,MP-20,PASS,info-center loghost 10.108.0.40,Declared TCP SSL binding or explicit UDP; actual TLS trust not assessed.,"V1.1 declarative; independent selected property, not entire equipment",235
+NE14-CORE-08.cfg,MP-21,PASS,ssh server cipher ,Approved cipher subset.,"V1.1 declarative; independent selected property, not entire equipment",179
+NE14-CORE-08.cfg,MP-22,PASS,ssh server hmac sha2_512 sha2_256,Approved MAC subset.,"V1.1 declarative; independent selected property, not entire equipment",180
+NE14-CORE-08.cfg,MP-23,PASS,ssh server key-exchange dh_group_exchange_sha256,Approved KEX.,"V1.1 declarative; independent selected property, not entire equipment",181
+NE14-CORE-08.cfg,MP-24,PASS,ssh server publickey rsa_sha2_256 rsa_sha2_512,Approved public-key algorithms.,"V1.1 declarative; independent selected property, not entire equipment",182
+NE14-CORE-08.cfg,MP-27,PASS,ssh server-source -i GigabitEthernet0/1/1,Explicit broad or restricted SSH listening source.,"V1.1 declarative; independent selected property, not entire equipment",175
+NE14-CORE-08.cfg,MP-28,PASS,snmp-agent protocol source-interface GigabitEthernet0/1/1,Explicit interface restriction.,"V1.1 declarative; independent selected property, not entire equipment",241
+NE14-CORE-08.cfg,MP-30,PASS,ntp-service unicast-server 10.108.0.30,Both destinations distinct from local IPs.,"V1.1 declarative; independent selected property, not entire equipment",221
+NE14-CORE-08.cfg,MP-17,PASS,ntp-service authentication-keyid 42 authentication-mode hmac-sha256,All declared NTP keys use HMAC-SHA256.,"V1.1 declarative; independent selected property, not entire equipment",219
+NE8-SERVICES-09.cfg,DP-10,PASS,ip binding vpn-instance FINANCE,Toutes les liaisons VRF déclarées ont une définition.,"V1.1 declarative; independent selected property, not entire equipment",128;137
+NE8-SERVICES-09.cfg,MP-01,PASS,crypto weak-algorithm disable,Explicit weak-algorithm configuration.,"V1.1 declarative; independent selected property, not entire equipment",4
+NE8-SERVICES-09.cfg,MP-02,PASS,undo telnet server enable,Explicit IPv4 Telnet state.,"V1.1 declarative; independent selected property, not entire equipment",8
+NE8-SERVICES-09.cfg,MP-03,PASS,undo telnet ipv6 server enable,Explicit IPv6 Telnet disabled.,"V1.1 declarative; independent selected property, not entire equipment",9
+NE8-SERVICES-09.cfg,MP-04,PASS,user-interface con 0,Console explicitly AAA.,"V1.1 declarative; independent selected property, not entire equipment",207
+NE8-SERVICES-09.cfg,MP-05,PASS,protocol inbound ssh,All declared VTY ranges use the stated protocol.,"V1.1 declarative; independent selected property, not entire equipment",213;219;225
+NE8-SERVICES-09.cfg,MP-06,PASS,authentication-mode aaa,All VTY ranges declare the stated mode.,"V1.1 declarative; independent selected property, not entire equipment",208;212;218;224
+NE8-SERVICES-09.cfg,MP-08,PASS,undo ftp server,Explicit FTP IPv4 state.,"V1.1 declarative; independent selected property, not entire equipment",13
+NE8-SERVICES-09.cfg,MP-09,PASS,undo ftp ipv6 server,Explicit FTP IPv6 disabled.,"V1.1 declarative; independent selected property, not entire equipment",14
+NE8-SERVICES-09.cfg,MP-14,PASS,snmp-agent group v3 NMS-GROUP privacy,Explicit SNMPv3 group security.,"V1.1 declarative; independent selected property, not entire equipment",256
+NE8-SERVICES-09.cfg,MP-18,PASS,ntp-service authentication enable,"Authentication and key links declared for both servers, or explicitly disabled.","V1.1 declarative; independent selected property, not entire equipment",230
+NE8-SERVICES-09.cfg,MP-19,PASS,info-center loghost 10.109.0.40,Two valid remote destinations; delivery not assessed.,"V1.1 declarative; independent selected property, not entire equipment",247
+NE8-SERVICES-09.cfg,MP-20,PASS,info-center loghost 10.109.0.40,Declared TCP SSL binding or explicit UDP; actual TLS trust not assessed.,"V1.1 declarative; independent selected property, not entire equipment",247
+NE8-SERVICES-09.cfg,MP-21,PASS,ssh server cipher ,Approved cipher subset.,"V1.1 declarative; independent selected property, not entire equipment",191
+NE8-SERVICES-09.cfg,MP-22,PASS,ssh server hmac sha2_512 sha2_256,Approved MAC subset.,"V1.1 declarative; independent selected property, not entire equipment",192
+NE8-SERVICES-09.cfg,MP-23,PASS,ssh server key-exchange dh_group_exchange_sha256,Approved KEX.,"V1.1 declarative; independent selected property, not entire equipment",193
+NE8-SERVICES-09.cfg,MP-24,PASS,ssh server publickey rsa_sha2_256 rsa_sha2_512,Approved public-key algorithms.,"V1.1 declarative; independent selected property, not entire equipment",194
+NE8-SERVICES-09.cfg,MP-27,PASS,ssh server-source -i GigabitEthernet0/1/1,Explicit broad or restricted SSH listening source.,"V1.1 declarative; independent selected property, not entire equipment",187
+NE8-SERVICES-09.cfg,MP-28,PASS,snmp-agent protocol source-interface GigabitEthernet0/1/1,Explicit interface restriction.,"V1.1 declarative; independent selected property, not entire equipment",253
+NE8-SERVICES-09.cfg,MP-30,PASS,ntp-service unicast-server 10.109.0.30,Both destinations distinct from local IPs.,"V1.1 declarative; independent selected property, not entire equipment",233
+NE8-SERVICES-09.cfg,MP-17,PASS,ntp-service authentication-keyid 42 authentication-mode hmac-sha256,All declared NTP keys use HMAC-SHA256.,"V1.1 declarative; independent selected property, not entire equipment",231
+NE8-SERVICES-09.cfg,MP-25,PASS,ssh server acl 2000,Basic ACL declared and non-empty; exact safety policy not proven.,"V1.1 declarative; independent selected property, not entire equipment",189
+NE8-SERVICES-09.cfg,MP-26,PASS,user-interface vty 0 4,All open VTY ranges have bound ACLs except the deliberately unprotected first range.,"V1.1 declarative; independent selected property, not entire equipment",211
+NE4-LEGACY-10.cfg,MP-01,FAIL,undo crypto weak-algorithm disable,Explicit weak-algorithm configuration.,"V1.1 declarative; independent selected property, not entire equipment",4
+NE4-LEGACY-10.cfg,MP-02,FAIL,telnet server enable,Explicit IPv4 Telnet state.,"V1.1 declarative; independent selected property, not entire equipment",8
+NE4-LEGACY-10.cfg,MP-03,PASS,undo telnet ipv6 server enable,Explicit IPv6 Telnet disabled.,"V1.1 declarative; independent selected property, not entire equipment",9
+NE4-LEGACY-10.cfg,MP-04,PASS,user-interface con 0,Console explicitly AAA.,"V1.1 declarative; independent selected property, not entire equipment",160
+NE4-LEGACY-10.cfg,MP-05,FAIL,protocol inbound telnet,All declared VTY ranges use the stated protocol.,"V1.1 declarative; independent selected property, not entire equipment",166
+NE4-LEGACY-10.cfg,MP-06,FAIL,authentication-mode password,All VTY ranges declare the stated mode.,"V1.1 declarative; independent selected property, not entire equipment",165
+NE4-LEGACY-10.cfg,MP-08,FAIL,ftp server enable,Explicit FTP IPv4 state.,"V1.1 declarative; independent selected property, not entire equipment",13
+NE4-LEGACY-10.cfg,MP-09,PASS,undo ftp ipv6 server,Explicit FTP IPv6 disabled.,"V1.1 declarative; independent selected property, not entire equipment",14
+NE4-LEGACY-10.cfg,MP-14,FAIL,snmp-agent group v3 NMS-GROUP authentication,Explicit SNMPv3 group security.,"V1.1 declarative; independent selected property, not entire equipment",191
+NE4-LEGACY-10.cfg,MP-18,FAIL,undo ntp-service authentication enable,"Authentication and key links declared for both servers, or explicitly disabled.","V1.1 declarative; independent selected property, not entire equipment",171
+NE4-LEGACY-10.cfg,MP-19,PASS,info-center loghost 10.110.0.40,Two valid remote destinations; delivery not assessed.,"V1.1 declarative; independent selected property, not entire equipment",182
+NE4-LEGACY-10.cfg,MP-20,FAIL,info-center loghost 10.110.0.40,Declared TCP SSL binding or explicit UDP; actual TLS trust not assessed.,"V1.1 declarative; independent selected property, not entire equipment",182
+NE4-LEGACY-10.cfg,MP-21,PASS,ssh server cipher ,Approved cipher subset.,"V1.1 declarative; independent selected property, not entire equipment",144
+NE4-LEGACY-10.cfg,MP-22,PASS,ssh server hmac sha2_512 sha2_256,Approved MAC subset.,"V1.1 declarative; independent selected property, not entire equipment",145
+NE4-LEGACY-10.cfg,MP-23,PASS,ssh server key-exchange dh_group_exchange_sha256,Approved KEX.,"V1.1 declarative; independent selected property, not entire equipment",146
+NE4-LEGACY-10.cfg,MP-24,PASS,ssh server publickey rsa_sha2_256 rsa_sha2_512,Approved public-key algorithms.,"V1.1 declarative; independent selected property, not entire equipment",147
+NE4-LEGACY-10.cfg,MP-27,FAIL,ssh server-source all-interface,Explicit broad or restricted SSH listening source.,"V1.1 declarative; independent selected property, not entire equipment",139
+NE4-LEGACY-10.cfg,MP-28,PASS,snmp-agent protocol source-interface GigabitEthernet0/1/1,Explicit interface restriction.,"V1.1 declarative; independent selected property, not entire equipment",188
+NE4-LEGACY-10.cfg,MP-30,PASS,ntp-service unicast-server 10.110.0.30,Both destinations distinct from local IPs.,"V1.1 declarative; independent selected property, not entire equipment",172
+NE4-LEGACY-10.cfg,MP-25,PASS,ssh server acl 2000,Basic ACL declared and non-empty; exact safety policy not proven.,"V1.1 declarative; independent selected property, not entire equipment",141
+NE4-LEGACY-10.cfg,MP-26,FAIL,user-interface vty 0 4,All open VTY ranges have bound ACLs except the deliberately unprotected first range.,"V1.1 declarative; independent selected property, not entire equipment",164

@@ -8,6 +8,7 @@ from functools import lru_cache
 import re
 
 from .catalog import Rule
+from . import v2_syntax
 
 # One entry per typed declaration. Multiple rows in a group are alternate forms.
 FORMS = """
@@ -183,6 +184,11 @@ PATTERNS['log_options'] = (
 )
 
 
+PATTERNS.update(v2_syntax.PATTERNS)
+PATTERNS['extended_log'] = (_LOG_OPTION + '(?: +' + _LOG_OPTION + '){0,11}').replace(
+    r'[0-9.]{7,15}', r'[0-9A-Fa-f.:]{2,45}')
+
+
 def field_pattern(field, domain):
     if domain:
         return PATTERNS.get(domain, '(?:' + '|'.join(map(re.escape, domain.split('|'))) + ')')
@@ -196,7 +202,7 @@ def field_pattern(field, domain):
 @lru_cache(maxsize=1)
 def capture_domains():
     domains = defaultdict(list)
-    for row in FORMS.strip().splitlines():
+    for row in (FORMS + v2_syntax.FORMS.lstrip()).strip().splitlines():
         name, _, form = row.split(' ', 2)
         domains['v1_' + name].append({
             field: re.compile(field_pattern(field, domain))
@@ -212,18 +218,19 @@ def validate_captures(command, captures):
         raise ValueError('CAPTURE_DOMAIN')
 
 
-@lru_cache(maxsize=1)
-def audit_template():
+@lru_cache(maxsize=2)
+def audit_template(v2=False):
     groups = defaultdict(list)
     rules, dispatch, variables = {}, defaultdict(set), {}
-    for row in FORMS.strip().splitlines():
+    forms = FORMS + v2_syntax.FORMS.lstrip() if v2 else FORMS
+    for row in forms.strip().splitlines():
         key, context, form = row.split(' ', 2)
         key = 'v1_' + key
         context = 'v1_' + context if context in {
             'netconf_view', 'pim_view', 'msdp_view', 'acl6', 'cpu_policy',
             'traffic_class', 'vsi_static',
         } else context
-        rules[key] = Rule(key, context, 'Huawei Audit Control Catalog V1.0')
+        rules[key] = Rule(key, context, 'Huawei NetEngine V2' if v2 else 'Huawei Audit Control Catalog V1.0')
         dispatch[form.split()[0]].add(context)
 
         def capture(match):

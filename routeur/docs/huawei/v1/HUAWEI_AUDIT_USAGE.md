@@ -1,5 +1,7 @@
 # Exécuter l’audit Huawei NetEngine 8000 V1.0
 
+Ce guide concerne le profil historique. Le [guide de production V2.0](../../../../FINAL_VALIDATION/USAGE.md) décrit le nouveau profil autonome par défaut.
+
 Depuis la racine du dépôt, fournir le contenu enregistré de `display current-configuration include-default`. L’utilisateur est responsable de la collecte. Le dossier de sortie doit être nouveau.
 
 ```powershell

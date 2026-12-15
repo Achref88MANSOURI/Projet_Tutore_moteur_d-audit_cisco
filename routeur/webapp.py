@@ -28,6 +28,7 @@ from audit.diagnostics import evaluate_configuration_diagnostics
 from schemas.router_contract_v1 import RouterContractV1
 from web_analysis_limits import MAX_CONFIG_BYTES, MAX_REQUEST_BYTES, TIMEOUT_SECONDS
 from juniper import BENCHMARK_ID as JUNIPER_ID
+from huawei.audit_v2.catalogue import ID as HUAWEI_ID, catalogue as huawei_catalogue
 from cis_operation import (
     CUMULATIVE_INCLUDE_LOWER, CUMULATIVE_PROFILE_LEVEL,
     CUMULATIVE_PROFILE_NAME,
@@ -82,6 +83,11 @@ def analyze(configuration: str, *, os_family='ios', profile_level=2, include_low
     """
     from web_analysis import (AnalysisInputError, AnalysisResponse, AnalysisOutputTooLarge, validate_public_response,
                               OUTPUT_LIMIT_EXIT, BENCHMARK_MISMATCH_EXIT, SOURCE_INPUT_EXIT)
+    if os_family == 'huawei_vrp8':
+        from huawei.audit_v2.web import produce
+        if benchmark not in (None,HUAWEI_ID) or audit_mode != 'configuration_only' or show_outputs:
+            raise AnalysisInputError('Profil Huawei invalide')
+        return produce(configuration)
     junos=os_family=='junos' or benchmark==JUNIPER_ID
     if not junos:_validate_legacy_profile_parameters(profile_level, include_lower)
     payload=dict(configuration=configuration, os_family=os_family,
@@ -228,12 +234,14 @@ def _xe17_catalog_metadata():
 
 def _query_benchmark(path):
     values = parse_qs(urlsplit(path).query, keep_blank_values=True).get('benchmark', [LEGACY_ID])
-    if len(values) != 1 or values[0] not in (LEGACY_ID, BENCHMARK_ID, JUNIPER_ID):
+    if len(values) != 1 or values[0] not in (LEGACY_ID, BENCHMARK_ID, JUNIPER_ID, HUAWEI_ID):
         raise ValueError('Référentiel CIS invalide.')
     return values[0]
 
 
 def get_catalog_metadata(benchmark=LEGACY_ID) -> dict:
+    if benchmark == HUAWEI_ID:
+        return {'benchmark_id':HUAWEI_ID,'name':'Huawei NetEngine 8000 V2.0','controls':len(huawei_catalogue())}
     """Get CIS catalog metadata for dashboard."""
     if benchmark==JUNIPER_ID:
         from juniper.catalog import metadata,controls
@@ -329,6 +337,8 @@ def get_catalog_metadata(benchmark=LEGACY_ID) -> dict:
 
 
 def get_manifest(benchmark=LEGACY_ID) -> dict:
+    if benchmark == HUAWEI_ID:
+        return {'metadata':get_catalog_metadata(benchmark),'rules':list(huawei_catalogue().values())}
     """Get the CIS rule manifest."""
     if benchmark==JUNIPER_ID:
         from juniper.catalog import metadata,controls
@@ -464,7 +474,15 @@ class Handler(BaseHTTPRequestHandler):
             return
         try:
             self.connection.settimeout(TIMEOUT_SECONDS)
-            request = validate_request(decode_request(self.rfile.read(length).decode('utf-8')))
+            payload = decode_request(self.rfile.read(length).decode('utf-8'))
+            if isinstance(payload,dict) and payload.get('os_family') == 'huawei_vrp8':
+                from huawei.audit_v2.web import Request
+                try:
+                    request = Request.model_validate(payload)
+                except ValueError:
+                    raise AnalysisInputError('Requête Huawei invalide') from None
+            else:
+                request = validate_request(payload)
         except TimeoutError:
             self.send_json(408, {'error': 'Lecture de la requête expirée.'})
             return
@@ -477,7 +495,7 @@ class Handler(BaseHTTPRequestHandler):
         except (UnicodeError, AnalysisInputError):
             self.send_json(400, {'error': 'Paramètres d’analyse invalides.'})
             return
-        if request.os_family!='junos' and unsupported_platform(request.configuration):
+        if request.os_family not in ('junos','huawei_vrp8') and unsupported_platform(request.configuration):
             self.send_json(422, {'error': 'Plateforme Cisco IOS/IOS-XE requise.'})
             return
         if not CLI.is_file():
@@ -503,7 +521,10 @@ class Handler(BaseHTTPRequestHandler):
         except BenchmarkMismatch as exc:
             self.send_json(422, {'error': str(exc)})
         except AnalysisInputError as exc:
-            self.send_json(400, {'error': str(exc), 'code': 'INVALID_RUN_ALL_SOURCE'})
+            if request.os_family == 'huawei_vrp8':
+                self.send_json(400, {'error':str(exc),'code':'INVALID_HUAWEI_INPUT'})
+            else:
+                self.send_json(400, {'error': str(exc), 'code': 'INVALID_RUN_ALL_SOURCE'})
         except AnalysisOutputTooLarge:
             self.send_json(413, {'error': 'Résultat d’analyse trop volumineux.'})
         except Exception:

@@ -1,0 +1,19 @@
+{
+  "source": "Huawei_R023_Deployment_Corpus_10/configs/NE8-MCAST-05.cfg",
+  "sha256": "8e1a02dda190ccd7e7afaf5ad316b8536149f475bd213d1ab9d6b809af887724",
+  "status": "OK",
+  "return_code": 0,
+  "error": "",
+  "findings": 69,
+  "controls_examined": 69,
+  "controls_with_comparison": 36,
+  "comparisons_executed": 101,
+  "declared_facts": 208,
+  "unresolved_references": 0,
+  "technical_errors": 0,
+  "PASS": 30,
+  "FAIL": 3,
+  "NOT_APPLICABLE": 29,
+  "UNKNOWN": 7,
+  "seconds": 3.704
+}

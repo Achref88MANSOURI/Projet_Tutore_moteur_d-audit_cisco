@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
-VERDICTS = ('PASS', 'FAIL', 'NOT_APPLICABLE', 'NOT_VERIFIABLE')
+V2 = 'huawei-netengine-v2.0'
 FILES = ('normalized.json', 'audit.json', 'report.html')
 
 def sha(path):
@@ -26,11 +26,12 @@ def main():
     p.add_argument('--input', type=Path, default=Path('test-huwei'))
     p.add_argument('--output', type=Path, default=Path('huawei_batch_results'))
     p.add_argument('--python', type=Path, default=Path(sys.executable))
-    p.add_argument('--benchmark', choices=('huawei-netengine-v1.0', 'huawei-netengine-v1.1'))
+    p.add_argument('--benchmark', choices=('huawei-netengine-v1.0', 'huawei-netengine-v1.1', V2))
     p.add_argument('--policy', type=Path, help='Optional approved profile for historical V1.0')
     p.add_argument('--timeout', type=int, default=300, help='Seconds per configuration')
     a = p.parse_args()
-    benchmark = a.benchmark or ('huawei-netengine-v1.0' if a.policy else 'huawei-netengine-v1.1')
+    benchmark = a.benchmark or ('huawei-netengine-v1.0' if a.policy else V2)
+    verdicts = ('PASS', 'FAIL', 'NOT_APPLICABLE', 'UNKNOWN' if benchmark == V2 else 'NOT_VERIFIABLE')
     if a.policy and benchmark != 'huawei-netengine-v1.0':
         p.error('--policy applies only to historical V1.0')
     root = a.root.resolve()
@@ -39,6 +40,9 @@ def main():
     inp, out, exe = map(resolve, (a.input, a.output, a.python))
     cli = root / 'routeur' / 'audit_cli.py'
     policy = resolve(a.policy) if a.policy else None
+    if benchmark == V2:
+        profile = json.loads((root/'Huawei_Audit_Control_Catalog_V2'/'CONTROL_CATALOG.json').read_text(encoding='utf8'))
+        expected_ids = {control['id'] for control in profile['controls']}
     if not cli.is_file() or not exe.is_file() or not inp.is_dir():
         p.error('Missing audit_cli.py, Python executable or input directory. Check --root.')
     if a.timeout <= 0: p.error('--timeout must be positive')
@@ -64,7 +68,7 @@ def main():
         dest.mkdir(parents=True)
         row = dict(source=rel.as_posix(), sha256=None, status='ERROR', return_code=None, error='', findings=None,
                    controls_examined=None, controls_with_comparison=None, comparisons_executed=None,
-                   declared_facts=None, unresolved_references=None, **{v:None for v in VERDICTS})
+                   declared_facts=None, unresolved_references=None, technical_errors=0, **{v:None for v in verdicts})
         start = time.monotonic()
         print(f'[{i}/{len(sources)}] {rel}', flush=True)
         try:
@@ -89,7 +93,11 @@ def main():
                 ids = [f['check_id'] for f in findings]
                 observed = Counter(f['status'] for f in findings)
                 if audit['profile']['benchmark'] != benchmark: raise ValueError('Wrong benchmark')
-                if len(ids)!=69 or len(set(ids))!=69 or set(counts)!=set(VERDICTS) or any(type(counts[v]) is not int or counts[v]!=observed[v] for v in VERDICTS) or set(observed)-set(VERDICTS):
+                errors = audit.get('technical_errors', [])
+                row['technical_errors'] = len(errors)
+                inventory = set(ids) | {e['check_id'] for e in errors}
+                invalid_inventory = inventory != expected_ids if benchmark == V2 else len(inventory)!=69
+                if invalid_inventory or len(ids)!=len(set(ids)) or set(counts)!=set(verdicts) or any(type(counts[v]) is not int or counts[v]!=observed[v] for v in verdicts) or set(observed)-set(verdicts):
                     raise ValueError('Unexpected control inventory or inconsistent counts')
                 html = data['report.html'].decode('utf-8')
                 if any(f'data-check-id="{f["check_id"]}" data-status="{f["status"]}"' not in html
@@ -111,10 +119,11 @@ def main():
         row['seconds'] = round(time.monotonic()-start,3)
         (dest/'execution.json').write_text(json.dumps(row,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         rows.append(row)
-        print('  '+row['status']+' '+(str({v:row[v] for v in VERDICTS}) if row['status']=='OK' else row['error']),flush=True)
+        print('  '+row['status']+' '+(str({v:row[v] for v in verdicts}) if row['status']=='OK' else row['error']),flush=True)
     ok = [r for r in rows if r['status']=='OK']
-    summary = dict(run_id=run.name, benchmark=benchmark, git_commit=revision, git_worktree_dirty=dirty, source_completeness=None, model=None, release=None, policy_sha256=sha(policy) if policy else None, configurations=len(rows), succeeded=len(ok), failed=len(rows)-len(ok), total_findings=sum(r['findings'] for r in ok), verdicts={v:sum(r[v] for r in ok) for v in VERDICTS},
+    summary = dict(run_id=run.name, benchmark=benchmark, git_commit=revision, git_worktree_dirty=dirty, source_completeness=None, model=None, release=None, policy_sha256=sha(policy) if policy else None, configurations=len(rows), succeeded=len(ok), failed=len(rows)-len(ok), total_findings=sum(r['findings'] for r in ok), verdicts={v:sum(r[v] for r in ok) for v in verdicts},
                    execution={key:sum(r[key] for r in ok) for key in ('controls_examined','controls_with_comparison','comparisons_executed','declared_facts','unresolved_references')},
+                   technical_errors=sum(r['technical_errors'] for r in ok),
                    results=rows, limitation='Execution/export checks only; not a validation of compliance accuracy.')
     (run/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     with (run/'summary.csv').open('w',encoding='utf-8-sig',newline='') as f:

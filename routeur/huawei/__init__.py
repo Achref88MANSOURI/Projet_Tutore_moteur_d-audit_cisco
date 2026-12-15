@@ -10,4 +10,15 @@ def normalize_configuration(text, *, platform=None, release=None, export_kind='u
                                          audit_v1=static_input), audit_v1=static_input)
 
 
-__all__ = ['parse_huawei', 'normalize_huawei', 'normalize_configuration']
+def analyze_configuration(text, *, benchmark=None, policy=None, **metadata):
+    """Versioned audit. The public default is the configuration-only V2 profile."""
+    from .audit_v2 import ID, analyze_configuration as autonomous
+    if benchmark in (ID, None):
+        if policy is not None:
+            raise ValueError('V2_DOES_NOT_ACCEPT_EXTERNAL_POLICY')
+        return autonomous(text)
+    from .audit_v1 import analyze_configuration as historical
+    return historical(text, benchmark=benchmark, policy=policy, **metadata)
+
+
+__all__ = ['analyze_configuration', 'parse_huawei', 'normalize_huawei', 'normalize_configuration']

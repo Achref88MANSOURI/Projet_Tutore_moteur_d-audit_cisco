@@ -1,0 +1,159 @@
+{
+  "inventory": {
+    "lines": 2364,
+    "directives": 1833,
+    "interface_blocks": 110,
+    "acl_blocks": 53,
+    "vrfs": 14
+  },
+  "legacy_v11": {
+    "configurations": 15,
+    "lines": {
+      "structure": 219,
+      "recognized": 562,
+      "unknown": 3
+    },
+    "facts": {
+      "declared": 579,
+      "unresolved": 29
+    },
+    "references": {
+      "declared": 46
+    },
+    "controls_examined": 1035,
+    "controls_with_comparison": 24,
+    "findings_with_comparison": 93,
+    "object_comparisons": 151,
+    "verdicts": {
+      "PASS": 77,
+      "FAIL": 16,
+      "NOT_APPLICABLE": 428,
+      "NOT_VERIFIABLE": 514
+    },
+    "technical_errors": 0
+  },
+  "legacy_v2": {
+    "configurations": 15,
+    "lines": {
+      "structure": 219,
+      "recognized": 565
+    },
+    "facts": {
+      "declared": 611
+    },
+    "references": {
+      "declared": 46
+    },
+    "controls_examined": 1035,
+    "controls_with_comparison": 42,
+    "findings_with_comparison": 286,
+    "object_comparisons": 1213,
+    "verdicts": {
+      "PASS": 172,
+      "FAIL": 114,
+      "NOT_APPLICABLE": 682,
+      "UNKNOWN": 67
+    },
+    "technical_errors": 0
+  },
+  "deployment_v11": {
+    "configurations": 10,
+    "lines": {
+      "structure": 531,
+      "recognized": 1741,
+      "unknown": 92
+    },
+    "facts": {
+      "declared": 1845,
+      "unresolved": 63
+    },
+    "references": {
+      "unresolved": 12,
+      "declared": 155
+    },
+    "controls_examined": 690,
+    "controls_with_comparison": 21,
+    "findings_with_comparison": 126,
+    "object_comparisons": 437,
+    "verdicts": {
+      "PASS": 112,
+      "FAIL": 12,
+      "NOT_APPLICABLE": 176,
+      "NOT_VERIFIABLE": 390
+    },
+    "technical_errors": 0
+  },
+  "deployment_v2": {
+    "configurations": 10,
+    "lines": {
+      "structure": 531,
+      "recognized": 1833
+    },
+    "facts": {
+      "declared": 1990,
+      "unresolved": 20
+    },
+    "references": {
+      "declared": 177
+    },
+    "controls_examined": 690,
+    "controls_with_comparison": 47,
+    "findings_with_comparison": 346,
+    "object_comparisons": 842,
+    "verdicts": {
+      "PASS": 296,
+      "FAIL": 38,
+      "NOT_APPLICABLE": 309,
+      "UNKNOWN": 47
+    },
+    "technical_errors": 0
+  },
+  "independent_v2": {
+    "configurations": 53,
+    "lines": {
+      "recognized": 465,
+      "structure": 54,
+      "unknown": 3
+    },
+    "facts": {
+      "declared": 513,
+      "unresolved": 16
+    },
+    "references": {
+      "declared": 48,
+      "unresolved": 16
+    },
+    "controls_examined": 3657,
+    "controls_with_comparison": 68,
+    "findings_with_comparison": 939,
+    "object_comparisons": 4845,
+    "verdicts": {
+      "PASS": 390,
+      "FAIL": 549,
+      "NOT_APPLICABLE": 2609,
+      "UNKNOWN": 103
+    },
+    "technical_errors": 7
+  },
+  "deployment_oracles": {
+    "total": 227,
+    "controls": 32,
+    "aggregate_matches": 226,
+    "selected_property_matches": 227
+  },
+  "independent_oracles": {
+    "total": 265,
+    "controls": 69,
+    "aggregate_matches": 265,
+    "selected_property_matches": 265
+  },
+  "runs": {
+    "tmp/v2_pre0": "Huawei_Batch_20261214T232338_904937Z",
+    "tmp/v2_pre1": "Huawei_Batch_20261214T232338_875947Z",
+    "tmp/v2_legacy_final": "Huawei_Batch_20261215T025317_967768Z",
+    "huawei_batch_results": "Huawei_Batch_20261215T025318_097219Z"
+  },
+  "mutations": {
+    "True": 19
+  }
+}

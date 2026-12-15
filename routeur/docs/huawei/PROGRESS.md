@@ -1,4 +1,10 @@
-# Checkpoint Huawei — 14 décembre 2026
+# Checkpoint Huawei — 15 décembre 2026
+
+## Profil V2.0 autonome
+
+Le profil public par défaut est `huawei-netengine-v2.0`. Le lot comprend le catalogue V2, le résolveur, les évaluateurs, les extensions TTP, les parcours Web, API, CLI et batch. Les 10 déploiements et 15 historiques ont abouti sans erreur technique. Les 53 cas indépendants vérifient 265 attentes et 19 mutations détectées. Les garanties restent bornées aux formes et comportements documentés. Les limites de validation physique, les échecs historiques et la restriction PowerShell figurent au [rapport d’acceptation](../../../FINAL_VALIDATION/FINAL_ACCEPTANCE_REPORT.md). Voir le [guide V2](../../../FINAL_VALIDATION/USAGE.md).
+
+## Historique du 14 décembre 2026
 
 ## Audit statique sans métadonnées obligatoires
 

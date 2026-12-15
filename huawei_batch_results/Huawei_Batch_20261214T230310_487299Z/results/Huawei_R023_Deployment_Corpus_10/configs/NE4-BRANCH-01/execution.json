@@ -1,0 +1,18 @@
+{
+  "source": "Huawei_R023_Deployment_Corpus_10/configs/NE4-BRANCH-01.cfg",
+  "sha256": "a5756b278343eda8582f0d5a064208b77f5c6c8f76b1b086d5f01e0d719d501a",
+  "status": "OK",
+  "return_code": 0,
+  "error": "",
+  "findings": 69,
+  "controls_examined": 69,
+  "controls_with_comparison": 13,
+  "comparisons_executed": 28,
+  "declared_facts": 165,
+  "unresolved_references": 1,
+  "PASS": 12,
+  "FAIL": 1,
+  "NOT_APPLICABLE": 18,
+  "NOT_VERIFIABLE": 38,
+  "seconds": 2.094
+}

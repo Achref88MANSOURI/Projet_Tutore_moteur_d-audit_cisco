@@ -1,0 +1,8 @@
+﻿corpus,file,check_id,cause,lines,object
+independent,nd-isole,DP-09,Directive non résolue dans la portée de la propriété,"[2, 5]",équipement
+independent,nd-isole,DP-12,Directive non résolue dans la portée de la propriété,"[2, 5]",équipement
+independent,nd-isole,DP-17,Directive non résolue dans la portée de la propriété,"[2, 5]",équipement
+independent,nd-isole,DP-18,Directive non résolue dans la portée de la propriété,"[2, 5]",équipement
+independent,nd-isole,DP-19,Directive non résolue dans la portée de la propriété,"[2, 5]",équipement
+independent,nd-isole,DP-23,Directive non résolue dans la portée de la propriété,"[2, 5]",équipement
+independent,mixte,MP-05,Directive non résolue dans la portée de la propriété,"[5, 6]",équipement

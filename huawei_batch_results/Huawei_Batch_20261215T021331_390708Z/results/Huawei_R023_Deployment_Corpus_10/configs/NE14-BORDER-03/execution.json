@@ -1,0 +1,19 @@
+{
+  "source": "Huawei_R023_Deployment_Corpus_10/configs/NE14-BORDER-03.cfg",
+  "sha256": "a79c0086258da40fc751be9059c92f517c956bfc03df296859346a1ba6380a3f",
+  "status": "OK",
+  "return_code": 0,
+  "error": "",
+  "findings": 69,
+  "controls_examined": 69,
+  "controls_with_comparison": 34,
+  "comparisons_executed": 98,
+  "declared_facts": 194,
+  "unresolved_references": 0,
+  "technical_errors": 0,
+  "PASS": 27,
+  "FAIL": 6,
+  "NOT_APPLICABLE": 33,
+  "UNKNOWN": 3,
+  "seconds": 3.937
+}

@@ -2,7 +2,7 @@ param(
     [string]$Root = (Get-Location).Path,
     [string]$InputDirectory = 'test-huwei',
     [string]$OutputDirectory = 'huawei_batch_results',
-    [ValidateSet('huawei-netengine-v1.0', 'huawei-netengine-v1.1')]
+    [ValidateSet('huawei-netengine-v1.0', 'huawei-netengine-v1.1', 'huawei-netengine-v2.0')]
     [string]$Benchmark,
     [string]$Policy = '',
     [int]$Timeout = 300
