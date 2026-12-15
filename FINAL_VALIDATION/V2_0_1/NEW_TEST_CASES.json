@@ -1,0 +1,776 @@
+{
+  "route-single": {
+    "configuration": "sysname Unit\nbgp 64501\n peer 192.0.2.8 as-number 64502\n ipv4-family unicast\n  peer 192.0.2.8 enable\n  peer 192.0.2.8 ip-prefix R export\nip ip-prefix R index 10 permit 192.0.2.0 24\nreturn\n",
+    "expected": {
+      "CP-24": "PASS"
+    }
+  },
+  "route-default": {
+    "configuration": "sysname Unit\nbgp 64501\n peer 192.0.2.8 as-number 64502\n ipv4-family unicast\n  peer 192.0.2.8 enable\n  peer 192.0.2.8 ip-prefix R export\nip ip-prefix R index 10 permit 0.0.0.0 0\nreturn\n",
+    "expected": {
+      "CP-24": "PASS"
+    }
+  },
+  "route-any": {
+    "configuration": "sysname Unit\nbgp 64501\n peer 192.0.2.8 as-number 64502\n ipv4-family unicast\n  peer 192.0.2.8 enable\n  peer 192.0.2.8 ip-prefix R export\nip ip-prefix R index 10 permit 0.0.0.0 0 less-equal 32\nreturn\n",
+    "expected": {
+      "CP-24": "FAIL"
+    }
+  },
+  "route-range": {
+    "configuration": "sysname Unit\nbgp 64501\n peer 192.0.2.8 as-number 64502\n ipv4-family unicast\n  peer 192.0.2.8 enable\n  peer 192.0.2.8 ip-prefix R export\nip ip-prefix R index 10 permit 192.0.2.0 24 greater-equal 25 less-equal 32\nreturn\n",
+    "expected": {
+      "CP-24": "PASS"
+    }
+  },
+  "route-ge": {
+    "configuration": "sysname Unit\nbgp 64501\n peer 192.0.2.8 as-number 64502\n ipv4-family unicast\n  peer 192.0.2.8 enable\n  peer 192.0.2.8 ip-prefix R export\nip ip-prefix R index 10 permit 192.0.2.0 24 greater-equal 26\nreturn\n",
+    "expected": {
+      "CP-24": "PASS"
+    }
+  },
+  "route-bad-length": {
+    "configuration": "sysname Unit\nbgp 64501\n peer 192.0.2.8 as-number 64502\n ipv4-family unicast\n  peer 192.0.2.8 enable\n  peer 192.0.2.8 ip-prefix R export\nip ip-prefix R index 10 permit 192.0.2.0 24 greater-equal 20\nreturn\n",
+    "expected": {
+      "CP-24": "ERROR"
+    }
+  },
+  "route-union": {
+    "configuration": "sysname Unit\nbgp 64501\n peer 192.0.2.8 as-number 64502\n ipv4-family unicast\n  peer 192.0.2.8 enable\n  peer 192.0.2.8 ip-prefix R export\nip ip-prefix R index 10 permit 0.0.0.0 0\nip ip-prefix R index 20 permit 0.0.0.0 1 less-equal 32\nip ip-prefix R index 30 permit 128.0.0.0 1 less-equal 32\nreturn\n",
+    "expected": {
+      "CP-24": "FAIL"
+    }
+  },
+  "route-shadow": {
+    "configuration": "sysname Unit\nbgp 64501\n peer 192.0.2.8 as-number 64502\n ipv4-family unicast\n  peer 192.0.2.8 enable\n  peer 192.0.2.8 ip-prefix R export\nip ip-prefix R index 10 permit 192.0.2.0 24\nip ip-prefix R index 1 deny 192.0.2.0 24\nreturn\n",
+    "expected": {
+      "CP-24": "FAIL"
+    }
+  },
+  "route-duplicate": {
+    "configuration": "sysname Unit\nbgp 64501\n peer 192.0.2.8 as-number 64502\n ipv4-family unicast\n  peer 192.0.2.8 enable\n  peer 192.0.2.8 ip-prefix R export\nip ip-prefix R index 10 permit 192.0.2.0 24\nip ip-prefix R index 10 permit 198.51.100.0 24\nreturn\n",
+    "expected": {
+      "CP-24": "ERROR"
+    }
+  },
+  "route-missing": {
+    "configuration": "sysname Unit\nbgp 64501\n peer 192.0.2.8 as-number 64502\n ipv4-family unicast\n  peer 192.0.2.8 enable\n  peer 192.0.2.8 ip-prefix R export\nreturn\n",
+    "expected": {
+      "CP-24": "FAIL"
+    }
+  },
+  "route-empty": {
+    "configuration": "sysname Unit\nbgp 64501\n peer 192.0.2.8 as-number 64502\n ipv4-family unicast\n  peer 192.0.2.8 enable\n  peer 192.0.2.8 filter-policy 2083 export\nacl 2083\n description empty\nreturn\n",
+    "expected": {
+      "CP-24": "FAIL"
+    }
+  },
+  "route-bare": {
+    "configuration": "sysname Unit\nbgp 64501\n peer 192.0.2.8 as-number 64502\n ipv4-family unicast\n  peer 192.0.2.8 enable\nreturn\n",
+    "expected": {
+      "CP-24": "FAIL"
+    }
+  },
+  "route-always": {
+    "configuration": "sysname Unit\nbgp 64501\n peer 192.0.2.8 as-number 64502\n ipv4-family unicast\n  peer 192.0.2.8 enable\n  peer 192.0.2.8 route-policy T export\nroute-policy T permit node 10\nreturn\n",
+    "expected": {
+      "CP-24": "FAIL"
+    }
+  },
+  "route-conditional": {
+    "configuration": "sysname Unit\nbgp 64501\n peer 192.0.2.8 as-number 64502\n ipv4-family unicast\n  peer 192.0.2.8 enable\n  peer 192.0.2.8 route-policy T export\nroute-policy T permit node 10\n if-match ip-prefix R\nip ip-prefix R index 10 permit 192.0.2.0 24\nreturn\n",
+    "expected": {
+      "CP-24": "PASS"
+    }
+  },
+  "route-all-condition": {
+    "configuration": "sysname Unit\nbgp 64501\n peer 192.0.2.8 as-number 64502\n ipv4-family unicast\n  peer 192.0.2.8 enable\n  peer 192.0.2.8 route-policy T export\nroute-policy T permit node 10\n if-match ip-prefix R\nip ip-prefix R index 10 permit 0.0.0.0 0 less-equal 32\nreturn\n",
+    "expected": {
+      "CP-24": "FAIL"
+    }
+  },
+  "route-masked-node": {
+    "configuration": "sysname Unit\nbgp 64501\n peer 192.0.2.8 as-number 64502\n ipv4-family unicast\n  peer 192.0.2.8 enable\n  peer 192.0.2.8 route-policy T export\nroute-policy T permit node 10\n if-match ip-prefix R\nroute-policy T deny node 5\nip ip-prefix R index 10 permit 192.0.2.0 24\nreturn\n",
+    "expected": {
+      "CP-24": "FAIL"
+    }
+  },
+  "route-permit-after-deny": {
+    "configuration": "sysname Unit\nbgp 64501\n peer 192.0.2.8 as-number 64502\n ipv4-family unicast\n  peer 192.0.2.8 enable\n  peer 192.0.2.8 route-policy T export\nroute-policy T deny node 1\n if-match ip-prefix R\nroute-policy T permit node 9\nip ip-prefix R index 10 permit 192.0.2.0 24\nreturn\n",
+    "expected": {
+      "CP-24": "PASS"
+    }
+  },
+  "route-criteria-disjoint": {
+    "configuration": "sysname Unit\nbgp 64501\n peer 192.0.2.8 as-number 64502\n ipv4-family unicast\n  peer 192.0.2.8 enable\n  peer 192.0.2.8 route-policy T export\nroute-policy T permit node 10\n if-match ip-prefix R\n if-match acl 2083\nip ip-prefix R index 10 permit 192.0.2.0 24\nacl 2083\n rule 1 permit source 198.51.100.0 0.0.0.255\nreturn\n",
+    "expected": {
+      "CP-24": "FAIL"
+    }
+  },
+  "route-global-disjoint": {
+    "configuration": "sysname Unit\nbgp 64501\n peer 192.0.2.8 as-number 64502\n ipv4-family unicast\n  peer 192.0.2.8 enable\n  peer 192.0.2.8 ip-prefix R export\n  filter-policy ip-prefix F export\nip ip-prefix R index 10 permit 192.0.2.0 24\nip ip-prefix F index 20 permit 198.51.100.0 24\nreturn\n",
+    "expected": {
+      "CP-24": "FAIL"
+    }
+  },
+  "route-global-overlap": {
+    "configuration": "sysname Unit\nbgp 64501\n peer 192.0.2.8 as-number 64502\n ipv4-family unicast\n  peer 192.0.2.8 enable\n  peer 192.0.2.8 ip-prefix R export\n  filter-policy ip-prefix F export\nip ip-prefix R index 10 permit 192.0.2.0 24\nip ip-prefix F index 20 permit 0.0.0.0 0 less-equal 32\nreturn\n",
+    "expected": {
+      "CP-24": "PASS"
+    }
+  },
+  "route-both": {
+    "configuration": "sysname Unit\nbgp 64501\n peer 192.0.2.8 as-number 64502\n ipv4-family unicast\n  peer 192.0.2.8 enable\n  peer 192.0.2.8 ip-prefix R export\n  peer 192.0.2.8 route-policy T export\nroute-policy T permit node 10\nip ip-prefix R index 10 permit 192.0.2.0 24\nreturn\n",
+    "expected": {
+      "CP-24": "PASS"
+    }
+  },
+  "route-global-only": {
+    "configuration": "sysname Unit\nbgp 64501\n peer 192.0.2.8 as-number 64502\n ipv4-family unicast\n  peer 192.0.2.8 enable\n  filter-policy ip-prefix R export\nip ip-prefix R index 10 permit 192.0.2.0 24\nreturn\n",
+    "expected": {
+      "CP-24": "PASS"
+    }
+  },
+  "route-inactive": {
+    "configuration": "sysname Unit\nbgp 64501\n peer 192.0.2.8 as-number 64502\n ipv4-family unicast\n  undo peer 192.0.2.8 enable\nreturn\n",
+    "expected": {
+      "CP-24": "NOT_APPLICABLE"
+    }
+  },
+  "mbgp-importany": {
+    "configuration": "sysname Unit\nbgp 64501\n peer 192.0.2.8 as-number 64502\n ipv4-family multicast\n  peer 192.0.2.8 enable\n  peer 192.0.2.8 ip-prefix R import\nip ip-prefix R index 10 permit 0.0.0.0 0 less-equal 32\nreturn\n",
+    "expected": {
+      "CP-04": "FAIL"
+    }
+  },
+  "mbgp-importone": {
+    "configuration": "sysname Unit\nbgp 64501\n peer 192.0.2.8 as-number 64502\n ipv4-family multicast\n  peer 192.0.2.8 enable\n  peer 192.0.2.8 ip-prefix R import\nip ip-prefix R index 10 permit 192.0.2.0 24\nreturn\n",
+    "expected": {
+      "CP-04": "PASS"
+    }
+  },
+  "mbgp-exportany": {
+    "configuration": "sysname Unit\nbgp 64501\n peer 192.0.2.8 as-number 64502\n ipv4-family multicast\n  peer 192.0.2.8 enable\n  peer 192.0.2.8 ip-prefix R export\nip ip-prefix R index 10 permit 0.0.0.0 0 less-equal 32\nreturn\n",
+    "expected": {
+      "CP-05": "FAIL"
+    }
+  },
+  "mbgp-exportone": {
+    "configuration": "sysname Unit\nbgp 64501\n peer 192.0.2.8 as-number 64502\n ipv4-family multicast\n  peer 192.0.2.8 enable\n  peer 192.0.2.8 ip-prefix R export\nip ip-prefix R index 10 permit 192.0.2.0 24\nreturn\n",
+    "expected": {
+      "CP-05": "PASS"
+    }
+  },
+  "ospf-any": {
+    "configuration": "sysname Unit\nospf 2\n import-route static\n filter-policy ip-prefix R export\nip ip-prefix R index 10 permit 0.0.0.0 0 less-equal 32\nreturn\n",
+    "expected": {
+      "CP-23": "FAIL"
+    }
+  },
+  "ospf-one": {
+    "configuration": "sysname Unit\nospf 2\n import-route static\n filter-policy ip-prefix R export\nip ip-prefix R index 10 permit 192.0.2.0 24\nreturn\n",
+    "expected": {
+      "CP-23": "PASS"
+    }
+  },
+  "mqc-permit": {
+    "configuration": "sysname Unit\ninterface GigabitEthernet0/1/6\n traffic-policy T inbound\ntraffic policy T\n classifier H behavior Allow precedence 1\ntraffic classifier H operator or\n if-match acl 3120\ntraffic behavior Allow\n permit\nacl 3120\n rule 10 permit ip source 192.0.2.0 0.0.0.255\nreturn\n",
+    "expected": {
+      "DP-03": "FAIL"
+    }
+  },
+  "mqc-deny": {
+    "configuration": "sysname Unit\ninterface GigabitEthernet0/1/6\n traffic-policy T inbound\ntraffic policy T\n classifier J behavior Drop precedence 2\ntraffic classifier J operator or\n if-match acl 3121\ntraffic behavior Drop\n deny\nacl 3121\n rule 10 permit ip source 198.51.100.0 0.0.0.255\nreturn\n",
+    "expected": {
+      "DP-03": "PASS"
+    }
+  },
+  "mqc-deny-any": {
+    "configuration": "sysname Unit\ninterface GigabitEthernet0/1/6\n traffic-policy T inbound\ntraffic policy T\n classifier J behavior Drop precedence 2\ntraffic classifier J operator or\n if-match acl 3121\ntraffic behavior Drop\n deny\nacl 3121\n rule 10 permit ip source any\nreturn\n",
+    "expected": {
+      "DP-03": "PASS"
+    }
+  },
+  "mqc-empty": {
+    "configuration": "sysname Unit\ninterface GigabitEthernet0/1/6\n traffic-policy T inbound\ntraffic policy T\n classifier J behavior Drop precedence 2\ntraffic classifier J operator or\ntraffic behavior Drop\n deny\nreturn\n",
+    "expected": {
+      "DP-03": "FAIL"
+    }
+  },
+  "mqc-missing-acl": {
+    "configuration": "sysname Unit\ninterface GigabitEthernet0/1/6\n traffic-policy T inbound\ntraffic policy T\n classifier J behavior Drop precedence 2\ntraffic classifier J operator or\n if-match acl 3121\ntraffic behavior Drop\n deny\nreturn\n",
+    "expected": {
+      "DP-03": "FAIL"
+    }
+  },
+  "mqc-missing-behavior": {
+    "configuration": "sysname Unit\ninterface GigabitEthernet0/1/6\n traffic-policy T inbound\ntraffic policy T\n classifier J behavior Drop precedence 2\ntraffic classifier J operator or\n if-match acl 3121\nacl 3121\n rule 10 permit ip source 192.0.2.0 0.0.0.255\nreturn\n",
+    "expected": {
+      "DP-03": "FAIL"
+    }
+  },
+  "mqc-disjoint": {
+    "configuration": "sysname Unit\ninterface GigabitEthernet0/1/6\n traffic-policy T inbound\ntraffic policy T\n classifier J behavior Drop precedence 2\n classifier H behavior Allow precedence 1\ntraffic classifier H operator or\n if-match acl 3120\ntraffic classifier J operator or\n if-match acl 3121\ntraffic behavior Allow\n permit\ntraffic behavior Drop\n deny\nacl 3120\n rule 10 permit ip source 192.0.2.0 0.0.0.255\nacl 3121\n rule 10 permit ip source 198.51.100.0 0.0.0.255\nreturn\n",
+    "expected": {
+      "DP-03": "PASS"
+    }
+  },
+  "mqc-overlap": {
+    "configuration": "sysname Unit\ninterface GigabitEthernet0/1/6\n traffic-policy T inbound\ntraffic policy T\n classifier J behavior Drop precedence 2\n classifier H behavior Allow precedence 1\ntraffic classifier H operator or\n if-match acl 3120\ntraffic classifier J operator or\n if-match acl 3121\ntraffic behavior Allow\n permit\ntraffic behavior Drop\n deny\nacl 3120\n rule 10 permit ip source 192.0.2.0 0.0.0.127\nacl 3121\n rule 10 permit ip source 192.0.2.0 0.0.0.255\nreturn\n",
+    "expected": {
+      "DP-03": "PASS"
+    }
+  },
+  "mqc-shadow": {
+    "configuration": "sysname Unit\ninterface GigabitEthernet0/1/6\n traffic-policy T inbound\ntraffic policy T\n classifier J behavior Drop precedence 2\n classifier H behavior Allow precedence 1\ntraffic classifier H operator or\n if-match acl 3120\ntraffic classifier J operator or\n if-match acl 3121\ntraffic behavior Allow\n permit\ntraffic behavior Drop\n deny\nacl 3120\n rule 10 permit ip source 192.0.2.0 0.0.0.255\nacl 3121\n rule 10 permit ip source 192.0.2.0 0.0.0.127\nreturn\n",
+    "expected": {
+      "DP-03": "FAIL"
+    }
+  },
+  "mqc-masked": {
+    "configuration": "sysname Unit\ninterface GigabitEthernet0/1/6\n traffic-policy T inbound\ntraffic policy T\n classifier J behavior Drop precedence 2\n classifier H behavior Allow precedence 1\ntraffic classifier H operator or\n if-match acl 3120\ntraffic classifier J operator or\n if-match acl 3121\ntraffic behavior Allow\n permit\ntraffic behavior Drop\n deny\nacl 3120\n rule 10 permit ip source any\nacl 3121\n rule 10 permit ip source 192.0.2.0 0.0.0.255\nreturn\n",
+    "expected": {
+      "DP-03": "FAIL"
+    }
+  },
+  "mqc-identical": {
+    "configuration": "sysname Unit\ninterface GigabitEthernet0/1/6\n traffic-policy T inbound\ntraffic policy T\n classifier J behavior Drop precedence 2\n classifier H behavior Allow precedence 1\ntraffic classifier H operator or\n if-match acl 3120\ntraffic classifier J operator or\n if-match acl 3121\ntraffic behavior Allow\n permit\ntraffic behavior Drop\n deny\nacl 3120\n rule 10 permit ip source 192.0.2.0 0.0.0.255\nacl 3121\n rule 10 permit ip source 192.0.2.0 0.0.0.255\nreturn\n",
+    "expected": {
+      "DP-03": "FAIL"
+    }
+  },
+  "mqc-and": {
+    "configuration": "sysname Unit\ninterface GigabitEthernet0/1/6\n traffic-policy T inbound\ntraffic policy T\n classifier J behavior Drop precedence 2\ntraffic classifier J operator and\n if-match acl 3121\n if-match acl 3120\ntraffic behavior Drop\n deny\nacl 3120\n rule 10 permit ip source 192.0.2.0 0.0.0.255\nacl 3121\n rule 10 permit ip source 198.51.100.0 0.0.0.255\nreturn\n",
+    "expected": {
+      "DP-03": "ERROR"
+    }
+  },
+  "mqc-or": {
+    "configuration": "sysname Unit\ninterface GigabitEthernet0/1/6\n traffic-policy T inbound\ntraffic policy T\n classifier J behavior Drop precedence 2\ntraffic classifier J operator or\n if-match acl 3121\n if-match acl 3120\ntraffic behavior Drop\n deny\nacl 3120\n rule 10 permit ip source 192.0.2.0 0.0.0.255\nacl 3121\n rule 10 permit ip source 198.51.100.0 0.0.0.255\nreturn\n",
+    "expected": {
+      "DP-03": "PASS"
+    }
+  },
+  "mqc-acl-deny-only": {
+    "configuration": "sysname Unit\ninterface GigabitEthernet0/1/6\n traffic-policy T inbound\ntraffic policy T\n classifier J behavior Drop precedence 2\ntraffic classifier J operator or\n if-match acl 3121\ntraffic behavior Drop\n deny\nacl 3121\n rule 10 deny ip source 192.0.2.0 0.0.0.255\nreturn\n",
+    "expected": {
+      "DP-03": "FAIL"
+    }
+  },
+  "mqc-external": {
+    "configuration": "sysname Unit\ninterface GigabitEthernet0/1/6\nreturn\n",
+    "expected": {
+      "DP-03": "UNKNOWN"
+    }
+  },
+  "cipher-ok": {
+    "configuration": "sysname Unit\nstelnet server enable\nssh server cipher aes128_ctr\nreturn\n",
+    "expected": {
+      "MP-21": "PASS"
+    }
+  },
+  "cipher-weak": {
+    "configuration": "sysname Unit\nstelnet server enable\nssh server cipher aes128_cbc\nreturn\n",
+    "expected": {
+      "MP-21": "FAIL"
+    }
+  },
+  "cipher-repeat": {
+    "configuration": "sysname Unit\nstelnet server enable\nssh server cipher aes128_ctr\nssh server cipher aes128_ctr\nreturn\n",
+    "expected": {
+      "MP-21": "PASS"
+    }
+  },
+  "cipher-conflict": {
+    "configuration": "sysname Unit\nstelnet server enable\nssh server cipher aes128_ctr\nssh server cipher aes128_cbc\nreturn\n",
+    "expected": {
+      "MP-21": "ERROR"
+    }
+  },
+  "cipher-reverse": {
+    "configuration": "sysname Unit\nstelnet server enable\nssh server cipher aes128_cbc\nssh server cipher aes128_ctr\nreturn\n",
+    "expected": {
+      "MP-21": "ERROR"
+    }
+  },
+  "cipher-implicit": {
+    "configuration": "sysname Unit\nstelnet server enable\nreturn\n",
+    "expected": {
+      "MP-21": "FAIL"
+    }
+  },
+  "cipher-unknown": {
+    "configuration": "sysname Unit\nstelnet server enable\nssh server cipher unsupported\nreturn\n",
+    "expected": {
+      "MP-21": "ERROR"
+    }
+  },
+  "cipher-off": {
+    "configuration": "sysname Unit\nundo stelnet server enable\nssh server cipher aes128_cbc\nreturn\n",
+    "expected": {
+      "MP-21": "NOT_APPLICABLE"
+    }
+  },
+  "hmac-ok": {
+    "configuration": "sysname Unit\nstelnet server enable\nssh server hmac sha2_256\nreturn\n",
+    "expected": {
+      "MP-22": "PASS"
+    }
+  },
+  "hmac-weak": {
+    "configuration": "sysname Unit\nstelnet server enable\nssh server hmac md5\nreturn\n",
+    "expected": {
+      "MP-22": "FAIL"
+    }
+  },
+  "hmac-repeat": {
+    "configuration": "sysname Unit\nstelnet server enable\nssh server hmac sha2_256\nssh server hmac sha2_256\nreturn\n",
+    "expected": {
+      "MP-22": "PASS"
+    }
+  },
+  "hmac-conflict": {
+    "configuration": "sysname Unit\nstelnet server enable\nssh server hmac sha2_256\nssh server hmac md5\nreturn\n",
+    "expected": {
+      "MP-22": "ERROR"
+    }
+  },
+  "hmac-reverse": {
+    "configuration": "sysname Unit\nstelnet server enable\nssh server hmac md5\nssh server hmac sha2_256\nreturn\n",
+    "expected": {
+      "MP-22": "ERROR"
+    }
+  },
+  "hmac-implicit": {
+    "configuration": "sysname Unit\nstelnet server enable\nreturn\n",
+    "expected": {
+      "MP-22": "FAIL"
+    }
+  },
+  "hmac-unknown": {
+    "configuration": "sysname Unit\nstelnet server enable\nssh server hmac unsupported\nreturn\n",
+    "expected": {
+      "MP-22": "ERROR"
+    }
+  },
+  "hmac-off": {
+    "configuration": "sysname Unit\nundo stelnet server enable\nssh server hmac md5\nreturn\n",
+    "expected": {
+      "MP-22": "NOT_APPLICABLE"
+    }
+  },
+  "key-exchange-ok": {
+    "configuration": "sysname Unit\nstelnet server enable\nssh server key-exchange dh_group16_sha512\nreturn\n",
+    "expected": {
+      "MP-23": "PASS"
+    }
+  },
+  "key-exchange-weak": {
+    "configuration": "sysname Unit\nstelnet server enable\nssh server key-exchange dh_group14_sha1\nreturn\n",
+    "expected": {
+      "MP-23": "FAIL"
+    }
+  },
+  "key-exchange-repeat": {
+    "configuration": "sysname Unit\nstelnet server enable\nssh server key-exchange dh_group16_sha512\nssh server key-exchange dh_group16_sha512\nreturn\n",
+    "expected": {
+      "MP-23": "PASS"
+    }
+  },
+  "key-exchange-conflict": {
+    "configuration": "sysname Unit\nstelnet server enable\nssh server key-exchange dh_group16_sha512\nssh server key-exchange dh_group14_sha1\nreturn\n",
+    "expected": {
+      "MP-23": "ERROR"
+    }
+  },
+  "key-exchange-reverse": {
+    "configuration": "sysname Unit\nstelnet server enable\nssh server key-exchange dh_group14_sha1\nssh server key-exchange dh_group16_sha512\nreturn\n",
+    "expected": {
+      "MP-23": "ERROR"
+    }
+  },
+  "key-exchange-implicit": {
+    "configuration": "sysname Unit\nstelnet server enable\nreturn\n",
+    "expected": {
+      "MP-23": "FAIL"
+    }
+  },
+  "key-exchange-unknown": {
+    "configuration": "sysname Unit\nstelnet server enable\nssh server key-exchange unsupported\nreturn\n",
+    "expected": {
+      "MP-23": "ERROR"
+    }
+  },
+  "key-exchange-off": {
+    "configuration": "sysname Unit\nundo stelnet server enable\nssh server key-exchange dh_group14_sha1\nreturn\n",
+    "expected": {
+      "MP-23": "NOT_APPLICABLE"
+    }
+  },
+  "publickey-ok": {
+    "configuration": "sysname Unit\nstelnet server enable\nssh server publickey rsa_sha2_512\nreturn\n",
+    "expected": {
+      "MP-24": "PASS"
+    }
+  },
+  "publickey-weak": {
+    "configuration": "sysname Unit\nstelnet server enable\nssh server publickey rsa\nreturn\n",
+    "expected": {
+      "MP-24": "FAIL"
+    }
+  },
+  "publickey-repeat": {
+    "configuration": "sysname Unit\nstelnet server enable\nssh server publickey rsa_sha2_512\nssh server publickey rsa_sha2_512\nreturn\n",
+    "expected": {
+      "MP-24": "PASS"
+    }
+  },
+  "publickey-conflict": {
+    "configuration": "sysname Unit\nstelnet server enable\nssh server publickey rsa_sha2_512\nssh server publickey rsa\nreturn\n",
+    "expected": {
+      "MP-24": "ERROR"
+    }
+  },
+  "publickey-reverse": {
+    "configuration": "sysname Unit\nstelnet server enable\nssh server publickey rsa\nssh server publickey rsa_sha2_512\nreturn\n",
+    "expected": {
+      "MP-24": "ERROR"
+    }
+  },
+  "publickey-implicit": {
+    "configuration": "sysname Unit\nstelnet server enable\nreturn\n",
+    "expected": {
+      "MP-24": "FAIL"
+    }
+  },
+  "publickey-unknown": {
+    "configuration": "sysname Unit\nstelnet server enable\nssh server publickey unsupported\nreturn\n",
+    "expected": {
+      "MP-24": "ERROR"
+    }
+  },
+  "publickey-off": {
+    "configuration": "sysname Unit\nundo stelnet server enable\nssh server publickey rsa\nreturn\n",
+    "expected": {
+      "MP-24": "NOT_APPLICABLE"
+    }
+  },
+  "stelnet-inactive": {
+    "configuration": "sysname Unit\nundo stelnet server enable\nssh user reader authentication-type password\nreturn\n",
+    "expected": {
+      "MP-35": "NOT_APPLICABLE"
+    }
+  },
+  "stelnet-active": {
+    "configuration": "sysname Unit\nstelnet server enable\nssh user reader authentication-type password\nreturn\n",
+    "expected": {
+      "MP-35": "UNKNOWN"
+    }
+  },
+  "stelnet-conflict": {
+    "configuration": "sysname Unit\nstelnet server enable\nundo stelnet server enable\nssh user reader authentication-type password\nreturn\n",
+    "expected": {
+      "MP-35": "ERROR"
+    }
+  },
+  "sftp-inactive": {
+    "configuration": "sysname Unit\nundo sftp server enable\nssh user reader authentication-type password\nreturn\n",
+    "expected": {
+      "MP-35": "NOT_APPLICABLE"
+    }
+  },
+  "sftp-active": {
+    "configuration": "sysname Unit\nsftp server enable\nssh user reader authentication-type password\nreturn\n",
+    "expected": {
+      "MP-35": "UNKNOWN"
+    }
+  },
+  "sftp-conflict": {
+    "configuration": "sysname Unit\nsftp server enable\nundo sftp server enable\nssh user reader authentication-type password\nreturn\n",
+    "expected": {
+      "MP-35": "ERROR"
+    }
+  },
+  "snetconf-inactive": {
+    "configuration": "sysname Unit\nundo snetconf server enable\nssh user reader authentication-type password\nreturn\n",
+    "expected": {
+      "MP-35": "NOT_APPLICABLE"
+    }
+  },
+  "snetconf-active": {
+    "configuration": "sysname Unit\nsnetconf server enable\nssh user reader authentication-type password\nreturn\n",
+    "expected": {
+      "MP-35": "UNKNOWN"
+    }
+  },
+  "snetconf-conflict": {
+    "configuration": "sysname Unit\nsnetconf server enable\nundo snetconf server enable\nssh user reader authentication-type password\nreturn\n",
+    "expected": {
+      "MP-35": "ERROR"
+    }
+  },
+  "residual-v6": {
+    "configuration": "sysname Unit\nstelnet server enable\ninterface LoopBack5\nssh server-source -i LoopBack5\nssh ipv6 server-source all-interface\nundo snetconf ipv6 server enable\nreturn\n",
+    "expected": {
+      "MP-27": "PASS"
+    }
+  },
+  "netconf-disabled": {
+    "configuration": "sysname Unit\nnetconf\n undo protocol inbound ssh port 830\nreturn\n",
+    "expected": {
+      "MP-38": "NOT_APPLICABLE"
+    }
+  },
+  "netconf-conflict": {
+    "configuration": "sysname Unit\nnetconf\n protocol inbound ssh port 830\n undo protocol inbound ssh port 830\nreturn\n",
+    "expected": {
+      "MP-38": "ERROR"
+    }
+  },
+  "netconf-standalone": {
+    "configuration": "sysname Unit\nnetconf\n protocol inbound ssh port 830\nreturn\n",
+    "expected": {
+      "MP-38": "FAIL"
+    }
+  },
+  "path-v6": {
+    "configuration": "sysname Unit\nsnetconf ipv6 server enable\nreturn\n",
+    "expected": {
+      "MP-25": "FAIL"
+    }
+  },
+  "path-v4": {
+    "configuration": "sysname Unit\nsnetconf ipv4 server enable\nreturn\n",
+    "expected": {
+      "MP-25": "FAIL"
+    }
+  },
+  "path-st6": {
+    "configuration": "sysname Unit\nstelnet ipv6 server enable\nreturn\n",
+    "expected": {
+      "MP-25": "FAIL"
+    }
+  },
+  "path-sf6": {
+    "configuration": "sysname Unit\nsftp ipv6 server enable\nreturn\n",
+    "expected": {
+      "MP-25": "FAIL"
+    }
+  },
+  "arp-LoopBack1": {
+    "configuration": "sysname Unit\ninterface LoopBack1\n ip address 192.0.2.1 24\nreturn\n",
+    "expected": {
+      "DP-04": "NOT_APPLICABLE"
+    }
+  },
+  "arp-NULL0": {
+    "configuration": "sysname Unit\ninterface NULL0\n ip address 192.0.2.1 24\nreturn\n",
+    "expected": {
+      "DP-04": "NOT_APPLICABLE"
+    }
+  },
+  "arp-GigabitEthernet0-1-0": {
+    "configuration": "sysname Unit\ninterface GigabitEthernet0/1/0\n ip address 192.0.2.1 24\nreturn\n",
+    "expected": {
+      "DP-04": "UNKNOWN"
+    }
+  },
+  "arp-GigabitEthernet0-1-0.11": {
+    "configuration": "sysname Unit\ninterface GigabitEthernet0/1/0.11\n ip address 192.0.2.1 24\nreturn\n",
+    "expected": {
+      "DP-04": "UNKNOWN"
+    }
+  },
+  "arp-Eth-Trunk1": {
+    "configuration": "sysname Unit\ninterface Eth-Trunk1\n ip address 192.0.2.1 24\nreturn\n",
+    "expected": {
+      "DP-04": "UNKNOWN"
+    }
+  },
+  "arp-Vlanif22": {
+    "configuration": "sysname Unit\ninterface Vlanif22\n ip address 192.0.2.1 24\nreturn\n",
+    "expected": {
+      "DP-04": "UNKNOWN"
+    }
+  },
+  "arp-Serial0-1-1": {
+    "configuration": "sysname Unit\ninterface Serial0/1/1\n ip address 192.0.2.1 24\nreturn\n",
+    "expected": {
+      "DP-04": "NOT_APPLICABLE"
+    }
+  },
+  "arp-shutdown": {
+    "configuration": "sysname Unit\ninterface GigabitEthernet0/2/1\n shutdown\n ip address 192.0.2.1 24\nreturn\n",
+    "expected": {
+      "DP-04": "NOT_APPLICABLE"
+    }
+  },
+  "arp-portswitch": {
+    "configuration": "sysname Unit\ninterface GigabitEthernet0/2/1\n portswitch\n ip address 192.0.2.1 24\nreturn\n",
+    "expected": {
+      "DP-04": "NOT_APPLICABLE"
+    }
+  },
+  "mss-min": {
+    "configuration": "sysname Unit\ntcp min-mss 550\nreturn\n",
+    "expected": {
+      "DP-16": "FAIL"
+    }
+  },
+  "mss-max": {
+    "configuration": "sysname Unit\ntcp max-mss 1200\nreturn\n",
+    "expected": {
+      "DP-16": "FAIL"
+    }
+  },
+  "mss-none": {
+    "configuration": "sysname Unit\n\nreturn\n",
+    "expected": {
+      "DP-16": "NOT_APPLICABLE"
+    }
+  },
+  "mss-eq": {
+    "configuration": "sysname Unit\ntcp min-mss 1000\ntcp max-mss 1000\nreturn\n",
+    "expected": {
+      "DP-16": "PASS"
+    }
+  },
+  "mss-inverse": {
+    "configuration": "sysname Unit\ntcp min-mss 1200\ntcp max-mss 550\nreturn\n",
+    "expected": {
+      "DP-16": "FAIL"
+    }
+  },
+  "mss-valid": {
+    "configuration": "sysname Unit\ntcp min-mss 550\ntcp max-mss 1300\nreturn\n",
+    "expected": {
+      "DP-16": "PASS"
+    }
+  },
+  "client-peer": {
+    "configuration": "sysname Unit\nntp-service unicast-server 192.0.2.22\nntp-service access peer 2083\nacl 2083\n rule 1 permit source 192.0.2.0 0.0.0.255\n rule 5 deny\nreturn\n",
+    "expected": {
+      "MP-31": "PASS"
+    }
+  },
+  "server-peer": {
+    "configuration": "sysname Unit\nundo ntp-service server disable\nntp-service server source-interface all enable\nntp-service access peer 2083\nacl 2083\n rule 1 permit source 192.0.2.0 0.0.0.255\n rule 5 deny\nreturn\n",
+    "expected": {
+      "MP-31": "FAIL"
+    }
+  },
+  "client-server": {
+    "configuration": "sysname Unit\nntp-service unicast-server 192.0.2.22\nntp-service access server 2083\nacl 2083\n rule 1 permit source 192.0.2.0 0.0.0.255\n rule 5 deny\nreturn\n",
+    "expected": {
+      "MP-31": "FAIL"
+    }
+  },
+  "server-server": {
+    "configuration": "sysname Unit\nundo ntp-service server disable\nntp-service server source-interface all enable\nntp-service access server 2083\nacl 2083\n rule 1 permit source 192.0.2.0 0.0.0.255\n rule 5 deny\nreturn\n",
+    "expected": {
+      "MP-31": "PASS"
+    }
+  },
+  "client-synchronization": {
+    "configuration": "sysname Unit\nntp-service unicast-server 192.0.2.22\nntp-service access synchronization 2083\nacl 2083\n rule 1 permit source 192.0.2.0 0.0.0.255\n rule 5 deny\nreturn\n",
+    "expected": {
+      "MP-31": "FAIL"
+    }
+  },
+  "server-synchronization": {
+    "configuration": "sysname Unit\nundo ntp-service server disable\nntp-service server source-interface all enable\nntp-service access synchronization 2083\nacl 2083\n rule 1 permit source 192.0.2.0 0.0.0.255\n rule 5 deny\nreturn\n",
+    "expected": {
+      "MP-31": "PASS"
+    }
+  },
+  "client-query": {
+    "configuration": "sysname Unit\nntp-service unicast-server 192.0.2.22\nntp-service access query 2083\nacl 2083\n rule 1 permit source 192.0.2.0 0.0.0.255\n rule 5 deny\nreturn\n",
+    "expected": {
+      "MP-31": "FAIL"
+    }
+  },
+  "server-query": {
+    "configuration": "sysname Unit\nundo ntp-service server disable\nntp-service server source-interface all enable\nntp-service access query 2083\nacl 2083\n rule 1 permit source 192.0.2.0 0.0.0.255\n rule 5 deny\nreturn\n",
+    "expected": {
+      "MP-31": "FAIL"
+    }
+  },
+  "client-limited": {
+    "configuration": "sysname Unit\nntp-service unicast-server 192.0.2.22\nntp-service access limited 2083\nacl 2083\n rule 1 permit source 192.0.2.0 0.0.0.255\n rule 5 deny\nreturn\n",
+    "expected": {
+      "MP-31": "FAIL"
+    }
+  },
+  "server-limited": {
+    "configuration": "sysname Unit\nundo ntp-service server disable\nntp-service server source-interface all enable\nntp-service access limited 2083\nacl 2083\n rule 1 permit source 192.0.2.0 0.0.0.255\n rule 5 deny\nreturn\n",
+    "expected": {
+      "MP-31": "FAIL"
+    }
+  },
+  "ntp-name": {
+    "configuration": "sysname Unit\nntp-service unicast-server 192.0.2.22\nntp-service access peer acl-name TIME\nacl name TIME number 2083\n rule 1 permit source 192.0.2.0 0.0.0.255\n rule 5 deny\nreturn\n",
+    "expected": {
+      "MP-31": "PASS"
+    }
+  },
+  "ntp-outside": {
+    "configuration": "sysname Unit\nntp-service unicast-server 192.0.2.22\nntp-service access peer 2083\nacl 2083\n rule 1 permit source 198.51.100.0 0.0.0.255\n rule 5 deny\nreturn\n",
+    "expected": {
+      "MP-31": "FAIL"
+    }
+  },
+  "ntp-family": {
+    "configuration": "sysname Unit\nntp-service unicast-server 192.0.2.22\nntp-service access peer ipv6 2083\nacl ipv6 2083\n rule 1 permit source 2001:db8:: 32\n rule 5 deny\nreturn\n",
+    "expected": {
+      "MP-31": "FAIL"
+    }
+  },
+  "ntp-missing": {
+    "configuration": "sysname Unit\nntp-service unicast-server 192.0.2.22\nntp-service access peer 2083\nreturn\n",
+    "expected": {
+      "MP-31": "FAIL"
+    }
+  },
+  "ntp-broad-peer": {
+    "configuration": "sysname Unit\nundo ntp-service server disable\nntp-service server source-interface all enable\nntp-service access peer 2041\nntp-service access server 2083\nacl 2083\n rule 1 permit source 192.0.2.0 0.0.0.255\n rule 5 deny\nacl 2041\n rule 1 permit source any\nreturn\n",
+    "expected": {
+      "MP-31": "FAIL"
+    }
+  },
+  "dcn-loop": {
+    "configuration": "sysname Unit\ndcn\ninterface LoopBack0\nreturn\n",
+    "expected": {
+      "CP-06": "NOT_APPLICABLE"
+    }
+  },
+  "rp-vpn": {
+    "configuration": "sysname Unit\nip vpn-instance Green\n ipv4-family\ninterface LoopBack3\n ip binding vpn-instance Green\n ip address 192.0.2.4 32\npim\n static-rp 192.0.2.4\nreturn\n",
+    "expected": {
+      "CP-12": "NOT_APPLICABLE"
+    }
+  },
+  "ra-withdrawn": {
+    "configuration": "sysname Unit\ninterface GigabitEthernet0/2/2\n ipv6 enable\n undo ipv6 nd ra halt\n ipv6 nd ra prefix default no-advertise\nreturn\n",
+    "expected": {
+      "DP-09": "NOT_APPLICABLE"
+    }
+  },
+  "ntp-repeat-name": {
+    "configuration": "sysname Unit\nntp-service unicast-server 192.0.2.22\nntp-service access peer acl-name TIME\nntp-service access peer acl-name TIME\nacl name TIME number 2083\n rule 1 permit source 192.0.2.0 0.0.0.255\n rule 5 deny\nreturn\n",
+    "expected": {"MP-31": "PASS"}
+  },
+  "ntp-repeat-number": {
+    "configuration": "sysname Unit\nntp-service unicast-server 192.0.2.22\nntp-service access peer 2083\nntp-service access peer 2083\nacl 2083\n rule 1 permit source 198.51.100.0 0.0.0.255\n rule 5 deny\nreturn\n",
+    "expected": {"MP-31": "FAIL"}
+  },
+  "ntp-conflicting-bindings": {
+    "configuration": "sysname Unit\nntp-service unicast-server 192.0.2.22\nntp-service access peer 2083\nntp-service access peer 2084\nacl 2083\n rule 1 permit source 192.0.2.0 0.0.0.255\n rule 5 deny\nreturn\n",
+    "expected": {"MP-31": "ERROR"}
+  },
+  "alias": {
+    "configuration": "sysname Unit\ntelnet server enable\nreturn\n",
+    "expected": {
+      "MP-02": "FAIL"
+    }
+  }
+}

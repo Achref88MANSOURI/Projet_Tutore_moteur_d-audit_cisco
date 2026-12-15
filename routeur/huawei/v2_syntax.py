@@ -25,6 +25,14 @@ vty_off vty undo shell
 vty_on vty shell
 vty_password vty set authentication password cipher {discard_secret}
 snetconf_off root undo snetconf server enable
+ssh_family root {service:stelnet|sftp} {family:ipv4|ipv6} server enable
+ssh_family_off root undo {service:stelnet|sftp|snetconf} {family:ipv4|ipv6} server enable
+netconf_off netconf_view undo protocol inbound ssh port {port:n}
+netconf_off netconf_view undo protocol inbound ssh {family:ipv4|ipv6} port {port:n}
+ntp_named root ntp-service access {mode:peer|query|server|synchronization|limited} acl-name {name}
+ntp6_access root ntp-service access {mode:peer|query|server|synchronization|limited} ipv6 {id:n}
+ntp6_access root ntp-service access {mode:peer|query|server|synchronization|limited} ipv6 acl6-name {name}
+acl6_named root acl ipv6 name {name} number {id:n}
 sftp_off root undo sftp server enable
 ssh6_all root ssh ipv6 server-source all-interface
 ssh6_source root ssh ipv6 server-source -i {name:interface}
@@ -49,6 +57,12 @@ bgp_peer_off bgp_family undo peer {address} enable
 bgp_network bgp_family network {address} {mask}
 bgp_static bgp_vpn import-route static
 prefix root ip ip-prefix {name} index {index:n} {action:permit|deny} {address} {length:n}
+prefix root ip ip-prefix {name} index {index:n} {action:permit|deny} {address} {length:n} greater-equal {ge:n}
+prefix root ip ip-prefix {name} index {index:n} {action:permit|deny} {address} {length:n} less-equal {le:n}
+prefix root ip ip-prefix {name} index {index:n} {action:permit|deny} {address} {length:n} greater-equal {ge:n} less-equal {le:n}
+ospf_export_prefix ospf filter-policy ip-prefix {name} export
+bgp_import_prefix bgp_family filter-policy ip-prefix {name} import
+bgp_import bgp_family filter-policy acl {id:n} import
 policy_acl route_policy if-match acl {id:n}
 ospf_import ospf import-route {mode:direct|bgp|isis}
 ospf_import_policy ospf import-route {mode:direct|static|bgp|isis} route-policy {name}
@@ -62,6 +76,12 @@ route6 root ipv6 route-static {host6} {length:n} {hop6} preference {preference:n
 stp_global_off root stp disable
 info_off root undo info-center enable
 """
+
+# Management R023 supports a single access level with both ACL families.
+for v4 in ('{id:n}', 'acl-name {name}'):
+    for v6 in ('ipv6 {id6:n}', 'ipv6 acl6-name {name6}'):
+        for pair in (v4+' '+v6,v6+' '+v4):
+            FORMS += 'ntp_dual root ntp-service access {mode:peer|query|server|synchronization|limited} '+pair+'\n'
 
 PATTERNS = {
     'link_selector': r'(?:[A-Za-z][A-Za-z0-9./:-]{0,127}|\x3c[A-Za-z][A-Za-z0-9./:-]{0,125}\x3e)',
@@ -91,6 +111,8 @@ def management_template(source):
 def typed_extra(key, args):
     from .catalog import loghost_options, prefix_length
     from ipaddress import IPv4Address
+    if 'id6' in args:
+        args['id6'] = int(args['id6'])
     if key in ('v1_log6', 'v1_log_dns'):
         if 'options' in args:
             args.update(loghost_options(args.pop('options'), ipv6=key == 'v1_log6'))
@@ -106,6 +128,12 @@ def typed_extra(key, args):
         ip_network(f"{args['address']}/{args['length']}", strict=True)
         if 'next_hop' in args:
             args['next_hop'] = str(IPv4Address(args['next_hop']))
+    if key == 'v1_prefix':
+        for field in ('ge','le'):
+            if field in args:
+                args[field] = int(args[field])
+        if not args['length'] <= args.get('ge',args['length']) <= args.get('le',32) <= 32:
+            raise ValueError('PREFIX_RANGE')
     if key == 'v1_route6':
         ip_network(f"{args['host6']}/{args['length']}", strict=True)
         args['hop6'] = str(IPv6Address(args['hop6']))

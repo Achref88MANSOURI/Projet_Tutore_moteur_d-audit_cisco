@@ -1,0 +1,16 @@
+﻿control,external,deployment,legacy
+CP-09,Interfaces PIM soumises au filtrage des voisins,1,2
+CP-11,Groupes nécessitant une politique Join,1,2
+CP-12,Domaines RP devant filtrer les enregistrements,1,2
+CP-17,Groupes IGMP à autoriser par segment,0,2
+DP-01,Inventaire des ports physiquement inutilisés,10,15
+DP-03,Interfaces de frontière et flux à rejeter,7,12
+DP-04,Capacité ARP du segment,10,14
+DP-06,Rôle STP attendu et ports de confiance,1,1
+DP-12,Compatibilité SEND des voisins du lien,1,2
+DP-17,Nombre légitime de voisins IPv6,1,2
+DP-18,Budget de messages ND par type,1,2
+DP-19,Budget NS pour la reprise après conflit,1,2
+DP-21,"Capacités du chemin rapide, rôles de transit et options requises",1,2
+DP-22,Exceptions applicables aux options de destination,1,2
+MP-35,Comptes autorisés à employer le mot de passe seul,10,4

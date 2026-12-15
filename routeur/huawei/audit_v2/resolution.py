@@ -39,7 +39,6 @@ class Resolution(FactIndex):
                        if s.status not in ('recognized', 'structure', 'metadata') or s.marker]
         self.associations = self.find('ntp_server ntp_server_plain v1_ntp_peer v1_ntp_vpn')
         self.collectors = self.find('syslog_host v1_loghost_tls v1_loghost_udp v1_loghost_options v1_log6 v1_log_dns')
-        self.netconf = self.find('snetconf v1_netconf_ssh v1_netconf_custom v1_netconf_port')
         self.usm = self.find('snmp_v3_user snmp_v3_user_group snmp_v3_user_acl snmp_v3_auth_cipher '
                              'snmp_v3_privacy_cipher v1_usm_inline')
         self.ipv6_links = [f for f in self.find('interface') if self.find('ipv6_enable ipv6', scope(f))]
@@ -66,15 +65,7 @@ class Resolution(FactIndex):
         for family, keys, enabled in [('ftp4','ftp_enable v1_ftp_disable','ftp_enable'),
                                       ('ftp6','v1_ftp6_enable v1_ftp6_disable','v1_ftp6_enable')]:
             self.resolve(family, self.find(keys), lambda f: f.key == enabled, 'ftp')
-        paths = []
-        for key, on, off in [('stelnet','stelnet','stelnet_undo'), ('sftp','sftp_enable','v1_sftp_off'),
-                             ('snetconf','snetconf','v1_snetconf_off')]:
-            paths.append(self.resolve(key, self.find(on+' '+off), lambda f: f.key == on,
-                                      key if key in self.defaults else None, fallback=False))
-        other = self.find('v1_netconf_ssh v1_netconf_custom v1_netconf_port')
-        self.states['ssh'] = State(any(p.value for p in paths) or bool(other),
-                                   [f for p in paths for f in p.facts] + other,
-                                   'conflict' if any(p.origin == 'conflict' for p in paths) else 'derived')
+        self.resolve_ssh()
         params = [f for f in self.children[()] if f.key.startswith(('snmp','v1_snmp','v1_usm'))
                   and not f.key.endswith('_reference') and f.key != 'v1_snmp_off']
         agent = self.resolve('snmp', self.find('v1_snmp_off snmp'), lambda f: f.key == 'snmp', 'snmp')
@@ -136,14 +127,45 @@ class Resolution(FactIndex):
                      or (ip.version == 4 and (ip.is_reserved or ip.packed[0] == 0)) or same)
         return valid, str(ip), proofs + same
 
+    def resolve_ssh(self):
+        """Group declarations by service, address family and configured path."""
+        paths = {}
+        toggles = {'stelnet':('stelnet',True), 'stelnet_undo':('stelnet',False),
+                   'sftp_enable':('sftp',True), 'v1_sftp_off':('sftp',False),
+                   'snetconf':('snetconf',True), 'v1_snetconf_off':('snetconf',False),
+                   'v1_netconf_ssh':('snetconf',True), 'v1_netconf_port':('netconf',True),
+                   'v1_netconf_custom':('netconf',True), 'v1_netconf_off':('netconf',False)}
+        for f in self.find(' '.join(toggles)+' v1_ssh_family v1_ssh_family_off'):
+            args = f.value if isinstance(f.value,dict) else {}
+            service,enabled = toggles.get(f.key,(args.get('service'),f.key=='v1_ssh_family'))
+            key = service,args.get('family','ipv4'),args.get('port',830 if service=='netconf' else 22)
+            paths.setdefault(key,[]).append((f,enabled))
+        for service in ('stelnet','sftp','snetconf'):
+            paths.setdefault((service,'ipv4',22),[])
+        self.admin_paths = {}
+        self.netconf = []
+        for key,entries in paths.items():
+            service,family,port = key
+            name = service if (family,port)==('ipv4',22) else f'{service}.{family}.{port}'
+            facts = [f for f,_ in entries]
+            values = {f.lines:enabled for f,enabled in entries}
+            state = self.resolve(name,facts,lambda f:values[f.lines],
+                                 service if service in self.defaults else None,fallback=False)
+            self.admin_paths[key] = state
+            if service in ('netconf','snetconf') and state.value:
+                self.netconf.extend(facts)
+        for kind in ('ssh','netconf'):
+            relevant = [s for (service,_,_),s in self.admin_paths.items()
+                        if kind=='ssh' or service in ('netconf','snetconf')]
+            conflict = any(s.origin=='conflict' for s in relevant)
+            self.states[kind+'_active'] = State(None if conflict else any(s.value for s in relevant),
+                [f for s in relevant for f in s.facts], 'conflict' if conflict else 'derived')
+        self.states['ssh'] = self.states.pop('ssh_active')
+        for field in ('ssh_cipher','ssh_hmac','ssh_kex','ssh_publickey'):
+            self.resolve(field,self.find(field),lambda f:f.value['algorithms'])
+
     def ssh_families(self):
-        active = {f.value.get('family','ipv4') if isinstance(f.value,dict) else 'ipv4'
-                  for f in self.netconf}
-        if self.states['stelnet'].value or self.states['sftp'].value:
-            active.add('ipv4')
-        if self.find('v1_ssh6_source v1_ssh6_all v1_ssh6_acl'):
-            active.add('ipv6')
-        return sorted(active)
+        return sorted({family for (_,family,_),state in self.admin_paths.items() if state.value})
 
     def listener(self, service, family='ipv4'):
         named, broad = {

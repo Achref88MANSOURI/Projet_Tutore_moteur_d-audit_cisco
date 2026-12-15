@@ -1,0 +1,100 @@
+﻿corpus,file,control,target,before,after,cause
+deployment,NE14-BORDER-03.cfg,DP-04,"""LoopBack0""",UNKNOWN,-,Retrait de LoopBack ou du lien hors périmètre ARP
+deployment,NE14-BORDER-03.cfg,MP-31,"""peer""",FAIL,-,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE14-BORDER-03.cfg,MP-31,"{""address"": ""10.103.0.30"", ""role"": ""peer"", ""vpn"": null}",-,FAIL,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE14-BORDER-03.cfg,MP-31,"{""address"": ""10.103.0.31"", ""role"": ""peer"", ""vpn"": null}",-,FAIL,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE14-CORE-08.cfg,DP-04,"""LoopBack0""",UNKNOWN,-,Retrait de LoopBack ou du lien hors périmètre ARP
+deployment,NE14-CORE-08.cfg,MP-31,"""peer""",FAIL,-,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE14-CORE-08.cfg,MP-31,"{""address"": ""10.108.0.30"", ""role"": ""peer"", ""vpn"": null}",-,FAIL,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE14-CORE-08.cfg,MP-31,"{""address"": ""10.108.0.31"", ""role"": ""peer"", ""vpn"": null}",-,FAIL,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE14-PE-04.cfg,DP-04,"""LoopBack0""",UNKNOWN,-,Retrait de LoopBack ou du lien hors périmètre ARP
+deployment,NE14-PE-04.cfg,MP-31,"""peer""",FAIL,-,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE14-PE-04.cfg,MP-31,"{""address"": ""10.104.0.30"", ""role"": ""peer"", ""vpn"": null}",-,FAIL,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE14-PE-04.cfg,MP-31,"{""address"": ""10.104.0.31"", ""role"": ""peer"", ""vpn"": null}",-,FAIL,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE14-PE-04.cfg,MP-38,"{""family"": ""default"", ""port"": 22}",PASS,-,Famille IPv4 identifiée pour le chemin implicite
+deployment,NE14-PE-04.cfg,MP-38,"{""family"": ""ipv4"", ""port"": 22}",-,PASS,Famille IPv4 identifiée pour le chemin implicite
+deployment,NE4-BRANCH-01.cfg,DP-04,"""LoopBack0""",UNKNOWN,-,Retrait de LoopBack ou du lien hors périmètre ARP
+deployment,NE4-BRANCH-01.cfg,MP-31,"""peer""",FAIL,-,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE4-BRANCH-01.cfg,MP-31,"{""address"": ""10.101.0.30"", ""role"": ""peer"", ""vpn"": null}",-,FAIL,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE4-BRANCH-01.cfg,MP-31,"{""address"": ""10.101.0.31"", ""role"": ""peer"", ""vpn"": null}",-,FAIL,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE4-LEGACY-10.cfg,DP-04,"""LoopBack0""",UNKNOWN,-,Retrait de LoopBack ou du lien hors périmètre ARP
+deployment,NE4-LEGACY-10.cfg,MP-31,"""peer""",FAIL,-,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE4-LEGACY-10.cfg,MP-31,"{""address"": ""10.110.0.30"", ""role"": ""peer"", ""vpn"": null}",-,FAIL,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE4-LEGACY-10.cfg,MP-31,"{""address"": ""10.110.0.31"", ""role"": ""peer"", ""vpn"": null}",-,FAIL,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE4-METRO-06.cfg,DP-04,"""LoopBack0""",UNKNOWN,-,Retrait de LoopBack ou du lien hors périmètre ARP
+deployment,NE4-METRO-06.cfg,MP-31,"""peer""",FAIL,-,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE4-METRO-06.cfg,MP-31,"{""address"": ""10.106.0.30"", ""role"": ""peer"", ""vpn"": null}",-,FAIL,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE4-METRO-06.cfg,MP-31,"{""address"": ""10.106.0.31"", ""role"": ""peer"", ""vpn"": null}",-,FAIL,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE8-IPV6-07.cfg,DP-04,"""LoopBack0""",UNKNOWN,-,Retrait de LoopBack ou du lien hors périmètre ARP
+deployment,NE8-IPV6-07.cfg,MP-31,"""peer""",FAIL,-,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE8-IPV6-07.cfg,MP-31,"{""address"": ""10.107.0.30"", ""role"": ""peer"", ""vpn"": null}",-,FAIL,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE8-IPV6-07.cfg,MP-31,"{""address"": ""10.107.0.31"", ""role"": ""peer"", ""vpn"": null}",-,FAIL,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE8-MCAST-05.cfg,DP-04,"""LoopBack0""",UNKNOWN,-,Retrait de LoopBack ou du lien hors périmètre ARP
+deployment,NE8-MCAST-05.cfg,MP-31,"""peer""",FAIL,-,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE8-MCAST-05.cfg,MP-31,"{""address"": ""10.105.0.30"", ""role"": ""peer"", ""vpn"": null}",-,FAIL,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE8-MCAST-05.cfg,MP-31,"{""address"": ""10.105.0.31"", ""role"": ""peer"", ""vpn"": null}",-,FAIL,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE8-OSPF-02.cfg,DP-04,"""LoopBack0""",UNKNOWN,-,Retrait de LoopBack ou du lien hors périmètre ARP
+deployment,NE8-OSPF-02.cfg,MP-31,"""peer""",FAIL,-,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE8-OSPF-02.cfg,MP-31,"{""address"": ""10.102.0.30"", ""role"": ""peer"", ""vpn"": null}",-,FAIL,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE8-OSPF-02.cfg,MP-31,"{""address"": ""10.102.0.31"", ""role"": ""peer"", ""vpn"": null}",-,FAIL,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE8-SERVICES-09.cfg,DP-04,"""LoopBack0""",UNKNOWN,-,Retrait de LoopBack ou du lien hors périmètre ARP
+deployment,NE8-SERVICES-09.cfg,MP-31,"""peer""",FAIL,-,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE8-SERVICES-09.cfg,MP-31,"{""address"": ""10.109.0.30"", ""role"": ""peer"", ""vpn"": null}",-,FAIL,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE8-SERVICES-09.cfg,MP-31,"{""address"": ""10.109.0.31"", ""role"": ""peer"", ""vpn"": null}",-,FAIL,"Détail par association et VPN, au lieu du seul rôle"
+deployment,NE8-SERVICES-09.cfg,MP-38,"{""family"": ""default"", ""port"": 22}",PASS,-,Famille IPv4 identifiée pour le chemin implicite
+deployment,NE8-SERVICES-09.cfg,MP-38,"{""family"": ""ipv4"", ""port"": 22}",-,PASS,Famille IPv4 identifiée pour le chemin implicite
+independent,acces-faible,MP-38,"{""family"": ""default"", ""port"": 22}",FAIL,-,Famille IPv4 identifiée pour le chemin implicite
+independent,acces-faible,MP-38,"{""family"": ""ipv4"", ""port"": 22}",-,FAIL,Famille IPv4 identifiée pour le chemin implicite
+independent,acces-protege,DP-04,"""LoopBack5""",UNKNOWN,-,Retrait de LoopBack ou du lien hors périmètre ARP
+independent,acces-protege,DP-04,"""équipement""",-,NOT_APPLICABLE,Retrait de LoopBack ou du lien hors périmètre ARP
+independent,acces-protege,DP-04,aggregate,UNKNOWN,NOT_APPLICABLE,Retrait de LoopBack ou du lien hors périmètre ARP
+independent,acces-protege,MP-38,"{""family"": ""default"", ""port"": 1822}",PASS,-,Famille IPv4 identifiée pour le chemin implicite
+independent,acces-protege,MP-38,"{""family"": ""ipv4"", ""port"": 1822}",-,PASS,Famille IPv4 identifiée pour le chemin implicite
+independent,temps-local,DP-04,"""LoopBack1""",UNKNOWN,-,Retrait de LoopBack ou du lien hors périmètre ARP
+independent,temps-local,DP-04,"""équipement""",-,NOT_APPLICABLE,Retrait de LoopBack ou du lien hors périmètre ARP
+independent,temps-local,DP-04,aggregate,UNKNOWN,NOT_APPLICABLE,Retrait de LoopBack ou du lien hors périmètre ARP
+independent,temps-local,MP-31,"""peer""",FAIL,-,"Détail par association et VPN, au lieu du seul rôle"
+independent,temps-local,MP-31,"{""address"": ""192.0.2.7"", ""role"": ""peer"", ""vpn"": null}",-,FAIL,"Détail par association et VPN, au lieu du seul rôle"
+independent,temps-non-fiable,MP-31,"""peer""",PASS,-,"Détail par association et VPN, au lieu du seul rôle"
+independent,temps-non-fiable,MP-31,"{""address"": ""198.51.100.99"", ""role"": ""peer"", ""vpn"": null}",-,PASS,"Détail par association et VPN, au lieu du seul rôle"
+independent,temps,MP-31,"""peer""",PASS,-,"Détail par association et VPN, au lieu du seul rôle"
+independent,temps,MP-31,"{""address"": ""198.51.100.99"", ""role"": ""peer"", ""vpn"": null}",-,PASS,"Détail par association et VPN, au lieu du seul rôle"
+independent,vpn,DP-04,"""GigabitEthernet0/2/3""",UNKNOWN,-,Retrait de LoopBack ou du lien hors périmètre ARP
+independent,vpn,DP-04,"""équipement""",-,NOT_APPLICABLE,Retrait de LoopBack ou du lien hors périmètre ARP
+independent,vpn,DP-04,aggregate,UNKNOWN,NOT_APPLICABLE,Retrait de LoopBack ou du lien hors périmètre ARP
+legacy,CFG-01.cfg,DP-04,"""LoopBack0""",UNKNOWN,-,Retrait de LoopBack ou du lien hors périmètre ARP
+legacy,CFG-01.cfg,MP-31,"""peer""",FAIL,-,"Détail par association et VPN, au lieu du seul rôle"
+legacy,CFG-01.cfg,MP-31,"{""address"": ""10.41.0.30"", ""role"": ""peer"", ""vpn"": null}",-,FAIL,"Détail par association et VPN, au lieu du seul rôle"
+legacy,CFG-02.cfg,DP-04,"""LoopBack0""",UNKNOWN,-,Retrait de LoopBack ou du lien hors périmètre ARP
+legacy,CFG-02.cfg,MP-31,"""peer""",FAIL,-,"Détail par association et VPN, au lieu du seul rôle"
+legacy,CFG-02.cfg,MP-31,"{""address"": ""10.42.0.30"", ""role"": ""peer"", ""vpn"": null}",-,FAIL,"Détail par association et VPN, au lieu du seul rôle"
+legacy,CFG-03.cfg,DP-04,"""LoopBack0""",UNKNOWN,-,Retrait de LoopBack ou du lien hors périmètre ARP
+legacy,CFG-03.cfg,MP-31,"""peer""",FAIL,-,"Détail par association et VPN, au lieu du seul rôle"
+legacy,CFG-03.cfg,MP-31,"{""address"": ""10.43.0.30"", ""role"": ""peer"", ""vpn"": null}",-,FAIL,"Détail par association et VPN, au lieu du seul rôle"
+legacy,CFG-03.cfg,MP-31,"{""address"": ""10.43.0.31"", ""role"": ""peer"", ""vpn"": null}",-,FAIL,"Détail par association et VPN, au lieu du seul rôle"
+legacy,CFG-04.cfg,DP-04,"""LoopBack0""",UNKNOWN,-,Retrait de LoopBack ou du lien hors périmètre ARP
+legacy,CFG-04.cfg,MP-31,"""peer""",FAIL,-,"Détail par association et VPN, au lieu du seul rôle"
+legacy,CFG-04.cfg,MP-31,"{""address"": ""10.44.0.30"", ""role"": ""peer"", ""vpn"": null}",-,FAIL,"Détail par association et VPN, au lieu du seul rôle"
+legacy,CFG-05.cfg,DP-04,"""LoopBack0""",UNKNOWN,-,Retrait de LoopBack ou du lien hors périmètre ARP
+legacy,CFG-05.cfg,MP-31,"""peer""",FAIL,-,"Détail par association et VPN, au lieu du seul rôle"
+legacy,CFG-05.cfg,MP-31,"{""address"": ""10.45.0.30"", ""role"": ""peer"", ""vpn"": null}",-,FAIL,"Détail par association et VPN, au lieu du seul rôle"
+legacy,CFG-05.cfg,MP-31,"{""address"": ""10.45.0.31"", ""role"": ""peer"", ""vpn"": null}",-,FAIL,"Détail par association et VPN, au lieu du seul rôle"
+legacy,CFG-05.cfg,MP-38,"{""family"": ""default"", ""port"": 22}",PASS,-,Famille IPv4 identifiée pour le chemin implicite
+legacy,CFG-05.cfg,MP-38,"{""family"": ""ipv4"", ""port"": 22}",-,PASS,Famille IPv4 identifiée pour le chemin implicite
+legacy,CFG-06.cfg,DP-04,"""LoopBack0""",UNKNOWN,-,Retrait de LoopBack ou du lien hors périmètre ARP
+legacy,CFG-07.cfg,CP-24,aggregate,FAIL,PASS,"Refus ciblé avant autorisation générale, exclusion de 511 routes"
+legacy,CFG-07.cfg,CP-24,"{""family"": ""unicast"", ""peer"": ""10.7.1.2"", ""process"": 65007}",FAIL,PASS,"Refus ciblé avant autorisation générale, exclusion de 511 routes"
+legacy,CFG-07.cfg,CP-24,"{""family"": ""unicast"", ""peer"": ""10.7.2.2"", ""process"": 65007}",FAIL,PASS,"Refus ciblé avant autorisation générale, exclusion de 511 routes"
+legacy,CFG-07.cfg,DP-04,"""LoopBack0""",UNKNOWN,-,Retrait de LoopBack ou du lien hors périmètre ARP
+legacy,CFG-08.cfg,DP-04,"""LoopBack0""",UNKNOWN,-,Retrait de LoopBack ou du lien hors périmètre ARP
+legacy,CFG-09.cfg,DP-04,"""LoopBack0""",UNKNOWN,-,Retrait de LoopBack ou du lien hors périmètre ARP
+legacy,CFG-10.cfg,DP-04,"""LoopBack0""",UNKNOWN,-,Retrait de LoopBack ou du lien hors périmètre ARP
+legacy,CFG-11.cfg,DP-04,"""LoopBack0""",UNKNOWN,-,Retrait de LoopBack ou du lien hors périmètre ARP
+legacy,CFG-12.cfg,DP-04,"""LoopBack0""",UNKNOWN,-,Retrait de LoopBack ou du lien hors périmètre ARP
+legacy,CFG-12.cfg,DP-04,"""équipement""",-,NOT_APPLICABLE,Retrait de LoopBack ou du lien hors périmètre ARP
+legacy,CFG-12.cfg,DP-04,aggregate,UNKNOWN,NOT_APPLICABLE,Retrait de LoopBack ou du lien hors périmètre ARP
+legacy,CFG-13.cfg,DP-04,"""LoopBack0""",UNKNOWN,-,Retrait de LoopBack ou du lien hors périmètre ARP
+legacy,CFG-14.cfg,DP-04,"""LoopBack0""",UNKNOWN,-,Retrait de LoopBack ou du lien hors périmètre ARP
+legacy,CFG-15.cfg,DP-04,"""LoopBack0""",UNKNOWN,-,Retrait de LoopBack ou du lien hors périmètre ARP
+legacy,CFG-15.cfg,MP-31,"""peer""",FAIL,-,"Détail par association et VPN, au lieu du seul rôle"
+legacy,CFG-15.cfg,MP-31,"{""address"": ""10.15.1.30"", ""role"": ""peer"", ""vpn"": null}",-,FAIL,"Détail par association et VPN, au lieu du seul rôle"

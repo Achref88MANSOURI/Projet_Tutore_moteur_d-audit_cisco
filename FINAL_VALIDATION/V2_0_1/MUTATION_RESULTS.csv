@@ -1,0 +1,46 @@
+﻿case,control,method,original,mutation,expected,mutant,detected,suite
+acces-faible,MP-21,management,set(algos)<=set(d.current['expected']),True,FAIL,PASS,True,2.0
+acces-protege,MP-02,management,cid == 'MP-01',cid != 'MP-01',PASS,FAIL,True,2.0
+usm-seuil,MP-32,snmp,<= 5,<= 6,FAIL,PASS,True,2.0
+usm-fenetre,MP-32,snmp,>= 5,>= 3,FAIL,PASS,True,2.0
+temps-non-fiable,MP-18,time_and_logs,trusted=bool(trust),trusted=True,FAIL,PASS,True,2.0
+timeout-nul,MP-07,terminals,0 < (v.value or 0),0 <= (v.value or 0),FAIL,PASS,True,2.0
+acces-faible,MP-25,acl_path,"return False, 'Liaison absente'","return True, 'Liaison absente'",FAIL,PASS,True,2.0
+ecoute-ouverte,MP-25,acl_path,"return False, 'Autorisation générale'","return True, 'Autorisation générale'",FAIL,PASS,True,2.0
+bgp-alerte,CP-03,bgp,args.get('mode')!='alert-only',True,FAIL,UNKNOWN,True,2.0
+journaux-mixtes,MP-19,aggregate,quantifier == 'exists',False,PASS,FAIL,True,2.0
+mixte,MP-05,aggregate,if decisive in statuses:,if decisive in statuses and not errors:,FAIL,NO_DECISION,True,2.0
+ipv6-faible,DP-14,forwarding,not in IPv6Network,in IPv6Network,FAIL,PASS,True,2.0
+ipv6-faible,DP-15,forwarding,state.value==30,state.value>=30,FAIL,PASS,True,2.0
+filtrage-permit,DP-03,traffic,behavior[0].key=='v1_traffic_deny',True,FAIL,PASS,True,2.0
+ssh-off,MP-21,management,if not state.value:,if False:,NOT_APPLICABLE,FAIL,True,2.0
+cpu-exemption-generale,CP-25,acl_path,not remaining and not targeted_deny,False,FAIL,PASS,True,2.0
+acl-sans-service,MP-25,management,if not state.value:,if False:,NOT_APPLICABLE,NO_DECISION,True,2.0
+acl-permit-masque,MP-25,acl_path,selected |= hit,selected = True,FAIL,PASS,True,2.0
+netconf-v6-acl-v4,MP-38,management,"family = args.get('family', 'ipv4')",family = 'ipv4',FAIL,PASS,True,2.0
+route-any,CP-24,check_filter,count < ALL_ROUTES,count <= ALL_ROUTES,FAIL,PASS,True,2.0.1
+route-shadow,CP-24,check_filter,0 < count,0 <= count,FAIL,PASS,True,2.0.1
+route-global-disjoint,CP-24,check_filter,"binding,routes,proof","binding,ROUTES,proof",FAIL,PASS,True,2.0.1
+route-union,CP-24,prefix_match,"entry.get('le',32 if 'ge' in entry else length)",length,FAIL,PASS,True,2.0.1
+route-shadow,CP-24,route_filter,lambda f:f.value['index'],lambda f:f.lines[0],FAIL,PASS,True,2.0.1
+route-masked-node,CP-24,route_policy,"_,space = partition(space,match)",space = space,FAIL,PASS,True,2.0.1
+route-criteria-disjoint,CP-24,route_policy,"test,match,proof","test,space,proof",FAIL,PASS,True,2.0.1
+mqc-shadow,DP-03,traffic,drop and reachable,drop,FAIL,PASS,True,2.0.1
+mqc-masked,DP-03,traffic,"hit,remaining = split","hit,unused = split",FAIL,PASS,True,2.0.1
+mqc-overlap,DP-03,traffic,rejected |= drop and reachable,rejected = rejected and drop and reachable,PASS,FAIL,True,2.0.1
+mqc-shadow,DP-03,traffic,key=lambda item:item[0],key=lambda item:item[1].lines[0],FAIL,PASS,True,2.0.1
+mqc-acl-deny-only,DP-03,traffic,"if rule.value.get('action','permit')=='permit':",if True:,FAIL,PASS,True,2.0.1
+stelnet-inactive,MP-35,ssh_users,if not service.value:,if service.origin=='conflict':,NOT_APPLICABLE,UNKNOWN,True,2.0.1
+residual-v6,MP-27,ssh_families,if state.value,if True,PASS,FAIL,True,2.0.1
+netconf-disabled,MP-38,resolve_ssh,"('netconf',False)","('netconf',True)",NOT_APPLICABLE,FAIL,True,2.0.1
+arp-LoopBack1,DP-04,arp_capable,if not name.startswith,if False and not name.startswith,NOT_APPLICABLE,UNKNOWN,True,2.0.1
+arp-shutdown,DP-04,arp_capable,f.value is False,f.value is True,NOT_APPLICABLE,UNKNOWN,True,2.0.1
+mss-eq,DP-16,forwarding,limits['min'] <= limits['max'],limits['min'] < limits['max'],PASS,FAIL,True,2.0.1
+ntp-outside,MP-31,access,address & mask == value,True,FAIL,PASS,True,2.0.1
+server-synchronization,MP-31,access,"('server','synchronization')","('server',)",PASS,FAIL,True,2.0.1
+ntp-broad-peer,MP-31,access,all(valid.values()),True,FAIL,PASS,True,2.0.1
+ntp-repeat-name,MP-31,access,binding = entries[0],"binding, = entries",PASS,ERROR,True,2.0.1
+ntp-conflicting-bindings,MP-31,access,"if not d.unique(entries,level):",if False:,ERROR,PASS,True,2.0.1
+ra-withdrawn,DP-09,ipv6,"if not prefixes and r.find('v1_ra_prefix_default',view):",if False:,NOT_APPLICABLE,FAIL,True,2.0.1
+dcn-loop,CP-06,control,if not local and not auth and target,if False and not local and not auth and target,NOT_APPLICABLE,FAIL,True,2.0.1
+alias,MP-02,evidence,syntax_key=statement.command,syntax_key=fact.key,FAIL,BROKEN_EVIDENCE,True,2.0.1

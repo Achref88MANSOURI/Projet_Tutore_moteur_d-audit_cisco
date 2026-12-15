@@ -1,0 +1,5334 @@
+{
+  "engine_version": "2.0.1",
+  "profile": {
+    "benchmark": "huawei-netengine-v2.0",
+    "benchmark_id": "huawei-netengine-v2.0",
+    "name": "Huawei NetEngine 8000 V2.0"
+  },
+  "source": {
+    "release": null,
+    "mode": "configuration_only"
+  },
+  "counts": {
+    "PASS": 17,
+    "FAIL": 14,
+    "NOT_APPLICABLE": 34,
+    "UNKNOWN": 4
+  },
+  "execution": {
+    "controls_examined": 69,
+    "controls_with_comparison": 32,
+    "comparisons_executed": 56
+  },
+  "metrics": {
+    "compliance": {
+      "numerator": 17,
+      "denominator": 31
+    },
+    "coverage": {
+      "numerator": 31,
+      "denominator": 69
+    },
+    "excluded": 34,
+    "unknown": 4,
+    "errors": 0,
+    "without_verdict": 0
+  },
+  "findings": [
+    {
+      "check_id": "MP-01",
+      "title": "Politique cryptographique globale",
+      "status": "FAIL",
+      "requirement": "Interdire explicitement les algorithmes faibles",
+      "reason": "La protection requise est absente ou la valeur contrevient au critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Interdire explicitement les algorithmes faibles. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration"
+      ],
+      "aggregation_logic": "global",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "FAIL",
+          "observed": false,
+          "expected": "Interdire explicitement les algorithmes faibles",
+          "lines": [
+            4
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "explicit",
+          "resolution": [
+            {
+              "value": false,
+              "origin": "explicit",
+              "lines": [
+                4
+              ],
+              "default": null
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/3",
+          "observed_value": {
+            "line": 4,
+            "syntax_key": "v1_weak_enable",
+            "key": "v1_weak_enable",
+            "semantic_key": "v1_weak_enable",
+            "fact_pointer": "/facts/1",
+            "resolved_value": {},
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-02",
+      "title": "Telnet IPv4",
+      "status": "FAIL",
+      "requirement": "Désactiver le serveur IPv4",
+      "reason": "La protection requise est absente ou la valeur contrevient au critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Désactiver le serveur IPv4. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration"
+      ],
+      "aggregation_logic": "global",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "FAIL",
+          "observed": true,
+          "expected": "Désactiver le serveur IPv4",
+          "lines": [
+            8
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "explicit",
+          "resolution": [
+            {
+              "value": true,
+              "origin": "explicit",
+              "lines": [
+                8
+              ],
+              "default": null
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/7",
+          "observed_value": {
+            "line": 8,
+            "syntax_key": "telnet_enable",
+            "key": "telnet_disable",
+            "semantic_key": "telnet_disable",
+            "fact_pointer": "/facts/3",
+            "resolved_value": true,
+            "origin": "explicit",
+            "transformation": "activation → serveur Telnet actif vrai"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-03",
+      "title": "Telnet IPv6",
+      "status": "PASS",
+      "requirement": "Désactiver le serveur IPv6",
+      "reason": "La propriété configurée satisfait le critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Désactiver le serveur IPv6. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration"
+      ],
+      "aggregation_logic": "global",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "PASS",
+          "observed": false,
+          "expected": "Désactiver le serveur IPv6",
+          "lines": [
+            9
+          ],
+          "explanation": "La propriété configurée satisfait le critère.",
+          "origin": "explicit",
+          "resolution": [
+            {
+              "value": false,
+              "origin": "explicit",
+              "lines": [
+                9
+              ],
+              "default": null
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/8",
+          "observed_value": {
+            "line": 9,
+            "syntax_key": "telnet_v6_disable",
+            "key": "telnet_v6_disable",
+            "semantic_key": "telnet_v6_disable",
+            "fact_pointer": "/facts/4",
+            "resolved_value": false,
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-04",
+      "title": "Console accessible",
+      "status": "PASS",
+      "requirement": "Exiger le mode AAA",
+      "reason": "La propriété configurée satisfait le critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Exiger le mode AAA. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "console 0",
+          "status": "PASS",
+          "observed": "aaa",
+          "expected": "Exiger le mode AAA",
+          "lines": [
+            160,
+            161
+          ],
+          "explanation": "La propriété configurée satisfait le critère.",
+          "origin": "explicit",
+          "resolution": [
+            {
+              "value": "aaa",
+              "origin": "explicit",
+              "lines": [
+                160,
+                161
+              ],
+              "default": null
+            },
+            {
+              "value": true,
+              "origin": "documented_default",
+              "lines": [],
+              "default": "console_enabled"
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/159",
+          "observed_value": {
+            "line": 160,
+            "syntax_key": "console",
+            "key": "console",
+            "semantic_key": "console",
+            "fact_pointer": "/facts/123",
+            "resolved_value": {
+              "index": 0
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/160",
+          "observed_value": {
+            "line": 161,
+            "syntax_key": "v1_console_auth",
+            "key": "v1_console_auth",
+            "semantic_key": "v1_console_auth",
+            "fact_pointer": "/facts/124",
+            "resolved_value": {
+              "mode": "aaa"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-05",
+      "title": "VTY avec shell",
+      "status": "FAIL",
+      "requirement": "Limiter le protocole entrant à SSH",
+      "reason": "La protection requise est absente ou la valeur contrevient au critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Limiter le protocole entrant à SSH. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "vty 0",
+          "status": "FAIL",
+          "observed": "telnet",
+          "expected": "Limiter le protocole entrant à SSH",
+          "lines": [
+            164,
+            166
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "explicit",
+          "resolution": [
+            {
+              "value": "telnet",
+              "origin": "explicit",
+              "lines": [
+                164,
+                166
+              ],
+              "default": null
+            },
+            {
+              "value": true,
+              "origin": "documented_default",
+              "lines": [],
+              "default": "vty_shell"
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        },
+        {
+          "object": "vty 1",
+          "status": "FAIL",
+          "observed": "telnet",
+          "expected": "Limiter le protocole entrant à SSH",
+          "lines": [
+            164,
+            166
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "explicit",
+          "resolution": [
+            {
+              "value": "telnet",
+              "origin": "explicit",
+              "lines": [
+                164,
+                166
+              ],
+              "default": null
+            },
+            {
+              "value": true,
+              "origin": "documented_default",
+              "lines": [],
+              "default": "vty_shell"
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        },
+        {
+          "object": "vty 2",
+          "status": "FAIL",
+          "observed": "telnet",
+          "expected": "Limiter le protocole entrant à SSH",
+          "lines": [
+            164,
+            166
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "explicit",
+          "resolution": [
+            {
+              "value": "telnet",
+              "origin": "explicit",
+              "lines": [
+                164,
+                166
+              ],
+              "default": null
+            },
+            {
+              "value": true,
+              "origin": "documented_default",
+              "lines": [],
+              "default": "vty_shell"
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        },
+        {
+          "object": "vty 3",
+          "status": "FAIL",
+          "observed": "telnet",
+          "expected": "Limiter le protocole entrant à SSH",
+          "lines": [
+            164,
+            166
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "explicit",
+          "resolution": [
+            {
+              "value": "telnet",
+              "origin": "explicit",
+              "lines": [
+                164,
+                166
+              ],
+              "default": null
+            },
+            {
+              "value": true,
+              "origin": "documented_default",
+              "lines": [],
+              "default": "vty_shell"
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        },
+        {
+          "object": "vty 4",
+          "status": "FAIL",
+          "observed": "telnet",
+          "expected": "Limiter le protocole entrant à SSH",
+          "lines": [
+            164,
+            166
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "explicit",
+          "resolution": [
+            {
+              "value": "telnet",
+              "origin": "explicit",
+              "lines": [
+                164,
+                166
+              ],
+              "default": null
+            },
+            {
+              "value": true,
+              "origin": "documented_default",
+              "lines": [],
+              "default": "vty_shell"
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/163",
+          "observed_value": {
+            "line": 164,
+            "syntax_key": "vty",
+            "key": "vty",
+            "semantic_key": "vty",
+            "fact_pointer": "/facts/126",
+            "resolved_value": {
+              "first": 0,
+              "last": 4
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/165",
+          "observed_value": {
+            "line": 166,
+            "syntax_key": "protocol",
+            "key": "protocol",
+            "semantic_key": "protocol",
+            "fact_pointer": "/facts/128",
+            "resolved_value": "telnet",
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-06",
+      "title": "VTY avec shell",
+      "status": "FAIL",
+      "requirement": "Exiger le mode AAA",
+      "reason": "La protection requise est absente ou la valeur contrevient au critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Exiger le mode AAA. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "vty 0",
+          "status": "FAIL",
+          "observed": "password",
+          "expected": "Exiger le mode AAA",
+          "lines": [
+            164,
+            165
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "explicit",
+          "resolution": [
+            {
+              "value": "password",
+              "origin": "explicit",
+              "lines": [
+                164,
+                165
+              ],
+              "default": null
+            },
+            {
+              "value": true,
+              "origin": "documented_default",
+              "lines": [],
+              "default": "vty_shell"
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        },
+        {
+          "object": "vty 1",
+          "status": "FAIL",
+          "observed": "password",
+          "expected": "Exiger le mode AAA",
+          "lines": [
+            164,
+            165
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "explicit",
+          "resolution": [
+            {
+              "value": "password",
+              "origin": "explicit",
+              "lines": [
+                164,
+                165
+              ],
+              "default": null
+            },
+            {
+              "value": true,
+              "origin": "documented_default",
+              "lines": [],
+              "default": "vty_shell"
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        },
+        {
+          "object": "vty 2",
+          "status": "FAIL",
+          "observed": "password",
+          "expected": "Exiger le mode AAA",
+          "lines": [
+            164,
+            165
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "explicit",
+          "resolution": [
+            {
+              "value": "password",
+              "origin": "explicit",
+              "lines": [
+                164,
+                165
+              ],
+              "default": null
+            },
+            {
+              "value": true,
+              "origin": "documented_default",
+              "lines": [],
+              "default": "vty_shell"
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        },
+        {
+          "object": "vty 3",
+          "status": "FAIL",
+          "observed": "password",
+          "expected": "Exiger le mode AAA",
+          "lines": [
+            164,
+            165
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "explicit",
+          "resolution": [
+            {
+              "value": "password",
+              "origin": "explicit",
+              "lines": [
+                164,
+                165
+              ],
+              "default": null
+            },
+            {
+              "value": true,
+              "origin": "documented_default",
+              "lines": [],
+              "default": "vty_shell"
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        },
+        {
+          "object": "vty 4",
+          "status": "FAIL",
+          "observed": "password",
+          "expected": "Exiger le mode AAA",
+          "lines": [
+            164,
+            165
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "explicit",
+          "resolution": [
+            {
+              "value": "password",
+              "origin": "explicit",
+              "lines": [
+                164,
+                165
+              ],
+              "default": null
+            },
+            {
+              "value": true,
+              "origin": "documented_default",
+              "lines": [],
+              "default": "vty_shell"
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/163",
+          "observed_value": {
+            "line": 164,
+            "syntax_key": "vty",
+            "key": "vty",
+            "semantic_key": "vty",
+            "fact_pointer": "/facts/126",
+            "resolved_value": {
+              "first": 0,
+              "last": 4
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/164",
+          "observed_value": {
+            "line": 165,
+            "syntax_key": "authentication",
+            "key": "authentication",
+            "semantic_key": "authentication",
+            "fact_pointer": "/facts/127",
+            "resolved_value": "password",
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-07",
+      "title": "Console et VTY accessibles",
+      "status": "FAIL",
+      "requirement": "Déconnecter après inactivité, entre 1 et 300 s sur console, 1 et 600 s sur VTY",
+      "reason": "La protection requise est absente ou la valeur contrevient au critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Déconnecter après inactivité, entre 1 et 300 s sur console, 1 et 600 s sur VTY. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "console 0",
+          "status": "PASS",
+          "observed": 300,
+          "expected": "Déconnecter après inactivité, entre 1 et 300 s sur console, 1 et 600 s sur VTY",
+          "lines": [
+            160,
+            162
+          ],
+          "explanation": "La propriété configurée satisfait le critère.",
+          "origin": "explicit",
+          "resolution": [
+            {
+              "value": 300,
+              "origin": "explicit",
+              "lines": [
+                160,
+                162
+              ],
+              "default": null
+            },
+            {
+              "value": true,
+              "origin": "documented_default",
+              "lines": [],
+              "default": "console_enabled"
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        },
+        {
+          "object": "vty 0",
+          "status": "FAIL",
+          "observed": 1200,
+          "expected": "Déconnecter après inactivité, entre 1 et 300 s sur console, 1 et 600 s sur VTY",
+          "lines": [
+            164,
+            167
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "explicit",
+          "resolution": [
+            {
+              "value": 1200,
+              "origin": "explicit",
+              "lines": [
+                164,
+                167
+              ],
+              "default": null
+            },
+            {
+              "value": true,
+              "origin": "documented_default",
+              "lines": [],
+              "default": "vty_shell"
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        },
+        {
+          "object": "vty 1",
+          "status": "FAIL",
+          "observed": 1200,
+          "expected": "Déconnecter après inactivité, entre 1 et 300 s sur console, 1 et 600 s sur VTY",
+          "lines": [
+            164,
+            167
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "explicit",
+          "resolution": [
+            {
+              "value": 1200,
+              "origin": "explicit",
+              "lines": [
+                164,
+                167
+              ],
+              "default": null
+            },
+            {
+              "value": true,
+              "origin": "documented_default",
+              "lines": [],
+              "default": "vty_shell"
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        },
+        {
+          "object": "vty 2",
+          "status": "FAIL",
+          "observed": 1200,
+          "expected": "Déconnecter après inactivité, entre 1 et 300 s sur console, 1 et 600 s sur VTY",
+          "lines": [
+            164,
+            167
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "explicit",
+          "resolution": [
+            {
+              "value": 1200,
+              "origin": "explicit",
+              "lines": [
+                164,
+                167
+              ],
+              "default": null
+            },
+            {
+              "value": true,
+              "origin": "documented_default",
+              "lines": [],
+              "default": "vty_shell"
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        },
+        {
+          "object": "vty 3",
+          "status": "FAIL",
+          "observed": 1200,
+          "expected": "Déconnecter après inactivité, entre 1 et 300 s sur console, 1 et 600 s sur VTY",
+          "lines": [
+            164,
+            167
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "explicit",
+          "resolution": [
+            {
+              "value": 1200,
+              "origin": "explicit",
+              "lines": [
+                164,
+                167
+              ],
+              "default": null
+            },
+            {
+              "value": true,
+              "origin": "documented_default",
+              "lines": [],
+              "default": "vty_shell"
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        },
+        {
+          "object": "vty 4",
+          "status": "FAIL",
+          "observed": 1200,
+          "expected": "Déconnecter après inactivité, entre 1 et 300 s sur console, 1 et 600 s sur VTY",
+          "lines": [
+            164,
+            167
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "explicit",
+          "resolution": [
+            {
+              "value": 1200,
+              "origin": "explicit",
+              "lines": [
+                164,
+                167
+              ],
+              "default": null
+            },
+            {
+              "value": true,
+              "origin": "documented_default",
+              "lines": [],
+              "default": "vty_shell"
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/159",
+          "observed_value": {
+            "line": 160,
+            "syntax_key": "console",
+            "key": "console",
+            "semantic_key": "console",
+            "fact_pointer": "/facts/123",
+            "resolved_value": {
+              "index": 0
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/161",
+          "observed_value": {
+            "line": 162,
+            "syntax_key": "console_timeout",
+            "key": "console_timeout",
+            "semantic_key": "console_timeout",
+            "fact_pointer": "/facts/125",
+            "resolved_value": {
+              "minutes": 5,
+              "seconds": 0,
+              "timeout_seconds": 300
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/163",
+          "observed_value": {
+            "line": 164,
+            "syntax_key": "vty",
+            "key": "vty",
+            "semantic_key": "vty",
+            "fact_pointer": "/facts/126",
+            "resolved_value": {
+              "first": 0,
+              "last": 4
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/166",
+          "observed_value": {
+            "line": 167,
+            "syntax_key": "vty_timeout",
+            "key": "vty_timeout",
+            "semantic_key": "vty_timeout",
+            "fact_pointer": "/facts/129",
+            "resolved_value": {
+              "minutes": 20,
+              "seconds": 0,
+              "timeout_seconds": 1200
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-08",
+      "title": "FTP IPv4",
+      "status": "FAIL",
+      "requirement": "Désactiver le serveur IPv4",
+      "reason": "La protection requise est absente ou la valeur contrevient au critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Désactiver le serveur IPv4. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration"
+      ],
+      "aggregation_logic": "global",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "FAIL",
+          "observed": true,
+          "expected": "Désactiver le serveur IPv4",
+          "lines": [
+            13
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "explicit",
+          "resolution": [
+            {
+              "value": true,
+              "origin": "explicit",
+              "lines": [
+                13
+              ],
+              "default": null
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/12",
+          "observed_value": {
+            "line": 13,
+            "syntax_key": "ftp_enable",
+            "key": "ftp_enable",
+            "semantic_key": "ftp_enable",
+            "fact_pointer": "/facts/6",
+            "resolved_value": true,
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-09",
+      "title": "FTP IPv6",
+      "status": "PASS",
+      "requirement": "Désactiver le serveur IPv6",
+      "reason": "La propriété configurée satisfait le critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Désactiver le serveur IPv6. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration"
+      ],
+      "aggregation_logic": "global",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "PASS",
+          "observed": false,
+          "expected": "Désactiver le serveur IPv6",
+          "lines": [
+            14
+          ],
+          "explanation": "La propriété configurée satisfait le critère.",
+          "origin": "explicit",
+          "resolution": [
+            {
+              "value": false,
+              "origin": "explicit",
+              "lines": [
+                14
+              ],
+              "default": null
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/13",
+          "observed_value": {
+            "line": 14,
+            "syntax_key": "v1_ftp6_disable",
+            "key": "v1_ftp6_disable",
+            "semantic_key": "v1_ftp6_disable",
+            "fact_pointer": "/facts/7",
+            "resolved_value": {},
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-10",
+      "title": "Comptes locaux administratifs ou de gestion",
+      "status": "FAIL",
+      "requirement": "Écarter les services en clair et limiter les services déclarés aux accès SSH ou terminal local",
+      "reason": "La protection requise est absente ou la valeur contrevient au critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Écarter les services en clair et limiter les services déclarés aux accès SSH ou terminal local. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "audit10",
+          "status": "PASS",
+          "observed": [
+            "ssh"
+          ],
+          "expected": "Écarter les services en clair et limiter les services déclarés aux accès SSH ou terminal local",
+          "lines": [
+            42,
+            63,
+            64
+          ],
+          "explanation": "La propriété configurée satisfait le critère.",
+          "origin": "explicit",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": true
+        },
+        {
+          "object": "ops10",
+          "status": "FAIL",
+          "observed": [
+            "telnet"
+          ],
+          "expected": "Écarter les services en clair et limiter les services déclarés aux accès SSH ou terminal local",
+          "lines": [
+            42,
+            60,
+            61
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "explicit",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/41",
+          "observed_value": {
+            "line": 42,
+            "syntax_key": "aaa",
+            "key": "aaa",
+            "semantic_key": "aaa",
+            "fact_pointer": "/facts/27",
+            "resolved_value": {},
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/59",
+          "observed_value": {
+            "line": 60,
+            "syntax_key": "user_service",
+            "key": "user_service",
+            "semantic_key": "user_service",
+            "fact_pointer": "/facts/39",
+            "resolved_value": {
+              "name": "ops10",
+              "service": "telnet"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/60",
+          "observed_value": {
+            "line": 61,
+            "syntax_key": "user_level",
+            "key": "user_level",
+            "semantic_key": "user_level",
+            "fact_pointer": "/facts/40",
+            "resolved_value": {
+              "name": "ops10",
+              "level": 3
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/62",
+          "observed_value": {
+            "line": 63,
+            "syntax_key": "user_service",
+            "key": "user_service",
+            "semantic_key": "user_service",
+            "fact_pointer": "/facts/42",
+            "resolved_value": {
+              "name": "audit10",
+              "service": "ssh"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/63",
+          "observed_value": {
+            "line": 64,
+            "syntax_key": "user_level",
+            "key": "user_level",
+            "semantic_key": "user_level",
+            "fact_pointer": "/facts/43",
+            "resolved_value": {
+              "name": "audit10",
+              "level": 1
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-12",
+      "title": "Utilisateurs SNMPv3 USM et locaux AAA",
+      "status": "PASS",
+      "requirement": "Exiger SHA2-256, SHA2-384 ou SHA2-512",
+      "reason": "La propriété configurée satisfait le critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Exiger SHA2-256, SHA2-384 ou SHA2-512. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040114/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-02-System-Management"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "nms10",
+          "status": "PASS",
+          "observed": {
+            "algorithm": "sha2-256",
+            "source": "USM",
+            "identity_resolved": true
+          },
+          "expected": "Exiger SHA2-256, SHA2-384 ou SHA2-512",
+          "lines": [
+            192
+          ],
+          "explanation": "La propriété configurée satisfait le critère.",
+          "origin": "explicit",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/191",
+          "observed_value": {
+            "line": 192,
+            "syntax_key": "v1_usm_inline",
+            "key": "v1_usm_inline",
+            "semantic_key": "v1_usm_inline",
+            "fact_pointer": "/facts/155",
+            "resolved_value": {
+              "name": "nms10",
+              "group": "NMS-GROUP",
+              "auth": "sha2-256"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-13",
+      "title": "Utilisateurs SNMPv3 USM et locaux AAA",
+      "status": "FAIL",
+      "requirement": "Exiger la confidentialité AES128, AES192 ou AES256",
+      "reason": "La protection requise est absente ou la valeur contrevient au critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Exiger la confidentialité AES128, AES192 ou AES256. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040114/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-02-System-Management"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "nms10",
+          "status": "FAIL",
+          "observed": {
+            "algorithm": null,
+            "source": "USM",
+            "identity_resolved": true
+          },
+          "expected": "Exiger la confidentialité AES128, AES192 ou AES256",
+          "lines": [
+            192
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "explicit",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/191",
+          "observed_value": {
+            "line": 192,
+            "syntax_key": "v1_usm_inline",
+            "key": "v1_usm_inline",
+            "semantic_key": "v1_usm_inline",
+            "fact_pointer": "/facts/155",
+            "resolved_value": {
+              "name": "nms10",
+              "group": "NMS-GROUP",
+              "auth": "sha2-256"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-14",
+      "title": "Groupes SNMPv3",
+      "status": "FAIL",
+      "requirement": "Exiger le niveau privacy",
+      "reason": "La protection requise est absente ou la valeur contrevient au critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Exiger le niveau privacy. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040114/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-02-System-Management"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "NMS-GROUP",
+          "status": "FAIL",
+          "observed": "authentication",
+          "expected": "Exiger le niveau privacy",
+          "lines": [
+            191
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "explicit",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/190",
+          "observed_value": {
+            "line": 191,
+            "syntax_key": "v1_snmp_group_acl",
+            "key": "snmp_v3_group",
+            "semantic_key": "snmp_v3_group",
+            "fact_pointer": "/facts/153",
+            "resolved_value": {
+              "name": "NMS-GROUP",
+              "security": "authentication",
+              "read_view": "NMS-READ",
+              "id": 2002
+            },
+            "origin": "explicit",
+            "transformation": "groupe SNMPv3 avec référence ACL conservée"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-17",
+      "title": "Clés NTP",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Utiliser HMAC-SHA256 ou AES-CMAC 128/256",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Utiliser HMAC-SHA256 ou AES-CMAC 128/256. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040114/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-02-System-Management",
+        "https://www.rfc-editor.org/rfc/rfc8758.html"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Utiliser HMAC-SHA256 ou AES-CMAC 128/256",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "MP-18",
+      "title": "Associations NTP distantes",
+      "status": "FAIL",
+      "requirement": "Activer l’authentification et associer une clé définie et fiable",
+      "reason": "La protection requise est absente ou la valeur contrevient au critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Activer l’authentification et associer une clé définie et fiable. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040114/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-02-System-Management"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": {
+            "destination": "10.110.0.30",
+            "vpn": null,
+            "association": "ntp_server_plain"
+          },
+          "status": "FAIL",
+          "observed": {
+            "enabled": false,
+            "key": null,
+            "defined": false,
+            "trusted": false
+          },
+          "expected": "Activer l’authentification et associer une clé définie et fiable",
+          "lines": [
+            171,
+            172
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "reference",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": true
+        },
+        {
+          "object": {
+            "destination": "10.110.0.31",
+            "vpn": null,
+            "association": "ntp_server_plain"
+          },
+          "status": "FAIL",
+          "observed": {
+            "enabled": false,
+            "key": null,
+            "defined": false,
+            "trusted": false
+          },
+          "expected": "Activer l’authentification et associer une clé définie et fiable",
+          "lines": [
+            171,
+            173
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "reference",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/170",
+          "observed_value": {
+            "line": 171,
+            "syntax_key": "v1_ntp_auth_off",
+            "key": "v1_ntp_auth_off",
+            "semantic_key": "v1_ntp_auth_off",
+            "fact_pointer": "/facts/132",
+            "resolved_value": {},
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/171",
+          "observed_value": {
+            "line": 172,
+            "syntax_key": "ntp_server_plain",
+            "key": "ntp_server_plain",
+            "semantic_key": "ntp_server_plain",
+            "fact_pointer": "/facts/133",
+            "resolved_value": {
+              "address": "10.110.0.30"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/172",
+          "observed_value": {
+            "line": 173,
+            "syntax_key": "ntp_server_plain",
+            "key": "ntp_server_plain",
+            "semantic_key": "ntp_server_plain",
+            "fact_pointer": "/facts/134",
+            "resolved_value": {
+              "address": "10.110.0.31"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-19",
+      "title": "Collecteurs Syslog",
+      "status": "PASS",
+      "requirement": "Déclarer au moins une destination distante unicast non locale ou un nom DNS valide dans un contexte existant",
+      "reason": "La propriété configurée satisfait le critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Déclarer au moins une destination distante unicast non locale ou un nom DNS valide dans un contexte existant. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040114/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-02-System-Management"
+      ],
+      "aggregation_logic": "exists",
+      "objects": [
+        {
+          "object": {
+            "destination": "10.110.0.40",
+            "vpn": null,
+            "association": "v1_loghost_options"
+          },
+          "status": "PASS",
+          "observed": "10.110.0.40",
+          "expected": "Déclarer au moins une destination distante unicast non locale ou un nom DNS valide dans un contexte existant",
+          "lines": [
+            178,
+            182
+          ],
+          "explanation": "La propriété configurée satisfait le critère.",
+          "origin": "derived",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": true
+        },
+        {
+          "object": {
+            "destination": "10.110.0.41",
+            "vpn": null,
+            "association": "v1_loghost_options"
+          },
+          "status": "PASS",
+          "observed": "10.110.0.41",
+          "expected": "Déclarer au moins une destination distante unicast non locale ou un nom DNS valide dans un contexte existant",
+          "lines": [
+            178,
+            183
+          ],
+          "explanation": "La propriété configurée satisfait le critère.",
+          "origin": "derived",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/177",
+          "observed_value": {
+            "line": 178,
+            "syntax_key": "info_center",
+            "key": "info_center",
+            "semantic_key": "info_center",
+            "fact_pointer": "/facts/139",
+            "resolved_value": true,
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/181",
+          "observed_value": {
+            "line": 182,
+            "syntax_key": "v1_loghost_options",
+            "key": "v1_loghost_options",
+            "semantic_key": "v1_loghost_options",
+            "fact_pointer": "/facts/144",
+            "resolved_value": {
+              "address": "10.110.0.40",
+              "channel": "loghost",
+              "facility": "local2",
+              "transport": "udp"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/182",
+          "observed_value": {
+            "line": 183,
+            "syntax_key": "v1_loghost_options",
+            "key": "v1_loghost_options",
+            "semantic_key": "v1_loghost_options",
+            "fact_pointer": "/facts/145",
+            "resolved_value": {
+              "address": "10.110.0.41",
+              "channel": "loghost",
+              "facility": "local2",
+              "transport": "udp"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-20",
+      "title": "Chaque destination Syslog",
+      "status": "FAIL",
+      "requirement": "Utiliser TCP lié à une politique SSL définie, avec options de vérification cohérentes",
+      "reason": "TLS exige une liaison TCP et SSL explicite. Identité et livraison opérationnelles hors portée.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Utiliser TCP lié à une politique SSL définie, avec options de vérification cohérentes. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040114/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-02-System-Management"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": {
+            "destination": "10.110.0.40",
+            "vpn": null,
+            "association": "v1_loghost_options"
+          },
+          "status": "FAIL",
+          "observed": {
+            "transport": "udp",
+            "ssl_policy": null,
+            "resolved": false,
+            "verify_dns": null,
+            "security": false
+          },
+          "expected": "Utiliser TCP lié à une politique SSL définie, avec options de vérification cohérentes",
+          "lines": [
+            182
+          ],
+          "explanation": "TLS exige une liaison TCP et SSL explicite. Identité et livraison opérationnelles hors portée.",
+          "origin": "reference",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": true
+        },
+        {
+          "object": {
+            "destination": "10.110.0.41",
+            "vpn": null,
+            "association": "v1_loghost_options"
+          },
+          "status": "FAIL",
+          "observed": {
+            "transport": "udp",
+            "ssl_policy": null,
+            "resolved": false,
+            "verify_dns": null,
+            "security": false
+          },
+          "expected": "Utiliser TCP lié à une politique SSL définie, avec options de vérification cohérentes",
+          "lines": [
+            183
+          ],
+          "explanation": "TLS exige une liaison TCP et SSL explicite. Identité et livraison opérationnelles hors portée.",
+          "origin": "reference",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/181",
+          "observed_value": {
+            "line": 182,
+            "syntax_key": "v1_loghost_options",
+            "key": "v1_loghost_options",
+            "semantic_key": "v1_loghost_options",
+            "fact_pointer": "/facts/144",
+            "resolved_value": {
+              "address": "10.110.0.40",
+              "channel": "loghost",
+              "facility": "local2",
+              "transport": "udp"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/182",
+          "observed_value": {
+            "line": 183,
+            "syntax_key": "v1_loghost_options",
+            "key": "v1_loghost_options",
+            "semantic_key": "v1_loghost_options",
+            "fact_pointer": "/facts/145",
+            "resolved_value": {
+              "address": "10.110.0.41",
+              "channel": "loghost",
+              "facility": "local2",
+              "transport": "udp"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-21",
+      "title": "Chiffrements du serveur SSH actif",
+      "status": "PASS",
+      "requirement": "Limiter explicitement aux AES CTR ou GCM du profil",
+      "reason": "La propriété configurée satisfait le critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Limiter explicitement aux AES CTR ou GCM du profil. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "https://www.scribd.com/document/742981864/NE9000-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "PASS",
+          "observed": [
+            "aes256_ctr",
+            "aes128_ctr"
+          ],
+          "expected": [
+            "aes128_ctr",
+            "aes256_ctr",
+            "aes192_ctr",
+            "aes128_gcm",
+            "aes256_gcm"
+          ],
+          "lines": [
+            134,
+            144,
+            156
+          ],
+          "explanation": "La propriété configurée satisfait le critère.",
+          "origin": "explicit",
+          "resolution": [
+            {
+              "value": [
+                "aes256_ctr",
+                "aes128_ctr"
+              ],
+              "origin": "explicit",
+              "lines": [
+                144
+              ],
+              "default": null
+            },
+            {
+              "value": true,
+              "origin": "derived",
+              "lines": [
+                134,
+                156
+              ],
+              "default": null
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/133",
+          "observed_value": {
+            "line": 134,
+            "syntax_key": "stelnet",
+            "key": "stelnet",
+            "semantic_key": "stelnet",
+            "fact_pointer": "/facts/101",
+            "resolved_value": true,
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/143",
+          "observed_value": {
+            "line": 144,
+            "syntax_key": "ssh_cipher",
+            "key": "ssh_cipher",
+            "semantic_key": "ssh_cipher",
+            "fact_pointer": "/facts/111",
+            "resolved_value": {
+              "algorithms": [
+                "aes256_ctr",
+                "aes128_ctr"
+              ]
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/155",
+          "observed_value": {
+            "line": 156,
+            "syntax_key": "v1_snetconf_off",
+            "key": "v1_snetconf_off",
+            "semantic_key": "v1_snetconf_off",
+            "fact_pointer": "/facts/121",
+            "resolved_value": {},
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-22",
+      "title": "Intégrité du serveur SSH actif",
+      "status": "PASS",
+      "requirement": "Limiter explicitement à SHA2-256 et SHA2-512",
+      "reason": "La propriété configurée satisfait le critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Limiter explicitement à SHA2-256 et SHA2-512. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "PASS",
+          "observed": [
+            "sha2_512",
+            "sha2_256"
+          ],
+          "expected": [
+            "sha2_256",
+            "sha2_512"
+          ],
+          "lines": [
+            134,
+            145,
+            156
+          ],
+          "explanation": "La propriété configurée satisfait le critère.",
+          "origin": "explicit",
+          "resolution": [
+            {
+              "value": [
+                "sha2_512",
+                "sha2_256"
+              ],
+              "origin": "explicit",
+              "lines": [
+                145
+              ],
+              "default": null
+            },
+            {
+              "value": true,
+              "origin": "derived",
+              "lines": [
+                134,
+                156
+              ],
+              "default": null
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/133",
+          "observed_value": {
+            "line": 134,
+            "syntax_key": "stelnet",
+            "key": "stelnet",
+            "semantic_key": "stelnet",
+            "fact_pointer": "/facts/101",
+            "resolved_value": true,
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/144",
+          "observed_value": {
+            "line": 145,
+            "syntax_key": "ssh_hmac",
+            "key": "ssh_hmac",
+            "semantic_key": "ssh_hmac",
+            "fact_pointer": "/facts/112",
+            "resolved_value": {
+              "algorithms": [
+                "sha2_512",
+                "sha2_256"
+              ]
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/155",
+          "observed_value": {
+            "line": 156,
+            "syntax_key": "v1_snetconf_off",
+            "key": "v1_snetconf_off",
+            "semantic_key": "v1_snetconf_off",
+            "fact_pointer": "/facts/121",
+            "resolved_value": {},
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-23",
+      "title": "Échange de clés du serveur SSH actif",
+      "status": "PASS",
+      "requirement": "Limiter explicitement à DH avec SHA2 ou ECDH NIST du profil",
+      "reason": "La propriété configurée satisfait le critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Limiter explicitement à DH avec SHA2 ou ECDH NIST du profil. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "PASS",
+          "observed": [
+            "dh_group_exchange_sha256"
+          ],
+          "expected": [
+            "dh_group_exchange_sha256",
+            "dh_group16_sha512",
+            "ecdh_sha2_nistp256",
+            "ecdh_sha2_nistp384",
+            "ecdh_sha2_nistp521"
+          ],
+          "lines": [
+            134,
+            146,
+            156
+          ],
+          "explanation": "La propriété configurée satisfait le critère.",
+          "origin": "explicit",
+          "resolution": [
+            {
+              "value": [
+                "dh_group_exchange_sha256"
+              ],
+              "origin": "explicit",
+              "lines": [
+                146
+              ],
+              "default": null
+            },
+            {
+              "value": true,
+              "origin": "derived",
+              "lines": [
+                134,
+                156
+              ],
+              "default": null
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/133",
+          "observed_value": {
+            "line": 134,
+            "syntax_key": "stelnet",
+            "key": "stelnet",
+            "semantic_key": "stelnet",
+            "fact_pointer": "/facts/101",
+            "resolved_value": true,
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/145",
+          "observed_value": {
+            "line": 146,
+            "syntax_key": "ssh_kex",
+            "key": "ssh_kex",
+            "semantic_key": "ssh_kex",
+            "fact_pointer": "/facts/113",
+            "resolved_value": {
+              "algorithms": [
+                "dh_group_exchange_sha256"
+              ]
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/155",
+          "observed_value": {
+            "line": 156,
+            "syntax_key": "v1_snetconf_off",
+            "key": "v1_snetconf_off",
+            "semantic_key": "v1_snetconf_off",
+            "fact_pointer": "/facts/121",
+            "resolved_value": {},
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-24",
+      "title": "Clés publiques du serveur SSH actif",
+      "status": "PASS",
+      "requirement": "Limiter explicitement à RSA SHA2-256 ou SHA2-512",
+      "reason": "La propriété configurée satisfait le critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Limiter explicitement à RSA SHA2-256 ou SHA2-512. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "PASS",
+          "observed": [
+            "rsa_sha2_256",
+            "rsa_sha2_512"
+          ],
+          "expected": [
+            "rsa_sha2_256",
+            "rsa_sha2_512"
+          ],
+          "lines": [
+            134,
+            147,
+            156
+          ],
+          "explanation": "La propriété configurée satisfait le critère.",
+          "origin": "explicit",
+          "resolution": [
+            {
+              "value": [
+                "rsa_sha2_256",
+                "rsa_sha2_512"
+              ],
+              "origin": "explicit",
+              "lines": [
+                147
+              ],
+              "default": null
+            },
+            {
+              "value": true,
+              "origin": "derived",
+              "lines": [
+                134,
+                156
+              ],
+              "default": null
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/133",
+          "observed_value": {
+            "line": 134,
+            "syntax_key": "stelnet",
+            "key": "stelnet",
+            "semantic_key": "stelnet",
+            "fact_pointer": "/facts/101",
+            "resolved_value": true,
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/146",
+          "observed_value": {
+            "line": 147,
+            "syntax_key": "ssh_publickey",
+            "key": "ssh_publickey",
+            "semantic_key": "ssh_publickey",
+            "fact_pointer": "/facts/114",
+            "resolved_value": {
+              "algorithms": [
+                "rsa_sha2_256",
+                "rsa_sha2_512"
+              ]
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/155",
+          "observed_value": {
+            "line": 156,
+            "syntax_key": "v1_snetconf_off",
+            "key": "v1_snetconf_off",
+            "semantic_key": "v1_snetconf_off",
+            "fact_pointer": "/facts/121",
+            "resolved_value": {},
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-25",
+      "title": "Accès SSH actif",
+      "status": "PASS",
+      "requirement": "Lier une ACL d’accès restrictive de la bonne famille",
+      "reason": "La propriété configurée satisfait le critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Lier une ACL d’accès restrictive de la bonne famille. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "ipv4",
+          "status": "PASS",
+          "observed": {
+            "acl": 2000,
+            "selective_permit": true,
+            "terminal_deny": true
+          },
+          "expected": "Lier une ACL d’accès restrictive de la bonne famille",
+          "lines": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            134,
+            141,
+            156
+          ],
+          "explanation": "La propriété configurée satisfait le critère.",
+          "origin": "reference",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/21",
+          "observed_value": {
+            "line": 22,
+            "syntax_key": "acl",
+            "key": "acl",
+            "semantic_key": "acl",
+            "fact_pointer": "/facts/11",
+            "resolved_value": {
+              "id": 2000
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/22",
+          "observed_value": {
+            "line": 23,
+            "syntax_key": "acl_rule",
+            "key": "acl_rule",
+            "semantic_key": "acl_rule",
+            "fact_pointer": "/facts/12",
+            "resolved_value": {
+              "id": 5,
+              "action": "permit",
+              "address": "10.110.0.20",
+              "wildcard": "0.0.0.0"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/23",
+          "observed_value": {
+            "line": 24,
+            "syntax_key": "acl_rule",
+            "key": "acl_rule",
+            "semantic_key": "acl_rule",
+            "fact_pointer": "/facts/13",
+            "resolved_value": {
+              "id": 10,
+              "action": "permit",
+              "address": "10.110.0.21",
+              "wildcard": "0.0.0.0"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/24",
+          "observed_value": {
+            "line": 25,
+            "syntax_key": "acl_rule",
+            "key": "acl_rule",
+            "semantic_key": "acl_rule",
+            "fact_pointer": "/facts/14",
+            "resolved_value": {
+              "id": 15,
+              "action": "permit",
+              "address": "172.31.10.20",
+              "wildcard": "0.0.0.0"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/25",
+          "observed_value": {
+            "line": 26,
+            "syntax_key": "acl_any",
+            "key": "acl_any",
+            "semantic_key": "acl_any",
+            "fact_pointer": "/facts/15",
+            "resolved_value": {
+              "id": 100,
+              "action": "deny"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/133",
+          "observed_value": {
+            "line": 134,
+            "syntax_key": "stelnet",
+            "key": "stelnet",
+            "semantic_key": "stelnet",
+            "fact_pointer": "/facts/101",
+            "resolved_value": true,
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/140",
+          "observed_value": {
+            "line": 141,
+            "syntax_key": "ssh_acl",
+            "key": "ssh_acl",
+            "semantic_key": "ssh_acl",
+            "fact_pointer": "/facts/108",
+            "resolved_value": {
+              "id": 2000
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/155",
+          "observed_value": {
+            "line": 156,
+            "syntax_key": "v1_snetconf_off",
+            "key": "v1_snetconf_off",
+            "semantic_key": "v1_snetconf_off",
+            "fact_pointer": "/facts/121",
+            "resolved_value": {},
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-26",
+      "title": "VTY avec shell",
+      "status": "FAIL",
+      "requirement": "Associer une ACL IPv4 restrictive en entrée",
+      "reason": "La protection requise est absente ou la valeur contrevient au critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Associer une ACL IPv4 restrictive en entrée. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration",
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "vty 0",
+          "status": "FAIL",
+          "observed": "Liaison absente",
+          "expected": "Associer une ACL IPv4 restrictive en entrée",
+          "lines": [
+            164
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "reference",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": true
+        },
+        {
+          "object": "vty 1",
+          "status": "FAIL",
+          "observed": "Liaison absente",
+          "expected": "Associer une ACL IPv4 restrictive en entrée",
+          "lines": [
+            164
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "reference",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": true
+        },
+        {
+          "object": "vty 2",
+          "status": "FAIL",
+          "observed": "Liaison absente",
+          "expected": "Associer une ACL IPv4 restrictive en entrée",
+          "lines": [
+            164
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "reference",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": true
+        },
+        {
+          "object": "vty 3",
+          "status": "FAIL",
+          "observed": "Liaison absente",
+          "expected": "Associer une ACL IPv4 restrictive en entrée",
+          "lines": [
+            164
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "reference",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": true
+        },
+        {
+          "object": "vty 4",
+          "status": "FAIL",
+          "observed": "Liaison absente",
+          "expected": "Associer une ACL IPv4 restrictive en entrée",
+          "lines": [
+            164
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "reference",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/163",
+          "observed_value": {
+            "line": 164,
+            "syntax_key": "vty",
+            "key": "vty",
+            "semantic_key": "vty",
+            "fact_pointer": "/facts/126",
+            "resolved_value": {
+              "first": 0,
+              "last": 4
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-27",
+      "title": "Écoute SSH active",
+      "status": "FAIL",
+      "requirement": "Restreindre l’écoute à des interfaces existantes, sans écoute générale",
+      "reason": "La protection requise est absente ou la valeur contrevient au critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Restreindre l’écoute à des interfaces existantes, sans écoute générale. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "ipv4",
+          "status": "FAIL",
+          "observed": {
+            "interfaces": [],
+            "all_interfaces": true
+          },
+          "expected": "Restreindre l’écoute à des interfaces existantes, sans écoute générale",
+          "lines": [
+            134,
+            139,
+            156
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "reference",
+          "resolution": [
+            {
+              "value": true,
+              "origin": "derived",
+              "lines": [
+                134,
+                156
+              ],
+              "default": null
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/133",
+          "observed_value": {
+            "line": 134,
+            "syntax_key": "stelnet",
+            "key": "stelnet",
+            "semantic_key": "stelnet",
+            "fact_pointer": "/facts/101",
+            "resolved_value": true,
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/138",
+          "observed_value": {
+            "line": 139,
+            "syntax_key": "ssh_source_all_positive",
+            "key": "ssh_source_all",
+            "semantic_key": "ssh_source_all",
+            "fact_pointer": "/facts/106",
+            "resolved_value": true,
+            "origin": "explicit",
+            "transformation": "activation → écoute générale vraie"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/155",
+          "observed_value": {
+            "line": 156,
+            "syntax_key": "v1_snetconf_off",
+            "key": "v1_snetconf_off",
+            "semantic_key": "v1_snetconf_off",
+            "fact_pointer": "/facts/121",
+            "resolved_value": {},
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-28",
+      "title": "Écoute de l’agent SNMP actif",
+      "status": "PASS",
+      "requirement": "Restreindre l’écoute à des interfaces existantes, sans écoute générale",
+      "reason": "La propriété configurée satisfait le critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Restreindre l’écoute à des interfaces existantes, sans écoute générale. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040114/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-02-System-Management"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "PASS",
+          "observed": {
+            "interfaces": [
+              "gigabitethernet0/1/1"
+            ],
+            "all_interfaces": false
+          },
+          "expected": "Restreindre l’écoute à des interfaces existantes, sans écoute générale",
+          "lines": [
+            72,
+            185,
+            187,
+            188
+          ],
+          "explanation": "La propriété configurée satisfait le critère.",
+          "origin": "reference",
+          "resolution": [
+            {
+              "value": true,
+              "origin": "explicit",
+              "lines": [
+                185
+              ],
+              "default": null
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/71",
+          "observed_value": {
+            "line": 72,
+            "syntax_key": "interface",
+            "key": "interface",
+            "semantic_key": "interface",
+            "fact_pointer": "/facts/50",
+            "resolved_value": {
+              "name": "GigabitEthernet0/1/1"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/184",
+          "observed_value": {
+            "line": 185,
+            "syntax_key": "snmp",
+            "key": "snmp",
+            "semantic_key": "snmp",
+            "fact_pointer": "/facts/146",
+            "resolved_value": true,
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/186",
+          "observed_value": {
+            "line": 187,
+            "syntax_key": "snmp_source_all",
+            "key": "snmp_source_all",
+            "semantic_key": "snmp_source_all",
+            "fact_pointer": "/facts/148",
+            "resolved_value": false,
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/187",
+          "observed_value": {
+            "line": 188,
+            "syntax_key": "snmp_source_interface",
+            "key": "snmp_source_interface",
+            "semantic_key": "snmp_source_interface",
+            "fact_pointer": "/facts/149",
+            "resolved_value": {
+              "name": "GigabitEthernet0/1/1"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-29",
+      "title": "Serveur NTP activé",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Éviter toute écoute générale, accepter l’absence native d’écoute ou une interface définie",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Éviter toute écoute générale, accepter l’absence native d’écoute ou une interface définie. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040114/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-02-System-Management"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Service inactif",
+          "expected": "Éviter toute écoute générale, accepter l’absence native d’écoute ou une interface définie",
+          "lines": [
+            170
+          ],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "explicit",
+          "resolution": [
+            {
+              "value": false,
+              "origin": "explicit",
+              "lines": [
+                170
+              ],
+              "default": null
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/169",
+          "observed_value": {
+            "line": 170,
+            "syntax_key": "ntp_server_disabled",
+            "key": "ntp_server_enabled",
+            "semantic_key": "ntp_server_enabled",
+            "fact_pointer": "/facts/131",
+            "resolved_value": false,
+            "origin": "explicit",
+            "transformation": "désactivation → serveur NTP actif faux"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-30",
+      "title": "Sources temporelles",
+      "status": "PASS",
+      "requirement": "Disposer d’au moins une association distante non locale valide",
+      "reason": "La propriété configurée satisfait le critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Disposer d’au moins une association distante non locale valide. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040114/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-02-System-Management"
+      ],
+      "aggregation_logic": "exists",
+      "objects": [
+        {
+          "object": {
+            "destination": "10.110.0.30",
+            "vpn": null,
+            "association": "ntp_server_plain"
+          },
+          "status": "PASS",
+          "observed": "10.110.0.30",
+          "expected": "Disposer d’au moins une association distante non locale valide",
+          "lines": [
+            172
+          ],
+          "explanation": "La propriété configurée satisfait le critère.",
+          "origin": "derived",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": true
+        },
+        {
+          "object": {
+            "destination": "10.110.0.31",
+            "vpn": null,
+            "association": "ntp_server_plain"
+          },
+          "status": "PASS",
+          "observed": "10.110.0.31",
+          "expected": "Disposer d’au moins une association distante non locale valide",
+          "lines": [
+            173
+          ],
+          "explanation": "La propriété configurée satisfait le critère.",
+          "origin": "derived",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/171",
+          "observed_value": {
+            "line": 172,
+            "syntax_key": "ntp_server_plain",
+            "key": "ntp_server_plain",
+            "semantic_key": "ntp_server_plain",
+            "fact_pointer": "/facts/133",
+            "resolved_value": {
+              "address": "10.110.0.30"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/172",
+          "observed_value": {
+            "line": 173,
+            "syntax_key": "ntp_server_plain",
+            "key": "ntp_server_plain",
+            "semantic_key": "ntp_server_plain",
+            "fact_pointer": "/facts/134",
+            "resolved_value": {
+              "address": "10.110.0.31"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-31",
+      "title": "Serveur NTP en écoute ou associations clientes",
+      "status": "FAIL",
+      "requirement": "Restreindre les pairs par une ACL peer et les accès serveur par une ACL de service restrictive",
+      "reason": "La protection requise est absente ou la valeur contrevient au critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Restreindre les pairs par une ACL peer et les accès serveur par une ACL de service restrictive. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040114/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-02-System-Management",
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services",
+        "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": {
+            "role": "peer",
+            "address": "10.110.0.30",
+            "vpn": null
+          },
+          "status": "FAIL",
+          "observed": {
+            "levels": [
+              "limited"
+            ],
+            "peer_authorized": false,
+            "family": "ipv4"
+          },
+          "expected": "Restreindre les pairs par une ACL peer et les accès serveur par une ACL de service restrictive",
+          "lines": [
+            172,
+            174
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "reference",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": true
+        },
+        {
+          "object": {
+            "role": "peer",
+            "address": "10.110.0.31",
+            "vpn": null
+          },
+          "status": "FAIL",
+          "observed": {
+            "levels": [
+              "limited"
+            ],
+            "peer_authorized": false,
+            "family": "ipv4"
+          },
+          "expected": "Restreindre les pairs par une ACL peer et les accès serveur par une ACL de service restrictive",
+          "lines": [
+            173,
+            174
+          ],
+          "explanation": "La protection requise est absente ou la valeur contrevient au critère.",
+          "origin": "reference",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/171",
+          "observed_value": {
+            "line": 172,
+            "syntax_key": "ntp_server_plain",
+            "key": "ntp_server_plain",
+            "semantic_key": "ntp_server_plain",
+            "fact_pointer": "/facts/133",
+            "resolved_value": {
+              "address": "10.110.0.30"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/172",
+          "observed_value": {
+            "line": 173,
+            "syntax_key": "ntp_server_plain",
+            "key": "ntp_server_plain",
+            "semantic_key": "ntp_server_plain",
+            "fact_pointer": "/facts/134",
+            "resolved_value": {
+              "address": "10.110.0.31"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/173",
+          "observed_value": {
+            "line": 174,
+            "syntax_key": "v1_ntp_aux_acl",
+            "key": "v1_ntp_aux_acl",
+            "semantic_key": "v1_ntp_aux_acl",
+            "fact_pointer": "/facts/135",
+            "resolved_value": {
+              "mode": "limited",
+              "id": 2001
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-32",
+      "title": "Blocage des utilisateurs USM",
+      "status": "PASS",
+      "requirement": "Activer le blocage après au plus 5 échecs sur une fenêtre d’au moins 5 minutes",
+      "reason": "La propriété configurée satisfait le critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Activer le blocage après au plus 5 échecs sur une fenêtre d’au moins 5 minutes. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040114/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-02-System-Management"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "PASS",
+          "observed": {
+            "enabled": true,
+            "attempts": 5,
+            "minutes": 5
+          },
+          "expected": "Activer le blocage après au plus 5 échecs sur une fenêtre d’au moins 5 minutes",
+          "lines": [
+            192
+          ],
+          "explanation": "La propriété configurée satisfait le critère.",
+          "origin": "documented_default",
+          "resolution": [
+            {
+              "value": true,
+              "origin": "documented_default",
+              "lines": [],
+              "default": "usm_block"
+            },
+            {
+              "value": 5,
+              "origin": "documented_default",
+              "lines": [],
+              "default": "usm_count"
+            },
+            {
+              "value": 5,
+              "origin": "documented_default",
+              "lines": [],
+              "default": "usm_window"
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/191",
+          "observed_value": {
+            "line": 192,
+            "syntax_key": "v1_usm_inline",
+            "key": "v1_usm_inline",
+            "semantic_key": "v1_usm_inline",
+            "fact_pointer": "/facts/155",
+            "resolved_value": {
+              "name": "nms10",
+              "group": "NMS-GROUP",
+              "auth": "sha2-256"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-33",
+      "title": "Verrouillage des utilisateurs USM",
+      "status": "PASS",
+      "requirement": "Activer le blocage pour au moins 5 minutes",
+      "reason": "La propriété configurée satisfait le critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Activer le blocage pour au moins 5 minutes. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040114/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-02-System-Management"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "PASS",
+          "observed": {
+            "enabled": true,
+            "minutes": 5
+          },
+          "expected": "Activer le blocage pour au moins 5 minutes",
+          "lines": [
+            192
+          ],
+          "explanation": "La propriété configurée satisfait le critère.",
+          "origin": "documented_default",
+          "resolution": [
+            {
+              "value": true,
+              "origin": "documented_default",
+              "lines": [],
+              "default": "usm_block"
+            },
+            {
+              "value": 5,
+              "origin": "documented_default",
+              "lines": [],
+              "default": "usm_duration"
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/191",
+          "observed_value": {
+            "line": 192,
+            "syntax_key": "v1_usm_inline",
+            "key": "v1_usm_inline",
+            "semantic_key": "v1_usm_inline",
+            "fact_pointer": "/facts/155",
+            "resolved_value": {
+              "name": "nms10",
+              "group": "NMS-GROUP",
+              "auth": "sha2-256"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-34",
+      "title": "Secrets SNMPv3",
+      "status": "PASS",
+      "requirement": "Configurer un minimum de 8 caractères ou plus",
+      "reason": "La propriété configurée satisfait le critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Configurer un minimum de 8 caractères ou plus. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040114/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-02-System-Management",
+        "https://www.rfc-editor.org/rfc/rfc3414.html"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "PASS",
+          "observed": 8,
+          "expected": "Configurer un minimum de 8 caractères ou plus",
+          "lines": [
+            185,
+            189
+          ],
+          "explanation": "La propriété configurée satisfait le critère.",
+          "origin": "explicit",
+          "resolution": [
+            {
+              "value": 8,
+              "origin": "explicit",
+              "lines": [
+                189
+              ],
+              "default": null
+            },
+            {
+              "value": true,
+              "origin": "explicit",
+              "lines": [
+                185
+              ],
+              "default": null
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/184",
+          "observed_value": {
+            "line": 185,
+            "syntax_key": "snmp",
+            "key": "snmp",
+            "semantic_key": "snmp",
+            "fact_pointer": "/facts/146",
+            "resolved_value": true,
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/188",
+          "observed_value": {
+            "line": 189,
+            "syntax_key": "v1_usm_password_min",
+            "key": "v1_usm_password_min",
+            "semantic_key": "v1_usm_password_min",
+            "fact_pointer": "/facts/151",
+            "resolved_value": {
+              "count": 8
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-35",
+      "title": "Utilisateurs SSH",
+      "status": "UNKNOWN",
+      "requirement": "Déclarer une méthode à clé ou combinée, exclure DSA et les choix non bornés",
+      "reason": "Comptes autorisés à employer le mot de passe seul. Le rôle ou le dimensionnement attendu ne figure pas dans les déclarations.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Déclarer une méthode à clé ou combinée, exclure DSA et les choix non bornés. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "audit10",
+          "status": "UNKNOWN",
+          "observed": "password",
+          "expected": "Déclarer une méthode à clé ou combinée, exclure DSA et les choix non bornés",
+          "lines": [
+            134,
+            136,
+            137,
+            138,
+            156
+          ],
+          "explanation": "Comptes autorisés à employer le mot de passe seul. Le rôle ou le dimensionnement attendu ne figure pas dans les déclarations.",
+          "origin": "derived",
+          "resolution": [
+            {
+              "value": true,
+              "origin": "derived",
+              "lines": [
+                134,
+                156
+              ],
+              "default": null
+            }
+          ],
+          "missing_external": "Comptes autorisés à employer le mot de passe seul",
+          "comparison_executed": false
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/133",
+          "observed_value": {
+            "line": 134,
+            "syntax_key": "stelnet",
+            "key": "stelnet",
+            "semantic_key": "stelnet",
+            "fact_pointer": "/facts/101",
+            "resolved_value": true,
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/135",
+          "observed_value": {
+            "line": 136,
+            "syntax_key": "ssh_user",
+            "key": "ssh_user",
+            "semantic_key": "ssh_user",
+            "fact_pointer": "/facts/103",
+            "resolved_value": {
+              "name": "audit10"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/136",
+          "observed_value": {
+            "line": 137,
+            "syntax_key": "ssh_user_auth",
+            "key": "ssh_user_auth",
+            "semantic_key": "ssh_user_auth",
+            "fact_pointer": "/facts/104",
+            "resolved_value": {
+              "name": "audit10",
+              "mode": "password"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/137",
+          "observed_value": {
+            "line": 138,
+            "syntax_key": "ssh_user_service",
+            "key": "ssh_user_service",
+            "semantic_key": "ssh_user_service",
+            "fact_pointer": "/facts/105",
+            "resolved_value": {
+              "name": "audit10",
+              "service": "stelnet"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/155",
+          "observed_value": {
+            "line": 156,
+            "syntax_key": "v1_snetconf_off",
+            "key": "v1_snetconf_off",
+            "semantic_key": "v1_snetconf_off",
+            "fact_pointer": "/facts/121",
+            "resolved_value": {},
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "MP-38",
+      "title": "Chemins NETCONF activés",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Utiliser SSH avec une ACL restrictive et une écoute dédiée, indépendamment du numéro de port",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Utiliser SSH avec une ACL restrictive et une écoute dédiée, indépendamment du numéro de port. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040114/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-02-System-Management"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Aucun chemin NETCONF actif",
+          "expected": "Utiliser SSH avec une ACL restrictive et une écoute dédiée, indépendamment du numéro de port",
+          "lines": [
+            156
+          ],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "derived",
+          "resolution": [
+            {
+              "value": false,
+              "origin": "derived",
+              "lines": [
+                156
+              ],
+              "default": null
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/155",
+          "observed_value": {
+            "line": 156,
+            "syntax_key": "v1_snetconf_off",
+            "key": "v1_snetconf_off",
+            "semantic_key": "v1_snetconf_off",
+            "fact_pointer": "/facts/121",
+            "resolved_value": {},
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "CP-03",
+      "title": "Pairs activés en IPv4 multicast",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Imposer une limite positive contraignante, sans alert-only",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Imposer une limite positive contraignante, sans alert-only. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Imposer une limite positive contraignante, sans alert-only",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "CP-04",
+      "title": "Import des pairs IPv4 multicast",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Résoudre un filtre d’import restrictif",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Résoudre un filtre d’import restrictif. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services",
+        "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Résoudre un filtre d’import restrictif",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "CP-05",
+      "title": "Export des pairs IPv4 multicast",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Résoudre un filtre d’export restrictif",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Résoudre un filtre d’export restrictif. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services",
+        "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Résoudre un filtre d’export restrictif",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "CP-06",
+      "title": "DCN actif sur interface",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Utiliser HMAC-SHA256 pour OSPF DCN",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Utiliser HMAC-SHA256 pour OSPF DCN. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736040114/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-02-System-Management"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Utiliser HMAC-SHA256 pour OSPF DCN",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "CP-09",
+      "title": "Voisins PIM-SM",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Vérifier la restriction des voisins si elle est configurée ou requise",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Vérifier la restriction des voisins si elle est configurée ou requise. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services",
+        "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Vérifier la restriction des voisins si elle est configurée ou requise",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "CP-11",
+      "title": "Join PIM-SM",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Vérifier un filtre Join sélectif si configuré ou requis",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Vérifier un filtre Join sélectif si configuré ou requis. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Vérifier un filtre Join sélectif si configuré ou requis",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "CP-12",
+      "title": "RP PIM local",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Vérifier le filtre Register si configuré ou requis",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Vérifier le filtre Register si configuré ou requis. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Vérifier le filtre Register si configuré ou requis",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "CP-14",
+      "title": "Import SA des pairs MSDP",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Vérifier la sélectivité de la politique SA entrante",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Vérifier la sélectivité de la politique SA entrante. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Vérifier la sélectivité de la politique SA entrante",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "CP-15",
+      "title": "Export SA des pairs MSDP",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Vérifier la politique SA sortante configurée et identifier les frontières externes",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Vérifier la politique SA sortante configurée et identifier les frontières externes. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Vérifier la politique SA sortante configurée et identifier les frontières externes",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "CP-16",
+      "title": "Cache SA par pair MSDP",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Exiger un plafond positif compatible avec les ressources",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Exiger un plafond positif compatible avec les ressources. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Exiger un plafond positif compatible avec les ressources",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "CP-17",
+      "title": "Groupes IGMP sur interface active",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Résoudre la restriction de groupes si configurée ou requise",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Résoudre la restriction de groupes si configurée ou requise. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services",
+        "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Résoudre la restriction de groupes si configurée ou requise",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "CP-20",
+      "title": "Groupes MLD sur interface active",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Résoudre une restriction IPv6 si configurée ou requise",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Résoudre une restriction IPv6 si configurée ou requise. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Résoudre une restriction IPv6 si configurée ou requise",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "CP-23",
+      "title": "Redistributions OSPF",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Filtrer chaque redistribution par ACL d’export ou politique sélective",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Filtrer chaque redistribution par ACL d’export ou politique sélective. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services",
+        "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Filtrer chaque redistribution par ACL d’export ou politique sélective",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "CP-24",
+      "title": "Export vers les pairs BGP IPv4 unicast activés",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Appliquer une restriction sélective de famille ou par pair",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Appliquer une restriction sélective de famille ou par pair. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services",
+        "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Appliquer une restriction sélective de famille ou par pair",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "CP-25",
+      "title": "Whitelist de politique CPU définie",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Restreindre les exemptions par une ACL sélective",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Restreindre les exemptions par une ACL sélective. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services",
+        "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Restreindre les exemptions par une ACL sélective",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "CP-26",
+      "title": "Blacklist de politique CPU définie",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Sélectionner des sources à bloquer par une ACL exploitable",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Sélectionner des sources à bloquer par une ACL exploitable. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services",
+        "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Sélectionner des sources à bloquer par une ACL exploitable",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "CP-27",
+      "title": "Flux utilisateur dans chaque politique CPU",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Garantir une identité de flux unique et une ACL sélective",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Garantir une identité de flux unique et une ACL sélective. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services",
+        "https://www.scribd.com/document/736040080/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-01-Basic-Configuration"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Garantir une identité de flux unique et une ACL sélective",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "DP-01",
+      "title": "Ports physiques administrativement ouverts",
+      "status": "UNKNOWN",
+      "requirement": "Fermer tout port inutilisé",
+      "reason": "Inventaire des ports physiquement inutilisés. Le rôle ou le dimensionnement attendu ne figure pas dans les déclarations.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Fermer tout port inutilisé. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736277566/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-04-Interface-and-Data-Link"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "Ethernet0/0/0",
+          "status": "UNKNOWN",
+          "observed": "ouverture possible",
+          "expected": "Fermer tout port inutilisé",
+          "lines": [
+            66,
+            68
+          ],
+          "explanation": "Inventaire des ports physiquement inutilisés. Le rôle ou le dimensionnement attendu ne figure pas dans les déclarations.",
+          "origin": "explicit",
+          "resolution": [],
+          "missing_external": "Inventaire des ports physiquement inutilisés",
+          "comparison_executed": false
+        },
+        {
+          "object": "GigabitEthernet0/1/1",
+          "status": "UNKNOWN",
+          "observed": "ouverture possible",
+          "expected": "Fermer tout port inutilisé",
+          "lines": [
+            72,
+            74
+          ],
+          "explanation": "Inventaire des ports physiquement inutilisés. Le rôle ou le dimensionnement attendu ne figure pas dans les déclarations.",
+          "origin": "explicit",
+          "resolution": [],
+          "missing_external": "Inventaire des ports physiquement inutilisés",
+          "comparison_executed": false
+        },
+        {
+          "object": "GigabitEthernet0/1/2",
+          "status": "UNKNOWN",
+          "observed": "ouverture possible",
+          "expected": "Fermer tout port inutilisé",
+          "lines": [
+            85,
+            87
+          ],
+          "explanation": "Inventaire des ports physiquement inutilisés. Le rôle ou le dimensionnement attendu ne figure pas dans les déclarations.",
+          "origin": "explicit",
+          "resolution": [],
+          "missing_external": "Inventaire des ports physiquement inutilisés",
+          "comparison_executed": false
+        },
+        {
+          "object": "GigabitEthernet0/1/3",
+          "status": "UNKNOWN",
+          "observed": "ouverture possible",
+          "expected": "Fermer tout port inutilisé",
+          "lines": [
+            92,
+            94
+          ],
+          "explanation": "Inventaire des ports physiquement inutilisés. Le rôle ou le dimensionnement attendu ne figure pas dans les déclarations.",
+          "origin": "explicit",
+          "resolution": [],
+          "missing_external": "Inventaire des ports physiquement inutilisés",
+          "comparison_executed": false
+        },
+        {
+          "object": "GigabitEthernet0/1/4",
+          "status": "UNKNOWN",
+          "observed": "ouverture possible",
+          "expected": "Fermer tout port inutilisé",
+          "lines": [
+            99,
+            101
+          ],
+          "explanation": "Inventaire des ports physiquement inutilisés. Le rôle ou le dimensionnement attendu ne figure pas dans les déclarations.",
+          "origin": "explicit",
+          "resolution": [],
+          "missing_external": "Inventaire des ports physiquement inutilisés",
+          "comparison_executed": false
+        },
+        {
+          "object": "GigabitEthernet0/1/5",
+          "status": "UNKNOWN",
+          "observed": "ouverture possible",
+          "expected": "Fermer tout port inutilisé",
+          "lines": [
+            106,
+            108
+          ],
+          "explanation": "Inventaire des ports physiquement inutilisés. Le rôle ou le dimensionnement attendu ne figure pas dans les déclarations.",
+          "origin": "explicit",
+          "resolution": [],
+          "missing_external": "Inventaire des ports physiquement inutilisés",
+          "comparison_executed": false
+        },
+        {
+          "object": "GigabitEthernet0/1/6",
+          "status": "UNKNOWN",
+          "observed": "ouverture possible",
+          "expected": "Fermer tout port inutilisé",
+          "lines": [
+            113,
+            115
+          ],
+          "explanation": "Inventaire des ports physiquement inutilisés. Le rôle ou le dimensionnement attendu ne figure pas dans les déclarations.",
+          "origin": "explicit",
+          "resolution": [],
+          "missing_external": "Inventaire des ports physiquement inutilisés",
+          "comparison_executed": false
+        },
+        {
+          "object": "GigabitEthernet0/1/7",
+          "status": "PASS",
+          "observed": "shutdown",
+          "expected": "Fermer tout port inutilisé",
+          "lines": [
+            120,
+            122
+          ],
+          "explanation": "La propriété configurée satisfait le critère.",
+          "origin": "explicit",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": true
+        },
+        {
+          "object": "GigabitEthernet0/1/8",
+          "status": "PASS",
+          "observed": "shutdown",
+          "expected": "Fermer tout port inutilisé",
+          "lines": [
+            124,
+            126
+          ],
+          "explanation": "La propriété configurée satisfait le critère.",
+          "origin": "explicit",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/65",
+          "observed_value": {
+            "line": 66,
+            "syntax_key": "interface",
+            "key": "interface",
+            "semantic_key": "interface",
+            "fact_pointer": "/facts/44",
+            "resolved_value": {
+              "name": "Ethernet0/0/0"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/67",
+          "observed_value": {
+            "line": 68,
+            "syntax_key": "shutdown_undo",
+            "key": "shutdown_undo",
+            "semantic_key": "shutdown_undo",
+            "fact_pointer": "/facts/46",
+            "resolved_value": true,
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/71",
+          "observed_value": {
+            "line": 72,
+            "syntax_key": "interface",
+            "key": "interface",
+            "semantic_key": "interface",
+            "fact_pointer": "/facts/50",
+            "resolved_value": {
+              "name": "GigabitEthernet0/1/1"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/73",
+          "observed_value": {
+            "line": 74,
+            "syntax_key": "shutdown_undo",
+            "key": "shutdown_undo",
+            "semantic_key": "shutdown_undo",
+            "fact_pointer": "/facts/52",
+            "resolved_value": true,
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/84",
+          "observed_value": {
+            "line": 85,
+            "syntax_key": "interface",
+            "key": "interface",
+            "semantic_key": "interface",
+            "fact_pointer": "/facts/60",
+            "resolved_value": {
+              "name": "GigabitEthernet0/1/2"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/86",
+          "observed_value": {
+            "line": 87,
+            "syntax_key": "shutdown_undo",
+            "key": "shutdown_undo",
+            "semantic_key": "shutdown_undo",
+            "fact_pointer": "/facts/62",
+            "resolved_value": true,
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/91",
+          "observed_value": {
+            "line": 92,
+            "syntax_key": "interface",
+            "key": "interface",
+            "semantic_key": "interface",
+            "fact_pointer": "/facts/66",
+            "resolved_value": {
+              "name": "GigabitEthernet0/1/3"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/93",
+          "observed_value": {
+            "line": 94,
+            "syntax_key": "shutdown_undo",
+            "key": "shutdown_undo",
+            "semantic_key": "shutdown_undo",
+            "fact_pointer": "/facts/68",
+            "resolved_value": true,
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/98",
+          "observed_value": {
+            "line": 99,
+            "syntax_key": "interface",
+            "key": "interface",
+            "semantic_key": "interface",
+            "fact_pointer": "/facts/72",
+            "resolved_value": {
+              "name": "GigabitEthernet0/1/4"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/100",
+          "observed_value": {
+            "line": 101,
+            "syntax_key": "shutdown_undo",
+            "key": "shutdown_undo",
+            "semantic_key": "shutdown_undo",
+            "fact_pointer": "/facts/74",
+            "resolved_value": true,
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/105",
+          "observed_value": {
+            "line": 106,
+            "syntax_key": "interface",
+            "key": "interface",
+            "semantic_key": "interface",
+            "fact_pointer": "/facts/78",
+            "resolved_value": {
+              "name": "GigabitEthernet0/1/5"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/107",
+          "observed_value": {
+            "line": 108,
+            "syntax_key": "shutdown_undo",
+            "key": "shutdown_undo",
+            "semantic_key": "shutdown_undo",
+            "fact_pointer": "/facts/80",
+            "resolved_value": true,
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/112",
+          "observed_value": {
+            "line": 113,
+            "syntax_key": "interface",
+            "key": "interface",
+            "semantic_key": "interface",
+            "fact_pointer": "/facts/84",
+            "resolved_value": {
+              "name": "GigabitEthernet0/1/6"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/114",
+          "observed_value": {
+            "line": 115,
+            "syntax_key": "shutdown_undo",
+            "key": "shutdown_undo",
+            "semantic_key": "shutdown_undo",
+            "fact_pointer": "/facts/86",
+            "resolved_value": true,
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/119",
+          "observed_value": {
+            "line": 120,
+            "syntax_key": "interface",
+            "key": "interface",
+            "semantic_key": "interface",
+            "fact_pointer": "/facts/90",
+            "resolved_value": {
+              "name": "GigabitEthernet0/1/7"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/121",
+          "observed_value": {
+            "line": 122,
+            "syntax_key": "shutdown",
+            "key": "shutdown_undo",
+            "semantic_key": "shutdown_undo",
+            "fact_pointer": "/facts/92",
+            "resolved_value": false,
+            "origin": "explicit",
+            "transformation": "fermeture administrative → état ouvert faux"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/123",
+          "observed_value": {
+            "line": 124,
+            "syntax_key": "interface",
+            "key": "interface",
+            "semantic_key": "interface",
+            "fact_pointer": "/facts/93",
+            "resolved_value": {
+              "name": "GigabitEthernet0/1/8"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/125",
+          "observed_value": {
+            "line": 126,
+            "syntax_key": "shutdown",
+            "key": "shutdown_undo",
+            "semantic_key": "shutdown_undo",
+            "fact_pointer": "/facts/95",
+            "resolved_value": false,
+            "origin": "explicit",
+            "transformation": "fermeture administrative → état ouvert faux"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "DP-03",
+      "title": "Interfaces avec filtrage entrant ou rôle externe possible",
+      "status": "UNKNOWN",
+      "requirement": "Démontrer une classification par ACL et une action de rejet effective sur la chaîne configurée",
+      "reason": "Interfaces de frontière et flux à rejeter. Le rôle ou le dimensionnement attendu ne figure pas dans les déclarations.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Démontrer une classification par ACL et une action de rejet effective sur la chaîne configurée. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services",
+        "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "Ethernet0/0/0",
+          "status": "UNKNOWN",
+          "observed": "Aucune politique entrante déclarée",
+          "expected": "Démontrer une classification par ACL et une action de rejet effective sur la chaîne configurée",
+          "lines": [
+            66
+          ],
+          "explanation": "Interfaces de frontière et flux à rejeter. Le rôle ou le dimensionnement attendu ne figure pas dans les déclarations.",
+          "origin": "explicit",
+          "resolution": [],
+          "missing_external": "Interfaces de frontière et flux à rejeter",
+          "comparison_executed": false
+        },
+        {
+          "object": "GigabitEthernet0/1/1",
+          "status": "UNKNOWN",
+          "observed": "Aucune politique entrante déclarée",
+          "expected": "Démontrer une classification par ACL et une action de rejet effective sur la chaîne configurée",
+          "lines": [
+            72
+          ],
+          "explanation": "Interfaces de frontière et flux à rejeter. Le rôle ou le dimensionnement attendu ne figure pas dans les déclarations.",
+          "origin": "explicit",
+          "resolution": [],
+          "missing_external": "Interfaces de frontière et flux à rejeter",
+          "comparison_executed": false
+        },
+        {
+          "object": "GigabitEthernet0/1/2",
+          "status": "UNKNOWN",
+          "observed": "Aucune politique entrante déclarée",
+          "expected": "Démontrer une classification par ACL et une action de rejet effective sur la chaîne configurée",
+          "lines": [
+            85
+          ],
+          "explanation": "Interfaces de frontière et flux à rejeter. Le rôle ou le dimensionnement attendu ne figure pas dans les déclarations.",
+          "origin": "explicit",
+          "resolution": [],
+          "missing_external": "Interfaces de frontière et flux à rejeter",
+          "comparison_executed": false
+        },
+        {
+          "object": "GigabitEthernet0/1/3",
+          "status": "UNKNOWN",
+          "observed": "Aucune politique entrante déclarée",
+          "expected": "Démontrer une classification par ACL et une action de rejet effective sur la chaîne configurée",
+          "lines": [
+            92
+          ],
+          "explanation": "Interfaces de frontière et flux à rejeter. Le rôle ou le dimensionnement attendu ne figure pas dans les déclarations.",
+          "origin": "explicit",
+          "resolution": [],
+          "missing_external": "Interfaces de frontière et flux à rejeter",
+          "comparison_executed": false
+        },
+        {
+          "object": "GigabitEthernet0/1/4",
+          "status": "UNKNOWN",
+          "observed": "Aucune politique entrante déclarée",
+          "expected": "Démontrer une classification par ACL et une action de rejet effective sur la chaîne configurée",
+          "lines": [
+            99
+          ],
+          "explanation": "Interfaces de frontière et flux à rejeter. Le rôle ou le dimensionnement attendu ne figure pas dans les déclarations.",
+          "origin": "explicit",
+          "resolution": [],
+          "missing_external": "Interfaces de frontière et flux à rejeter",
+          "comparison_executed": false
+        },
+        {
+          "object": "GigabitEthernet0/1/5",
+          "status": "UNKNOWN",
+          "observed": "Aucune politique entrante déclarée",
+          "expected": "Démontrer une classification par ACL et une action de rejet effective sur la chaîne configurée",
+          "lines": [
+            106
+          ],
+          "explanation": "Interfaces de frontière et flux à rejeter. Le rôle ou le dimensionnement attendu ne figure pas dans les déclarations.",
+          "origin": "explicit",
+          "resolution": [],
+          "missing_external": "Interfaces de frontière et flux à rejeter",
+          "comparison_executed": false
+        },
+        {
+          "object": "GigabitEthernet0/1/6",
+          "status": "UNKNOWN",
+          "observed": "Aucune politique entrante déclarée",
+          "expected": "Démontrer une classification par ACL et une action de rejet effective sur la chaîne configurée",
+          "lines": [
+            113
+          ],
+          "explanation": "Interfaces de frontière et flux à rejeter. Le rôle ou le dimensionnement attendu ne figure pas dans les déclarations.",
+          "origin": "explicit",
+          "resolution": [],
+          "missing_external": "Interfaces de frontière et flux à rejeter",
+          "comparison_executed": false
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/65",
+          "observed_value": {
+            "line": 66,
+            "syntax_key": "interface",
+            "key": "interface",
+            "semantic_key": "interface",
+            "fact_pointer": "/facts/44",
+            "resolved_value": {
+              "name": "Ethernet0/0/0"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/71",
+          "observed_value": {
+            "line": 72,
+            "syntax_key": "interface",
+            "key": "interface",
+            "semantic_key": "interface",
+            "fact_pointer": "/facts/50",
+            "resolved_value": {
+              "name": "GigabitEthernet0/1/1"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/84",
+          "observed_value": {
+            "line": 85,
+            "syntax_key": "interface",
+            "key": "interface",
+            "semantic_key": "interface",
+            "fact_pointer": "/facts/60",
+            "resolved_value": {
+              "name": "GigabitEthernet0/1/2"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/91",
+          "observed_value": {
+            "line": 92,
+            "syntax_key": "interface",
+            "key": "interface",
+            "semantic_key": "interface",
+            "fact_pointer": "/facts/66",
+            "resolved_value": {
+              "name": "GigabitEthernet0/1/3"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/98",
+          "observed_value": {
+            "line": 99,
+            "syntax_key": "interface",
+            "key": "interface",
+            "semantic_key": "interface",
+            "fact_pointer": "/facts/72",
+            "resolved_value": {
+              "name": "GigabitEthernet0/1/4"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/105",
+          "observed_value": {
+            "line": 106,
+            "syntax_key": "interface",
+            "key": "interface",
+            "semantic_key": "interface",
+            "fact_pointer": "/facts/78",
+            "resolved_value": {
+              "name": "GigabitEthernet0/1/5"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/112",
+          "observed_value": {
+            "line": 113,
+            "syntax_key": "interface",
+            "key": "interface",
+            "semantic_key": "interface",
+            "fact_pointer": "/facts/84",
+            "resolved_value": {
+              "name": "GigabitEthernet0/1/6"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "DP-04",
+      "title": "Diffusion ARP sur liens IPv4",
+      "status": "UNKNOWN",
+      "requirement": "Vérifier un plafond positif dans la portée applicable",
+      "reason": "Capacité ARP du segment. Le rôle ou le dimensionnement attendu ne figure pas dans les déclarations.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Vérifier un plafond positif dans la portée applicable. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "Ethernet0/0/0",
+          "status": "UNKNOWN",
+          "observed": {
+            "maximum": null
+          },
+          "expected": "Vérifier un plafond positif dans la portée applicable",
+          "lines": [
+            66,
+            68,
+            70
+          ],
+          "explanation": "Capacité ARP du segment. Le rôle ou le dimensionnement attendu ne figure pas dans les déclarations.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": "Capacité ARP du segment",
+          "comparison_executed": false
+        },
+        {
+          "object": "GigabitEthernet0/1/1",
+          "status": "UNKNOWN",
+          "observed": {
+            "maximum": null
+          },
+          "expected": "Vérifier un plafond positif dans la portée applicable",
+          "lines": [
+            72,
+            74,
+            75
+          ],
+          "explanation": "Capacité ARP du segment. Le rôle ou le dimensionnement attendu ne figure pas dans les déclarations.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": "Capacité ARP du segment",
+          "comparison_executed": false
+        },
+        {
+          "object": "GigabitEthernet0/1/2",
+          "status": "UNKNOWN",
+          "observed": {
+            "maximum": null
+          },
+          "expected": "Vérifier un plafond positif dans la portée applicable",
+          "lines": [
+            85,
+            87,
+            88
+          ],
+          "explanation": "Capacité ARP du segment. Le rôle ou le dimensionnement attendu ne figure pas dans les déclarations.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": "Capacité ARP du segment",
+          "comparison_executed": false
+        },
+        {
+          "object": "GigabitEthernet0/1/3",
+          "status": "UNKNOWN",
+          "observed": {
+            "maximum": null
+          },
+          "expected": "Vérifier un plafond positif dans la portée applicable",
+          "lines": [
+            92,
+            94,
+            95
+          ],
+          "explanation": "Capacité ARP du segment. Le rôle ou le dimensionnement attendu ne figure pas dans les déclarations.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": "Capacité ARP du segment",
+          "comparison_executed": false
+        },
+        {
+          "object": "GigabitEthernet0/1/4",
+          "status": "UNKNOWN",
+          "observed": {
+            "maximum": null
+          },
+          "expected": "Vérifier un plafond positif dans la portée applicable",
+          "lines": [
+            99,
+            101,
+            102
+          ],
+          "explanation": "Capacité ARP du segment. Le rôle ou le dimensionnement attendu ne figure pas dans les déclarations.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": "Capacité ARP du segment",
+          "comparison_executed": false
+        },
+        {
+          "object": "GigabitEthernet0/1/5",
+          "status": "UNKNOWN",
+          "observed": {
+            "maximum": null
+          },
+          "expected": "Vérifier un plafond positif dans la portée applicable",
+          "lines": [
+            106,
+            108,
+            109
+          ],
+          "explanation": "Capacité ARP du segment. Le rôle ou le dimensionnement attendu ne figure pas dans les déclarations.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": "Capacité ARP du segment",
+          "comparison_executed": false
+        },
+        {
+          "object": "GigabitEthernet0/1/6",
+          "status": "UNKNOWN",
+          "observed": {
+            "maximum": null
+          },
+          "expected": "Vérifier un plafond positif dans la portée applicable",
+          "lines": [
+            113,
+            115,
+            116
+          ],
+          "explanation": "Capacité ARP du segment. Le rôle ou le dimensionnement attendu ne figure pas dans les déclarations.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": "Capacité ARP du segment",
+          "comparison_executed": false
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/65",
+          "observed_value": {
+            "line": 66,
+            "syntax_key": "interface",
+            "key": "interface",
+            "semantic_key": "interface",
+            "fact_pointer": "/facts/44",
+            "resolved_value": {
+              "name": "Ethernet0/0/0"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/67",
+          "observed_value": {
+            "line": 68,
+            "syntax_key": "shutdown_undo",
+            "key": "shutdown_undo",
+            "semantic_key": "shutdown_undo",
+            "fact_pointer": "/facts/46",
+            "resolved_value": true,
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/69",
+          "observed_value": {
+            "line": 70,
+            "syntax_key": "ipv4",
+            "key": "ipv4",
+            "semantic_key": "ipv4",
+            "fact_pointer": "/facts/49",
+            "resolved_value": {
+              "address": "172.31.10.1",
+              "prefix_length": 24
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/71",
+          "observed_value": {
+            "line": 72,
+            "syntax_key": "interface",
+            "key": "interface",
+            "semantic_key": "interface",
+            "fact_pointer": "/facts/50",
+            "resolved_value": {
+              "name": "GigabitEthernet0/1/1"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/73",
+          "observed_value": {
+            "line": 74,
+            "syntax_key": "shutdown_undo",
+            "key": "shutdown_undo",
+            "semantic_key": "shutdown_undo",
+            "fact_pointer": "/facts/52",
+            "resolved_value": true,
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/74",
+          "observed_value": {
+            "line": 75,
+            "syntax_key": "ipv4",
+            "key": "ipv4",
+            "semantic_key": "ipv4",
+            "fact_pointer": "/facts/53",
+            "resolved_value": {
+              "address": "10.110.0.1",
+              "prefix_length": 24
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/84",
+          "observed_value": {
+            "line": 85,
+            "syntax_key": "interface",
+            "key": "interface",
+            "semantic_key": "interface",
+            "fact_pointer": "/facts/60",
+            "resolved_value": {
+              "name": "GigabitEthernet0/1/2"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/86",
+          "observed_value": {
+            "line": 87,
+            "syntax_key": "shutdown_undo",
+            "key": "shutdown_undo",
+            "semantic_key": "shutdown_undo",
+            "fact_pointer": "/facts/62",
+            "resolved_value": true,
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/87",
+          "observed_value": {
+            "line": 88,
+            "syntax_key": "ipv4",
+            "key": "ipv4",
+            "semantic_key": "ipv4",
+            "fact_pointer": "/facts/63",
+            "resolved_value": {
+              "address": "10.110.1.1",
+              "prefix_length": 30
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/91",
+          "observed_value": {
+            "line": 92,
+            "syntax_key": "interface",
+            "key": "interface",
+            "semantic_key": "interface",
+            "fact_pointer": "/facts/66",
+            "resolved_value": {
+              "name": "GigabitEthernet0/1/3"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/93",
+          "observed_value": {
+            "line": 94,
+            "syntax_key": "shutdown_undo",
+            "key": "shutdown_undo",
+            "semantic_key": "shutdown_undo",
+            "fact_pointer": "/facts/68",
+            "resolved_value": true,
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/94",
+          "observed_value": {
+            "line": 95,
+            "syntax_key": "ipv4",
+            "key": "ipv4",
+            "semantic_key": "ipv4",
+            "fact_pointer": "/facts/69",
+            "resolved_value": {
+              "address": "10.110.2.1",
+              "prefix_length": 30
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/98",
+          "observed_value": {
+            "line": 99,
+            "syntax_key": "interface",
+            "key": "interface",
+            "semantic_key": "interface",
+            "fact_pointer": "/facts/72",
+            "resolved_value": {
+              "name": "GigabitEthernet0/1/4"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/100",
+          "observed_value": {
+            "line": 101,
+            "syntax_key": "shutdown_undo",
+            "key": "shutdown_undo",
+            "semantic_key": "shutdown_undo",
+            "fact_pointer": "/facts/74",
+            "resolved_value": true,
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/101",
+          "observed_value": {
+            "line": 102,
+            "syntax_key": "ipv4",
+            "key": "ipv4",
+            "semantic_key": "ipv4",
+            "fact_pointer": "/facts/75",
+            "resolved_value": {
+              "address": "10.110.10.1",
+              "prefix_length": 24
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/105",
+          "observed_value": {
+            "line": 106,
+            "syntax_key": "interface",
+            "key": "interface",
+            "semantic_key": "interface",
+            "fact_pointer": "/facts/78",
+            "resolved_value": {
+              "name": "GigabitEthernet0/1/5"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/107",
+          "observed_value": {
+            "line": 108,
+            "syntax_key": "shutdown_undo",
+            "key": "shutdown_undo",
+            "semantic_key": "shutdown_undo",
+            "fact_pointer": "/facts/80",
+            "resolved_value": true,
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/108",
+          "observed_value": {
+            "line": 109,
+            "syntax_key": "ipv4",
+            "key": "ipv4",
+            "semantic_key": "ipv4",
+            "fact_pointer": "/facts/81",
+            "resolved_value": {
+              "address": "10.110.20.1",
+              "prefix_length": 24
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/112",
+          "observed_value": {
+            "line": 113,
+            "syntax_key": "interface",
+            "key": "interface",
+            "semantic_key": "interface",
+            "fact_pointer": "/facts/84",
+            "resolved_value": {
+              "name": "GigabitEthernet0/1/6"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/114",
+          "observed_value": {
+            "line": 115,
+            "syntax_key": "shutdown_undo",
+            "key": "shutdown_undo",
+            "semantic_key": "shutdown_undo",
+            "fact_pointer": "/facts/86",
+            "resolved_value": true,
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/115",
+          "observed_value": {
+            "line": 116,
+            "syntax_key": "ipv4",
+            "key": "ipv4",
+            "semantic_key": "ipv4",
+            "fact_pointer": "/facts/87",
+            "resolved_value": {
+              "address": "10.110.30.1",
+              "prefix_length": 24
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "DP-06",
+      "title": "Ports de commutation sous STP",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Écarter les protections contradictoires et vérifier le rôle du port",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Écarter les protections contradictoires et vérifier le rôle du port. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736277708/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-05-LAN-Access-and-MAN-Access"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Écarter les protections contradictoires et vérifier le rôle du port",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "DP-08",
+      "title": "VSI statiques",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Borner le nombre et le débit d’apprentissage MAC",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Borner le nombre et le débit d’apprentissage MAC. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736277708/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-05-LAN-Access-and-MAN-Access"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Borner le nombre et le débit d’apprentissage MAC",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "DP-09",
+      "title": "Interfaces annonçant SLAAC",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Annoncer une valeur positive explicite de Hop Limit, zéro laisse la valeur hôte indéterminée",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Annoncer une valeur positive explicite de Hop Limit, zéro laisse la valeur hôte indéterminée. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services",
+        "https://www.rfc-editor.org/rfc/rfc4861.html"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Annoncer une valeur positive explicite de Hop Limit, zéro laisse la valeur hôte indéterminée",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "DP-10",
+      "title": "Interfaces liées à une VRF",
+      "status": "PASS",
+      "requirement": "Résoudre la VRF et les familles de chaque adresse liée",
+      "reason": "La propriété configurée satisfait le critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Résoudre la VRF et les familles de chaque adresse liée. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "https://www.scribd.com/document/736277708/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-05-LAN-Access-and-MAN-Access"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "Ethernet0/0/0",
+          "status": "PASS",
+          "observed": {
+            "vrf": "__LOCAL_OAM_VPN__",
+            "required": [
+              "ipv4-family"
+            ],
+            "declared": [
+              "ipv4-family",
+              "ipv6-family"
+            ]
+          },
+          "expected": "Résoudre la VRF et les familles de chaque adresse liée",
+          "lines": [
+            16,
+            17,
+            19,
+            66,
+            69,
+            70
+          ],
+          "explanation": "La propriété configurée satisfait le critère.",
+          "origin": "reference",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": [
+        {
+          "json_pointer": "/parsed/statements/15",
+          "observed_value": {
+            "line": 16,
+            "syntax_key": "vpn_instance",
+            "key": "vpn_instance",
+            "semantic_key": "vpn_instance",
+            "fact_pointer": "/facts/8",
+            "resolved_value": {
+              "name": "__LOCAL_OAM_VPN__"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/16",
+          "observed_value": {
+            "line": 17,
+            "syntax_key": "vpn_family",
+            "key": "vpn_family",
+            "semantic_key": "vpn_family",
+            "fact_pointer": "/facts/9",
+            "resolved_value": {
+              "family": "ipv4-family"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/18",
+          "observed_value": {
+            "line": 19,
+            "syntax_key": "vpn_family",
+            "key": "vpn_family",
+            "semantic_key": "vpn_family",
+            "fact_pointer": "/facts/10",
+            "resolved_value": {
+              "family": "ipv6-family"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/65",
+          "observed_value": {
+            "line": 66,
+            "syntax_key": "interface",
+            "key": "interface",
+            "semantic_key": "interface",
+            "fact_pointer": "/facts/44",
+            "resolved_value": {
+              "name": "Ethernet0/0/0"
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/68",
+          "observed_value": {
+            "line": 69,
+            "syntax_key": "vpn_binding",
+            "key": "vpn_binding",
+            "semantic_key": "vpn_binding",
+            "fact_pointer": "/facts/47",
+            "resolved_value": "__LOCAL_OAM_VPN__",
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        },
+        {
+          "json_pointer": "/parsed/statements/69",
+          "observed_value": {
+            "line": 70,
+            "syntax_key": "ipv4",
+            "key": "ipv4",
+            "semantic_key": "ipv4",
+            "fact_pointer": "/facts/49",
+            "resolved_value": {
+              "address": "172.31.10.1",
+              "prefix_length": 24
+            },
+            "origin": "explicit",
+            "transformation": "typage de la déclaration"
+          }
+        }
+      ]
+    },
+    {
+      "check_id": "DP-11",
+      "title": "Familles VPN avec cibles, RD ou export BGP",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Définir un RD au format valide pour chaque famille exportée",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Définir un RD au format valide pour chaque famille exportée. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736277708/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-05-LAN-Access-and-MAN-Access"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Définir un RD au format valide pour chaque famille exportée",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "DP-12",
+      "title": "Liens ND IPv6",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Activer SEND strict sur les liens compatibles",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Activer SEND strict sur les liens compatibles. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Activer SEND strict sur les liens compatibles",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "DP-14",
+      "title": "Adresses IPv6 déclarées",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Exclure fec0::/10",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Exclure fec0::/10. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services",
+        "https://www.scribd.com/document/736306820/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-09-IP-Multicast",
+        "https://www.rfc-editor.org/rfc/rfc3879.html"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Exclure fec0::/10",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "DP-15",
+      "title": "Réassemblage IPv4",
+      "status": "PASS",
+      "requirement": "Appliquer la recommandation R023 de 30 secondes",
+      "reason": "La propriété configurée satisfait le critère.",
+      "applicability": "APPLICABLE",
+      "recommendation": "Appliquer la recommandation R023 de 30 secondes. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services"
+      ],
+      "aggregation_logic": "global",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "PASS",
+          "observed": 30,
+          "expected": "Appliquer la recommandation R023 de 30 secondes",
+          "lines": [],
+          "explanation": "La propriété configurée satisfait le critère.",
+          "origin": "documented_default",
+          "resolution": [
+            {
+              "value": 30,
+              "origin": "documented_default",
+              "lines": [],
+              "default": "reassembly"
+            }
+          ],
+          "missing_external": null,
+          "comparison_executed": true
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "DP-16",
+      "title": "Bornes TCP MSS configurées",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Définir une paire positive avec minimum inférieur ou égal au maximum",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Définir une paire positive avec minimum inférieur ou égal au maximum. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services"
+      ],
+      "aggregation_logic": "global",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Définir une paire positive avec minimum inférieur ou égal au maximum",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "DP-17",
+      "title": "Voisins IPv6 des interfaces L3",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Contrôler le plafond de voisins par lien",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Contrôler le plafond de voisins par lien. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Contrôler le plafond de voisins par lien",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "DP-18",
+      "title": "ND par interface et type, Miss au niveau système",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Contrôler les limites positives locales ou héritées",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Contrôler les limites positives locales ou héritées. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Contrôler les limites positives locales ou héritées",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "DP-19",
+      "title": "Reprise après conflit DAD IPv6",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Limiter les sollicitations de reprise lorsque la reprise est active",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Limiter les sollicitations de reprise lorsque la reprise est active. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Limiter les sollicitations de reprise lorsque la reprise est active",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "DP-20",
+      "title": "En-tête Routing IPv6 type 0",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Établir une interdiction RH0 au niveau local ou global",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Établir une interdiction RH0 au niveau local ou global. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services",
+        "https://www.rfc-editor.org/rfc/rfc5095.html"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Établir une interdiction RH0 au niveau local ou global",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "DP-21",
+      "title": "Options Hop-by-Hop sur liens IPv6",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Adapter le traitement au chemin de transit matériel et aux protocoles qui utilisent ces options",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Adapter le traitement au chemin de transit matériel et aux protocoles qui utilisent ces options. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services",
+        "https://www.rfc-editor.org/rfc/rfc9288.html"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Adapter le traitement au chemin de transit matériel et aux protocoles qui utilisent ces options",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "DP-22",
+      "title": "Destination Options sur liens IPv6",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Préserver le transit par défaut et examiner les exceptions ciblées",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Préserver le transit par défaut et examiner les exceptions ciblées. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services",
+        "https://www.rfc-editor.org/rfc/rfc9288.html"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Préserver le transit par défaut et examiner les exceptions ciblées",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "check_id": "DP-23",
+      "title": "Clés SEND en mode strict",
+      "status": "NOT_APPLICABLE",
+      "requirement": "Imposer un minimum RSA de 1024 bits et des bornes cohérentes",
+      "reason": "Fonction absente, désactivée ou hors de la portée indiquée.",
+      "applicability": "NOT_APPLICABLE",
+      "recommendation": "Imposer un minimum RSA de 1024 bits et des bornes cohérentes. Vérifier la portée avant application.",
+      "references": [
+        "https://www.scribd.com/document/736277582/NetEngine-8000-M14-M8-and-M4-V800R023C00SPC500-Configuration-Guide-07-IP-Services",
+        "https://www.rfc-editor.org/rfc/rfc3971.html"
+      ],
+      "aggregation_logic": "all",
+      "objects": [
+        {
+          "object": "équipement",
+          "status": "NOT_APPLICABLE",
+          "observed": "Inventaire applicable vide",
+          "expected": "Imposer un minimum RSA de 1024 bits et des bornes cohérentes",
+          "lines": [],
+          "explanation": "Fonction absente, désactivée ou hors de la portée indiquée.",
+          "origin": "absence",
+          "resolution": [],
+          "missing_external": null,
+          "comparison_executed": false
+        }
+      ],
+      "evidence": []
+    }
+  ],
+  "technical_errors": []
+}

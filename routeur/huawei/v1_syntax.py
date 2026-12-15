@@ -231,7 +231,13 @@ def audit_template(v2=False):
             'traffic_class', 'vsi_static',
         } else context
         rules[key] = Rule(key, context, 'Huawei NetEngine V2' if v2 else 'Huawei Audit Control Catalog V1.0')
-        dispatch[form.split()[0]].add(context)
+        first = form.split()[0]
+        enumeration = TOKEN.fullmatch(first)
+        if enumeration and enumeration.group(2) and '|' in enumeration.group(2):
+            for literal in enumeration.group(2).split('|'):
+                dispatch[literal].add(context)
+        else:
+            dispatch[first].add(context)
 
         def capture(match):
             field, pattern = match.groups()

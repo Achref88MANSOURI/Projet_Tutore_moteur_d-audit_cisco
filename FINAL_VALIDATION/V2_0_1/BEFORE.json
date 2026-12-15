@@ -1,0 +1,95 @@
+{
+  "deployment": {
+    "configurations": 10,
+    "lines": {
+      "structure": 531,
+      "recognized": 1833
+    },
+    "facts": {
+      "declared": 1990,
+      "unresolved": 20
+    },
+    "references": {
+      "declared": 177
+    },
+    "controls_examined": 690,
+    "controls_with_comparison": 47,
+    "findings_with_comparison": 346,
+    "object_comparisons": 842,
+    "verdicts": {
+      "PASS": 296,
+      "FAIL": 38,
+      "NOT_APPLICABLE": 309,
+      "UNKNOWN": 47
+    },
+    "technical_errors": 0,
+    "oracles": [
+      227,
+      226,
+      227
+    ]
+  },
+  "legacy": {
+    "configurations": 15,
+    "lines": {
+      "structure": 219,
+      "recognized": 565
+    },
+    "facts": {
+      "declared": 611
+    },
+    "references": {
+      "declared": 46
+    },
+    "controls_examined": 1035,
+    "controls_with_comparison": 42,
+    "findings_with_comparison": 286,
+    "object_comparisons": 1213,
+    "verdicts": {
+      "PASS": 172,
+      "FAIL": 114,
+      "NOT_APPLICABLE": 682,
+      "UNKNOWN": 67
+    },
+    "technical_errors": 0
+  },
+  "independent": {
+    "configurations": 53,
+    "lines": {
+      "recognized": 465,
+      "structure": 54,
+      "unknown": 3
+    },
+    "facts": {
+      "declared": 513,
+      "unresolved": 16
+    },
+    "references": {
+      "declared": 48,
+      "unresolved": 16
+    },
+    "controls_examined": 3657,
+    "controls_with_comparison": 68,
+    "findings_with_comparison": 939,
+    "object_comparisons": 4845,
+    "verdicts": {
+      "PASS": 390,
+      "FAIL": 549,
+      "NOT_APPLICABLE": 2609,
+      "UNKNOWN": 103
+    },
+    "technical_errors": 7,
+    "oracles": [
+      265,
+      265,
+      265
+    ]
+  },
+  "aliases": {
+    "v1_snmp_group_acl -> snmp_v3_group": 10,
+    "ssh_source_all_positive -> ssh_source_all": 2,
+    "ntp_server_disabled -> ntp_server_enabled": 10,
+    "shutdown -> shutdown_undo": 14,
+    "telnet_enable -> telnet_disable": 1
+  }
+}

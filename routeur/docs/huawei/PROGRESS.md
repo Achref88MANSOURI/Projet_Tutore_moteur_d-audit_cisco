@@ -1,5 +1,9 @@
 # Checkpoint Huawei — 15 décembre 2026
 
+## Correctif V2.0.1
+
+Le benchmark `huawei-netengine-v2.0` utilise le moteur 2.0.1. La résolution des filtres IPv4, de MQC et des droits NTP, l’applicabilité des services et des interfaces ainsi que la traçabilité des faits ont été corrigées dans `routeur/huawei/`. Les 25 configurations se terminent sans erreur technique. Les 210 tests ciblés et les 45 mutations passent. Le [rapport de réception](../../../FINAL_VALIDATION/V2_0_1/FINAL_ACCEPTANCE_REPORT.md) détaille les 130 témoins et la [non-régression](../../../FINAL_VALIDATION/V2_0_1/REGRESSION_REPORT.md). La vérification directe du lanceur PowerShell reste bloquée par la politique locale d’exécution des scripts. Aucun changement de politique effectué.
+
 ## Profil V2.0 autonome
 
 Le profil public par défaut est `huawei-netengine-v2.0`. Le lot comprend le catalogue V2, le résolveur, les évaluateurs, les extensions TTP, les parcours Web, API, CLI et batch. Les 10 déploiements et 15 historiques ont abouti sans erreur technique. Les 53 cas indépendants vérifient 265 attentes et 19 mutations détectées. Les garanties restent bornées aux formes et comportements documentés. Les limites de validation physique, les échecs historiques et la restriction PowerShell figurent au [rapport d’acceptation](../../../FINAL_VALIDATION/FINAL_ACCEPTANCE_REPORT.md). Voir le [guide V2](../../../FINAL_VALIDATION/USAGE.md).

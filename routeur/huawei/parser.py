@@ -22,7 +22,7 @@ IMPACT_PREFIXES = tuple(tuple(value.split()) for value in (
     'snmp-agent local-user', 'snmp-agent blacklist', 'snmp-agent protocol',
     'info-center loghost', 'ntp-service unicast-server', 'ntp-service authentication-keyid',
     'authentication-mode', 'idle-timeout', 'protocol inbound', 'user-interface', 'rule',
-    'traffic-policy', 'filter-policy', 'peer', 'description', 'ip address', 'ip binding',
+    'ip ip-prefix', 'traffic-policy', 'filter-policy', 'peer', 'description', 'ip address', 'ip binding',
 ))
 _RELEASE = re.compile(r'V800R\d{3}C\d{2}(?:SPC\d{3})?', re.ASCII)
 _ECHO = re.compile(r'<[^<>]{1,128}> *display current-configuration(?: (?P<kind>include-default|all|inactive))?')
@@ -192,6 +192,8 @@ def parse_huawei(text: str, *, platform=None, release=None, export_kind='unknown
             context = stack[-1].command if stack[-1].status == 'recognized' else 'opaque'
             if context == 'v1_group_link':
                 context = 'interface'
+            if context == 'v1_acl6_named':
+                context = 'v1_acl6'
             if context == 'v1_acl_named':
                 context = 'acl'
             if context == 'v1_bgp_multicast':

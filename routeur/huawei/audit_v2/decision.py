@@ -4,7 +4,7 @@ from .catalogue import VERDICTS
 
 
 class Report(Model):
-    engine_version: str = '2.0.0'
+    engine_version: str = '2.0.1'
     profile: dict
     source: dict
     counts: dict
@@ -102,6 +102,31 @@ class Decisions:
         valid, observed, facts = self.r.acl_path(next(iter(bindings), None), family, consumer)
         self.add(valid, observed, [*base, *facts], target, origin='reference')
 
+    def evidence(self, line):
+        position = self.positions[line]
+        statement = self.r.config.parsed.statements[position]
+        fact = self.r.anchors[line]
+        inherited = line in self.r.inherited
+        changes = {
+            'shutdown':'fermeture administrative → état ouvert faux',
+            'v1_snmp_group_acl':'groupe SNMPv3 avec référence ACL conservée',
+            'ntp_server_disabled':'désactivation → serveur NTP actif faux',
+            'ssh_source_all_positive':'activation → écoute générale vraie',
+            'telnet_enable':'activation → serveur Telnet actif vrai',
+            'telnet_disable':'désactivation → serveur Telnet actif faux',
+        }
+        origin = 'inherited' if inherited else 'explicit'
+        transformation = changes.get(statement.command,
+            'projection du groupe appliqué' if inherited else
+            'normalisation de la variante' if statement.command!=fact.key else 'typage de la déclaration')
+        value = fact.value
+        if self.credentials.matches(value):
+            value = '[masqué]'
+        return dict(json_pointer=f'/parsed/statements/{position}',observed_value=dict(
+            line=line,syntax_key=statement.command,key=fact.key,semantic_key=fact.key,
+            fact_pointer=self.fact_pointers[id(fact)],resolved_value=value,
+            origin=origin,transformation=transformation))
+
     def finish(self, issues):
         cid = self.current['id']
         for s in issues:
@@ -132,7 +157,6 @@ class Decisions:
                                   else 'NOT_APPLICABLE',
                     recommendation=self.current['recommendation'], references=self.current['references'],
                     aggregation_logic=self.current['quantifier'], objects=self.rows,
-                    evidence=[dict(json_pointer=f'/parsed/statements/{self.positions[line]}',
-                                   observed_value={'line': line, 'key': self.r.anchors[line].key})
+                    evidence=[self.evidence(line)
                               for line in sorted({line for row in self.rows for line in row['lines']})
                               if line in self.r.anchors])

@@ -36,12 +36,13 @@ IMPACT = {
     'ssh.server.publickey':'MP-24','ssh.server.acl':'MP-25 MP-38','ssh.server-source':'MP-27 MP-38',
     'ssh.user':'MP-35','ssh':'MP-21 MP-22 MP-23 MP-24 MP-25 MP-27 MP-35 MP-38',
     'sftp':'MP-21 MP-22 MP-23 MP-24 MP-25 MP-27',
-    'shutdown':'MP-04 MP-07 DP-01 DP-03', 'portswitch':'DP-06 DP-17',
+    'shutdown':'MP-04 MP-07 DP-01 DP-03', 'portswitch':'DP-04 DP-06 DP-17',
     'netconf':'MP-21 MP-22 MP-23 MP-24 MP-25 MP-27 MP-38',
     'stelnet':'MP-21 MP-22 MP-23 MP-24 MP-25 MP-27','snetconf':'MP-21 MP-22 MP-23 MP-24 MP-25 MP-27 MP-38',
     'peer':'CP-03 CP-04 CP-05 CP-14 CP-15 CP-16 CP-24','bgp':'CP-03 CP-04 CP-05 CP-24',
     'dcn':'CP-06','pim':'CP-09 CP-11 CP-12','igmp':'CP-17','mld':'CP-20',
-    'filter-policy':'CP-23 CP-24','ospf':'CP-23','import-route':'CP-23','cpu-defend':'CP-25 CP-26 CP-27',
+    'ip.ip-prefix':'CP-04 CP-05 CP-23 CP-24',
+    'filter-policy':'CP-04 CP-05 CP-23 CP-24','ospf':'CP-23','import-route':'CP-23','cpu-defend':'CP-25 CP-26 CP-27',
     'traffic-policy':'DP-03','arp':'DP-04','stp':'DP-06','vsi':'DP-08','ip.binding':'DP-10',
     'route-distinguisher':'DP-11','ipv6.address':'DP-09 DP-10 DP-12 DP-14 DP-17 DP-18 DP-19 DP-20 DP-21 DP-22 DP-23 MP-19',
     'ipv6.nd':'DP-09 DP-12 DP-17 DP-18 DP-19 DP-23',
@@ -61,7 +62,7 @@ def affected(r, spec):
         if parent and parent.key == 'command_group':
             continue
         if s.impact_namespace=='shutdown' and parent:
-            if spec['id'] not in (('MP-04','MP-07') if parent.key=='console' else ('DP-01','DP-03')):
+            if spec['id'] not in (('MP-04','MP-07') if parent.key=='console' else ('DP-01','DP-03','DP-04')):
                 continue
         if s.impact_namespace == 'protocol.inbound' and parent:
             if spec['id'] != ('MP-05' if parent.key == 'vty' else 'MP-38'):
@@ -101,6 +102,11 @@ def analyze_configuration(text):
     r.inherited = {fact.lines[0] for fact in inherited}
     decisions = Decisions(r,credentials)
     decisions.positions = {s.line:i for i,s in enumerate(parsed.statements)}
+    decisions.fact_pointers = {id(f):f'/{section}/{i}' for section,items in
+                               [('facts',config.facts),('inherited_facts',inherited)]
+                               for i,f in enumerate(items)}
+    for fact in inherited:
+        r.anchors[fact.lines[0]] = fact
     findings = []
     specs = catalogue()
     for cid, spec in specs.items():

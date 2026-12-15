@@ -1,0 +1,3 @@
+﻿property,cases,checks_per_case,result
+ACL first-match / 8 bits,256,9,OK
+IPv4 prefix / ge / le,6545,2,OK

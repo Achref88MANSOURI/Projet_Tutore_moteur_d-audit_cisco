@@ -4,6 +4,10 @@ from ipaddress import IPv6Address, IPv6Network
 from .resolution import scope, lines
 
 
+from .acl import selector
+from .selection import rules_for, split, UnsupportedSelection
+
+
 def traffic(d, link, bindings):
     r = d.r
     target = link.value['name']
@@ -11,41 +15,73 @@ def traffic(d, link, bindings):
         d.add('UNKNOWN','Aucune politique entrante déclarée',[link],target)
         return
     for binding in bindings:
-        policy = r.find('traffic_policy v1_traffic_shared',name=binding.value['name'])
+        policy = r.find('traffic_policy v1_traffic_shared', name=binding.value['name'])
         proof = [link,binding,*policy]
         pairs = r.find('traffic_classifier_binding v1_traffic_pair',scope(policy[0])) if len(policy)==1 else []
-        priorities = [p.value.get('precedence',p.lines[0]) for p in pairs]
-        if len(set(priorities))!=len(priorities):
+        pairs.sort(key=lambda p:p.lines[0])
+        order = [(p.value.get('precedence',i),p) for i,p in enumerate(pairs,1)]
+        if len({priority for priority,_ in order})!=len(order):
             d.error('Priorités concurrentes de classification',lines(pairs),target)
             continue
+        # R023 IP Services pp. 211–215. Only a permit invokes the behavior.
+        remaining = [(0,0)]
         actions = []
-        for _,pair in sorted(zip(priorities,pairs),key=lambda item:item[0]):
-            classifiers = r.find('v1_traffic_class',name=pair.value['classifier'])
-            behaviors = r.find('traffic_behavior',name=pair.value['name'])
-            proof.extend([pair,*classifiers,*behaviors])
-            if len(classifiers)!=1 or len(behaviors)!=1:
-                actions.append('référence absente ou multiple')
-                continue
-            matches = r.find('v1_traffic_class_acl',scope(classifiers[0]))
-            behavior = r.find('v1_traffic_permit v1_traffic_deny',scope(behaviors[0]))
-            proof.extend(behavior)
-            if not d.unique(behavior,target):
-                break
-            valid = []
-            for match in matches:
-                ok,_,facts = r.acl_path(match,'advanced','classifier')
-                valid.append(ok)
-                proof.extend(facts)
-            if len(matches)>1 and classifiers[0].value['operator']=='and':
-                d.error('Intersection de plusieurs ACL non démontrée',lines(proof),target)
-                break
-            actions.append('deny' if valid and all(valid) and behavior and behavior[0].key=='v1_traffic_deny'
-                           else 'rejet non établi')
-        else:
-            # A preceding permit could shadow a later denial. Only count a proven
-            # leading deny with every dependency resolved.
-            ok = bool(actions) and all(action=='deny' for action in actions)
-            d.add(ok,dict(policy=binding.value['name'],actions=actions),proof,target,origin='reference')
+        complete = bool(pairs)
+        rejected = False
+        try:
+            for priority,pair in sorted(order,key=lambda item:item[0]):
+                classifiers = r.find('v1_traffic_class',name=pair.value['classifier'])
+                behaviors = r.find('traffic_behavior',name=pair.value['name'])
+                proof.extend([pair,*classifiers,*behaviors])
+                if len(classifiers)>1 or len(behaviors)>1:
+                    raise UnsupportedSelection('Définition MQC ambiguë')
+                if not classifiers or not behaviors:
+                    complete = False
+                    actions.append(dict(priority=priority,missing='classifier ou behavior'))
+                    continue
+                matches = r.find('v1_traffic_class_acl',scope(classifiers[0]))
+                behavior = r.find('v1_traffic_permit v1_traffic_deny',scope(behaviors[0]))
+                proof.extend(matches+behavior)
+                if len({f.key for f in behavior})>1:
+                    raise UnsupportedSelection('Actions MQC contradictoires')
+                if len(matches)>1 and classifiers[0].value['operator']=='and':
+                    raise UnsupportedSelection('R023 AND limité à une clause ACL')
+                if not matches or not behavior:
+                    complete = False
+                    actions.append(dict(priority=priority,missing='critère ACL ou action'))
+                    continue
+                drop = behavior[0].key=='v1_traffic_deny'
+                reachable = direct = False
+                for match in matches:
+                    rules = rules_for(r,match,proof,advanced=True)
+                    if not rules:
+                        complete = False
+                    for rule in rules:
+                        hit,remaining = split(remaining,*selector(rule.value))
+                        if rule.value.get('action','permit')=='permit':
+                            reachable |= bool(hit)
+                        else:
+                            direct |= bool(hit)
+                rejected |= drop and reachable
+                actions.append(dict(priority=priority,classifier=pair.value['classifier'],
+                                    action='deny' if drop else 'permit',reachable=reachable,
+                                    acl_direct_deny=direct))
+        except UnsupportedSelection as exc:
+            d.error(str(exc),lines(proof),target)
+            continue
+        d.add(complete and rejected,dict(policy=binding.value['name'],actions=actions,
+              complete=complete,behavior_drop=rejected,unclassified=bool(remaining)),proof,target,origin='reference')
+
+
+def arp_capable(r, link):
+    view = scope(link)
+    name = link.value['name'].lower().replace(' ','')
+    if not name.startswith(('ethernet','gigabitethernet','xgigabitethernet','10ge','25ge',
+                            '40ge','50ge','100ge','400ge','eth-trunk','vlanif','ve','vbdif')):
+        return False
+    return not any((f.key=='portswitch' and f.value is True) or
+                   (f.key=='shutdown_undo' and f.value is False)
+                   for f in r.find('portswitch shutdown_undo',view))
 
 
 def vrfs(d, cid):
@@ -119,6 +155,8 @@ def ipv6(d,cid,link):
         if not d.unique(ra,target) or not r.find('v1_ra_on',view):
             return
         prefixes = r.find('v1_ra_prefix',view)
+        if not prefixes and r.find('v1_ra_prefix_default',view):
+            return
         if prefixes and all('no-autoconfig' in f.value.get('flag',f.value.get('flags','')) for f in prefixes):
             return
         hops = r.find('v1_ra_hops')
@@ -184,7 +222,9 @@ def forwarding(d,cid):
                 limits[side] = entries[0].value['count']
                 proof.extend(entries)
         if limits:
-            d.add(0<limits.get('min',0)<=limits.get('max',0),limits,proof)
+            complete = 'min' in limits and 'max' in limits
+            valid = complete and 0 < limits['min'] <= limits['max']
+            d.add(valid,limits,proof,reason=None if complete else 'Le profil exige les deux bornes TCP globales dès la première déclaration.')
     elif cid=='DP-08':
         for vsi in r.find('v1_vsi_static'):
             quota(d,r.find('v1_vsi_limit',scope(vsi)),[vsi],vsi.value['name'])
@@ -210,13 +250,17 @@ def forwarding(d,cid):
                     traffic(d,link,bindings)
             elif cid=='DP-04':
                 local = r.find('v1_arp_cap_local',view)
-                if local or r.find('ipv4',view):
+                flags = r.find('portswitch shutdown_undo',view)
+                if any(f.state!='declared' for f in flags):
+                    d.error('État ARP de l’interface ambigu',lines(flags),name)
+                    continue
+                if arp_capable(r,link) and (local or r.find('ipv4 ipv4_secondary',view)):
                     system = r.find('v1_arp_cap')
                     if d.unique(local,name) and d.unique(system,'global'):
                         rates = local + system
                         value = min((f.value['count'] for f in rates),default=None)
                         d.add(False if value == 0 else 'UNKNOWN',dict(maximum=value),
-                              [link,*rates],name,origin='derived' if rates else 'absence')
+                              [link,*flags,*r.find('ipv4 ipv4_secondary',view),*rates],name,origin='derived' if rates else 'absence')
             elif cid=='DP-06':
                 guards = r.find('v1_stp_guard',view)
                 switch = any(f.value is True for f in r.find('portswitch',view))

@@ -92,11 +92,8 @@ def time_and_logs(d, cid):
             d.add(algo in ('aes-128-cmac','aes-256-cmac','hmac-sha256'),algo,[key],key.value['id'])
         return
     if cid == 'MP-31':
-        if r.associations:
-            d.acl(r.find('v1_ntp_peer_acl'),r.associations,'peer',consumer='access')
-        server, listener = r.states['ntp_server'], r.states['ntp_listener']
-        if server.value and listener.value:
-            d.acl(r.find('v1_ntp_aux_acl',mode='server'),server.facts+listener.facts,'server',consumer='access')
+        from .ntp import access
+        access(d)
         return
     destinations = r.collectors if cid in ('MP-19','MP-20') else r.associations
     if cid in ('MP-19','MP-30') and not destinations:
@@ -137,12 +134,16 @@ def time_and_logs(d, cid):
 
 def ssh_users(d):
     r = d.r
+    service = r.states['ssh']
+    if not service.value:
+        d.add('NOT_APPLICABLE','Aucun chemin SSH actif',states=[service])
+        return
     for name in sorted({u.value['name'] for u in r.find('ssh_user ssh_user_auth ssh_user_service')}):
         facts = r.find('ssh_user_auth',name=name)
         if d.unique(facts,name):
             mode = facts[0].value['mode'] if facts else None
             ok = 'UNKNOWN' if mode=='password' else mode in ('rsa','ecc','password-rsa','password-ecc')
-            d.add(ok,mode,r.find('ssh_user ssh_user_auth ssh_user_service',name=name),name)
+            d.add(ok,mode,r.find('ssh_user ssh_user_auth ssh_user_service',name=name),name,states=[service])
 
 
 def management(d, cid):
@@ -180,8 +181,9 @@ def management(d, cid):
             states.append(r.states['ntp_listener'])
         d.add(valid,observed,facts,states=states,origin='reference' if facts else states[-1].origin)
     elif cid == 'MP-38':
-        if r.states['ssh'].origin=='conflict':
-            d.error('États de service SSH incompatibles',lines(r.states['ssh'].facts))
+        service = r.states['netconf_active']
+        if not service.value:
+            d.add('NOT_APPLICABLE','Aucun chemin NETCONF actif',states=[service])
             return
         for path in r.netconf:
             args = path.value if isinstance(path.value,dict) else {}
@@ -193,7 +195,7 @@ def management(d, cid):
             acl, detail, proofs = r.acl_path(next(iter(bindings),None),family,consumer='access')
             d.add(valid and acl,dict(transport='ssh',listener=observed,acl=detail),
                   [path,*facts,*proofs],dict(port=args.get('port',830 if path.key=='v1_netconf_port' else 22),
-                                           family=args.get('family','default')),states=[r.states['ssh']])
+                                           family=family),states=[service])
     elif cid == 'MP-35':
         ssh_users(d)
     elif cid in CRYPTO or cid == 'MP-25':
@@ -204,13 +206,19 @@ def management(d, cid):
         if not state.value:
             d.add('NOT_APPLICABLE','Aucun service SSH activé',states=[state])
         elif cid == 'MP-25':
-            for family in r.ssh_families():
+            families = r.ssh_families()
+            if not families:
+                d.error('Famille du chemin SSH actif non résolue',lines(state.facts))
+                return
+            for family in families:
                 bindings = r.find('v1_ssh6_acl' if family=='ipv6' else 'ssh_acl v1_acl_ssh_name')
                 d.acl(bindings,state.facts,family,family,'access')
         else:
-            facts = r.find(CRYPTO[cid])
-            algos = (facts[0].value or {}).get('algorithms',[]) if facts else []
-            d.add(bool(algos) and set(algos)<=set(d.current['expected']),algos,facts,states=[state],
-                  origin='explicit' if facts else 'absence')
+            resolved = r.states[CRYPTO[cid]]
+            if resolved.origin=='conflict':
+                d.error('Listes cryptographiques SSH concurrentes',lines(resolved.facts),CRYPTO[cid])
+                return
+            algos = resolved.value
+            d.add(bool(algos) and set(algos)<=set(d.current['expected']),algos,states=[resolved,state])
     else:
         raise ValueError('UNREGISTERED_MANAGEMENT_REQUIREMENT')

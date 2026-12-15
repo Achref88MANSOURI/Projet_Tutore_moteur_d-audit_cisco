@@ -1,0 +1,19 @@
+{
+  "source": "NE8-SERVICES-09.cfg",
+  "sha256": "8bb34ac88a2c2edc53dc5bde26608dc84ba36f7ff75e960a8fcaed4468b1f16a",
+  "status": "OK",
+  "return_code": 0,
+  "error": "",
+  "findings": 69,
+  "controls_examined": 69,
+  "controls_with_comparison": 36,
+  "comparisons_executed": 107,
+  "declared_facts": 222,
+  "unresolved_references": 0,
+  "technical_errors": 0,
+  "PASS": 33,
+  "FAIL": 2,
+  "NOT_APPLICABLE": 31,
+  "UNKNOWN": 3,
+  "seconds": 3.938
+}

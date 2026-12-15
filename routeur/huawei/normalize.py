@@ -110,6 +110,8 @@ def normalize_huawei(parsed: Parsed, *, validate_common=True, audit_v1=False, v2
             'ntp_trust', 'traffic_share_undo', 'traffic_statistics',
         })
         references.update({
+            'v1_ntp_named': ('acl','name'), 'v1_ntp6_access': ('v1_acl6','id'),
+            'v1_bgp_import': ('acl','id'),
             'v1_ntp_vpn': ('ntp_key', 'id'), 'v1_ntp_peer': ('ntp_key', 'id'),
             'v1_snmp_group_acl': ('acl', 'id'), 'v1_policy_acl': ('acl', 'id'),
             'v1_log6': ('v1_ssl_policy', 'ssl_policy'), 'v1_log_dns': ('v1_ssl_policy', 'ssl_policy'),
@@ -138,7 +140,7 @@ def normalize_huawei(parsed: Parsed, *, validate_common=True, audit_v1=False, v2
         if s.command in ('interface_mtu','interface_ipv6_mtu'): value=s.args['mtu']
         if s.command in ('ssh_rsa_min','ssh_dh_min'): value=s.args['bits']
         if s.command in ('authentication','protocol'): value=next(iter(s.args.values()))
-        key = {'v1_acl_named': 'acl', 'v1_snmp_group_acl': 'snmp_v3_group',
+        key = {'v1_acl_named': 'acl', 'v1_acl6_named': 'v1_acl6', 'v1_snmp_group_acl': 'snmp_v3_group',
                'v1_acl_terminal': 'acl_bare', 'v1_ssh_auth': 'ssh_user_auth'}.get(s.command, s.command)
         f=Fact(scope=scope,key=key,value=value,lines=(s.line,),state=state,origin=origin)
         if v2 and scope and by_line[scope[0]].command == 'command_group':
@@ -149,7 +151,7 @@ def normalize_huawei(parsed: Parsed, *, validate_common=True, audit_v1=False, v2
             if s.command in SCALAR_ALIASES: f=f.model_copy(update={'key': SCALAR_ALIASES[s.command]})
             scalars[(scope,f.key)].append(f)
         else: facts.append(f)
-        if key in BLOCKS or (audit_v1 and s.command in ('v1_acl6', 'v1_traffic_shared', 'v1_ssl_policy')):
+        if key in BLOCKS or (audit_v1 and key in ('v1_acl6', 'v1_traffic_shared', 'v1_ssl_policy')):
             scopes[key].append(s)
         if s.command in references and references[s.command][1] in s.args:
             refs.append(s)
@@ -204,6 +206,11 @@ def normalize_huawei(parsed: Parsed, *, validate_common=True, audit_v1=False, v2
                 for statement in scopes[key]:
                     index[(target, statement.args[field])].append(statement)
         index_vlan_batches(facts, by_line, index)
+    if v2:
+        for family,key in [('acl','acl'),('v1_acl6','v1_acl6')]:
+            for definition in scopes[key]:
+                if 'name' in definition.args:
+                    index[(family,definition.args['name'])].append(definition)
     duplicate_scopes=set()
     for group in index.values():
         if len(group)>1:
@@ -229,6 +236,23 @@ def normalize_huawei(parsed: Parsed, *, validate_common=True, audit_v1=False, v2
         resolved=source_ok and len(matches)==1 and s.line in declared_lines and matches[0].line in declared_lines
         if not resolved: issues.append(f'UNRESOLVED_REFERENCE:{s.line}')
         facts.append(Fact(scope=s.parents,key=s.command+'_reference',value={'target_line':matches[0].line} if resolved else None,lines=(s.line,)+tuple(t.line for t in matches+users),state='declared' if resolved else 'unresolved',origin='marker_unqualified' if s.marker else 'unmarked'))
+    if v2:
+        for s in parsed.statements:
+            if s.status!='recognized' or s.command not in ('v1_ntp_dual','v1_ntp6_access'):
+                continue
+            if s.command=='v1_ntp6_access' and 'id' in s.args:
+                continue
+            fields = [('v1_acl6','name')] if s.command=='v1_ntp6_access' else [
+                ('acl','id' if 'id' in s.args else 'name'),('v1_acl6','id6' if 'id6' in s.args else 'name6')]
+            for family,field in fields:
+                targets = index.get((family,s.args[field]),[])
+                ok = len(targets)==1 and targets[0].line in declared_lines and s.line in declared_lines
+                if not ok:
+                    issues.append(f'UNRESOLVED_REFERENCE:{s.line}')
+                facts.append(Fact(scope=s.parents,key=s.command+'_'+family+'_reference',
+                    value={'target_line':targets[0].line} if ok else None,
+                    lines=(s.line,*(t.line for t in targets)),state='declared' if ok else 'unresolved',
+                    origin='marker_unqualified' if s.marker else 'unmarked'))
     for statement in parsed.statements:
         if statement.status != 'recognized' or statement.command != 'trunk_vlan_list':
             continue
