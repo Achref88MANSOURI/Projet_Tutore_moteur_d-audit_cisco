@@ -1,0 +1,16 @@
+RC,initial,preuve,symbole,traitement,reception,etat
+RC01,reproduit,T01 T02 T02b T03,audit/rules/snmp.evaluate,Absence qualifiée distincte de la désactivation,ios15_acceptance.py T01-T03,clos
+RC02,reproduit,via opposite,audit/resolvers/snmp.SNMPInventory.agent_facts,Les deux observations typées alimentent le même fait,test_equivalent_and_irrelevant_capture,clos
+RC03,ambiguïté,T04 T05,audit/rules/snmp.evaluate et web/index.html,Besoin global incluant notifications et clarification sans réécriture,test_nine_business_answers,arbitré
+RC04,reproduit,T07b T04,audit/cis et cis_scope.applicability,Portée connue indépendante de la conclusion,test_topology_qualification et test_nine_business_answers,clos
+RC05,reproduit,T10a T10b,cis_level2_remaining.strict_urpf,Qualification commune avant conclusion,T10a T10b et test_topology_qualification,clos
+RC06,reproduit,T02 T03,audit/rules/snmp et show_parsers/needs,Blocage intrinsèque ou remplacement ciblé,test_nine_business_answers et ios15_browser.cjs,clos
+RC07,reproduit,FLAG non bloquants,tests/ios15_acceptance.py,Oracle bloquant avec seule exception motivée T08,comparaison des deux campagnes,clos
+RC08,reproduit,T24 et opposite,cis_relations.snmp_usage et audit/rules/snmp,Conflit conservé sans repli et témoin indépendant préservé,test_conflicting_agents_and_inactive_community,clos
+RC09,reproduit,active inactive et T02b,audit/rules/snmp.evaluate,Refus du vide non prouvé et distinction entre inventaires,test_conflicting_agents_and_inactive_community et T02b,clos
+RC10,reproduit,host,audit/resolvers/snmp._compatible_host,Version type port niveau et identité v3 comparables,test_endpoint_properties et test_host_property_conflict,clos
+RC11,reproduit,T10a T24 et instantanés démo,strict_urpf et audit/rules/snmp,Identifiants de capture selon la décision et pointeurs HTML,test_demo_and_invariants et ios15_browser.cjs,clos
+RC12,reproduit,T08 T16,urpf.ipv4_candidate et bind_context et renderClassification,Une sélection inéligible ne valide jamais une classification,T08 T16 et test_context_error_causes,arbitré
+RC13,risque,oracles Phase 1 obsolètes,tests/test_operational_evidence et test_operational_tty,Tests aux deux périmètres et comparaison des constats,528 couples et 2054 constats hors périmètre,vérifié sur corpus
+RC14,reproduit,two_needs et capacity,show_parsers/needs.aggregate_needs,Clés compatibles et signal de saturation,test_compatible_needs_and_limits et test_unusable_agent_captures_and_capacity,clos
+RC15,ambiguïté,T10b et superset,cis_level2_remaining.strict_urpf,Couverture conditionnelle distincte de la portée enrichie,test_topology_qualification et test_partial_and_superset,arbitré

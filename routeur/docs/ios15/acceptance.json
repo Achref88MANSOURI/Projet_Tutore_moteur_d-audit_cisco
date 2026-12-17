@@ -1,0 +1,476 @@
+{
+  "xe17": {
+    "xe_17_12-configuration_only": [
+      84,
+      "68337b7337038872abdb4299d35eb43c041d49f1aed287dae4c7010d3ce94070"
+    ],
+    "xe_17_12-enriched": [
+      84,
+      "68337b7337038872abdb4299d35eb43c041d49f1aed287dae4c7010d3ce94070"
+    ],
+    "xe_17_6-configuration_only": [
+      84,
+      "179736bbf56dd95c9ebf05cc30c52842231f3a9c58332ecc1812264b03c6b417"
+    ],
+    "xe_17_6-enriched": [
+      84,
+      "179736bbf56dd95c9ebf05cc30c52842231f3a9c58332ecc1812264b03c6b417"
+    ],
+    "xe_17_9-configuration_only": [
+      84,
+      "cd58bffd7fa2f2abf8d4469a9750a96c52ad3282ee13cf20c57e02af35a69e44"
+    ],
+    "xe_17_9-enriched": [
+      84,
+      "cd58bffd7fa2f2abf8d4469a9750a96c52ad3282ee13cf20c57e02af35a69e44"
+    ]
+  },
+  "before": {
+    "failure": [
+      "tests/test_aaa_ntp_lab_reliability.py::test_group_source_overrides_global_and_missing_interface_fails[iosxe]",
+      "tests/test_operational_evidence.py::test_unqualified_inputs[input_data10-NO_ADAPTER]",
+      "tests/test_operational_evidence.py::test_configuration_only_and_enriched_public_results",
+      "tests/test_operational_tty.py::test_complete_transaction_and_configuration_only",
+      "tests/test_audit_evidence_extensions.py::test_html_export_contains_escaped_manual_evidence",
+      "tests/test_audit_evidence_extensions.py::test_frontend_submits_complete_configuration_and_displays_manual_counts",
+      "tests/test_operational_ios_services.py::test_trap_reset_guards_and_conflicting_severity",
+      "tests/test_operational_ios_services.py::test_unqualified_defaults_and_partial_negative_witness",
+      "tests/test_cis_targeted_reliability.py::test_ios_specific_syslog_default_requires_a_qualified_release_and_inventory",
+      "tests/test_phase6_audit_reliability.py::test_dashboard_uses_text_content_and_html_export_escapes_diagnostics"
+    ],
+    "error": [],
+    "skipped": [
+      "tests/test_aaa_ntp_lab_reliability.py::test_lab_a_reproduction_if_available",
+      "tests/test_routing_semantic_coverage.py::test_supplied_lab_c_reproduction_when_available",
+      "tests/test_snmp_ipsec_lab_reliability.py::test_lab_f_if_available",
+      "tests/test_operational_rsa_ssh.py::test_supplied_zip_examples_are_data_not_independent_oracles",
+      "tests/test_bgp_ospf_audit_resolution.py::test_lab_e_expected_routing_results_if_available"
+    ],
+    "passed": 1573
+  },
+  "after": {
+    "failure": [
+      "tests/test_aaa_ntp_lab_reliability.py::test_group_source_overrides_global_and_missing_interface_fails[iosxe]",
+      "tests/test_cis_targeted_reliability.py::test_ios_specific_syslog_default_requires_a_qualified_release_and_inventory",
+      "tests/test_operational_ios_services.py::test_trap_reset_guards_and_conflicting_severity",
+      "tests/test_operational_ios_services.py::test_unqualified_defaults_and_partial_negative_witness"
+    ],
+    "error": [],
+    "skipped": [
+      "tests/test_aaa_ntp_lab_reliability.py::test_lab_a_reproduction_if_available",
+      "tests/test_routing_semantic_coverage.py::test_supplied_lab_c_reproduction_when_available",
+      "tests/test_snmp_ipsec_lab_reliability.py::test_lab_f_if_available",
+      "tests/test_bgp_ospf_audit_resolution.py::test_lab_e_expected_routing_results_if_available",
+      "tests/test_operational_rsa_ssh.py::test_supplied_zip_examples_are_data_not_independent_oracles"
+    ],
+    "passed": 1584
+  },
+  "flags": [
+    6,
+    1
+  ],
+  "phase1_assertions": 45,
+  "phase2_assertions": 224,
+  "http": {
+    "200": 26,
+    "400": 5
+  },
+  "labs": 528,
+  "browser": {
+    "url": "http://127.0.0.1:60425",
+    "rounds": [
+      {
+        "counts": {
+          "PASS": 5,
+          "FAIL": 23,
+          "NOT_APPLICABLE": 22,
+          "NEEDS_REVIEW": 40
+        },
+        "snapshot": "284d786555e1a22aabbf8c88a04bd7df38c2eb0e2eae628201e4e23b36577e8b",
+        "normalized": "3200000c5d3735489a705498cc81aecc8d2c01aa02dc96a998978bf04f2c1ce1",
+        "verdicts": [
+          "NEEDS_REVIEW",
+          "NEEDS_REVIEW",
+          "NEEDS_REVIEW"
+        ]
+      },
+      {
+        "counts": {
+          "PASS": 6,
+          "FAIL": 23,
+          "NOT_APPLICABLE": 23,
+          "NEEDS_REVIEW": 38
+        },
+        "snapshot": "284d786555e1a22aabbf8c88a04bd7df38c2eb0e2eae628201e4e23b36577e8b",
+        "normalized": "3200000c5d3735489a705498cc81aecc8d2c01aa02dc96a998978bf04f2c1ce1",
+        "verdicts": [
+          "NEEDS_REVIEW",
+          "NOT_APPLICABLE",
+          "PASS"
+        ]
+      },
+      {
+        "counts": {
+          "PASS": 6,
+          "FAIL": 23,
+          "NOT_APPLICABLE": 23,
+          "NEEDS_REVIEW": 38
+        },
+        "snapshot": "284d786555e1a22aabbf8c88a04bd7df38c2eb0e2eae628201e4e23b36577e8b",
+        "normalized": "3200000c5d3735489a705498cc81aecc8d2c01aa02dc96a998978bf04f2c1ce1",
+        "verdicts": [
+          "NEEDS_REVIEW",
+          "NOT_APPLICABLE",
+          "PASS"
+        ]
+      },
+      {
+        "counts": {
+          "PASS": 6,
+          "FAIL": 25,
+          "NOT_APPLICABLE": 23,
+          "NEEDS_REVIEW": 36
+        },
+        "snapshot": "284d786555e1a22aabbf8c88a04bd7df38c2eb0e2eae628201e4e23b36577e8b",
+        "normalized": "3200000c5d3735489a705498cc81aecc8d2c01aa02dc96a998978bf04f2c1ce1",
+        "verdicts": [
+          "FAIL",
+          "NOT_APPLICABLE",
+          "PASS"
+        ]
+      },
+      {
+        "counts": {
+          "PASS": 6,
+          "FAIL": 23,
+          "NOT_APPLICABLE": 23,
+          "NEEDS_REVIEW": 38
+        },
+        "snapshot": "284d786555e1a22aabbf8c88a04bd7df38c2eb0e2eae628201e4e23b36577e8b",
+        "normalized": "3200000c5d3735489a705498cc81aecc8d2c01aa02dc96a998978bf04f2c1ce1",
+        "verdicts": [
+          "NEEDS_REVIEW",
+          "NOT_APPLICABLE",
+          "PASS"
+        ]
+      },
+      {
+        "counts": {
+          "PASS": 5,
+          "FAIL": 23,
+          "NOT_APPLICABLE": 22,
+          "NEEDS_REVIEW": 40
+        },
+        "snapshot": "d9fb652035260d2a4f23886cc967be5bfc1208ecc40653cc7f76b6ebc4636bc1",
+        "normalized": "242ae0aba1dd6eae2fc804c5571c4c4bfdc786259c4bff635e3f868caa7a85f0",
+        "verdicts": [
+          "NEEDS_REVIEW",
+          "NEEDS_REVIEW",
+          "NEEDS_REVIEW"
+        ]
+      }
+    ],
+    "downloads": {
+      "normalized": "4ee068f7236c17c4e3466ce18fb1a7844fdc926726923e78ae039d249a200975",
+      "report": "19a4834da1444bed877dd734ff585ebacad06be440d61f5e8a5255c430b891b8",
+      "evidence": "9cc6aecc2fcd1962fb08486c2a614212eadb32bbc2b86c918e347701c1715606",
+      "html": "28d7d8e8f8acfe2eb178662e3908fb28d690f380473c2edf4b10bf45034259ac",
+      "zip": "9e114714ee411430df6aece4038d68f846822b35889d9b19424e35dab5ff9c19"
+    },
+    "errors": [],
+    "browser": "159.0.8154.108",
+    "success": true
+  },
+  "changes": [
+    [
+      "T01",
+      "CIS-1.5.2",
+      "PASS",
+      "APPLICABLE",
+      "NEEDS_REVIEW",
+      "APPLICABILITY_UNKNOWN"
+    ],
+    [
+      "T01",
+      "CIS-1.5.3",
+      "PASS",
+      "APPLICABLE",
+      "NEEDS_REVIEW",
+      "APPLICABILITY_UNKNOWN"
+    ],
+    [
+      "T04",
+      "CIS-1.5.2",
+      "PASS",
+      "APPLICABLE",
+      "NEEDS_REVIEW",
+      "APPLICABILITY_UNKNOWN"
+    ],
+    [
+      "T04",
+      "CIS-1.5.3",
+      "PASS",
+      "APPLICABLE",
+      "NEEDS_REVIEW",
+      "APPLICABILITY_UNKNOWN"
+    ],
+    [
+      "T04",
+      "CIS-1.5.7",
+      "NOT_APPLICABLE",
+      "NOT_APPLICABLE",
+      "NEEDS_REVIEW",
+      "APPLICABLE"
+    ],
+    [
+      "T05",
+      "CIS-1.5.1",
+      "PASS",
+      "APPLICABLE",
+      "NEEDS_REVIEW",
+      "APPLICABILITY_UNKNOWN"
+    ],
+    [
+      "T05",
+      "CIS-1.5.2",
+      "PASS",
+      "APPLICABLE",
+      "NEEDS_REVIEW",
+      "APPLICABILITY_UNKNOWN"
+    ],
+    [
+      "T05",
+      "CIS-1.5.3",
+      "PASS",
+      "APPLICABLE",
+      "NEEDS_REVIEW",
+      "APPLICABILITY_UNKNOWN"
+    ],
+    [
+      "T05",
+      "CIS-1.5.7",
+      "NOT_APPLICABLE",
+      "NOT_APPLICABLE",
+      "NEEDS_REVIEW",
+      "APPLICABILITY_UNKNOWN"
+    ],
+    [
+      "T07b",
+      "CIS-3.1.4",
+      "NEEDS_REVIEW",
+      "APPLICABILITY_UNKNOWN",
+      "NEEDS_REVIEW",
+      "APPLICABLE"
+    ],
+    [
+      "T10a",
+      "CIS-1.5.4",
+      "PASS",
+      "APPLICABLE",
+      "NEEDS_REVIEW",
+      "APPLICABILITY_UNKNOWN"
+    ],
+    [
+      "T10a",
+      "CIS-3.1.4",
+      "NEEDS_REVIEW",
+      "APPLICABILITY_UNKNOWN",
+      "NEEDS_REVIEW",
+      "APPLICABLE"
+    ],
+    [
+      "T10b",
+      "CIS-1.5.4",
+      "PASS",
+      "APPLICABLE",
+      "NEEDS_REVIEW",
+      "APPLICABILITY_UNKNOWN"
+    ],
+    [
+      "T10b",
+      "CIS-3.1.4",
+      "PASS",
+      "APPLICABLE",
+      "NEEDS_REVIEW",
+      "APPLICABILITY_UNKNOWN"
+    ],
+    [
+      "T11",
+      "CIS-3.1.4",
+      "NEEDS_REVIEW",
+      "APPLICABILITY_UNKNOWN",
+      "NEEDS_REVIEW",
+      "APPLICABLE"
+    ],
+    [
+      "T13",
+      "CIS-3.1.4",
+      "NEEDS_REVIEW",
+      "APPLICABILITY_UNKNOWN",
+      "NEEDS_REVIEW",
+      "APPLICABLE"
+    ],
+    [
+      "T24",
+      "CIS-1.5.6",
+      "PASS",
+      "APPLICABLE",
+      "NEEDS_REVIEW",
+      "APPLICABILITY_UNKNOWN"
+    ],
+    [
+      "T24",
+      "CIS-1.5.8",
+      "PASS",
+      "APPLICABLE",
+      "NEEDS_REVIEW",
+      "APPLICABILITY_UNKNOWN"
+    ],
+    [
+      "T27",
+      "CIS-3.1.4",
+      "NEEDS_REVIEW",
+      "APPLICABILITY_UNKNOWN",
+      "NEEDS_REVIEW",
+      "APPLICABLE"
+    ],
+    [
+      "T28",
+      "CIS-3.1.4",
+      "NEEDS_REVIEW",
+      "APPLICABILITY_UNKNOWN",
+      "NEEDS_REVIEW",
+      "APPLICABLE"
+    ]
+  ],
+  "outside_findings_compared": 2054,
+  "normalized": {
+    "f736ff28a06cc28d9dfc4cda36fb323f984af7f26c570293dc004c4289a9c3a5": "cb03c0c9da9656a026720d2a7321ba98844238ea84c37418bee7d86f65ef0534",
+    "409eaf4c674a8f3a49b055e28d0ecfc4ade3739dbcea8013f6971d1f84e75871": "53f3f45eb18a95cdc7129989c64f22f5dcc206d37cde7516f3add03586b43a74",
+    "a8a45f2044cdad9eaa9fdb6a6e3a5e2877f0cc76fcf7283ae2fd1569c617f288": "fa431efb67b4b23ca620c1f75bcd9003155e264a03f706bf20b98f4d0b887add",
+    "2f63b6100402d44c3a8fc8974c0a7b0a36ebcea8814b57e8f41403066e051130": "7d7f52534dd54b0ab143b678d47e7a87b00d2fe19723a578bb0e9686b22497f7",
+    "b32bea2cec95f0f841bb1937b7e8c21aa9267ac1929f89e496082580d6a3ba49": "5d7163e1997e5edd11506a4180be073e26adbd4a3adbf798cdcde4df57206b4a",
+    "190b1be49de0ae2065569df3aaf426cb6663bc57079cab4db2f69c76aa7de5f6": "63de0eca29dee76f721b9087a57de8ad490d6855f3149400e9898715b1fcec06",
+    "530140419fb813ba4b02ca19a4f8f97fd44268aa957b5744aa9cb939f7e979f6": "9b33fba9596fffecdc2326662a57086e4d3bef828831329f7fafdeafcfe48512",
+    "4e60dbc59ccfad6317da96174408dd1f32e5603c1a9c7a516e85b562372681d4": "eea783f8fb6fe04a3a0f91fe987848707fab52bbabeda82abc74889be34b53be",
+    "fc253b52fe65443c9f349cdf8b5f4678ecfac61ba3b73f7655c98912e18b8369": "5fe3721a63c883ae0b352eeedfcafba6286eed9ee246628d0abf2bcbb920c220",
+    "a1e9fd185d26c19a39d4a33016f040dedd0468ee867d06c615a9fb33b50e891b": "5fe3721a63c883ae0b352eeedfcafba6286eed9ee246628d0abf2bcbb920c220",
+    "c20dd6ba3fbadab0e85314972cd205f53cf5915b6e21feefd7a001b6a7583a04": "66c5c530d7cd4e4f3fa0a3892cd77d37352ed87fcff809910eff0eef9237a057",
+    "433219fe10d3154672cdfdf3f7898b2a7a162891cd961b005a3b90c6a1bf285e": "48fe1986ff06b46a5005a84784113b8285640f325825061afd9d3c2ec123b44a"
+  },
+  "servers": {
+    "before": {
+      "pid": 30652,
+      "manifest": "94f971bb800ddadb5a861242459fa180fa0bfcfa190885a4988b34fe51b67bbb",
+      "url": "http://127.0.0.1:54605",
+      "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+      "dependencies": [
+        "annotated-types==0.8.0",
+        "attrs==26.1.0",
+        "cffi==2.1.1",
+        "colorama==0.4.6",
+        "cryptography==50.0.2",
+        "iniconfig==2.3.1",
+        "jsonschema==4.26.0",
+        "jsonschema-specifications==2025.9.1",
+        "packaging==26.3",
+        "pluggy==1.7.0",
+        "pycparser==3.12",
+        "pydantic==2.14.1",
+        "pydantic_core==2.50.1",
+        "Pygments==2.21.0",
+        "pytest==8.4.2",
+        "PyYAML==6.0.3",
+        "referencing==0.37.0",
+        "rpds-py==2026.9.1",
+        "setuptools==84.2.1",
+        "ttp==0.10.1",
+        "ttp_templates==0.6.18",
+        "typing-inspection==0.4.4",
+        "typing_extensions==4.16.0",
+        "wheel==0.48.0"
+      ],
+      "runtime_files": {
+        "audit/cis.py": "84d1613413510fb610c8808e47f7130df6c916393c723eb534fdf31ec2b5d742",
+        "audit/resolvers/snmp.py": "9393b897179cb92e1d8626db72cc61f17e0b3a1e03f25395621c8fa96705341d",
+        "audit/rules/cis_level2_remaining.py": "a7919d645ba5134e1894848b69ae6e542d3edb7d97e1a6280dc8bb87b069a60a",
+        "audit/rules/cis_relations.py": "45252b6c66202ebce82e1feedbdf1a7a0c570694efe6e98b76c8087e32f9754a",
+        "audit/rules/cis_scope.py": "fc8c838dd2c750eacf373d654b9a84109fc6c08a45ca3053a92f5d905a62e06b",
+        "audit/rules/snmp.py": "142ecfe0bbc5bfb907f384903415def2817a9f1226ff178419785d109d331378",
+        "cis_operation.py": "e8253f6c2fb021a3b1c01461bf8e428cb654cdbd6444ddf2b5f2f7f8fa0cc4ae",
+        "show_parsers/needs.py": "548a3e3b11b5fbdff3bc78c4ae76a9c98e2a5a900cecc0abd9ba26a56bfdeddb",
+        "show_parsers/transaction.py": "d77dee95cf911360e0494ace4303cc59f908bdae331e848806dc12ffe7ab107c",
+        "web/index.html": "80222887dbeae2aaaa717a56014c7ef2a1952369f9d04ad5c330b80fae751a6a",
+        "web_analysis.py": "7a7d769c3dc98e1ec050b1212d595ec1beab4efb272232389d4ff7b452a7cf98",
+        "webapp.py": "c5d64e7030346c5ccfc0d65a34e4efb0dd43b7e576096bccc840e3983da0c63a"
+      }
+    },
+    "after": {
+      "pid": 10184,
+      "manifest": "70c36131c679444904e735d09b1f24f12021494dc637855ad409297fb4d7fed8",
+      "url": "http://127.0.0.1:60425",
+      "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+      "dependencies": [
+        "annotated-types==0.8.0",
+        "attrs==26.1.0",
+        "cffi==2.1.1",
+        "colorama==0.4.6",
+        "cryptography==50.0.2",
+        "iniconfig==2.3.1",
+        "jsonschema==4.26.0",
+        "jsonschema-specifications==2025.9.1",
+        "packaging==26.3",
+        "pluggy==1.7.0",
+        "pycparser==3.12",
+        "pydantic==2.14.1",
+        "pydantic_core==2.50.1",
+        "Pygments==2.21.0",
+        "pytest==8.4.2",
+        "PyYAML==6.0.3",
+        "referencing==0.37.0",
+        "rpds-py==2026.9.1",
+        "setuptools==84.2.1",
+        "ttp==0.10.1",
+        "ttp_templates==0.6.18",
+        "typing-inspection==0.4.4",
+        "typing_extensions==4.16.0",
+        "wheel==0.48.0"
+      ],
+      "runtime_files": {
+        "audit/resolvers/urpf.py": "ff2c99a7f7ad227365f2a53dd72520b912ba65f188214648caa181f80b1ed830",
+        "audit/cis.py": "ffbddfb008c08d0276c2dad5d9b49ea650429f4ed53db4391cff81e0a224e990",
+        "audit/resolvers/snmp.py": "5c78b9d028f58dfac8f9de60ded588e26896df111bbba19974c04cac276711d7",
+        "audit/rules/cis_level2_remaining.py": "2ef26026884b03cb5aafd5cfa3617df9ae56c0b2a8155f7422b95f116204005f",
+        "audit/rules/cis_relations.py": "84df0e35ef8b514a32b3fe06c287917a80132737a5802fcd8a55b2c9ef2bc137",
+        "audit/rules/cis_scope.py": "43bb391d9f2efac8b120e7e89b1fe8ba8243a710cba62f910d5a5ed7d1ccbfe1",
+        "audit/rules/snmp.py": "c36ddb85944035404c20e96517405f0e2a750e57e204f4124cb973fdac567df3",
+        "cis_operation.py": "e8253f6c2fb021a3b1c01461bf8e428cb654cdbd6444ddf2b5f2f7f8fa0cc4ae",
+        "show_parsers/needs.py": "5a5b7c87474c83b4083af5874479f6ada38887500d6156ecf5f2e5e0f4d05b34",
+        "show_parsers/transaction.py": "9942326fc27e03c52a57ae1f7a9178566424766d0830507a63842d4ad0485827",
+        "web/index.html": "57b42b7518a0726ea5adcb305546ff492a3155dfed91b78ebfc7e6738dfa5c9d",
+        "web_analysis.py": "7a7d769c3dc98e1ec050b1212d595ec1beab4efb272232389d4ff7b452a7cf98",
+        "webapp.py": "c5d64e7030346c5ccfc0d65a34e4efb0dd43b7e576096bccc840e3983da0c63a"
+      }
+    }
+  },
+  "artifacts": {
+    "before/p1/summary.json": "ba3225343d1fd55e964df36470ea10f58e22f7d8ac7713aca5119dc8a309b92f",
+    "before/p2/20261217T044526960984Z/summary.json": "e9a28af0a9e95aca88f79e1d6a69a3a6c9d147ca1130a0f5132ed2e627505205",
+    "before/p2/20261217T044526960984Z/cases.json": "f5418ce101a459afa64d61eb5baa7d3c26abe8b9ab8538fa61d406e652983a3d",
+    "before/p2/20261217T044526960984Z/target_findings.json": "96a2519f52ed8c830d3f6fd56ac3eb0c32ba2e892f90c82c775c575a13e2d89c",
+    "after/p1/summary.json": "3077474fd4f5793072a4fa58925abfc6f2f35097452e3a4ae86b526a88e6523e",
+    "after/p2/20261217T050751829746Z/summary.json": "eb6bce15a473b7af8b7d8d14a83d2724c3c553d0e42ed8a0affacf637c6308d2",
+    "after/p2/20261217T050751829746Z/cases.json": "f5418ce101a459afa64d61eb5baa7d3c26abe8b9ab8538fa61d406e652983a3d",
+    "after/p2/20261217T050751829746Z/target_findings.json": "b7716e88f1cb0919f476933d92a22a49012a4e7fa2d6bdf66a6ac42a6d438813"
+  },
+  "baseline_recovered": [
+    [
+      "tests/test_juniper_consolidation.py::test_lab06_full_public_transaction_has_no_credential_literal",
+      "failure"
+    ],
+    [
+      "tests/test_nokia_integration.py::test_operation_preserves_normalization_and_qualified_verdicts",
+      "skipped"
+    ]
+  ]
+}

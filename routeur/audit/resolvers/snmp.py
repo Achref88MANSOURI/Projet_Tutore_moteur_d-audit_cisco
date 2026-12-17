@@ -31,19 +31,39 @@ class SNMPInventory:
     def sources(self, *commands):
         return tuple(c.capture_id for c in self.captures if c.target.command in commands)
 
+    def agent_facts(self):
+        return tuple((c.capture_id, c.result.value('snmp_agent_enabled')) for c in self.captures
+                     if self.platform_ok and c.target.command in ('show snmp', 'show snmp community')
+                     and not c.diagnostics and c.result.status in ('SUCCESS', 'PARTIAL')
+                     and c.result.value('snmp_agent_enabled') is not None)
+
+    def agent_sources(self):
+        return tuple(cid for cid, _ in self.agent_facts())
+
     def agent(self):
-        c = self.capture('show snmp')
-        if not self.platform_ok or not c or c.diagnostics:
-            return None
-        return c.result.value('snmp_agent_enabled')
+        values = {value for _, value in self.agent_facts()}
+        return values.pop() if len(values) == 1 else None
 
     def agent_conflict(self):
+        if len({value for _, value in self.agent_facts()}) > 1:
+            return True
         observed = self.agent()
         configured = self.configuration.get('enabled')
         if configured is None and self.configuration.get('communities'):
             configured = True  # A configured community enables agent access (Cisco 7282).
         # Configured groups/users may persist while the agent is stopped.
         return observed is not None and configured is not None and observed != configured
+
+    def host_conflict(self):
+        """Compare only represented properties of the same notification endpoint."""
+        rows = self.rows('show snmp host', 'hosts')
+        for item in self.configuration.get('hosts') or ():
+            matches = [r for r in rows if r.destination == item.get('destination')]
+            if not matches and not self.complete('show snmp host'):
+                continue
+            if not any(_compatible_host(item, r) for r in matches):
+                return True
+        return False
 
     def group_conflicts(self):
         observed = self.rows('show snmp group', 'groups')
@@ -87,6 +107,15 @@ class SNMPInventory:
                         pseudonym(item['group_reference']) != user.group_id):
                     conflicts.add((user.user_id, user.engine_id))
         return conflicts
+
+
+def _compatible_host(item, row):
+    for key, observed in (('version', row.version), ('type', row.notification_mode),
+                          ('udp_port', row.port), ('security_level', row.security_level)):
+        if item.get(key) is not None and observed != 'unknown' and item[key] != observed:
+            return False
+    user = item.get('community_or_user')
+    return not (row.version == '3' and user and row.user_id and pseudonym(user) != row.user_id)
 
 
 def resolve_snmp(document, bundle, platform_family, platform):

@@ -219,7 +219,7 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 <p id="supplement-status" class="proof-note" role="status"></p>
 <div id="legacy-supplement-context">
 <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px">
-<label class="proof-note">SNMP requis pour la supervision ou la gestion
+<label class="proof-note">Au moins une fonction SNMP est-elle nécessaire, notifications comprises ?
 <select id="snmp-required"><option value="">Inconnu</option><option value="true">Oui</option><option value="false">Non</option></select></label>
 <label class="proof-note">Notifications SNMP requises
 <select id="snmp-notifications-required"><option value="">Inconnu</option><option value="true">Oui</option><option value="false">Non</option></select></label>
@@ -572,7 +572,7 @@ function renderClassification() {
   list.replaceChildren();
   for (const item of normalized.interfaces || []) {
     const ip = item.ipv4 || {};
-    if (item.kind === 'loopback' || !(ip.addresses?.length || ip.unnumbered_interface || ip.assignment_method)) continue;
+    if (item.kind === 'loopback' || !(ip.addresses?.length || ip.unnumbered_interface || ip.assignment_method === 'dhcp')) continue;
     const row = {role:'', risk:''};
     classifications.set(item.name, row);
     const card = document.createElement('div');
@@ -667,7 +667,8 @@ function renderSupplement() {
   const requests = new Map();
   for (const need of needs) {
     const command = need.target ? [need.target.command, ...need.target.arguments].join(' ') : null;
-    const key = command || need.reason_code + ':' + need.required_fields.join(',');
+    const key = command ? (need.condition ? command + ':' + need.condition : command)
+      : need.reason_code + ':' + need.required_fields.join(',');
     if (!requests.has(key)) requests.set(key, {command, target:need.target, controls:new Set(), reason:need.reason_code, fields:new Set(), condition:need.condition});
     const entry = requests.get(key);
     need.controls.forEach(cid => entry.controls.add(cid));
@@ -675,7 +676,7 @@ function renderSupplement() {
   }
   // Keep imports visible when their needs disappear, so they can be replaced or removed.
   for (const [command, capture] of showCaptures) {
-    if (!requests.has(command)) requests.set(command, {command, target:capture.target, controls:new Set(), reason:'CAPTURE_REQUIRED'});
+    if (![...requests.values()].some(item => item.command === command)) requests.set(command, {command, target:capture.target, controls:new Set(), reason:'CAPTURE_REQUIRED'});
   }
   if (capturesDirty) markCapturesDirty();
   else $('supplement-status').textContent = `${showCaptures.size} capture(s) conservée(s). Les résultats et exports correspondent à la dernière analyse réussie.`;
@@ -703,8 +704,14 @@ function renderSupplement() {
     if (controls.size) card.append(span('Contrôles CIS : ' + [...controls].join(', '), 'proof-note'));
     if (!item.command) {
       if (item.reason === 'CONTEXT_REQUIRED') {
-        const labels = {snmp_required:'Déclarez le besoin de supervision ou gestion SNMP ci-dessus.', snmp_notifications_required:'Déclarez séparément le besoin de notifications SNMP ci-dessus.'};
+        const labels = {snmp_required:'Précisez le besoin global de SNMP, notifications comprises.', snmp_notifications_required:'Déclarez séparément le besoin de notifications SNMP ci-dessus.'};
         for (const field of item.fields || []) if (labels[field]) card.append(span(labels[field], 'proof-note'));
+      }
+      if (!xe && item.reason !== 'MANUAL_CONTROL') {
+        for (const finding of report.findings) {
+          if (controls.has(finding.check_id.replace(/^CIS-/, '')) && finding.status === 'NEEDS_REVIEW')
+            card.append(span(finding.check_id + ' · ' + finding.reason, 'proof-note'));
+        }
       }
       list.append(card); continue;
     }
@@ -1175,7 +1182,7 @@ function operationalDetails(finding) {
     details.push(`Résultat technique ${result.status} · ${result.applicability} · ${result.scope} · ${sources[result.source] || result.source}`);
     details.push(result.reason, ...result.limitations);
   } else if (finding.technical_observation) details.push('Constat technique · ' + finding.technical_observation);
-  if (configuredAudit && finding.operational_sources?.length) {
+  if ((configuredAudit || report.profile.benchmark_id === 'CIS_IOS15_V4_1_1') && operationalEvidence && finding.operational_sources?.length) {
     const sources = operationalEvidence.captures
       .filter(c => finding.operational_sources.includes(c.capture_id))
       .map(c => c.target ? [c.target.command, ...c.target.arguments].join(' ') : c.command);
@@ -1703,7 +1710,9 @@ function reportEvidence(finding, trace) {
       <p class="entity-title">${escapeHtml(reportGroupTitle(group))}</p>
       ${reportProperties(group.items.map(({item, origin}) => [
         reportLabel(reportFields, reportPointerField(item.json_pointer)),
-        reportValue(reportEvidenceRepresentation(item.observed_value)) +
+        (report.profile.benchmark_id === 'CIS_IOS15_V4_1_1'
+          ? `<span data-json-pointer="${escapeHtml(item.json_pointer)}">${reportValue(reportEvidenceRepresentation(item.observed_value))}</span>`
+          : reportValue(reportEvidenceRepresentation(item.observed_value))) +
           (origin ? ` <span class="proof-quality">${escapeHtml(qualityLabel(origin.quality))}</span>` : '')
       ]))}
       ${reportSourceLines(group)}
@@ -1784,7 +1793,7 @@ function reportControl(control, model) {
   const official = showOfficialReason ? reportSubheading('Motif du verdict CIS', reportReason(finding.reason)) : '';
   const technical = reportSubheading('Constat technique', reportTechnical(control, model));
   return `<details class="control" id="${anchor}" data-check-id="${escapeHtml(finding.check_id)}"
-    data-status="${escapeHtml(finding.status)}" data-result="${escapeHtml(resultStatus)}">
+    ${report.profile.benchmark_id === 'CIS_IOS15_V4_1_1' ? `data-applicability="${escapeHtml(finding.applicability)}"` : ''} data-status="${escapeHtml(finding.status)}" data-result="${escapeHtml(resultStatus)}">
     <summary class="control-summary"><span class="control-id">${escapeHtml(finding.check_id)}</span>
       <span class="control-title">${escapeHtml(finding.title)}</span>
       ${technicalNA ? `<span class="result-label">Technique</span> ${reportBadge(resultStatus)}

@@ -1,6 +1,6 @@
 """Supplementary evidence requests for the current catalogue and its exclusions."""
 from audit.resolvers.rsa_ssh import RSAState
-from schemas.operational_evidence_v1 import CommandTarget, EvidenceNeed
+from schemas.operational_evidence_v1 import CommandTarget, EvidenceNeed, MAX_CAPTURES
 
 
 def evidence_needs(report, context, reason_codes, detail_requests=(), *, captures=(), document=None):
@@ -25,10 +25,13 @@ def evidence_needs(report, context, reason_codes, detail_requests=(), *, capture
                    and c.qualified_completeness == 'complete'}
     examined = {f.check_id.removeprefix('CIS-') for f in report.findings if inventories.intersection(f.operational_sources)}
     capture('show line', (review & {'1.1.5', '1.2.8'}) - examined, ('tty_inventory',))
-    for number in sorted(detail_requests)[:16]:
+    for number in sorted(detail_requests)[:MAX_CAPTURES]:
         needs.append(EvidenceNeed(reason_code='CAPTURE_REQUIRED', controls=('1.2.8',),
                                   target=CommandTarget(command='show line', arguments=(str(number),)),
                                   required_fields=('idle_exec_seconds',), condition='identified_target_missing_field'))
+    if len(detail_requests) > MAX_CAPTURES:
+        needs.append(EvidenceNeed(reason_code='RESOURCE_LIMIT', controls=('1.2.8',)))
+
     def usable(command, field, *, complete=False):
         matches = [c for c in captures if c.target.command == command]
         return (len(matches) == 1 and not matches[0].diagnostics
@@ -91,20 +94,40 @@ def evidence_needs(report, context, reason_codes, detail_requests=(), *, capture
         controls = tuple(sorted(cid for cid, reason in reason_codes.items() if reason == code))
         if controls:
             needs.append(EvidenceNeed(reason_code=code, controls=controls))
-    # Several predicates can request different fields from the same capture.
-    by_target = {need.target: i for i, need in enumerate(needs) if need.target is not None}
-    for request in reason_codes.values():
-        if not isinstance(request, EvidenceNeed):
+    needs.extend(n for n in reason_codes.values() if isinstance(n, EvidenceNeed))
+    return aggregate_needs(needs, captures)
+
+
+def aggregate_needs(needs, captures=()):
+    """Combine only compatible requests. Keep blocked controls visible at capacity."""
+    existing = {c.target for c in captures}
+    groups = {}
+    limited = set()
+    for need in needs:
+        if need.reason_code == 'RESOURCE_LIMIT':
+            limited.update(need.controls)
             continue
-        position = by_target.get(request.target)
-        if position is None:
-            by_target[request.target] = len(needs)
-            needs.append(request)
+        if need.target and len(captures) >= MAX_CAPTURES and need.target not in existing:
+            limited.update(need.controls)
             continue
-        existing = needs[position]
-        needs[position] = EvidenceNeed(
-            reason_code='CAPTURE_REQUIRED', target=existing.target, condition=existing.condition or request.condition,
-            controls=tuple(sorted(set(existing.controls + request.controls))),
-            required_fields=tuple(dict.fromkeys(existing.required_fields + request.required_fields)),
-        )
-    return tuple(needs)
+        fields = tuple(dict.fromkeys(need.required_fields))
+        key = (need.target, need.condition, need.reason_code,
+               None if need.target else tuple(sorted(fields)))
+        if key in groups:
+            previous = groups[key]
+            fields = tuple(dict.fromkeys(previous.required_fields + fields))
+            if len(fields) > 16:
+                limited.update(need.controls)
+                continue
+            controls = tuple(sorted(set(previous.controls + need.controls)))
+        else:
+            controls = need.controls
+        groups[key] = EvidenceNeed(reason_code=need.reason_code, target=need.target,
+                                   controls=controls, required_fields=fields, condition=need.condition)
+    result = list(groups.values())
+    if len(result) > 128 or limited:
+        for item in result[127:]:
+            limited.update(item.controls)
+        result = result[:127]
+        result.append(EvidenceNeed(reason_code='RESOURCE_LIMIT', controls=tuple(sorted(limited))))
+    return tuple(result)

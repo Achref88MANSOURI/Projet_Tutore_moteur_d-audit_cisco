@@ -252,5 +252,6 @@ line vty 0 15
 def test_dashboard_uses_text_content_and_html_export_escapes_diagnostics():
     source = open('web/index.html', encoding='utf-8').read()
     assert 'summary.textContent = item.summary' in source
-    assert 'escapeHtml(item.summary)' in source
+    assert 'reportReason(item.summary)' in source
+    assert 'class="value-text">${escapeHtml(reason)}</p>' in source
     assert 'hors catalogue CIS et hors calcul de conformité' in source

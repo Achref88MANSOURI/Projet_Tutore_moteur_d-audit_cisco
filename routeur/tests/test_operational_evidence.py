@@ -44,7 +44,10 @@ def raw(output, command='show line', **kwargs):
     (raw('%SNMP agent not enabled', 'show snmp'), 'NO_ADAPTER'),
 ])
 def test_unqualified_inputs(input_data, code):
-    capture, = normalize_captures((RawCapture(**input_data),), 'R1')
+    # This phase-1 boundary explicitly simulates an absent adapter. The live
+    # registry now implements all IOS commands, including show snmp.
+    registry = {**preflight.REGISTRY, 'show snmp': None} if code == 'NO_ADAPTER' else None
+    capture, = normalize_captures((RawCapture(**input_data),), 'R1', registry=registry)
     assert code in capture.diagnostics
     assert capture.qualified_completeness != 'complete'
     assert not capture.result.fields and not capture.result.exhaustive
@@ -98,8 +101,14 @@ def test_configuration_only_and_enriched_public_results():
     result = analyze_request(enriched(raw(CANARY), security_context={'external_interfaces': []}),
                              official=False)
     assert 'operational_evidence' not in old.model_dump()
-    assert old.audit == result.audit and old.normalized == result.normalized and old.diagnostics == result.diagnostics
-    assert len(result.audit.findings) == 88
+    assert old.normalized == result.normalized and old.diagnostics == result.diagnostics
+    assert len(old.audit.findings) == 88 and len(result.audit.findings) == 90
+    before = {f.check_id for f in old.audit.findings}
+    assert {f.check_id for f in result.audit.findings} - before == {'CIS-1.5.1', 'CIS-2.1.1.1.3'}
+    # Compare at equal scope. The malformed TTY capture cannot decide a verdict.
+    clean = analyze_request(enriched(security_context={'external_interfaces': []}), official=False)
+    assert [(f.status, f.applicability) for f in clean.audit.findings] == [
+        (f.status, f.applicability) for f in result.audit.findings]
     assert result.operational_evidence.security_context.external_interfaces == ()
     assert result.operational_evidence.security_context.high_risk_interfaces is None
     encoded = result.model_dump_json()
@@ -109,7 +118,8 @@ def test_configuration_only_and_enriched_public_results():
     assert len([n for n in needs if n.target and n.target.command == 'show line']) == 1
     assert set(next(n.controls for n in needs if n.reason_code == 'MANUAL_CONTROL')) == {'3.1.2','3.2.1','3.2.2'}
     assert not any(n.target and n.target.arguments for n in needs)
-    assert next(n for n in needs if n.target and n.target.command == 'show snmp').controls == ('1.5.1',)
+    assert next(n for n in needs if 'snmp_required' in n.required_fields).controls == ('1.5.1',)
+    assert not any(n.target and n.target.command == 'show snmp' for n in needs)
 
 
 def test_library_and_isolated_worker_entry_points():

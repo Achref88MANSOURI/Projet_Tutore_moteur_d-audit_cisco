@@ -325,67 +325,73 @@ def outside_roles(raw):
 
 
 def strict_urpf(raw, context=None):
-    """CIS 3.1.4 on configured IPv4 interfaces, never an observation of the FIB."""
-    base = ['interfaces']
-    targets = []
-    for index, interface in enumerate(_interfaces(raw)):
-        ipv4 = interface.get('ipv4') or {}
-        if interface.get('kind') == 'loopback':
-            continue
-        if not (ipv4.get('addresses') or ipv4.get('unnumbered_interface')
-                or ipv4.get('assignment_method')):
-            continue
-        targets.append((index, interface))
-    if not targets:
-        return S.NEEDS_REVIEW, base, (
-            'No configured IPv4 L3 interface establishes the external/high-risk target set')
-    paths = [base + [str(i), 'urpf', 'mode'] for i, _ in targets]
+    """Assess configured strict mode. Neither topology nor FIB is inferred."""
+    from schemas.operational_evidence_v1 import EvidenceNeed
+    from ..resolvers.urpf import ambiguous_address, ipv4_candidate
+    from .ios_services import ServiceAssessment
+
     effective = effective_context(context)
     declared = effective.security_context if effective else None
-    if declared and declared.snapshot_id and (
-            declared.external_interfaces or declared.high_risk_interfaces or declared.interface_classification_complete):
-        result = _declared_urpf(targets, paths, effective, declared)
-        if result is not None:
-            return result
-    if all((interface.get('urpf') or {}).get('mode') == 'rx' for _, interface in targets):
-        if _qualified(context, 'interface_urpf') and _qualified(context, 'interface_addresses'):
-            return S.PASS, paths, (
-                'Strict uRPF is configured on every declared non-Loopback IPv4 L3 interface, '
-                'which covers any external/high-risk interface within that configured superset')
-        return S.NEEDS_REVIEW, paths, 'Strict uRPF is observed, but interface-command coverage is not qualified'
-    return S.NEEDS_REVIEW, paths + outside_roles(raw), (
-        'A configured NAT outside role is a topology clue where present. Strict uRPF is not configured on every declared IPv4 L3 interface, while the running-config '
-        'does not identify which interfaces are external or high-risk; loose mode is not treated as strict mode')
-
-
-def _declared_urpf(targets, paths, effective, declared):
-    external = set(declared.external_interfaces or ())
-    risk = set(declared.high_risk_interfaces or ())
+    bound = declared if declared and declared.snapshot_id else None
+    external = set(bound.external_interfaces or ()) if bound else set()
+    risk = set(bound.high_risk_interfaces or ()) if bound else set()
     names = external | risk
-    complete = declared.interface_classification_complete is True
+    complete = bool(bound and bound.interface_classification_complete)
+    interfaces = _interfaces(raw)
+    targets = [(i, row) for i, row in enumerate(interfaces) if ipv4_candidate(row)]
     selected = [(i, row) for i, row in targets if row['name'] in names]
-    prefix = (f"Declared {'complete' if complete else 'partial'} classification: "
-              f"{len(external)} external, {len(risk)} high-risk. IPv4 target count: {len(selected)}. ")
+    paths = [['interfaces', str(i), 'urpf', 'mode'] for i, _ in targets]
     proof = [['interfaces', str(i), key] for i, _ in selected for key in ('name', 'ipv4')]
     proof.extend(['interfaces', str(i), 'urpf', 'mode'] for i, _ in selected)
-    observed = effective.observed_platform
-    if ((observed and observed.conflict) or not (effective.software_version or '').startswith('15.')
-            or not effective.qualifies(family='interface_addresses', platforms=('ios',))):
-        return S.NEEDS_REVIEW, proof or paths, prefix + 'IOS 15 or configured IPv4 inventory not qualified.'
+    prefix = (f"Declared {'complete' if complete else 'partial'} classification: "
+              f"{len(external)} external, {len(risk)} high-risk. IPv4 target count: {len(selected)}. "
+              if names or complete else '')
+
+    def review(detail, code, evidence=None, sources=()):
+        fields = ('external_interfaces', 'high_risk_interfaces', 'interface_classification_complete')
+        need = EvidenceNeed(reason_code=code, controls=('3.1.4',),
+                            required_fields=fields if code == 'CONTEXT_REQUIRED' else ())
+        return ServiceAssessment((S.NEEDS_REVIEW, evidence or proof or paths or ['interfaces'], prefix + detail),
+                                 sources, need, target_identified=bool(selected))
+
+    observed = effective.observed_platform if effective else None
+    if observed and observed.conflict:
+        sources = tuple(c.capture_id for c in effective.service_captures if c.target.command == 'show version')
+        return review('Conflicting platform or version evidence. Reconcile the configuration and capture.',
+                      'SOURCE_CONFLICT', [['device', 'software_version'], *(proof or paths)], sources)
+    if not effective or effective.platform_family != 'ios' or not (effective.software_version or '').startswith('15.'):
+        return review('A configured IOS 15 release is required.', 'EVIDENCE_INSUFFICIENT',
+                      [['device', 'software_version'], *(proof or paths), *outside_roles(raw)])
+    if (not effective.qualifies(family='interface_addresses', platforms=('ios',)) or
+            any(ambiguous_address(row) for row in interfaces)):
+        return review('Configured IPv4 inventory or address coverage is incomplete.', 'INVENTORY_INCOMPLETE',
+                      (proof or paths) + outside_roles(raw))
+    if not targets:
+        return review('No eligible configured IPv4 L3 interface establishes scope. Check the source inventory.',
+                      'INVENTORY_INCOMPLETE')
+    if len(selected) != len(names):
+        return review('Selection includes an ineligible interface. Correct the classification.',
+                      'CONTEXT_REQUIRED', [['interfaces', str(i), 'name'] for i, row in enumerate(interfaces)
+                                           if row['name'] in names])
     if complete and not names:
         return S.NOT_APPLICABLE, paths, prefix + 'No external or high-risk interface declared.'
-    # IOS 15 supplies family-wide coverage. A rejected rewrite cannot be
-    # attributed safely to one port, so it blocks inference on every port.
     if not effective.qualifies(family='interface_urpf'):
-        return S.NEEDS_REVIEW, proof or paths, prefix + 'Interface uRPF command coverage is incomplete.'
+        return review('Interface uRPF command coverage is incomplete.', 'INVENTORY_INCOMPLETE')
+
     modes = [(row.get('urpf') or {}).get('mode') for _, row in selected]
     warning = ' Configured mode only. Check asymmetric routing before remediation.'
     if any(mode in (None, 'any') for mode in modes):
         return S.FAIL, proof, prefix + 'A confirmed target lacks strict rx (absent or loose).' + warning
-    if len(selected) != len(names):
-        return S.NEEDS_REVIEW, proof or paths, prefix + 'An interface lacks eligible IPv4 evidence.'
     if complete and selected and all(mode == 'rx' for mode in modes):
         return S.PASS, proof, prefix + 'Strict rx configured on every confirmed target.' + warning
     if all((row.get('urpf') or {}).get('mode') == 'rx' for _, row in targets):
-        return None  # Preserve the qualified superset proof for partial declarations.
-    return S.NEEDS_REVIEW, proof or paths, prefix + 'Classification or strict mode unresolved.'
+        if selected or not effective.operational_qualified:
+            return S.PASS, paths, prefix + 'Strict rx covers the entire configured IPv4 superset.' + warning
+        return review('All eligible interfaces have rx configured. Confirm whether any are external or high-risk.',
+                      'CONTEXT_REQUIRED')
+    if selected:
+        return review('Classification or strict mode unresolved.',
+                      'EVIDENCE_INSUFFICIENT' if complete else 'CONTEXT_REQUIRED')
+    return review('A configured NAT outside role is a topology clue where present. Strict uRPF is not configured on every declared IPv4 L3 interface, while the running-config '
+                  'does not identify which interfaces are external or high-risk; loose mode is not treated as strict mode',
+                  'CONTEXT_REQUIRED', paths + outside_roles(raw))

@@ -108,35 +108,18 @@ def test_html_export_contains_escaped_manual_evidence():
     if not node:
         pytest.skip('Node.js unavailable')
     result = analyze('interface Ethernet0\n ip proxy-arp\nntp authentication-key 19 md5 HTML_TEST_SECRET 7')
-    script = r'''
-const fs = require('fs'), vm = require('vm');
-const page = fs.readFileSync('web/index.html', 'utf8');
-const data = JSON.parse(fs.readFileSync(0, 'utf8'));
-data.audit.findings[0].reason = '<img src=x onerror=alert(1)>';
-const context = {report:data.audit, normalized:data.normalized, provenance:data.provenance,
-                 diagnostics:[], manifest:{rules:[]}};
-vm.runInNewContext(page.match(/^const statuses = .*$/m)[0], context);
-const labelsStart = page.indexOf('const evidenceFieldLabels =');
-vm.runInNewContext(page.slice(labelsStart, page.indexOf('function evidenceValue', labelsStart)), context);
-for (const name of ['escapeHtml','statusClass','findingOrigin','safeCommand','evidenceValue','evidenceGroups','evidenceLines','generateHTMLReport']) {
-  const start = page.indexOf('function '+name+'(');
-  const first = page.slice(start, page.indexOf('\n', start)).trim();
-  vm.runInNewContext(first.endsWith('}') ? first : page.slice(start, page.indexOf('\n}', start)+2), context);
-}
-process.stdout.write(context.generateHTMLReport());
-'''
-    html = subprocess.run([node, '-e', script], input=result.model_dump_json(), text=True, encoding='utf-8',
+    html = subprocess.run([node, 'tests/ios15_render.cjs', 'html'], input=result.model_dump_json(), text=True, encoding='utf-8',
                           capture_output=True, check=True).stdout
     assert '/interfaces/0/proxy_arp' in html
     assert '/interfaces/0/name' in html
     assert 'Ethernet0' in html
-    assert '<h4 class="evidence-heading">Preuves</h4>' in html
+    assert 'Preuves de configuration' in html
     assert 'ip proxy-arp' in html
-    assert 'Interface Ethernet0' in html
+    assert 'Interface · Ethernet0' in html
     assert '/system/ntp/authentication_keys/0/credential_format' in html
     assert '[Ligne masquée]' in html
     assert 'HTML_TEST_SECRET' not in html
-    assert html.count('<section class="finding">') == 88
+    assert html.count('<details class="control"') == 88
     assert '&lt;img src=x onerror=alert(1)&gt;' in html
     assert '<img src=x' not in html
 
@@ -190,47 +173,12 @@ def test_frontend_submits_complete_configuration_and_displays_manual_counts():
     node = shutil.which('node')
     if not node:
         pytest.skip('Node.js unavailable')
-    result = analyze('interface Ethernet0\n ip proxy-arp')
+    result = analyze_request(dict(configuration='hostname LAB\ninterface Ethernet0\n ip proxy-arp\nend\n',
+                                  input_completeness='complete', audit_mode='enriched'), official=False)
     from webapp import _analysis_payload
     payload = _analysis_payload(result)
     payload['duration_ms'] = 1
-    script = r'''
-const fs = require('fs'), vm = require('vm');
-const page = fs.readFileSync('web/index.html', 'utf8');
-const payload = JSON.parse(fs.readFileSync(0, 'utf8'));
-const elements = {};
-const element = id => elements[id] ??= {
-  value: id === 'family' ? 'ios' : '', textContent:'', hidden:false, disabled:false,
-  replaceChildren(){}, setAttribute(){}, append(){}, addEventListener(){}, style:{},
-};
-let request;
-const context = {
-  source:{value:'hostname LAB\nend\n'}, busy:false, reading:false, fileRead:0, version:0, auditRun:0,
-  maxBytes:2097152, originalFileText:null, activeController:null, normalized:null,
-  report:null, auditExport:null, diagnostics:[], provenance:null, view:'code',
-  manifest:{rules:[]}, catalogMeta:null, AbortController, TextEncoder, setTimeout, clearTimeout,
-  $:element, document:{querySelector:() => ({hidden:true})},
-  resetNormalized(){}, setBusy(){}, message(value){context.lastMessage=value},
-  async fetchJson(url, options){request=JSON.parse(options.body);return payload},
-  async loadManifestAndCatalog(){}, acceptAuditExport(value){return value},
-  acceptDiagnostics(value){return value}, acceptProvenance(value){return value},
-  renderCode(){}, treeNode(){return {}}, switchView(){}, renderFindings(){},
-  renderDiagnostics(){}, console,
-};
-for (const name of ['runNormalize','renderKPIs']) {
-  const marker = name === 'runNormalize' ? 'async function ' : 'function ';
-  const start = page.indexOf(marker + name + '(');
-  vm.runInNewContext(page.slice(start, page.indexOf('\n}', start)+2), context);
-}
-context.runNormalize().then(() => {
-  if (request.input_completeness !== 'complete') throw new Error('Unexpected completeness');
-  if (elements['kpi-review'].textContent !== payload.audit.counts.NEEDS_REVIEW) throw new Error('Missing manual reviews');
-  if (elements['kpi-total'].textContent !== 88) throw new Error('Missing controls');
-  if (context.lastMessage.includes('impossible')) throw new Error('Rendering failed');
-  process.stdout.write('ok');
-}).catch(error => {console.error(error);process.exitCode=1});
-'''
-    process = subprocess.run([node, '-e', script], input=json.dumps(payload, ensure_ascii=False),
+    process = subprocess.run([node, 'tests/ios15_render.cjs', 'dashboard'], input=json.dumps(payload, ensure_ascii=False),
                              text=True, encoding='utf-8', capture_output=True, check=True)
     assert process.stdout == 'ok'
     assert 'id="input-scope"' not in Path('web/index.html').read_text(encoding='utf-8')

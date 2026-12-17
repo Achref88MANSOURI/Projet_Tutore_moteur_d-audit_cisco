@@ -33,7 +33,7 @@ def bind_context(document, context, source_text, completeness):
             raise ContextError('A bound interface inventory is required')
         names = [row['name'] for row in interfaces]
         canonical = {''.join(name.split()).casefold() for name in names}
-        if not names or len(canonical) != len(names) or not selected.issubset(names):
+        if len(canonical) != len(names) or not selected.issubset(names):
             raise ContextError('Unknown or ambiguous interface')
     return context.model_copy(update={'snapshot_id': snapshot})
 

@@ -89,6 +89,8 @@ def _guard_unknown(evaluator):
                     'Unknown or omitted normalized fact; V1 does not prove exhaustive absence or platform defaults.')
     @wraps(evaluator)
     def evaluate(raw, control, evidence):
+        if control_id == '3.1.4':
+            return cis_level2_remaining.strict_urpf(raw, evidence)
         if isinstance(evidence, EffectiveConfiguration) and control_id in ios_services.CONTROLS:
             return ios_services.evaluate(raw, control_id, evidence, _logging_severity,
                                          lambda: configured(raw, control, evidence))
@@ -412,6 +414,7 @@ def audit_cis_normalized(
         # Private configuration facts stay separate from the business document.
         operational_sources = ()
         target_identified = False
+        review_reason = None
         try:
             evaluation = evaluator(
                 raw, control, routing_context if control_id in cis_routing.EVALUATORS else effective_configuration)
@@ -423,6 +426,9 @@ def audit_cis_normalized(
                     target_identified = evaluation.target_identified
                     if evaluation.need and _reason_codes is not None:
                         _reason_codes[control_id] = evaluation.need
+                        if control_id.startswith('1.5.') or control_id == '3.1.4':
+                            code = evaluation.need.reason_code
+                            review_reason = 'EVIDENCE_INSUFFICIENT' if code == 'CAPTURE_REQUIRED' else code
                 if isinstance(evaluation, RSASSHAssessment) and evaluation.reason_code and _reason_codes is not None:
                     _reason_codes[control_id] = evaluation.reason_code
                 if isinstance(evaluation, TerminalAssessment) and _tty_detail_requests is not None:
@@ -474,6 +480,7 @@ def audit_cis_normalized(
             reason=reason,
             evidence=evidence_list,
             operational_sources=operational_sources,
+            review_reason=review_reason,
             recommendation="Review CIS benchmark for remediation steps.",
             references=[Reference.model_validate(r) for r in references],
             applicability=(cis_routing.applicability(raw, routing_context.graph, control_id)

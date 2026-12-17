@@ -107,7 +107,12 @@ def test_complete_transaction_and_configuration_only():
     old = webapp.analyze(cfg, input_completeness='complete')
     actual = {f['check_id']: (f['status'], f['applicability']) for f in wire['audit']['findings']}
     before = {f['check_id']: (f['status'], f['applicability']) for f in old['audit']['findings']}
-    assert {k for k in actual if actual[k] != before[k]} == {'CIS-1.1.5', 'CIS-1.2.8'}
+    assert set(actual) - set(before) == {'CIS-1.5.1', 'CIS-2.1.1.1.3'}
+    assert {k for k in before if actual[k] != before[k]} == {
+        'CIS-1.1.5', 'CIS-1.2.8', 'CIS-1.2.11', 'CIS-1.5.2', 'CIS-1.5.3', 'CIS-2.1.2'}
+    assert actual['CIS-1.5.2'] == actual['CIS-1.5.3'] == ('NEEDS_REVIEW', 'APPLICABILITY_UNKNOWN')
+    assert actual['CIS-1.2.11'] == ('NOT_APPLICABLE', 'NOT_APPLICABLE')
+    assert actual['CIS-2.1.2'] == ('FAIL', 'APPLICABLE')
     assert actual['CIS-1.1.5'] == actual['CIS-1.2.8'] == ('PASS', 'APPLICABLE')
     assert wire['normalized'] == old['normalized'] and 'operational_evidence' not in old
 

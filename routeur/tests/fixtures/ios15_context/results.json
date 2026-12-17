@@ -10,7 +10,7 @@
     "1.5.7": {
       "status": "NEEDS_REVIEW",
       "applicability": "APPLICABILITY_UNKNOWN",
-      "reason": "The need for SNMP notifications and the authorized destination policy must be declared separately from SNMP polling",
+      "reason": "Declare whether SNMP notifications are needed. Recipient authorization requires a separate policy.",
       "pointers": [],
       "captures": []
     },
@@ -42,9 +42,7 @@
       "applicability": "NOT_APPLICABLE",
       "reason": "SNMP is declared required; the conditional disable-unused-SNMP requirement has no target",
       "pointers": [],
-      "captures": [
-        "capture-1"
-      ]
+      "captures": []
     },
     "1.5.7": {
       "status": "PASS",
@@ -52,7 +50,6 @@
       "reason": "A traps/informs destination and version are operationally observed; authorization, reachability and delivery are not certified",
       "pointers": [],
       "captures": [
-        "capture-1",
         "capture-2"
       ]
     },
@@ -85,9 +82,7 @@
       "applicability": "NOT_APPLICABLE",
       "reason": "SNMP is declared required; the conditional disable-unused-SNMP requirement has no target",
       "pointers": [],
-      "captures": [
-        "capture-1"
-      ]
+      "captures": []
     },
     "1.5.7": {
       "status": "PASS",
@@ -95,7 +90,6 @@
       "reason": "A traps/informs destination and version are operationally observed; authorization, reachability and delivery are not certified",
       "pointers": [],
       "captures": [
-        "capture-1",
         "capture-2"
       ]
     },
@@ -131,23 +125,18 @@
       "applicability": "APPLICABILITY_UNKNOWN",
       "reason": "Business need for SNMP is unknown, including when the agent is disabled; counters cannot establish business usage",
       "pointers": [],
-      "captures": [
-        "capture-1"
-      ]
+      "captures": []
     },
     "1.5.7": {
       "status": "NEEDS_REVIEW",
-      "applicability": "APPLICABLE",
-      "reason": "The need for SNMP notifications and the authorized destination policy must be declared separately from SNMP polling",
+      "applicability": "APPLICABILITY_UNKNOWN",
+      "reason": "Declare whether SNMP notifications are needed. Recipient authorization requires a separate policy.",
       "pointers": [],
-      "captures": [
-        "capture-1",
-        "capture-2"
-      ]
+      "captures": []
     },
     "3.1.4": {
       "status": "NEEDS_REVIEW",
-      "applicability": "APPLICABILITY_UNKNOWN",
+      "applicability": "APPLICABLE",
       "reason": "Declared partial classification: 1 external, 0 high-risk. IPv4 target count: 1. Classification or strict mode unresolved.",
       "pointers": [
         "/interfaces/0/name",
@@ -183,10 +172,7 @@
       "applicability": "NOT_APPLICABLE",
       "reason": "SNMP notifications are declared unnecessary, independently of polling requirements",
       "pointers": [],
-      "captures": [
-        "capture-1",
-        "capture-2"
-      ]
+      "captures": []
     },
     "3.1.4": {
       "status": "NOT_APPLICABLE",
@@ -225,9 +211,7 @@
       "applicability": "NOT_APPLICABLE",
       "reason": "SNMP notifications are declared unnecessary, independently of polling requirements",
       "pointers": [],
-      "captures": [
-        "capture-1"
-      ]
+      "captures": []
     },
     "3.1.4": {
       "status": "NOT_APPLICABLE",

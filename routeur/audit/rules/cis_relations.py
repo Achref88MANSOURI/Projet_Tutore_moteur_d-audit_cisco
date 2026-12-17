@@ -390,7 +390,9 @@ def snmp_acl(raw, context=None):
 def snmp_usage(raw, context):
     """Use the same qualified applicability boundary for SNMP controls."""
     inv = getattr(context, 'snmp', None)
-    if inv is not None and not inv.agent_conflict() and inv.agent() is not None:
+    if inv is not None and (not inv.platform_ok or inv.agent_conflict()):
+        return 'unknown'
+    if inv is not None and inv.agent() is not None:
         # Technical activation only; never infer business need from counters.
         return 'in_use' if inv.agent() else 'disabled'
     snmp = section(raw, 'system', 'snmp') or {}

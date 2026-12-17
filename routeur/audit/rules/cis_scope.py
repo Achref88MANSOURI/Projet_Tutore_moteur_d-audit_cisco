@@ -56,7 +56,13 @@ def applicability(control_id, raw, context, status):
         return ('APPLICABLE' if target_lines(raw, LINE_TARGETS[control_id])
                 else 'APPLICABILITY_UNKNOWN')
     if control_id == '1.5.1':
-        if getattr(context, 'snmp', None) is not None and context.snmp.context.snmp_required is False:
+        if getattr(context, 'snmp', None) is not None and context.snmp.context.snmp_required is False and (
+                context.snmp.context.snmp_notifications_required is not True):
+            return 'APPLICABLE'
+        return 'APPLICABILITY_UNKNOWN'
+    if control_id == '1.5.7' and getattr(context, 'snmp', None) is not None:
+        declared = context.snmp.context
+        if declared.snmp_notifications_required is True and declared.snmp_required is not False:
             return 'APPLICABLE'
         return 'APPLICABILITY_UNKNOWN'
     if control_id == '1.5.10':
