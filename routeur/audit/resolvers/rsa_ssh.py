@@ -123,6 +123,5 @@ class RSASSHContext:
 
 
 def resolve_rsa_ssh(document, captures, platform_family, platform):
-    ok = platform_family == 'ios' and not (platform and (platform.conflict or
-         platform.family == 'iosxe' or platform.version and not platform.version.startswith('15.')))
+    ok = platform_family == 'ios' and not (platform and platform.blocked)
     return RSASSHContext(captures, document['system']['management']['ssh'], ok)

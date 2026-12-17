@@ -19,7 +19,8 @@ from .catalog.loader import CISIOS15Catalog
 from .catalog.execution_scope import automatic_controls, exclusions
 from .rules import management, logging, aaa_central, cis_scope, cis_relations, cis_level2_remaining
 from . import configuration_facts
-from .rules.terminal_lines import TerminalAssessment, evaluate_tty
+from .rules.terminal_lines import evaluate_tty
+from .review import ReviewPlan, plan_review
 from .rules import ios_services
 from .resolvers.effective_configuration import (
     EffectiveConfiguration, configuration_evidence as _configuration_evidence,
@@ -274,9 +275,8 @@ def audit_cis_normalized(
     evidence_operation_id: str | None = None,
     input_completeness: str = 'unknown',
     platform_family: str = 'unknown',
-    _reason_codes: dict[str, str | EvidenceNeed] | None = None,
+    _reason_codes: dict[str, ReviewPlan] | None = None,
     _operational_transaction=None,
-    _tty_detail_requests=None,
     benchmark: str | None = None,
     _allow_platform_defaults=True,
 ) -> AuditReport:
@@ -418,29 +418,28 @@ def audit_cis_normalized(
         try:
             evaluation = evaluator(
                 raw, control, routing_context if control_id in cis_routing.EVALUATORS else effective_configuration)
-            from .rules.snmp import SNMPAssessment
-            from .rules.rsa_ssh import RSASSHAssessment
-            if isinstance(evaluation, (TerminalAssessment, SNMPAssessment, RSASSHAssessment, ios_services.ServiceAssessment)):
-                operational_sources = evaluation.sources
-                if isinstance(evaluation, ios_services.ServiceAssessment):
-                    target_identified = evaluation.target_identified
-                    if evaluation.need and _reason_codes is not None:
-                        _reason_codes[control_id] = evaluation.need
-                        if control_id.startswith('1.5.') or control_id == '3.1.4':
-                            code = evaluation.need.reason_code
-                            review_reason = 'EVIDENCE_INSUFFICIENT' if code == 'CAPTURE_REQUIRED' else code
-                if isinstance(evaluation, RSASSHAssessment) and evaluation.reason_code and _reason_codes is not None:
-                    _reason_codes[control_id] = evaluation.reason_code
-                if isinstance(evaluation, TerminalAssessment) and _tty_detail_requests is not None:
-                    _tty_detail_requests.update(evaluation.missing)
-                evaluation = evaluation.result
-            status, evidence_parts, detail = evaluation
-            if _reason_codes is not None and isinstance(detail, _NormativeAmbiguity):
-                _reason_codes[control_id] = 'NORMATIVE_AMBIGUITY'
+            status, evidence_parts, detail = getattr(evaluation, 'result', evaluation)
+            operational_sources = getattr(evaluation, 'sources', ())
+            target_identified = getattr(evaluation, 'target_identified', False)
+            if enriched and status == AuditStatus.PASS and operational_sources:
+                # A separate configured/observed witness may survive an unreadable import.
+                operational_sources = tuple(s for s in operational_sources
+                                            if s not in effective_configuration.rejected_sources)
+            if enriched and status == AuditStatus.NEEDS_REVIEW:
+                plan, detail, operational_sources = plan_review(
+                    control_id, evaluation, effective_configuration, detail, operational_sources,
+                    normative=isinstance(detail, _NormativeAmbiguity))
+                review_reason = plan.primary
+                if _reason_codes is not None:
+                    _reason_codes[control_id] = plan
         except Exception as e:
             # Log error internally but don't expose raw exception in findings
             if _reason_codes is not None:
-                _reason_codes[control_id] = 'INTERNAL_ERROR'
+                _reason_codes[control_id] = ReviewPlan('INTERNAL_ERROR', (
+                    EvidenceNeed(reason_code='INTERNAL_ERROR', controls=(control_id,)),))
+            review_reason = None
+            operational_sources = ()
+            target_identified = False
             detail = "Evaluator error - internal error during evaluation"
             status = AuditStatus.NEEDS_REVIEW
             evidence_parts = []

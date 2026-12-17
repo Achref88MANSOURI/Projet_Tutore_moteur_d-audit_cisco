@@ -192,6 +192,9 @@ def evaluate(raw, cid, context, configured):
         if any(literal_remote(raw, h.destination) and h.identity_present and h.version != 'unknown'
                and (h.version != '3' or h.security_level != 'unknown') for h in rows):
             return result(S.PASS, 'A traps/informs destination and version are operationally observed; authorization, reachability and delivery are not certified')
+        if inv.complete(command):
+            return blocked('The complete notification inventory does not establish a qualifying destination.',
+                           'EVIDENCE_INSUFFICIENT', paths)
         if c or status != S.PASS:
             return request(command, 'hosts', 'No qualified operational notification destination is established', paths)
     elif cid == '1.5.9':

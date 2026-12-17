@@ -312,6 +312,9 @@ def validate_public_response(response, *, audit_mode=None, benchmark=None):
                 or response.audit.profile.get('eligible_level_2_controls') != 37
                 or scope.catalog_controls != 90 or scope.eligible_controls != (90 if bundle is not None else 88)):
             raise ValueError('Non-cumulative CIS audit profile')
+        if bundle is not None and scope.platform_family == 'ios':
+            from show_parsers.needs import validate_ios_needs
+            validate_ios_needs(response.audit, bundle, response.normalized)
         excluded_ids = {'CIS-' + c.control_id for c in scope.excluded_controls}
         if (scope.scope_id != ('CIS_IOS15_V4_1_1_ENRICHED' if bundle else 'CIS_IOS15_V4_1_1_RUNNING_CONFIG')
                 or excluded_ids != (set() if bundle else {'CIS-1.5.1', 'CIS-2.1.1.1.3'})):

@@ -27,6 +27,7 @@ class ServiceAssessment:
     sources: tuple[str, ...] = ()
     need: EvidenceNeed | None = None
     target_identified: bool = False
+    additional_needs: tuple[EvidenceNeed, ...] = ()
 
 
 def evaluate(raw, control, context, normalize_severity, configured):
@@ -34,7 +35,7 @@ def evaluate(raw, control, context, normalize_severity, configured):
         return configured()
     if not ios_services.ios_eligible(context):
         return ServiceAssessment((S.NEEDS_REVIEW, [], 'The platform or IOS release is not qualified for this service resolution'),
-                                 (context.observed_platform.capture_id,) if context.observed_platform else ())
+                                 context.observed_platform.sources if context.observed_platform else ())
     if control == '1.2.11':
         state = ios_services.aux(raw, context)
     elif control in LOGGING:
@@ -44,15 +45,17 @@ def evaluate(raw, control, context, normalize_severity, configured):
                    '3.1.1': ios_services.source_routing}[control]
         state = resolve(raw, context)
     need = None
-    if state.reason == 'AUX_ABSENT':
+    if state.blocker == 'AUX_ABSENT':
         status, detail = S.NOT_APPLICABLE, 'The complete terminal inventory establishes that there is no AUX port'
     elif state.value is None:
         status, detail = S.NEEDS_REVIEW, state.reason or 'The required service property remains unknown'
-        if not state.reason and control in NEEDS:
+        if state.blocker:
+            need = EvidenceNeed(reason_code=state.blocker, controls=(control,))
+        elif control in NEEDS:
             command, fields = NEEDS[control]
             need = EvidenceNeed(reason_code='CAPTURE_REQUIRED', controls=(control,), required_fields=fields,
                                 target=CommandTarget(command=command))
-        elif not state.reason and control == '1.2.11':
+        elif control == '1.2.11':
             args = (str(state.line_id),) if state.line_id is not None else ()
             need = EvidenceNeed(reason_code='CAPTURE_REQUIRED', controls=(control,),
                                 required_fields=('transport_input',) if args else ('tty_inventory',),

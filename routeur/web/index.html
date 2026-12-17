@@ -526,7 +526,7 @@ $('show-picker').addEventListener('submit', async event => {
 
 const needLabels = {
   CONTEXT_REQUIRED:'Contexte métier ou topologique', MANUAL_CONTROL:'Contrôle manuel',
-  NORMATIVE_AMBIGUITY:'Ambiguïté normative', INTERNAL_ERROR:'Limitation technique',
+  NORMATIVE_AMBIGUITY:'Ambiguïté normative', INTERNAL_ERROR:'Erreur interne de l’évaluateur',
   EVIDENCE_INSUFFICIENT:'Preuve insuffisante', SOURCE_CONFLICT:'Sources contradictoires',
   INVENTORY_INCOMPLETE:'Inventaire incomplet', UNSUPPORTED_FORMAT:'Format de capture non pris en charge',
   HARDWARE_APPLICABILITY_UNKNOWN:'Présence matérielle à établir', TOPOLOGY_REQUIRED:'Topologie nécessaire',
@@ -664,19 +664,17 @@ function renderSupplement() {
   if ($('supplement-panel').hidden) return;
   const capabilities = catalogMeta?.operational_input;
   const supported = new Set(capabilities?.supported_commands || []);
+  // The API already aggregates compatible requests. Preserve its ordering and boundaries.
   const requests = new Map();
   for (const need of needs) {
     const command = need.target ? [need.target.command, ...need.target.arguments].join(' ') : null;
-    const key = command ? (need.condition ? command + ':' + need.condition : command)
-      : need.reason_code + ':' + need.required_fields.join(',');
-    if (!requests.has(key)) requests.set(key, {command, target:need.target, controls:new Set(), reason:need.reason_code, fields:new Set(), condition:need.condition});
-    const entry = requests.get(key);
-    need.controls.forEach(cid => entry.controls.add(cid));
-    need.required_fields.forEach(field => entry.fields.add(field));
+    const index = requests.size;
+    requests.set(index, {index, command, target:need.target, controls:new Set(need.controls),
+      reason:need.reason_code, fields:new Set(need.required_fields), condition:need.condition});
   }
   // Keep imports visible when their needs disappear, so they can be replaced or removed.
   for (const [command, capture] of showCaptures) {
-    if (![...requests.values()].some(item => item.command === command)) requests.set(command, {command, target:capture.target, controls:new Set(), reason:'CAPTURE_REQUIRED'});
+    if (![...requests.values()].some(item => item.command === command)) requests.set(command, {command, target:capture.target, controls:new Set(), reason:'RETAINED'});
   }
   if (capturesDirty) markCapturesDirty();
   else $('supplement-status').textContent = `${showCaptures.size} capture(s) conservée(s). Les résultats et exports correspondent à la dernière analyse réussie.`;
@@ -700,7 +698,20 @@ function renderSupplement() {
     const title = document.createElement('h4'); title.textContent = item.command || needLabels[item.reason] || item.reason; card.append(title);
     const observed = item.command && operationalEvidence?.captures.find(c => [c.target.command, ...c.target.arguments].join(' ') === item.command);
     const linked = observed ? (report?.findings || []).filter(f => f.operational_sources?.includes(observed.capture_id)) : [];
-    const controls = new Set([...item.controls, ...linked.map(f => f.check_id.replace(/^CIS-/, ''))]);
+    const controls = item.controls;
+    if (!xe && item.index !== undefined) {
+      card.setAttribute('data-need-index', item.index);
+      card.setAttribute('data-reason', item.reason);
+      card.setAttribute('data-controls', [...controls].join(','));
+      card.setAttribute('data-fields', [...item.fields].join(','));
+      card.setAttribute('data-command', item.command || '');
+    }
+    if (item.command && !xe) {
+      card.append(span(item.reason === 'RETAINED' ? 'Capture conservée · aucune demande active' :
+        'Demande active', 'proof-note'));
+      if (linked.length) card.append(span('Constats liés au dernier import · ' +
+        linked.map(f => f.check_id).join(', '), 'proof-note'));
+    }
     if (controls.size) card.append(span('Contrôles CIS : ' + [...controls].join(', '), 'proof-note'));
     if (!item.command) {
       if (item.reason === 'CONTEXT_REQUIRED') {
@@ -716,6 +727,14 @@ function renderSupplement() {
       list.append(card); continue;
     }
     const saved = showCaptures.get(item.command);
+    if (!xe && observed) {
+      const blocked = linked.some(f => f.review_reason === 'SOURCE_CONFLICT');
+      if (blocked || observed.diagnostics.length || ['INVALID','UNSUPPORTED'].includes(observed.result.status)) {
+        card.append(span((blocked ? 'Conflit à examiner. ' : 'Capture non qualifiée. ') +
+          'Vérifiez l’équipement et la commande. Remplacez le fichier ou retirez la capture, puis actualisez l’audit.',
+          'proof-note'));
+      }
+    }
     const copy = document.createElement('button'); copy.type = 'button'; copy.className = 'secondary'; copy.textContent = 'Copier la commande';
     copy.onclick = async () => {
       try { await navigator.clipboard.writeText(item.command); message('Commande copiée.'); }
@@ -1790,6 +1809,12 @@ function reportControl(control, model) {
   const compactReason = value => value?.trim().replace(/\s+/g, ' ');
   const showOfficialReason = (!technicalNA || hasReviewJustification) &&
     compactReason(finding.reason) !== compactReason(finding.technical_result?.reason || finding.technical_observation);
+  const ios = report.profile.benchmark_id === 'CIS_IOS15_V4_1_1';
+  const needs = ios ? evidenceNeeds.filter(n => n.controls.includes(finding.check_id.replace(/^CIS-/, ''))) : [];
+  const followup = needs.map(n => {
+    const target = n.target ? [n.target.command, ...n.target.arguments].join(' ') : '';
+    return '<p class="ios-need">' + escapeHtml([n.reason_code, target, ...n.required_fields, n.condition].filter(Boolean).join(' · ')) + '</p>';
+  }).join('');
   const official = showOfficialReason ? reportSubheading('Motif du verdict CIS', reportReason(finding.reason)) : '';
   const technical = reportSubheading('Constat technique', reportTechnical(control, model));
   return `<details class="control" id="${anchor}" data-check-id="${escapeHtml(finding.check_id)}"
@@ -1800,6 +1825,8 @@ function reportControl(control, model) {
         <span class="official-status">CIS officiel · ${escapeHtml(finding.status)}</span>` : reportBadge(resultStatus)}</summary>
     <div class="control-body">
     ${technicalNA ? technical + official : official + technical}
+    ${ios && finding.review_reason ? reportSubheading('Motif de revue', escapeHtml(finding.review_reason)) : ''}
+    ${followup ? reportSubheading('Collecte et limites', followup) : ''}
     ${evidence ? reportSubheading('Preuves de configuration',
       `${trace ? '' : '<p class="muted">Provenance CLI indisponible.</p>'}${evidence}
       ${reportLimitations(trace?.limitations, limitationsText)}`) : ''}

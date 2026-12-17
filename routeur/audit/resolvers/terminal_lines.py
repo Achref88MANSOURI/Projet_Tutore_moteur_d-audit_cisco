@@ -20,31 +20,57 @@ class TerminalInventory:
     complete: bool
     conflict: bool
     terminals: tuple[ResolvedTerminal, ...]
+    conflicting_details: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
 class ObservedPlatform:
-    capture_id: str
+    sources: tuple[str, ...]
     family: str | None
     version: str | None
-    conflict: bool
+    diagnostic: str | None
+
+    @property
+    def conflict(self):
+        # Historical eligibility veto. Only some vetoes are contradictions.
+        return self.diagnostic in {'DUPLICATE', 'DEVICE_MISMATCH', 'CONFLICTING_OUTPUTS',
+                                   'VERSION_MISMATCH', 'FAMILY_MISMATCH'}
+
+    @property
+    def blocked(self):
+        return self.conflict or self.diagnostic == 'UNQUALIFIED_RELEASE'
+
+    @property
+    def reason(self):
+        if self.diagnostic in {'CONFLICTING_OUTPUTS', 'VERSION_MISMATCH', 'FAMILY_MISMATCH'}:
+            return 'SOURCE_CONFLICT'
+        return 'EVIDENCE_INSUFFICIENT'
 
 
 def resolve_platform(document, captures, platform_family):
     versions = [c for c in captures if c.target.command == 'show version']
     if not versions:
         return None
+    sources = tuple(c.capture_id for c in versions)
+    issues = {code for c in versions for code in c.diagnostics}
+    for code in ('DEVICE_MISMATCH', 'CONFLICTING_OUTPUTS', 'DUPLICATE'):
+        if code in issues:
+            return ObservedPlatform(sources, None, None, code)
     capture = versions[0]
     family = capture.result.value('os_family')
     version = capture.result.value('version')
     release = document['device'].get('software_version')
-    # Preflight withholds fields from repeated versions, even when text matches.
-    conflict = len(versions) != 1 or capture.identity == 'mismatch'
+    diagnostic = None
     if family and platform_family != family:
-        conflict = True
-    if family == 'ios' and release and version and release != version and not version.startswith(release + '('):
-        conflict = True
-    return ObservedPlatform(capture.capture_id, family, version, conflict)
+        diagnostic = 'FAMILY_MISMATCH'
+    elif family == 'ios' and release and version and release != version and not version.startswith(release + '('):
+        diagnostic = 'VERSION_MISMATCH'
+    elif version and not version.startswith('15.'):
+        diagnostic = 'UNQUALIFIED_RELEASE'
+    elif not version:
+        # A rejected single import supplies no fact and does not veto independent configuration.
+        diagnostic = next(iter(capture.diagnostics), capture.result.status)
+    return ObservedPlatform(sources, family, version, diagnostic)
 
 
 def resolve_terminals(document, captures, platform_family, platform):
@@ -56,8 +82,7 @@ def resolve_terminals(document, captures, platform_family, platform):
     if not rows or summary.diagnostics:
         return None
     conflict = platform_family != 'ios'
-    if platform and (platform.conflict or platform.family == 'iosxe'
-                     or platform.version and not platform.version.startswith('15.')):
+    if platform and platform.blocked:
         conflict = True
     ranges = {'absolute': [], 'tty': []}
     for index, item in enumerate(document['system']['management'].get('lines') or []):
@@ -73,6 +98,7 @@ def resolve_terminals(document, captures, platform_family, platform):
     details = {int(c.target.arguments[0]): c for c in captures
                if c.target.command == 'show line' and c.target.arguments}
     complete = summary.qualified_completeness == 'complete'
+    conflicting_details = []
     if complete:
         types = {row.absolute_id: row.line_type for row in rows}
         ids = sorted(types)
@@ -83,6 +109,7 @@ def resolve_terminals(document, captures, platform_family, platform):
             if detail.result.value('line_identity') == ordinal and (
                     ordinal not in types or detail.result.value('line_type') not in (None, types[ordinal])):
                 conflict = True
+                conflicting_details.append(detail.capture_id)
     resolved = []
     for row in rows:
         if row.line_type != 'TTY':
@@ -100,4 +127,4 @@ def resolve_terminals(document, captures, platform_family, platform):
         for first, last, _ in ranges['tty']:
             if bisect_right(relative_ids, last) - bisect_left(relative_ids, first) != last - first + 1:
                 conflict = True
-    return TerminalInventory(summary, complete, conflict, tuple(resolved))
+    return TerminalInventory(summary, complete, conflict, tuple(resolved), tuple(conflicting_details))

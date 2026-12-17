@@ -10,13 +10,15 @@ class TerminalAssessment:
     result: tuple
     sources: tuple[str, ...]
     missing: tuple[int, ...] = ()
+    reason_code: str | None = None
 
 
 def evaluate_tty(raw, control_id, context):
     inv = context.tty
     sources = [inv.capture.capture_id]
     if inv.conflict:
-        return TerminalAssessment((S.NEEDS_REVIEW, [], 'Terminal inventory conflicts with the platform or configured TTY scope.'), tuple(sources))
+        return TerminalAssessment((S.NEEDS_REVIEW, [], 'Terminal inventory conflicts with the platform or configured TTY scope.'),
+                                  (*sources, *inv.conflicting_details), reason_code='SOURCE_CONFLICT')
     if inv.complete and not inv.terminals:
         return TerminalAssessment((S.NOT_APPLICABLE, [], 'The qualified physical line inventory contains no TTY.'), tuple(sources))
 
@@ -33,6 +35,7 @@ def evaluate_tty(raw, control_id, context):
     paths = []
     missing = []
     conflicts = []
+    rejected = []
     failures = []
     login_results = {}
     for entry in inv.terminals:
@@ -78,9 +81,13 @@ def evaluate_tty(raw, control_id, context):
         if detail:
             sources.append(detail.capture_id)
             if detail.diagnostics or detail.result.value('line_type') not in (None, 'TTY'):
-                conflicts.append(ordinal)
-                if detail.result.status == 'INVALID':
+                if detail.diagnostics and not {'CONFLICTING_OUTPUTS', 'CONFLICTING_FIELDS',
+                                               'CONFLICTING_LINE_TYPE'}.intersection(detail.diagnostics):
+                    rejected.append(ordinal)
+                    unresolved = True
                     missing.append(ordinal)
+                else:
+                    conflicts.append(ordinal)
                 continue
             observed = detail.result.value('idle_exec_seconds')
         if configured is not None:
@@ -109,5 +116,7 @@ def evaluate_tty(raw, control_id, context):
         status = S.PASS
         reason = ('Every inventoried TTY has a configured AAA association with resolved login methods.'
                   if login else 'Idle EXEC is within 1 to 600 seconds on every inventoried TTY.')
+    code = ('SOURCE_CONFLICT' if conflicts else 'CAPTURE_UNUSABLE' if rejected
+            else 'INVENTORY_INCOMPLETE' if not inv.complete else None)
     unique_paths = [list(p) for p in dict.fromkeys(tuple(p) for p in paths)]
-    return TerminalAssessment((status, unique_paths, reason), tuple(dict.fromkeys(sources)), tuple(missing))
+    return TerminalAssessment((status, unique_paths, reason), tuple(dict.fromkeys(sources)), tuple(missing), code)

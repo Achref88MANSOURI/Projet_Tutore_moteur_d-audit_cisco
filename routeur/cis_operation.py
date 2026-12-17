@@ -86,7 +86,6 @@ def analyze_transaction(result, facts, *, os_family, input_completeness, supplem
         facts=ConfigurationFacts(**facts))
     transaction = None
     reasons = None
-    detail_requests = set()
     if supplement.audit_mode == 'enriched' and not xe:
         transaction = OperationalTransaction.from_raw(
             result.normalized, context, supplement, source_text=source_text, completeness=input_completeness)
@@ -96,7 +95,7 @@ def analyze_transaction(result, facts, *, os_family, input_completeness, supplem
         include_lower=include_lower if benchmark == BENCHMARK_ID else CUMULATIVE_INCLUDE_LOWER, benchmark=benchmark,
         evidence=context, evidence_operation_id=context.operation_id,
         input_completeness=input_completeness, platform_family=os_family, _reason_codes=reasons,
-        _operational_transaction=transaction, _tty_detail_requests=detail_requests)
+        _operational_transaction=transaction)
     if xe:
         from audit.analysis_revision import xe17_analysis_revision
         from xe17_local_operation import evaluate
@@ -109,7 +108,7 @@ def analyze_transaction(result, facts, *, os_family, input_completeness, supplem
     if transaction is not None:
         from show_parsers.needs import evidence_needs
         observation = transaction.project(result.normalized, context.operation_id)
-        needs = evidence_needs(report, observation.security_context, reasons, detail_requests,
+        needs = evidence_needs(report, observation.security_context, reasons,
                                captures=observation.captures, document=result.normalized)
         observation = observation.model_copy(update={'needs': needs})
     return AnalysisOutcome(report, context, observation)

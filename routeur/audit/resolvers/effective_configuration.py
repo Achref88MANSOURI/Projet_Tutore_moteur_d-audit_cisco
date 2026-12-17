@@ -54,6 +54,7 @@ class EffectiveConfiguration:
     rsa_ssh: RSASSHContext | None = None
     service_captures: tuple[Capture, ...] = ()
     allow_platform_defaults: bool = True
+    rejected_sources: frozenset[str] = frozenset()
 
     @classmethod
     def build(cls, document, *, input_completeness, platform_family,
@@ -98,6 +99,9 @@ class EffectiveConfiguration:
             rsa_ssh=rsa_ssh,
             operational_qualified=operational_qualified,
             service_captures=service_captures,
+            rejected_sources=frozenset(c.capture_id for c in bundle.captures
+                                       if c.diagnostics or c.result.status in ('INVALID', 'UNSUPPORTED'))
+            if operational_qualified else frozenset(),
             allow_platform_defaults=allow_platform_defaults,
         )
 

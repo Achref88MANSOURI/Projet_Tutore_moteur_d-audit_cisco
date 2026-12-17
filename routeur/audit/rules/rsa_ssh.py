@@ -48,12 +48,15 @@ def evaluate(cid, context, configured):
         return result(S.NEEDS_REVIEW, _RSA_REVIEW_REASONS[state], state)
     prop = inv.property(field, context)
     if not prop.qualified:
-        return result(S.NEEDS_REVIEW, 'Platform or the last relevant SSH setting is not qualified')
+        return result(S.NEEDS_REVIEW, 'Platform or the last relevant SSH setting is not qualified',
+                      'INVENTORY_INCOMPLETE')
     if prop.conflict:
-        return result(S.NEEDS_REVIEW, 'Configured and observed SSH values contradict one another; both sources are retained')
+        return result(S.NEEDS_REVIEW, 'Configured and observed SSH values contradict one another; both sources are retained', 'SOURCE_CONFLICT')
     provided = inv.provided('show ip ssh')
     if provided and inv.usable('show ip ssh') is None:
-        return result(S.NEEDS_REVIEW, 'The supplied SSH observation was rejected or conflicts with another capture')
+        return result(S.NEEDS_REVIEW, 'The supplied SSH observation was rejected or conflicts with another capture',
+                      'SOURCE_CONFLICT' if any('CONFLICTING_OUTPUTS' in c.diagnostics for c in inv.captures
+                                               if c.target.command == 'show ip ssh') else 'CAPTURE_UNUSABLE')
     if field == 'ssh_version':
         if not provided and prop.configured == '1.5':
             return result(S.FAIL, 'The configured SSH version is 1, below the required version 2. SSH activation is unknown.')

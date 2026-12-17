@@ -119,7 +119,6 @@ def _compatible_host(item, row):
 
 
 def resolve_snmp(document, bundle, platform_family, platform):
-    ok = platform_family == 'ios' and not (platform and (platform.conflict or
-         platform.family == 'iosxe' or platform.version and not platform.version.startswith('15.')))
+    ok = platform_family == 'ios' and not (platform and platform.blocked)
     return SNMPInventory(bundle.captures, bundle.security_context, ok,
                          (document.get('system') or {}).get('snmp') or {})

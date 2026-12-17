@@ -347,18 +347,23 @@ def strict_urpf(raw, context=None):
               f"{len(external)} external, {len(risk)} high-risk. IPv4 target count: {len(selected)}. "
               if names or complete else '')
 
-    def review(detail, code, evidence=None, sources=()):
+    def review(detail, code, evidence=None, sources=(), *, classification=False):
         fields = ('external_interfaces', 'high_risk_interfaces', 'interface_classification_complete')
         need = EvidenceNeed(reason_code=code, controls=('3.1.4',),
                             required_fields=fields if code == 'CONTEXT_REQUIRED' else ())
         return ServiceAssessment((S.NEEDS_REVIEW, evidence or proof or paths or ['interfaces'], prefix + detail),
-                                 sources, need, target_identified=bool(selected))
+                                 sources, need, target_identified=bool(selected),
+                                 additional_needs=(EvidenceNeed(reason_code='CONTEXT_REQUIRED',
+                                     controls=('3.1.4',), required_fields=fields),) if classification else ())
 
     observed = effective.observed_platform if effective else None
     if observed and observed.conflict:
-        sources = tuple(c.capture_id for c in effective.service_captures if c.target.command == 'show version')
+        sources = observed.sources
+        classification = (bool(targets) and effective.qualifies(family='interface_addresses', platforms=('ios',))
+                          and not any(ambiguous_address(row) for row in interfaces)
+                          and (not complete or len(selected) != len(names)))
         return review('Conflicting platform or version evidence. Reconcile the configuration and capture.',
-                      'SOURCE_CONFLICT', [['device', 'software_version'], *(proof or paths)], sources)
+                      'SOURCE_CONFLICT', [['device', 'software_version'], *(proof or paths)], sources, classification=classification)
     if not effective or effective.platform_family != 'ios' or not (effective.software_version or '').startswith('15.'):
         return review('A configured IOS 15 release is required.', 'EVIDENCE_INSUFFICIENT',
                       [['device', 'software_version'], *(proof or paths), *outside_roles(raw)])

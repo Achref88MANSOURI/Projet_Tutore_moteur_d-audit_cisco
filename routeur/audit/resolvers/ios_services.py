@@ -13,6 +13,7 @@ class Resolution:
     sources: tuple[str, ...] = ()
     reason: str = ''
     line_id: int | None = None
+    blocker: str | None = None
 
 
 @dataclass(frozen=True)
@@ -39,9 +40,7 @@ def observation(context, command, arguments=()):
 
 def ios_eligible(context):
     platform = context.observed_platform
-    return context.platform_family == 'ios' and not (platform and (
-        platform.conflict or platform.family == 'iosxe' or
-        platform.version and not platform.version.startswith('15.')))
+    return context.platform_family == 'ios' and not (platform and platform.blocked)
 
 
 def _release(context):
@@ -70,7 +69,7 @@ def _compare(config, observed, value):
     if observed.conflicting_sources or (config.value is not None and value is not None and (
             type(value) is not type(config.value) or value != config.value)):
         return Resolution(paths=config.paths, sources=sources,
-                          reason='Conflicting configuration or operational evidence')
+                          blocker='SOURCE_CONFLICT', reason='Conflicting configuration or operational evidence')
     return Resolution(value if value is not None else config.value, config.paths, sources, config.reason)
 
 
@@ -78,7 +77,7 @@ def cdp(raw, context):
     config = _configured(raw, context, 'ip_services', 'cdp_enabled', 'cdp_global')
     capture = observation(context, 'show cdp')
     state = _compare(config, capture, capture.value('cdp_enabled'))
-    if state.value is not None or state.reason:
+    if state.value is not None or state.blocker:
         return state
     if any(c.target.command == 'show cdp' for c in context.service_captures):
         return state
@@ -167,7 +166,7 @@ def logging(raw, context, control, normalize_severity):
         if console and capture.value('logging_enabled') is True:
             return _compare(config, capture, False)
         if config.value is None:
-            return Resolution(sources=capture.sources, reason='Syslog output shows the destination suspended and its threshold is hidden')
+            return Resolution(sources=capture.sources, blocker='EVIDENCE_INSUFFICIENT', reason='Syslog output shows the destination suspended and its threshold is hidden')
         return Resolution(config.value, config.paths, config.sources + capture.sources,
                           config.reason or 'Configured threshold retained while Syslog output hides it')
     return _compare(config, capture, capture.value(name + '_severity'))
@@ -176,7 +175,7 @@ def logging(raw, context, control, normalize_severity):
 def aux(raw, context):
     summary = observation(context, 'show line')
     if summary.conflicting_sources:
-        return Resolution(sources=summary.sources, reason='Conflicting terminal inventory')
+        return Resolution(sources=summary.sources, blocker='SOURCE_CONFLICT', reason='Conflicting terminal inventory')
     rows = summary.value('tty_inventory') or ()
     complete = bool(rows and summary.capture.qualified_completeness == 'complete')
     aux_rows = [row for row in rows if row.line_type == 'AUX']
@@ -214,16 +213,18 @@ def aux(raw, context):
             contradictory_details.append(capture.capture_id)
     if contradictory_details:
         return Resolution(paths=paths, sources=summary.sources + tuple(contradictory_details),
-                          reason='Conflicting AUX types in the inventory and line detail')
+                          blocker='SOURCE_CONFLICT', reason='Conflicting AUX types in the inventory and line detail')
     if complete and not aux_rows:
         if named_aux:
-            return Resolution(paths=paths, sources=summary.sources, reason='AUX configuration conflicts with the terminal inventory')
-        return Resolution(sources=summary.sources, reason='AUX_ABSENT')
+            return Resolution(paths=paths, sources=summary.sources, blocker='SOURCE_CONFLICT', reason='AUX configuration conflicts with the terminal inventory')
+        return Resolution(sources=summary.sources, blocker='AUX_ABSENT')
     if len(configured) > 1 and len({protocols for protocols, _ in configured}) > 1:
-        return Resolution(paths=paths, sources=summary.sources, reason='Conflicting AUX settings across aliases')
+        return Resolution(paths=paths, sources=summary.sources, blocker='SOURCE_CONFLICT', reason='Conflicting AUX settings across aliases')
     config = configured[0][0] if configured else None
     if not line:
         return Resolution(config == () if config is not None else None, paths,
+                          sources=summary.sources if complete else (),
+                          blocker='EVIDENCE_INSUFFICIENT' if complete and config is None else None,
                           reason='AUX identity is ambiguous in the complete inventory' if complete else '')
     ordinal = line.absolute_id
     detail = observation(context, 'show line', (str(ordinal),))
@@ -231,11 +232,11 @@ def aux(raw, context):
     typed = detail.value('line_type')
     selection = detail.value('transport_input')
     if detail.conflicting_sources or (typed and typed != 'AUX') or (selection and selection.mode == 'conflict'):
-        return Resolution(paths=paths, sources=sources, reason='Conflicting AUX type or input transports')
+        return Resolution(paths=paths, sources=sources, blocker='SOURCE_CONFLICT', reason='Conflicting AUX type or input transports')
     if selection and detail.value('line_identity') == ordinal:
         protocols = (('all',) if selection.mode == 'all' else selection.protocols)
         expanded_all = config == ('all',) and selection.mode == 'protocols'
         if config is not None and config != protocols and not expanded_all:
-            return Resolution(paths=paths, sources=sources, reason='Conflicting configured and observed AUX input transports')
+            return Resolution(paths=paths, sources=sources, blocker='SOURCE_CONFLICT', reason='Conflicting configured and observed AUX input transports')
         return Resolution(not protocols, paths, sources, line_id=ordinal)
     return Resolution(config == () if config is not None else None, paths, summary.sources, line_id=ordinal)

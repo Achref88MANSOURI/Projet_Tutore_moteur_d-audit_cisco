@@ -1,0 +1,19 @@
+# O0 — Référence expérimentale du 17 décembre 2026
+
+Workspace network-config-normalizer-ttp, branche main, HEAD 6e8b2dc746be5739b59086d41a8d7a819df59318 identique à la référence. Aucun écart initial dans routeur. run_huawei_batch.py modifié et quatorze entrées non suivies sous nokia_batch_results conservés. Consignes racine et routeur, checkpoint, six livrables historiques et corpus IOS15_VALIDATION_METIER_5_CAS examinés.
+
+Les preuves privées résident dans tmp/ios15-orch à la racine. Le pilote original a vérifié le manifeste puis démarré routeur/webapp.py avec le Python 3.12.14 du venv, PID 19412 sur 127.0.0.1:55958. Voir base-pro/server.json et metadata.json. Le manifeste de production est identique en fin de campagne. accepted_reference et functional_passed valent true. Un second serveur dédié aux deux campagnes techniques, PID 29788, port 57942, utilise le même checkout. Les serveurs existants ne sont pas utilisés.
+
+- Métier original, 8 variantes sur 5 scénarios, 121 verdicts sur 121, 118 applicabilités sur 118 et 15 comparaisons sur 15. Oracles de 18 contrôles dont 15 automatiques. Dossiers synthétiques et captures non authentifiées.
+- Référence historique et rejeu, 47 revues automatisées finales interactives. 29 sans besoin associé dont 16 VTY et 13 sur PRO04. À l’étape 01_intake de preuve_perimee, deux commandes inutilisables, show line et show ip ssh. Formulaire 3.1.4 absent. La portée passe de APPLICABILITY_UNKNOWN en interactif à APPLICABLE en dossier complet.
+- Deux campagnes historiques retrouvées sous tmp/ios15-consolidation/pack/campaigns. 45 et 224 assertions, 31 requêtes pour la seconde dont cinq refus attendus. T08 reste une revue d’inventaire et le seul signalement du pilote.
+- Tests de caractérisation dans characterize.py et base-probe.json, requêtes et réponses à chaque étape dans base-pro/cas. Les cas stale, duplicate, multiple, foreign, invalid et cdp isolent les diagnostics. La mutation syntaxiquement valide 1.99.99 + show line + timeout est acceptée avant correction.
+- Comparateur LAB A–F, fixtures XE 17.6/9/12, tests SNMP/uRPF et suite générale disponibles. Les quatre échecs et cinq absences de la précédente réception sont la référence à contrôler à nouveau. Voir le bilan des deux exécutions dans le rapport de réception.
+
+Le diagnostic [RC16 à RC28](ROOT_CAUSE_ANALYSIS.md) et le [plan](ORCHESTRATION_CORRECTION_PLAN.md) précèdent toute modification de production. Les règles de qualification et les tests de non-régression des autres modes restent des bornes de réception.
+
+## Bilan du rejeu initial
+
+Les quatre lots pytest sur la copie de travail avant modification donnent 1 584 réussites, 4 échecs et 5 tests ignorés, sans erreur de collecte. Les identifiants exacts sont conservés dans [acceptance.json](acceptance.json) et dans le rapport de réception. Les quatre échecs sont test_group_source_overrides_global_and_missing_interface_fails[iosxe], test_ios_specific_syslog_default_requires_a_qualified_release_and_inventory, test_trap_reset_guards_and_conflicting_severity et test_unqualified_defaults_and_partial_negative_witness. Les ressources optionnelles des tests A, C, E, F et du ZIP RSA manquent aux emplacements attendus par ces tests. Le comparateur indépendant dispose bien de six configurations LAB. Les 528 couples concordent. Les trois fixtures XE ont produit six réponses validées de 84 constats.
+
+Le dossier de référence synthétique a fourni 43 analyses HTTP 200 et un rejet HTTP 400 supplémentaire du contexte obsolète. Les totaux des huit parcours interactifs sont 11 tours, 43 captures conservées et 76 entrées actives avec répétitions, avant réconciliation de la logique de collecte. Les 47 revues automatisées comprenaient 12 review_reason renseignés et 18 associations à des besoins ou blocages. Les 29 autres n’avaient pas d’association. Ces mesures sont distinctes.
