@@ -15,6 +15,8 @@ from schemas.operational_evidence_v1 import EvidenceNeed, OperationalEvidenceV1,
 from show_parsers.inputs import CaptureLimitExceeded, SupplementInput
 from show_parsers.xe17_inputs import XE17Supplement
 from audit.models import AuditReport
+from schemas.ios15_policy import ContextualPolicy, SecurityPolicy
+from normalizer.provenance import ProvenanceError
 from audit.configuration_facts import CoverageDiagnostics
 from show_parsers.transaction import ContextError
 from audit.diagnostics import ConfigurationDiagnostic, evaluate_configuration_diagnostics
@@ -63,7 +65,7 @@ class AnalysisParameters(BaseModel):
 
 
 class AnalysisRequest(SupplementInput, AnalysisParameters):
-    pass
+    security_policy: SecurityPolicy | None = Field(default=None, exclude_if=lambda v: v is None)
 
 
 class XE17AnalysisRequest(XE17Supplement, AnalysisParameters):
@@ -74,6 +76,7 @@ class AnalysisResponse(BaseModel):
     model_config = ConfigDict(extra='forbid')
     normalized: dict
     audit: AuditReport
+    contextual_policy: ContextualPolicy | None = Field(default=None, exclude_if=lambda v: v is None)
     provenance: PublicProvenance | JunosProvenance
     diagnostics: tuple[ConfigurationDiagnostic, ...] = ()
     routing_resolution: RoutingResolution | None = None
@@ -116,6 +119,11 @@ def validate_request(payload):
         configuration = request.configuration.removeprefix('\ufeff')
         if not configuration.strip():
             raise AnalysisInputError('Invalid analysis request')
+        if 'security_policy' in payload:
+            if (request.os_family != 'ios' or request.benchmark not in (None, LEGACY_ID)
+                    or request.audit_mode != 'enriched' or request.security_policy is None):
+                raise AnalysisInputError('IOS 15 enriched mode required')
+            request.security_policy.bind(configuration, request.security_context)
         size = len(configuration.encode('utf-8'))
     except CaptureLimitExceeded:
         raise AnalysisInputTooLarge('Analysis input limit exceeded') from None
@@ -246,8 +254,11 @@ def _validate_xe17_response(response):
         seen.add(need.target)
 
 
-def validate_public_response(response, *, audit_mode=None, benchmark=None):
+def validate_public_response(response, *, audit_mode=None, benchmark=None, policy_request=None):
     """Structural checks on the authorized child's DTO, not MAC rehydration."""
+    if getattr(response, 'contextual_policy', None) is not None or policy_request is not None:
+        from audit.ios15_policy import verify
+        verify(response, policy_request)
     if response.audit.profile.get('benchmark_id')==JUNIPER_ID:
         from juniper.operation import validate_response
         return validate_response(response,audit_mode=audit_mode,benchmark=benchmark)
@@ -396,7 +407,12 @@ def analyze_request(payload, *, official=True, provenance_limits=None, provenanc
             result.normalized, input_completeness=request.input_completeness,
             platform_family=request.os_family, evidence=context, operation_id=context.operation_id),
     )
+    supplemental = None
+    if getattr(request, 'security_policy', None) is not None:
+        from audit.ios15_policy import produce
+        supplemental = produce(request.configuration, result.normalized, request.security_policy, outcome)
     return AnalysisResponse(normalized=result.normalized, audit=report, provenance=proof,
+                            contextual_policy=supplemental,
                             diagnostics=diagnostics, operational_evidence=outcome.observation,
                             configured_audit=outcome.configured_audit, evidence_needs=outcome.evidence_needs,
                             coverage_diagnostics=context.diagnostics() if request.include_coverage_diagnostics
@@ -427,8 +443,10 @@ def main():
         return BENCHMARK_MISMATCH_EXIT
     except SourceError:
         return SOURCE_INPUT_EXIT
-    except ContextError:
+    except (ContextError, AnalysisInputError):
         return CONTEXT_INPUT_EXIT
+    except ProvenanceError:
+        return CONTEXT_INPUT_EXIT if isinstance(payload, dict) and 'security_policy' in payload else 1
     except JunosParseError:
         return JUNIPER_INPUT_EXIT
     except Exception:

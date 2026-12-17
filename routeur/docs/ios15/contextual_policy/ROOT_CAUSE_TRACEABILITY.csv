@@ -1,0 +1,13 @@
+id,symptome,origine,traitement,avant,preuve_de_controle,limite
+CP01,filtre IPv6 ressemblant à IPv4,famille perdue sur la liaison,qualification indépendante par bloc,nom.json et ipv6.json,A10 AMBIGUOUS,aucune analyse IPv6
+CP02,liaison supprimée encore projetée,projection positive persistante,veto si négation,reset.json,A14 AMBIGUOUS,aucune simulation incrémentale
+CP03,ordre explicite incohérent,projection conservant l'ordre source,vérifier la monotonie,reverse.json,B18 ORDER,aucun tri implicite
+CP04,suffixe de destinataire absent du modèle,notification_types vide malgré restriction,contrôle de couverture avant activation,checkF11.json,F11 RESTRICTED,aucune promesse de livraison
+CP05,motif VTY imprécis,nom et forme étendue simultanés,priorité au type incompatible,p4check.json C17,C17 UNSUPPORTED,nom standard historique toujours en revue
+CP06,topologie absente rejetée,fixture A07 retirait aussi le snapshot,conserver uniquement la clé de corrélation,cases_v1.py,A07 TOPOLOGY,oracle inchangé
+CP07,motif générique perdu,veto de couverture plus général,identifier explicitement la commande générique,trial/cases/F10/response.json,F10 GENERIC,activation globale indéterminée
+CP08,horodatages HTML différents,date recalculée à chaque export,réutiliser la date de réponse lorsque la politique est active,ui1/browser/UI01-show1,comparaison des quatre membres ZIP par verify_browser,horloge locale
+CP09,masque dépassant le panneau,masquage du contenu défilant,masquer le cadre borné de la configuration,ui1/qa.png,contrôle visuel des 20 PNG,artefacts privés
+CP10,requête de métadonnées annulée,retour IOS immédiat pendant le chargement XE,attendre la fin réelle du chargement XE pour tester le parcours,ui1/server.log,UI09 UI10 et journaux HTTP,aucune modification du service XE
+CP11,validation du transport incorrecte,test appliquant le mode Python à des tableaux JSON,utiliser la désérialisation JSON réelle,échec de validation des tuples,P5.xml et tests/test_ios15_policy.py,aucun assouplissement de schéma
+CP12,régression de l'appel historique d'export,composition avant sérialisation,passer le rapport détaillé original et enrichir dans auditJson,p8-before-export.xml,p8-fixed.xml et receipt-ui/browser/legacy-report.json,aucune modification du test historique

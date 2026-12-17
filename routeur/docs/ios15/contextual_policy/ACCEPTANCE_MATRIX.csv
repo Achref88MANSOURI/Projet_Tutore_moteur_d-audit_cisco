@@ -1,0 +1,51 @@
+id,criterion,test,input,expected,observed,evidence,status
+PC01,Contexte historique préservé,G02,politique absente,réponse historique sans contextual_policy,G02 confirme l’absence de l’extension et le rapport original est identique au téléchargement initial,receipt-api/cases/G02/response.json,PASS
+PC02,Nouveau modèle strict et rétrocompatible,test_model et robustesse,"types invalides, IPv6, doublons",rejet explicite,Types erronés et IPv6 refusés dans la campagne de robustesse,receipt-api/additional/checks.json,PASS
+PC03,Activation de l'extension correctement gérée,G01 G02,objet vide puis omission,besoins puis retrait,G01 ouvre la collecte et G02 omet la projection,receipt-api/cases/variants.csv,PASS
+PC04,Liaison valide au snapshot,A08 stale,SHA périmé et autre configuration,rejet HTTP,A08 et la réutilisation avec un autre texte sont refusés,receipt-api/additional/stale/response.json,PASS
+PC05,Complétude spécifique à chaque politique,B05 C05 C06 D04 D05 E04 E05 F04 F05,listes partielles,inclusion démontrable et obligations prudentes,"B05 PARTIAL, C05 et D04 INCLUDED, E04 APPROVED, F05 DISABLED",receipt-api/cases/variants.csv,PASS
+PC06,Contradictions correctement traitées,F09 F14 T24,agent et déclarations incompatibles,blocage ou rejet,"F09 CONFLICT, F14 rejeté et T24 bloqué pour les propriétés concernées",receipt-api/additional/checks.json,PASS
+PC07,Classification topologique réutilisée,A01 A02,inventaire unique,ASSOCIATED puis NO_EXTERNAL,A01 ASSOCIATED et A02 NO_EXTERNAL,receipt-api/cases/pairs.json,PASS
+PC08,Périmètres uRPF et ACL distingués,A05 A09,risque interne et classification partielle,"pas de rôle externe déduit du risque, uRPF concluant avec frontière ouverte","A05 NO_EXTERNAL, A09 TOPOLOGY avec 3.1.4 FAIL",receipt-api/cases/A09/response.json,PASS
+PC09,Résolution correcte des associations ACL,A04 A10 A11 A12 A14,"retrait, famille, direction et référence",absence ou ambiguïté correctement distinguées,"A04 et A11 NO_INGRESS, A10 et A14 AMBIGUOUS, A12 UNRESOLVED",receipt-api/cases/variants.csv,PASS
+PC10,Ordre effectif des ACL qualifié,B08 B18 B19,masquage et séquence décroissante,SPOOF ORDER BLOCKED,"B08 SPOOF, B18 ORDER, B19 BLOCKED",receipt-api/cases/variants.csv,PASS
+PC11,Règles masquées détectées,B04,deux deny avant permit,entrée masquée identifiée,B04 BLOCKED avec chemin de règle masquée,receipt-api/cases/B04/response.json,PASS
+PC12,Comparaison des ensembles correcte,test_exhaustive_first_match,600 listes sur 32 sources,600 concordances,"Les 600 oracles concordent sur la décision, le témoin éventuel et le nombre de règles masquées",replay/test_results/suite.csv,PASS
+PC13,Clauses non supportées correctement traitées,B10 C19 test_boundaries,TCP et masque discontinu,UNSUPPORTED,B10 et C19 UNSUPPORTED,receipt-api/cases/variants.csv,PASS
+PC14,Limites de complexité maîtrisées,test_boundaries et capacity,257 règles et 129 valeurs,LIMIT et rejet en entrée,"LIMIT sur 257 règles, refus HTTP au-delà de 128 entrées de liste",receipt-api/additional/capacity/response.json,PASS
+PC15,Constat technique 3.2.2 fonctionnel,A01 A04 A10,"entrée, absence et ambiguïté",PASS FAIL NEEDS_REVIEW,"A01 ASSOCIATED, A04 NO_INGRESS, A10 AMBIGUOUS",receipt-api/cases/variants.csv,PASS
+PC16,Constat technique 3.2.1 fonctionnel,B01 B02 B10,source interdite et règle conditionnelle,PASS FAIL NEEDS_REVIEW,"B01 BLOCKED, B02 SPOOF, B10 UNSUPPORTED",receipt-api/cases/variants.csv,PASS
+PC17,Politique 1.2.4 fonctionnelle,C01 C02 C06,contenu de liste VTY,PASS FAIL NEEDS_REVIEW,"C01 INCLUDED, C02 EXCESS, C06 PARTIAL",receipt-api/cases/variants.csv,PASS
+PC18,Politique 1.2.5 fonctionnelle,C01 C02 C13,liaison VTY,PASS FAIL NEEDS_REVIEW,"C01 INCLUDED, C02 EXCESS, C13 UNRESOLVED",receipt-api/cases/variants.csv,PASS
+PC19,Politique 1.5.5 fonctionnelle,D01 D02 D08,communauté,PASS FAIL NEEDS_REVIEW,"D01 INCLUDED, D02 EXCESS, D08 UNRESOLVED",receipt-api/cases/variants.csv,PASS
+PC20,Politique 1.5.6 fonctionnelle,D01 D02 D09,ACL et principaux v3,PASS FAIL NEEDS_REVIEW,"D01 INCLUDED, D02 EXCESS, D09 PRINCIPALS",receipt-api/cases/variants.csv,PASS
+PC21,Politique 1.5.7 fonctionnelle,E01 E02 E11,destinations et VRF,PASS FAIL NEEDS_REVIEW,"E01 APPROVED, E02 UNAPPROVED, E11 IDENTITY",receipt-api/cases/variants.csv,PASS
+PC22,Politique 1.5.8 fonctionnelle,F01 F02 F10,activation et catégories,PASS FAIL NEEDS_REVIEW,"F01 ACTIVE, F02 NOT_ENABLED, F10 GENERIC",receipt-api/cases/variants.csv,PASS
+PC23,Qualification VTY historique préservée,UI01,VTY-MGMT,NAMED sans certification,UI01 conserve deux revues VTY de motif NAMED,receipt-ui/browser/UI01-input-response.json,PASS
+PC24,Distinction CIS/technique/organisationnelle,UI02,"même PRO01, politique restrictive",CIS distinct de la décision métier,UI02 donne PASS officiel et UNAPPROVED pour la destination,receipt-ui/browser/UI02-response.json,PASS
+PC25,Classification officielle Manual préservée,test_transaction_semantics,rapport IOS enrichi,trois Manual dont 3.2.1 et 3.2.2,"Trois manuels, 3.2.1 et 3.2.2 conservent MANUAL",receipt-api/cases/A01/response.json,PASS
+PC26,Compteurs CIS préservés,test_transaction_semantics,compteur altéré,"mutation rejetée, 90 contrôles",Altération du total PASS refusée dans test_transaction_semantics,P5.xml,PASS
+PC27,Besoins supplémentaires pertinents,G01 B05 et UI05,"absence, liste partielle et conflit",besoins rattachés au résultat,"Collecte distincte pour les données manquantes, la complétude et le conflit",receipt-api/cases/G01/response.json,PASS
+PC28,Preuves et références valides,test_transaction_semantics,chemin et source fictifs,rejet des références fabriquées,"Références sensibles, fictives et hors opération refusées",P5.xml,PASS
+PC29,Aucun faux PASS sur les oracles obligatoires,matrice A à F,résultats positifs,zéro faux PASS,31 PASS attendus retrouvés sans faux positif,receipt-api/cases/variants.csv,PASS
+PC30,Aucun faux FAIL sur les oracles obligatoires,matrice A à F,résultats négatifs,zéro faux FAIL,29 FAIL attendus retrouvés sans faux négatif de conformité,receipt-api/cases/variants.csv,PASS
+PC31,Aucun faux N/A sur les oracles obligatoires,matrice A à F,hors périmètre,zéro faux N/A,9 absences qualifiées retrouvées sans N/A indu,receipt-api/cases/variants.csv,PASS
+PC32,Résultats indéterminés correctement motivés,contrôle de toutes les revues,motifs et besoins,aucune revue sans motif et besoin,Chaque revue du rejeu dispose d'un motif et d'un besoin hors rappel Manual,receipt-checks.json,PASS
+PC33,Comparaisons à contexte seul,H01 à H06,même texte et captures,six paires discriminantes,Sept transitions sur les cinq paires de politique et deux sur la paire de topologie,receipt-api/cases/pairs.json,PASS
+PC34,Mutations pertinentes détectées,I01 à I13,mutations ciblées,13 transitions détectées,Treize mutations changent le statut du contrôle cible,receipt-api/cases/mutations.json,PASS
+PC35,Validation sémantique des DTO,test_transaction_semantics,13 altérations de réponse,13 rejets,Les treize altérations déclenchent le rejet du DTO,replay/test_results/suite.csv,PASS
+PC36,Formulaires navigateur fonctionnels,UI01 UI11,saisie et erreur locale,erreur puis correction,UI11 bloque l'IPv4 invalide puis conclut sur huit résultats,receipt-ui/browser/proof.json,PASS
+PC37,Modification et retrait des politiques,UI02 UI07,politique modifiée et champ retiré,nouvelle décision et champ absent,UI07 omet authorized_vty_sources et redemande la donnée,receipt-ui/browser/UI07-request.json,PASS
+PC38,Parité Python/API/interface,verify_browser,mêmes requêtes,parité sur 19 réponses enrichies avec politique,Les 19 projections API ont été confrontées aux fiches et aux transactions directes,receipt-ui/browser/direct.json,PASS
+PC39,Exports complets,downloads et verify_browser,trois séries de téléchargements,quatre membres ZIP identiques à chaque série,Les trois ZIP sont intègres et les 12 membres sont identiques à leurs téléchargements,receipt-ui/browser/proof.json,PASS
+PC40,Isolation des équipements,UI08,nouveau fichier,aucun contexte réutilisé,UI08 ne conserve aucune capture ni politique,receipt-ui/browser/UI08-request.json,PASS
+PC41,Isolation interconstructeur,UI09 UI10 et robustesse,changement XE et quatre plateformes,effacement et refus hors IOS,Les quatre profils étrangers refusent la requête et le retour IOS est vierge,receipt-api/additional/checks.json,PASS
+PC42,Gestion des réponses tardives,UI12,503 simulé et réponse retardée,récupération et rejet de la réponse tardive,"503 traité, réponse tardive retenue puis écartée après changement du fichier",receipt-ui/browser/proof.json,PASS
+PC43,Confidentialité,confidentialité,projection policy et traces,aucune CLI ni secret de communauté dans les nouveaux résultats,Aucun marqueur de secret recherché dans les nouvelles projections,receipt-checks.json,PASS
+PC44,Non-régression IOS 15,history,80 entrées fixes,7200 couples identiques et 528 LAB,7200 couples et 528 comparaisons identiques,replay/test_results/history.json,PASS
+PC45,Non-régression IOS XE,xe,trois versions et deux modes,six empreintes identiques,"Six empreintes identiques sur 17.6, 17.9 et 17.12",replay/scripts/newxe.json,PASS
+PC46,Non-régression Juniper,pytest juniper,fichiers Juniper,403 réussites,403 réussites Juniper sans changement individuel,replay/test_results/junit.json,PASS
+PC47,Non-régression Huawei,pytest huawei,fichiers Huawei,553 réussites,553 réussites Huawei sans changement individuel,replay/test_results/junit.json,PASS
+PC48,Non-régression Nokia,pytest nokia,fichiers Nokia,163 réussites,163 réussites Nokia sans changement individuel,replay/test_results/junit.json,PASS
+PC49,Reproductibilité,rejeu indépendant,trois instances locales,code identique et serveurs séparés,"Trois PID finaux distincts de la baseline, empreintes contrôlées",receipt-checks.json,PASS
+PC50,Documentation et preuves complètes,contrôle documentaire,livrables et empreintes,"19 livrables et README, manifeste vérifié","20 documents avec le guide de reproduction, manifeste vérifié par relecture",manifest.sha256,PASS

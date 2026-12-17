@@ -48,6 +48,8 @@ def _analysis_payload(response) -> dict:
     # exports, while exposing the deliberately reduced JSON download payload.
     payload['audit_export'] = export_audit_report(response.audit)
     payload['audit_export']['diagnostics'] = payload.get('diagnostics', [])
+    if payload.get('contextual_policy') is not None:
+        payload['audit_export']['contextual_policy'] = payload['contextual_policy']
     if response.coverage_diagnostics is not None:
         payload['audit_export']['coverage_diagnostics'] = payload['coverage_diagnostics']
     if response.configured_audit is not None:
@@ -76,7 +78,7 @@ def _validate_legacy_profile_parameters(profile_level: int, include_lower: bool)
 def analyze(configuration: str, *, os_family='ios', profile_level=2, include_lower=True,
             input_completeness='unknown', audit_mode='configuration_only', show_outputs=(), security_context=None,
             benchmark=None, configuration_source='unknown', include_coverage_diagnostics=False,
-            business_context=None, source_format=None, platform=None) -> dict:
+            business_context=None, source_format=None, platform=None, security_policy=None) -> dict:
     """One isolated producer verifies seals before emitting public evidence.
 
     The pipe carries a trusted worker's public response, never an imported
@@ -84,6 +86,8 @@ def analyze(configuration: str, *, os_family='ios', profile_level=2, include_low
     """
     from web_analysis import (AnalysisInputError, AnalysisResponse, AnalysisOutputTooLarge, validate_public_response,
                               OUTPUT_LIMIT_EXIT, BENCHMARK_MISMATCH_EXIT, SOURCE_INPUT_EXIT, CONTEXT_INPUT_EXIT)
+    if security_policy is not None and (os_family != 'ios' or benchmark not in (None, LEGACY_ID)):
+        raise AnalysisInputError('Politique réservée à IOS 15.')
     if os_family == 'nokia_sros' or benchmark == NOKIA_ID:
         from nokia.web import produce
         if (os_family != 'nokia_sros' or benchmark not in (None, NOKIA_ID)
@@ -106,6 +110,11 @@ def analyze(configuration: str, *, os_family='ios', profile_level=2, include_low
         input_completeness=input_completeness,audit_mode=audit_mode,show_outputs=show_outputs,
         security_context=security_context,benchmark=benchmark,configuration_source=configuration_source,
         include_coverage_diagnostics=include_coverage_diagnostics)
+    policy_args = {}
+    if security_policy is not None:
+        from web_analysis import validate_request
+        payload['security_policy'] = security_policy
+        policy_args['policy_request'] = validate_request(payload)
     if junos:payload.update(business_context=business_context,source_format=source_format,platform=platform)
     process = subprocess.run(
         [sys.executable, '-m', 'web_analysis'],
@@ -125,7 +134,7 @@ def analyze(configuration: str, *, os_family='ios', profile_level=2, include_low
     if process.returncode != 0:
         raise RuntimeError('Analysis worker failed')
     response = AnalysisResponse.model_validate_json(process.stdout)
-    validate_public_response(response, audit_mode=audit_mode, benchmark=benchmark or (JUNIPER_ID if junos else LEGACY_ID))
+    validate_public_response(response, audit_mode=audit_mode, benchmark=benchmark or (JUNIPER_ID if junos else LEGACY_ID), **policy_args)
     result = _analysis_payload(response)
     if junos:
         from reporting import exports

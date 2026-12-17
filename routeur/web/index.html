@@ -224,8 +224,38 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 <label class="proof-note">Notifications SNMP requises
 <select id="snmp-notifications-required"><option value="">Inconnu</option><option value="true">Oui</option><option value="false">Non</option></select></label>
 </div>
+<fieldset class="evidence-card" id="policy-box">
+<legend><label><input type="checkbox" id="policy-enable"> Politique de sécurité organisationnelle · IOS 15</label></legend>
+<div id="policy-options" hidden>
+<p class="proof-note">Choisissez la complétude de chaque liste. Séparez les valeurs par des virgules ou des espaces. Une liste complète vide est une déclaration explicite. Retirer efface la déclaration. Les exports contiennent les valeurs fournies, à conserver localement.</p>
+<div class="evidence-grid"><div class="evidence-card">
+<label for="p0">3.2.1 · Préfixes internes à protéger</label><p class="proof-note">IPv4 ou CIDR réseau</p>
+<select id="s0" aria-label="Complétude · 3.2.1 · Préfixes internes à protéger"><option value="">Non fourni / Retirer</option><option value="unknown">Inconnu</option><option value="partial">Partielle</option><option value="complete">Complète</option></select>
+<textarea style="display:block;width:100%;margin-top:8px" rows="2" id="p0" placeholder="203.0.113.0/24" disabled></textarea>
+<span id="err0" role="alert" style="color:#aa2525"></span></div>
+<div class="evidence-card">
+<label for="p1">1.2.4 et 1.2.5 · Sources VTY autorisées</label><p class="proof-note">IPv4 ou CIDR réseau</p>
+<select id="s1" aria-label="Complétude · 1.2.4 et 1.2.5 · Sources VTY autorisées"><option value="">Non fourni / Retirer</option><option value="unknown">Inconnu</option><option value="partial">Partielle</option><option value="complete">Complète</option></select>
+<textarea style="display:block;width:100%;margin-top:8px" rows="2" id="p1" placeholder="10.1.0.0/24" disabled></textarea>
+<span id="err1" role="alert" style="color:#aa2525"></span></div>
+<div class="evidence-card">
+<label for="p2">1.5.5 et 1.5.6 · Sources SNMP autorisées</label><p class="proof-note">IPv4 ou CIDR réseau</p>
+<select id="s2" aria-label="Complétude · 1.5.5 et 1.5.6 · Sources SNMP autorisées"><option value="">Non fourni / Retirer</option><option value="unknown">Inconnu</option><option value="partial">Partielle</option><option value="complete">Complète</option></select>
+<textarea style="display:block;width:100%;margin-top:8px" rows="2" id="p2" placeholder="10.1.0.20" disabled></textarea>
+<span id="err2" role="alert" style="color:#aa2525"></span></div>
+<div class="evidence-card">
+<label for="p3">1.5.7 · Destinations SNMP approuvées</label><p class="proof-note">Adresse IPv4, traps, port standard</p>
+<select id="s3" aria-label="Complétude · 1.5.7 · Destinations SNMP approuvées"><option value="">Non fourni / Retirer</option><option value="unknown">Inconnu</option><option value="partial">Partielle</option><option value="complete">Complète</option></select>
+<textarea style="display:block;width:100%;margin-top:8px" rows="2" id="p3" placeholder="192.0.2.1" disabled></textarea>
+<span id="err3" role="alert" style="color:#aa2525"></span></div>
+<div class="evidence-card">
+<label for="p4">1.5.8 · Notifications exigées</label><p class="proof-note">authentication, linkup, linkdown, coldstart, warmstart</p>
+<select id="s4" aria-label="Complétude · 1.5.8 · Notifications exigées"><option value="">Non fourni / Retirer</option><option value="unknown">Inconnu</option><option value="partial">Partielle</option><option value="complete">Complète</option></select>
+<textarea style="display:block;width:100%;margin-top:8px" rows="2" id="p4" placeholder="linkup, linkdown, authentication" disabled></textarea>
+<span id="err4" role="alert" style="color:#aa2525"></span></div></div>
+</div></fieldset>
 <fieldset id="ios-topology" class="evidence-card" hidden>
-<legend>3.1.4 · Interfaces IPv4 hors loopback</legend>
+<legend>Classification des interfaces · 3.1.4 et frontière IPv4 3.2.1 / 3.2.2</legend>
 <p class="proof-note">Classez le rôle et le risque indépendamment. Les valeurs indiquées proviennent de la configuration. Vérifiez le routage asymétrique avant d’activer le mode strict.</p>
 <div id="ios-interfaces" class="evidence-grid"></div>
 <p id="ios-progress" class="proof-note" role="status"></p>
@@ -245,6 +275,9 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 <div id="supplement-list" class="evidence-grid"></div>
 </div></section>
 
+<section class="panel" id="policy-panel" style="margin-bottom:20px" hidden>
+<div class="panel-head"><h2>Constats complémentaires · hors score CIS</h2></div>
+<div id="policy-results" style="padding:16px 18px"></div></section>
 <section class="panel" id="review-panel" aria-labelledby="review-title" style="margin-bottom:20px" hidden>
 <div class="panel-head"><h2 id="review-title">Contrôles restant en revue</h2></div>
 <div id="review-list" class="evidence-grid" style="padding:16px 18px"></div>
@@ -337,9 +370,105 @@ function resetNormalized() {
   updateExportButtons();
 }
 
+let contextualPolicy = null, policyReportDate = null;
+const policyFields = ["protected_internal_prefixes","authorized_vty_sources","authorized_snmp_sources","approved_snmp_destinations","required_snmp_notifications"];
+const policyEnabled = () => $('family').value === 'ios' && $('policy-enable').checked;
+function clearPolicy() {
+  contextualPolicy = null;
+  $('policy-panel').hidden = $('policy-options').hidden = true;
+  $('policy-results').replaceChildren();
+  $('policy-enable').checked = false;
+  policyFields.forEach((_,i)=>{
+    $('p'+i).value = $('s'+i).value = $('err'+i).textContent = '';
+    $('p'+i).disabled = true;
+  });
+}
+function policyInput(validate=true) {
+  const policy = {};
+  let invalid = false;
+  policyFields.forEach((field,i)=>{
+    const state = $('s'+i).value, output = $('err'+i);
+    output.textContent = '';
+    if (!state) return;
+    if (state === 'unknown') {policy[field] = null; return;}
+    const values = $('p'+i).value.split(/[,\s]+/).filter(Boolean);
+    const valid = v=>{
+      if (i===4) return ['authentication','linkup','linkdown','warmstart','coldstart'].includes(v);
+      const parts = v.split('/'), bytes = parts[0].split('.');
+      if (bytes.length!==4 || !bytes.every(n=>/^(0|[1-9]\d?\d?)$/.test(n) && +n<=255)) return false;
+      if (parts.length===1) return true;
+      const bits = Number(parts[1]);
+      return i<3 && parts.length===2 && String(bits)===parts[1] && Number.isInteger(bits) &&
+        bits>=0 && bits<=32 && bytes.reduce((x,n)=>x*256+Number(n),0) % 2**(32-bits) === 0;
+    };
+    if (values.length>128 || values.some(v=>!valid(v)) || new Set(values.map(v=>v.replace(/\/32$/,''))).size!==values.length)
+      output.textContent = 'Vérifiez le format, les doublons et la limite de 128 valeurs.';
+    if (i===4 && (values.length && [$('snmp-required'),$('snmp-notifications-required')].some(s=>s.value==='false') ||
+        !values.length && state==='complete' && $('snmp-notifications-required').value==='true'))
+      output.textContent = 'Exigences incompatibles avec les réponses SNMP.';
+    if (output.textContent) invalid = true;
+    policy[field] = {values, complete:state==='complete'};
+  });
+  if (invalid && validate) throw new UserMessage('Corrigez les champs de politique signalés.');
+  return policy;
+}
+$('policy-enable').addEventListener('change',()=>{
+  $('policy-options').hidden = !policyEnabled();
+  if (!policyEnabled()) clearPolicy();
+  renderClassification(); markCapturesDirty();
+});
+policyFields.forEach((_,i)=>{
+  const input = $('p'+i), state = $('s'+i);
+  state.addEventListener('change',()=>{
+    input.disabled = !['partial','complete'].includes(state.value);
+    if (input.disabled) input.value = '';
+    policyInput(false); markCapturesDirty();
+  });
+  input.addEventListener('input',()=>{policyInput(false); markCapturesDirty();});
+});
+
+function policyHTML() {
+  if (!contextualPolicy) return '';
+  const cp = contextualPolicy, context = operationalEvidence.security_context;
+  const descriptions = {
+    ASSOCIATED:'ACL entrante résolue', BLOCKED:'Sources protégées bloquées', INCLUDED:'Permissions incluses',
+    APPROVED:'Destinations approuvées', ACTIVE:'Catégories activées', NO_INGRESS:'Aucune ACL en entrée',
+    SPOOF:'Source protégée permise', EXCESS:'Source hors autorisation', UNAPPROVED:'Destination non approuvée',
+    DISABLED:'Notification désactivée', NOT_ENABLED:'Activation manquante', PARTIAL:'Liste à compléter',
+    TOPOLOGY:'Classification à confirmer', CONFLICT:'Preuves à réconcilier', NAMED:'Compatibilité de l’ACL nommée à vérifier',
+    PRINCIPALS:'Composition groupe et utilisateur non établie', MISSING:'Information à fournir',
+    UNSUPPORTED:'Règle hors du périmètre qualifié', NO_OBJECT:'Aucun objet configuré',
+    NO_EXTERNAL:'Aucune interface externe', NO_REQUIREMENT:'Aucune obligation', INCOMPLETE:'Inventaire insuffisant',
+    UNRESOLVED:'Référence ou association non résolue', AMBIGUOUS:'Projection ambiguë'
+  };
+  const line = (name,v)=>'<p style="overflow-wrap:anywhere"><b>'+name+'</b> · '+escapeHtml(v)+'</p>';
+  const cards = cp.results.map(r=>{
+    const cis = report.findings.find(f=>f.check_id==='CIS-'+r.control_id);
+    const used = r.context_fields.map(k=>{
+      const value = Object.hasOwn(cp.security_policy,k) ? cp.security_policy[k] : context[k];
+      return k+' = '+(value===undefined?'absent':JSON.stringify(value));
+    });
+    const needs = cp.needs.filter(n=>n.evaluation_id===r.evaluation_id);
+    return '<article class="evidence-card" data-policy="'+escapeHtml(r.evaluation_id)+'">'+
+      '<h3>'+escapeHtml(r.control_id)+' · '+(r.evaluation_type==='technical'?'Constat technique':'Politique organisationnelle')+'</h3>'+
+      line('CIS officiel',cis.status+' · '+cis.execution_status+' · '+cis.applicability)+
+      line('Résultat hors score',r.status+' · '+r.applicability)+
+      line('Motif',(descriptions[r.reason]||'Vérification complémentaire')+' · '+r.reason)+
+      line('Périmètre',r.scope.join(', ')||'Voir motif')+line('Contexte',used.join(' · '))+
+      line('Preuves',[...r.configuration_proofs,...r.operational_sources].join(' · '))+
+      (r.counterexample?line('Écart',JSON.stringify(r.counterexample)):'')+
+      (r.shadowed.length?line('Règles masquées',r.shadowed.join(', ')):'')+
+      line('Limites',r.limitations.join(' · '))+line('Besoins',needs.map(n=>[n.kind,n.field,n.reason,n.resolution].filter(Boolean).join(' · ')).join(' / ')||'Aucun')+'</article>';
+  });
+  return '<p>Configuration déclarée. Aucun test de connectivité ou de livraison. Les contrôles manuels restent à examiner.</p>'+
+    '<div class="evidence-grid">'+cards.join('')+'</div><details><summary>Données de décision et références</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere" class="policy-json">'+
+    escapeHtml(JSON.stringify({contextual_policy:cp,security_context:context},null,2))+'</pre></details>';
+}
+
 const classifications = new Map();
 $('ios-completeness').addEventListener('change', () => changed());
 function changed() {
+  clearPolicy();
   classifications.clear();
   $('ios-interfaces').replaceChildren();
   $('ios-confirm').checked = false;
@@ -405,6 +534,7 @@ window.addEventListener('drop', event => event.preventDefault());
 
 function setBusy(value) {
   busy = value;
+  $('policy-box').disabled = $('policy-enable').disabled = value;
   $('ios-topology').disabled = value;
   $('ios-completeness').disabled = value;
   for (const id of ['snmp-required','snmp-notifications-required']) $(id).disabled = value;
@@ -565,15 +695,16 @@ function classificationProgress() {
 }
 
 function renderClassification() {
-  const needed = evidenceNeeds.some(n => n.controls.includes('3.1.4') && n.reason_code === 'CONTEXT_REQUIRED');
+  const needed = policyEnabled() || evidenceNeeds.some(n => n.controls.includes('3.1.4') && n.reason_code === 'CONTEXT_REQUIRED');
   $('ios-topology').hidden = !needed && !classifications.size;
-  if ($('ios-topology').hidden || classifications.size) return;
+  if ($('ios-topology').hidden || (classifications.size && !policyEnabled())) return;
   const list = $('ios-interfaces');
   list.replaceChildren();
   for (const item of normalized.interfaces || []) {
     const ip = item.ipv4 || {};
-    if (item.kind === 'loopback' || !(ip.addresses?.length || ip.unnumbered_interface || ip.assignment_method === 'dhcp')) continue;
-    const row = {role:'', risk:''};
+    if (!policyEnabled() && (item.kind === 'loopback' || !(ip.addresses?.length || ip.unnumbered_interface || ip.assignment_method === 'dhcp'))) continue;
+    if (!classifications.has(item.name)) $('ios-confirm').checked = false;
+    const row = classifications.get(item.name) || {role:'', risk:''};
     classifications.set(item.name, row);
     const card = document.createElement('div');
     card.className = 'evidence-card';
@@ -590,6 +721,7 @@ function renderClassification() {
       const label = document.createElement('label'), select = document.createElement('select');
       select.setAttribute('aria-label', title + ' · ' + item.name);
       select.append(new Option('Inconnu', ''), ...options.map(([v,t]) => new Option(t,v)));
+      select.value = row[key];
       select.onchange = () => {
         row[key] = select.value;
         $('ios-confirm').checked = false;
@@ -622,6 +754,7 @@ function iosContext() {
 }
 
 function markCapturesDirty() {
+  $('policy-panel').hidden = true;
   if ($('family').value === 'ios') {
     document.querySelector('[aria-labelledby="audit-title"]').hidden = true;
     $('analysis-summary').hidden = true;
@@ -871,6 +1004,7 @@ async function runNormalize(refresh = false) {
     const security_context = family === 'ios' ? iosContext() : null;
     const request = {configuration, os_family:family, benchmark, profile_level:2, include_lower:true, input_completeness:inputCompleteness,
       audit_mode:enriched ? 'enriched' : 'configuration_only', show_outputs, security_context, configuration_source:family === 'iosxe' ? 'running_config_all' : 'unknown'};
+    if (policyEnabled()) request.security_policy = policyInput();
     if (family === 'junos') {
       request.configuration_source = $('junos-source').value;
       request.input_completeness = $('junos-completeness').value;
@@ -891,7 +1025,12 @@ async function runNormalize(refresh = false) {
     if (family === 'iosxe' && (enriched
       ? payload.configured_audit?.profile?.benchmark_id !== benchmark || !acceptAuditExport(nextExport.configured_audit, payload.configured_audit)
       : !Array.isArray(payload.evidence_needs))) throw new UserMessage('Rapport configuré ou besoins complémentaires indisponibles.');
+    if (policyEnabled() && (payload.contextual_policy?.results?.length !== 8 ||
+        payload.contextual_policy.snapshot_id !== payload.operational_evidence.security_context.snapshot_id))
+      throw new UserMessage('Résultats de politique incomplets.');
     normalized = payload.normalized; report = payload.audit; diagnostics = nextDiagnostics;
+    contextualPolicy = payload.contextual_policy ?? null;
+    policyReportDate = contextualPolicy ? new Date() : null;
     operationalEvidence = payload.operational_evidence ?? null;
     evidenceNeeds = operationalEvidence?.needs ?? payload.evidence_needs ?? [];
     configuredAudit = payload.configured_audit ?? null;
@@ -916,6 +1055,9 @@ async function runNormalize(refresh = false) {
     document.querySelector('[aria-labelledby="norm-title"]').hidden = false;
     $('analysis-summary').hidden = false;
     renderFindings(); renderKPIs(); renderDiagnostics(); renderSupplement();
+    $('policy-panel').hidden = !contextualPolicy;
+    if (contextualPolicy) $('policy-results').innerHTML = policyHTML();
+    else $('policy-results').replaceChildren();
     junosDocuments = family === 'junos' && payload.report && payload.html
       ? {report:payload.report, html:payload.html} : null;
     exportableReport = report;
@@ -1402,6 +1544,9 @@ function downloadBlob(blob, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 function auditJson(value) {
+  if (contextualPolicy && (value === report || value === operationalEvidence)) {
+    value = {...value, contextual_policy:contextualPolicy, security_context:operationalEvidence.security_context};
+  }
   return JSON.stringify(value, null, 2) + '\n';
 }
 
@@ -1485,7 +1630,7 @@ $('export-zip').onclick = () => {
 const reportStatuses = ['PASS', 'FAIL', 'NEEDS_REVIEW', 'NOT_APPLICABLE'];
 function hasExportableEvidence() {
   const context = operationalEvidence?.security_context;
-  return Boolean(operationalEvidence?.captures?.length || ($('family').value === 'ios' && context &&
+  return Boolean(contextualPolicy || operationalEvidence?.captures?.length || ($('family').value === 'ios' && context &&
     Object.entries(context).some(([key, value]) => key !== 'snapshot_id' && value != null)));
 }
 const reportCollections = Object.freeze({
@@ -1642,7 +1787,7 @@ function reportMetadata(model, hostname) {
   const xe17 = profile.benchmark_id === benchmarks.iosxe;
   const family = reportLabel({ios:'Cisco IOS 15', iosxe:'Cisco IOS XE 17', junos:'Juniper Junos OS', unknown:'Inconnue'}, scope.platform_family);
   const benchmark = catalogMeta?.catalog_metadata?.title || (xe17 ? 'CIS Cisco IOS XE 17 Benchmark' : 'CIS Cisco IOS 15 Benchmark');
-  const date = new Date();
+  const date = typeof contextualPolicy !== 'undefined' && contextualPolicy ? policyReportDate : new Date();
   return `<header class="masthead"><div class="eyebrow">CONFIG STUDIO · AUDIT CIS</div>
     <h1>Rapport d’audit CIS</h1><p class="device">${escapeHtml(hostname)}</p>
     ${reportProperties([
@@ -2073,6 +2218,7 @@ function generateHTMLReport() {
     ['non-conformites', 'Non-conformités détectées', reportFailures(model)],
     ['diagnostics', 'Diagnostics', reportDiagnostics()],
     ['captures', 'Preuves opérationnelles', reportCaptures(model)],
+    ...(typeof contextualPolicy !== 'undefined' && contextualPolicy ? [['politique','Constats complémentaires hors score CIS',policyHTML()]] : []),
     ['controles', 'Résultats détaillés', reportControls(model)]
   ].filter(([, , content]) => content);
   return `<!doctype html>

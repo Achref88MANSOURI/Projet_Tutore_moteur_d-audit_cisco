@@ -12,6 +12,7 @@ from schemas.operational_evidence_v1 import EvidenceNeed, OperationalEvidenceV1
 from show_parsers.inputs import SupplementInput
 from show_parsers.transaction import OperationalTransaction
 from audit.models import AuditReport
+from schemas.ios15_policy import ContextualPolicy
 from audit.catalog.xe17_loader import BENCHMARK_ID, LEGACY_ID, BenchmarkMismatch
 from parser.run_all_source import SourceError, prepare
 from audit.diagnostics import ConfigurationDiagnostic, evaluate_configuration_diagnostics
@@ -30,6 +31,7 @@ class ConfigurationAnalysis(BaseModel):
     audit: AuditReport
     provenance: dict
     configuration_evidence: ConfigurationEvidence
+    contextual_policy: ContextualPolicy | None = Field(default=None, exclude_if=lambda v: v is None)
     proof_basis: dict[str, Literal['PROVEN_BY_CONFIG', 'NOT_DEMONSTRATED']]
     diagnostics: tuple[ConfigurationDiagnostic, ...] = ()
     routing_resolution: RoutingResolution | None = None
@@ -116,7 +118,13 @@ def analyze_transaction(result, facts, *, os_family, input_completeness, supplem
 
 def analyze(text, *, os_family='ios', official=True, profile_level=2, include_lower=True,
             input_completeness='unknown', audit_mode='configuration_only', show_outputs=(), security_context=None,
-            benchmark=None, configuration_source='unknown', include_coverage_diagnostics=False):
+            benchmark=None, configuration_source='unknown', include_coverage_diagnostics=False, security_policy=None):
+    if security_policy is not None:
+        from web_analysis import validate_request
+        policy_request = validate_request(dict(configuration=text, os_family=os_family, benchmark=benchmark,
+            audit_mode=audit_mode, security_context=security_context, security_policy=security_policy,
+            input_completeness=input_completeness, configuration_source=configuration_source))
+        text = policy_request.configuration
     from juniper import BENCHMARK_ID as JUNIPER_ID
     if os_family=='junos' or benchmark==JUNIPER_ID:
         from juniper.operation import analyze_request
@@ -161,7 +169,11 @@ def analyze(text, *, os_family='ios', official=True, profile_level=2, include_lo
                 cid = finding.check_id.removeprefix('CIS-')
                 if cid in ('1.5.2', '1.5.3') and finding.status.value == 'FAIL':
                     basis[cid] = 'PROVEN_BY_CONFIG'
-            return ConfigurationAnalysis(
+            supplemental = None
+            if security_policy is not None:
+                from audit.ios15_policy import produce
+                supplemental = produce(text, result.normalized, policy_request.security_policy, outcome)
+            return ConfigurationAnalysis(contextual_policy=supplemental,
                 normalized=result.normalized, audit=report, operational_evidence=outcome.observation,
                 configured_audit=outcome.configured_audit, evidence_needs=outcome.evidence_needs,
                 coverage_diagnostics=context.diagnostics() if include_coverage_diagnostics and benchmark == BENCHMARK_ID else None,
