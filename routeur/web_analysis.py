@@ -16,6 +16,7 @@ from show_parsers.inputs import CaptureLimitExceeded, SupplementInput
 from show_parsers.xe17_inputs import XE17Supplement
 from audit.models import AuditReport
 from audit.configuration_facts import CoverageDiagnostics
+from show_parsers.transaction import ContextError
 from audit.diagnostics import ConfigurationDiagnostic, evaluate_configuration_diagnostics
 from audit.resolvers.effective_configuration import EffectiveConfiguration
 from audit.provenance import PublicProvenance, enrich_findings
@@ -34,6 +35,7 @@ OUTPUT_LIMIT_EXIT = 3
 BENCHMARK_MISMATCH_EXIT = 4
 SOURCE_INPUT_EXIT = 5
 JUNIPER_INPUT_EXIT = 6
+CONTEXT_INPUT_EXIT = 7
 
 
 class AnalysisInputError(ValueError):
@@ -381,7 +383,7 @@ def analyze_request(payload, *, official=True, provenance_limits=None, provenanc
     document_id = result.document_id
     outcome = analyze_transaction(
         result, facts, os_family=request.os_family, input_completeness=request.input_completeness,
-        supplement=request, benchmark=request.benchmark, source=source)
+        supplement=request, benchmark=request.benchmark, source=source, source_text=request.configuration)
     report, context = outcome.report, outcome.configuration
     kwargs = {} if provenance_max_bytes is None else {'max_bytes': provenance_max_bytes}
     proof = enrich_findings(result, report, document_id=document_id, **kwargs)
@@ -422,6 +424,8 @@ def main():
         return BENCHMARK_MISMATCH_EXIT
     except SourceError:
         return SOURCE_INPUT_EXIT
+    except ContextError:
+        return CONTEXT_INPUT_EXIT
     except JunosParseError:
         return JUNIPER_INPUT_EXIT
     except Exception:

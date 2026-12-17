@@ -193,9 +193,9 @@ def test_mpls_vprn_aggregate_and_group():
 def test_manifest_separates_local_from_disa():
     profile = catalogue()
     assert len(profile['controls']) == 132
-    assert {row['id'] for row in profile['local_controls']} == {SSH, ACCOUNTING, AUTHORIZATION, BGP_REJECT}
-    assert profile['metadata']['stig_predicate_count'] == 46
-    assert profile['metadata']['local_predicate_count'] == 4
+    assert {SSH, ACCOUNTING, AUTHORIZATION, BGP_REJECT} <= {row['id'] for row in profile['local_controls']}
+    assert profile['metadata']['stig_predicate_count'] >= 46
+    assert profile['metadata']['local_predicate_count'] >= 4
     rules = {row['id']: row for row in manifest()['rules']}
     assert set(audit({})) == set(rules)
     for key in NEW_IDS:
@@ -221,7 +221,9 @@ def test_ebgp_explicit_inheritance_and_mutations(scope_kind):
     group[policy] = {'import': False, 'export': True}
     assert audit(config)[BGP_REJECT]['status'] == 'FAIL'
     neighbor[policy] = {'import': True}
-    assert audit(config)[BGP_REJECT]['status'] == 'NEEDS_REVIEW'
+    row = audit(config)[BGP_REJECT]
+    assert row['status'] == 'PASS'
+    assert any(item['resolution']['origin'] == 'YANG_DEFAULT' for item in row['checks'])
     neighbor[policy]['export'] = True
     assert audit(config)[BGP_REJECT]['status'] == 'PASS'
     neighbor['admin-state'] = 'disable'

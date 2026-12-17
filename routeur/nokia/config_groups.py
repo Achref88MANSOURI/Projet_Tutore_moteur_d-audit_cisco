@@ -23,17 +23,48 @@ SCALARS = frozenset(
         *(f'{instance}/bgp/{level}{leaf}'
           for instance in ('router','service/vprn') for level in ('','group/','neighbor/')
           for leaf in ('enforce-first-as','peer-as','ttl-security','type','local-address',
-                       'local-as/as-number','family/ipv4','family/ipv6','admin-state')),
+                       'local-as/as-number','family/ipv4','family/ipv6','admin-state','authentication-keychain')),
         *DEPENDENCIES[768], *DEPENDENCIES[772], *DEPENDENCIES[773],
         'service/vprn/admin-state', 'service/vprn/bgp-ipvpn/mpls/admin-state',
         'service/vprn/bgp-ipvpn/mpls/route-distinguisher',
+        'system/management-interface/snmp/admin-state', 'service/vprn/snmp/access',
+        'system/security/pki/ca-profile/admin-state', 'system/security/pki/ca-profile/cert-file',
+        'system/security/tls/client-tls-profile/admin-state',
+        'system/security/tls/client-tls-profile/trust-anchor-profile',
+        *(f'{scope}log/{branch}' for scope in ('', 'service/vprn/') for branch in
+          ('log-id/admin-state', 'log-id/destination/syslog', 'syslog/tls-client-profile', 'syslog/address')),
+        *(f'service/vprn/bgp-ipvpn/mpls/vrf-target/{leaf}'
+          for leaf in ('community', 'import-community', 'export-community')),
+        'router/interface/admin-state', 'router/interface/ldp-sync-timer/seconds',
+        'router/ldp/admin-state', 'router/ldp/interface-parameters/interface/admin-state',
+        *(f'router/{protocol}/{leaf}' for protocol in ('ospf', 'ospf3', 'isis') for leaf in ('admin-state', 'ldp-sync')),
+        *(f'router/{branch}/{leaf}' for branch in ('ospf/area/interface', 'ospf3/area/interface', 'isis/interface')
+          for leaf in ('admin-state', 'passive')),
+        *(f'service/system/bgp-auto-rd-range/{leaf}' for leaf in ('ip-address', 'community-value/start', 'community-value/end')),
+        'service/vpls/sap/admin-state', 'service/vpls/sap/dist-cpu-protection',
+        'router/interface/dist-cpu-protection',
+        *(f'service/vprn/{branch}/{leaf}' for branch in ('interface/sap', 'network-interface')
+          for leaf in ('admin-state', 'dist-cpu-protection')),
+        'service/vprn/interface/admin-state',
+        'service/vpls/sap/ingress/qos/sap-ingress/policy-name',
+        'service/vpls/admin-state', 'service/vpls/mesh-sdp/admin-state', 'service/vpls/spoke-sdp/admin-state',
+        *(f'system/security/ssh/{role}-mac-list-v2/mac/name' for role in ('client', 'server')),
+        *(f'{scope}/bgp/{level}ebgp-default-reject-policy/{direction}'
+          for scope in ('router', 'service/vprn') for level in ('', 'group/', 'neighbor/')
+          for direction in ('import', 'export')),
         *(path for path in DEFAULTS if path.startswith((
             'system/security/ssh/', 'system/security/user-params/local-user/user/',
             'system/security/aaa/remote-servers/',
-        )) and '/tacplus/accounting/' not in path and '/tacplus/authorization/' not in path),
+        ))),
     )
 )
-PREFIXES = frozenset(path[:length] for path in SCALARS for length in range(len(path)))
+PRESENCE = frozenset(tuple(path.split('/')) for path in (
+    'system/security/aaa/remote-servers/tacplus/accounting',
+    'system/security/aaa/remote-servers/tacplus/authorization',
+    *(f'{scope}/bgp/{level}/ebgp-default-reject-policy'
+      for scope in ('router', 'service/vprn') for level in ('group', 'neighbor')),
+))
+PREFIXES = frozenset(path[:length] for path in SCALARS | PRESENCE for length in range(len(path)))
 
 
 def schema_parts(path):
@@ -65,7 +96,9 @@ def scalar_template(obj, path, native, prefix=(), identity_keys=()):
         schema = schema_parts(qualified)
         if schema in SCALARS and type(value) in (str, int, bool):
             values[qualified] = value, path + (raw,)
-        elif schema in PREFIXES and isinstance(value, dict):
+        elif (schema in PREFIXES or schema in PRESENCE) and isinstance(value, dict):
+            if schema in PRESENCE:
+                values[qualified] = {}, path + (raw,)
             child = scalar_template(value, path + (raw,), read(native,(ROOT,),(key,)).value, qualified)
             if child is None:
                 return None
@@ -119,7 +152,7 @@ def resolve_groups(root, diagnostics):
             )
             for raw, child in obj.items():
                 key = raw.removeprefix('nokia-conf:')
-                if schema_parts(prefix) + (key,) in PREFIXES:
+                if schema_parts(prefix) + (key,) in PREFIXES | PRESENCE:
                     visit(child,path+(raw,),prefix+(key,))
         elif isinstance(obj,list):
             for index, child in enumerate(obj):

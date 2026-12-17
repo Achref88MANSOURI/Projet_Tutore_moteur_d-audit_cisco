@@ -2,9 +2,10 @@
 from dataclasses import replace
 
 from .audit_v14 import BGP_REJECT
-from .resolution import (BGP_GUIDE, Resolved, absence, address, check, effective, identity_index, inherited, interface_sources,
-                         loopback_source, read, reference_to, rows)
+from .resolution import (BGP_GUIDE, UNOBSERVED, Resolved, absence, address, check, effective, identity_index,
+                         inherited, interface_sources, loopback_source, read, read_effective, reference_to, rows)
 from .core import pointer, schema_path
+from .routing_auth_resolution import bgp_credentials
 
 BGP_RULES = (827, 830, 856, 890)
 
@@ -19,9 +20,11 @@ def review(findings, rules, path, reason, evidence=()):
         findings[key].append(check(item, 'Qualified BGP neighbor and AS relationship'))
 
 
-def evaluate_bgp(scope, path, findings):
+def evaluate_bgp(scope, path, findings, redacted, keychains):
     bgp = read(scope, path, ('bgp',))
     if bgp.status != 'RESOLVED' or not isinstance(bgp.value, dict):
+        if bgp.status in ('INVALID', 'AMBIGUOUS') or bgp.status == 'RESOLVED':
+            review(findings, (912, 885), path, 'BGP instance shape is unqualified', bgp.paths)
         return
     bgp_obj, bgp_path = bgp.value, bgp.paths[0]
     groups = rows(bgp_obj, bgp_path, ('group',))
@@ -32,15 +35,21 @@ def evaluate_bgp(scope, path, findings):
     if any(item.status == 'RESOLVED' for item in confederations + dynamics):
         review(findings, BGP_RULES, bgp_path, 'Dynamic neighbors or confederation require qualification', (bgp_path,))
     reject_rules = (BGP_REJECT,)
+    auth_rules = (912, 885)
     if schema_path(path) == 'service/vprn':
         service_state = effective(read(scope, path, ('admin-state',), valid=lambda v: v in ('enable', 'disable')),
                                   default='service/vprn/admin-state')
         if service_state.value == 'disable':
             findings[BGP_REJECT].append(inapplicable(path, service_state.paths, 'VPRN is administratively disabled'))
             reject_rules = ()
+            auth_rules = ()
         elif service_state.status != 'RESOLVED':
             findings[BGP_REJECT].append(check(service_state, 'Qualified VPRN administrative state'))
             reject_rules = ()
+            review(findings, auth_rules, path, 'Qualified VPRN administrative state', service_state.paths)
+            auth_rules = ()
+    if auth_rules and any(item.status != 'UNKNOWN' for item in dynamics):
+        review(findings, auth_rules, bgp_path, 'Dynamic BGP session authentication is unqualified', (bgp_path,))
     confederation = any(item.status != 'UNKNOWN' for item in confederations)
     if reject_rules and (confederation or any(item.status != 'UNKNOWN' for item in dynamics)):
         review(findings, reject_rules, bgp_path, 'Dynamic neighbors or confederation require qualification', (bgp_path,))
@@ -50,25 +59,27 @@ def evaluate_bgp(scope, path, findings):
     for peer, target in rows(bgp_obj, bgp_path, ('neighbor',)):
         peer_identity = read(peer, target, ('ip-address',), valid=lambda value: address(value) is not None)
         if peer_identity.status != 'RESOLVED':
-            review(findings, applicable_rules, target, 'BGP neighbor address not qualified', peer_identity.paths)
+            review(findings, applicable_rules + auth_rules, target, 'BGP neighbor address not qualified', peer_identity.paths)
             continue
         group_ref = read(peer, target, ('group',))
         group = reference_to(group_ref, group_index)
         if group.status != 'RESOLVED':
-            review(findings, applicable_rules, target, group.reason or 'BGP group not observed', group.paths)
+            review(findings, applicable_rules + auth_rules, target, group.reason or 'BGP group not observed', group.paths)
             continue
         chain = [(peer, target), group.value, (bgp_obj, bgp_path)]
         admin = [read(obj, branch, ('admin-state',), valid=lambda v:v in ('enable','disable'))
                  for obj,branch in chain]
         admin_paths = tuple(path for item in admin for path in item.paths)
         if any(item.status in ('INVALID','AMBIGUOUS') for item in admin):
-            review(findings, applicable_rules, target, 'BGP administrative state is invalid or ambiguous', admin_paths)
+            review(findings, applicable_rules + auth_rules, target, 'BGP administrative state is invalid or ambiguous', admin_paths)
             continue
         if any(item.value == 'disable' for item in admin):
             for key in applicable_rules:
                 findings[key].append(inapplicable(target, peer_identity.paths+group.paths+admin_paths,
                                                   'BGP session is administratively disabled in its hierarchy'))
             continue
+        if auth_rules:
+            bgp_credentials(chain, findings, redacted, keychains)
         remote = inherited(chain, ('peer-as',), valid=uint, reference=BGP_GUIDE)
         local = inherited(chain, ('local-as', 'as-number'), valid=uint, reference=BGP_GUIDE)
         if local.status == 'UNKNOWN':
@@ -125,18 +136,22 @@ def default_reject(chain, relationship_paths):
     criterion = 'Configured eBGP default rejection'
     for level, (obj, path) in enumerate(chain):
         context = read(obj, path, ('ebgp-default-reject-policy',), valid=lambda value: isinstance(value, dict))
-        if context.status == 'UNKNOWN':
+        if context.reason == UNOBSERVED:
             continue
         if context.status != 'RESOLVED':
             yield with_relationship(check(context, criterion), relationship_paths)
             return
         for direction in ('import', 'export'):
-            value = read(obj, path, ('ebgp-default-reject-policy', direction), scope=pointer(chain[0][1]),
-                         origin='INHERITED' if level else 'EXPLICIT', valid=lambda item: type(item) is bool)
+            parts = ('ebgp-default-reject-policy', direction)
+            if schema_path(path).endswith(('/group', '/neighbor')):
+                value = read_effective(obj, path, parts, presence=parts[:1], valid=lambda item: type(item) is bool)
+            else:
+                value = read(obj, path, parts, valid=lambda item: type(item) is bool)
             if value.status == 'UNKNOWN':
                 value = replace(value, paths=context.paths,
                                 reason='Omitted direction depends on configuration origin and inheritance')
-            value = replace(value, reference=BGP_GUIDE)
+            origin = 'INHERITED' if level and value.origin == 'EXPLICIT' else value.origin
+            value = replace(value, scope=pointer(chain[0][1]), origin=origin, reference=value.reference or BGP_GUIDE)
             yield with_relationship(check(value, criterion + ' for ' + direction, bool, observed=True),
                                     relationship_paths + context.paths)
         return

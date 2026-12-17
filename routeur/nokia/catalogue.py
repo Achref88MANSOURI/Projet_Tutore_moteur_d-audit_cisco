@@ -25,8 +25,7 @@ def source_documents():
 
 
 def catalogue():
-    from .audit import RULES
-    from .audit_v14 import LOCAL_REMEDIATION, LOCAL_RULES
+    from .audit import LOCAL_REMEDIATION, LOCAL_RULES, RULES
 
     rules = {f'V-283{key}': (key, *rule) for key, rule in RULES.items() if key not in LOCAL_RULES}
     controls = []

@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, StrictStr
 from web_analysis_limits import MAX_CONFIG_BYTES, MAX_RESPONSE_BYTES, TIMEOUT_SECONDS
 
 from .operation import AUDIT_MODE, BENCHMARK_ID, ConfigError, analyze_configuration, normalize
-from .report import report_html
+from reporting import exports
 
 
 class Request(BaseModel):
@@ -53,7 +53,7 @@ def main():
         else:
             result = analyze_configuration(raw)
             payload = result.as_dict()
-            payload['html'] = report_html(result.audit, result.catalogue)
+            payload.update(exports(result.audit, result.normalized, catalog=result.catalogue))
         encoded = json.dumps(payload, ensure_ascii=True, allow_nan=False).encode('ascii')
     except ConfigError:
         return 2

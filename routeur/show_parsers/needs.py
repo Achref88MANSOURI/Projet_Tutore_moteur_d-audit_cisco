@@ -81,9 +81,10 @@ def evidence_needs(report, context, reason_codes, detail_requests=(), *, capture
     if '1.5.7' in review and context.snmp_notifications_required is None:
         needs.append(EvidenceNeed(reason_code='CONTEXT_REQUIRED', controls=('1.5.7',),
                                   required_fields=('snmp_notifications_required',)))
-    if '3.1.4' in review and context.high_risk_interfaces is None:
+    if '3.1.4' in review and context.interface_classification_complete is not True:
         needs.append(EvidenceNeed(reason_code='CONTEXT_REQUIRED', controls=('3.1.4',),
-                                  required_fields=('high_risk_interfaces',)))
+                                  required_fields=('external_interfaces', 'high_risk_interfaces',
+                                                       'interface_classification_complete')))
     if manual:
         needs.append(EvidenceNeed(reason_code='MANUAL_CONTROL', controls=tuple(manual)))
     for code in ('INTERNAL_ERROR', 'NORMATIVE_AMBIGUITY'):

@@ -3,17 +3,20 @@ import re
 from dataclasses import replace
 
 from .core import pointer
+from .filter_resolution import ordered_decision
 from .resolution import (Resolved, absence, address, check, effective, identity_index, inherited,
-                         loopback_source, not_applicable, read, reference_to, rows)
+                         loopback_source, not_applicable, read, read_collection, reference_to, rows)
 
 ROUTER_REFERENCE = 'https://documentation.nokia.com/sr/25-7/7750-sr/books/md-cli-command-reference/router-router_0.html'
 
 
 def log_destinations(root, path):
     """Bind enabled, relevant logging policies to observed, unique Syslog identities."""
-    logs = rows(root, path, ('log', 'log-id'))
-    targets = identity_index(rows(root, path, ('log', 'syslog')), 'syslog-name')
-    for obj, target in logs:
+    logs = read_collection(root, path, ('log', 'log-id'))
+    targets = read_collection(root, path, ('log', 'syslog'))
+    if logs.status in ('INVALID', 'AMBIGUOUS'):
+        yield logs.observation, ()
+    for obj, target in logs.entries:
         admin = effective(read(obj, target, ('admin-state',),valid=lambda value:value in ('enable','disable')),
                           default='log/log-id/admin-state')
         streams = [read(obj, target, ('source', key),valid=lambda value:type(value) is bool)
@@ -25,7 +28,7 @@ def log_destinations(root, path):
         if admin.value != 'enable' or not all(stream.value is True for stream in streams):
             continue
         binding = read(obj, target, ('destination', 'syslog'))
-        ref = reference_to(binding, targets)
+        ref = reference_to(binding, targets, 'syslog-name')
         policy_paths = admin.paths + tuple(path for stream in streams for path in stream.paths)
         if ref.status != 'RESOLVED':
             yield ref, policy_paths
@@ -146,35 +149,45 @@ def cpm_fragment_policy(cpm, path):
         return check(state,expected,lambda _:False,observed=True)
     final = effective(read(cpm,path,('default-action',),valid=lambda v:v in ('accept','drop')),
                       default='system/security/cpm-filter/default-action')
-    entries = rows(filt.value,target,('entry',))
-    order = [(read(obj,p,('entry-id',)).value,obj,p) for obj,p in entries]
-    if any(type(key) is not int or key < 1 for key,_,_ in order):
-        issue = Resolved('entry-id',pointer(target),'INVALID',paths=(target,),reason='Invalid CPM rule ordering key')
-        return check(issue,expected)
-    for _, obj, p in sorted(order,key=lambda item:item[0]):
-        match = read(obj,p,('match',),valid=lambda v:isinstance(v,dict))
-        if match.status not in ('RESOLVED','UNKNOWN'):
-            return check(match,expected)
-        criteria = match.value or {}
-        protocol = read(criteria,p,('protocol',)).value
-        fragment = read(criteria,p,('fragment',)).value
-        if protocol in ('tcp','udp','tcp-udp','igmp','ospf-igp','gre') or (
-                type(protocol) is int and 0 <= protocol <= 255 and protocol != 1) or fragment in ('false',False):
-            continue
-        keys = {key.removeprefix('nokia-conf:') for key in criteria}
-        if not keys <= {'protocol','fragment'} or protocol not in (None,'ip','icmp',1,'1') or fragment not in (None,'true',True):
-            issue = Resolved('cpm/filter/match',pointer(p),'UNKNOWN',paths=(p,),
-                             reason='An earlier CPM rule may overlap the fragment match')
-            return check(issue,expected)
-        action = read(obj,p,('action',))
-        for name in ('drop','accept','default'):
-            if action.status == 'RESOLVED' and action.value == {name:[None]}:
-                decision = final if name == 'default' else Resolved('action',pointer(p),'RESOLVED',
-                                                                    'EXPLICIT',name,(p,))
-                return check(decision,expected,lambda value:value=='drop',observed=True)
-        issue = Resolved('action',pointer(p),'UNKNOWN',paths=(p,),reason='Effective CPM action not qualified')
-        return check(issue,expected)
-    return check(replace(final,paths=final.paths+(target,)),expected,lambda value:value=='drop',observed=True)
+    decision = ordered_decision(filt.value, target, icmp_fragment_match, cpm_action,
+                                replace(final, paths=final.paths + (target,)))
+    return check(decision, expected, lambda value: value == 'drop', observed=True)
+
+
+def icmp_fragment_match(obj, path):
+    match = read(obj, path, ('match',), valid=lambda value: isinstance(value, dict))
+    if match.status not in ('RESOLVED', 'UNKNOWN'):
+        return match
+    criteria = match.value or {}
+    target = match.paths[0] if match.paths else path
+    protocol = read(criteria, target, ('protocol',))
+    fragment = read(criteria, target, ('fragment',))
+    for item in (protocol, fragment):
+        if item.status not in ('RESOLVED', 'UNKNOWN'):
+            return item
+    proto, frag = protocol.value, fragment.value
+    disjoint = (proto in ('tcp', 'udp', 'tcp-udp', 'igmp', 'ospf-igp', 'gre')
+                or (type(proto) is int and 0 <= proto <= 255 and proto != 1)
+                or frag is False or frag == 'false')
+    keys = {key.removeprefix('nokia-conf:') for key in criteria}
+    if not disjoint and (not keys <= {'protocol', 'fragment'}
+                         or type(proto) is bool or proto not in (None, 'ip', 'icmp', 1, '1')
+                         or (frag is not True and frag not in (None, 'true'))):
+        return Resolved('cpm/filter/match', pointer(path), 'UNKNOWN', paths=(target,),
+                        reason='An earlier CPM rule may overlap the fragment match')
+    return Resolved('cpm/filter/match', pointer(path), 'RESOLVED', 'DERIVED', not disjoint, (target,))
+
+
+def cpm_action(obj, path, default):
+    action = read(obj, path, ('action',), valid=lambda value: isinstance(value, dict))
+    if action.status == 'RESOLVED' and len(action.value) == 1:
+        key, value = next(iter(action.value.items()))
+        name = key.removeprefix('nokia-conf:')
+        if value == [None] and name in ('drop', 'accept', 'default'):
+            if name == 'default':
+                return replace(default, paths=action.paths + default.paths)
+            return replace(action, value=name)
+    return replace(action, status='UNKNOWN', value=None, reason='Effective CPM action not qualified')
 
 
 def confirmed_target(result):

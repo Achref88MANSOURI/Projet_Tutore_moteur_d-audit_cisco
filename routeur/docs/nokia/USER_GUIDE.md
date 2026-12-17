@@ -1,6 +1,6 @@
 # Utiliser Nokia SR OS 25.7
 
-L’audit V1.4 évalue le fichier fourni sous l’hypothèse d’une configuration complète SR OS 25.7. Vérifiez cette hypothèse avant d’interpréter un FAIL pour configuration absente. Le rapport expose la provenance des valeurs résolues et la raison des revues. [Contrat d’entrée](INPUT_CONTRACT_V1_3.md) · [Limites](LIMITATIONS.md)
+L’audit V1.5 évalue le fichier fourni sous l’hypothèse d’une configuration complète SR OS 25.7. Vérifiez cette hypothèse avant d’interpréter un FAIL pour configuration absente. Le rapport expose la provenance des valeurs résolues et la raison des revues. [Contrat d’entrée](INPUT_CONTRACT_V1_3.md) · [Limites](LIMITATIONS.md)
 
 Depuis `routeur/`, dans l’environnement Python du projet, exécutez les commandes suivantes avec un JSON détaillé dont la racine est `nokia-conf:configure`.
 
@@ -17,4 +17,4 @@ Lancez `python webapp.py` et ouvrez `http://127.0.0.1:8000`. Sélectionnez **Nok
 
 Pour HTTP, utilisez `POST /api/normalize` ou `POST /api/analyze` avec `Content-Type: application/json`. Envoyez `os_family: "nokia_sros"` et `configuration` contenant le texte JSON natif. Le benchmark facultatif est `DISA_NOKIA_SR_OS_25X_V1R1` et le mode est `configuration_only`. La réponse d’analyse contient `normalized`, `audit` et `html`, utilisables directement comme exports. Les GET `/api/catalog?benchmark=DISA_NOKIA_SR_OS_25X_V1R1` et `/api/manifest?benchmark=DISA_NOKIA_SR_OS_25X_V1R1` décrivent respectivement les exigences et les prédicats.
 
-Le catalogue fournit les 132 exigences dans `controls` et les quatre entrées de durcissement local dans `local_controls`. Le manifest agrège les 50 prédicats actifs. Le rapport associe chacun à sa source dans `control_source` et indique les compteurs par source dans `summary_by_source`. Le filtre **Durcissement local** du dashboard sélectionne les contrôles `NOK-HARD-*`.
+Le catalogue fournit les 132 exigences dans `controls` et les neuf entrées de durcissement local dans `local_controls`. Le manifest agrège les 63 prédicats actifs. Le rapport associe chacun à sa source dans `control_source` et indique les compteurs par source dans `summary_by_source`. Le filtre **Durcissement local** du dashboard sélectionne les contrôles `NOK-HARD-*`.

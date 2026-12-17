@@ -2,14 +2,14 @@
 import json, ipaddress, re
 from pathlib import Path
 from collections import Counter
-from . import audit_v14
+from . import audit_v14, audit_v15
 from .core import ROOT, normalize_file, normalize_bytes, pointer
-from .audit_scope import CONDITIONAL_TARGET, DEPENDENCIES, MANDATORY_TARGET, impacted_rules
+from .audit_scope import CONDITIONAL_TARGET, DEPENDENCIES, MANDATORY_TARGET, apply_blockers, impacted_rules
 from .bgp_resolution import evaluate_bgp
 from .config_groups import resolve_groups
 from .protocol_resolution import infrastructure_references, log_destinations, msdp_peers
 from .defaults import DEFAULTS
-from .resolution import GROUP_SOURCE, MISSING, absence, check, effective, inherited, members, not_applicable, read
+from .resolution import GROUP_SOURCE, MISSING, absence, check, effective, inherited, members, not_applicable, read, rows
 from .core import schema_path
 
 P=(ROOT,)
@@ -74,6 +74,8 @@ def audit_normalized(n):
 
 def evaluate_normalized(n, diagnostics):
     root=n['native'][ROOT]; findings={k:[] for k in RULES}
+    redacted = {fact['path'] for fact in n['facts'] if fact['type'] == 'redacted'}
+    keychains = rows(root, P, ('system', 'security', 'keychains', 'keychain'))
     def add(k,v):findings[k].append(v)
     s=('system','security'); u=s+('user-params',); pw=u+('local-user','password'); cr=pw+('complexity-rules',); lc=('system','login-control')
     for key,hi in [('inbound-max-sessions',50),('outbound-max-sessions',15)]:add(760,intcheck(root,P,lc+('ssh',key),0,hi,lambda x:x<=3,'<=3'))
@@ -133,10 +135,11 @@ def evaluate_normalized(n, diagnostics):
             for chain in msdp_peers(d,p):
                 limit = inherited(chain, ('active-source-limit',), valid=lambda value: validint(value, 0, 1000000))
                 add(834, check(effective(limit,required=True), 'Positive source-active limit', bool, observed=True))
-        evaluate_bgp(d,p,findings)
+        evaluate_bgp(d,p,findings,redacted,keychains)
     from .audit_extension import extend
     extend(root, findings, n, bindings)
     audit_v14.evaluate(root, P, findings)
+    audit_v15.evaluate(root, P, findings, redacted, keychains)
     impacts = impacted_rules(diagnostics)
     result = []
     for k, (plane, title, criterion, module) in RULES.items():
@@ -148,12 +151,7 @@ def evaluate_normalized(n, diagnostics):
                 checks = [not_applicable(P,CONDITIONAL_TARGET[k])]
             else:
                 checks = [unknown('No applicable target could be qualified for this static predicate')]
-        blockers = impacts.get(k, [])
-        if blockers:
-            checks = [dict(item, status='NEEDS_REVIEW', candidate_status=item['status'],
-                           blockers=blockers, reason='Structural ambiguity or unresolved inheritance in a dependency',
-                           decision_category='TECHNICAL_BLOCKER')
-                      for item in checks]
+        checks = apply_blockers(k, checks, impacts.get(k, ()))
         states = {x['status'] for x in checks}
         for item in checks:
             if item['status'] == 'NEEDS_REVIEW':
@@ -169,7 +167,7 @@ def evaluate_normalized(n, diagnostics):
                 item.setdefault('decision_category', 'CONFIGURATION_NONCOMPLIANCE')
         status = next(state for state in ('FAIL', 'NEEDS_REVIEW', 'PASS', 'NOT_APPLICABLE') if state in states)
         reasons = list(dict.fromkeys(item['reason'] for item in checks if item['status'] == 'NEEDS_REVIEW'))
-        local = k in audit_v14.LOCAL_RULES
+        local = k in LOCAL_RULES
         result.append({'id': k if local else f'CFG-{k}', 'stig_id': None if local else f'V-283{k}',
                        'control_source': 'LOCAL_HARDENING' if local else 'DISA_STIG', 'plane': plane, 'title': title,
                        'criterion': criterion, 'yang_module': module, 'status': status,
@@ -184,13 +182,13 @@ def evaluate_normalized(n, diagnostics):
     catalog=load_catalog()
     for row in result:
         if row['control_source'] == 'LOCAL_HARDENING':
-            row.update(severity='local', remediation_reference=audit_v14.LOCAL_REMEDIATION[row['id']])
+            row.update(severity='local', remediation_reference=LOCAL_REMEDIATION[row['id']])
             continue
         original=catalog[row['stig_id']]
         row.update(severity=original['ruleSeverity'],stig_title=original['ruleTitle'],remediation_reference=original['ruleFixText'])
     source = dict(n['source'], assumed_release='25.7', completeness='assumed_complete',
                   completeness_basis='input_contract', operational_state_verified=False)
-    return {'audit_version':'1.4.0','profile':'Nokia SR OS 25.7 configuration-only','source':source,
+    return {'audit_version':'1.6.0','profile':'Nokia SR OS 25.7 configuration-only','source':source,
             'resolution_diagnostics':diagnostics, 'configuration_references': list(infrastructure_references(root,P)),
             'resolution_summary':dict(Counter(item['resolution']['origin']
                                                for row in result for item in row['checks'] if 'resolution' in item)),
@@ -200,7 +198,10 @@ def evaluate_normalized(n, diagnostics):
 from .audit_extension import EXTRA_RULES
 RULES.update(EXTRA_RULES)
 RULES.update(audit_v14.STIG_RULES)
-RULES.update(audit_v14.LOCAL_RULES)
+RULES.update(audit_v15.STIG_RULES)
+LOCAL_RULES = audit_v14.LOCAL_RULES | audit_v15.LOCAL_RULES
+LOCAL_REMEDIATION = audit_v14.LOCAL_REMEDIATION | audit_v15.LOCAL_REMEDIATION
+RULES.update(LOCAL_RULES)
 
 def load_catalog():
     from .catalogue import source_documents

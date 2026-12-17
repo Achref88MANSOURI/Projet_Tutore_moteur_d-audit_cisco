@@ -83,7 +83,7 @@ def analyze(configuration: str, *, os_family='ios', profile_level=2, include_low
     SourceMap. subprocess.run kills and reaps this worker on timeout.
     """
     from web_analysis import (AnalysisInputError, AnalysisResponse, AnalysisOutputTooLarge, validate_public_response,
-                              OUTPUT_LIMIT_EXIT, BENCHMARK_MISMATCH_EXIT, SOURCE_INPUT_EXIT)
+                              OUTPUT_LIMIT_EXIT, BENCHMARK_MISMATCH_EXIT, SOURCE_INPUT_EXIT, CONTEXT_INPUT_EXIT)
     if os_family == 'nokia_sros' or benchmark == NOKIA_ID:
         from nokia.web import produce
         if (os_family != 'nokia_sros' or benchmark not in (None, NOKIA_ID)
@@ -116,6 +116,8 @@ def analyze(configuration: str, *, os_family='ios', profile_level=2, include_low
         raise AnalysisOutputTooLarge('Analysis response limit exceeded')
     if process.returncode == BENCHMARK_MISMATCH_EXIT:
         raise BenchmarkMismatch('La version de la configuration ne correspond pas au référentiel sélectionné.')
+    if process.returncode == CONTEXT_INPUT_EXIT:
+        raise AnalysisInputError('Contexte IOS invalide ou périmé. Recommencez depuis la configuration courante.')
     if process.returncode == SOURCE_INPUT_EXIT:
         raise AnalysisInputError('Importez la sortie texte non filtrée de show running-config all.')
     if process.returncode == 6:
@@ -124,7 +126,11 @@ def analyze(configuration: str, *, os_family='ios', profile_level=2, include_low
         raise RuntimeError('Analysis worker failed')
     response = AnalysisResponse.model_validate_json(process.stdout)
     validate_public_response(response, audit_mode=audit_mode, benchmark=benchmark or (JUNIPER_ID if junos else LEGACY_ID))
-    return _analysis_payload(response)
+    result = _analysis_payload(response)
+    if junos:
+        from reporting import exports
+        result.update(exports(result['audit'], result['normalized'], result.get('operational_evidence')))
+    return result
 
 
 def normalize(configuration: str, *, os_family: str = 'ios') -> dict:

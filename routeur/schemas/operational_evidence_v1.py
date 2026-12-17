@@ -39,6 +39,8 @@ class StrictModel(BaseModel):
 
 
 class SecurityContext(StrictModel):
+    snapshot_id: str | None = Field(default=None, pattern=r'^[0-9a-f]{64}$', exclude_if=lambda v: v is None)
+    interface_classification_complete: bool | None = Field(default=None, exclude_if=lambda v: v is None)
     snmp_required: bool | None = None
     snmp_notifications_required: bool | None = None
     high_risk_interfaces: Annotated[tuple[InterfaceName, ...], Field(max_length=128)] | None = None
@@ -51,6 +53,9 @@ class SecurityContext(StrictModel):
 
     @model_validator(mode='after')
     def unique_interfaces(self) -> Self:
+        if self.interface_classification_complete and (
+                self.external_interfaces is None or self.high_risk_interfaces is None):
+            raise ValueError('Both selections must be explicit')
         for names in (self.external_interfaces, self.high_risk_interfaces):
             if names and len(set(name.casefold() for name in names)) != len(names):
                 raise ValueError('Duplicate context interface')

@@ -68,7 +68,7 @@ def resolve_configuration_source(benchmark, source):
 
 
 def analyze_transaction(result, facts, *, os_family, input_completeness, supplement, benchmark=None,
-                        profile_level=2, include_lower=True, source=None):
+                        profile_level=2, include_lower=True, source=None, source_text=None):
     """Trusted producers only: seal facts from the same normalization operation.
 
     No serialized fact or sidecar is accepted by either HTTP request schema.
@@ -88,7 +88,8 @@ def analyze_transaction(result, facts, *, os_family, input_completeness, supplem
     reasons = None
     detail_requests = set()
     if supplement.audit_mode == 'enriched' and not xe:
-        transaction = OperationalTransaction.from_raw(result.normalized, context, supplement)
+        transaction = OperationalTransaction.from_raw(
+            result.normalized, context, supplement, source_text=source_text, completeness=input_completeness)
         reasons = {}
     report = audit_cis_normalized(
         result.normalized, profile_level=profile_level if benchmark == BENCHMARK_ID else CUMULATIVE_PROFILE_LEVEL,
@@ -153,7 +154,7 @@ def analyze(text, *, os_family='ios', official=True, profile_level=2, include_lo
                 _terminal_inventory=supplement.audit_mode == 'enriched' and benchmark != BENCHMARK_ID)
             outcome = analyze_transaction(
                 result, facts, os_family=os_family, input_completeness=input_completeness, supplement=supplement,
-                benchmark=benchmark, profile_level=profile_level, include_lower=include_lower, source=source)
+                benchmark=benchmark, profile_level=profile_level, include_lower=include_lower, source=source, source_text=text)
             report, context = outcome.report, outcome.configuration
             enriched = enrich_findings(result, report, document_id=result.document_id)
             basis = {cid: 'NOT_DEMONSTRATED' for cid in ('1.5.2', '1.5.3')}

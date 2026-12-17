@@ -51,6 +51,10 @@ DEFAULTS = {
 DEFAULTS.update({
     SECURITY + 'ssh/server-admin-state': ('enable', SYSTEM + '#server-admin-state-keyword'),
     SECURITY + 'ssh/permit-empty-passwords': (True, SYSTEM + '#permit-empty-passwords-boolean'),
+    SECURITY + 'ssh/listening-port': (22, SYSTEM + '#listening-port-number_2'),
+    **{SECURITY + f'management-access-filter/{family}/{leaf}': (value, SYSTEM)
+       for family in ('ip-filter', 'ipv6-filter') for leaf, value in
+       (('admin-state', 'enable'), ('default-action', 'ignore-match'), ('entry/action', 'ignore-match'))},
     SECURITY + 'user-params/local-user/user/restricted-to-home': (True, SYSTEM + '#restricted-to-home-boolean'),
     **{SECURITY + f'user-params/local-user/user/access/{mode}': (False, SYSTEM)
        for mode in ('console', 'console-port-cli', 'ssh-cli', 'telnet-cli', 'ftp', 'scp-sftp',
@@ -64,5 +68,31 @@ DEFAULTS.update({
     SECURITY + 'aaa/remote-servers/tacplus/accounting/record-type': ('stop-only', SYSTEM),
     SECURITY + 'aaa/remote-servers/tacplus/authorization/use-priv-lvl': (False, SYSTEM),
     'service/vprn/admin-state': ('disable', MD_CLI + 'service-service_0.html'),
+    **{f'service/vprn/{kind}/admin-state': ('enable', MD_CLI + 'service-service_0.html')
+       for kind in ('interface', 'interface/sap', 'network-interface')},
     'service/vprn/bgp-ipvpn/mpls/admin-state': ('disable', MD_CLI + 'service-service_0.html'),
+    'service/vprn/log/log-id/admin-state': ('enable', MD_CLI + 'service-service_0.html'),
+    SECURITY + 'tls/client-tls-profile/admin-state': ('disable', SYSTEM),
+    SECURITY + 'pki/ca-profile/admin-state': ('disable', SYSTEM),
+    'system/management-interface/snmp/admin-state': ('enable', SYSTEM),
+    'service/vprn/snmp/access': (False, MD_CLI + 'service-service_0.html'),
+    SECURITY + 'snmp/community/version': ('both', SYSTEM),
+    SECURITY + 'user-params/local-user/user/access/snmp': (False, SYSTEM),
+    'service/vprn/snmp/community/version': ('both', MD_CLI + 'service-service_0.html'),
+    'router/ldp/admin-state': ('enable', ROUTER),
+    'router/ldp/interface-parameters/interface/admin-state': ('enable', ROUTER),
+    **{f'router/ldp/interface-parameters/interface/{family}/admin-state': ('enable', ROUTER)
+       for family in ('ipv4', 'ipv6')},
+    **{f'router/{protocol}/{leaf}': (value, ROUTER)
+       for protocol in ('ospf', 'ospf3', 'isis') for leaf, value in (('admin-state', 'disable'), ('ldp-sync', True))},
+    'router/ospf/area/interface/admin-state': ('enable', ROUTER),
+    'router/ospf3/area/interface/admin-state': ('enable', ROUTER),
+    'router/isis/interface/admin-state': ('enable', ROUTER),
+    'router/isis/interface/passive': (False, ROUTER),
+    **{f'{scope}/bgp/{child}/ebgp-default-reject-policy/{direction}': (True, source)
+       for scope, source in (('router', BGP_YANG), ('service/vprn', MD_CLI + 'service-service_0.html'))
+       for child in ('group', 'neighbor') for direction in ('import', 'export')},
+    'service/vpls/admin-state': ('disable', MD_CLI + 'service-service_0.html'),
+    **{f'service/vpls/{kind}/admin-state': ('enable', MD_CLI + 'service-service_0.html')
+       for kind in ('mesh-sdp', 'spoke-sdp', 'sap')},
 })

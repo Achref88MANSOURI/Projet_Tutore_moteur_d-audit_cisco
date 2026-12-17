@@ -685,7 +685,7 @@ CPM-Filter for IPv6 traffic:
 - cfg>sys>sec>cpm>ipv6-filter>entry# action drop
 - cfg>sys>sec>cpm>ipv6-filter>entry# exit
 - config>sys>sec>cpm>ipv6-filter# no shutdown
-- config>sys>sec>cpm>ipv6-filter# exit all",observed enabled filter with entries; authorization and rule semantics not evaluated,system-security-cpm,"[""system/security/cpm-filter""]",?num?ration et liste d'entr?es,Filtres CPM observ?s,Filtre activ? avec des entr?es pour le sous-crit?re,Filtre observ? d?sactiv?,Entr?es ou ?tat non qualifi?s,Autorisation des flux et s?mantique du filtre hors p?rim?tre,Filtre d?sactiv?,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Filtre CPM de réception activé avec entrées. L’absence échoue.
+- config>sys>sec>cpm>ipv6-filter# exit all",observed enabled filter with entries; authorization and rule semantics not evaluated,system-security-cpm,"[""system/security/cpm-filter""]",?num?ration et liste d'entr?es,Filtres CPM observ?s,Filtre activ? avec des entr?es pour le sous-crit?re,Filtre observ? d?sactiv?,Entr?es ou ?tat non qualifiés,Autorisation des flux et s?mantique du filtre hors p?rim?tre,Filtre d?sactiv?,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Filtre CPM de réception activé avec entrées. L’absence échoue.
 CFG-849,V-283849,control,SV-283849r1203796_rule,The Nokia router must be configured to advertise a hop limit of at least 32 in Router Advertisement messages for IPv6 stateless auto-configuration deployments.,"This requirement is not applicable for the DODIN Backbone. 
 
 Review the router configuration to determine if the hop limit has been configured for Router Advertisement messages, as shown in the example below: 
@@ -779,7 +779,7 @@ Solutions to mitigate this risk are RSVP message pacing or refresh reduction to 
 Configure to enable message pacing for RSVP with a specified number of RSVP messages in the max-burst command, as shown in the example below:  
 
 - configure router rsvp msg-pacing max-burst 200
-- configure router rsvp msg-pacing period 200",Param?tres de pacing valides ou refresh-reduction explicite sur les interfaces observ?es actives,router-rsvp,"[""router/rsvp"", ""service/vprn/rsvp""]",Conteneur et deux entiers,RSVP observ?,Pacing qualifi? ou refresh-reduction explicite sur les interfaces observ?es actives,Non d?montr? par absence,"Alternative, port?e locale ou dimensionnement non qualifi?s","Rafra?chissement, d?bit et dimensionnement externes","Valeurs explicites, p?riode 0, alternative par interface et interface active non couverte",Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,"Pacing avec paramètres effectifs dans son conteneur présent, ou réduction de rafraîchissement."
+- configure router rsvp msg-pacing period 200",Param?tres de pacing valides ou refresh-reduction explicite sur les interfaces observ?es actives,router-rsvp,"[""router/rsvp"", ""service/vprn/rsvp""]",Conteneur et deux entiers,RSVP observ?,Pacing qualifi? ou refresh-reduction explicite sur les interfaces observ?es actives,Non d?montr? par absence,"Alternative, port?e locale ou dimensionnement non qualifiés","Rafra?chissement, d?bit et dimensionnement externes","Valeurs explicites, p?riode 0, alternative par interface et interface active non couverte",Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,"Pacing avec paramètres effectifs dans son conteneur présent, ou réduction de rafraîchissement."
 CFG-874,V-283874,control,SV-283874r1203871_rule,The Nokia Multicast Source Discovery Protocol (MSDP) router must be configured to authenticate all received MSDP packets.,"Review the router configuration to determine if received MSDP packets are authenticated.
 
 Verify ""Auth Status"" is enabled using the command below:
@@ -819,7 +819,7 @@ If the router is not configured to implement IGMP or MLD snooping for each VPLS 
 
 - configure service vpls 10 igmp-snooping no shutdown
 
-- configure service vpls 10 mld-snooping no shutdown",both IGMP and MLD explicitly enabled (strict dual-stack subset),svc-vpls,"[""service/vpls""]",Deux ?num?rations,"VPLS observ?s, sous-crit?re dual-stack",Snooping IGMP et MLD activ?s,Famille explicitement d?sactiv?e pour ce sous-crit?re,Applicabilit? d'une famille ou param?tres non qualifi?s,Besoins multicast du domaine externes,D?sactivation d'IGMP,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Snooping IGMP et MLD par VPLS. N/A sans VPLS.
+- configure service vpls 10 mld-snooping no shutdown",both IGMP and MLD explicitly enabled (strict dual-stack subset),svc-vpls,"[""service/vpls""]",Deux ?num?rations,"VPLS observ?s, sous-crit?re dual-stack",Snooping IGMP et MLD activ?s,Famille explicitement d?sactiv?e pour ce sous-crit?re,Applicabilit? d'une famille ou param?tres non qualifiés,Besoins multicast du domaine externes,D?sactivation d'IGMP,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Snooping IGMP et MLD par VPLS. N/A sans VPLS.
 CFG-890,V-283890,control,SV-283890r1203919_rule,The Nokia Border Gateway Protocol (BGP) router must be configured to enable the Generalized TTL Security Mechanism (GTSM).,"Review the router configuration.
 
 Use the command below and verify ""TTL Security"" is ""Enabled"" and the ""Min TTL Value"" is configured correctly:
@@ -1078,3 +1078,268 @@ Use one of the commands below to configure the RD based on the architecture. RD 
 
 - configure service vprn 30 customer 1 bgp-ipvpn mpls route-distinguisher 3.3.3.3:30
 - configure service vprn 30 customer 1 bgp-ipvpn mpls no shutdown",Configure a valid RD for each active MPLS IP-VPN VPRN,svc-vprn; types-services,service/vprn/admin-state | service/vprn/bgp-ipvpn | service/vprn/route-distinguisher | service/system/bgp-auto-rd-range,"admin-state enum, RD IPv4 ou AS avec bornes, auto-rd",VPRN et MPLS IP-VPN administrativement actifs.,RD explicite valide pour toutes les cibles.,RD obligatoire absent.,"Pool auto-rd, donnée invalide ou héritage non résolu.","Allocation, unicité dans le domaine et état opérationnel.",test_nokia_v14.py,Aucune cible MPLS IP-VPN active.,nokia.audit_v14 + nokia.resolution + config_groups,YANG_DEFAULTS_REGISTER.json,Contrat V1.3 repris en V1.4
+CFG-844,V-283844,control,SV-283844r1203781_rule,The Nokia Provider Edge (PE) router must be configured to have each Virtual Routing and Forwarding (VRF) instance with the appropriate Route Target (RT).,"Verify the correct RT is configured for each VRF.
+
+Review the design plan for MPLS/L3VPN and VRF-lite to determine what RTs have been assigned for each VRF.
+
+Use the command below to verify ""Vrf Target"" fields:
+
+- show service id 30 base | match ""Vrf Target""
+Vrf Target        : target:65100:30
+
+If any VRFs are configured with the wrong RT, this is a finding.",,"Configure all PE routers to have the correct VRF defined with the appropriate RT, as shown in the example below:
+
+- configure service vprn 30 customer 1 create
+- config>service>vprn# bgp-ipvpn mpls vrf-target target:65100:30
+- config>service>vprn# bgp-ipvpn mpls no shutdown",Qualify import and export route targets on enabled MPLS IP-VPNs,svc-vprn; policy-options,service/vprn/admin-state | service/vprn/bgp-ipvpn/mpls | policy-options/policy-statement,YANG_SCHEMA_REGISTER.json,VPRN et MPLS actifs.,RT global ou directionnels qualifiés.,RT obligatoire omis ou cible de politique nommée absente.,"Choix contradictoire, politique ou expression dont l’effet reste indéterminé.",Le plan RT attendu et les routes importées ou exportées demandent des preuves supplémentaires.,test_nokia_v15.py,Aucun MPLS IP-VPN actif.,audit_v15 et résolution spécialisée,YANG_DEFAULTS_REGISTER.json,Contrat V1.3 repris en V1.5
+CFG-869,V-283869,control,SV-283869r1203856_rule,The Nokia Multiprotocol Label Switching (MPLS) router must be configured to synchronize Interior Gateway Protocol (IGP) and Label Distribution Protocol (LDP) to minimize packet loss when an IGP adjacency is established prior to LDP peers completing label exchange.,"Review the router OSPF or IS-IS configuration.
+
+Verify LDP will synchronize with the link-state routing protocol using the command below:
+
+- show router isis interface ""TO-PE3"" detail | match Ldp
+Ldp Sync        : inService                       Ldp Sync Wait   : Disabled
+Ldp Timer State : Disabled                        Ldp Tm Left     : 0
+
+If the router Ldp Sync is not ""inService"", this is a finding.",,"Configure the MPLS router to synchronize IGP and LDP, minimizing packet loss when an IGP adjacency is established prior to LDP peers completing label exchange, as shown in the example below:
+
+- configure router interface ""TO-PE3"" ldp-sync-timer 100",Configure synchronization and its link timer on common active Base links,router; router-ospf; router-isis; router-ldp,router/router-name | router/interface | router/ldp | router/ospf | router/ospf3 | router/isis,YANG_SCHEMA_REGISTER.json,Liens Base communs à LDP et OSPF ou IS-IS.,Synchronisation active et temporisation conforme.,Synchronisation explicitement désactivée ou temporisation omise sur un lien qualifié.,"Portée, famille ou activation non résolue.",Le statut inService est opérationnel.,test_nokia_v15.py,Aucun lien dans l’intersection qualifiée.,audit_v15 et résolution spécialisée,YANG_DEFAULTS_REGISTER.json,Contrat V1.3 repris en V1.5
+CFG-909,V-283909,data,SV-283909r1203976_rule,The Nokia Provider Edge (PE) router must be configured to enforce the split-horizon rule for all pseudowires within a virtual private local area network services (VPLS) bridge domain.,"Review the PE router configuration to verify split horizon is enabled.
+
+Verify the VPLS is using mesh-sdp using the command below:
+
+- show service id 100 base | match ""Service Access & Destination Points"" post-lines 4
+Service Access & Destination Points
+-------------------------------------------------------------------------------
+Identifier                               Type         AdmMTU  OprMTU  Adm  Opr
+-------------------------------------------------------------------------------
+sdp:40:100 M(4.4.4.4)                    Mesh         0       9190    Up   Up
+
+If the VPLS service SDP type is not mesh, this is a finding.",,"Enable split horizon on all PE routers deploying VPLS in a full-mesh configuration.
+
+Configure VPLS service using mesh-sdp to have split-horizon function on the pseudowire using the example below:
+
+- configure service vpls 100 customer 1 vpn 100 create
+- config>service>vpls# mesh-sdp 40:100 create
+- config>service>vpls>mesh-sdp$ no shutdown
+- config>service>vpls>mesh-sdp$ exit
+- config>service>vpls# no shutdown
+- config>service>vpls# exit all",Use mesh SDP bindings for active conventional VPLS pseudowires,svc-vpls,service/vpls | service/sdp,YANG_SCHEMA_REGISTER.json,VPLS conventionnel avec binding et SDP activés.,Tous les bindings qualifiés sont mesh.,Un binding spoke actif dans la portée conventionnelle.,Topologie alternative ou référence SDP non qualifiée.,La topologie distante et le transit réel exigent des preuves externes.,test_nokia_v15.py,Aucun binding conventionnel actif.,audit_v15 et résolution spécialisée,YANG_DEFAULTS_REGISTER.json,Contrat V1.3 repris en V1.5
+CFG-762,V-283762,management,SV-283762r1203331_rule,The Nokia router must enforce approved authorizations for controlling the flow of management information within the network device based on information flow control policies.,"Verify at least one IPv4, IPv6, or MAC for management-access-filter or cpm-filter is configured to control the flow of management information within the Nokia router.
+
+Verify entries meet the approved authorization for controlling the flow of management information, as shown in the examples below:
+
+- show system security management-access-filter ip-filter
+- show system security management-access-filter ipv6-filter
+- show system security management-access-filter mac-filter
+- show system security cpm-filter ip-filter
+- show system security cpm-filter ipv6-filter
+- show system security cpm-filter mac-filter
+
+If at least one of these filters is not configured to enforce the approved authorizations, this is a finding.","A mechanism to detect and prevent unauthorized communication flow must be configured or provided as part of the system design. If management information flow is not enforced based on approved authorizations, the network device may become compromised. Information flow control regulates where management information is allowed to travel within a network device. The flow of all management information must be monitored and controlled so it does not introduce any unacceptable risk to the network device or data.
+
+Application-specific examples of enforcement occur in systems that employ rule sets or establish configuration settings that restrict information system services or message-filtering capability based on message content (e.g., implementing key word searches or using document characteristics).","Each of the management-access-filters and cpm-filters supports the IPv4 filter (ip-filter), IPv6 filter, and MAC filters. Configure each filter using the examples below:
+
+Configure the entry match criteria based on IPv4, IPv6, or MAC match criteria.
+
+Example of management-access-filter ipv4 filter configuration:
+
+- configure system security management-access-filter ip-filter
+- default-action <permit | deny| deny-host-unreachable>
+- entry <entry id>
+- <match criteria> <match value>
+- action <permit | deny| deny-host-unreachable>
+
+Enable the management access ip filter:
+
+- configure system security management-access-filter ip-filter no shutdown
+
+Example of management-access-filter ipv6 filter configuration:
+
+- configure system security management-access-filter ipv6-filter
+- default-action <permit | deny| deny-host-unreachable>
+- entry <entry id>
+- <match criteria> <match value>
+- action <permit | deny| deny-host-unreachable>
+
+Enable the management access ipv6 filter:
+
+- configure system security management-access-filter ipv6-filter no shutdown
+
+Example of cpm ipv6 filter configuration:
+
+- configure system security cpm-filter ipv6-filter
+- entry <id> create
+- match <match criteria> <match value>
+- action <action>
+
+Enable the cpm ipv6 filter:
+
+- configure system security cpm-filter ipv6-filter no shutdown
+
+Example of cpm ipv4 filter configuration:
+
+- configure system security cpm-filter ip-filter
+- entry <id> create
+- match <match criteria> <match value>
+- action <action>
+
+Enable the cpm ipv4 filter:
+
+- configure system security cpm-filter ip-filter no shutdown",Demonstrate a denied SSH source region in a configured management access filter,system-security-management-access-filter,system/security/management-access-filter | system/security/cpm-filter | system/security/ssh/server-admin-state | system/security/ssh/listening-port,YANG_SCHEMA_REGISTER.json,Service SSH activé,Sous-critère démontré par les chemins natifs résolus.,Violation démontrée dans la portée statique qualifiée.,"Valeur, cible effective ou sémantique indispensable indéterminée.","SSH actif et MAF IPv4/IPv6. Une région de sources refusée suffit au sous-critère. CPM général, MAC et politique de sources approuvées restent ouverts.",test_nokia_v16.py,Serveur SSH désactivé,Résolveur spécifique V1.6,YANG_DEFAULTS_REGISTER.json,Contrat de complétude supposée 25.7 repris en V1.6
+CFG-842,V-283842,control,SV-283842r1203775_rule,The Nokia router must be configured to protect against or limit the effects of denial-of-service (DoS) attacks by employing control plane protection.,"Determine whether control plane protection has been implemented on the device by verifying that traffic types have been classified based on importance levels and a policy has been configured to filter and rate limit the traffic according to each class, as shown below:
+
+- show router interface ""TO-PE2"" dist-cpu-protection detail
+
+Interface ""TO-PE2"" (Router: Base)
+
+Distributed CPU Protection Policy :  protect-cpm
+
+-------------------------------------------------------------------------------
+Statistics/Policer-State Information
+-------------------------------------------------------------------------------
+Static Policer
+-------------------------------------------------------------------------------
+Policer-Name        : Rate-Limit-ICMP-Traffic
+Card/FP             : 1/1               Policer-State       : Conform
+Protocols Mapped    : icmp
+Exceed-Count        : 0
+Total Exceed-Count  : 0                 Exceed-State-Count  : 0
+Detec. Time Remain  : 0 seconds         Hold-Down Remain.   : none
+Operational (adapted) Rate Parameters:
+ Oper. Packets      : 1 ppi              Oper. Within       : 1 seconds
+ Oper. Initial Delay: none
+ Oper. Depth        : 0 packets
+
+If the router does not have control plane protection implemented, this is a finding.","The Route Processor (RP) is critical to all network operations because it is the component used to build all forwarding paths for the data plane via control plane processes. It is also instrumental with ongoing network management functions that keep the routers and links available for providing network services. Any disruption to the RP or the control and management planes can result in mission-critical network outages.
+
+A DoS attack targeting the RP can result in excessive CPU and memory utilization. To maintain network stability and RP security, the router must be able to handle specific control plane and management plane traffic that is destined to the RP. In the past, one method of filtering was to use ingress filters on forwarding interfaces to filter both forwarding path and receiving path traffic. However, this method does not scale well as the number of interfaces grows and the size of the ingress filters grows.
+
+Control plane policing increases the security of routers and multilayer switches by protecting the RP from unnecessary or malicious traffic. Filtering and rate limiting the traffic flow of control plane packets can be implemented to protect routers against reconnaissance and DoS attacks, allowing the control plane to maintain packet forwarding and protocol states despite an attack or heavy load on the router or multilayer switch.","Implement control plane protection by classifying traffic types based on importance and configure filters to restrict and rate limit the traffic directed to and processed by the RP according to each class.
+
+Create a CPM filter to drop the traffic to protect the control plane, as shown in the commands below:
+
+- configure system security cpm-filter
+- config>sys>security>cpm-filter# ip-filter
+- config>sys>sec>cpm>ip-filter# entry 10 create
+- cfg>sys>sec>cpm>ip-filter>entry# match src-ip 100.100.100.x/32
+- cfg>sys>sec>cpm>ip-filter>entry# match protocol ""icmp""
+- cfg>sys>sec>cpm>ip-filter>entry>match# exit
+- cfg>sys>sec>cpm>ip-filter>entry# action drop
+- cfg>sys>sec>cpm>ip-filter>entry# exit
+- config>sys>sec>cpm>ip-filter# no shutdown
+- config>sys>sec>cpm>ip-filter# exit all
+
+Create a dist-cpu-protection policy to rate-limit traffic before it reaches the CPM, as shown in the commands below:
+
+- configure system security dist-cpu-protection
+- config>sys>security>dist-cpu-protection# policy ""protect-cpm"" create
+- config>sys>security>dist-cpu-protection>policy# static-policer Rate-Limit-ICMP-Traffic create
+- config>sys>security>dist-cpu-protection>policy>static$ rate packets 1 within 1
+- config>sys>security>dist-cpu-protection>policy>static$ exceed-action discard
+- config>sys>security>dist-cpu-protection>policy>static$ exit
+- config>sys>security>dist-cpu-protection>policy# protocol icmp create
+- config>sys>security>dist-cpu-protection>policy>protocol$ enforcement static ""Rate-Limit-ICMP-Traffic""
+-config>sys>security>dist-cpu-protection>policy>protocol$ exit all
+
+Apply a Distributed CPU Protection Policy on the interface:
+
+- configure router interface ""TO-PE2"" dist-cpu-protection ""protect-cpm""",Configured DCP policy enforces a finite limit on at least one protocol class,system-security; router; svc-vpls; svc-vprn,router/interface | service/vpls/admin-state | service/vpls/sap | service/vprn/admin-state | service/vprn/interface | service/vprn/network-interface | system/security/dist-cpu-protection,YANG_SCHEMA_REGISTER.json,"No qualified Base routed link, VPLS SAP or VPRN attachment requiring DCP assessment",Sous-critère démontré par les chemins natifs résolus.,Violation démontrée dans la portée statique qualifiée.,"Valeur, cible effective ou sémantique indispensable indéterminée.","Attachements Base, SAP VPLS et VPRN qualifiés vers une politique DCP. Un policer statique fini avec action discard ou low-priority apporte une preuve par cible. Dynamique, partagé et autres services restent ouverts.",test_nokia_v16.py,"No qualified Base routed link, VPLS SAP or VPRN attachment requiring DCP assessment",Résolveur spécifique V1.6,YANG_DEFAULTS_REGISTER.json,Contrat de complétude supposée 25.7 repris en V1.6
+CFG-912,V-283912,control,SV-283912r1203985_rule,The Nokia router must be configured to implement message authentication for all control plane protocols.,"Review the router configuration.
+
+For every protocol that affects the routing or forwarding tables (where information is exchanged between neighbors), verify neighbor router authentication is enabled using the command below:
+
+- show system security keychain ""test"" detail
+
+Key chain:test
+
+Description                : (Not Specified)
+TCP-Option number send     : tcp-ao                 Admin state   : Up
+TCP-Option number receive  : tcp-ao                 Oper state    : Up
+Used by                    : BGP
+Expired                    : No
+
+Key entries for key chain: test
+
+Id               : 1                    Direction        : send-receive
+Algorithm        : aes-128-cmac-96      Option           : none
+Admin State      : Up                   RX Valid         : Yes
+TX Active        : Yes                  Tolerance        : 300
+Begin Time       : 2025/12/28 00:00:00  Begin Time (UTC) : 2025/12/28 00:00:00
+End Time         : 2026/06/28 00:00:00  End Time (UTC)   : 2026/06/28 00:00:00
+
+If authentication is not enabled, this is a finding.","A rogue router could send a fictitious routing update to convince a site's perimeter router to send traffic to an incorrect or rogue destination. This diverted traffic could be analyzed to learn confidential information about the site's network or used to disrupt the network's ability to communicate with other networks. This is known as a ""traffic attraction attack"" and is prevented by configuring neighbor router authentication for routing updates.
+
+This requirement applies to all IPv4 and IPv6 protocols that are used to exchange routing or packet forwarding information. This includes Border Gateway Protocol (BGP), Routing Information Protocol (RIP), Open Shortest Path First (OSPF), Enhanced Interior Gateway Routing Protocol (EIGRP), Intermediate System to Intermediate System (IS-IS), and Label Distribution Protocol (LDP).
+
+Satisfies: SRG-NET-000230-RTR-000001, SRG-NET-000168-RTR-000077","Configure authentication to be enabled for every protocol that affects the routing or forwarding tables using the example below:
+
+Configure key chain:
+
+- configure system security keychain ""test"" tcp-option-number send tcp-ao
+- configure system security keychain ""test"" tcp-option-number receive tcp-ao
+- configure system security keychain ""test"" direction bi entry 1 key 12345678901 algorithm aes-128-cmac-96 begin-time 2025/12/28 UTC 00:00:00
+- configure system security keychain ""test"" direction bi entry 2 key 12345678901 algorithm aes-128-cmac-96 begin-time 2026/06/28 UTC 00:00:00
+
+Apply the key chain to the BGP neighbor:
+
+- configure router bgp group ""eBGP"" auth-keychain ""test""",Configure message authentication on applicable observed routing exchanges,router; svc-vprn; system-security,system/security/keychains/keychain | ipsec/static-sa | router/bgp | router/ospf | router/ospf3 | router/isis | router/ldp | router/msdp | router/rsvp | router/rip | router/ripng | router/eigrp | service/vprn/bgp | service/vprn/ospf | service/vprn/ospf3 | service/vprn/isis | service/vprn/ldp | service/vprn/msdp | service/vprn/rsvp | service/vprn/rip | service/vprn/ripng | service/vprn/eigrp,YANG_SCHEMA_REGISTER.json,No configured target for a qualified routing authentication mechanism,Sous-critère démontré par les chemins natifs résolus.,Violation démontrée dans la portée statique qualifiée.,"Valeur, cible effective ou sémantique indispensable indéterminée.","Couvre la configuration des pairs BGP explicites et des liens OSPFv2 qualifiés. OSPFv3, IS-IS, LDP, MSDP, RSVP, RIP et variantes restent partiels.",test_nokia_v16.py,No configured target for a qualified routing authentication mechanism,Résolveur spécifique V1.6,YANG_DEFAULTS_REGISTER.json,Contrat de complétude supposée 25.7 repris en V1.6
+CFG-910,V-283910,data,SV-283910r1203979_rule,The Nokia Provider Edge (PE) router providing virtual private local area network services (VPLS) must be configured to have traffic broadcast storm thresholds on customer edge-facing interfaces.,"Review the router configuration to verify Quality-of-Service (QoS) SAP-ingress is applied on the service access point (SAP), deploying VPLS to control broadcast storm.
+
+Verify the QoS SAP-ingress policy is applied to the SAP using the configuration below:
+
+- show service id 20 sap 1/1/c7/1 qos | match ""Ingress qos-policy""
+Ingress qos-policy : 100                      Egress qos-policy : 1
+
+If the QoS SAP-ingress is not applied to the SAP, this is a finding.","A traffic storm occurs when packets flood a VPLS bridge, creating excessive traffic and degrading network performance. Traffic storm control prevents VPLS bridge disruption by suppressing traffic when the number of packets reaches configured threshold levels. Traffic storm control monitors incoming traffic levels on a port and drops traffic when the number of packets reaches the configured threshold level during any one-second interval.","Configure QoS SAP-ingress to control broadcast storm for each VPLS bridge domain. Base the suppression threshold on expected traffic rates plus some additional capacity.
+
+Configure QoS SAP-ingress using the example below:
+
+- configure qos sap-ingress 100 create
+- config>qos>sap-ingress# policer 10 create
+- config>qos>sap-ingress>policer# rate 12000
+- config>qos>sap-ingress>policer# exit
+- config>qos>sap-ingress# fc ""be"" create
+- config>qos>sap-ingress>fc# broadcast-policer 10
+- config>qos>sap-ingress>fc# exit
+- config>qos>sap-ingress# exit all
+
+Apply the QoS SAP-ingress policy to the SAP using the example below:
+
+- configure service vpls 20 sap 1/1/c7/1 ingress qos 100",VPLS SAP broadcast selects a queue or policer with a finite configured administrative PIR,svc-vpls; qos,service/vpls/admin-state | service/vpls/sap | qos/sap-ingress,YANG_SCHEMA_REGISTER.json,No active VPLS SAP,Sous-critère démontré par les chemins natifs résolus.,Violation démontrée dans la portée statique qualifiée.,"Valeur, cible effective ou sémantique indispensable indéterminée.",Couvre le trajet SAP VPLS ingress sans classificateur complexe vers une queue ou un policer broadcast avec PIR absolu et surcharge directe.,test_nokia_v16.py,No active VPLS SAP,Résolveur spécifique V1.6,YANG_DEFAULTS_REGISTER.json,Contrat de complétude supposée 25.7 repris en V1.6
+CFG-885,V-283885,control,SV-283885r1203904_rule,The Nokia router must be configured to use keys with a duration not exceeding 180 days for authenticating routing protocol messages.,"This requirement is not applicable for the DODIN Backbone.
+
+For each authenticated routing protocol session, review the configured key expiration dates.
+
+Use the command below and verify ""Begin Time"" between two consecutive entries does not exceed 180 days:
+
+- show system security keychain ""test"" detail
+
+Key chain:test
+
+Description                : (Not Specified)
+TCP-Option number send     : tcp-ao                 Admin state   : Up
+TCP-Option number receive  : tcp-ao                 Oper state    : Up
+Used by                    : BGP
+Expired                    : No
+
+Key entries for key chain: test
+
+Id               : 1                    Direction        : send-receive
+Algorithm        : aes-128-cmac-96      Option           : none
+Admin State      : Up                   RX Valid         : Yes
+TX Active        : Yes                  Tolerance        : 300
+Begin Time       : 2025/12/28 00:00:00  Begin Time (UTC) : 2025/12/28 00:00:00
+End Time         : 2026/06/28 00:00:00  End Time (UTC)   : 2026/06/28 00:00:00
+
+NOTE: Nokia router is limited to MD5, HMAC-sha-1-96, and AES-128-CMAC-96 for BGP authentication. Configure the router with AES-128-CMAC-96, which will be FIPS compliant once SP 800-224 is finalized. Until then, this is a finding because it is not FIPS compliant but may be downgraded to a CAT III.
+
+If any key has a lifetime of more than 180 days, this is a finding.","If the keys used for routing protocol authentication are guessed, the malicious user could create havoc within the network by advertising incorrect routes and redirecting traffic. Some routing protocols allow the use of key chains for authentication. A key chain is a set of keys that is used in succession, with each having a lifetime of no more than 180 days. Changing the keys frequently reduces the risk of them eventually being guessed.
+
+Keys cannot be used during time periods for which they are not activated. If a time period occurs during which no key is activated, neighbor authentication cannot occur, and routing updates will fail. Ensure that for a given key chain, key activation times overlap to avoid any period during which no key is activated.","This requirement is not applicable for the DODIN Backbone.
+
+Configure each key to have a lifetime of no more than 180 days, as shown in the example below:
+
+- configure system security keychain ""test"" tcp-option-number send tcp-ao
+- configure system security keychain ""test"" tcp-option-number receive tcp-ao
+- configure system security keychain ""test"" direction bi entry 1 key 12345678901 algorithm aes-128-cmac-96 begin-time 2025/12/28 UTC 00:00:00
+- configure system security keychain ""test"" direction bi entry 2 key 12345678901 algorithm aes-128-cmac-96 begin-time 2026/06/28 UTC 00:00:00",Consecutive explicit start times in one BGP keychain direction are at most 180 days apart,router-bgp; system-security,system/security/keychains/keychain | router/bgp | service/vprn/bgp | service/vprn/admin-state,YANG_SCHEMA_REGISTER.json,No configured BGP target using a keychain,Sous-critère démontré par les chemins natifs résolus.,Violation démontrée dans la portée statique qualifiée.,"Valeur, cible effective ou sémantique indispensable indéterminée.","Calcule l’écart entre dates de début explicites consécutives par direction pour les keychains attachées à BGP. L’exception backbone, la dernière clé et le temps opérationnel exigent d’autres preuves.",test_nokia_v16.py,No configured BGP target using a keychain,Résolveur spécifique V1.6,YANG_DEFAULTS_REGISTER.json,Contrat de complétude supposée 25.7 repris en V1.6

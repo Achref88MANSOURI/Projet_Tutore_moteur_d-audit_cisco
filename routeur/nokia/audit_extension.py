@@ -169,13 +169,8 @@ def extend(root, findings, normalized, bindings):
   else:
    add(832,unknown('Configured targeted LDP override requires peer/template qualification'))
  # Additional schema-qualified predicates. Configuration subset, not operational proof.
- for direction in ('server','client'):
-  macs=items(root,P,('system','security','ssh',direction+'-mac-list-v2','mac'))
-  if not macs:
-   add(782,unknown(f'{direction} SSH MAC algorithms depend on the effective default list and device FIPS mode'))
-  for d,p in macs:
-   allowed=('hmac-sha2-512','hmac-sha2-256','hmac-sha1','hmac-sha1-96','hmac-md5','hmac-md5-96','hmac-ripemd160','hmac-ripemd160-openssh-com')
-   add(782,check(d,p,('name',),lambda v:isinstance(v,str) and v in allowed,lambda v:v in allowed[:2],'HMAC-SHA2-256/512'))
+ from .ssh_resolution import mac_checks
+ findings[782].extend(mac_checks(root, P))
  # A local console-capable account is a candidate for emergency access, not proof of its assigned role.
  users=items(root,P,('system','security','user-params','local-user','user'))
  console=[];uncertain=False

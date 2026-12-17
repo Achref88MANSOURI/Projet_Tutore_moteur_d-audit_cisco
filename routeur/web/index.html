@@ -107,6 +107,8 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 <label for="family" style="font-size:11px;font-weight:600">Système réseau</label>
 <select id="family"><option value="ios">Cisco IOS 15.x — CIS v4.1.1</option><option value="iosxe">Cisco IOS XE 17.x — CIS v2.2.2</option><option value="junos">Juniper MX / vMX — CIS Juniper OS v2.1.0</option><option value="huawei_vrp8">Huawei NetEngine 8000 — V2.0</option><option value="nokia_sros">Nokia SR OS 25.7 — DISA STIG V1R1</option></select>
 </div>
+<label id="ios-source-label" class="proof-note">Périmètre de la configuration IOS 15
+<select id="ios-completeness"><option value="complete">Configuration complète</option><option value="partial">Extrait partiel</option><option value="unknown">Complétude inconnue</option></select></label>
 <details id="junos-options" hidden><summary>Options Juniper : source, profil et contexte</summary>
 <p class="proof-note">Pour Junos classique : export hiérarchique, set ou XML. Déclarez la source et la portée ; une capture manuelle ne prouve pas l'origine ni la fraîcheur.</p>
 <label>Source <select id="junos-source"><option value="unknown">Origine inconnue</option><option value="committed">Configuration committed déclarée</option><option value="candidate">Configuration candidate</option></select></label>
@@ -150,20 +152,12 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 <section id="huawei-panel" class="panel" hidden>
 <div class="panel-head"><h2>Audit Huawei NetEngine 8000 V2.0</h2></div>
 <div class="actions" id="huawei-files" style="padding:12px 18px"></div>
-<iframe id="huawei-report" title="Rapport de conformité Huawei" sandbox style="border:0;width:100%;height:72vh"></iframe>
+<iframe id="huawei-report" title="Rapport Huawei" sandbox="allow-scripts allow-modals" style="border:0;width:100%;height:72vh"></iframe>
 </section>
 <section id="nokia-panel" class="panel" hidden>
 <div class="panel-head"><h2>Audit Nokia DISA STIG</h2></div>
-<div style="padding:12px 18px">
-<p id="nokia-disclaimer" class="proof-note">Les verdicts portent sur les prédicats de configuration. La conformité STIG intégrale reste non évaluée.</p>
-<div class="actions">
-<label>Verdict <select id="nokia-verdict"><option value="">Tous</option><option>PASS</option><option>FAIL</option><option>NEEDS_REVIEW</option><option>NOT_APPLICABLE</option></select></label>
-<label>Gravité DISA <select id="nokia-severity"><option value="">Toutes</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option><option value="local">Durcissement local</option></select></label>
-</div>
-<div id="nokia-results"></div>
-<details><summary id="nokia-missing-title">Exigences sans prédicat</summary><ul id="nokia-missing"></ul></details>
-<div class="actions" id="nokia-files" style="margin-top:12px"></div>
-</div>
+<div class="actions" id="nokia-files" style="padding:12px 18px"></div>
+<iframe id="nokia-report" title="Rapport Nokia" sandbox="allow-scripts allow-modals" style="border:0;width:100%;height:72vh"></iframe>
 </section>
 
 <!-- Section 3: CIS Audit -->
@@ -223,11 +217,20 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 <p class="proof-note">Importez une sortie TXT par commande. Conservez l’invite du routeur et la commande saisie. Déclarez un inventaire complet seulement si vous avez capturé toute sa sortie sans filtre.</p>
 <p class="proof-note">Limite : 16 captures par analyse, commandes globales et détails TTY compris. Au-delà, un inventaire TTY incomplet reste à examiner ; les résultats de plusieurs analyses ne sont jamais fusionnés en une preuve globale.</p>
 <p id="supplement-status" class="proof-note" role="status"></p>
-<div id="legacy-supplement-context" style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px">
+<div id="legacy-supplement-context">
+<div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px">
 <label class="proof-note">SNMP requis pour la supervision ou la gestion
 <select id="snmp-required"><option value="">Inconnu</option><option value="true">Oui</option><option value="false">Non</option></select></label>
 <label class="proof-note">Notifications SNMP requises
 <select id="snmp-notifications-required"><option value="">Inconnu</option><option value="true">Oui</option><option value="false">Non</option></select></label>
+</div>
+<fieldset id="ios-topology" class="evidence-card" hidden>
+<legend>3.1.4 · Interfaces IPv4 hors loopback</legend>
+<p class="proof-note">Classez le rôle et le risque indépendamment. Les valeurs indiquées proviennent de la configuration. Vérifiez le routage asymétrique avant d’activer le mode strict.</p>
+<div id="ios-interfaces" class="evidence-grid"></div>
+<p id="ios-progress" class="proof-note" role="status"></p>
+<label id="ios-confirm-label" hidden><input type="checkbox" id="ios-confirm"> Je confirme avoir classé toutes les interfaces IPv4 pertinentes.</label>
+</fieldset>
 </div>
 <details class="evidence-card capture-picker">
 <summary>Ajouter une capture parmi les commandes disponibles</summary>
@@ -254,6 +257,7 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 <button class="secondary" id="export-zip" style="flex:1;min-width:180px" disabled>Télécharger l’audit complet (ZIP)</button>
 <button class="secondary" id="export-html" style="flex:1;min-width:180px" disabled>Télécharger le rapport HTML</button>
 <button class="secondary" id="export-normalized" style="flex:1;min-width:180px" disabled>Télécharger la configuration JSON</button>
+<button class="secondary" id="export-projection" hidden> Télécharger report.json</button>
 <button class="secondary" id="export-report" style="flex:1;min-width:180px" disabled>Télécharger l’audit JSON</button>
 <button class="secondary" id="export-evidence" style="flex:1;min-width:180px" hidden disabled>Télécharger les preuves opérationnelles JSON</button>
 </div>
@@ -287,6 +291,7 @@ function configurationSourceNote(profile) {
 }
 let normalized = null, report = null, diagnostics = [], manifest = null, catalogMeta = null;
 let exportableReport = null;
+let junosDocuments = null;
 let busy = false, view = 'code', version = 0, fileRead = 0, auditRun = 0;
 let provenance = null, activeController = null, reading = false, originalFileText = null;
 let metadataRequest = null, expandedCheckId = null;
@@ -310,8 +315,10 @@ function updateNormalizeButton() {
 
 function resetNormalized() {
   $('nokia-panel').hidden = true;
-  for (const id of ['nokia-results','nokia-missing','nokia-files']) $(id).replaceChildren();
-  $('nokia-verdict').value = $('nokia-severity').value = '';
+  $('nokia-files').replaceChildren();
+  $('nokia-report').srcdoc = '';
+  junosDocuments = null;
+  $('export-projection').hidden = true;
   $('huawei-panel').hidden = true;
   $('huawei-files').replaceChildren();
   $('huawei-report').srcdoc = '';
@@ -330,7 +337,14 @@ function resetNormalized() {
   updateExportButtons();
 }
 
+const classifications = new Map();
+$('ios-completeness').addEventListener('change', () => changed());
 function changed() {
+  classifications.clear();
+  $('ios-interfaces').replaceChildren();
+  $('ios-confirm').checked = false;
+  $('ios-topology').hidden = true;
+  $('ios-source-label').hidden = $('family').value !== 'ios';
   version++; auditRun++; activeController?.abort(); activeController = null;
   showCaptures.clear(); pendingShowReads.clear(); operationalEvidence = null;
   evidenceNeeds = []; configuredAudit = null; capturesDirty = false;
@@ -391,6 +405,8 @@ window.addEventListener('drop', event => event.preventDefault());
 
 function setBusy(value) {
   busy = value;
+  $('ios-topology').disabled = value;
+  $('ios-completeness').disabled = value;
   for (const id of ['snmp-required','snmp-notifications-required']) $(id).disabled = value;
   updateExportButtons();
   $('normalize').textContent = value ? 'Analyse en cours…' : 'Analyser la configuration →';
@@ -537,7 +553,79 @@ function renderDeferredReviews(xe) {
   }
 }
 
+function classificationProgress() {
+  const rows = [...classifications.values()];
+  const done = rows.filter(row => row.role && row.risk).length;
+  const ready = rows.length && done === rows.length && ($('ios-completeness').value || 'complete') === 'complete';
+  $('ios-confirm-label').hidden = !ready;
+  if (!ready) $('ios-confirm').checked = false;
+  $('ios-progress').textContent = rows.length
+    ? done + ' / ' + rows.length + ' classées · ' + ($('ios-confirm').checked ? 'périmètre confirmé' : 'déclaration partielle')
+    : 'Aucune interface IPv4 éligible identifiée. Vérifiez la configuration.';
+}
+
+function renderClassification() {
+  const needed = evidenceNeeds.some(n => n.controls.includes('3.1.4') && n.reason_code === 'CONTEXT_REQUIRED');
+  $('ios-topology').hidden = !needed && !classifications.size;
+  if ($('ios-topology').hidden || classifications.size) return;
+  const list = $('ios-interfaces');
+  list.replaceChildren();
+  for (const item of normalized.interfaces || []) {
+    const ip = item.ipv4 || {};
+    if (item.kind === 'loopback' || !(ip.addresses?.length || ip.unnumbered_interface || ip.assignment_method)) continue;
+    const row = {role:'', risk:''};
+    classifications.set(item.name, row);
+    const card = document.createElement('div');
+    card.className = 'evidence-card';
+    const addresses = (ip.addresses || []).map(a => a.address + '/' + a.prefix_length).join(', ');
+    const state = item.admin_enabled == null ? 'inconnu' : item.admin_enabled ? 'activée' : 'désactivée';
+    card.append(span([item.name, item.description].filter(Boolean).join(' · ')),
+      span([addresses || ip.unnumbered_interface || ip.assignment_method, 'VRF ' + (item.vrf || '—'),
+        'État administratif ' + state, 'ACL en entrée ' + (item.acl_ingress?.join(', ') || '—'),
+        'uRPF ' + (item.urpf?.mode || 'non renseigné')].join(' · '), 'proof-note'));
+    for (const [key, title, options] of [
+      ['role','Rôle', [['external','Externe'],['internal','Interne'],['other','Autre']]],
+      ['risk','Risque élevé', [['yes','Oui'],['no','Non']]]
+    ]) {
+      const label = document.createElement('label'), select = document.createElement('select');
+      select.setAttribute('aria-label', title + ' · ' + item.name);
+      select.append(new Option('Inconnu', ''), ...options.map(([v,t]) => new Option(t,v)));
+      select.onchange = () => {
+        row[key] = select.value;
+        $('ios-confirm').checked = false;
+        classificationProgress();
+        markCapturesDirty();
+      };
+      label.append(span(title), select);
+      card.append(label);
+    }
+    list.append(card);
+  }
+  classificationProgress();
+}
+$('ios-confirm').addEventListener('change', () => { classificationProgress(); markCapturesDirty(); });
+
+function iosContext() {
+  const answer = id => $(id).value === '' ? null : $(id).value === 'true';
+  const context = {snmp_required:answer('snmp-required'), snmp_notifications_required:answer('snmp-notifications-required')};
+  const snapshot = operationalEvidence?.security_context?.snapshot_id;
+  if (snapshot) context.snapshot_id = snapshot;
+  const rows = [...classifications];
+  if (rows.some(([, row]) => row.role || row.risk)) {
+    const selected = (key, value) => rows.some(([,row]) => row[key])
+      ? rows.filter(([,row]) => row[key] === value).map(([name]) => name) : null;
+    context.external_interfaces = selected('role', 'external');
+    context.high_risk_interfaces = selected('risk', 'yes');
+    context.interface_classification_complete = !!$('ios-confirm').checked;
+  }
+  return context;
+}
+
 function markCapturesDirty() {
+  if ($('family').value === 'ios') {
+    document.querySelector('[aria-labelledby="audit-title"]').hidden = true;
+    $('analysis-summary').hidden = true;
+  }
   capturesDirty = true;
   updateExportButtons();
   $('supplement-status').textContent = 'Preuves ou contexte modifiés. Actualisez l’audit pour télécharger les résultats.';
@@ -570,6 +658,7 @@ function renderSupplement() {
   renderDeferredReviews(xe);
   const needs = xe ? evidenceNeeds.filter(need => need.target) : evidenceNeeds;
   $('legacy-supplement-context').hidden = xe;
+  if (!xe && report) renderClassification();
   $('supplement-panel').hidden = !report;
   const list = $('supplement-list'); list.replaceChildren();
   if ($('supplement-panel').hidden) return;
@@ -714,7 +803,8 @@ async function runNormalize(refresh = false) {
   const configuration = originalFileText ?? source.value;
   if (new TextEncoder().encode(configuration).length > maxBytes) { resetNormalized(); message('La configuration dépasse 2 Mio.', 'error'); return; }
   const currentVersion = version, run = ++auditRun;
-  const family = $('family').value, benchmark = benchmarks[family], inputCompleteness = 'complete';
+  const family = $('family').value, benchmark = benchmarks[family];
+  const inputCompleteness = family === 'ios' ? ($('ios-completeness').value || 'complete') : 'complete';
   const enriched = family === 'ios' || refresh || !!(report && (showCaptures.size || operationalEvidence));
   const controller = new AbortController(); activeController = controller;
   let expired = false;
@@ -737,7 +827,7 @@ async function runNormalize(refresh = false) {
           catalog.metadata?.benchmark_id !== benchmark || !Array.isArray(catalog.controls) ||
           !Array.isArray(payload.audit.results) || !payload.normalized || !payload.html)
         throw new UserMessage('Résultat Nokia incomplet.');
-      showNokia(payload, catalog);
+      showNokia(payload);
       message('Analyse Nokia terminée.');
       return;
     }
@@ -747,25 +837,12 @@ async function runNormalize(refresh = false) {
       if (currentVersion !== version || run !== auditRun) return;
       if (payload.audit?.profile?.benchmark !== benchmark || !payload.normalized || !payload.html)
         throw new UserMessage('Résultat Huawei incomplet.');
-      const files = $('huawei-files');
-      files.replaceChildren();
-      for (const [name, data] of Object.entries({'normalized.json':payload.normalized, 'audit.json':payload.audit, 'report.html':payload.html})) {
-        const button = document.createElement('button');
-        button.className = 'secondary';
-        button.textContent = name;
-        const html = name.endsWith('.html');
-        button.onclick = () => downloadBlob(new Blob([html ? data : JSON.stringify(data, null, 2)],
-          {type:html ? 'text/html;charset=utf-8' : 'application/json'}), name);
-        files.append(button);
-      }
-      $('huawei-report').srcdoc = payload.html;
-      $('huawei-panel').hidden = false;
+      showVendorReport('huawei', payload, 'Audit_Huawei_NetEngine.zip');
       message('Analyse Huawei terminée.');
       return;
     }
     const show_outputs = enriched ? [...showCaptures.values()].map(({command, output, declared_completeness}) => family === 'junos' ? {command, output, device_hostname:$('junos-capture-host').value || null} : {command, output, declared_completeness}) : [];
-    const contextValue = id => $(id).value === '' ? null : $(id).value === 'true';
-    const security_context = family === 'ios' ? {snmp_required:contextValue('snmp-required'), snmp_notifications_required:contextValue('snmp-notifications-required')} : null;
+    const security_context = family === 'ios' ? iosContext() : null;
     const request = {configuration, os_family:family, benchmark, profile_level:2, include_lower:true, input_completeness:inputCompleteness,
       audit_mode:enriched ? 'enriched' : 'configuration_only', show_outputs, security_context, configuration_source:family === 'iosxe' ? 'running_config_all' : 'unknown'};
     if (family === 'junos') {
@@ -813,6 +890,8 @@ async function runNormalize(refresh = false) {
     document.querySelector('[aria-labelledby="norm-title"]').hidden = false;
     $('analysis-summary').hidden = false;
     renderFindings(); renderKPIs(); renderDiagnostics(); renderSupplement();
+    junosDocuments = family === 'junos' && payload.report && payload.html
+      ? {report:payload.report, html:payload.html} : null;
     exportableReport = report;
   } catch (error) {
     if (currentVersion !== version || run !== auditRun) return;
@@ -822,41 +901,36 @@ async function runNormalize(refresh = false) {
   } finally { clearTimeout(timeout); if (run === auditRun) { activeController = null; setBusy(false); } }
 }
 
-function filterNokia() {
-  const verdict = $('nokia-verdict').value, severity = $('nokia-severity').value;
-  for (const row of $('nokia-results').querySelectorAll('[data-verdict]'))
-    row.hidden = Boolean((verdict && row.dataset.verdict !== verdict) ||
-                         (severity && row.dataset.severity !== severity));
+function showVendorReport(vendor, payload, zipName) {
+  const files = $(vendor + '-files');
+  files.replaceChildren();
+  const entries = [
+    ['normalized.json', JSON.stringify(payload.normalized, null, 2)],
+    ['audit.json', JSON.stringify(payload.audit, null, 2)],
+    ['report.json', JSON.stringify(payload.report, null, 2)],
+    ['report.html', payload.html]
+  ];
+  for (const [name, content] of entries) {
+    const button = document.createElement('button');
+    button.className = 'secondary';
+    button.textContent = name;
+    const type = name.endsWith('.html') ? 'text/html;charset=utf-8' : 'application/json';
+    button.onclick = () => downloadBlob(new Blob([content], {type}), name);
+    files.append(button);
+  }
+  const zip = document.createElement('button');
+  zip.className = 'secondary';
+  zip.textContent = 'Audit complet (ZIP)';
+  zip.onclick = () => downloadBlob(auditZip(entries), zipName);
+  files.append(zip);
+  const panel = $(vendor + '-panel');
+  panel.hidden = false;
+  panel.scrollIntoView?.({block:'start'});
+  $(vendor + '-report').srcdoc = payload.html;
 }
 
-for (const id of ['nokia-verdict','nokia-severity']) $(id).addEventListener('change', filterNokia);
-
-function showNokia(payload, catalog) {
-  const node = (tag, text) => {
-    const element = document.createElement(tag);
-    element.textContent = text;
-    return element;
-  };
-  const {audit, normalized: configuration, html} = payload;
-  const results = $('nokia-results');
-  for (const [plane, title] of Object.entries({management:'Management', control:'Control', data:'Data Plane'})) {
-    const counts = Object.entries(audit.summary_by_plane[plane]).map(([status, count]) => count + ' ' + status);
-    results.append(node('h3', [title, ...counts].join(' · ')));
-    for (const row of audit.results.filter(item => item.plane === plane)) {
-      const item = node('details', '');
-      item.dataset.verdict = row.status;
-      item.dataset.severity = row.severity;
-      const source = row.stig_id ? 'STIG ' + row.stig_status : row.control_source;
-      item.append(node('summary', [row.stig_id || row.id, row.severity, row.status, row.title].join(' · ')),
-        node('p', row.criterion + ' · ' + source),
-        node('h4', 'Preuves et motifs'), node('pre', JSON.stringify(row.checks, null, 2)),
-        node('h4', 'Remédiation de référence'), node('p', row.remediation_reference));
-      results.append(item);
-    }
-  }
-  const missing = catalog.controls.filter(row => !row.id);
-  $('nokia-missing-title').textContent = missing.length + ' exigences sans prédicat';
-  $('nokia-missing').replaceChildren(...missing.map(row => node('li', [row.stig_id, row.severity, row.title].join(' · '))));
+function showNokia(payload) {
+  const configuration = payload.normalized;
   normalized = configuration;
   const json = JSON.stringify(configuration, null, 2);
   renderCode(json);
@@ -866,19 +940,7 @@ function showNokia(payload, catalog) {
   $('norm-status').textContent = 'Normalisation Nokia terminée';
   $('norm-size').textContent = new TextEncoder().encode(json).length.toLocaleString('fr-FR') + ' octets';
   document.querySelector('[aria-labelledby="norm-title"]').hidden = false;
-  const files = {'normalized.json':json, 'audit.json':JSON.stringify(audit, null, 2), 'report.html':html};
-  for (const [name, content] of Object.entries(files)) {
-    const button = node('button', name);
-    button.className = 'secondary';
-    button.onclick = () => downloadBlob(new Blob([content], {type:name.endsWith('.json') ?
-      'application/json' : 'text/html;charset=utf-8'}), name);
-    $('nokia-files').append(button);
-  }
-  const zip = node('button', 'Audit complet (ZIP)');
-  zip.className = 'secondary';
-  zip.onclick = () => downloadBlob(auditZip(Object.entries(files)), 'Audit_Nokia_SR_OS.zip');
-  $('nokia-files').append(zip);
-  $('nokia-panel').hidden = false;
+  showVendorReport('nokia', payload, 'Audit_Nokia_SR_OS.zip');
 }
 
 function loadManifestAndCatalog(benchmark) {
@@ -1296,6 +1358,8 @@ function canExportAudit() {
 }
 function updateExportButtons() {
   const enabled = canExportAudit();
+  $('export-projection').hidden = !junosDocuments;
+  $('export-projection').disabled = !enabled;
   for (const id of ['export-zip','export-html','export-normalized','export-report','copy']) $(id).disabled = !enabled;
   const evidence = $('export-evidence');
   evidence.hidden = !hasExportableEvidence();
@@ -1363,8 +1427,13 @@ function auditZip(files) {
   return new Blob([...contents, ...directory, end.buffer], {type:'application/zip'});
 }
 
+$('export-projection').onclick = () => {
+  if (junosDocuments && canExportAudit()) {
+    downloadBlob(new Blob([auditJson(junosDocuments.report)], {type:'application/json'}), 'report.json');
+  }
+};
 const userExports = {
-  'export-html': ['report.html', 'text/html;charset=utf-8', () => generateHTMLReport()],
+  'export-html': ['report.html', 'text/html;charset=utf-8', () => junosDocuments?.html ?? generateHTMLReport()],
   'export-normalized': ['normalized.json', 'application/json;charset=utf-8', () => auditJson(normalized)],
   'export-report': ['audit.json', 'application/json;charset=utf-8', () => auditJson(report)],
   'export-evidence': ['operational_evidence.json', 'application/json;charset=utf-8', () => auditJson(operationalEvidence)]
@@ -1380,6 +1449,7 @@ $('export-zip').onclick = () => {
   const files = Object.entries(userExports)
     .filter(([id]) => id !== 'export-evidence' || hasExportableEvidence())
     .map(([, [name, , content]]) => [name, content()]);
+  if (junosDocuments) files.push(['report.json', auditJson(junosDocuments.report)]);
   downloadBlob(auditZip(files), artifactBaseName() + '.zip');
 };
 
@@ -1388,7 +1458,9 @@ $('export-zip').onclick = () => {
 // and renders only the public analysis data needed for the document.
 const reportStatuses = ['PASS', 'FAIL', 'NEEDS_REVIEW', 'NOT_APPLICABLE'];
 function hasExportableEvidence() {
-  return Boolean(operationalEvidence?.captures?.length);
+  const context = operationalEvidence?.security_context;
+  return Boolean(operationalEvidence?.captures?.length || ($('family').value === 'ios' && context &&
+    Object.entries(context).some(([key, value]) => key !== 'snapshot_id' && value != null)));
 }
 const reportCollections = Object.freeze({
   ...evidenceCollections,

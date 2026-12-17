@@ -74,15 +74,27 @@ def validate_structure(root, *, reject_aliases=False):
 # This is conservative but cannot identify arbitrary secrets embedded in free text.
 SAFE_POLICY={'permit-empty-passwords','minimum-password-length','password-length','password-aging','password-history','password-policy','password-complexity','password-expiration','password-change','password-retries','password-hashing','password-hash-algorithm','authentication-key-id','key-id','keychain','key-chain','public-key','public-key-algorithms','key-exchange','key-re-exchange','preserve-key','key-size','key-type','key-name','key-index','keychain-name','authentication-keychain','privacy-protocol','authentication-protocol','authentication-algorithm','privacy-algorithm','password-algorithm','password-format'}
 SECRET=re.compile(r'(^|[-_])(password|passwd|secret|community-string|private-key|pre-shared-key|preshared-key|authentication-key|auth-key|privacy-key|encryption-key|key-value|passphrase|token|credential|psk)([-_]|$)',re.I)
+
+
+def opaque_credential(name, context):
+    if name in ('community-string', 'privacy-key', 'hello-authentication-key'):
+        return True
+    if name == 'md5':
+        return 'message-digest-key' in context
+    return name == 'authentication-key' and bool(
+        context.intersection(('bgp', 'ospf', 'ospf3', 'isis', 'ldp', 'msdp', 'rsvp', 'rip', 'snmp', 'keychain')))
+
+
 def sensitive(k,v,path):
     n=local(k).lower()
+    context={local(x) for x in path if isinstance(x,str)}
     if isinstance(v,str) and re.search(r'-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----',v):return True
     if n in SAFE_POLICY:return False
+    if opaque_credential(n, context):
+        return True
     # Preserve object/list structure (e.g. NTP authentication-key is a list).
     if isinstance(v,dict) or isinstance(v,list) and any(isinstance(z,(dict,list)) for z in v):return False
     # Additional encrypted-leaf names identified in Nokia modules; restrict by context.
-    context={local(x) for x in path if isinstance(x,str)}
-    if n=='md5' and 'message-digest-key' in context:return True
     if n in {'ascii','hex'} and 'ppk' in context:return True
     if n=='cak' and 'static-cak' in context:return True
     if n=='local-name' and 'l2tp' in context:return True
@@ -110,8 +122,12 @@ def normalize_bytes(raw:bytes):
         nodes+=1
         if secret:
             redacted+=1
-            facts.append({'path':pointer(p),'schema_path':schema_path(p),'type':'redacted','value':None,'presence':'present','origin':'unknown','domains':domains(p[1:]),'nonempty_in_export': None if v is None else bool(v)})
-            return {'$redacted':True,'nonempty_in_export':None if v is None else bool(v)}
+            nonempty = None if v is None else bool(v)
+            if not isinstance(v, str) and opaque_credential(
+                    local(p[-1]), {local(part) for part in p[:-1] if isinstance(part, str)}):
+                nonempty = None
+            facts.append({'path':pointer(p),'schema_path':schema_path(p),'type':'redacted','value':None,'presence':'present','origin':'unknown','domains':domains(p[1:]),'nonempty_in_export':nonempty})
+            return {'$redacted':True,'nonempty_in_export':nonempty}
         if isinstance(v,dict):
             canon=[schema_name(k) for k in v]
             if len(canon)!=len(set(canon)): diagnostics.append({'code':'AMBIGUOUS_NAMESPACE_ALIAS','paths':[pointer(p)]})
@@ -120,6 +136,20 @@ def normalize_bytes(raw:bytes):
             return {k:walk(w,p+(k,),sensitive(k,w,p)) for k,w in v.items()}
         if isinstance(v,list):
             # RFC7951 empty is [null]; no schema => preserve, do not interpret as empty leaf.
+            if schema_path(p) in ('system/security/snmp/community', 'system/security/snmp/usm-community',
+                                  'service/vprn/snmp/community'):
+                seen = {}
+                for i, entry in enumerate(v):
+                    if not isinstance(entry, dict):
+                        continue
+                    secret_key = get(entry, 'community-string')
+                    if not isinstance(secret_key, str) or not 1 <= len(secret_key) <= 114:
+                        diagnostics.append({'code':'INVALID_LIST_IDENTITY','paths':[pointer(p+(i,))]})
+                    elif secret_key in seen:
+                        diagnostics.append({'code':'DUPLICATE_LIST_IDENTITY',
+                                            'paths':[pointer(p+(seen[secret_key],)), pointer(p+(i,))]})
+                    else:
+                        seen[secret_key] = i
             if not v: facts.append({'path':pointer(p),'schema_path':schema_path(p),'type':'array','value':[],'presence':'present','origin':'unknown','domains':domains(p[1:])})
             return [walk(w,p+(i,)) for i,w in enumerate(v)]
         typ={str:'string',int:'integer',bool:'boolean',float:'number',type(None):'null'}[type(v)]

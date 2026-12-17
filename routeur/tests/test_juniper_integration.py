@@ -190,7 +190,7 @@ def test_cli_writes_redacted_json_html_and_zip_exports():
         assert completed.returncode == 0, completed.stderr or completed.stdout
         archive_path = next(output.glob('*.zip'))
         with ZipFile(archive_path) as archive:
-            assert set(archive.namelist()) == {'report.html', 'normalized.json', 'audit.json'}
+            assert set(archive.namelist()) == {'report.html', 'report.json', 'normalized.json', 'audit.json'}
             report_html = archive.read('report.html').decode('utf-8')
             normalized = json.loads(archive.read('normalized.json'))
             audit = json.loads(archive.read('audit.json'))
@@ -217,7 +217,7 @@ def test_cli_writes_redacted_json_html_and_zip_exports():
         )
         assert enriched_cli.returncode == 0, enriched_cli.stderr or enriched_cli.stdout
         with ZipFile(next(enriched_output.glob('*.zip'))) as archive:
-            assert set(archive.namelist()) == {'report.html', 'normalized.json', 'audit.json', 'operational_evidence.json'}
+            assert set(archive.namelist()) == {'report.html', 'report.json', 'normalized.json', 'audit.json', 'operational_evidence.json'}
             enriched_html = archive.read('report.html').decode('utf-8')
             enriched_audit = json.loads(archive.read('audit.json'))
             evidence = json.loads(archive.read('operational_evidence.json'))

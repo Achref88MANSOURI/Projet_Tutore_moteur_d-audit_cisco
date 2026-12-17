@@ -12,7 +12,7 @@ from routeur.nokia.catalogue import BENCHMARK_ID, manifest
 
 ROOT = Path(__file__).resolve().parent
 ROUTEUR = ROOT / "routeur"
-REPORTS = ("normalized.json", "audit.json", "report.html")
+REPORTS = ("normalized.json", "audit.json", "report.html", "report.json")
 VERDICTS = ("PASS", "FAIL", "NEEDS_REVIEW", "NOT_APPLICABLE")
 
 

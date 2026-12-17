@@ -21,6 +21,7 @@ KEYS={
  'filter/ip-filter':('filter-name',), 'filter/ip-filter/entry':('entry-id',),
  'service/vprn':('service-name',), 'service/vpls':('service-name',), 'service/ies':('service-name',), 'service/epipe':('service-name',),
  'service/vprn/interface':('interface-name',), 'service/ies/interface':('interface-name',), 'service/vpls/interface':('interface-name',),
+ 'service/vprn/network-interface':('interface-name',),
  'service/epipe/sap':('sap-id',), 'service/vpls/sap':('sap-id',), 'service/sdp':('sdp-id',),
  'qos/sap-ingress':('sap-ingress-policy-name',), 'qos/sap-egress':('sap-egress-policy-name',), 'qos/network':('network-policy-name',), 'qos/network-queue':('network-queue-policy',),
  'groups/group':('name',),
@@ -51,6 +52,32 @@ KEYS={
  
 }
 KEYS.update({
+ **{f'system/security/management-access-filter/{family}/entry':('entry-id',)
+    for family in ('ip-filter', 'ipv6-filter', 'mac-filter')},
+ 'system/security/dist-cpu-protection/policy':('policy-name',),
+ **{f'system/security/dist-cpu-protection/policy/{policer}':('policer-name',)
+    for policer in ('static-policer', 'local-monitoring-policer')},
+ 'system/security/dist-cpu-protection/policy/protocol':('protocol-name',),
+ 'qos/sap-ingress/fc':('fc-name',),
+ **{f'{branch}/{kind}':(f'{kind}-id',) for kind in ('queue', 'policer')
+    for branch in ('qos/sap-ingress', 'service/vpls/sap/ingress/qos/sap-ingress/overrides')},
+ **{f'system/security/keychains/keychain/{direction}/entry':('keychain-entry-index',)
+    for direction in ('bidirectional', 'send', 'receive')},
+ 'router/ospf/area/interface/message-digest-key':('key-id',),
+ 'policy-options/community/member':('member',),
+ 'ipsec/static-sa':('name',),
+ 'service/vpls/mesh-sdp':('sdp-bind-id',), 'service/vpls/spoke-sdp':('sdp-bind-id',),
+ 'system/security/snmp/usm-community':('community-string',),
+ 'system/security/snmp/access':('group','context','security-model','security-level'),
+ 'system/security/snmp/source-access-list':('list-name',),
+ 'system/security/snmp/source-access-list/source-host':('host-name',),
+ 'system/security/tls/client-tls-profile':('client-profile-name',),
+ 'system/security/tls/trust-anchor-profile':('trust-anchor-profile-name',),
+ 'system/security/tls/trust-anchor-profile/trust-anchor':('ca-profile-name',),
+ 'system/security/tls/cert-profile':('cert-profile-name',),
+ 'system/security/tls/client-cipher-list':('client-cipher-list-name',),
+ 'system/security/tls/client-group-list':('client-group-list-name',),
+ 'system/security/tls/client-signature-list':('client-signature-list-name',),
  'system/security/ssh/server-mac-list-v2/mac':('index',), 'system/security/ssh/client-mac-list-v2/mac':('index',),
  'system/security/pki/ca-profile':('ca-profile-name',), 'system/transmission-profile':('name',),
  'system/time/ntp/authentication-key':('key-id',), 'system/security/keychains/keychain':('keychain-name',),
@@ -117,7 +144,7 @@ def build_inventory(native,diagnostics):
             if x.get('$redacted') is True and set(x)=={'$redacted','nonempty_in_export'}:return
             for k,v in x.items():visit(v,p+(k,),s+(schema_name(k),))
         elif isinstance(x,list):
-            schema='/'.join(s); keys=KEYS.get(schema,()); seen=set();
+            schema='/'.join(s); keys=KEYS.get(schema,()); seen={}
             collections.append({'source':pointer(p),'schema_path':schema,'count':len(x),'identity_keys':list(keys),'domains':domains(p[1:]),'completeness':'unknown'})
             for i,v in enumerate(x):
                 if keys and not isinstance(v,dict):diagnostics.append({'code':'EXPECTED_LIST_ENTRY_OBJECT','paths':[pointer(p+(i,))]})
@@ -125,8 +152,11 @@ def build_inventory(native,diagnostics):
                     ident={k:get(v,k) for k in keys}; qual=bool(keys) and all(type(a) in (str,int) and a!='' for a in ident.values())
                     if qual:
                         marker=tuple((k,type(a).__name__,a) for k,a in ident.items())
-                        if marker in seen:diagnostics.append({'code':'DUPLICATE_LIST_IDENTITY','paths':[pointer(p+(i,))]})
-                        seen.add(marker)
+                        if marker in seen:
+                            diagnostics.append({'code':'DUPLICATE_LIST_IDENTITY',
+                                                'paths':[pointer(p+(seen[marker],)), pointer(p+(i,))]})
+                        else:
+                            seen[marker] = i
                     entities.append({'source':pointer(p+(i,)),'schema_path':schema,'identity':ident if qual else None,'identity_status':'observed' if qual else 'unknown','scope':'group_template' if s and s[0]=='groups' else 'configuration_export','domains':domains(p[1:])})
                 visit(v,p+(i,),s)
     for k,v in native.items():

@@ -34,7 +34,7 @@ def produce(configuration):
 
 
 if __name__ == '__main__':
-    from audit_cli import _report_html
+    from reporting import exports
     from web_analysis_limits import MAX_REQUEST_BYTES
     from . import analyze_configuration, InputError
     try:
@@ -42,7 +42,7 @@ if __name__ == '__main__':
     except InputError:
         sys.exit(2)
     audit = op.audit.model_dump(mode='json')
-    doc = dict(normalized=op.normalized,audit=audit,html=_report_html('équipement',op.normalized,audit))
+    doc = dict(normalized=op.normalized,audit=audit,**exports(audit, op.normalized))
     encoded = json.dumps(doc,ensure_ascii=False).encode('utf8')
     if len(encoded)>MAX_REQUEST_BYTES:
         sys.exit(3)

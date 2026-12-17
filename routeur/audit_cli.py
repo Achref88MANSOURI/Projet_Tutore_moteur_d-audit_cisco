@@ -105,11 +105,15 @@ dd{{white-space:pre-wrap}} h3{{font-size:1rem}} @page{{size:A4;margin:13mm}}
 def _write_archive(output, normalized, audit, *, operational_evidence=None):
     configured = normalized.get('common') or normalized
     hostname = configured.get('system', {}).get('identity', {}).get('hostname') or 'equipement'
-    if audit.get('benchmark_id') == NOKIA_ID:
-        from nokia.catalogue import catalogue
-        from nokia.report import report_html
-        hostname = 'Nokia_SR_OS'
-        html = report_html(audit, catalogue())
+    projection = None
+    nokia = audit.get('benchmark_id') == NOKIA_ID
+    profile = audit.get('profile') or {}
+    if nokia or profile.get('benchmark_id') == JUNIPER_ID or profile.get('benchmark') in HUAWEI_IDS:
+        from reporting import exports
+        if nokia:
+            hostname = 'Nokia_SR_OS'
+        documents = exports(audit, normalized, operational_evidence)
+        html, projection = documents['html'], documents['report']
     else:
         html = _report_html(hostname, normalized, audit)
     slug = re.sub(r'[^A-Za-z0-9_.-]', '_', hostname.strip())[:120].rstrip('.') or 'equipement'
@@ -119,6 +123,8 @@ def _write_archive(output, normalized, audit, *, operational_evidence=None):
         staged = Path(staging) / name
         with ZipFile(staged, 'w', compression=ZIP_DEFLATED) as archive:
             archive.writestr('report.html', html)
+            if projection is not None:
+                archive.writestr('report.json', json.dumps(projection, ensure_ascii=False, indent=2) + '\n')
             if operational_evidence is not None:
                 archive.writestr('operational_evidence.json',json.dumps(operational_evidence,ensure_ascii=False,indent=2))
             for filename, value in (('normalized.json', normalized), ('audit.json', audit)):

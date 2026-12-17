@@ -4,7 +4,7 @@ from contextvars import ContextVar
 from collections import defaultdict
 from ipaddress import ip_address
 
-from .core import pointer
+from .core import pointer, schema_path
 
 MISSING = object()
 BGP_GUIDE = 'https://documentation.nokia.com/sr/25-7/7x50-shared/unicast-routing-protocols/bgp.html'
@@ -94,6 +94,17 @@ def effective(result, *, default=None, required=False):
     return result
 
 
+def read_effective(obj, path, parts, *, valid, presence=None):
+    """Apply a registered default after checking an optional presence context."""
+    if presence is not None:
+        parent = read(obj, path, presence, valid=lambda value: isinstance(value, dict))
+        if parent.status != 'RESOLVED':
+            return parent
+    from .defaults import DEFAULTS
+    name = schema_path(path + parts)
+    return effective(read(obj, path, parts, valid=valid), default=name if name in DEFAULTS else None)
+
+
 def absence(scope, property_name, expected, *, paths=(), reason=None):
     """A mandatory witness or configured target is absent from this scope."""
     return check(Resolved(property_name, pointer(scope), 'ABSENT_CONFIRMED', paths=paths,
@@ -106,37 +117,77 @@ def not_applicable(scope, reason, *, paths=()):
             'evidence': [pointer(p) for p in paths], 'reason': reason, 'scope': pointer(scope)}
 
 
+def identity_marker(values):
+    if not values or values == ('',) or any(type(value) not in (str, int) for value in values):
+        return None
+    return tuple((type(value), value) for value in values)
+
+
 def identity_index(entries, key):
+    keys = (key,) if isinstance(key, str) else tuple(key)
     index = defaultdict(list)
     for obj, path in entries:
-        value = read(obj, path, (key,)).value
-        if type(value) in (str, int) and value != '':
-            index[type(value), value].append((obj, path))
+        marker = identity_marker(tuple(read(obj, path, (name,)).value for name in keys))
+        if marker is not None:
+            index[marker[0] if len(keys) == 1 else marker].append((obj, path))
     return index
 
 
-def reference_to(ref, entries, key=None):
+def reference_to(ref, entries, key=None, *, complete=False):
     """Resolve an exact typed identity within a caller-qualified collection."""
     if ref.status != 'RESOLVED':
         return ref
-    if type(ref.value) not in (str, int) or ref.value == '':
+    marker = identity_marker(ref.value if isinstance(ref.value, tuple) else (ref.value,))
+    if marker is None:
         return Resolved(ref.property, ref.scope, 'INVALID', paths=ref.paths, reason='Invalid reference key')
+    if isinstance(entries, Collection):
+        if entries.status not in ('OBSERVED', 'EMPTY', 'ABSENT'):
+            return replace(ref, status=entries.observation.status, value=None,
+                           paths=ref.paths + entries.observation.paths, reason=entries.observation.reason)
+        entries = entries.entries
     index = identity_index(entries, key) if key is not None else entries
-    matches = index.get((type(ref.value), ref.value), ())
+    matches = index.get(marker[0] if len(marker) == 1 else marker, ())
     if len(matches) == 1:
         return Resolved(ref.property, ref.scope, 'RESOLVED', 'DERIVED', matches[0],
                         ref.paths + (matches[0][1],))
-    return Resolved(ref.property, ref.scope, 'AMBIGUOUS' if matches else 'UNKNOWN',
+    return Resolved(ref.property, ref.scope, 'AMBIGUOUS' if matches else 'ABSENT_CONFIRMED' if complete else 'UNKNOWN',
                     paths=ref.paths + tuple(p for _, p in matches),
-                    reason='Duplicate reference targets' if matches else 'Reference target not observed')
+                    reason=('Duplicate reference targets' if matches else
+                            'Reference target absent from the qualified collection' if complete else 'Reference target not observed'))
+
+
+@dataclass(frozen=True)
+class Collection:
+    status: str
+    observation: Resolved
+    entries: tuple = ()
+
+
+def read_collection(obj, path, parts, *, keys=()):
+    collection = read(obj, path, parts, valid=lambda value: isinstance(value, list))
+    if collection.status != 'RESOLVED':
+        state = 'ABSENT' if collection.reason == UNOBSERVED else collection.status
+        return Collection(state, collection)
+    container = collection.paths[0]
+    entries, invalid = [], []
+    for index, value in enumerate(collection.value):
+        target = container + (index,)
+        if not isinstance(value, dict):
+            invalid.append(target)
+            continue
+        entries.append((value, target))
+        if keys and identity_marker(tuple(read(value, target, (key,)).value for key in keys)) is None:
+            invalid.append(target)
+    if invalid:
+        observation = replace(collection, status='INVALID', value=None, paths=tuple(invalid),
+                              reason='Configured collection contains an invalid list entry or identity')
+        return Collection('INVALID', observation, tuple(entries))
+    return Collection('OBSERVED' if entries else 'EMPTY', collection, tuple(entries))
 
 
 def rows(obj, path, parts):
-    collection = read(obj, path, parts)
-    if collection.status != 'RESOLVED' or not isinstance(collection.value, list):
-        return []
-    return [(value, collection.paths[0] + (index,))
-            for index, value in enumerate(collection.value) if isinstance(value, dict)]
+    """Compatibility view for historical callers with separate diagnostics."""
+    return list(read_collection(obj, path, parts).entries)
 
 
 def address(value):

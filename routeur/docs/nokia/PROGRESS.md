@@ -1,5 +1,13 @@
 # Suivi de l’intégration Nokia
 
+## V1.6
+
+63 prédicats actifs, dont 54 sous-critères DISA. Cinq candidats prioritaires et un prédicat de calendrier BGP sont validés sur des configurations synthétiques. Les travaux encore réalisables sur le JSON sont répertoriés pour chaque chantier. [Rapport V1.6](FINAL_REPORT_V1_6.md) · [Validation](VALIDATION_V1_6.md) · [Catalogue](FINAL_CONTROL_CATALOG.csv)
+
+## V1.5
+
+57 prédicats actifs, dont 49 sous-critères DISA. Résolution des collections et références, localisation des diagnostics et sept ajouts validés sur fixtures. Le lot externe reste réservé à l’équipe. [Rapport](FINAL_REPORT_V1_5.md) · [Validation](VALIDATION_V1_5.md)
+
 ## V1.4
 
 Huit candidats activés dans le profil de configuration, pour 50 prédicats dont 46 dérivés de DISA. Les parcours HTTP, CLI, Edge et ZIP ont été validés sur fixtures. Le lancement manuel utilise l’ensemble exact des identifiants du manifest. La campagne externe est réservée à l’équipe. Les 20 candidats et familles sans activation sont détaillés dans la matrice. [Rapport V1.4](FINAL_REPORT_V1_4.md) · [Validation](VALIDATION_V1_4.md) · [Matrice](NEW_CONTROL_QUALIFICATION_V1_4.csv)

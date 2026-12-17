@@ -109,6 +109,11 @@ const file = text => ({name: 'synthetic-version.txt', size: Buffer.byteLength(te
   assert.equal(evaluate('exportedName'), 'normalized.json');
   const normalizedJSON = await evaluate('exportedBlob.text()');
   assert(!normalizedJSON.includes('synthetic-only'));
+  get('export-projection').onclick();
+  assert.equal(evaluate('exportedName'), 'report.json');
+  const projection = JSON.parse(await evaluate('exportedBlob.text()'));
+  assert.equal(projection.findings.length, 178);
+  assert.equal(projection.metadata.mode, 'enriched');
   get('export-html').onclick();
   assert.equal(evaluate('exportedName'), 'report.html');
   assert((await evaluate('exportedBlob.text()')).includes('CIS-6.6.1.2'));
@@ -117,6 +122,7 @@ const file = text => ({name: 'synthetic-version.txt', size: Buffer.byteLength(te
   const zip = Buffer.from(await evaluate('exportedBlob.arrayBuffer()'));
   assert.equal(zip.subarray(0, 2).toString('ascii'), 'PK');
   assert(zip.includes(Buffer.from('audit.json')));
+  assert(zip.includes(Buffer.from('report.json')));
   assert(zip.includes(Buffer.from('normalized.json')));
   assert(!zip.includes(Buffer.from('synthetic-only')));
   assert(requests.length === 2);

@@ -1,0 +1,3 @@
+Notification host: 192.0.2.8 udp-port: 162 type: inform
+user: DEMO_ONLY security model: v2c
+traps: 00001000.00000000.00000000

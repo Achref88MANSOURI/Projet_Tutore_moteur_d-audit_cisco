@@ -21,7 +21,7 @@ from test_nokia_audit import V13_IDS
 APP = Path(__file__).resolve().parents[1]
 INPUT = APP / 'tests/nokia_fixtures/audit_input.json'
 V13_PUBLIC_IDS = {f'CFG-{key}' for key in V13_IDS}
-V14_FIXTURE_SUMMARY = {'PASS': 41, 'NEEDS_REVIEW': 2, 'FAIL': 6, 'NOT_APPLICABLE': 1}
+V16_FIXTURE_SUMMARY = {'PASS': 42, 'NEEDS_REVIEW': 3, 'FAIL': 8, 'NOT_APPLICABLE': 10}
 
 
 def historical_summary(audit, plane=None):
@@ -157,11 +157,13 @@ def test_http_native_transaction_and_privacy(request_http):
     status, body = http('/api/analyze', data)
     assert status == 200
     payload = json.loads(body)
-    assert payload['audit']['summary'] == V14_FIXTURE_SUMMARY
+    assert payload['audit']['summary'] == V16_FIXTURE_SUMMARY
     assert historical_summary(payload['audit']) == {'PASS': 40, 'NEEDS_REVIEW': 1, 'FAIL': 1}
-    assert payload['audit']['summary_by_source']['LOCAL_HARDENING'] == {'FAIL': 3, 'NEEDS_REVIEW': 1}
+    assert payload['audit']['summary_by_source']['LOCAL_HARDENING'] == {
+        'FAIL': 4, 'NEEDS_REVIEW': 1, 'PASS': 1, 'NOT_APPLICABLE': 3,
+    }
     assert 'Remédiation de référence' in payload['html']
-    for endpoint, field, count in (('catalog', 'controls', 132), ('manifest', 'rules', 50)):
+    for endpoint, field, count in (('catalog', 'controls', 132), ('manifest', 'rules', 63)):
         status, body = http(f'/api/{endpoint}?benchmark={BENCHMARK_ID}')
         assert status == 200
         assert len(json.loads(body)[field]) == count
@@ -187,10 +189,10 @@ def test_cli_normalized_and_archive(tmp_path):
     run('audit_cli.py', report, '--benchmark', BENCHMARK_ID)
     raw = (normalized / 'normalized.json').read_bytes()
     with ZipFile(next(report.glob('*.zip'))) as archive:
-        assert set(archive.namelist()) == {'normalized.json', 'audit.json', 'report.html'}
+        assert set(archive.namelist()) == {'normalized.json', 'audit.json', 'report.html', 'report.json'}
         assert json.loads(raw) == json.loads(archive.read('normalized.json'))
         audit = json.loads(archive.read('audit.json'))
-        assert audit['summary'] == V14_FIXTURE_SUMMARY
+        assert audit['summary'] == V16_FIXTURE_SUMMARY
         assert historical_summary(audit) == {'PASS': 40, 'NEEDS_REVIEW': 1, 'FAIL': 1}
         assert b'LOCAL_HARDENING' in archive.read('report.html')
         assert all(b'test-only-' not in archive.read(name) for name in archive.namelist())

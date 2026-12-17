@@ -325,7 +325,7 @@ def outside_roles(raw):
 
 
 def strict_urpf(raw, context=None):
-    """CIS 3.1.4 partial predicate without guessing external interfaces."""
+    """CIS 3.1.4 on configured IPv4 interfaces, never an observation of the FIB."""
     base = ['interfaces']
     targets = []
     for index, interface in enumerate(_interfaces(raw)):
@@ -340,8 +340,15 @@ def strict_urpf(raw, context=None):
         return S.NEEDS_REVIEW, base, (
             'No configured IPv4 L3 interface establishes the external/high-risk target set')
     paths = [base + [str(i), 'urpf', 'mode'] for i, _ in targets]
+    effective = effective_context(context)
+    declared = effective.security_context if effective else None
+    if declared and declared.snapshot_id and (
+            declared.external_interfaces or declared.high_risk_interfaces or declared.interface_classification_complete):
+        result = _declared_urpf(targets, paths, effective, declared)
+        if result is not None:
+            return result
     if all((interface.get('urpf') or {}).get('mode') == 'rx' for _, interface in targets):
-        if _qualified(context, 'interface_urpf'):
+        if _qualified(context, 'interface_urpf') and _qualified(context, 'interface_addresses'):
             return S.PASS, paths, (
                 'Strict uRPF is configured on every declared non-Loopback IPv4 L3 interface, '
                 'which covers any external/high-risk interface within that configured superset')
@@ -350,3 +357,35 @@ def strict_urpf(raw, context=None):
         'A configured NAT outside role is a topology clue where present. Strict uRPF is not configured on every declared IPv4 L3 interface, while the running-config '
         'does not identify which interfaces are external or high-risk; loose mode is not treated as strict mode')
 
+
+def _declared_urpf(targets, paths, effective, declared):
+    external = set(declared.external_interfaces or ())
+    risk = set(declared.high_risk_interfaces or ())
+    names = external | risk
+    complete = declared.interface_classification_complete is True
+    selected = [(i, row) for i, row in targets if row['name'] in names]
+    prefix = (f"Declared {'complete' if complete else 'partial'} classification: "
+              f"{len(external)} external, {len(risk)} high-risk. IPv4 target count: {len(selected)}. ")
+    proof = [['interfaces', str(i), key] for i, _ in selected for key in ('name', 'ipv4')]
+    proof.extend(['interfaces', str(i), 'urpf', 'mode'] for i, _ in selected)
+    observed = effective.observed_platform
+    if ((observed and observed.conflict) or not (effective.software_version or '').startswith('15.')
+            or not effective.qualifies(family='interface_addresses', platforms=('ios',))):
+        return S.NEEDS_REVIEW, proof or paths, prefix + 'IOS 15 or configured IPv4 inventory not qualified.'
+    if complete and not names:
+        return S.NOT_APPLICABLE, paths, prefix + 'No external or high-risk interface declared.'
+    # IOS 15 supplies family-wide coverage. A rejected rewrite cannot be
+    # attributed safely to one port, so it blocks inference on every port.
+    if not effective.qualifies(family='interface_urpf'):
+        return S.NEEDS_REVIEW, proof or paths, prefix + 'Interface uRPF command coverage is incomplete.'
+    modes = [(row.get('urpf') or {}).get('mode') for _, row in selected]
+    warning = ' Configured mode only. Check asymmetric routing before remediation.'
+    if any(mode in (None, 'any') for mode in modes):
+        return S.FAIL, proof, prefix + 'A confirmed target lacks strict rx (absent or loose).' + warning
+    if len(selected) != len(names):
+        return S.NEEDS_REVIEW, proof or paths, prefix + 'An interface lacks eligible IPv4 evidence.'
+    if complete and selected and all(mode == 'rx' for mode in modes):
+        return S.PASS, proof, prefix + 'Strict rx configured on every confirmed target.' + warning
+    if all((row.get('urpf') or {}).get('mode') == 'rx' for _, row in targets):
+        return None  # Preserve the qualified superset proof for partial declarations.
+    return S.NEEDS_REVIEW, proof or paths, prefix + 'Classification or strict mode unresolved.'

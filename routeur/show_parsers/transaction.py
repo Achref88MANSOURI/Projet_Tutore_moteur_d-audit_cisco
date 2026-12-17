@@ -1,5 +1,6 @@
 """Private operation-bound projection, constructed exclusively from raw inputs."""
 from dataclasses import dataclass, field
+import hashlib
 import hmac
 import secrets
 
@@ -11,6 +12,32 @@ from .needs import evidence_needs
 from .preflight import normalize_captures
 
 
+class ContextError(ValueError):
+    """Invalid user selections. Never echo a supplied name or configuration."""
+
+
+def bind_context(document, context, source_text, completeness):
+    # A correlation key only. Proof still comes from the sealed producer.
+    snapshot = hashlib.sha256(source_text.encode('utf-8')).hexdigest()
+    if context.snapshot_id is not None and context.snapshot_id != snapshot:
+        raise ContextError('Stale security context')
+    interfaces = document.get('interfaces') or ()
+    selected = set(context.external_interfaces or ()) | set(context.high_risk_interfaces or ())
+    # Preserve the historical transport of opaque hints on an unknown source
+    # without any inventory. These hints cannot participate in a verdict.
+    if selected and not interfaces and completeness == 'unknown' and context.snapshot_id is None and (
+            context.interface_classification_complete is None):
+        return context
+    if selected or context.interface_classification_complete is not None:
+        if not context.snapshot_id:
+            raise ContextError('A bound interface inventory is required')
+        names = [row['name'] for row in interfaces]
+        canonical = {''.join(name.split()).casefold() for name in names}
+        if not names or len(canonical) != len(names) or not selected.issubset(names):
+            raise ContextError('Unknown or ambiguous interface')
+    return context.model_copy(update={'snapshot_id': snapshot})
+
+
 @dataclass(frozen=True, repr=False)
 class OperationalTransaction:
     _configuration: ConfigurationEvidence
@@ -19,7 +46,8 @@ class OperationalTransaction:
     _mac: bytes = field(repr=False)
 
     @classmethod
-    def from_raw(cls, document, configuration, request: SupplementInput, report=None, reason_codes=None, *, registry=None):
+    def from_raw(cls, document, configuration, request: SupplementInput, report=None, reason_codes=None, *, registry=None,
+                 source_text=None, completeness='unknown'):
         if not isinstance(configuration, ConfigurationEvidence) or not configuration.valid_for(
                 document, operation_id=configuration.operation_id):
             raise ValueError('Invalid configuration transaction')
@@ -32,6 +60,14 @@ class OperationalTransaction:
                 raise ValueError('Invalid XE17 observation registry')
         request.check_size()
         context = request.security_context or SecurityContext()
+        if configuration.declared_os_family != 'ios' and request.security_context is not None:
+            raise ContextError('IOS context requires IOS')
+        if configuration.declared_os_family == 'ios':
+            if source_text is not None:
+                context = bind_context(document, context, source_text, completeness)
+            elif context.snapshot_id or context.interface_classification_complete is not None or (
+                    context.external_interfaces or context.high_risk_interfaces):
+                raise ContextError('Missing configuration snapshot')
         hostname = document.get('system', {}).get('identity', {}).get('hostname')
         bundle = OperationalEvidenceV1(
             operation_id=configuration.operation_id, security_context=context,

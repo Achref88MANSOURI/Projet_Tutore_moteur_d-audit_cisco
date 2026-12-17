@@ -56,7 +56,7 @@ def test_cli_exports_matching_statuses_and_policy_restriction(tmp_path):
     assert main(args) == 0
     with ZipFile(next((tmp_path / 'out').glob('Audit_*.zip'))) as archive:
         assert archive.testzip() is None
-        assert set(archive.namelist()) == {'normalized.json', 'audit.json', 'report.html'}
+        assert set(archive.namelist()) == {'normalized.json', 'audit.json', 'report.html', 'report.json'}
         audit = json.loads(archive.read('audit.json'))
         html = archive.read('report.html').decode()
         assert all(secret not in archive.read(member) for member in archive.namelist()

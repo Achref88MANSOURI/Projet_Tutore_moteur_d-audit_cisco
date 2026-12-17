@@ -172,7 +172,7 @@ def test_cli_normalize_audit_json_html_zip_are_protected(tmp_path):
     archive_path=next(out.glob('*.zip'))
     assert secret not in archive_path.name
     with ZipFile(archive_path) as archive:
-        assert {'normalized.json','audit.json','report.html'}==set(archive.namelist())
+        assert {'normalized.json','audit.json','report.html', 'report.json'}==set(archive.namelist())
         for name in archive.namelist():assert secret.encode() not in archive.read(name)
     from cli import normalize as public_normalize
     assert secret not in json.dumps(public_normalize(raw,os_family='junos'))

@@ -1,6 +1,6 @@
 """Dependencies of the static predicates and impact of structural anomalies."""
 
-from . import audit_v14
+from . import audit_v14, audit_v15
 
 DEPENDENCIES = {
     760: ('system/login-control/ssh',),
@@ -49,6 +49,7 @@ DEPENDENCIES = {
 DEPENDENCIES[830] = DEPENDENCIES[827] + ('router/interface', 'service/vprn/interface', 'service/vprn/network-interface')
 DEPENDENCIES[856] = DEPENDENCIES[890] = DEPENDENCIES[827]
 DEPENDENCIES.update(audit_v14.DEPENDENCIES)
+DEPENDENCIES.update(audit_v15.DEPENDENCIES)
 
 # Scope of the existing static predicates. Mandatory targets remain applicable
 # when absent. Operational and topology-dependent branches may still require review.
@@ -92,6 +93,26 @@ BLOCKING_CODES = {'GROUP_INHERITANCE_UNRESOLVED', 'AMBIGUOUS_NAMESPACE_ALIAS', '
                   'DUPLICATE_LIST_IDENTITY', 'EXPECTED_LIST_SHAPE', 'EXPECTED_LIST_ENTRY_OBJECT',
                   'EXPECTED_CONTAINER_SHAPE', 'INVALID_LIST_IDENTITY'}
 CONDITIONAL_TARGET.update(audit_v14.CONDITIONAL)
+CONDITIONAL_TARGET.update(audit_v15.CONDITIONAL)
+
+# A sibling at one of these boundaries cannot change the target's result.
+# Malformed shared definitions still block the checks that depend on them.
+LOCAL_TARGETS = {
+    766: (('system', 'security', 'user-params', 'local-user', 'user'),),
+    779: (('log', 'syslog'),),
+    780: (('system', 'security', 'user-params', 'local-user', 'user'),),
+    825: (('service', 'vpls'),),
+    842: (('service', 'vpls'), ('service', 'vpls', 'sap'), ('router', 'interface'),
+          ('service', 'vprn'), ('service', 'vprn', 'interface'), ('service', 'vprn', 'interface', 'sap'),
+          ('service', 'vprn', 'network-interface')),
+    901: (('service', 'vprn'),),
+    910: (('service', 'vpls'), ('service', 'vpls', 'sap')),
+}
+
+
+def pointer_parts(path):
+    return tuple(part.replace('~1', '/').replace('~0', '~').removeprefix('nokia-conf:')
+                 for part in path.split('/')[2:])
 
 
 def impacted_rules(diagnostics):
@@ -101,11 +122,49 @@ def impacted_rules(diagnostics):
         if code not in BLOCKING_CODES:
             continue
         for path in diagnostic['paths']:
-            parts = tuple(part.removeprefix('nokia-conf:') for part in path.split('/')[2:] if not part.isdecimal())
+            parts = tuple(part for part in pointer_parts(path) if not part.isdecimal())
             for rule, dependencies in DEPENDENCIES.items():
                 if any(overlaps(parts, tuple(dependency.split('/'))) for dependency in dependencies):
                     impacts.setdefault(rule, []).append({'code': code, 'path': path})
     return impacts
+
+
+def apply_blockers(rule, checks, blockers):
+    if not blockers:
+        return checks
+    target_paths = LOCAL_TARGETS.get(rule, ())
+    covered = set()
+    result = []
+    reason = 'Structural ambiguity or unresolved inheritance in a dependency'
+    for item in checks:
+        scope = item.get('resolution', {}).get('scope', item.get('scope'))
+        target = pointer_parts(scope) if scope else ()
+        affected = []
+        for index, blocker in enumerate(blockers):
+            branch = pointer_parts(blocker['path'])
+            sibling = independent_sibling(target, branch, target_paths)
+            if not sibling:
+                affected.append(blocker)
+                covered.add(index)
+        result.append(dict(item, status='NEEDS_REVIEW', candidate_status=item['status'],
+                           blockers=affected, reason=reason, decision_category='TECHNICAL_BLOCKER')
+                      if affected else item)
+    unrepresented = [item for index, item in enumerate(blockers) if index not in covered]
+    if unrepresented:
+        result.append(dict(status='NEEDS_REVIEW', evidence=[item['path'] for item in unrepresented],
+                           blockers=unrepresented, reason=reason, decision_category='TECHNICAL_BLOCKER'))
+    return result
+
+
+def independent_sibling(target, branch, boundaries):
+    for index, (left, right) in enumerate(zip(target, branch)):
+        if left == right:
+            continue
+        if not (left.isdecimal() and right.isdecimal()):
+            return False
+        parent = tuple(part for part in target[:index] if not part.isdecimal())
+        return parent in boundaries
+    return False
 
 
 def overlaps(left, right):

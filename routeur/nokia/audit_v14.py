@@ -2,8 +2,8 @@
 from dataclasses import replace
 import re
 
-from .core import pointer, schema_path
-from .resolution import (UNOBSERVED, absence, address, check, effective, identity_index,
+from .core import pointer
+from .resolution import (UNOBSERVED, absence, address, check, effective, identity_index, read_effective,
                          not_applicable, read, reference_to, rows)
 
 SSH_EMPTY = 'NOK-HARD-SSH-EMPTY'
@@ -72,7 +72,7 @@ CONDITIONAL = {
 
 
 def resolved(obj, path, parts, valid):
-    return effective(read(obj, path, parts, valid=valid), default=schema_path(path + parts))
+    return read_effective(obj, path, parts, valid=valid)
 
 
 def boolean(value):
@@ -184,9 +184,10 @@ def tacplus_service(root, path, feature):
     if presence.status != 'RESOLVED':
         return check(presence, 'TACACS+ ' + feature + ' configured')
     if feature == 'accounting':
-        option = resolved(root, path, branch + ('record-type',), lambda value: value in ('start-stop', 'stop-only'))
+        option = read_effective(root, path, branch + ('record-type',), presence=branch,
+                                valid=lambda value: value in ('start-stop', 'stop-only'))
     else:
-        option = resolved(root, path, branch + ('use-priv-lvl',), boolean)
+        option = read_effective(root, path, branch + ('use-priv-lvl',), presence=branch, valid=boolean)
     return with_context(check(option, 'Valid TACACS+ ' + feature + ' mode', lambda _: True, observed=True), presence)
 
 
@@ -252,6 +253,27 @@ def valid_rd(value):
     return 1 <= asn <= 4294967295 and assigned <= (4294967295 if asn <= 65535 else 65535)
 
 
+def automatic_rd(root, path, rd):
+    pool = ('service', 'system', 'bgp-auto-rd-range')
+    def number(value):
+        return type(value) is int and 1 <= value <= 65535
+
+    host = read(root, path, pool + ('ip-address',), valid=lambda value: getattr(address(value), 'version', None) == 4)
+    start = read(root, path, pool + ('community-value', 'start'), valid=number)
+    end = read(root, path, pool + ('community-value', 'end'), valid=number)
+    paths = rd.paths + host.paths + start.paths + end.paths
+    invalid = next((item for item in (host, start, end) if item.status in ('INVALID', 'AMBIGUOUS')), None)
+    if invalid is not None:
+        return replace(rd, status=invalid.status, value=None, paths=paths,
+                       reason='Automatic RD pool contains an invalid or ambiguous value')
+    if start.status == end.status == 'RESOLVED' and start.value > end.value:
+        return replace(rd, status='INVALID', value=None, paths=paths, reason='Automatic RD pool bounds are reversed')
+    reason = ('Configured automatic RD pool is valid; the allocated RD is unobserved'
+              if all(item.status == 'RESOLVED' for item in (host, start, end))
+              else 'Automatic RD pool configuration or its effective defaults are incomplete')
+    return replace(rd, status='UNKNOWN', value=None, paths=paths, reason=reason)
+
+
 def route_distinguishers(root, path):
     for service, target in rows(root, path, VPRNS):
         mpls = resolved(service, target, MPLS + ('admin-state',), admin_state)
@@ -268,7 +290,7 @@ def route_distinguishers(root, path):
             continue
         rd = effective(read(service, target, MPLS + ('route-distinguisher',), valid=valid_rd), required=True)
         if rd.value == 'auto-rd':
-            rd = replace(rd, status='UNKNOWN', value=None, reason='Automatic RD pool and allocation require qualification')
+            rd = automatic_rd(root, path, rd)
         yield with_context(check(replace(rd, reference=rd.reference or RD_REFERENCE), 'Valid configured MPLS IP-VPN RD',
                                  lambda _: True, observed=True), mpls, admin)
 

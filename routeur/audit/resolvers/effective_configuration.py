@@ -13,6 +13,7 @@ from typing import Any
 from .routing_common import Authentication, Key, Property, Relation, Scope
 from .terminal_lines import ObservedPlatform, TerminalInventory, resolve_platform, resolve_terminals
 from .snmp import SNMPInventory, resolve_snmp
+from schemas.operational_evidence_v1 import SecurityContext
 from .rsa_ssh import RSASSHContext, resolve_rsa_ssh
 from schemas.operational_evidence_v1 import Capture
 
@@ -47,6 +48,7 @@ class EffectiveConfiguration:
     software_version: str | None = None
     tty: TerminalInventory | None = None
     observed_platform: ObservedPlatform | None = None
+    security_context: SecurityContext | None = None
     snmp: SNMPInventory | None = None
     operational_qualified: bool = False
     rsa_ssh: RSASSHContext | None = None
@@ -91,6 +93,7 @@ class EffectiveConfiguration:
             software_version=(document.get('device') or {}).get('software_version'),
             tty=tty,
             observed_platform=observed_platform,
+            security_context=bundle.security_context if operational_qualified and platform_family == 'ios' else None,
             snmp=snmp,
             rsa_ssh=rsa_ssh,
             operational_qualified=operational_qualified,

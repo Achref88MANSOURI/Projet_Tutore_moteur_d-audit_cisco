@@ -153,7 +153,7 @@ def test_opaque_cli_json_html_zip_before_harness(tmp_path):
     archive_path = next((tmp_path / 'out').glob('*.zip'))
     assert SECRET not in archive_path.name
     with ZipFile(archive_path) as archive:
-        assert set(archive.namelist()) == {'normalized.json', 'audit.json', 'report.html'}
+        assert set(archive.namelist()) == {'normalized.json', 'audit.json', 'report.html', 'report.json'}
         for name in archive.namelist():
             assert SECRET.encode() not in archive.read(name)
             assert escape(SECRET).encode() not in archive.read(name)
