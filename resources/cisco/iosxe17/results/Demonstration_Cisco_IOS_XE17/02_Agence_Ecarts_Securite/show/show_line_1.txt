@@ -1,0 +1,8 @@
+XE17-LAB-08#show line 1
+Tty Line Typ Tx/Rx A Modem Roty AccO AccI Uses Noise Overruns Int
+AUX0 1 AUX 9600/9600 - - - - - 0 0 0/0 -
+
+Line 1, Location: "", Type: ""
+Timeouts:      Idle EXEC    Idle Session   Modem Answer  Session Dispatch
+               never        never          none          not set
+XE17-LAB-08#

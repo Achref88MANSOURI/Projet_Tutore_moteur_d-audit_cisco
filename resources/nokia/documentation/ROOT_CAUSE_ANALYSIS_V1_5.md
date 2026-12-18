@@ -1,0 +1,11 @@
+# Causes racines et corrections Nokia V1.5
+
+Sur la baseline `25c61b4`, un VPLS sans limite FDB et une seconde entrée VPLS mal formée produisent NEEDS_REVIEW pour CFG-825. Le diagnostic global masquait un FAIL indépendant. Le nouveau test importe le JSON brut et prouve que le FAIL et le diagnostic coexistent. À l’inverse, deux entrées VPLS portant la même identité rendent ambiguë la preuve de chacune. L’inventaire cite désormais les deux occurrences. [Tests](../../tests/test_nokia_v15.py)
+
+`read_collection()` distingue omission, liste vide, liste mal formée et liste observée. Les références utilisent des clés simples ou composites typées. Un appelant peut établir une absence confirmée dans une collection qualifiée sous le contrat d’entrée. Les indices natifs permettent de localiser les blocages des prédicats dont la preuve relève d’un seul objet. Les règles interobjets conservent un blocage prudent tant que leur chaîne de preuve ne permet pas une localisation. [Résolution](../../nokia/resolution.py) · [Diagnostics](../../nokia/audit_scope.py)
+
+La résolution distingue l’activation d’un conteneur de présence de la valeur par défaut d’une feuille. Les groupes peuvent fournir les conteneurs TACACS+ qualifiés et leurs feuilles. Le rapport conserve les chemins du groupe et de son application. Les créations génériques d’entrées, les sélecteurs complexes et les listes ordonnées restent à traiter. [Groupes Nokia 25.7](https://documentation.nokia.com/sr/25-7/7x50-shared/md-cli-user/edit-configuration.html)
+
+Les nouveaux résolveurs tiennent notamment compte de trois distinctions documentées. Une liste de sources SNMP contient des adresses d’hôtes. Le port UDP Syslog explicite est incompatible avec un profil TLS. La réception du signal de fin de LIB LDP peut écourter une temporisation configurée. [SNMP](https://documentation.nokia.com/sr/25-7/7x50-shared/system-management/snmp.html) · [Syslog TLS](https://documentation.nokia.com/sr/25-7/7x50-shared/system-management/event-account-logs.html) · [Temporisation IGP/LDP](https://documentation.nokia.com/sr/25-7/7750-sr/cli-books/classic-cli-command-reference/classic-l-commands-l2-1.html)
+
+[Matrice par chantier](ROOT_CAUSE_RESOLUTION_MATRIX.csv) · [Registre YANG](YANG_SCHEMA_REGISTER.json)

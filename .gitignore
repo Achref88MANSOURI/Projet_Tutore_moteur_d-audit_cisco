@@ -16,3 +16,33 @@ test_results/
 results_complete/
 
 /test/
+
+# Private evidence and migration records
+/resources/private/
+/resources/manifests/REPOSITORY_INVENTORY.csv
+/resources/manifests/MIGRATION_MAP.csv
+
+# Local campaigns moved without changing publication status
+/resources/nokia/results/nokia_batch_results/20261215_204113/
+/resources/nokia/results/nokia_batch_results/20261215_210517/
+/resources/nokia/results/nokia_batch_results/20261215_212118.zip
+/resources/nokia/results/nokia_batch_results/20261215_212118/
+/resources/nokia/results/nokia_batch_results/20261215_213238/
+/resources/nokia/results/nokia_batch_results/20261215_214949/
+/resources/nokia/results/nokia_batch_results/20261215_220120.zip
+/resources/nokia/results/nokia_batch_results/20261215_220120/
+/resources/nokia/results/nokia_batch_results/20261216_001848_079169.zip
+/resources/nokia/results/nokia_batch_results/20261216_001848_079169/
+/resources/nokia/results/nokia_batch_results/20261216_010529_374593.zip
+/resources/nokia/results/nokia_batch_results/20261216_010529_374593/
+/resources/nokia/results/nokia_batch_results/20261216_020534_084060.zip
+/resources/nokia/results/nokia_batch_results/20261216_020534_084060/
+/resources/tests/**/_tmp*/
+/resources/**/.coverage
+/resources/**/*.pem
+/resources/**/*.key
+/resources/**/*.pfx
+/resources/**/*.p12
+/resources/**/*.keystore
+/resources/**/*.jks
+/resources/**/.phase4-tools/

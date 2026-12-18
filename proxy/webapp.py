@@ -36,7 +36,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path=='/api/health': return self.reply(200,{'status':'ok','ttp_available':importlib.util.find_spec('ttp') is not None,'benchmark':'3.1.0'})
         if self.path=='/api/catalog': return self.send_data(200,(BASE/'nginx_proxy/audit/catalog.json').read_bytes())
         if self.path.startswith('/api/example/') and self.path.split('/')[-1] in DEMOS:
-            name=self.path.split('/')[-1]; return self.reply(200,{'configuration':(BASE/'corpus/audit'/f'{name}.conf').read_text(encoding='utf-8')})
+            name=self.path.split('/')[-1]; return self.reply(200,{'configuration':(BASE.parent/'resources/nginx/corpus/audit'/f'{name}.conf').read_text(encoding='utf-8')})
         return self.reply(404,{'error':'Route inconnue.'})
     def do_POST(self):
         if not self.allowed(): return self.reply(403,{'error':'Origine non autorisée.'})

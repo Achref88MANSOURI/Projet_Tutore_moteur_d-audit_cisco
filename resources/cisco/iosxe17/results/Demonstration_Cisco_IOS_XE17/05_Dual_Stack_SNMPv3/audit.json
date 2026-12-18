@@ -1,0 +1,3784 @@
+{
+  "engine_version": "0.2.0",
+  "contract_version": "1.0.0",
+  "profile": {
+    "cis_enabled": true,
+    "name": "CIS IOS XE 17 v2.2.2 Level 1 + Level 2",
+    "benchmark_id": "CIS_IOS_XE_17_V2_2_2",
+    "benchmark_version": "2.2.2",
+    "level_1_enabled": true,
+    "level_2_enabled": true,
+    "cumulative": true,
+    "eligible_level_1_controls": 75,
+    "eligible_level_2_controls": 9,
+    "configuration_source": "running_config_all",
+    "source_origin": "command_echo",
+    "source_completeness": "complete",
+    "source_default_origin": "not_distinguished",
+    "source_diagnostics": "none",
+    "analysis_revision": "sha256:1065f78e368f68580df77b9d2f1d26377b2f8daf8661ef0a2cd0a59e0f694f9f"
+  },
+  "findings": [
+    {
+      "check_id": "CIS-1.1.1",
+      "title": "Enable 'aaa new-model'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-1.1.2",
+      "title": "Enable 'aaa authentication login'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-1.1.3",
+      "title": "Enable 'aaa authentication enable default'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-1.1.4",
+      "title": "Set 'login authentication for 'line vty'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-1.1.5",
+      "title": "Set 'login authentication for 'ip http'",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-1.1.6",
+      "title": "Set 'aaa accounting' to log all privileged use commands using 'commands 15'",
+      "status": "FAIL",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-1.1.7",
+      "title": "Set 'aaa accounting connection'",
+      "status": "FAIL",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-1.1.8",
+      "title": "Set 'aaa accounting exec'",
+      "status": "FAIL",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-1.1.9",
+      "title": "Set 'aaa accounting network'",
+      "status": "FAIL",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-1.1.10",
+      "title": "Set 'aaa accounting system'",
+      "status": "FAIL",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-1.2.1",
+      "title": "Set 'privilege 1' for local users",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-1.2.2",
+      "title": "Set 'transport input ssh' for 'line vty' connections",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-1.2.3",
+      "title": "Set 'no exec' for 'line aux 0'",
+      "status": "NOT_APPLICABLE",
+      "applicability": "NOT_APPLICABLE"
+    },
+    {
+      "check_id": "CIS-1.2.4",
+      "title": "Create 'access-list' for use with 'line vty'",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-1.2.5",
+      "title": "Set 'access-class' for 'line vty'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-1.2.6",
+      "title": "Set 'exec-timeout' to less than or equal to 10 minutes for 'line aux 0'",
+      "status": "NOT_APPLICABLE",
+      "applicability": "NOT_APPLICABLE"
+    },
+    {
+      "check_id": "CIS-1.2.7",
+      "title": "Set 'exec-timeout' to less than or equal to 10 minutes 'line console 0'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-1.2.8",
+      "title": "Set 'exec-timeout' to less than or equal to 10 minutes 'line vty'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-1.2.9",
+      "title": "Set 'http Secure-server' limit",
+      "status": "FAIL",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-1.2.10",
+      "title": "Set 'exec-timeout' to less than or equal to 10 min on 'ip http'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-1.3.1",
+      "title": "Set the 'banner-text' for 'banner exec'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-1.3.2",
+      "title": "Set the 'banner-text' for 'banner login'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-1.3.3",
+      "title": "Set the 'banner-text' for 'banner motd'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-1.3.4",
+      "title": "Set the 'banner-text' for 'webauth banner'",
+      "status": "FAIL",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-1.4.1",
+      "title": "Set 'password' for 'enable secret'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-1.4.2",
+      "title": "Enable 'service password-encryption'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-1.4.3",
+      "title": "Set 'username secret' for all local users",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-1.5.1",
+      "title": "Set 'no snmp-server' to disable SNMP when unused",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-1.5.2",
+      "title": "Unset 'private' for 'snmp-server community'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-1.5.3",
+      "title": "Unset 'public' for 'snmp-server community'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-1.5.4",
+      "title": "Do not set 'RW' for any 'snmp-server community'",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-1.5.5",
+      "title": "Set the ACL for each 'snmp-server community'",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-1.5.6",
+      "title": "Create an 'access-list' for use with SNMP",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-1.5.7",
+      "title": "Set 'snmp-server host' when using SNMP",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-1.5.8",
+      "title": "Set 'snmp-server enable traps snmp'",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-1.5.9",
+      "title": "Set 'priv' for each 'snmp-server group' using SNMPv3",
+      "status": "FAIL",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-1.5.10",
+      "title": "Require 'aes 128' as minimum for 'snmp-server user' when using SNMPv3",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-2.1.1.1.1",
+      "title": "Set the 'hostname'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-2.1.1.1.2",
+      "title": "Set the 'ip domain-name'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-2.1.1.1.3",
+      "title": "Set 'modulus' to greater than or equal to 2048 for 'crypto key generate rsa'",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-2.1.1.1.4",
+      "title": "Set 'seconds' for 'ip ssh timeout' for 60 seconds or less",
+      "status": "FAIL",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-2.1.1.1.5",
+      "title": "Set maximum value for 'ip ssh authentication-retries'",
+      "status": "FAIL",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-2.1.1.2",
+      "title": "Set version 2 for 'ip ssh version'",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-2.1.2",
+      "title": "Set 'no cdp run'",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-2.1.3",
+      "title": "Set 'no ip bootp server'",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-2.1.4",
+      "title": "Set 'no service dhcp'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-2.1.5",
+      "title": "Set 'service tcp-keepalives-in'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-2.1.6",
+      "title": "Set 'service tcp-keepalives-out'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-2.1.7",
+      "title": "Set 'no service pad'",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-2.2.1",
+      "title": "Set 'logging enable'",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-2.2.2",
+      "title": "Set 'buffer size' for 'logging buffered'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-2.2.3",
+      "title": "Set 'logging console critical'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-2.2.4",
+      "title": "Set IP address for 'logging host'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-2.2.5",
+      "title": "Set 'logging trap informational'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-2.2.6",
+      "title": "Set 'service timestamps debug datetime'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-2.2.7",
+      "title": "Set 'logging source interface'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-2.2.8",
+      "title": "Set 'login success/failure logging'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-2.3.1.1",
+      "title": "Set 'ntp authenticate'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-2.3.1.2",
+      "title": "Set 'ntp authentication-key'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-2.3.1.3",
+      "title": "Set the 'ntp trusted-key'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-2.3.1.4",
+      "title": "Set 'key' for each 'ntp server'",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-2.3.2",
+      "title": "Set 'ip address' for 'ntp server'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-2.4.1",
+      "title": "Create a single 'interface loopback'",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-2.4.2",
+      "title": "Set AAA 'source-interface'",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-2.4.3",
+      "title": "Set 'ntp source' to Loopback Interface",
+      "status": "PASS",
+      "applicability": "APPLICABLE"
+    },
+    {
+      "check_id": "CIS-2.4.4",
+      "title": "Set 'ip tftp source-interface' to the Loopback Interface",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-3.1.1",
+      "title": "Set 'no ip source-route'",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-3.1.2",
+      "title": "Set 'no ip proxy-arp'",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-3.1.3",
+      "title": "Set 'no interface tunnel'",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-3.1.4",
+      "title": "Set 'ip verify unicast source reachable-via'",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-3.2.1",
+      "title": "Set 'ip access-list extended' to Forbid Private Source Addresses from External Networks",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-3.2.2",
+      "title": "Set inbound 'ip access-group' on the External Interface",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-3.3.1.1",
+      "title": "Set 'key chain'",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-3.3.1.2",
+      "title": "Set 'key'",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-3.3.1.3",
+      "title": "Set 'key-string'",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-3.3.1.4",
+      "title": "Set 'address-family ipv4 autonomous-system'",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-3.3.1.5",
+      "title": "Set 'af-interface default'",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-3.3.1.6",
+      "title": "Set 'authentication key-chain'",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-3.3.1.7",
+      "title": "Set 'authentication mode md5'",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-3.3.1.8",
+      "title": "Set 'ip authentication key-chain eigrp'",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-3.3.1.9",
+      "title": "Set 'ip authentication mode eigrp'",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-3.3.2.1",
+      "title": "Set 'authentication message-digest' for OSPF area",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-3.3.2.2",
+      "title": "Set 'ip ospf message-digest-key md5'",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    },
+    {
+      "check_id": "CIS-3.3.3.1",
+      "title": "Set 'neighbor password'",
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN"
+    }
+  ],
+  "counts": {
+    "PASS": 35,
+    "FAIL": 10,
+    "NOT_APPLICABLE": 2,
+    "NEEDS_REVIEW": 37
+  },
+  "execution_counts": {
+    "EXECUTED": 51,
+    "NO_EVALUATOR": 0,
+    "MANUAL": 33
+  },
+  "compliance_notice": "XE17 v2.2.2 configured assessment only. Manual controls are retained for review. Device identity, effective defaults, operational state and CIS certification are not established. Manual observation origin and freshness remain unverified. Capture times need not coincide; version qualifies platform and hostname, not the observation date.",
+  "scope": {
+    "version": "1.0.0",
+    "scope_id": "CIS_IOS_XE_17_V2_2_2_ENRICHED",
+    "catalog_controls": 84,
+    "eligible_controls": 84,
+    "evaluator_controls": 51,
+    "excluded_controls": [],
+    "executed_controls": 51,
+    "unevaluated_automatic_controls": 0,
+    "manual_controls": 33,
+    "input_completeness": "complete",
+    "platform_family": "iosxe"
+  },
+  "technical_findings": [
+    {
+      "check_id": "CIS-1.2.1",
+      "assessment": "Manual",
+      "observation": "All local account declarations in the qualified inventory explicitly select privilege 1.",
+      "evidence": [
+        {
+          "json_pointer": "/system/aaa/local_users/0/privilege_level",
+          "observed_value": 1
+        }
+      ],
+      "operational_sources": [],
+      "result": {
+        "status": "PASS",
+        "scope": "Local account privilege declarations",
+        "applicability": "APPLICABLE",
+        "source": "configuration",
+        "reason": "All local account declarations in the qualified inventory explicitly select privilege 1.",
+        "limitations": [
+          "Official manual assessment requires auditor review."
+        ],
+        "evidence": [
+          {
+            "json_pointer": "/system/aaa/local_users/0/privilege_level",
+            "observed_value": 1
+          }
+        ],
+        "operational_sources": []
+      }
+    },
+    {
+      "check_id": "CIS-1.2.4",
+      "assessment": "Manual",
+      "observation": "Local VTY inspection found 0 interval(s) without an inbound binding and 0 unresolved ACL reference(s). Approved administration sources and effective filtering require manual review.",
+      "evidence": [
+        {
+          "json_pointer": "/system/management/lines/1/name",
+          "observed_value": "vty 0 4"
+        },
+        {
+          "json_pointer": "/system/management/lines/1/access_classes/0/name",
+          "observed_value": "ADMIN-14"
+        },
+        {
+          "json_pointer": "/security/acls/0/name",
+          "observed_value": "ADMIN-14"
+        },
+        {
+          "json_pointer": "/system/management/lines/2/name",
+          "observed_value": "vty 5 15"
+        },
+        {
+          "json_pointer": "/system/management/lines/2/access_classes/0/name",
+          "observed_value": "ADMIN-14"
+        }
+      ],
+      "operational_sources": [],
+      "result": {
+        "status": "NEEDS_REVIEW",
+        "scope": "Configured VTY ACL definitions and associations",
+        "applicability": "APPLICABLE",
+        "source": "configuration",
+        "reason": "Local VTY inspection found 0 interval(s) without an inbound binding and 0 unresolved ACL reference(s). Approved administration sources and effective filtering require manual review.",
+        "limitations": [
+          "Official manual assessment requires auditor review.",
+          "Authorized source policy and effective access require separate evidence."
+        ],
+        "evidence": [
+          {
+            "json_pointer": "/system/management/lines/1/name",
+            "observed_value": "vty 0 4"
+          },
+          {
+            "json_pointer": "/system/management/lines/1/access_classes/0/name",
+            "observed_value": "ADMIN-14"
+          },
+          {
+            "json_pointer": "/security/acls/0/name",
+            "observed_value": "ADMIN-14"
+          },
+          {
+            "json_pointer": "/system/management/lines/2/name",
+            "observed_value": "vty 5 15"
+          },
+          {
+            "json_pointer": "/system/management/lines/2/access_classes/0/name",
+            "observed_value": "ADMIN-14"
+          }
+        ],
+        "operational_sources": []
+      }
+    },
+    {
+      "check_id": "CIS-1.2.5",
+      "assessment": "Automated",
+      "observation": "Supplementary IPv6 VTY inspection. Every configured VTY interval has a qualified inbound ipv6 access-class resolving to the corresponding ACL. Authorized sources and filtering policy are assessed separately. Reachability over IPv6 is undetermined.",
+      "evidence": [
+        {
+          "json_pointer": "/system/management/lines/1/name",
+          "observed_value": "vty 0 4"
+        },
+        {
+          "json_pointer": "/system/management/lines/1/access_classes/0/name",
+          "observed_value": "ADMIN-14"
+        },
+        {
+          "json_pointer": "/security/acls/0/name",
+          "observed_value": "ADMIN-14"
+        },
+        {
+          "json_pointer": "/system/management/lines/2/name",
+          "observed_value": "vty 5 15"
+        },
+        {
+          "json_pointer": "/system/management/lines/2/access_classes/0/name",
+          "observed_value": "ADMIN-14"
+        }
+      ],
+      "operational_sources": []
+    },
+    {
+      "check_id": "CIS-1.5.1",
+      "assessment": "Manual",
+      "observation": "SNMP agent is reported enabled. Its business need is undetermined.",
+      "evidence": [],
+      "operational_sources": [
+        "capture-1",
+        "capture-15"
+      ],
+      "result": {
+        "status": "NEEDS_REVIEW",
+        "scope": "Observed SNMP agent state",
+        "applicability": "APPLICABLE",
+        "source": "observation",
+        "reason": "SNMP agent is reported enabled. Its business need is undetermined.",
+        "limitations": [
+          "A business declaration is needed to assess whether SNMP is required.",
+          "Official manual assessment requires auditor review."
+        ],
+        "evidence": [],
+        "operational_sources": [
+          "capture-1",
+          "capture-15"
+        ]
+      }
+    },
+    {
+      "check_id": "CIS-1.5.4",
+      "assessment": "Manual",
+      "observation": "All community permission declarations in the qualified inventory are read-only.",
+      "evidence": [
+        {
+          "json_pointer": "/system/snmp/communities/0/access",
+          "observed_value": "ro"
+        }
+      ],
+      "operational_sources": [],
+      "result": {
+        "status": "PASS",
+        "scope": "Persistent SNMP community access declarations",
+        "applicability": "APPLICABLE",
+        "source": "configuration",
+        "reason": "All community permission declarations in the qualified inventory are read-only.",
+        "limitations": [
+          "Official manual assessment requires auditor review.",
+          "Effective access and authorized stations require separate evidence."
+        ],
+        "evidence": [
+          {
+            "json_pointer": "/system/snmp/communities/0/access",
+            "observed_value": "ro"
+          }
+        ],
+        "operational_sources": []
+      }
+    },
+    {
+      "check_id": "CIS-1.5.5",
+      "assessment": "Manual",
+      "observation": "1 of 1 references match an ACL of the same address family. 0 represented community declaration(s) explicitly lack a source ACL. Scope and source policy require review.",
+      "evidence": [],
+      "operational_sources": [],
+      "result": {
+        "status": "NEEDS_REVIEW",
+        "scope": "Configured SNMP community ACL relationships",
+        "applicability": "APPLICABLE",
+        "source": "configuration",
+        "reason": "1 of 1 references match an ACL of the same address family. 0 represented community declaration(s) explicitly lack a source ACL. Scope and source policy require review.",
+        "limitations": [
+          "Official manual assessment requires auditor review.",
+          "Authorized sources, ACL syntax equivalence and effective filtering require separate evidence."
+        ],
+        "evidence": [],
+        "operational_sources": []
+      }
+    },
+    {
+      "check_id": "CIS-1.5.6",
+      "assessment": "Manual",
+      "observation": "1 of 1 references match an ACL of the same address family. 0 represented community declaration(s) explicitly lack a source ACL. Scope and source policy require review.",
+      "evidence": [],
+      "operational_sources": [],
+      "result": {
+        "status": "NEEDS_REVIEW",
+        "scope": "Configured SNMP community ACL relationships",
+        "applicability": "APPLICABLE",
+        "source": "configuration",
+        "reason": "1 of 1 references match an ACL of the same address family. 0 represented community declaration(s) explicitly lack a source ACL. Scope and source policy require review.",
+        "limitations": [
+          "Official manual assessment requires auditor review.",
+          "Authorized sources, ACL syntax equivalence and effective filtering require separate evidence."
+        ],
+        "evidence": [],
+        "operational_sources": []
+      }
+    },
+    {
+      "check_id": "CIS-1.5.10",
+      "assessment": "Manual",
+      "observation": "SNMPv3 inventory contains 1 row(s) with AES and 1 with weaker or explicitly absent privacy.",
+      "evidence": [],
+      "operational_sources": [
+        "capture-1",
+        "capture-11"
+      ],
+      "result": {
+        "status": "FAIL",
+        "scope": "SNMPv3 user privacy and inventory reconciliation",
+        "applicability": "APPLICABLE",
+        "source": "observation",
+        "reason": "SNMPv3 inventory contains 1 row(s) with AES and 1 with weaker or explicitly absent privacy.",
+        "limitations": [
+          "All observed engines are retained. Delivery and peer use require separate evidence.",
+          "Official manual assessment requires auditor review."
+        ],
+        "evidence": [],
+        "operational_sources": [
+          "capture-1",
+          "capture-11"
+        ]
+      }
+    },
+    {
+      "check_id": "CIS-2.1.1.1.3",
+      "assessment": "Manual",
+      "observation": "A general-purpose RSA row matching the configured selection has 3072 bits. Completeness is unqualified. Actual use by SSH remains subject to manual review.",
+      "evidence": [],
+      "operational_sources": [
+        "capture-1",
+        "capture-3"
+      ],
+      "result": {
+        "status": "NEEDS_REVIEW",
+        "scope": "Modulus of the configured named RSA key",
+        "applicability": "APPLICABILITY_UNKNOWN",
+        "source": "observation",
+        "reason": "A general-purpose RSA row matching the configured selection has 3072 bits. Completeness is unqualified. Actual use by SSH remains subject to manual review.",
+        "limitations": [
+          "The captures do not identify the key used by an SSH session.",
+          "Official manual assessment requires auditor review."
+        ],
+        "evidence": [],
+        "operational_sources": [
+          "capture-1",
+          "capture-3"
+        ]
+      }
+    },
+    {
+      "check_id": "CIS-2.1.1.2",
+      "assessment": "Manual",
+      "observation": "The active SSH service reports version 2.0.",
+      "evidence": [
+        {
+          "json_pointer": "/system/management/ssh/version",
+          "observed_value": 2
+        }
+      ],
+      "operational_sources": [
+        "capture-1",
+        "capture-2"
+      ],
+      "result": {
+        "status": "PASS",
+        "scope": "Observed SSH service protocol version",
+        "applicability": "APPLICABLE",
+        "source": "combined",
+        "reason": "The active SSH service reports version 2.0.",
+        "limitations": [
+          "The supplied observation has no verified device-side collection timestamp.",
+          "Official manual assessment requires auditor review."
+        ],
+        "evidence": [
+          {
+            "json_pointer": "/system/management/ssh/version",
+            "observed_value": 2
+          }
+        ],
+        "operational_sources": [
+          "capture-1",
+          "capture-2"
+        ]
+      }
+    },
+    {
+      "check_id": "CIS-2.1.2",
+      "assessment": "Manual",
+      "observation": "CDP is observed disabled globally.",
+      "evidence": [
+        {
+          "json_pointer": "/system/ip_services/cdp_enabled",
+          "observed_value": false
+        }
+      ],
+      "operational_sources": [
+        "capture-1",
+        "capture-7"
+      ],
+      "result": {
+        "status": "PASS",
+        "scope": "Global CDP service setting",
+        "applicability": "APPLICABLE",
+        "source": "combined",
+        "reason": "CDP is observed disabled globally.",
+        "limitations": [
+          "Business exceptions and interface-level CDP use require separate evidence.",
+          "Official manual assessment requires auditor review."
+        ],
+        "evidence": [
+          {
+            "json_pointer": "/system/ip_services/cdp_enabled",
+            "observed_value": false
+          }
+        ],
+        "operational_sources": [
+          "capture-1",
+          "capture-7"
+        ]
+      }
+    },
+    {
+      "check_id": "CIS-2.3.1.4",
+      "assessment": "Manual",
+      "observation": "Configuration: Each configured server has a defined trusted key with a secret witness. Remote synchronization and authentication are unverified.",
+      "evidence": [
+        {
+          "json_pointer": "/system/ntp/servers/0/address",
+          "observed_value": "10.73.14.21"
+        },
+        {
+          "json_pointer": "/system/ntp/servers/0/key_id",
+          "observed_value": 31
+        },
+        {
+          "json_pointer": "/system/ntp/authentication_keys/0/identifier",
+          "observed_value": 31
+        },
+        {
+          "json_pointer": "/system/ntp/authentication_keys/0/secret_configured",
+          "observed_value": true
+        },
+        {
+          "json_pointer": "/system/ntp/trusted_keys/0/identifier",
+          "observed_value": 31
+        }
+      ],
+      "operational_sources": [],
+      "result": {
+        "status": "PASS",
+        "scope": "Configured NTP server-to-key relationships",
+        "applicability": "APPLICABLE",
+        "source": "configuration",
+        "reason": "Configuration: Each configured server has a defined trusted key with a secret witness. Remote synchronization and authentication are unverified.",
+        "limitations": [
+          "Official manual assessment requires auditor review.",
+          "Synchronization and authentication by the remote server require separate evidence."
+        ],
+        "evidence": [
+          {
+            "json_pointer": "/system/ntp/servers/0/address",
+            "observed_value": "10.73.14.21"
+          },
+          {
+            "json_pointer": "/system/ntp/servers/0/key_id",
+            "observed_value": 31
+          },
+          {
+            "json_pointer": "/system/ntp/authentication_keys/0/identifier",
+            "observed_value": 31
+          },
+          {
+            "json_pointer": "/system/ntp/authentication_keys/0/secret_configured",
+            "observed_value": true
+          },
+          {
+            "json_pointer": "/system/ntp/trusted_keys/0/identifier",
+            "observed_value": 31
+          }
+        ],
+        "operational_sources": []
+      }
+    },
+    {
+      "check_id": "CIS-2.3.2",
+      "assessment": "Automated",
+      "observation": "1 association(s) match unique default-scope server addresses. 1 report nonzero reach. 1 report system-peer selection. Synchronization and authentication remain separate.",
+      "evidence": [
+        {
+          "json_pointer": "/system/ntp/servers/0/address",
+          "observed_value": "10.73.14.21"
+        }
+      ],
+      "operational_sources": [
+        "capture-1",
+        "capture-8"
+      ]
+    },
+    {
+      "check_id": "CIS-2.4.2",
+      "assessment": "Manual",
+      "observation": "A named AAA group and its applicable source scope are not established.",
+      "evidence": [],
+      "operational_sources": [],
+      "result": {
+        "status": "NEEDS_REVIEW",
+        "scope": "Configured AAA group, VRF and source-interface relationships",
+        "applicability": "APPLICABILITY_UNKNOWN",
+        "source": "configuration",
+        "reason": "A named AAA group and its applicable source scope are not established.",
+        "limitations": [
+          "Official manual assessment requires auditor review.",
+          "Routing, server reachability and live AAA exchanges are undetermined."
+        ],
+        "evidence": [],
+        "operational_sources": []
+      }
+    },
+    {
+      "check_id": "CIS-2.4.4",
+      "assessment": "Manual",
+      "observation": "A qualified TFTP source declaration and interface inventory are required.",
+      "evidence": [],
+      "operational_sources": [],
+      "result": {
+        "status": "NEEDS_REVIEW",
+        "scope": "Configured TFTP IPv4 source and Loopback relationship",
+        "applicability": "APPLICABILITY_UNKNOWN",
+        "source": "configuration",
+        "reason": "A qualified TFTP source declaration and interface inventory are required.",
+        "limitations": [
+          "Official manual assessment requires auditor review.",
+          "TFTP use, policy, reachability and actual transfers require separate evidence."
+        ],
+        "evidence": [],
+        "operational_sources": []
+      }
+    },
+    {
+      "check_id": "CIS-3.1.1",
+      "assessment": "Manual",
+      "observation": "IPv4 source routing is explicitly disabled.",
+      "evidence": [
+        {
+          "json_pointer": "/system/ip_services/source_routing",
+          "observed_value": false
+        }
+      ],
+      "operational_sources": [],
+      "result": {
+        "status": "PASS",
+        "scope": "IPv4 source-routing setting",
+        "applicability": "APPLICABLE",
+        "source": "configuration",
+        "reason": "IPv4 source routing is explicitly disabled.",
+        "limitations": [
+          "Official manual assessment requires auditor review."
+        ],
+        "evidence": [
+          {
+            "json_pointer": "/system/ip_services/source_routing",
+            "observed_value": false
+          }
+        ],
+        "operational_sources": []
+      }
+    },
+    {
+      "check_id": "CIS-3.1.2",
+      "assessment": "Manual",
+      "observation": "Proxy ARP is explicitly disabled on every represented interface in the qualified inventory.",
+      "evidence": [
+        {
+          "json_pointer": "/interfaces/0/proxy_arp",
+          "observed_value": false
+        },
+        {
+          "json_pointer": "/interfaces/1/proxy_arp",
+          "observed_value": false
+        },
+        {
+          "json_pointer": "/interfaces/2/proxy_arp",
+          "observed_value": false
+        }
+      ],
+      "operational_sources": [],
+      "result": {
+        "status": "PASS",
+        "scope": "IPv4 Proxy ARP settings by interface",
+        "applicability": "APPLICABLE",
+        "source": "configuration",
+        "reason": "Proxy ARP is explicitly disabled on every represented interface in the qualified inventory.",
+        "limitations": [
+          "Official manual assessment requires auditor review."
+        ],
+        "evidence": [
+          {
+            "json_pointer": "/interfaces/0/proxy_arp",
+            "observed_value": false
+          },
+          {
+            "json_pointer": "/interfaces/1/proxy_arp",
+            "observed_value": false
+          },
+          {
+            "json_pointer": "/interfaces/2/proxy_arp",
+            "observed_value": false
+          }
+        ],
+        "operational_sources": []
+      }
+    },
+    {
+      "check_id": "CIS-3.1.3",
+      "assessment": "Manual",
+      "observation": "No tunnel interface is represented in the qualified complete configuration.",
+      "evidence": [],
+      "operational_sources": [],
+      "result": {
+        "status": "PASS",
+        "scope": "Configured tunnel inventory and explicit VPN dependencies",
+        "applicability": "APPLICABLE",
+        "source": "configuration",
+        "reason": "No tunnel interface is represented in the qualified complete configuration.",
+        "limitations": [
+          "Official manual assessment requires auditor review.",
+          "Business purpose, negotiated policy, peer authentication and SA state require separate evidence."
+        ],
+        "evidence": [],
+        "operational_sources": []
+      }
+    },
+    {
+      "check_id": "CIS-3.3.1.1",
+      "assessment": "Manual",
+      "observation": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+      "evidence": [],
+      "operational_sources": [],
+      "result": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Configured protocol scope and local authentication relationships",
+        "applicability": "NOT_APPLICABLE",
+        "source": "configuration",
+        "reason": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+        "limitations": [
+          "Official manual assessment requires auditor review.",
+          "Peer configuration, matching credentials and session state require separate evidence."
+        ],
+        "evidence": [],
+        "operational_sources": []
+      }
+    },
+    {
+      "check_id": "CIS-3.3.1.2",
+      "assessment": "Manual",
+      "observation": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+      "evidence": [],
+      "operational_sources": [],
+      "result": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Configured protocol scope and local authentication relationships",
+        "applicability": "NOT_APPLICABLE",
+        "source": "configuration",
+        "reason": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+        "limitations": [
+          "Official manual assessment requires auditor review.",
+          "Peer configuration, matching credentials and session state require separate evidence."
+        ],
+        "evidence": [],
+        "operational_sources": []
+      }
+    },
+    {
+      "check_id": "CIS-3.3.1.3",
+      "assessment": "Manual",
+      "observation": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+      "evidence": [],
+      "operational_sources": [],
+      "result": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Configured protocol scope and local authentication relationships",
+        "applicability": "NOT_APPLICABLE",
+        "source": "configuration",
+        "reason": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+        "limitations": [
+          "Official manual assessment requires auditor review.",
+          "Peer configuration, matching credentials and session state require separate evidence."
+        ],
+        "evidence": [],
+        "operational_sources": []
+      }
+    },
+    {
+      "check_id": "CIS-3.3.1.4",
+      "assessment": "Manual",
+      "observation": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+      "evidence": [],
+      "operational_sources": [],
+      "result": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Configured protocol scope and local authentication relationships",
+        "applicability": "NOT_APPLICABLE",
+        "source": "configuration",
+        "reason": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+        "limitations": [
+          "Official manual assessment requires auditor review.",
+          "Peer configuration, matching credentials and session state require separate evidence."
+        ],
+        "evidence": [],
+        "operational_sources": []
+      }
+    },
+    {
+      "check_id": "CIS-3.3.1.5",
+      "assessment": "Manual",
+      "observation": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+      "evidence": [],
+      "operational_sources": [],
+      "result": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Configured protocol scope and local authentication relationships",
+        "applicability": "NOT_APPLICABLE",
+        "source": "configuration",
+        "reason": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+        "limitations": [
+          "Official manual assessment requires auditor review.",
+          "Peer configuration, matching credentials and session state require separate evidence."
+        ],
+        "evidence": [],
+        "operational_sources": []
+      }
+    },
+    {
+      "check_id": "CIS-3.3.1.6",
+      "assessment": "Manual",
+      "observation": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+      "evidence": [],
+      "operational_sources": [],
+      "result": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Configured protocol scope and local authentication relationships",
+        "applicability": "NOT_APPLICABLE",
+        "source": "configuration",
+        "reason": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+        "limitations": [
+          "Official manual assessment requires auditor review.",
+          "Peer configuration, matching credentials and session state require separate evidence."
+        ],
+        "evidence": [],
+        "operational_sources": []
+      }
+    },
+    {
+      "check_id": "CIS-3.3.1.7",
+      "assessment": "Manual",
+      "observation": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+      "evidence": [],
+      "operational_sources": [],
+      "result": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Configured protocol scope and local authentication relationships",
+        "applicability": "NOT_APPLICABLE",
+        "source": "configuration",
+        "reason": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+        "limitations": [
+          "Official manual assessment requires auditor review.",
+          "Peer configuration, matching credentials and session state require separate evidence."
+        ],
+        "evidence": [],
+        "operational_sources": []
+      }
+    },
+    {
+      "check_id": "CIS-3.3.1.8",
+      "assessment": "Manual",
+      "observation": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+      "evidence": [],
+      "operational_sources": [],
+      "result": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Configured protocol scope and local authentication relationships",
+        "applicability": "NOT_APPLICABLE",
+        "source": "configuration",
+        "reason": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+        "limitations": [
+          "Official manual assessment requires auditor review.",
+          "Peer configuration, matching credentials and session state require separate evidence."
+        ],
+        "evidence": [],
+        "operational_sources": []
+      }
+    },
+    {
+      "check_id": "CIS-3.3.1.9",
+      "assessment": "Manual",
+      "observation": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+      "evidence": [],
+      "operational_sources": [],
+      "result": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Configured protocol scope and local authentication relationships",
+        "applicability": "NOT_APPLICABLE",
+        "source": "configuration",
+        "reason": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+        "limitations": [
+          "Official manual assessment requires auditor review.",
+          "Peer configuration, matching credentials and session state require separate evidence."
+        ],
+        "evidence": [],
+        "operational_sources": []
+      }
+    },
+    {
+      "check_id": "CIS-3.3.2.1",
+      "assessment": "Manual",
+      "observation": "No OSPF process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+      "evidence": [],
+      "operational_sources": [],
+      "result": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Configured protocol scope and local authentication relationships",
+        "applicability": "NOT_APPLICABLE",
+        "source": "configuration",
+        "reason": "No OSPF process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+        "limitations": [
+          "Official manual assessment requires auditor review.",
+          "Peer configuration, matching credentials and session state require separate evidence."
+        ],
+        "evidence": [],
+        "operational_sources": []
+      }
+    },
+    {
+      "check_id": "CIS-3.3.2.2",
+      "assessment": "Manual",
+      "observation": "No OSPF process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+      "evidence": [],
+      "operational_sources": [],
+      "result": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Configured OSPFv2 adjacency interfaces and MD5 key declarations",
+        "applicability": "NOT_APPLICABLE",
+        "source": "configuration",
+        "reason": "No OSPF process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+        "limitations": [
+          "Official manual assessment requires auditor review.",
+          "Peer settings, area authentication activation and adjacency state are separate checks."
+        ],
+        "evidence": [],
+        "operational_sources": []
+      }
+    },
+    {
+      "check_id": "CIS-3.3.3.1",
+      "assessment": "Manual",
+      "observation": "No BGP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+      "evidence": [],
+      "operational_sources": [],
+      "result": {
+        "status": "NOT_APPLICABLE",
+        "scope": "Configured protocol scope and local authentication relationships",
+        "applicability": "NOT_APPLICABLE",
+        "source": "configuration",
+        "reason": "No BGP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+        "limitations": [
+          "Official manual assessment requires auditor review.",
+          "Peer configuration, matching credentials and session state require separate evidence."
+        ],
+        "evidence": [],
+        "operational_sources": []
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "diagnostic_id": "NTP-REL-01",
+      "title": "NTP authentication key consistency",
+      "status": "CONSISTENT",
+      "severity": "information",
+      "summary": "All 1 NTP server association(s) reference a defined and trusted key identifier. Credential material and operational synchronization are not assessed.",
+      "evidence": [
+        {
+          "json_pointer": "/system/ntp/servers/0/key_id",
+          "observed_value": 31
+        },
+        {
+          "json_pointer": "/system/ntp/authentication_keys/0/identifier",
+          "observed_value": 31
+        },
+        {
+          "json_pointer": "/system/ntp/trusted_keys/0/identifier",
+          "observed_value": 31
+        }
+      ]
+    },
+    {
+      "diagnostic_id": "XE17-HTTP-ACL",
+      "title": "HTTP access-class references",
+      "status": "CONSISTENT",
+      "severity": "information",
+      "summary": "0 referenced ACL(s) lack a represented definition for their address family. Filtering policy is not assessed.",
+      "evidence": [
+        {
+          "json_pointer": "/system/management/http/access_classes/0/acl",
+          "observed_value": "ADMIN-14"
+        }
+      ]
+    }
+  ],
+  "coverage_diagnostics": {
+    "pipeline": {
+      "relevant_commands": 79,
+      "unrecognized_commands": 0,
+      "recognized_not_validated": 0,
+      "validated_not_projected": 0,
+      "projected_commands": 79
+    },
+    "incomplete_families": []
+  },
+  "configured_audit": {
+    "engine_version": "0.2.0",
+    "contract_version": "1.0.0",
+    "profile": {
+      "cis_enabled": true,
+      "name": "CIS IOS XE 17 v2.2.2 Level 1 + Level 2",
+      "benchmark_id": "CIS_IOS_XE_17_V2_2_2",
+      "benchmark_version": "2.2.2",
+      "level_1_enabled": true,
+      "level_2_enabled": true,
+      "cumulative": true,
+      "eligible_level_1_controls": 75,
+      "eligible_level_2_controls": 9,
+      "configuration_source": "running_config_all",
+      "source_origin": "command_echo",
+      "source_completeness": "complete",
+      "source_default_origin": "not_distinguished",
+      "source_diagnostics": "none",
+      "analysis_revision": "sha256:1065f78e368f68580df77b9d2f1d26377b2f8daf8661ef0a2cd0a59e0f694f9f"
+    },
+    "findings": [
+      {
+        "check_id": "CIS-1.1.1",
+        "title": "Enable 'aaa new-model'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-1.1.2",
+        "title": "Enable 'aaa authentication login'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-1.1.3",
+        "title": "Enable 'aaa authentication enable default'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-1.1.4",
+        "title": "Set 'login authentication for 'line vty'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-1.1.5",
+        "title": "Set 'login authentication for 'ip http'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-1.1.6",
+        "title": "Set 'aaa accounting' to log all privileged use commands using 'commands 15'",
+        "status": "FAIL",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-1.1.7",
+        "title": "Set 'aaa accounting connection'",
+        "status": "FAIL",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-1.1.8",
+        "title": "Set 'aaa accounting exec'",
+        "status": "FAIL",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-1.1.9",
+        "title": "Set 'aaa accounting network'",
+        "status": "FAIL",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-1.1.10",
+        "title": "Set 'aaa accounting system'",
+        "status": "FAIL",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-1.2.1",
+        "title": "Set 'privilege 1' for local users",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-1.2.2",
+        "title": "Set 'transport input ssh' for 'line vty' connections",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-1.2.3",
+        "title": "Set 'no exec' for 'line aux 0'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-1.2.4",
+        "title": "Create 'access-list' for use with 'line vty'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-1.2.5",
+        "title": "Set 'access-class' for 'line vty'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-1.2.6",
+        "title": "Set 'exec-timeout' to less than or equal to 10 minutes for 'line aux 0'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-1.2.7",
+        "title": "Set 'exec-timeout' to less than or equal to 10 minutes 'line console 0'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-1.2.8",
+        "title": "Set 'exec-timeout' to less than or equal to 10 minutes 'line vty'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-1.2.9",
+        "title": "Set 'http Secure-server' limit",
+        "status": "FAIL",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-1.2.10",
+        "title": "Set 'exec-timeout' to less than or equal to 10 min on 'ip http'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-1.3.1",
+        "title": "Set the 'banner-text' for 'banner exec'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-1.3.2",
+        "title": "Set the 'banner-text' for 'banner login'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-1.3.3",
+        "title": "Set the 'banner-text' for 'banner motd'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-1.3.4",
+        "title": "Set the 'banner-text' for 'webauth banner'",
+        "status": "FAIL",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-1.4.1",
+        "title": "Set 'password' for 'enable secret'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-1.4.2",
+        "title": "Enable 'service password-encryption'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-1.4.3",
+        "title": "Set 'username secret' for all local users",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-1.5.1",
+        "title": "Set 'no snmp-server' to disable SNMP when unused",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-1.5.2",
+        "title": "Unset 'private' for 'snmp-server community'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-1.5.3",
+        "title": "Unset 'public' for 'snmp-server community'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-1.5.4",
+        "title": "Do not set 'RW' for any 'snmp-server community'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-1.5.5",
+        "title": "Set the ACL for each 'snmp-server community'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-1.5.6",
+        "title": "Create an 'access-list' for use with SNMP",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-1.5.7",
+        "title": "Set 'snmp-server host' when using SNMP",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-1.5.8",
+        "title": "Set 'snmp-server enable traps snmp'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-1.5.9",
+        "title": "Set 'priv' for each 'snmp-server group' using SNMPv3",
+        "status": "FAIL",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-1.5.10",
+        "title": "Require 'aes 128' as minimum for 'snmp-server user' when using SNMPv3",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-2.1.1.1.1",
+        "title": "Set the 'hostname'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-2.1.1.1.2",
+        "title": "Set the 'ip domain-name'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-2.1.1.1.3",
+        "title": "Set 'modulus' to greater than or equal to 2048 for 'crypto key generate rsa'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-2.1.1.1.4",
+        "title": "Set 'seconds' for 'ip ssh timeout' for 60 seconds or less",
+        "status": "FAIL",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-2.1.1.1.5",
+        "title": "Set maximum value for 'ip ssh authentication-retries'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-2.1.1.2",
+        "title": "Set version 2 for 'ip ssh version'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-2.1.2",
+        "title": "Set 'no cdp run'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-2.1.3",
+        "title": "Set 'no ip bootp server'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-2.1.4",
+        "title": "Set 'no service dhcp'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-2.1.5",
+        "title": "Set 'service tcp-keepalives-in'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-2.1.6",
+        "title": "Set 'service tcp-keepalives-out'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-2.1.7",
+        "title": "Set 'no service pad'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-2.2.1",
+        "title": "Set 'logging enable'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-2.2.2",
+        "title": "Set 'buffer size' for 'logging buffered'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-2.2.3",
+        "title": "Set 'logging console critical'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-2.2.4",
+        "title": "Set IP address for 'logging host'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-2.2.5",
+        "title": "Set 'logging trap informational'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-2.2.6",
+        "title": "Set 'service timestamps debug datetime'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-2.2.7",
+        "title": "Set 'logging source interface'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-2.2.8",
+        "title": "Set 'login success/failure logging'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-2.3.1.1",
+        "title": "Set 'ntp authenticate'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-2.3.1.2",
+        "title": "Set 'ntp authentication-key'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-2.3.1.3",
+        "title": "Set the 'ntp trusted-key'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-2.3.1.4",
+        "title": "Set 'key' for each 'ntp server'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-2.3.2",
+        "title": "Set 'ip address' for 'ntp server'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-2.4.1",
+        "title": "Create a single 'interface loopback'",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-2.4.2",
+        "title": "Set AAA 'source-interface'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-2.4.3",
+        "title": "Set 'ntp source' to Loopback Interface",
+        "status": "PASS",
+        "applicability": "APPLICABLE"
+      },
+      {
+        "check_id": "CIS-2.4.4",
+        "title": "Set 'ip tftp source-interface' to the Loopback Interface",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-3.1.1",
+        "title": "Set 'no ip source-route'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-3.1.2",
+        "title": "Set 'no ip proxy-arp'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-3.1.3",
+        "title": "Set 'no interface tunnel'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-3.1.4",
+        "title": "Set 'ip verify unicast source reachable-via'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-3.2.1",
+        "title": "Set 'ip access-list extended' to Forbid Private Source Addresses from External Networks",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-3.2.2",
+        "title": "Set inbound 'ip access-group' on the External Interface",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-3.3.1.1",
+        "title": "Set 'key chain'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-3.3.1.2",
+        "title": "Set 'key'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-3.3.1.3",
+        "title": "Set 'key-string'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-3.3.1.4",
+        "title": "Set 'address-family ipv4 autonomous-system'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-3.3.1.5",
+        "title": "Set 'af-interface default'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-3.3.1.6",
+        "title": "Set 'authentication key-chain'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-3.3.1.7",
+        "title": "Set 'authentication mode md5'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-3.3.1.8",
+        "title": "Set 'ip authentication key-chain eigrp'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-3.3.1.9",
+        "title": "Set 'ip authentication mode eigrp'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-3.3.2.1",
+        "title": "Set 'authentication message-digest' for OSPF area",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-3.3.2.2",
+        "title": "Set 'ip ospf message-digest-key md5'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      },
+      {
+        "check_id": "CIS-3.3.3.1",
+        "title": "Set 'neighbor password'",
+        "status": "NEEDS_REVIEW",
+        "applicability": "APPLICABILITY_UNKNOWN"
+      }
+    ],
+    "counts": {
+      "PASS": 33,
+      "FAIL": 9,
+      "NOT_APPLICABLE": 0,
+      "NEEDS_REVIEW": 42
+    },
+    "execution_counts": {
+      "EXECUTED": 51,
+      "NO_EVALUATOR": 0,
+      "MANUAL": 33
+    },
+    "compliance_notice": "XE17 v2.2.2 configured assessment only. Manual controls are retained for review. Device identity, effective defaults, operational state and CIS certification are not established.",
+    "scope": {
+      "version": "1.0.0",
+      "scope_id": "CIS_IOS_XE_17_V2_2_2_RUNNING_CONFIG",
+      "catalog_controls": 84,
+      "eligible_controls": 84,
+      "evaluator_controls": 51,
+      "excluded_controls": [],
+      "executed_controls": 51,
+      "unevaluated_automatic_controls": 0,
+      "manual_controls": 33,
+      "input_completeness": "complete",
+      "platform_family": "iosxe"
+    },
+    "technical_findings": [
+      {
+        "check_id": "CIS-1.2.1",
+        "assessment": "Manual",
+        "observation": "All local account declarations in the qualified inventory explicitly select privilege 1.",
+        "evidence": [
+          {
+            "json_pointer": "/system/aaa/local_users/0/privilege_level",
+            "observed_value": 1
+          }
+        ],
+        "operational_sources": [],
+        "result": {
+          "status": "PASS",
+          "scope": "Local account privilege declarations",
+          "applicability": "APPLICABLE",
+          "source": "configuration",
+          "reason": "All local account declarations in the qualified inventory explicitly select privilege 1.",
+          "limitations": [
+            "Official manual assessment requires auditor review."
+          ],
+          "evidence": [
+            {
+              "json_pointer": "/system/aaa/local_users/0/privilege_level",
+              "observed_value": 1
+            }
+          ],
+          "operational_sources": []
+        }
+      },
+      {
+        "check_id": "CIS-1.2.4",
+        "assessment": "Manual",
+        "observation": "Local VTY inspection found 0 interval(s) without an inbound binding and 0 unresolved ACL reference(s). Approved administration sources and effective filtering require manual review.",
+        "evidence": [
+          {
+            "json_pointer": "/system/management/lines/1/name",
+            "observed_value": "vty 0 4"
+          },
+          {
+            "json_pointer": "/system/management/lines/1/access_classes/0/name",
+            "observed_value": "ADMIN-14"
+          },
+          {
+            "json_pointer": "/security/acls/0/name",
+            "observed_value": "ADMIN-14"
+          },
+          {
+            "json_pointer": "/system/management/lines/2/name",
+            "observed_value": "vty 5 15"
+          },
+          {
+            "json_pointer": "/system/management/lines/2/access_classes/0/name",
+            "observed_value": "ADMIN-14"
+          }
+        ],
+        "operational_sources": [],
+        "result": {
+          "status": "NEEDS_REVIEW",
+          "scope": "Configured VTY ACL definitions and associations",
+          "applicability": "APPLICABLE",
+          "source": "configuration",
+          "reason": "Local VTY inspection found 0 interval(s) without an inbound binding and 0 unresolved ACL reference(s). Approved administration sources and effective filtering require manual review.",
+          "limitations": [
+            "Official manual assessment requires auditor review.",
+            "Authorized source policy and effective access require separate evidence."
+          ],
+          "evidence": [
+            {
+              "json_pointer": "/system/management/lines/1/name",
+              "observed_value": "vty 0 4"
+            },
+            {
+              "json_pointer": "/system/management/lines/1/access_classes/0/name",
+              "observed_value": "ADMIN-14"
+            },
+            {
+              "json_pointer": "/security/acls/0/name",
+              "observed_value": "ADMIN-14"
+            },
+            {
+              "json_pointer": "/system/management/lines/2/name",
+              "observed_value": "vty 5 15"
+            },
+            {
+              "json_pointer": "/system/management/lines/2/access_classes/0/name",
+              "observed_value": "ADMIN-14"
+            }
+          ],
+          "operational_sources": []
+        }
+      },
+      {
+        "check_id": "CIS-1.2.5",
+        "assessment": "Automated",
+        "observation": "Supplementary IPv6 VTY inspection. Every configured VTY interval has a qualified inbound ipv6 access-class resolving to the corresponding ACL. Authorized sources and filtering policy are assessed separately. Reachability over IPv6 is undetermined.",
+        "evidence": [
+          {
+            "json_pointer": "/system/management/lines/1/name",
+            "observed_value": "vty 0 4"
+          },
+          {
+            "json_pointer": "/system/management/lines/1/access_classes/0/name",
+            "observed_value": "ADMIN-14"
+          },
+          {
+            "json_pointer": "/security/acls/0/name",
+            "observed_value": "ADMIN-14"
+          },
+          {
+            "json_pointer": "/system/management/lines/2/name",
+            "observed_value": "vty 5 15"
+          },
+          {
+            "json_pointer": "/system/management/lines/2/access_classes/0/name",
+            "observed_value": "ADMIN-14"
+          }
+        ],
+        "operational_sources": []
+      },
+      {
+        "check_id": "CIS-1.5.4",
+        "assessment": "Manual",
+        "observation": "All community permission declarations in the qualified inventory are read-only.",
+        "evidence": [
+          {
+            "json_pointer": "/system/snmp/communities/0/access",
+            "observed_value": "ro"
+          }
+        ],
+        "operational_sources": [],
+        "result": {
+          "status": "PASS",
+          "scope": "Persistent SNMP community access declarations",
+          "applicability": "APPLICABLE",
+          "source": "configuration",
+          "reason": "All community permission declarations in the qualified inventory are read-only.",
+          "limitations": [
+            "Official manual assessment requires auditor review.",
+            "Effective access and authorized stations require separate evidence."
+          ],
+          "evidence": [
+            {
+              "json_pointer": "/system/snmp/communities/0/access",
+              "observed_value": "ro"
+            }
+          ],
+          "operational_sources": []
+        }
+      },
+      {
+        "check_id": "CIS-1.5.5",
+        "assessment": "Manual",
+        "observation": "1 of 1 references match an ACL of the same address family. 0 represented community declaration(s) explicitly lack a source ACL. Scope and source policy require review.",
+        "evidence": [],
+        "operational_sources": [],
+        "result": {
+          "status": "NEEDS_REVIEW",
+          "scope": "Configured SNMP community ACL relationships",
+          "applicability": "APPLICABLE",
+          "source": "configuration",
+          "reason": "1 of 1 references match an ACL of the same address family. 0 represented community declaration(s) explicitly lack a source ACL. Scope and source policy require review.",
+          "limitations": [
+            "Official manual assessment requires auditor review.",
+            "Authorized sources, ACL syntax equivalence and effective filtering require separate evidence."
+          ],
+          "evidence": [],
+          "operational_sources": []
+        }
+      },
+      {
+        "check_id": "CIS-1.5.6",
+        "assessment": "Manual",
+        "observation": "1 of 1 references match an ACL of the same address family. 0 represented community declaration(s) explicitly lack a source ACL. Scope and source policy require review.",
+        "evidence": [],
+        "operational_sources": [],
+        "result": {
+          "status": "NEEDS_REVIEW",
+          "scope": "Configured SNMP community ACL relationships",
+          "applicability": "APPLICABLE",
+          "source": "configuration",
+          "reason": "1 of 1 references match an ACL of the same address family. 0 represented community declaration(s) explicitly lack a source ACL. Scope and source policy require review.",
+          "limitations": [
+            "Official manual assessment requires auditor review.",
+            "Authorized sources, ACL syntax equivalence and effective filtering require separate evidence."
+          ],
+          "evidence": [],
+          "operational_sources": []
+        }
+      },
+      {
+        "check_id": "CIS-2.1.1.2",
+        "assessment": "Manual",
+        "observation": "The configuration selects SSH version 2. A qualified service observation is needed.",
+        "evidence": [
+          {
+            "json_pointer": "/system/management/ssh/version",
+            "observed_value": 2
+          }
+        ],
+        "operational_sources": [],
+        "result": {
+          "status": "NEEDS_REVIEW",
+          "scope": "Configured SSH protocol version",
+          "applicability": "APPLICABLE",
+          "source": "configuration",
+          "reason": "The configuration selects SSH version 2. A qualified service observation is needed.",
+          "limitations": [
+            "Official manual assessment requires auditor review."
+          ],
+          "evidence": [
+            {
+              "json_pointer": "/system/management/ssh/version",
+              "observed_value": 2
+            }
+          ],
+          "operational_sources": []
+        }
+      },
+      {
+        "check_id": "CIS-2.1.2",
+        "assessment": "Manual",
+        "observation": "The configuration explicitly sets CDP disabled.",
+        "evidence": [
+          {
+            "json_pointer": "/system/ip_services/cdp_enabled",
+            "observed_value": false
+          }
+        ],
+        "operational_sources": [],
+        "result": {
+          "status": "PASS",
+          "scope": "Global CDP service setting",
+          "applicability": "APPLICABLE",
+          "source": "configuration",
+          "reason": "The configuration explicitly sets CDP disabled.",
+          "limitations": [
+            "Official manual assessment requires auditor review.",
+            "Business exceptions and interface-level CDP use require separate evidence."
+          ],
+          "evidence": [
+            {
+              "json_pointer": "/system/ip_services/cdp_enabled",
+              "observed_value": false
+            }
+          ],
+          "operational_sources": []
+        }
+      },
+      {
+        "check_id": "CIS-2.3.1.4",
+        "assessment": "Manual",
+        "observation": "Configuration: Each configured server has a defined trusted key with a secret witness. Remote synchronization and authentication are unverified.",
+        "evidence": [
+          {
+            "json_pointer": "/system/ntp/servers/0/address",
+            "observed_value": "10.73.14.21"
+          },
+          {
+            "json_pointer": "/system/ntp/servers/0/key_id",
+            "observed_value": 31
+          },
+          {
+            "json_pointer": "/system/ntp/authentication_keys/0/identifier",
+            "observed_value": 31
+          },
+          {
+            "json_pointer": "/system/ntp/authentication_keys/0/secret_configured",
+            "observed_value": true
+          },
+          {
+            "json_pointer": "/system/ntp/trusted_keys/0/identifier",
+            "observed_value": 31
+          }
+        ],
+        "operational_sources": [],
+        "result": {
+          "status": "PASS",
+          "scope": "Configured NTP server-to-key relationships",
+          "applicability": "APPLICABLE",
+          "source": "configuration",
+          "reason": "Configuration: Each configured server has a defined trusted key with a secret witness. Remote synchronization and authentication are unverified.",
+          "limitations": [
+            "Official manual assessment requires auditor review.",
+            "Synchronization and authentication by the remote server require separate evidence."
+          ],
+          "evidence": [
+            {
+              "json_pointer": "/system/ntp/servers/0/address",
+              "observed_value": "10.73.14.21"
+            },
+            {
+              "json_pointer": "/system/ntp/servers/0/key_id",
+              "observed_value": 31
+            },
+            {
+              "json_pointer": "/system/ntp/authentication_keys/0/identifier",
+              "observed_value": 31
+            },
+            {
+              "json_pointer": "/system/ntp/authentication_keys/0/secret_configured",
+              "observed_value": true
+            },
+            {
+              "json_pointer": "/system/ntp/trusted_keys/0/identifier",
+              "observed_value": 31
+            }
+          ],
+          "operational_sources": []
+        }
+      },
+      {
+        "check_id": "CIS-2.4.2",
+        "assessment": "Manual",
+        "observation": "A named AAA group and its applicable source scope are not established.",
+        "evidence": [],
+        "operational_sources": [],
+        "result": {
+          "status": "NEEDS_REVIEW",
+          "scope": "Configured AAA group, VRF and source-interface relationships",
+          "applicability": "APPLICABILITY_UNKNOWN",
+          "source": "configuration",
+          "reason": "A named AAA group and its applicable source scope are not established.",
+          "limitations": [
+            "Official manual assessment requires auditor review.",
+            "Routing, server reachability and live AAA exchanges are undetermined."
+          ],
+          "evidence": [],
+          "operational_sources": []
+        }
+      },
+      {
+        "check_id": "CIS-2.4.4",
+        "assessment": "Manual",
+        "observation": "A qualified TFTP source declaration and interface inventory are required.",
+        "evidence": [],
+        "operational_sources": [],
+        "result": {
+          "status": "NEEDS_REVIEW",
+          "scope": "Configured TFTP IPv4 source and Loopback relationship",
+          "applicability": "APPLICABILITY_UNKNOWN",
+          "source": "configuration",
+          "reason": "A qualified TFTP source declaration and interface inventory are required.",
+          "limitations": [
+            "Official manual assessment requires auditor review.",
+            "TFTP use, policy, reachability and actual transfers require separate evidence."
+          ],
+          "evidence": [],
+          "operational_sources": []
+        }
+      },
+      {
+        "check_id": "CIS-3.1.1",
+        "assessment": "Manual",
+        "observation": "IPv4 source routing is explicitly disabled.",
+        "evidence": [
+          {
+            "json_pointer": "/system/ip_services/source_routing",
+            "observed_value": false
+          }
+        ],
+        "operational_sources": [],
+        "result": {
+          "status": "PASS",
+          "scope": "IPv4 source-routing setting",
+          "applicability": "APPLICABLE",
+          "source": "configuration",
+          "reason": "IPv4 source routing is explicitly disabled.",
+          "limitations": [
+            "Official manual assessment requires auditor review."
+          ],
+          "evidence": [
+            {
+              "json_pointer": "/system/ip_services/source_routing",
+              "observed_value": false
+            }
+          ],
+          "operational_sources": []
+        }
+      },
+      {
+        "check_id": "CIS-3.1.2",
+        "assessment": "Manual",
+        "observation": "Proxy ARP is explicitly disabled on every represented interface in the qualified inventory.",
+        "evidence": [
+          {
+            "json_pointer": "/interfaces/0/proxy_arp",
+            "observed_value": false
+          },
+          {
+            "json_pointer": "/interfaces/1/proxy_arp",
+            "observed_value": false
+          },
+          {
+            "json_pointer": "/interfaces/2/proxy_arp",
+            "observed_value": false
+          }
+        ],
+        "operational_sources": [],
+        "result": {
+          "status": "PASS",
+          "scope": "IPv4 Proxy ARP settings by interface",
+          "applicability": "APPLICABLE",
+          "source": "configuration",
+          "reason": "Proxy ARP is explicitly disabled on every represented interface in the qualified inventory.",
+          "limitations": [
+            "Official manual assessment requires auditor review."
+          ],
+          "evidence": [
+            {
+              "json_pointer": "/interfaces/0/proxy_arp",
+              "observed_value": false
+            },
+            {
+              "json_pointer": "/interfaces/1/proxy_arp",
+              "observed_value": false
+            },
+            {
+              "json_pointer": "/interfaces/2/proxy_arp",
+              "observed_value": false
+            }
+          ],
+          "operational_sources": []
+        }
+      },
+      {
+        "check_id": "CIS-3.1.3",
+        "assessment": "Manual",
+        "observation": "No tunnel interface is represented in the qualified complete configuration.",
+        "evidence": [],
+        "operational_sources": [],
+        "result": {
+          "status": "PASS",
+          "scope": "Configured tunnel inventory and explicit VPN dependencies",
+          "applicability": "APPLICABLE",
+          "source": "configuration",
+          "reason": "No tunnel interface is represented in the qualified complete configuration.",
+          "limitations": [
+            "Official manual assessment requires auditor review.",
+            "Business purpose, negotiated policy, peer authentication and SA state require separate evidence."
+          ],
+          "evidence": [],
+          "operational_sources": []
+        }
+      },
+      {
+        "check_id": "CIS-3.3.1.1",
+        "assessment": "Manual",
+        "observation": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+        "evidence": [],
+        "operational_sources": [],
+        "result": {
+          "status": "NOT_APPLICABLE",
+          "scope": "Configured protocol scope and local authentication relationships",
+          "applicability": "NOT_APPLICABLE",
+          "source": "configuration",
+          "reason": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+          "limitations": [
+            "Official manual assessment requires auditor review.",
+            "Peer configuration, matching credentials and session state require separate evidence."
+          ],
+          "evidence": [],
+          "operational_sources": []
+        }
+      },
+      {
+        "check_id": "CIS-3.3.1.2",
+        "assessment": "Manual",
+        "observation": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+        "evidence": [],
+        "operational_sources": [],
+        "result": {
+          "status": "NOT_APPLICABLE",
+          "scope": "Configured protocol scope and local authentication relationships",
+          "applicability": "NOT_APPLICABLE",
+          "source": "configuration",
+          "reason": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+          "limitations": [
+            "Official manual assessment requires auditor review.",
+            "Peer configuration, matching credentials and session state require separate evidence."
+          ],
+          "evidence": [],
+          "operational_sources": []
+        }
+      },
+      {
+        "check_id": "CIS-3.3.1.3",
+        "assessment": "Manual",
+        "observation": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+        "evidence": [],
+        "operational_sources": [],
+        "result": {
+          "status": "NOT_APPLICABLE",
+          "scope": "Configured protocol scope and local authentication relationships",
+          "applicability": "NOT_APPLICABLE",
+          "source": "configuration",
+          "reason": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+          "limitations": [
+            "Official manual assessment requires auditor review.",
+            "Peer configuration, matching credentials and session state require separate evidence."
+          ],
+          "evidence": [],
+          "operational_sources": []
+        }
+      },
+      {
+        "check_id": "CIS-3.3.1.4",
+        "assessment": "Manual",
+        "observation": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+        "evidence": [],
+        "operational_sources": [],
+        "result": {
+          "status": "NOT_APPLICABLE",
+          "scope": "Configured protocol scope and local authentication relationships",
+          "applicability": "NOT_APPLICABLE",
+          "source": "configuration",
+          "reason": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+          "limitations": [
+            "Official manual assessment requires auditor review.",
+            "Peer configuration, matching credentials and session state require separate evidence."
+          ],
+          "evidence": [],
+          "operational_sources": []
+        }
+      },
+      {
+        "check_id": "CIS-3.3.1.5",
+        "assessment": "Manual",
+        "observation": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+        "evidence": [],
+        "operational_sources": [],
+        "result": {
+          "status": "NOT_APPLICABLE",
+          "scope": "Configured protocol scope and local authentication relationships",
+          "applicability": "NOT_APPLICABLE",
+          "source": "configuration",
+          "reason": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+          "limitations": [
+            "Official manual assessment requires auditor review.",
+            "Peer configuration, matching credentials and session state require separate evidence."
+          ],
+          "evidence": [],
+          "operational_sources": []
+        }
+      },
+      {
+        "check_id": "CIS-3.3.1.6",
+        "assessment": "Manual",
+        "observation": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+        "evidence": [],
+        "operational_sources": [],
+        "result": {
+          "status": "NOT_APPLICABLE",
+          "scope": "Configured protocol scope and local authentication relationships",
+          "applicability": "NOT_APPLICABLE",
+          "source": "configuration",
+          "reason": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+          "limitations": [
+            "Official manual assessment requires auditor review.",
+            "Peer configuration, matching credentials and session state require separate evidence."
+          ],
+          "evidence": [],
+          "operational_sources": []
+        }
+      },
+      {
+        "check_id": "CIS-3.3.1.7",
+        "assessment": "Manual",
+        "observation": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+        "evidence": [],
+        "operational_sources": [],
+        "result": {
+          "status": "NOT_APPLICABLE",
+          "scope": "Configured protocol scope and local authentication relationships",
+          "applicability": "NOT_APPLICABLE",
+          "source": "configuration",
+          "reason": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+          "limitations": [
+            "Official manual assessment requires auditor review.",
+            "Peer configuration, matching credentials and session state require separate evidence."
+          ],
+          "evidence": [],
+          "operational_sources": []
+        }
+      },
+      {
+        "check_id": "CIS-3.3.1.8",
+        "assessment": "Manual",
+        "observation": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+        "evidence": [],
+        "operational_sources": [],
+        "result": {
+          "status": "NOT_APPLICABLE",
+          "scope": "Configured protocol scope and local authentication relationships",
+          "applicability": "NOT_APPLICABLE",
+          "source": "configuration",
+          "reason": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+          "limitations": [
+            "Official manual assessment requires auditor review.",
+            "Peer configuration, matching credentials and session state require separate evidence."
+          ],
+          "evidence": [],
+          "operational_sources": []
+        }
+      },
+      {
+        "check_id": "CIS-3.3.1.9",
+        "assessment": "Manual",
+        "observation": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+        "evidence": [],
+        "operational_sources": [],
+        "result": {
+          "status": "NOT_APPLICABLE",
+          "scope": "Configured protocol scope and local authentication relationships",
+          "applicability": "NOT_APPLICABLE",
+          "source": "configuration",
+          "reason": "No EIGRP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+          "limitations": [
+            "Official manual assessment requires auditor review.",
+            "Peer configuration, matching credentials and session state require separate evidence."
+          ],
+          "evidence": [],
+          "operational_sources": []
+        }
+      },
+      {
+        "check_id": "CIS-3.3.2.1",
+        "assessment": "Manual",
+        "observation": "No OSPF process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+        "evidence": [],
+        "operational_sources": [],
+        "result": {
+          "status": "NOT_APPLICABLE",
+          "scope": "Configured protocol scope and local authentication relationships",
+          "applicability": "NOT_APPLICABLE",
+          "source": "configuration",
+          "reason": "No OSPF process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+          "limitations": [
+            "Official manual assessment requires auditor review.",
+            "Peer configuration, matching credentials and session state require separate evidence."
+          ],
+          "evidence": [],
+          "operational_sources": []
+        }
+      },
+      {
+        "check_id": "CIS-3.3.2.2",
+        "assessment": "Manual",
+        "observation": "No OSPF process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+        "evidence": [],
+        "operational_sources": [],
+        "result": {
+          "status": "NOT_APPLICABLE",
+          "scope": "Configured OSPFv2 adjacency interfaces and MD5 key declarations",
+          "applicability": "NOT_APPLICABLE",
+          "source": "configuration",
+          "reason": "No OSPF process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+          "limitations": [
+            "Official manual assessment requires auditor review.",
+            "Peer settings, area authentication activation and adjacency state are separate checks."
+          ],
+          "evidence": [],
+          "operational_sources": []
+        }
+      },
+      {
+        "check_id": "CIS-3.3.3.1",
+        "assessment": "Manual",
+        "observation": "No BGP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+        "evidence": [],
+        "operational_sources": [],
+        "result": {
+          "status": "NOT_APPLICABLE",
+          "scope": "Configured protocol scope and local authentication relationships",
+          "applicability": "NOT_APPLICABLE",
+          "source": "configuration",
+          "reason": "No BGP process is configured in the qualified complete routing-process inventory; this protocol-specific control has no target",
+          "limitations": [
+            "Official manual assessment requires auditor review.",
+            "Peer configuration, matching credentials and session state require separate evidence."
+          ],
+          "evidence": [],
+          "operational_sources": []
+        }
+      }
+    ]
+  },
+  "operational_evidence": {
+    "version": "1.0.0",
+    "operation_id": "2841d88b4f864a7281199162efaf62eb",
+    "limitation": "MANUAL_CAPTURE_ORIGIN_AND_FRESHNESS_UNVERIFIED",
+    "security_context": {
+      "snmp_required": null,
+      "snmp_notifications_required": null,
+      "high_risk_interfaces": null,
+      "external_interfaces": null
+    },
+    "captures": [
+      {
+        "capture_id": "capture-1",
+        "target": {
+          "command": "show version",
+          "arguments": []
+        },
+        "scope": "global",
+        "collected_at": null,
+        "time_relation": "undated",
+        "identity": "hostname_matches",
+        "parser": "ios-version-v1",
+        "result": {
+          "status": "SUCCESS",
+          "exhaustive": false,
+          "fields": [
+            {
+              "name": "hostname",
+              "coverage": "OBSERVED",
+              "value": "R-DUAL-STACK-MONITOR-14"
+            },
+            {
+              "name": "image",
+              "coverage": "OBSERVED",
+              "value": "bootflash:packages.conf"
+            },
+            {
+              "name": "model",
+              "coverage": "OBSERVED",
+              "value": "C8000V"
+            },
+            {
+              "name": "os_family",
+              "coverage": "OBSERVED",
+              "value": "iosxe"
+            },
+            {
+              "name": "version",
+              "coverage": "OBSERVED",
+              "value": "17.12.04"
+            }
+          ]
+        },
+        "field_coverage": [
+          {
+            "name": "os_family",
+            "state": "OBSERVED"
+          },
+          {
+            "name": "version",
+            "state": "OBSERVED"
+          },
+          {
+            "name": "iosd_version",
+            "state": "UNKNOWN"
+          },
+          {
+            "name": "model",
+            "state": "OBSERVED"
+          },
+          {
+            "name": "image",
+            "state": "OBSERVED"
+          },
+          {
+            "name": "hostname",
+            "state": "OBSERVED"
+          }
+        ],
+        "declared_completeness": "unknown",
+        "qualified_completeness": "unknown",
+        "diagnostics": []
+      },
+      {
+        "capture_id": "capture-2",
+        "target": {
+          "command": "show ip ssh",
+          "arguments": []
+        },
+        "scope": "global",
+        "collected_at": null,
+        "time_relation": "undated",
+        "identity": "hostname_matches",
+        "parser": "ios-ssh-v1",
+        "result": {
+          "status": "SUCCESS",
+          "exhaustive": true,
+          "fields": [
+            {
+              "name": "enabled",
+              "coverage": "OBSERVED",
+              "value": true
+            },
+            {
+              "name": "ssh_version",
+              "coverage": "OBSERVED",
+              "value": "2.0"
+            },
+            {
+              "name": "timeout",
+              "coverage": "OBSERVED",
+              "value": 75
+            },
+            {
+              "name": "retries",
+              "coverage": "OBSERVED",
+              "value": 4
+            }
+          ]
+        },
+        "field_coverage": [
+          {
+            "name": "ssh_version",
+            "state": "OBSERVED"
+          },
+          {
+            "name": "enabled",
+            "state": "OBSERVED"
+          },
+          {
+            "name": "timeout",
+            "state": "OBSERVED"
+          },
+          {
+            "name": "retries",
+            "state": "OBSERVED"
+          },
+          {
+            "name": "rsa_keys_absent",
+            "state": "UNKNOWN"
+          }
+        ],
+        "declared_completeness": "unknown",
+        "qualified_completeness": "unknown",
+        "diagnostics": []
+      },
+      {
+        "capture_id": "capture-3",
+        "target": {
+          "command": "show crypto key mypubkey rsa",
+          "arguments": []
+        },
+        "scope": "global",
+        "collected_at": null,
+        "time_relation": "undated",
+        "identity": "hostname_matches",
+        "parser": "ios-rsa-v1",
+        "result": {
+          "status": "SUCCESS",
+          "exhaustive": true,
+          "fields": [
+            {
+              "name": "rsa_keys",
+              "coverage": "OBSERVED",
+              "value": [
+                {
+                  "key_name": "R-DUAL-STACK-MONITOR-14-RSA",
+                  "usage": "general_purpose",
+                  "generated_at": "09:30:00 UTC Nov 15 2026",
+                  "announced_bits": 3072,
+                  "decoded_bits": 3072,
+                  "decode_state": "VALID_DER",
+                  "size_consistency": "consistent",
+                  "fingerprint": "23fdf76b74d3edd8bd55b79cfe603ef60bee8f3fd5f46fec52820635724df61b",
+                  "storage": "private-config",
+                  "protection": "unknown",
+                  "exportable": false
+                }
+              ]
+            }
+          ]
+        },
+        "field_coverage": [
+          {
+            "name": "rsa_keys",
+            "state": "OBSERVED"
+          }
+        ],
+        "declared_completeness": "unknown",
+        "qualified_completeness": "unknown",
+        "diagnostics": []
+      },
+      {
+        "capture_id": "capture-4",
+        "target": {
+          "command": "show ip http server status",
+          "arguments": []
+        },
+        "scope": "global",
+        "collected_at": null,
+        "time_relation": "undated",
+        "identity": "hostname_matches",
+        "parser": "xe17-http-v1",
+        "result": {
+          "status": "SUCCESS",
+          "exhaustive": false,
+          "fields": [
+            {
+              "name": "http_enabled",
+              "coverage": "OBSERVED",
+              "value": false
+            },
+            {
+              "name": "http_auth_method",
+              "coverage": "OBSERVED",
+              "value": "local"
+            },
+            {
+              "name": "http_max_connections",
+              "coverage": "OBSERVED",
+              "value": 4
+            },
+            {
+              "name": "http_idle_seconds",
+              "coverage": "OBSERVED",
+              "value": 600
+            },
+            {
+              "name": "http_life_seconds",
+              "coverage": "OBSERVED",
+              "value": 1200
+            },
+            {
+              "name": "http_request_limit",
+              "coverage": "OBSERVED",
+              "value": 100
+            },
+            {
+              "name": "https_enabled",
+              "coverage": "OBSERVED",
+              "value": true
+            }
+          ]
+        },
+        "field_coverage": [
+          {
+            "name": "http_enabled",
+            "state": "OBSERVED"
+          },
+          {
+            "name": "https_enabled",
+            "state": "OBSERVED"
+          },
+          {
+            "name": "http_auth_method",
+            "state": "OBSERVED"
+          },
+          {
+            "name": "http_max_connections",
+            "state": "OBSERVED"
+          },
+          {
+            "name": "http_idle_seconds",
+            "state": "OBSERVED"
+          },
+          {
+            "name": "http_life_seconds",
+            "state": "OBSERVED"
+          },
+          {
+            "name": "http_request_limit",
+            "state": "OBSERVED"
+          }
+        ],
+        "declared_completeness": "unknown",
+        "qualified_completeness": "unknown",
+        "diagnostics": []
+      },
+      {
+        "capture_id": "capture-5",
+        "target": {
+          "command": "show ip http server secure status",
+          "arguments": []
+        },
+        "scope": "global",
+        "collected_at": null,
+        "time_relation": "undated",
+        "identity": "hostname_matches",
+        "parser": "xe17-http-v1",
+        "result": {
+          "status": "SUCCESS",
+          "exhaustive": false,
+          "fields": [
+            {
+              "name": "https_enabled",
+              "coverage": "OBSERVED",
+              "value": true
+            }
+          ]
+        },
+        "field_coverage": [
+          {
+            "name": "https_enabled",
+            "state": "OBSERVED"
+          }
+        ],
+        "declared_completeness": "unknown",
+        "qualified_completeness": "unknown",
+        "diagnostics": []
+      },
+      {
+        "capture_id": "capture-6",
+        "target": {
+          "command": "show logging",
+          "arguments": []
+        },
+        "scope": "global",
+        "collected_at": null,
+        "time_relation": "undated",
+        "identity": "hostname_matches",
+        "parser": "ios-logging-v1",
+        "result": {
+          "status": "SUCCESS",
+          "exhaustive": true,
+          "fields": [
+            {
+              "name": "logging_enabled",
+              "coverage": "OBSERVED",
+              "value": true
+            },
+            {
+              "name": "console_enabled",
+              "coverage": "OBSERVED",
+              "value": true
+            },
+            {
+              "name": "console_severity",
+              "coverage": "OBSERVED",
+              "value": 2
+            },
+            {
+              "name": "trap_enabled",
+              "coverage": "OBSERVED",
+              "value": true
+            },
+            {
+              "name": "trap_severity",
+              "coverage": "OBSERVED",
+              "value": 6
+            }
+          ]
+        },
+        "field_coverage": [
+          {
+            "name": "logging_enabled",
+            "state": "OBSERVED"
+          },
+          {
+            "name": "console_enabled",
+            "state": "OBSERVED"
+          },
+          {
+            "name": "console_severity",
+            "state": "OBSERVED"
+          },
+          {
+            "name": "trap_enabled",
+            "state": "OBSERVED"
+          },
+          {
+            "name": "trap_severity",
+            "state": "OBSERVED"
+          }
+        ],
+        "declared_completeness": "unknown",
+        "qualified_completeness": "unknown",
+        "diagnostics": []
+      },
+      {
+        "capture_id": "capture-7",
+        "target": {
+          "command": "show cdp",
+          "arguments": []
+        },
+        "scope": "global",
+        "collected_at": null,
+        "time_relation": "undated",
+        "identity": "hostname_matches",
+        "parser": "ios-cdp-v1",
+        "result": {
+          "status": "SUCCESS",
+          "exhaustive": true,
+          "fields": [
+            {
+              "name": "cdp_enabled",
+              "coverage": "OBSERVED",
+              "value": false
+            }
+          ]
+        },
+        "field_coverage": [
+          {
+            "name": "cdp_enabled",
+            "state": "OBSERVED"
+          }
+        ],
+        "declared_completeness": "unknown",
+        "qualified_completeness": "unknown",
+        "diagnostics": []
+      },
+      {
+        "capture_id": "capture-8",
+        "target": {
+          "command": "show ntp associations",
+          "arguments": []
+        },
+        "scope": "global",
+        "collected_at": null,
+        "time_relation": "undated",
+        "identity": "hostname_matches",
+        "parser": "xe17-ntp-v1",
+        "result": {
+          "status": "SUCCESS",
+          "exhaustive": false,
+          "fields": [
+            {
+              "name": "ntp_associations",
+              "coverage": "OBSERVED",
+              "value": [
+                {
+                  "address": "10.73.14.21",
+                  "stratum": 2,
+                  "reach": 255,
+                  "selected": true,
+                  "configured": true
+                }
+              ]
+            }
+          ]
+        },
+        "field_coverage": [
+          {
+            "name": "ntp_associations",
+            "state": "OBSERVED"
+          }
+        ],
+        "declared_completeness": "unknown",
+        "qualified_completeness": "unknown",
+        "diagnostics": []
+      },
+      {
+        "capture_id": "capture-9",
+        "target": {
+          "command": "show line",
+          "arguments": [
+            "0"
+          ]
+        },
+        "scope": "line",
+        "collected_at": null,
+        "time_relation": "undated",
+        "identity": "hostname_matches",
+        "parser": "ios-lines-v2",
+        "result": {
+          "status": "SUCCESS",
+          "exhaustive": true,
+          "fields": [
+            {
+              "name": "line_identity",
+              "coverage": "OBSERVED",
+              "value": 0
+            },
+            {
+              "name": "idle_exec_seconds",
+              "coverage": "OBSERVED",
+              "value": 300
+            },
+            {
+              "name": "timeout_state",
+              "coverage": "OBSERVED",
+              "value": "enabled"
+            }
+          ]
+        },
+        "field_coverage": [
+          {
+            "name": "tty_inventory",
+            "state": "UNKNOWN"
+          },
+          {
+            "name": "line_identity",
+            "state": "OBSERVED"
+          },
+          {
+            "name": "line_type",
+            "state": "UNKNOWN"
+          },
+          {
+            "name": "idle_exec_seconds",
+            "state": "OBSERVED"
+          },
+          {
+            "name": "timeout_state",
+            "state": "OBSERVED"
+          },
+          {
+            "name": "transport_input",
+            "state": "UNKNOWN"
+          },
+          {
+            "name": "transport_output",
+            "state": "UNKNOWN"
+          }
+        ],
+        "declared_completeness": "unknown",
+        "qualified_completeness": "unknown",
+        "diagnostics": []
+      },
+      {
+        "capture_id": "capture-10",
+        "target": {
+          "command": "show snmp group",
+          "arguments": []
+        },
+        "scope": "global",
+        "collected_at": null,
+        "time_relation": "undated",
+        "identity": "hostname_matches",
+        "parser": "ios-snmp-v1",
+        "result": {
+          "status": "SUCCESS",
+          "exhaustive": true,
+          "fields": [
+            {
+              "name": "groups",
+              "coverage": "OBSERVED",
+              "value": [
+                {
+                  "group_id": "snmp-1305d19aa8742aa76a4a5dfc616fd9dc2622c2d69329d706f6d5ea66124b3579",
+                  "security_model": "v3",
+                  "security_level": "priv",
+                  "context_id": null,
+                  "context_known": true,
+                  "read_view": "snmp-6e49dbcc0819f78024e146e248df19ba66b5e7886530825ab696e4707f630707",
+                  "write_view": null,
+                  "notify_view": null,
+                  "state": "active",
+                  "acl": {
+                    "state": "present",
+                    "name": "ADMIN-14"
+                  }
+                },
+                {
+                  "group_id": "snmp-d0db70aa22c6ba3de1f11555ad747e2196904dcd788276aa3f7eee41fb894729",
+                  "security_model": "v3",
+                  "security_level": "auth",
+                  "context_id": null,
+                  "context_known": true,
+                  "read_view": "snmp-6e49dbcc0819f78024e146e248df19ba66b5e7886530825ab696e4707f630707",
+                  "write_view": null,
+                  "notify_view": null,
+                  "state": "active",
+                  "acl": {
+                    "state": "present",
+                    "name": "ADMIN-14"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "field_coverage": [
+          {
+            "name": "groups",
+            "state": "OBSERVED"
+          }
+        ],
+        "declared_completeness": "complete",
+        "qualified_completeness": "complete",
+        "diagnostics": []
+      },
+      {
+        "capture_id": "capture-11",
+        "target": {
+          "command": "show snmp user",
+          "arguments": []
+        },
+        "scope": "global",
+        "collected_at": null,
+        "time_relation": "undated",
+        "identity": "hostname_matches",
+        "parser": "ios-snmp-v1",
+        "result": {
+          "status": "SUCCESS",
+          "exhaustive": true,
+          "fields": [
+            {
+              "name": "users",
+              "coverage": "OBSERVED",
+              "value": [
+                {
+                  "user_id": "snmp-bc67958fe8bbf59e27973acdfc1a8bc550c1b22464e50951d01300edab1cc564",
+                  "engine_id": "80000009030002000000000E",
+                  "group_id": "snmp-1305d19aa8742aa76a4a5dfc616fd9dc2622c2d69329d706f6d5ea66124b3579",
+                  "auth_protocol": "SHA",
+                  "privacy_protocol": "AES128",
+                  "state": "active",
+                  "acl": {
+                    "state": "unknown",
+                    "name": null
+                  }
+                },
+                {
+                  "user_id": "snmp-7746161d4219d29350839d110e9bdb7165791b80a8cd94fc238fc660aecfc5eb",
+                  "engine_id": "80000009030002000000000E",
+                  "group_id": "snmp-d0db70aa22c6ba3de1f11555ad747e2196904dcd788276aa3f7eee41fb894729",
+                  "auth_protocol": "SHA",
+                  "privacy_protocol": "NONE",
+                  "state": "active",
+                  "acl": {
+                    "state": "unknown",
+                    "name": null
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "field_coverage": [
+          {
+            "name": "users",
+            "state": "OBSERVED"
+          }
+        ],
+        "declared_completeness": "complete",
+        "qualified_completeness": "complete",
+        "diagnostics": []
+      },
+      {
+        "capture_id": "capture-12",
+        "target": {
+          "command": "show snmp engineid",
+          "arguments": []
+        },
+        "scope": "global",
+        "collected_at": null,
+        "time_relation": "undated",
+        "identity": "hostname_matches",
+        "parser": "ios-snmp-v1",
+        "result": {
+          "status": "SUCCESS",
+          "exhaustive": true,
+          "fields": [
+            {
+              "name": "local_engine",
+              "coverage": "OBSERVED",
+              "value": "80000009030002000000000E"
+            },
+            {
+              "name": "remote_engines",
+              "coverage": "OBSERVED",
+              "value": []
+            }
+          ]
+        },
+        "field_coverage": [
+          {
+            "name": "local_engine",
+            "state": "OBSERVED"
+          },
+          {
+            "name": "remote_engines",
+            "state": "OBSERVED"
+          }
+        ],
+        "declared_completeness": "complete",
+        "qualified_completeness": "complete",
+        "diagnostics": []
+      },
+      {
+        "capture_id": "capture-13",
+        "target": {
+          "command": "show snmp community",
+          "arguments": []
+        },
+        "scope": "global",
+        "collected_at": null,
+        "time_relation": "undated",
+        "identity": "hostname_matches",
+        "parser": "ios-snmp-v1",
+        "result": {
+          "status": "SUCCESS",
+          "exhaustive": true,
+          "fields": [
+            {
+              "name": "communities",
+              "coverage": "OBSERVED",
+              "value": [
+                {
+                  "category": "other",
+                  "state": "active",
+                  "acl": {
+                    "state": "present",
+                    "name": "ADMIN-14"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "field_coverage": [
+          {
+            "name": "communities",
+            "state": "OBSERVED"
+          },
+          {
+            "name": "snmp_agent_enabled",
+            "state": "UNKNOWN"
+          }
+        ],
+        "declared_completeness": "complete",
+        "qualified_completeness": "complete",
+        "diagnostics": []
+      },
+      {
+        "capture_id": "capture-14",
+        "target": {
+          "command": "show line",
+          "arguments": []
+        },
+        "scope": "global",
+        "collected_at": null,
+        "time_relation": "undated",
+        "identity": "hostname_matches",
+        "parser": "ios-lines-v2",
+        "result": {
+          "status": "SUCCESS",
+          "exhaustive": true,
+          "fields": [
+            {
+              "name": "tty_inventory",
+              "coverage": "OBSERVED",
+              "value": [
+                {
+                  "absolute_id": 0,
+                  "relative_id": 0,
+                  "displayed_id": "CTY0",
+                  "line_type": "CTY"
+                },
+                {
+                  "absolute_id": 1,
+                  "relative_id": 0,
+                  "displayed_id": "VTY0",
+                  "line_type": "VTY"
+                },
+                {
+                  "absolute_id": 2,
+                  "relative_id": 1,
+                  "displayed_id": "VTY1",
+                  "line_type": "VTY"
+                },
+                {
+                  "absolute_id": 3,
+                  "relative_id": 2,
+                  "displayed_id": "VTY2",
+                  "line_type": "VTY"
+                },
+                {
+                  "absolute_id": 4,
+                  "relative_id": 3,
+                  "displayed_id": "VTY3",
+                  "line_type": "VTY"
+                },
+                {
+                  "absolute_id": 5,
+                  "relative_id": 4,
+                  "displayed_id": "VTY4",
+                  "line_type": "VTY"
+                },
+                {
+                  "absolute_id": 6,
+                  "relative_id": 5,
+                  "displayed_id": "VTY5",
+                  "line_type": "VTY"
+                },
+                {
+                  "absolute_id": 7,
+                  "relative_id": 6,
+                  "displayed_id": "VTY6",
+                  "line_type": "VTY"
+                },
+                {
+                  "absolute_id": 8,
+                  "relative_id": 7,
+                  "displayed_id": "VTY7",
+                  "line_type": "VTY"
+                },
+                {
+                  "absolute_id": 9,
+                  "relative_id": 8,
+                  "displayed_id": "VTY8",
+                  "line_type": "VTY"
+                },
+                {
+                  "absolute_id": 10,
+                  "relative_id": 9,
+                  "displayed_id": "VTY9",
+                  "line_type": "VTY"
+                },
+                {
+                  "absolute_id": 11,
+                  "relative_id": 10,
+                  "displayed_id": "VTY10",
+                  "line_type": "VTY"
+                },
+                {
+                  "absolute_id": 12,
+                  "relative_id": 11,
+                  "displayed_id": "VTY11",
+                  "line_type": "VTY"
+                },
+                {
+                  "absolute_id": 13,
+                  "relative_id": 12,
+                  "displayed_id": "VTY12",
+                  "line_type": "VTY"
+                },
+                {
+                  "absolute_id": 14,
+                  "relative_id": 13,
+                  "displayed_id": "VTY13",
+                  "line_type": "VTY"
+                },
+                {
+                  "absolute_id": 15,
+                  "relative_id": 14,
+                  "displayed_id": "VTY14",
+                  "line_type": "VTY"
+                },
+                {
+                  "absolute_id": 16,
+                  "relative_id": 15,
+                  "displayed_id": "VTY15",
+                  "line_type": "VTY"
+                }
+              ]
+            }
+          ]
+        },
+        "field_coverage": [
+          {
+            "name": "tty_inventory",
+            "state": "OBSERVED"
+          },
+          {
+            "name": "line_identity",
+            "state": "UNKNOWN"
+          },
+          {
+            "name": "line_type",
+            "state": "UNKNOWN"
+          },
+          {
+            "name": "idle_exec_seconds",
+            "state": "UNKNOWN"
+          },
+          {
+            "name": "timeout_state",
+            "state": "UNKNOWN"
+          },
+          {
+            "name": "transport_input",
+            "state": "UNKNOWN"
+          },
+          {
+            "name": "transport_output",
+            "state": "UNKNOWN"
+          }
+        ],
+        "declared_completeness": "complete",
+        "qualified_completeness": "complete",
+        "diagnostics": []
+      },
+      {
+        "capture_id": "capture-15",
+        "target": {
+          "command": "show snmp",
+          "arguments": []
+        },
+        "scope": "global",
+        "collected_at": null,
+        "time_relation": "undated",
+        "identity": "hostname_matches",
+        "parser": "ios-snmp-v1",
+        "result": {
+          "status": "SUCCESS",
+          "exhaustive": true,
+          "fields": [
+            {
+              "name": "snmp_agent_enabled",
+              "coverage": "OBSERVED",
+              "value": true
+            }
+          ]
+        },
+        "field_coverage": [
+          {
+            "name": "snmp_agent_enabled",
+            "state": "OBSERVED"
+          }
+        ],
+        "declared_completeness": "unknown",
+        "qualified_completeness": "unknown",
+        "diagnostics": []
+      },
+      {
+        "capture_id": "capture-16",
+        "target": {
+          "command": "show snmp host",
+          "arguments": []
+        },
+        "scope": "global",
+        "collected_at": null,
+        "time_relation": "undated",
+        "identity": "hostname_matches",
+        "parser": "ios-snmp-v1",
+        "result": {
+          "status": "SUCCESS",
+          "exhaustive": true,
+          "fields": [
+            {
+              "name": "hosts",
+              "coverage": "OBSERVED",
+              "value": [
+                {
+                  "destination": "10.73.14.25",
+                  "port": 162,
+                  "version": "3",
+                  "notification_mode": "traps",
+                  "security_level": "priv",
+                  "user_id": "snmp-bc67958fe8bbf59e27973acdfc1a8bc550c1b22464e50951d01300edab1cc564",
+                  "identity_present": true
+                }
+              ]
+            }
+          ]
+        },
+        "field_coverage": [
+          {
+            "name": "hosts",
+            "state": "OBSERVED"
+          }
+        ],
+        "declared_completeness": "complete",
+        "qualified_completeness": "complete",
+        "diagnostics": []
+      }
+    ],
+    "needs": [
+      {
+        "reason_code": "NORMATIVE_AMBIGUITY",
+        "controls": [
+          "1.1.5",
+          "2.2.1"
+        ],
+        "target": null,
+        "required_fields": [],
+        "condition": null
+      },
+      {
+        "reason_code": "CONTEXT_REQUIRED",
+        "controls": [
+          "1.2.1",
+          "1.2.4",
+          "1.5.1",
+          "1.5.5",
+          "1.5.6",
+          "1.5.7",
+          "1.5.8",
+          "2.1.2",
+          "2.1.3",
+          "2.1.7",
+          "2.4.2",
+          "2.4.4",
+          "3.1.3"
+        ],
+        "target": null,
+        "required_fields": [
+          "business_context"
+        ],
+        "condition": null
+      },
+      {
+        "reason_code": "MANUAL_CONTROL",
+        "controls": [
+          "1.5.4",
+          "1.5.10",
+          "2.1.1.1.3",
+          "2.1.1.2",
+          "2.3.1.4",
+          "3.1.1",
+          "3.1.2",
+          "3.3.1.1",
+          "3.3.1.2",
+          "3.3.1.3",
+          "3.3.1.4",
+          "3.3.1.5",
+          "3.3.1.6",
+          "3.3.1.7",
+          "3.3.1.8",
+          "3.3.1.9",
+          "3.3.2.1",
+          "3.3.2.2",
+          "3.3.3.1"
+        ],
+        "target": null,
+        "required_fields": [],
+        "condition": null
+      },
+      {
+        "reason_code": "TOPOLOGY_REQUIRED",
+        "controls": [
+          "3.1.4",
+          "3.2.1",
+          "3.2.2"
+        ],
+        "target": null,
+        "required_fields": [
+          "topology"
+        ],
+        "condition": null
+      }
+    ]
+  },
+  "operational_findings": [
+    {
+      "check_id": "CIS-1.1.5",
+      "reason": "Cisco supports direct local HTTP authentication. The CIS procedure specifies a default or named AAA login list.",
+      "operational_sources": [
+        "capture-1",
+        "capture-4",
+        "capture-5"
+      ]
+    },
+    {
+      "check_id": "CIS-1.2.3",
+      "reason": "The qualified complete terminal inventory contains no AUX line.",
+      "operational_sources": [
+        "capture-1",
+        "capture-14"
+      ]
+    },
+    {
+      "check_id": "CIS-1.2.6",
+      "reason": "The qualified complete terminal inventory contains no AUX line.",
+      "operational_sources": [
+        "capture-1",
+        "capture-14"
+      ]
+    },
+    {
+      "check_id": "CIS-1.5.1",
+      "reason": "Establish SNMP business usage and agent status using qualified device evidence.",
+      "operational_sources": [
+        "capture-1",
+        "capture-15"
+      ],
+      "technical_observation": "SNMP agent is reported enabled. Its business need is undetermined."
+    },
+    {
+      "check_id": "CIS-1.5.2",
+      "reason": "The qualified complete observation contains no community of this category.",
+      "operational_sources": [
+        "capture-1",
+        "capture-13"
+      ]
+    },
+    {
+      "check_id": "CIS-1.5.3",
+      "reason": "The qualified complete observation contains no community of this category.",
+      "operational_sources": [
+        "capture-1",
+        "capture-13"
+      ]
+    },
+    {
+      "check_id": "CIS-1.5.7",
+      "reason": "Operational agent state: enabled. The qualified configuration declares 1 trap destination(s) and 0 inform destination(s). Notification need and destination authorization require business evidence. Delivery remains undetermined. The device display contains 1 destination row(s).",
+      "operational_sources": [
+        "capture-1",
+        "capture-15",
+        "capture-16"
+      ]
+    },
+    {
+      "check_id": "CIS-1.5.8",
+      "reason": "Operational agent state: enabled. The qualified configuration represents 5 enabled and 0 disabled generic SNMP trap type(s). An enabled agent and an explicit generic SNMP trap destination selection are needed to establish configured applicability. Business notification need and delivery remain undetermined.",
+      "operational_sources": [
+        "capture-1",
+        "capture-15"
+      ]
+    },
+    {
+      "check_id": "CIS-1.5.10",
+      "reason": "Review the persistent SNMPv3 user inventory and privacy algorithms using show snmp user.",
+      "operational_sources": [
+        "capture-1",
+        "capture-11"
+      ],
+      "technical_observation": "SNMPv3 inventory contains 1 row(s) with AES and 1 with weaker or explicitly absent privacy."
+    },
+    {
+      "check_id": "CIS-2.1.1.1.3",
+      "reason": "Verify the RSA key actually selected for SSH and its modulus using qualified key evidence.",
+      "operational_sources": [
+        "capture-1",
+        "capture-3"
+      ],
+      "technical_observation": "A general-purpose RSA row matching the configured selection has 3072 bits. Completeness is unqualified. Actual use by SSH remains subject to manual review."
+    },
+    {
+      "check_id": "CIS-2.1.1.1.5",
+      "reason": "Active SSH authentication retries were compared with the CIS maximum of 3.",
+      "operational_sources": [
+        "capture-1",
+        "capture-2"
+      ]
+    },
+    {
+      "check_id": "CIS-2.1.1.2",
+      "reason": "Confirm effective SSH version using show ip ssh and the applicable release.",
+      "operational_sources": [
+        "capture-1",
+        "capture-2"
+      ],
+      "technical_observation": "The active SSH service reports version 2.0."
+    },
+    {
+      "check_id": "CIS-2.1.2",
+      "reason": "Verify effective CDP service state and platform applicability.",
+      "operational_sources": [
+        "capture-1",
+        "capture-7"
+      ],
+      "technical_observation": "CDP is observed disabled globally."
+    },
+    {
+      "check_id": "CIS-2.3.2",
+      "reason": "At least one external NTP server IP is explicitly configured in a qualified routing scope. Reachability, selection, synchronization and authentication require separate evidence.",
+      "operational_sources": [
+        "capture-1",
+        "capture-8"
+      ],
+      "technical_observation": "1 association(s) match unique default-scope server addresses. 1 report nonzero reach. 1 report system-peer selection. Synchronization and authentication remain separate."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+R-DUAL-STACK-MONITOR-14#show snmp community
+Community name: LabOnlyObserve14
+Community Index: LabOnlyObserve14
+Community SecurityName: LabOnlyObserve14
+storage-type: nonvolatile        active
+access-list: ADMIN-14
+R-DUAL-STACK-MONITOR-14#

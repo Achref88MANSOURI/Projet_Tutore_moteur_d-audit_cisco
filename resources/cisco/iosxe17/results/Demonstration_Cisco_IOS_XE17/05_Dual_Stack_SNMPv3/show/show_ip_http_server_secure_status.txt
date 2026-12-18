@@ -1,0 +1,4 @@
+R-DUAL-STACK-MONITOR-14#show ip http server secure status
+HTTP secure server status: Enabled
+HTTP secure server port: 443
+R-DUAL-STACK-MONITOR-14#

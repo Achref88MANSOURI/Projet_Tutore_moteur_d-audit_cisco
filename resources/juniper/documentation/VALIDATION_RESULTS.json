@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-08",
+  "baseline": {
+    "tests": 456,
+    "counts": {
+      "passed": 441,
+      "failed": 10,
+      "skipped": 5
+    },
+    "junit": "tmp/juniper-cisco-snapshot-before.xml"
+  },
+  "complete_run": {
+    "tests": 705,
+    "counts": {
+      "passed": 690,
+      "failed": 10,
+      "skipped": 5
+    },
+    "seconds": 1245.94,
+    "junit": "tmp/juniper-final-suite.xml"
+  },
+  "baseline_outcome_changes": [],
+  "preexisting_failures": [
+    "tests.test_aaa_ntp_lab_reliability::test_group_source_overrides_global_and_missing_interface_fails[iosxe]",
+    "tests.test_audit_evidence_extensions::test_html_export_contains_escaped_manual_evidence",
+    "tests.test_audit_evidence_extensions::test_frontend_submits_complete_configuration_and_displays_manual_counts",
+    "tests.test_cis_targeted_reliability::test_ios_specific_syslog_default_requires_a_qualified_release_and_inventory",
+    "tests.test_operational_evidence::test_unqualified_inputs[input_data10-NO_ADAPTER]",
+    "tests.test_operational_evidence::test_configuration_only_and_enriched_public_results",
+    "tests.test_operational_ios_services::test_trap_reset_guards_and_conflicting_severity",
+    "tests.test_operational_ios_services::test_unqualified_defaults_and_partial_negative_witness",
+    "tests.test_operational_tty::test_complete_transaction_and_configuration_only",
+    "tests.test_phase6_audit_reliability::test_dashboard_uses_text_content_and_html_export_escapes_diagnostics"
+  ],
+  "new_tests_in_complete_run": {
+    "passed": 249
+  },
+  "latest_juniper_targeted_run": {
+    "tests": 260,
+    "counts": {
+      "passed": 260
+    },
+    "seconds": 36.79,
+    "junit": "tmp/juniper-final-targeted.xml",
+    "overlap_with_complete_run": 249,
+    "additional_cases": 11
+  },
+  "timing_note": "The final unknown-root parser guard and eleven added scenario/boundary cases were verified by the 260-case targeted run. Shared Cisco behavior was not changed after the complete run started, except CLI help text.",
+  "other_checks": {
+    "parser_corpus": "7/7 AST cases",
+    "mutations_killed": 5,
+    "cisco_lab_verdict_applicability_pairs_equal": 528,
+    "git_diff_check": "passed",
+    "javascript_syntax": "passed"
+  },
+  "visual_check": "Not performed: unavailable browser automation; user opted out of access to unrelated Opera Teams window",
+  "hardware_boot_evidence": "Not provided; CIS-6.7.3 positive boot-time conclusion remains NEEDS_REVIEW"
+}

@@ -1,0 +1,298 @@
+{
+  "archive_v04": {
+    "python": "3.12.14",
+    "system": "Windows",
+    "repeats": 3,
+    "synthetic": [
+      {
+        "lines": 1000,
+        "interfaces": 332,
+        "samples": [
+          {
+            "parse_s": 0.13990029995329678,
+            "ttp_construction_s": 0.05131120007717982,
+            "ttp_instances": 5,
+            "normalize_with_projection_s": 0.940697000012733,
+            "serialization_s": 0.007545400003436953,
+            "independent_schema_check_s": 0.14785649999976158,
+            "total_pipeline_s": 1.0881426999694668,
+            "output_bytes": 277763
+          },
+          {
+            "parse_s": 0.13363349996507168,
+            "ttp_construction_s": 0.05132920003961772,
+            "ttp_instances": 5,
+            "normalize_with_projection_s": 0.8059142000274733,
+            "serialization_s": 0.00848509999923408,
+            "independent_schema_check_s": 0.15593169996282086,
+            "total_pipeline_s": 0.948032799991779,
+            "output_bytes": 277763
+          },
+          {
+            "parse_s": 0.13075340003706515,
+            "ttp_construction_s": 0.04624069994315505,
+            "ttp_instances": 5,
+            "normalize_with_projection_s": 0.8571044999989681,
+            "serialization_s": 0.010915699996985495,
+            "independent_schema_check_s": 0.15903759998036548,
+            "total_pipeline_s": 0.9987736000330187,
+            "output_bytes": 277763
+          }
+        ],
+        "medians": {
+          "parse_s": 0.13363349996507168,
+          "ttp_construction_s": 0.05131120007717982,
+          "ttp_instances": 5,
+          "normalize_with_projection_s": 0.8571044999989681,
+          "serialization_s": 0.00848509999923408,
+          "independent_schema_check_s": 0.15593169996282086,
+          "total_pipeline_s": 0.9987736000330187,
+          "output_bytes": 277763
+        },
+        "peak_python_mib": 6.856820106506348
+      },
+      {
+        "lines": 10000,
+        "interfaces": 3332,
+        "samples": [
+          {
+            "parse_s": 1.3214901000028476,
+            "ttp_construction_s": 0.133013799902983,
+            "ttp_instances": 10,
+            "normalize_with_projection_s": 3.7180743999779224,
+            "serialization_s": 0.09214419999625534,
+            "independent_schema_check_s": 1.52349900000263,
+            "total_pipeline_s": 5.131708699977025,
+            "output_bytes": 2809351
+          },
+          {
+            "parse_s": 0.8296735999756493,
+            "ttp_construction_s": 0.05905369989341125,
+            "ttp_instances": 10,
+            "normalize_with_projection_s": 2.9143110000295565,
+            "serialization_s": 0.10946669999975711,
+            "independent_schema_check_s": 1.4541131999576464,
+            "total_pipeline_s": 3.853451300004963,
+            "output_bytes": 2809351
+          },
+          {
+            "parse_s": 0.853846300044097,
+            "ttp_construction_s": 0.06949129997519776,
+            "ttp_instances": 10,
+            "normalize_with_projection_s": 3.3620488999877125,
+            "serialization_s": 0.11161299998639151,
+            "independent_schema_check_s": 1.8375883999979123,
+            "total_pipeline_s": 4.327508200018201,
+            "output_bytes": 2809351
+          }
+        ],
+        "medians": {
+          "parse_s": 0.853846300044097,
+          "ttp_construction_s": 0.06949129997519776,
+          "ttp_instances": 10,
+          "normalize_with_projection_s": 3.3620488999877125,
+          "serialization_s": 0.10946669999975711,
+          "independent_schema_check_s": 1.52349900000263,
+          "total_pipeline_s": 4.327508200018201,
+          "output_bytes": 2809351
+        },
+        "peak_python_mib": 42.79467296600342
+      },
+      {
+        "lines": 50000,
+        "interfaces": 16666,
+        "samples": [
+          {
+            "parse_s": 4.2898205000092275,
+            "ttp_construction_s": 0.2978292999905534,
+            "ttp_instances": 41,
+            "normalize_with_projection_s": 13.193402900011279,
+            "serialization_s": 0.41734689997974783,
+            "independent_schema_check_s": 7.296942799992394,
+            "total_pipeline_s": 17.900570300000254,
+            "output_bytes": 14212427
+          },
+          {
+            "parse_s": 4.984271500026807,
+            "ttp_construction_s": 0.33342129981610924,
+            "ttp_instances": 41,
+            "normalize_with_projection_s": 14.548738399986178,
+            "serialization_s": 0.5814318000338972,
+            "independent_schema_check_s": 9.126127899973653,
+            "total_pipeline_s": 20.114441700046882,
+            "output_bytes": 14212427
+          },
+          {
+            "parse_s": 4.241716400021687,
+            "ttp_construction_s": 0.2931419001542963,
+            "ttp_instances": 41,
+            "normalize_with_projection_s": 14.303033099975437,
+            "serialization_s": 0.4363036999711767,
+            "independent_schema_check_s": 6.280805100046564,
+            "total_pipeline_s": 18.9810531999683,
+            "output_bytes": 14212427
+          }
+        ],
+        "medians": {
+          "parse_s": 4.2898205000092275,
+          "ttp_construction_s": 0.2978292999905534,
+          "ttp_instances": 41,
+          "normalize_with_projection_s": 14.303033099975437,
+          "serialization_s": 0.4363036999711767,
+          "independent_schema_check_s": 7.296942799992394,
+          "total_pipeline_s": 18.9810531999683,
+          "output_bytes": 14212427
+        },
+        "peak_python_mib": 204.86810111999512
+      }
+    ]
+  },
+  "integrated": {
+    "python": "3.12.14",
+    "system": "Windows",
+    "repeats": 3,
+    "synthetic": [
+      {
+        "lines": 1000,
+        "interfaces": 332,
+        "samples": [
+          {
+            "parse_s": 0.04760940000414848,
+            "ttp_construction_s": 0.010634299949742854,
+            "ttp_instances": 3,
+            "normalize_with_projection_s": 0.1582588999881409,
+            "serialization_s": 0.005224400025326759,
+            "independent_schema_check_s": 0.09709110000403598,
+            "total_pipeline_s": 0.21109270001761615,
+            "output_bytes": 277763
+          },
+          {
+            "parse_s": 0.06717059999937192,
+            "ttp_construction_s": 0.014427300018724054,
+            "ttp_instances": 3,
+            "normalize_with_projection_s": 0.1785094999941066,
+            "serialization_s": 0.005418200045824051,
+            "independent_schema_check_s": 0.10051159997237846,
+            "total_pipeline_s": 0.25109830003930256,
+            "output_bytes": 277763
+          },
+          {
+            "parse_s": 0.059595200000330806,
+            "ttp_construction_s": 0.01178320002509281,
+            "ttp_instances": 3,
+            "normalize_with_projection_s": 0.17231190000893548,
+            "serialization_s": 0.005186899972613901,
+            "independent_schema_check_s": 0.08165659999940544,
+            "total_pipeline_s": 0.2370939999818802,
+            "output_bytes": 277763
+          }
+        ],
+        "medians": {
+          "parse_s": 0.059595200000330806,
+          "ttp_construction_s": 0.01178320002509281,
+          "ttp_instances": 3,
+          "normalize_with_projection_s": 0.17231190000893548,
+          "serialization_s": 0.005224400025326759,
+          "independent_schema_check_s": 0.09709110000403598,
+          "total_pipeline_s": 0.2370939999818802,
+          "output_bytes": 277763
+        },
+        "peak_python_mib": 4.649904251098633
+      },
+      {
+        "lines": 10000,
+        "interfaces": 3332,
+        "samples": [
+          {
+            "parse_s": 0.650196100003086,
+            "ttp_construction_s": 0.014194400049746037,
+            "ttp_instances": 3,
+            "normalize_with_projection_s": 2.193975700007286,
+            "serialization_s": 0.10612370003946126,
+            "independent_schema_check_s": 1.1891291999490932,
+            "total_pipeline_s": 2.950295500049833,
+            "output_bytes": 2809351
+          },
+          {
+            "parse_s": 0.6368337000021711,
+            "ttp_construction_s": 0.014337699976749718,
+            "ttp_instances": 3,
+            "normalize_with_projection_s": 2.227301200036891,
+            "serialization_s": 0.0773367999936454,
+            "independent_schema_check_s": 1.275934099976439,
+            "total_pipeline_s": 2.9414717000327073,
+            "output_bytes": 2809351
+          },
+          {
+            "parse_s": 0.6945143999764696,
+            "ttp_construction_s": 0.014979799976572394,
+            "ttp_instances": 3,
+            "normalize_with_projection_s": 2.2184328000294045,
+            "serialization_s": 0.08889879996422678,
+            "independent_schema_check_s": 1.4256101000355557,
+            "total_pipeline_s": 3.001845999970101,
+            "output_bytes": 2809351
+          }
+        ],
+        "medians": {
+          "parse_s": 0.650196100003086,
+          "ttp_construction_s": 0.014337699976749718,
+          "ttp_instances": 3,
+          "normalize_with_projection_s": 2.2184328000294045,
+          "serialization_s": 0.08889879996422678,
+          "independent_schema_check_s": 1.275934099976439,
+          "total_pipeline_s": 2.950295500049833,
+          "output_bytes": 2809351
+        },
+        "peak_python_mib": 40.9808349609375
+      },
+      {
+        "lines": 50000,
+        "interfaces": 16666,
+        "samples": [
+          {
+            "parse_s": 3.2819658999796957,
+            "ttp_construction_s": 0.0209362999885343,
+            "ttp_instances": 3,
+            "normalize_with_projection_s": 10.297915200004354,
+            "serialization_s": 0.37480250000953674,
+            "independent_schema_check_s": 6.430793699983042,
+            "total_pipeline_s": 13.954683599993587,
+            "output_bytes": 14212427
+          },
+          {
+            "parse_s": 3.2417152000125498,
+            "ttp_construction_s": 0.013056299998424947,
+            "ttp_instances": 3,
+            "normalize_with_projection_s": 9.519005100009963,
+            "serialization_s": 0.31102379999356344,
+            "independent_schema_check_s": 6.1189310000045225,
+            "total_pipeline_s": 13.071744100016076,
+            "output_bytes": 14212427
+          },
+          {
+            "parse_s": 3.1985286000417545,
+            "ttp_construction_s": 0.012864400050602853,
+            "ttp_instances": 3,
+            "normalize_with_projection_s": 10.316505499999039,
+            "serialization_s": 0.39132419996894896,
+            "independent_schema_check_s": 6.142644500010647,
+            "total_pipeline_s": 13.906358300009742,
+            "output_bytes": 14212427
+          }
+        ],
+        "medians": {
+          "parse_s": 3.2417152000125498,
+          "ttp_construction_s": 0.013056299998424947,
+          "ttp_instances": 3,
+          "normalize_with_projection_s": 10.297915200004354,
+          "serialization_s": 0.37480250000953674,
+          "independent_schema_check_s": 6.142644500010647,
+          "total_pipeline_s": 13.906358300009742,
+          "output_bytes": 14212427
+        },
+        "peak_python_mib": 204.2663402557373
+      }
+    ]
+  }
+}

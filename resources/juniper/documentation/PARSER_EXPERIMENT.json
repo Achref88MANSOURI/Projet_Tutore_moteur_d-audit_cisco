@@ -1,0 +1,183 @@
+{
+  "scope": "Synthetic discriminating interface/address corpus; not a complete CIS or performance benchmark",
+  "rows": [
+    {
+      "case": "set",
+      "method": "junos-ast",
+      "input_format_qualified": true,
+      "correct_active_addresses": true,
+      "false_positive_addresses": [],
+      "missed_addresses": [],
+      "source_spans": true,
+      "error": null,
+      "seconds": 3.514932,
+      "peak_bytes": 5115494
+    },
+    {
+      "case": "set",
+      "method": "installed-ttp-interface-template",
+      "input_format_qualified": true,
+      "correct_active_addresses": true,
+      "false_positive_addresses": [],
+      "missed_addresses": [],
+      "source_spans": false,
+      "error": null,
+      "seconds": 0.395554,
+      "peak_bytes": 625386
+    },
+    {
+      "case": "hierarchical",
+      "method": "junos-ast",
+      "input_format_qualified": true,
+      "correct_active_addresses": true,
+      "false_positive_addresses": [],
+      "missed_addresses": [],
+      "source_spans": true,
+      "error": null,
+      "seconds": 0.005798,
+      "peak_bytes": 70160
+    },
+    {
+      "case": "hierarchical",
+      "method": "installed-ttp-interface-template",
+      "input_format_qualified": false,
+      "correct_active_addresses": false,
+      "false_positive_addresses": [],
+      "missed_addresses": [
+        "192.0.2.1/24"
+      ],
+      "source_spans": false,
+      "error": null,
+      "seconds": 0.038254,
+      "peak_bytes": 250380
+    },
+    {
+      "case": "xml",
+      "method": "junos-ast",
+      "input_format_qualified": true,
+      "correct_active_addresses": true,
+      "false_positive_addresses": [],
+      "missed_addresses": [],
+      "source_spans": true,
+      "error": null,
+      "seconds": 0.007657,
+      "peak_bytes": 63802
+    },
+    {
+      "case": "xml",
+      "method": "installed-ttp-interface-template",
+      "input_format_qualified": false,
+      "correct_active_addresses": false,
+      "false_positive_addresses": [],
+      "missed_addresses": [
+        "192.0.2.1/24"
+      ],
+      "source_spans": false,
+      "error": null,
+      "seconds": 0.038906,
+      "peak_bytes": 249003
+    },
+    {
+      "case": "deactivate",
+      "method": "junos-ast",
+      "input_format_qualified": true,
+      "correct_active_addresses": true,
+      "false_positive_addresses": [],
+      "missed_addresses": [],
+      "source_spans": true,
+      "error": null,
+      "seconds": 0.00361,
+      "peak_bytes": 47429
+    },
+    {
+      "case": "deactivate",
+      "method": "installed-ttp-interface-template",
+      "input_format_qualified": true,
+      "correct_active_addresses": false,
+      "false_positive_addresses": [
+        "192.0.2.1/24"
+      ],
+      "missed_addresses": [],
+      "source_spans": false,
+      "error": null,
+      "seconds": 0.037183,
+      "peak_bytes": 256618
+    },
+    {
+      "case": "unapplied-group",
+      "method": "junos-ast",
+      "input_format_qualified": true,
+      "correct_active_addresses": true,
+      "false_positive_addresses": [],
+      "missed_addresses": [],
+      "source_spans": false,
+      "error": null,
+      "seconds": 0.003621,
+      "peak_bytes": 47338
+    },
+    {
+      "case": "unapplied-group",
+      "method": "installed-ttp-interface-template",
+      "input_format_qualified": false,
+      "correct_active_addresses": false,
+      "false_positive_addresses": [],
+      "missed_addresses": [],
+      "source_spans": false,
+      "error": null,
+      "seconds": 0.039916,
+      "peak_bytes": 240815
+    },
+    {
+      "case": "applied-group",
+      "method": "junos-ast",
+      "input_format_qualified": true,
+      "correct_active_addresses": true,
+      "false_positive_addresses": [],
+      "missed_addresses": [],
+      "source_spans": true,
+      "error": null,
+      "seconds": 0.006776,
+      "peak_bytes": 67766
+    },
+    {
+      "case": "applied-group",
+      "method": "installed-ttp-interface-template",
+      "input_format_qualified": false,
+      "correct_active_addresses": false,
+      "false_positive_addresses": [],
+      "missed_addresses": [
+        "192.0.2.1/24"
+      ],
+      "source_spans": false,
+      "error": null,
+      "seconds": 0.042089,
+      "peak_bytes": 254125
+    },
+    {
+      "case": "quoted-comment",
+      "method": "junos-ast",
+      "input_format_qualified": true,
+      "correct_active_addresses": true,
+      "false_positive_addresses": [],
+      "missed_addresses": [],
+      "source_spans": true,
+      "error": null,
+      "seconds": 0.005995,
+      "peak_bytes": 74252
+    },
+    {
+      "case": "quoted-comment",
+      "method": "installed-ttp-interface-template",
+      "input_format_qualified": false,
+      "correct_active_addresses": false,
+      "false_positive_addresses": [],
+      "missed_addresses": [
+        "192.0.2.1/24"
+      ],
+      "source_spans": false,
+      "error": null,
+      "seconds": 0.071722,
+      "peak_bytes": 237312
+    }
+  ]
+}

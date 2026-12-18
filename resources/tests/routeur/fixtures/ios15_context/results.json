@@ -1,0 +1,238 @@
+{
+  "initial": {
+    "1.5.1": {
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN",
+      "reason": "Business need for SNMP is unknown, including when the agent is disabled; counters cannot establish business usage",
+      "pointers": [],
+      "captures": []
+    },
+    "1.5.7": {
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN",
+      "reason": "Declare whether SNMP notifications are needed. Recipient authorization requires a separate policy.",
+      "pointers": [],
+      "captures": []
+    },
+    "3.1.4": {
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN",
+      "reason": "A configured NAT outside role is a topology clue where present. Strict uRPF is not configured on every declared IPv4 L3 interface, while the running-config does not identify which interfaces are external or high-risk; loose mode is not treated as strict mode",
+      "pointers": [
+        "/interfaces/0/urpf/mode",
+        "/interfaces/1/urpf/mode"
+      ],
+      "captures": []
+    },
+    "3.2.2": {
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN",
+      "reason": "Manual assessment required for control 3.2.2; configuration alone does not establish applicability or the required interface/security policy. Verify the border topology and authorized source policy; NAT outside is a role clue where present.",
+      "pointers": [
+        "/security/acls/0/name",
+        "/interfaces/0/name",
+        "/interfaces/0/acl_ingress"
+      ],
+      "captures": []
+    }
+  },
+  "wan": {
+    "1.5.1": {
+      "status": "NOT_APPLICABLE",
+      "applicability": "NOT_APPLICABLE",
+      "reason": "SNMP is declared required; the conditional disable-unused-SNMP requirement has no target",
+      "pointers": [],
+      "captures": []
+    },
+    "1.5.7": {
+      "status": "PASS",
+      "applicability": "APPLICABLE",
+      "reason": "A traps/informs destination and version are operationally observed; authorization, reachability and delivery are not certified",
+      "pointers": [],
+      "captures": [
+        "capture-2"
+      ]
+    },
+    "3.1.4": {
+      "status": "PASS",
+      "applicability": "APPLICABLE",
+      "reason": "Declared complete classification: 1 external, 1 high-risk. IPv4 target count: 1. Strict rx configured on every confirmed target. Configured mode only. Check asymmetric routing before remediation.",
+      "pointers": [
+        "/interfaces/0/name",
+        "/interfaces/0/ipv4",
+        "/interfaces/0/urpf/mode"
+      ],
+      "captures": []
+    },
+    "3.2.2": {
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN",
+      "reason": "Manual assessment required for control 3.2.2; configuration alone does not establish applicability or the required interface/security policy. Verify the border topology and authorized source policy; NAT outside is a role clue where present.",
+      "pointers": [
+        "/security/acls/0/name",
+        "/interfaces/0/name",
+        "/interfaces/0/acl_ingress"
+      ],
+      "captures": []
+    }
+  },
+  "risk": {
+    "1.5.1": {
+      "status": "NOT_APPLICABLE",
+      "applicability": "NOT_APPLICABLE",
+      "reason": "SNMP is declared required; the conditional disable-unused-SNMP requirement has no target",
+      "pointers": [],
+      "captures": []
+    },
+    "1.5.7": {
+      "status": "PASS",
+      "applicability": "APPLICABLE",
+      "reason": "A traps/informs destination and version are operationally observed; authorization, reachability and delivery are not certified",
+      "pointers": [],
+      "captures": [
+        "capture-2"
+      ]
+    },
+    "3.1.4": {
+      "status": "FAIL",
+      "applicability": "APPLICABLE",
+      "reason": "Declared partial classification: 1 external, 1 high-risk. IPv4 target count: 2. A confirmed target lacks strict rx (absent or loose). Configured mode only. Check asymmetric routing before remediation.",
+      "pointers": [
+        "/interfaces/0/name",
+        "/interfaces/0/ipv4",
+        "/interfaces/1/name",
+        "/interfaces/1/ipv4",
+        "/interfaces/0/urpf/mode",
+        "/interfaces/1/urpf/mode"
+      ],
+      "captures": []
+    },
+    "3.2.2": {
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN",
+      "reason": "Manual assessment required for control 3.2.2; configuration alone does not establish applicability or the required interface/security policy. Verify the border topology and authorized source policy; NAT outside is a role clue where present.",
+      "pointers": [
+        "/security/acls/0/name",
+        "/interfaces/0/name",
+        "/interfaces/0/acl_ingress"
+      ],
+      "captures": []
+    }
+  },
+  "partial": {
+    "1.5.1": {
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN",
+      "reason": "Business need for SNMP is unknown, including when the agent is disabled; counters cannot establish business usage",
+      "pointers": [],
+      "captures": []
+    },
+    "1.5.7": {
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN",
+      "reason": "Declare whether SNMP notifications are needed. Recipient authorization requires a separate policy.",
+      "pointers": [],
+      "captures": []
+    },
+    "3.1.4": {
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABLE",
+      "reason": "Declared partial classification: 1 external, 0 high-risk. IPv4 target count: 1. Classification or strict mode unresolved.",
+      "pointers": [
+        "/interfaces/0/name",
+        "/interfaces/0/ipv4",
+        "/interfaces/0/urpf/mode"
+      ],
+      "captures": []
+    },
+    "3.2.2": {
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN",
+      "reason": "Manual assessment required for control 3.2.2; configuration alone does not establish applicability or the required interface/security policy. Verify the border topology and authorized source policy; NAT outside is a role clue where present.",
+      "pointers": [
+        "/security/acls/0/name",
+        "/interfaces/0/name",
+        "/interfaces/0/acl_ingress"
+      ],
+      "captures": []
+    }
+  },
+  "none": {
+    "1.5.1": {
+      "status": "FAIL",
+      "applicability": "APPLICABLE",
+      "reason": "SNMP is declared unnecessary; the qualified agent observation is enabled",
+      "pointers": [],
+      "captures": [
+        "capture-1"
+      ]
+    },
+    "1.5.7": {
+      "status": "NOT_APPLICABLE",
+      "applicability": "NOT_APPLICABLE",
+      "reason": "SNMP notifications are declared unnecessary, independently of polling requirements",
+      "pointers": [],
+      "captures": []
+    },
+    "3.1.4": {
+      "status": "NOT_APPLICABLE",
+      "applicability": "NOT_APPLICABLE",
+      "reason": "Declared complete classification: 0 external, 0 high-risk. IPv4 target count: 0. No external or high-risk interface declared.",
+      "pointers": [
+        "/interfaces/0/urpf/mode",
+        "/interfaces/1/urpf/mode"
+      ],
+      "captures": []
+    },
+    "3.2.2": {
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN",
+      "reason": "Manual assessment required for control 3.2.2; configuration alone does not establish applicability or the required interface/security policy. Verify the border topology and authorized source policy; NAT outside is a role clue where present.",
+      "pointers": [
+        "/security/acls/0/name",
+        "/interfaces/0/name",
+        "/interfaces/0/acl_ingress"
+      ],
+      "captures": []
+    }
+  },
+  "disabled": {
+    "1.5.1": {
+      "status": "PASS",
+      "applicability": "APPLICABLE",
+      "reason": "SNMP is declared unnecessary; the qualified agent observation is disabled",
+      "pointers": [],
+      "captures": [
+        "capture-1"
+      ]
+    },
+    "1.5.7": {
+      "status": "NOT_APPLICABLE",
+      "applicability": "NOT_APPLICABLE",
+      "reason": "SNMP notifications are declared unnecessary, independently of polling requirements",
+      "pointers": [],
+      "captures": []
+    },
+    "3.1.4": {
+      "status": "NOT_APPLICABLE",
+      "applicability": "NOT_APPLICABLE",
+      "reason": "Declared complete classification: 0 external, 0 high-risk. IPv4 target count: 0. No external or high-risk interface declared.",
+      "pointers": [
+        "/interfaces/0/urpf/mode",
+        "/interfaces/1/urpf/mode"
+      ],
+      "captures": []
+    },
+    "3.2.2": {
+      "status": "NEEDS_REVIEW",
+      "applicability": "APPLICABILITY_UNKNOWN",
+      "reason": "Manual assessment required for control 3.2.2; configuration alone does not establish applicability or the required interface/security policy. Verify the border topology and authorized source policy; NAT outside is a role clue where present.",
+      "pointers": [
+        "/security/acls/0/name",
+        "/interfaces/0/name",
+        "/interfaces/0/acl_ingress"
+      ],
+      "captures": []
+    }
+  }
+}

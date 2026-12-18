@@ -1,0 +1,5 @@
+XE17-LAB-08#show ntp associations
+address         ref clock       st   when   poll reach  delay  offset   disp
+*~10.18.8.21       198.51.100.10   2     15     64   377   1.234   0.100    1.23
+ * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured
+XE17-LAB-08#

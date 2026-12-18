@@ -1,0 +1,8 @@
+R-IKEV2-DUAL-SPOKE-13#show ip interface Tunnel42
+Tunnel42 is up, line protocol is up
+  Internet address is 172.31.42.1/30
+  Inbound access list is not set
+  Outgoing access list is not set
+  Proxy ARP is disabled
+  Local Proxy ARP is disabled
+R-IKEV2-DUAL-SPOKE-13#

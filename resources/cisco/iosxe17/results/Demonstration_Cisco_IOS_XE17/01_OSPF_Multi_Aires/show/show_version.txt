@@ -1,0 +1,6 @@
+R-OSPF-AREA-BORDER-11#show version
+Cisco IOS XE Software, Version 17.12.04
+R-OSPF-AREA-BORDER-11 uptime is 2 weeks, 3 days
+System image file is "bootflash:packages.conf"
+cisco C8000V processor
+R-OSPF-AREA-BORDER-11#

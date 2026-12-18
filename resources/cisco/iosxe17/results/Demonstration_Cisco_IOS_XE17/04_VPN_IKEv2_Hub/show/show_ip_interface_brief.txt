@@ -1,0 +1,8 @@
+R-IKEV2-DUAL-SPOKE-13#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+Loopback7              10.254.73.13    YES manual up                    up
+GigabitEthernet1       203.0.113.82    YES manual up                    up
+GigabitEthernet2       10.73.13.1      YES manual up                    up
+Tunnel41               172.31.41.1     YES manual up                    up
+Tunnel42               172.31.42.1     YES manual up                    up
+R-IKEV2-DUAL-SPOKE-13#

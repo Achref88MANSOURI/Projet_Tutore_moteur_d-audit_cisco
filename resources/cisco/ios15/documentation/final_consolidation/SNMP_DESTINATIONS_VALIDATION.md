@@ -1,0 +1,9 @@
+# Destinations et catégories
+
+La politique historique 1.0.0 reste limitée aux adresses IPv4 de traps, port 162, table globale. En 1.1.0 une entrée simple garde ce sens. Une entrée détaillée encode quatre composantes séparées par la barre verticale. La clé de comparaison contient une adresse IP canonique ou un nom DNS déclaré en minuscules, une VRF exacte ou le signe -, un port UDP de 1 à 65535 et traps ou informs. Le format exige un nom DNS à plusieurs labels. Les doublons sémantiques, ports invalides, adresses zonées et projections ambiguës ne sont pas acceptés comme preuve. Aucun appel DNS.
+
+Les cas DNS, VRF, port, informs et IPv6 comparent chaque cible à deux politiques qui ne diffèrent que par la présence de la clé. Le même destinataire déclaré figure ensuite dans un essai Chrome avec un nom DNS différent de la cible IPv4. La comparaison porte sur la déclaration. Une équivalence DNS/IP nécessite une politique d'alias datée et authentifiée.
+
+Sur le chemin d'origine, certaines formes explicites de traps v2c avec VRF ou suffixe de port perdaient l'hôte. Les groupes TTP ajoutés réutilisent le gestionnaire SNMP existant. La qualification compare le tuple normalisé et l'inventaire. Les sélecteurs par hôte sont vérifiés séparément, sans publier le jeton d'authentification.
+
+Pour 1.5.8, les cinq catégories connues restent distinguées. La forme générique du groupe snmp est exploitable si le modèle permet d'établir son expansion et les désactivations ultérieures. Une activation générique sans catégories résolues reste en revue. Le dernier état normalisé de chaque catégorie prime. L'absence d'une obligation complète donne N/A. Un hôte limité à bgp reste en revue, un sélecteur snmp compatible permet le constat global. Un état actif ne certifie ni le départ, ni le transport, ni la réception d'une notification. La configuration d'un port spécifique ne constitue pas en soi une restriction de catégorie.

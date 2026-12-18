@@ -1,0 +1,38 @@
+source,sha256,usage
+../../IOS15_VALIDATION_METIER_5_CAS/cas/PRO01_EDGE/nominal/configuration.txt,eecf6338dbf0736c7f5cab2f05a3fc22a63c0d76b97c7b9e3b017f156071a5af,ACL + SNMP
+../../IOS15_VALIDATION_METIER_5_CAS/cas/PRO02_BRANCH/legacy/configuration.txt,790215709d20fa5f4c5532a7bfdbe3cc4af78a88fbc2969b0e7cd65aa428093a,SNMP sans restriction
+../../IOS15_VALIDATION_METIER_5_CAS/cas/PRO03_CONTEXT/interne/configuration.txt,90e07c6897255f60398654676f2b0984c55716cbd9b915d97f6f6c075759afd4,topologie
+../../IOS15_VALIDATION_METIER_5_CAS/cas/PRO03_CONTEXT/partenaire/configuration.txt,90e07c6897255f60398654676f2b0984c55716cbd9b915d97f6f6c075759afd4,topologie
+../../IOS15_VALIDATION_METIER_5_CAS/cas/PRO04_DC/preuve_perimee/configuration.txt,ceddfb9462f2ad572c0adecf72a39cadd713c7c0a74d06b8823a06fb52f1d90b,conflit et récupération
+../../IOS15_VALIDATION_METIER_5_CAS/cas/PRO04_DC/preuve_reconciliee/configuration.txt,ceddfb9462f2ad572c0adecf72a39cadd713c7c0a74d06b8823a06fb52f1d90b,conflit et récupération
+../../IOS15_VALIDATION_METIER_5_CAS/cas/PRO05_OT/apres/configuration.txt,1c47a29c6dad6b3d7f06637e1291f5cee3384ff9bcdbf9314f88f1ada66cee44,remédiation
+../../IOS15_VALIDATION_METIER_5_CAS/cas/PRO05_OT/avant/configuration.txt,366eb44436e8943816c98fcd97be607c9d7e47b6a70c6eed6dbd075820853ac5,remédiation
+../../IOS15_VALIDATION_METIER_5_CAS/resultats/20261217T073044269653Z.zip,416f4d6a7aa9906bba02030cef043728037f94cd51fef6199190f885b22d7dda,référence et rejeu
+../tmp/ios15-consolidation/pack/campaigns/Cisco_3_corpus_contextuels(1)/Cisco_3_corpus_contextuels/LAB01_IOS15_EDGE/configuration.txt,fc253b52fe65443c9f349cdf8b5f4678ecfac61ba3b73f7655c98912e18b8369,ACL entrante
+../tmp/ios15-consolidation/pack/campaigns/Cisco_3_corpus_contextuels(1)/Cisco_3_corpus_contextuels/LAB02_IOS15_BRANCH/configuration.txt,f736ff28a06cc28d9dfc4cda36fb323f984af7f26c570293dc004c4289a9c3a5,agent arrêté
+../tmp/ios15-consolidation/pack/campaigns/Cisco_3_corpus_contextuels(1)/Cisco_3_corpus_contextuels/LAB03_XE17_DUAL_EDGE/configuration.txt,ea3880aed248961ff9a0ef59595d14c43f2e3a9aabc0b0a8a3fb2add817090e5,XE isolation
+../tmp/ios15-consolidation/pack/campaigns/Cisco_3_corpus_contextuels(1).zip,b5df6df104d53a5f2bf0b3abbffe5c15e2748097b0c5af897a20bbb93d1af758,référence et rejeu
+../tmp/ios15-consolidation/pack/campaigns/phase1/20261217T033118802760Z.zip,8a0c8d6dc8c00a5f6d1bd2b942a6b1a175a2bf8812de7fbe7dde88ad8b57c1c0,référence et rejeu
+../tmp/ios15-consolidation/pack/campaigns/phase1/test_ios15_context_auto.py,41ff92beeccac4cc9012084f01e69b818d0c1c2644412336bc0708838775cace,référence et rejeu
+../tmp/ios15-consolidation/pack/campaigns/phase2/IOS15_PHASE2_RESULTATS.zip,d48301505209eb5220de4886eaa1529a7f7ac772b7517a47bc56a30e351a041b,référence et rejeu
+../tmp/ios15-consolidation/pack/campaigns/phase2/test_ios15_context_auto.py,41ff92beeccac4cc9012084f01e69b818d0c1c2644412336bc0708838775cace,référence et rejeu
+../tmp/ios15-consolidation/pack/campaigns/phase2/test_ios15_context_robustesse.py,4c009b91725751446d035572400fe6f635042dc1b44bfcbd319d961b1578b9d7,référence et rejeu
+../tmp/ios15-consolidation/pack/reference/CIS_Cisco_IOS_15_Benchmark_v4.1.1_ARCHIVE(3)(3).pdf,7a54074e91143d1ad6ecea3964d1ed4948775d01a863cfb53ab54d1facd4ed34,référence et rejeu
+docs/phase_show_evidence/compare_labs.py,97322a7321c6b25d6547f047e131c879d8a22cf4498ba0249c2727ed5f5e0ff7,référence et rejeu
+docs/ios15/orchestration/ROOT_CAUSE_TRACEABILITY.csv,20444815101dec5bab1784c5a4d3c26201d627d380a6c292ac7e9434353fdecf,RC01–RC28 et tests historiques
+docs/ios15/ROOT_CAUSE_TRACEABILITY.csv,c8b824ef06df02bf3f518a8d58bc2b58c9fecaeae8c44caf2fb94ed46b982b56,RC01–RC28 et tests historiques
+tests/test_ios15_consolidation.py,0ed820f41dbcc03b217f089f0a01016e3b8370abf5ebc14c1ea9baba9d62626f,RC01–RC28 et tests historiques
+tests/test_ios15_context.py,9b2ef8bc4f6bc381157227f32f5b3a7905d8cc9bdfd4eeb183858e6234956834,RC01–RC28 et tests historiques
+tests/test_ios15_orchestration.py,1c367b76fca76a1c46fad1b87592a8014eba824292f1edd409a00a52dd451d95,RC01–RC28 et tests historiques
+Downloads/LAB-A-CIS-HARDENED.cfg,3ade56c20c3aa22e8d2c151a0f7f222f4c0d7cd09675d462dbea3f74f7fe9665,LAB A configuration ou référence locale
+Downloads/LAB-A-CIS-HARDENED (1).html,cd0acd9ac5ccca7a3773da3fb3de7efb60d482ddb73c59009dbb43f8b756d463,LAB A configuration ou référence locale
+Downloads/LAB-B-CIS-WEAK.cfg,027093d15c0b0d4b0302e8493eee2605d5424bee67926a3266b9c6b989078edc,LAB B configuration ou référence locale
+Downloads/LAB-B-CIS-WEAK (2).html,ab10aa29e2aa3ee658f34bf0bcbed74e27173d07e27b3d73ff2ecd58dda36c35,LAB B configuration ou référence locale
+Downloads/LAB-C-CIS-MIXED.cfg,d831462776300af98c2c75335d8233eda528627b791f0dcc06a816e322703362,LAB C configuration ou référence locale
+Downloads/LAB-C-CIS-MIXED (2).html,6fbc34d9d0819c2c882a3ac0ad6d7f2ec924e639ce41cd6cd53040d438fc6453,LAB C configuration ou référence locale
+Downloads/IOS15_validation_avancee/LAB-D-OPS-VRF.cfg,2cca27bf67d60b39b7078d47c938e8d42f15705073b02e3e6f456f3752bb731b,LAB D configuration ou référence locale
+Downloads/LAB-D-OPS-VRF (1).html,8ef1bf7bb78f36f84f02b202c4b103cc4f8e0610f42e3f5b5f5bb2b0361a16c3,LAB D configuration ou référence locale
+Downloads/LAB-E-TRANSIT-HUB.cfg,58bd6f97719443114399e12330e7565b68a4ebd1f5c497bde863d6d7c7ce0c25,LAB E configuration ou référence locale
+Downloads/LAB-E-TRANSIT-HUB (2).html,88b52bee030adb72111d14c3a734aaacbd8cd66415bbc86e479217039b6618a7,LAB E configuration ou référence locale
+Downloads/LAB-F-BRANCH-VPN.cfg,b4fdb0bfcba4e1b3bfd132192f5b85dc25ca7b06ed9d3b233b30899381c73566,LAB F configuration ou référence locale
+Downloads/LAB-F-BRANCH-VPN (1).html,d94e714ea7e0824ef8fd42e7330e79fd4745568e2858f3cb86d11667878260ce,LAB F configuration ou référence locale

@@ -1,0 +1,5 @@
+R-OSPF-AREA-BORDER-11#show line 0
+Line 0, Location: "", Type: ""
+Timeouts:      Idle EXEC    Idle Session   Modem Answer  Session Dispatch
+               00:05:00      never          none          not set
+R-OSPF-AREA-BORDER-11#

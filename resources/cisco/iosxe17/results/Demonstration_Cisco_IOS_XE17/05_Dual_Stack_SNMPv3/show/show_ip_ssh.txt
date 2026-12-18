@@ -1,0 +1,4 @@
+R-DUAL-STACK-MONITOR-14#show ip ssh
+SSH Enabled - version 2.0
+Authentication timeout: 75 secs; Authentication retries: 4
+R-DUAL-STACK-MONITOR-14#

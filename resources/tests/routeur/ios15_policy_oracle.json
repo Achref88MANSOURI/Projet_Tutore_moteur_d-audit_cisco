@@ -1,0 +1,925 @@
+{
+ "pass": "ASSOCIATED BLOCKED INCLUDED APPROVED ACTIVE",
+ "fail": "NO_INGRESS SPOOF EXCESS UNAPPROVED NOT_ENABLED DISABLED",
+ "na": "NO_EXTERNAL NO_OBJECT NO_REQUIREMENT",
+ "unknownApplicability": "INCOMPLETE TOPOLOGY CONFLICT",
+ "cases": [
+  [
+   "A01",
+   "3.2.2",
+   "ASSOCIATED",
+   "=",
+   {}
+  ],
+  [
+   "A02",
+   "3.2.2",
+   "NO_EXTERNAL",
+   "=",
+   {
+    "topology": "internal"
+   }
+  ],
+  [
+   "A03",
+   "3.2.2",
+   "TOPOLOGY",
+   "=",
+   {
+    "topology": "partial"
+   }
+  ],
+  [
+   "A04",
+   "3.2.2",
+   "NO_INGRESS",
+   "=",
+   {
+    "cfg": [
+     "ip access-group EDGE in",
+     ""
+    ]
+   }
+  ],
+  [
+   "A05",
+   "3.2.2",
+   "NO_EXTERNAL",
+   "=",
+   {
+    "topology": "risk"
+   }
+  ],
+  [
+   "A06",
+   "3.2.2",
+   "NO_EXTERNAL",
+   "=",
+   {
+    "topology": "internal"
+   }
+  ],
+  [
+   "A07",
+   "3.2.2",
+   "TOPOLOGY",
+   "=",
+   {
+    "topology": "none"
+   }
+  ],
+  [
+   "A08",
+   "3.2.2",
+   "INVALID",
+   "=",
+   {}
+  ],
+  [
+   "A09",
+   "3.2.2",
+   "TOPOLOGY",
+   "=",
+   {
+    "topology": "partial",
+    "context": {
+     "high_risk_interfaces": [
+      "GigabitEthernet0/0"
+     ]
+    }
+   }
+  ],
+  [
+   "A10",
+   "3.2.2",
+   "AMBIGUOUS",
+   "=",
+   {
+    "cfg": [
+     "ip access-group EDGE in",
+     "ipv6 traffic-filter EDGE in"
+    ]
+   }
+  ],
+  [
+   "A11",
+   "3.2.2",
+   "NO_INGRESS",
+   "=",
+   {
+    "cfg": [
+     "ip access-group EDGE in",
+     "ip access-group EDGE out"
+    ]
+   }
+  ],
+  [
+   "A12",
+   "3.2.2",
+   "UNRESOLVED",
+   "=",
+   {
+    "cfg": [
+     "ip access-group EDGE in",
+     "ip access-group LOST in"
+    ]
+   }
+  ],
+  [
+   "A13",
+   "3.2.2",
+   "INCOMPLETE",
+   "=",
+   {
+    "mode": "partial"
+   }
+  ],
+  [
+   "A14",
+   "3.2.2",
+   "AMBIGUOUS",
+   "=",
+   {
+    "cfg": [
+     " shutdown",
+     " no ip access-group EDGE in"
+    ]
+   }
+  ],
+  [
+   "A15",
+   "3.2.2",
+   "NO_INGRESS",
+   "=",
+   {
+    "cfg": "double",
+    "topology": "double"
+   }
+  ],
+  [
+   "B01",
+   "3.2.1",
+   "BLOCKED",
+   "=",
+   {}
+  ],
+  [
+   "B02",
+   "3.2.1",
+   "SPOOF",
+   "198.51.100.0/24",
+   {}
+  ],
+  [
+   "B03",
+   "3.2.1",
+   "SPOOF",
+   "198.51.100.0/24",
+   {
+    "cfg": "half"
+   }
+  ],
+  [
+   "B04",
+   "3.2.1",
+   "BLOCKED",
+   "198.51.100.0/24",
+   {
+    "cfg": "split"
+   }
+  ],
+  [
+   "B05",
+   "3.2.1",
+   "PARTIAL",
+   "=",
+   {
+    "partial": true
+   }
+  ],
+  [
+   "B06",
+   "3.2.1",
+   "MISSING",
+   "-",
+   {}
+  ],
+  [
+   "B07",
+   "3.2.1",
+   "BLOCKED",
+   "",
+   {}
+  ],
+  [
+   "B08",
+   "3.2.1",
+   "SPOOF",
+   "198.51.100.0/24",
+   {
+    "cfg": "shadow"
+   }
+  ],
+  [
+   "B09",
+   "3.2.1",
+   "BLOCKED",
+   "198.51.100.0/24",
+   {
+    "cfg": "split"
+   }
+  ],
+  [
+   "B10",
+   "3.2.1",
+   "UNSUPPORTED",
+   "198.51.100.0/24",
+   {
+    "cfg": [
+     "10 permit ip",
+     "10 permit tcp"
+    ]
+   }
+  ],
+  [
+   "B11",
+   "3.2.1",
+   "INVALID",
+   "198.51.100.0/24",
+   {}
+  ],
+  [
+   "B12",
+   "3.2.1",
+   "INVALID",
+   "10.0.0.0/8",
+   {}
+  ],
+  [
+   "B13",
+   "3.2.1",
+   "SPOOF",
+   "198.51.100.0/24",
+   {
+    "partial": true
+   }
+  ],
+  [
+   "B14",
+   "3.2.1",
+   "UNRESOLVED",
+   "198.51.100.0/24",
+   {
+    "cfg": [
+     "ip access-group EDGE in",
+     ""
+    ]
+   }
+  ],
+  [
+   "B15",
+   "3.2.1",
+   "NO_EXTERNAL",
+   "=",
+   {
+    "topology": "internal"
+   }
+  ],
+  [
+   "B16",
+   "3.2.1",
+   "SPOOF",
+   "",
+   {
+    "cfg": [
+     "198.51.100.0 0.0.0.255",
+     "10.0.0.0 0.0.0.255"
+    ]
+   }
+  ],
+  [
+   "B17",
+   "3.2.1",
+   "BLOCKED",
+   "198.51.100.0/24",
+   {
+    "cfg": [
+     "10 permit ip",
+     "10 deny ip"
+    ]
+   }
+  ],
+  [
+   "B18",
+   "3.2.1",
+   "ORDER",
+   "=",
+   {
+    "cfg": [
+     "10 permit ip",
+     "30 permit ip"
+    ]
+   }
+  ],
+  [
+   "B19",
+   "3.2.1",
+   "BLOCKED",
+   "198.51.100.0/24",
+   {
+    "cfg": [
+     "10 permit ip",
+     "5 deny ip 198.51.100.0 0.0.0.255 any\n 10 permit ip"
+    ]
+   }
+  ],
+  [
+   "C01",
+   "1.2.4 1.2.5",
+   "INCLUDED",
+   "=",
+   {}
+  ],
+  [
+   "C02",
+   "1.2.4 1.2.5",
+   "EXCESS",
+   "10.1.0.0/25",
+   {}
+  ],
+  [
+   "C03",
+   "1.2.4 1.2.5",
+   "INCLUDED",
+   "10.1.0.0/16",
+   {}
+  ],
+  [
+   "C04",
+   "1.2.4 1.2.5",
+   "EXCESS",
+   "10.2.0.0/24",
+   {}
+  ],
+  [
+   "C05",
+   "1.2.4 1.2.5",
+   "INCLUDED",
+   "=",
+   {
+    "partial": true
+   }
+  ],
+  [
+   "C06",
+   "1.2.4 1.2.5",
+   "PARTIAL",
+   "10.1.0.0/25",
+   {
+    "partial": true
+   }
+  ],
+  [
+   "C07",
+   "1.2.4 1.2.5",
+   "MISSING",
+   "-",
+   {}
+  ],
+  [
+   "C08",
+   "1.2.4 1.2.5",
+   "EXCESS",
+   "",
+   {}
+  ],
+  [
+   "C09",
+   "1.2.4 1.2.5",
+   "INCLUDED",
+   "10.1.0.0/25 10.1.0.128/25",
+   {}
+  ],
+  [
+   "C10",
+   "1.2.4 1.2.5",
+   "INCLUDED",
+   "10.1.0.0/25 10.1.0.0/24",
+   {}
+  ],
+  [
+   "C11",
+   "1.2.4 1.2.5",
+   "INVALID",
+   "400.0.0.0/8",
+   {}
+  ],
+  [
+   "C12",
+   "1.2.4 1.2.5",
+   "MISSING",
+   "-",
+   {}
+  ],
+  [
+   "C13",
+   "1.2.4 1.2.5",
+   "UNRESOLVED",
+   "=",
+   {
+    "cfg": [
+     "access-class 12 in",
+     "access-class 12 out"
+    ]
+   }
+  ],
+  [
+   "C14",
+   "1.2.4 1.2.5",
+   "UNRESOLVED",
+   "=",
+   {
+    "cfg": [
+     "access-class 12 in",
+     ""
+    ]
+   }
+  ],
+  [
+   "C15",
+   "1.2.4 1.2.5",
+   "INCOMPLETE",
+   "=",
+   {
+    "mode": "partial"
+   }
+  ],
+  [
+   "C16",
+   "1.2.4 1.2.5",
+   "INCLUDED",
+   "=",
+   {
+    "cfg": [
+     "access-class 12 in",
+     "access-class 12 in\nline vty 5 15\n access-class 12 in"
+    ]
+   }
+  ],
+  [
+   "C17",
+   "1.2.4 1.2.5",
+   "UNSUPPORTED",
+   "=",
+   {
+    "cfg": [
+     "access-class 12 in",
+     "access-class EDGE in"
+    ]
+   }
+  ],
+  [
+   "C18",
+   "1.2.4 1.2.5",
+   "EXCESS",
+   "=",
+   {
+    "cfg": [
+     "10.1.0.0 0.0.0.255",
+     "10.1.0.0 0.0.255.255"
+    ]
+   }
+  ],
+  [
+   "C19",
+   "1.2.4 1.2.5",
+   "UNSUPPORTED",
+   "=",
+   {
+    "cfg": [
+     "10.1.0.0 0.0.0.255",
+     "10.1.0.0 0.0.1.1"
+    ]
+   }
+  ],
+  [
+   "C20",
+   "1.2.4 1.2.5",
+   "UNKNOWN",
+   null,
+   {}
+  ],
+  [
+   "D01",
+   "1.5.5 1.5.6",
+   "INCLUDED",
+   "=",
+   {}
+  ],
+  [
+   "D02",
+   "1.5.5 1.5.6",
+   "EXCESS",
+   "10.1.0.0/25",
+   {}
+  ],
+  [
+   "D03",
+   "1.5.5 1.5.6",
+   "EXCESS",
+   "10.2.0.0/24",
+   {}
+  ],
+  [
+   "D04",
+   "1.5.5 1.5.6",
+   "INCLUDED",
+   "=",
+   {
+    "partial": true
+   }
+  ],
+  [
+   "D05",
+   "1.5.5 1.5.6",
+   "PARTIAL",
+   "10.1.0.0/25",
+   {
+    "partial": true
+   }
+  ],
+  [
+   "D06",
+   "1.5.5 1.5.6",
+   "MISSING",
+   "-",
+   {}
+  ],
+  [
+   "D07",
+   "1.5.5 1.5.6",
+   "EXCESS",
+   "",
+   {}
+  ],
+  [
+   "D08",
+   "1.5.5 1.5.6",
+   "UNRESOLVED",
+   "=",
+   {
+    "cfg": [
+     "snmp-server community DEMO ro 12",
+     "snmp-server community DEMO ro"
+    ]
+   }
+  ],
+  [
+   "D09",
+   "1.5.6",
+   "PRINCIPALS",
+   "=",
+   {
+    "cfg": [
+     "line vty",
+     "snmp-server group G v3 priv\nline vty"
+    ]
+   }
+  ],
+  [
+   "D10",
+   "1.5.5 1.5.6",
+   "INCOMPLETE",
+   "=",
+   {
+    "mode": "partial"
+   }
+  ],
+  [
+   "D11",
+   "1.5.5 1.5.6",
+   "NO_OBJECT",
+   "=",
+   {
+    "cfg": "off"
+   }
+  ],
+  [
+   "D13",
+   "1.5.5 1.5.6",
+   "INCLUDED",
+   "=",
+   {}
+  ],
+  [
+   "E01",
+   "1.5.7",
+   "APPROVED",
+   "=",
+   {}
+  ],
+  [
+   "E02",
+   "1.5.7",
+   "UNAPPROVED",
+   "192.0.2.2",
+   {}
+  ],
+  [
+   "E03",
+   "1.5.7",
+   "APPROVED",
+   "192.0.2.2 192.0.2.1",
+   {}
+  ],
+  [
+   "E04",
+   "1.5.7",
+   "APPROVED",
+   "=",
+   {
+    "partial": true
+   }
+  ],
+  [
+   "E05",
+   "1.5.7",
+   "PARTIAL",
+   "192.0.2.2",
+   {
+    "partial": true
+   }
+  ],
+  [
+   "E06",
+   "1.5.7",
+   "MISSING",
+   "-",
+   {}
+  ],
+  [
+   "E07",
+   "1.5.7",
+   "UNAPPROVED",
+   "",
+   {}
+  ],
+  [
+   "E08",
+   "1.5.7",
+   "APPROVED",
+   "192.0.2.2 192.0.2.1",
+   {
+    "cfg": "second"
+   }
+  ],
+  [
+   "E09",
+   "1.5.7",
+   "UNAPPROVED",
+   "=",
+   {
+    "cfg": "second"
+   }
+  ],
+  [
+   "E10",
+   "1.5.7",
+   "IDENTITY",
+   "=",
+   {
+    "cfg": [
+     "192.0.2.1",
+     "sink.example"
+    ]
+   }
+  ],
+  [
+   "E11",
+   "1.5.7",
+   "IDENTITY",
+   "=",
+   {
+    "cfg": [
+     "192.0.2.1 version",
+     "192.0.2.1 vrf BLUE version"
+    ]
+   }
+  ],
+  [
+   "E13",
+   "1.5.7",
+   "NO_OBJECT",
+   "=",
+   {
+    "cfg": "off"
+   }
+  ],
+  [
+   "F01",
+   "1.5.8",
+   "ACTIVE",
+   "=",
+   {}
+  ],
+  [
+   "F02",
+   "1.5.8",
+   "NOT_ENABLED",
+   "coldstart",
+   {}
+  ],
+  [
+   "F03",
+   "1.5.8",
+   "DISABLED",
+   "linkdown",
+   {}
+  ],
+  [
+   "F04",
+   "1.5.8",
+   "PARTIAL",
+   "=",
+   {
+    "partial": true
+   }
+  ],
+  [
+   "F05",
+   "1.5.8",
+   "DISABLED",
+   "linkdown",
+   {
+    "partial": true
+   }
+  ],
+  [
+   "F06",
+   "1.5.8",
+   "MISSING",
+   "-",
+   {}
+  ],
+  [
+   "F07",
+   "1.5.8",
+   "NO_REQUIREMENT",
+   "",
+   {}
+  ],
+  [
+   "F08",
+   "1.5.8",
+   "NO_REQUIREMENT",
+   "-",
+   {
+    "context": {
+     "snmp_notifications_required": false
+    }
+   }
+  ],
+  [
+   "F09",
+   "1.5.8",
+   "CONFLICT",
+   "=",
+   {
+    "cfg": "off",
+    "context": {
+     "snmp_required": true
+    }
+   }
+  ],
+  [
+   "F10",
+   "1.5.8",
+   "GENERIC",
+   "=",
+   {
+    "cfg": "generic"
+   }
+  ],
+  [
+   "F11",
+   "1.5.8",
+   "RESTRICTED",
+   "=",
+   {
+    "cfg": [
+     "version 2c DEMO",
+     "version 2c DEMO bgp"
+    ]
+   }
+  ],
+  [
+   "F12",
+   "1.5.8",
+   "INVALID",
+   "unrecognized",
+   {}
+  ],
+  [
+   "F13",
+   "1.5.8",
+   "ACTIVE",
+   "coldstart",
+   {
+    "cfg": [
+     "snmp-server enable traps snmp authentication linkup",
+     "snmp-server enable traps snmp authentication linkup coldstart"
+    ]
+   }
+  ],
+  [
+   "F14",
+   "1.5.8",
+   "INVALID",
+   "=",
+   {
+    "context": {
+     "snmp_notifications_required": false
+    }
+   }
+  ],
+  [
+   "F15",
+   "1.5.8",
+   "DISABLED",
+   "=",
+   {
+    "cfg": [
+     "authentication linkup\nno snmp-server enable traps snmp linkdown",
+     "authentication\nno snmp-server enable traps snmp linkup"
+    ]
+   }
+  ],
+  [
+   "G01",
+   "1.2.4 1.2.5",
+   "MISSING",
+   "=",
+   {}
+  ],
+  [
+   "G02",
+   "1.2.4 1.2.5",
+   "LEGACY",
+   "=",
+   {}
+  ]
+ ],
+ "pairs": [
+  [
+   "A01",
+   "A02"
+  ],
+  [
+   "B01",
+   "B02"
+  ],
+  [
+   "C01",
+   "C02"
+  ],
+  [
+   "D01",
+   "D02"
+  ],
+  [
+   "E01",
+   "E02"
+  ],
+  [
+   "F01",
+   "F02"
+  ]
+ ],
+ "mutations": [
+  "B02 B17",
+  "B17 B02",
+  "B08 B19",
+  "C01 C18",
+  "A01 A04",
+  "A01 A11",
+  "A01 A15",
+  "E01 E09",
+  "F01 F15",
+  "B02 B10",
+  "C01 C02",
+  "C02 C06",
+  "C01 C12"
+ ],
+ "corpus": {
+  "PRO01_EDGE": "3.2.2 ASSOCIATED,1.2.4 NAMED,1.2.5 NAMED,1.5.5 INCLUDED,1.5.7 APPROVED,1.5.8 ACTIVE",
+  "PRO02_BRANCH": "1.5.5 UNRESOLVED",
+  "partenaire": "3.2.2 NO_INGRESS",
+  "interne": "3.2.2 NO_EXTERNAL",
+  "preuve_perimee": "1.5.5 CONFLICT,1.5.7 CONFLICT",
+  "preuve_reconciliee": "1.5.7 APPROVED",
+  "avant": "1.5.5 UNRESOLVED",
+  "apres": "1.5.5 NO_OBJECT",
+  "LAB01": "3.2.2 ASSOCIATED",
+  "LAB02": "1.5.5 NO_OBJECT"
+ }
+}

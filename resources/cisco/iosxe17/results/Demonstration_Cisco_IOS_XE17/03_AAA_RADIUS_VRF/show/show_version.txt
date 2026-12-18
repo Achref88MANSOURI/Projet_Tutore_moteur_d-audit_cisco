@@ -1,0 +1,6 @@
+R-AAA-DUAL-VRF-12#show version
+Cisco IOS XE Software, Version 17.09.04a
+R-AAA-DUAL-VRF-12 uptime is 2 weeks, 3 days
+System image file is "bootflash:packages.conf"
+cisco C8300 processor
+R-AAA-DUAL-VRF-12#

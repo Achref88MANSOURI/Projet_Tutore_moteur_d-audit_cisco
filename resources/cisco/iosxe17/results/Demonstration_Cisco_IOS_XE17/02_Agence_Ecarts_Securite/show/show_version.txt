@@ -1,0 +1,6 @@
+XE17-LAB-08#show version
+Cisco IOS XE Software, Version 17.09.04a
+XE17-LAB-08 uptime is 3 days, 4 hours
+System image file is "bootflash:packages.conf"
+cisco ISR4431/K9 processor
+XE17-LAB-08#

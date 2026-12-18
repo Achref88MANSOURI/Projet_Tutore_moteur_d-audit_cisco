@@ -1,0 +1,1345 @@
+cfg_id,stig_id,plane,rule_id,normative_title,normative_check,normative_rationale,normative_fix,static_criterion,yang_module,required_paths,types,applicability,pass,fail,needs_review,static_limit,validation_cases,not_applicable,resolution,yang_default_application,v1_3_policy
+CFG-760,V-283760,management,SV-283760r1203325_rule,The Nokia router must limit the number of concurrent management sessions to a maximum of three for each administrator account and/or administrator account type.,"Review the Nokia router configuration to determine if concurrent management sessions are limited, as shown in the example below:
+
+SSH example:
+Use the command below to get into the correct configuration context:
+
+- exit all
+- configure system login-control ssh 
+- info detail | match inbound-max-sessions
+
+                inbound-max-sessions 3
+
+- info detail | match outbound-max-sessions
+
+                outbound-max-sessions 3
+
+If ""inbound-max-sessions"" is not set to ""3"" or less, this is a finding.
+
+If ""outbound-max-sessions"" is not set to ""3"" or less, this is a finding.","Device management includes the ability to control the number of administrators and management sessions that manage a device. Limiting the number of allowed administrators and sessions per administrator based on account type, role, or access type is helpful in limiting risks related to denial-of-service (DoS) attacks.
+
+This requirement addresses concurrent sessions for administrative accounts and does not address concurrent sessions by a single administrator via multiple administrative accounts. The maximum number of concurrent sessions should be defined based on mission needs and the operational environment for each system. At a minimum, limits must be set for SSH, HTTPS, account of last resort, and root account sessions.
+
+Nokia routers apply session limits for both inbound and outbound sessions per access method.","Configure the Nokia router to limit the number of concurrent management sessions to a maximum of ""3"" sessions, as shown in the example below:
+
+SSH example:
+- configure system login-control ssh inbound-max-sessions 3
+
+- configure system login-control ssh outbound-max-sessions 3",SSH inbound/outbound <= 3,system-login-control,"[""system/login-control/ssh""]",Deux entiers born?s,SSH entrant et sortant,Deux limites au plus ? 3,Une limite sup?rieure ? 3,Absence d'une limite ou h?ritage non qualifi?,Les plafonds par compte et les sessions effectives restent externes,"Groupes litt?raux, valeurs 3 et 4",Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,"Plafonds SSH effectifs entrants et sortants, défaut 5 chacun."
+CFG-763,V-283763,management,SV-283763r1203595_rule,"The Nokia router must be configured to enforce the limit of three consecutive invalid logon attempts, after which time it must block any login attempt for 15 minutes.","Verify that ""Number of invalid attempts permitted per login"" is set to ""3"", and ""Lockout period (when threshold breached)"" is set to ""15"", as shown in the example below:
+
+- show system security password-options
+
+Number of invalid attempts permitted per login   : 3
+Lockout period (when threshold breached)         : 15
+
+If the ""Number of invalid attempts permitted per login"" is not set to ""3"", this is a finding.
+
+If the ""Lockout period (when threshold breached)"" is not set to ""15"", this is a finding.","By limiting the number of failed login attempts, the risk of unauthorized system access via user password guessing, otherwise known as brute-forcing, is reduced.","Configure the Nokia router using the command below:
+
+- configure system security password attempts 3 lockout 15",attempt count = 3; lockout = 15 minutes,system-security-user-parameters,"[""system/security/user-params/attempts""]",Entiers count et lockout,Politique locale,3 tentatives et 15 minutes,L'un des param?tres observ?s diff?re,Champ inconnu,Comportement AAA effectif,"Groupe, seuil et dur?e",Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,"Trois essais, verrouillage attendu à 15 min. Défauts 3 et 10 min."
+CFG-764,V-283764,management,SV-283764r1223368_rule,"The Nokia router must display the Standard Mandatory DoW Notice and Consent Banner before granting access to the device, and it must remain until the administrator acknowledges the usage conditions and takes explicit action to log on for further access.","Determine if the Nokia router is configured to present a DOD-approved banner that is formatted in accordance with DTM-08-060. Entering the username, viewing the banner, and then entering the password is considered an explicit action of acknowledgement.
+
+Use the verbiage below for operating systems that have severe limitations on the number of characters that can be displayed in the banner:
+
+""I've read & consent to terms in IS user agreem't.""
+
+If the Nokia router is not configured to display the Standard Mandatory DOD Notice and Consent Banner before granting access to the device, this is a finding.
+
+If the Nokia router does not retain the banner on the screen until the administrator acknowledges the usage conditions and takes explicit action of entering the username and password to log on for further access, this is a finding.","Display of the DoW-approved use notification before granting access to the network device ensures privacy and security notification verbiage used is consistent with applicable federal laws, Executive Orders, directives, policies, regulations, standards, and guidance.
+
+System use notifications are required only for access via logon interfaces with human users.
+
+Satisfies: SRG-APP-000068-NDM-000215, SRG-APP-000069-NDM-000216","Configure the Nokia router to display the Standard Mandatory DOD Notice and Consent Banner before granting access, as shown in the example below:
+
+- exit all
+- configure system login-control pre-login-message ""I've read & consent to terms in IS user agreem't.""",nonempty configured pre-login message; approved wording/display not evaluated,system-login-control,"[""system/login-control/pre-login-message""]",Texte non vide,Message avant authentification,Pr?sence effective d'un message non blanc,Message explicitement vide,Message inconnu,Texte approuv? et interaction non prouv?s,Cha?ne vide et surcharge,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Échec si bannière préalable absente ou vide.
+CFG-765,V-283765,management,SV-283765r1203340_rule,The Nokia router must initiate session auditing upon startup.,"Verify at least one log file has been created with the ""Source"" field set to main, security, and change:
+
+show log log-id
+
+Event Logs
+
+Name
+Log     Source     Filter     Admin     Oper     Logged     Dropped     Dest            Dest Size
+Id        Id                              State         State                        Type             Id
+
+101     M S C         N/A       up              up          1420         0                    netconf      500
+
+If no log file has been created with ""Source"" including ""M"", ""S"", and ""C"" for main, security, and change events, this is a finding.
+
+If ""Admin State"" and ""Oper State"" are ""down"", this is a finding.","If auditing is enabled late in the startup process, the actions of some startup processes may not be audited. Some audit systems also maintain state information only available if auditing is enabled before a given process is created.
+
+Satisfies: SRG-APP-000092-NDM-000224, SRG-APP-000026-NDM-000208, SRG-APP-000027-NDM-000209, SRG-APP-000028-NDM-000210, SRG-APP-000029-NDM-000211, SRG-APP-000080-NDM-000220, SRG-APP-000091-NDM-000223, SRG-APP-000095-NDM-000225, SRG-APP-000096-NDM-000226, SRG-APP-000097-NDM-000227, SRG-APP-000098-NDM-000228, SRG-APP-000099-NDM-000229, SRG-APP-000100-NDM-000230, SRG-APP-000101-NDM-000231, SRG-APP-000319-NDM-000283, SRG-APP-000343-NDM-000289, SRG-APP-000381-NDM-000305, SRG-APP-000495-NDM-000318, SRG-APP-000499-NDM-000319, SRG-APP-000503-NDM-000320, SRG-APP-000504-NDM-000321, SRG-APP-000505-NDM-000322, SRG-APP-000506-NDM-000323, SRG-APP-000516-NDM-000334","Configure appropriate logs:
+
+- exit all
+- configure log log-id <id>
+- from main, security, and change
+- to <console, syslog-id, snmp, log-file-id, memory, session, netconf, cli>
+
+Note: Select the appropriate location for the log event data from the options above.",enabled log policy with main/security/change and a configured destination,log,"[""log/log-id""]","?num?ration, bool?ens, objet destination",Politique de journalisation,Journal activ? avec les trois flux et une destination configur?e,Non d?montr? par absence,Politique ou destination non observ?e,D?marrage et ?tat op?rationnel,Retrait de la politique,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Échec si aucune politique active ne couvre les flux obligatoires vers une destination.
+CFG-768,V-283768,management,SV-283768r1203574_rule,"The Nokia router must be configured to prohibit the use of all unnecessary and/or nonsecure functions, ports, protocols, and/or services.","Verify the router does not have any unnecessary or nonsecure functions, ports, protocols, and services enabled. 
+
+For example, verify that Telnet and FTP are disabled:
+
+- show system information | match Tel
+Tel/Tel6/SSH/FTP Admin : Disabled/Disabled/Enabled/Disabled
+Tel/Tel6/SSH/FTP Oper  : Down/Down/Up/Down
+
+Any other TCP/UDP port can be disallowed using CPM and/or management filters.
+
+Verify nonsecure functions and services are disabled by using the command below: 
+
+- show system security management-access-filter ip-filter
+- show system security management-access-filter ipv6-filter
+- show system security cpm-filter ip-filter
+- show system security cpm-filter ipv6-filter
+
+If any unnecessary or nonsecure functions, ports, protocols, or services are permitted, this is a finding.","To prevent unauthorized connection of devices, unauthorized transfer of information, or unauthorized tunneling (i.e., embedding of data types within data types), organizations must disable unused or unnecessary physical and logical ports/protocols on information systems.
+
+Network devices are capable of providing a wide variety of functions and services. Some of the functions and services provided by default may not be necessary to support essential organizational operations. Additionally, it is sometimes convenient to provide multiple services from a single component (e.g., email and web services); however, doing so increases risk over limiting the services provided by any one component. 
+
+To support the requirements and principles of least functionality, the network device must support the organizational requirements, providing only essential capabilities and limiting the use of ports, protocols, and/or services to only those required, authorized, and approved. Some network devices have capabilities enabled by default; if these capabilities are not necessary, they must be disabled. If a particular capability is used, it must be documented and approved.","Configure the Nokia router to prohibit the use of all unnecessary and/or nonsecure functions, ports, protocols, and/or services.
+
+Disable FTP:
+
+- configure system security no ftp-server
+- configure system security no allow-ftp
+
+Disable telnet:
+
+- configure system security no telnet-server
+- configure system security no allow-telnet
+- configure system security no telnet6-server
+- configure system security no allow-telnet6
+
+Disable any other port/protocol using the management access filter:
+
+- configure system security management-access-filter ip-filter
+- default-action <permit | deny| deny-host-unreachable>
+- entry <entry id>
+- <match criteria> <match value>
+- action <permit | deny| deny-host-unreachable>
+
+Enable the management access ip filter: 
+
+- configure system security management-access-filter ip-filter no shutdown
+
+Example of management-access-filter ipv6 filter configuration:
+
+- configure system security management-access-filter ipv6-filter
+- default-action <permit | deny| deny-host-unreachable>
+- entry <entry id>
+- <match criteria> <match value>
+- action <permit | deny| deny-host-unreachable>
+
+Enable the management access ipv6 filter:
+ 
+- configure system security management-access-filter ipv6-filter no shutdown
+
+Disable any other port/protocol using the CPM filter:
+
+Example of cpm ipv6 filter configuration:
+
+- configure system security cpm-filter ipv6-filter
+- entry <id> create
+- match <match criteria> <match value>
+- action <action>
+
+Enable the cpm ipv6 filter:
+
+- configure system security cpm-filter ipv6-filter no shutdown
+
+Example of cpm ipv4 filter configuration:
+
+- configure system security cpm-filter ip-filter
+- entry <id> create
+- match <match criteria> <match value>
+- action <action>
+
+Enable the cpm ipv4 filter:
+
+- configure system security cpm-filter ip-filter no shutdown
+
+Example of ipv4 cpm filter to block HTTP:
+
+- configure system security cpm-filter ip-filter
+- entry 1 create
+- match protocol tcp port 80
+- action drop",Telnet IPv4/IPv6 and FTP servers disabled (server subset),system-security,"[""system/security/telnet-server"", ""system/security/telnet6-server"", ""system/security/ftp-server""]",Trois bool?ens,Serveurs Telnet IPv4/IPv6 et FTP,Les trois sont d?sactiv?s,L'un est activ?,Valeur absente ou non typ?e,P?rim?tre des services n?cessaires plus large,"Groupe, FTP activ?",Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,"Telnet IPv4, Telnet IPv6 et FTP résolus séparément, désactivés par défaut."
+CFG-769,V-283769,management,SV-283769r1203576_rule,The Nokia router must be configured with only one local account to be used as the account of last resort in the event the authentication server is unavailable.,"Review the Nokia router configuration to verify a local account for last resort has been configured. 
+
+Verify only one user (user of last resort) is listed in the response for this command:
+
+- show system security user 
+
+Users
+
+User ID      New Access                           Password Login   Failed Local
+             Pwd Permissions                      Expires  Attempt Logins Conf
+
+admin        n   bt cc fp -- -- -- sp -- sc tc    02/08/26 66      5      y
+snmpv3       n   bt cc -- -- -- -- sp sn sc tc    02/08/26 0       0      y
+
+Number of users : 2
+
+If the Nokia router is not configured with only one local account to be used as the account of last resort in the event the authentication server is not available, this is a finding.","Authentication for administrative (privileged-level) access to the device is required at all times. An account can be created on the device's local database for use when the authentication server is down or connectivity between the device and the authentication server is not operable. This account is referred to as the account of last resort because it is intended to be used as a last resort and when immediate administrative access is absolutely necessary.
+
+The account of last resort logon credentials must be stored in a sealed envelope and kept in a safe. The safe must be periodically audited to verify the envelope remains sealed. The signature of the auditor and the date of the audit should be added to the envelope as a record. Administrators should secure the credentials and disable the root account (if possible) when not needed for system administration functions.","Configure one  local account to be used as the account of last resort and remove all other local accounts.
+
+For each unnecessary local user, first shut down the account and then remove it completely as shown in the example below:
+
+- configure system security user ""unnecessary_acct"" shutdown
+- no configure system security user ""unnecessary_acct""
+
+Configure account of last resort as shown in the example below:
+
+- configure system security user ""admin"" password
+Enter New Password:
+Re-enter New Password:
+
+- configure system security user ""admin"" access console ftp
+- configure system security user ""admin"" no shutdown",one observed console-capable local account; emergency role not evaluated,system-security-user-parameters,"[""system/security/user-params/local-user/user""]",Liste utilisateur et indicateurs d'acc?s,Comptes locaux observ?s,Un seul candidat local selon le sous-crit?re,Plusieurs candidats observ?s,Acc?s ou inventaire non qualifi?,R?le de secours non d?montr?,Deux comptes et acc?s partiel,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Échec sans compte local admissible à la console. Rôle de secours hors sous-critère.
+CFG-770,V-283770,management,SV-283770r1203355_rule,The Nokia router must enforce a minimum 15-character password length.,"Verify ""Accepted password length"" is set to a minimum of 15 characters using the command below:
+
+- show system security password-options | match length
+
+User password history length                     : disabled
+Accepted password length                         : 15..56 characters
+
+If the Nokia router or its associated authentication server does not enforce a minimum 15-character password length, this is a finding.","Password complexity, or strength, is a measure of the effectiveness of a password in resisting attempts at guessing and brute-force attacks. Password length is one factor of several that helps to determine strength and how long it takes to crack a password.
+
+The shorter the password, the lower the number of possible combinations that must be tested before the password is compromised. Use of more characters in a password helps to exponentially increase the time and/or resources required to compromise the password.","Configure the Nokia router with a minimum 15-character password length using the command below:
+
+- configure system security password complexity-rules minimum-length 15",minimum length >= 15,system-security-user-parameters,"[""system/security/user-params/local-user/password/complexity-rules/minimum-length""]",Entier de longueur,Politique locale,Longueur au moins 15,Longueur valide inf?rieure ? 15,Politique absente ou type invalide,Authentification distante hors p?rim?tre,14 et 15,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Minimum effectif 15. Défaut 6.
+CFG-771,V-283771,management,SV-283771r1203358_rule,The Nokia router must enforce password complexity.,"Review the Nokia router password options to verify they comply with this requirement, as shown in the example below:
+
+- show system security password-options | match ""required characters""
+
+Number of required characters per class          : 1 digits, 1 lowercase, 1
+                                                   uppercase, 1 special
+
+If the Nokia router does not require that at least one uppercase character, one lowercase character, one numeric character, and one special character be used in each password, this is a finding.","Use of a complex password helps to increase the time and resources required to compromise the password. Password complexity, or strength, is a measure of the effectiveness of a password in resisting attempts at guessing and brute-force attacks.
+
+Password complexity is one factor of several that determine how long it takes to crack a password. The more complex the password is, the greater the number of possible combinations that must be tested before the password is compromised.
+
+Multifactor authentication (MFA) is required for all administrative and user accounts on network devices, except for an account of last resort and (where applicable) a root account. Passwords should only be used when MFA using Public Key Infrastructure (PKI) is not available and for the account of last resort and root account.
+
+Satisfies: SRG-APP-000166-NDM-000254, SRG-APP-000167-NDM-000255, SRG-APP-000168-NDM-000256, SRG-APP-000169-NDM-000257, SRG-APP-000845-NDM-000220","Configure the Nokia router using the command below:
+
+- configure system security password complexity-rules required uppercase 1 lowercase 1 numeric 1 special-character 1",each of four required classes >= 1,system-security-user-parameters,"[""system/security/user-params/local-user/password/complexity-rules/required""]",Quatre entiers,Classes de caract?res locales,Chaque classe observ?e exige au moins 1,Aucun ?cart syntaxiquement valide impl?ment?,Classe absente ou valeur 0 hors type pris en charge,Autres syst?mes AAA externes,"0, classe manquante",Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Minimum explicite d’un caractère pour chacune des quatre classes.
+CFG-772,V-283772,management,SV-283772r1203361_rule,"The Nokia router must require that when a password is changed, the characters are changed in at least eight of the positions within the password.","Review the Nokia router configuration to verify it complies with this requirement, as shown in the example below:
+
+- show system security password-options | match distance
+
+Required distance with previous password         : 8
+
+If ""Required distance with previous password"" is not set to a minimum of ""8"", this is a finding.","If the application allows the user to consecutively reuse extensive portions of passwords, this increases the chances of password compromise by increasing the window of opportunity for attempts at guessing and brute-force attacks.
+
+The number of changed characters refers to the number of changes required with respect to the total number of positions in the current password. In other words, characters may be the same within the two passwords; however, the positions of the like characters must be different.
+
+Multifactor authentication (MFA) is required for all administrative and user accounts on network devices, except for an account of last resort and (where applicable) a root account. Passwords should only be used when MFA using Public Key Infrastructure (PKI) is not available and for the account of last resort and root account.","Configure the Nokia router to enforce password complexity by requiring that when a password is changed, the characters are changed in at least eight of the positions within the password, using the command below:
+
+- configure system security password minimum-change 8",minimum change >= 8,system-security-user-parameters,"[""system/security/user-params/local-user/password/minimum-change""]",Entier,Distance ? l'ancien mot de passe,Distance au moins 8,Distance valide inf?rieure ? 8,Param?tre absent ou invalide,Changements effectifs externes,7 et 8,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Distance minimale effective de huit caractères. Défaut 5.
+CFG-773,V-283773,management,SV-283773r1203364_rule,The Nokia router must only store cryptographic representations of passwords.,"Review the Nokia router configuration to determine if passwords are encrypted, as shown in the example below:
+
+- show system security password-options | match hashing
+
+Password hashing                                 : sha2-pbkdf2
+
+If ""Password hashing"" is not set to ""sha2-pbkdf2"" or ""sha3-pbkdf2"", this is a finding.","Passwords must be protected at all times, and encryption is the standard method of protecting passwords. If passwords are not encrypted, they can be plainly read (i.e., clear text) and easily compromised. 
+
+Network devices must enforce cryptographic representations of passwords when storing passwords in databases, configuration files, and log files. Passwords must be protected at all times; using a strong one-way hashing encryption algorithm with a salt is the standard method for providing a means to validate a password without having to store the actual password.
+
+Performance and time required to access are factors that must be considered, and the one-way hash is the most feasible means of securing the password and providing an acceptable measure of password security. If passwords are stored in clear text, they can be plainly read and easily compromised. 
+
+In many instances, a password verifier is used to confirm the user knows the password. In its simplest form, a password verifier is a computational function that can create a hash of a password and determine if the value provided by the user matches the stored hash.","Configure the Nokia router to encrypt all passwords using the command below: 
+
+- configure system security password hashing sha2-pbkdf2",sha2-pbkdf2 or sha3-pbkdf2,system-security-user-parameters,"[""system/security/user-params/local-user/password/hashing""]",?num?ration,Hachage de la politique locale,sha2-pbkdf2 ou sha3-pbkdf2,bcrypt explicitement observ?,Type ou algorithme non reconnu,Identifiants stock?s et anciens hachages hors p?rim?tre,"bcrypt, type bool?en, syslog invalide ind?pendant",Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Défaut bcrypt distinct des deux variantes PBKDF2 admises.
+CFG-775,V-283775,management,SV-283775r1203370_rule,"The Nokia router must terminate all network connections associated with a device management session at the end of the session, or the session must be terminated after five minutes of inactivity except to fulfill documented and validated mission requirements.","Review the Nokia router configuration to verify all network connections associated with a device management session have an idle timeout value set to five minutes or less, as shown in the example below:
+
+- configure system login-control
+- info detail | match idle-timeout
+
+            idle-timeout 5
+
+If the Nokia router does not terminate the connection associated with a device management session after five minutes of inactivity, this is a finding.","Terminating an idle session within a short time period reduces the window of opportunity for unauthorized personnel to take control of a management session enabled on the console or console port that has been left unattended. Quickly terminating an idle session will also free up resources committed by the managed network element. 
+
+Terminating network connections associated with communications sessions includes, for example, deallocating associated Transmission Control Protocol/Internet Protocol (TCP/IP) address/port pairs at the operating system level or deallocating networking assignments at the application level if multiple application sessions are using a single, operating system-level network connection. This does not mean the device terminates all sessions or network access; it only ends the inactive session and releases the resources associated with that session.","Configure the Nokia router to terminate the connection associated with a device management session at the end of the session or after five minutes of inactivity using the command below:
+
+- configure system login-control idle-timeout 5",1–5 minutes; no exception assumed,system-login-control,"[""system/login-control/idle-timeout""]",Cha?ne num?rique ou none,Inactivit? des sessions,1 ? 5 minutes,D?lai sup?rieur ou none,D?lai inconnu ou invalide,D?rogations et fermeture r?seau externes,"5, 6 et none",Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Délai de 1 à 5 minutes. Défaut 30.
+CFG-778,V-283778,management,SV-283778r1203581_rule,The Nokia router must record time stamps for audit records that can be mapped to Coordinated Universal Time (UTC) or Greenwich Mean Time (GMT).,"Verify a time zone is configured on the device, as shown in the example below:
+
+- show log log-id <log id>
+show log log-id 101
+
+498 2025/11/10 18:35:48.230 UTC MINOR: USER #2011 management admin
+""User from 10.2.0.2: NFS-Sr-2s#  configure log syslog 1""
+
+If the Nokia router does not record time stamps for audit records that can be mapped to UTC or GMT, this is a finding.","If time stamps are not consistently applied and there is no common time reference, it is difficult to perform forensic analysis.","Configure the Nokia router to record time stamps for audit records that can be mapped to UTC or GMT using the commands below:
+
+- configure log log-id <log id>
+- time-format utc",observed log policies use UTC (stricter configuration subset),log,"[""log/log-id""]",?num?ration utc/local,Politiques de journalisation,UTC explicite,Local explicite pour ce sous-crit?re UTC,Ouverture temporelle ou champ absent,Correspondance externe UTC non ?valu?e,Mutation utc vers local,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,UTC effectif sur chaque politique définie. N/A sans politique.
+CFG-779,V-283779,management,SV-283779r1203583_rule,The Nokia router must record time stamps for audit records that meet a granularity of one second for a minimum degree of precision.,"Determine if the Nokia router records time stamps for audit records that meet a granularity of one second for a minimum degree of precision. This requirement may be verified by demonstration or configuration. 
+
+Verify that ""TIMESTAMP Format"" is set to ""millisecond"":
+
+- show log log-id <log id>
+show log log-id 101
+
+498 2025/11/10 18:35:48.230 UTC MINOR: USER #2011 management admin
+""User from 10.2.0.2: NFS-Sr-2s#  configure log syslog 1""
+
+If the Nokia router does not record time stamps for audit records that meet a granularity of one second for a minimum degree of precision, this is a finding.","Without sufficient granularity of time stamps, it is not possible to adequately determine the chronological order of records. Time stamps generated by the application include date and time. Granularity of time measurements refers to the degree of synchronization between information system clocks and reference clocks.","Configure the Nokia router to record time stamps for audit records that meet a granularity of one second for a minimum degree of precision.
+
+Configure the syslog for millisecond granularity using the command below:
+
+- configure log syslog timestamp-format millisecond
+
+Other log files use millisecond granularity by default.",millisecond format on observed Syslog targets,log,"[""log/syslog""]",?num?ration,Destinations Syslog observ?es,Format millisecond,Options alternatives non qualifi?es,Format absent ou non pris en charge,Granularit? effective du journal non d?montr?e,Valeur typ?e et destination malform?e,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Millisecondes requises par destination Syslog. N/A sans destination.
+CFG-780,V-283780,management,SV-283780r1203385_rule,The Nokia router must be configured to authenticate Simple Network Management Protocol (SNMP) messages using a Federal Information Processing Standard (FIPS)-validated Keyed-Hash message authentication code.,"Review the Nokia router configuration to verify it authenticates SNMP messages using authentication with FIPS-compliant algorithms, as shown in the example below:
+
+- show system security user <user name> detail| match ""auth proto""
+ 
+auth protocol      : hmac-sha2-256
+
+If the Nokia router is not configured to authenticate SNMP messages using authentication with FIPS-validated algorithms, this is a finding.","Without authenticating devices, unidentified or unknown devices may be introduced, facilitating malicious activity. Bidirectional authentication provides stronger safeguards to validate the identity of other devices for connections that are of greater risk.
+
+A local connection is any connection with a device communicating without the use of a network. A network connection is any connection with a device that communicates through a network (e.g., local area or wide area network or the internet). A remote connection is any connection with a device communicating through an external network (e.g., the internet).
+
+Because of the challenges of applying this requirement on a large scale, organizations are encouraged to apply the requirement only to the limited number (and type) of devices that truly need to support this capability.","Configure the Nokia router to authenticate SNMP messages using authentication with FIPS-compliant algorithms, as shown in the example below:
+
+- configure system security user <user name> snmp authentication hmac-sha2-256  <authentication key>",observed local SNMP user HMAC-SHA2 algorithm (algorithm selection only),system-security-user-parameters,"[""system/security/user-params/local-user/user""]",?num?ration d'algorithme,Utilisateurs SNMP locaux observ?s,HMAC-SHA2,Algorithme reconnu hors HMAC-SHA2,Aucun utilisateur ou algorithme non reconnu,Validation FIPS externe,MD5 et SHA2,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,N/A sans utilisateur SNMP local. Algorithme SHA-2 requis par utilisateur.
+CFG-781,V-283781,management,SV-283781r1203388_rule,The Nokia router must be configured to authenticate Network Time Protocol (NTP) sources using authentication with a Federal Information Processing Standard (FIPS)-compliant algorithm.,"Review the Nokia router configuration to determine if the Nokia router authenticates NTP endpoints before establishing a local, remote, or network connection using authentication that is cryptographically based.
+
+Using the command below, verify NTP server ""Admin status"" and ""Oper status"" are listed and ""Auth Check"" is enabled.
+
+- show system ntp detail
+
+NTP Status
+
+Configured         : Yes                Stratum              : 3
+Admin Status       : up                 Oper Status          : up
+Server Enabled     : No                 Server Authenticate  : No
+Clock Source       : 10.1.0.158
+Auth Check         : Yes
+Auth Keychain      : test
+Auth Errors        : 0                  Auth Errors Ignored  : 0
+Auth Key Id Errors : 0                  Auth Key Type Errors : 0
+Current Date & Time: 2025/11/12 02:19:32 UTC
+
+NOTE: Nokia router is limited to MD-5 for NTP authentication and incurs a permanent finding as it is not FIPS compliant. MD-5 partially reduces the risk but cannot fully mitigate it. 
+
+If the Nokia router does not authenticate NTP sources using authentication that is cryptographically based, this is a finding.","If NTP is not authenticated, an attacker can introduce a rogue NTP server. This rogue server can be used to send incorrect time information to network devices, which will make log timestamps inaccurate and affect scheduled actions. NTP authentication is used to prevent such tampering by authenticating the time source.","Configure the Nokia router to authenticate NTP sources using authentication that is cryptographically based.
+
+Configure NTP for authentication with MD-5, as shown in the example below:
+
+- configure system time ntp server <NTP server ip address> authentication-key <key id> key <key> type message-digest",authentication check enabled and observed server key references resolved; FIPS not evaluated,system-time,"[""system/time/ntp"", ""system/security/keychains""]",Bool?en et r?f?rence enti?re ou de nom,Serveurs NTP observ?s,V?rification activ?e et cl?s statiques r?f?renc?es non vides,V?rification d?sactiv?e ou marqueur vide,"Cl? non observ?e, choix conflictuels ou keychain non qualifi?","Horloge, cl? active et FIPS externes","R?f?rence, doublon et masquage",Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Contrôle d’authentification obligatoire et clés NTP référencées résolues.
+CFG-782,V-283782,management,SV-283782r1223371_rule,The Nokia router must use Federal Information Processing Standard (FIPS)-validated Keyed-Hash Message Authentication Code (HMAC) to protect the integrity of nonlocal maintenance and diagnostic communications.,"Verify the Nokia router uses FIPS-validated HMAC to protect the integrity of nonlocal maintenance and diagnostic communications.
+
+SSH server list example:
+
+- show system security ssh server-lists
+
+SSH Server configurable algorithm lists
+
+SSHv2 Cipher List   : aes256-ctr
+                      aes192-ctr
+                      aes128-ctr
+                      aes128-cbc
+                      aes192-cbc
+                      aes256-cbc
+
+SSHv2 MAC List      : hmac-sha2-512
+                      hmac-sha2-256
+
+SSHv2 KEX List      : ecdh-sha2-nistp521
+                      ecdh-sha2-nistp384
+                      ecdh-sha2-nistp256
+                      diffie-hellman-group16-sha512
+                      diffie-hellman-group14-sha256
+
+SSHv2 Host Key List : ecdsa-sha2-nistp521
+                      ecdsa-sha2-nistp256
+                      rsa-sha2-512
+                      rsa-sha2-256
+
+SSH client list example:
+
+- show system security ssh client-lists
+
+If the Nokia router does not use FIPS-validated HMAC to protect the integrity of nonlocal maintenance and diagnostic communications, this is a finding.","Unapproved mechanisms used for authentication to the cryptographic module are not verified and therefore cannot be relied on to provide confidentiality or integrity, and DoW data may be compromised.
+
+Nonlocal maintenance and diagnostic activities are activities conducted by individuals communicating through an external network (e.g., the internet) or internal network. 
+
+Currently, HMAC is the only FIPS-approved algorithm for generating and verifying message/data authentication codes in accordance with FIPS 198-1. Products that are FIPS 140-2 validated will have an HMAC that meets the specification; however, the option must be configured for use as the only message authentication code used for authentication to cryptographic modules.
+
+Separate requirements for configuring applications and protocols used by each application (e.g., Simple Network Management Protocol [SNMP] v3, Secure Shell [SSH] v2, Network Time Protocol [NTP], HyperText Transfer Protocol Secure [HTTPS], and other protocols and applications that require server/client authentication) are required to implement this requirement. Where SSH is used, the SSHv2 protocol suite is required because it includes layer 7 protocols such as Secure Copy (SCP) and Secure File Transfer Protocol (SFTP), which can be used for secure file transfers.
+
+Satisfies: SRG-APP-000411-NDM-000330, SRG-APP-000412-NDM-000331","Configure the Nokia router to use FIPS-validated HMAC to protect the integrity of nonlocal maintenance and diagnostic communications.
+
+When in FIPS mode, the non-FIPS algorithms are removed. To remove any of SSH ciphers, use the command below:
+
+- configure system security ssh
+
+Use the command below to view all ciphers available for ""client-cipher-list"", ""server-cipher-list"", ""client-mac-list"", and ""server-mac-list"":
+
+- info detail
+
+Remove any unwanted cipher from any of the lists above using the command below. For example, to remove cipher id 190 from server-cipher-list, use the following:
+ 
+- server-cipher-list no cipher 190",observed client and server MAC lists restricted to HMAC-SHA2-256/512; FIPS validation not evaluated,system-security-ssh,"[""system/security/ssh/server-mac-list-v2"", ""system/security/ssh/client-mac-list-v2""]",Liste de noms d'algorithme,Listes client et serveur SSH,HMAC-SHA2-256/512,Autre algorithme couvert,Liste ou algorithme inconnu,Validation FIPS et algorithme n?goci? externes,MD5 et liste absente,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,"Listes MAC client et serveur restreintes. Sans liste, preuve externe si le profil effectif dépend du mode FIPS."
+CFG-784,V-283784,management,SV-283784r1203397_rule,The Nokia router must off-load audit records onto a different system or media than the system being audited.,"Check the Nokia router configuration to determine if the device off-loads audit records onto a different system or media than the system being audited.
+
+One option for off-loading audit records onto a different system is syslog. Verify syslog has been configured using the command below:
+
+- show log syslog
+
+If the device does not off-load audit records onto a different system or media, this is a finding.","Information stored in one location is vulnerable to accidental or incidental deletion or alteration.
+
+Off-loading is a common process in information systems with limited audit storage capacity.","Configure the Nokia router to off-load audit records onto a different system or media than the system being audited.
+
+One option for off-loading audit records onto a different system is syslog. Configure syslog and the log file to be off-loaded to a syslog server as shown below:
+
+- configure log syslog <syslog id>
+- address <syslog server ip address>
+- level <messages with severity level equal or higher to be reported- recommend warning>
+- prefix <prefix message that will show up for each log entry>
+
+Configure the log file that will be off-loaded to syslog server:
+
+- configure log log-id <log id>
+- from <select any combination of: main change security or debug>
+- to syslog <syslog id>",at least one enabled security/main/change log bound to valid remote Syslog target,log,"[""log/log-id"", ""log/syslog""]",Nom r?f?rent et adresse IP,Journaux pertinents et activ?s,Au moins un Syslog r?solu,Non d?montr? par manque de cible,R?f?rence inconnue ou ambigu?,Livraison externe,Retrait du journal et cible dupliqu?e,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Au moins une destination Syslog distante reliée à une politique active qualifiée.
+CFG-785,V-283785,management,SV-283785r1203604_rule,The Nokia router must be configured to use at least two authentication servers for authenticating users prior to granting administrative access.,"Review the Nokia router configuration to verify the device is configured to use at least two authentication servers as the primary source for authentication.
+
+Verify multiple authentication servers are configured and status is ""up"", as shown in the example below:
+
+- show system security authentication statistics
+show system security authentication statistics
+
+Authentication sequence : radius tacplus ldap local
+
+type status timeout (secs) retry count
+ server address retry timeout
+ server name (secs)
+
+radius up 3 3
+ 192.168.0.10:1812 n/a
+tacplus up 3 n/a
+ 192.168.1.10:49 300
+ldap up 3 3
+ 10.1.1.1:389 n/a
+ Corporate LDAP Server
+
+radius admin/oper status : up/up
+ UDP port : 1812
+ TCP port : 2083
+tacplus admin/oper status : up/up
+ldap admin/oper status : up/up
+health check : enabled (interval 30 secs)
+
+No. of Servers: 3
+
+If the Nokia router is not configured to use at least two authentication servers for authenticating users prior to granting administrative access, this is a finding.","Centralized management of authentication settings increases the security of remote and nonlocal access methods. This control is particularly important protection against the insider threat. With robust centralized management, audit records for administrator account access to the organization's network devices can be more readily analyzed for trends and anomalies. 
+
+The alternative method of defining administrator accounts on each device exposes the device configuration to remote access authentication attacks and system administrators with multiple authenticators for each device.","1. Configure the Nokia router to use at least two authentication servers.
+
+Nokia router supports RADIUS, TACACS+, and LDAP for user authentication. Multiple authentication servers can be configured. The example below is for the TACACS configuration:
+
+- configure system security tacplus server <index> address <tacacs+ server ip address>
+
+2. Configure the authentication order to use the authentication servers as the primary source for authentication. Up to four methods of authentication order can be configured:
+
+- configure system security password authentication-order <first order can be: local, radius, tacplus or ldap> <2nd order can be: local, radius, tacplus or ldap> <3rd order can be: local, radius, tacplus or ldap> <4th order can be: local, radius, tacplus or ldap> 
+
+3. Configure all network connections associated with a device management to use the authentication servers for login authentication.",at least two distinct RADIUS/TACACS IP servers on primary method; LDAP and availability not evaluated,system-security-aaa; system-security-user-parameters,"[""system/security/user-params/authentication-order"", ""system/security/aaa/remote-servers""]",Liste d'ordre et adresses IP,M?thode primaire RADIUS/TACACS,Deux adresses distinctes,M?thode primaire locale pour le sous-crit?re,Autre m?thode ou param?tres incomplets,"Usage, disponibilit? et politiques plus sp?cifiques ? qualifier",Local et redondance,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Deux adresses distinctes sur la méthode primaire AAA effective.
+CFG-788,V-283788,management,SV-283788r1203409_rule,The Nokia router must be configured to send log data to at least two central log servers for the purpose of forwarding alerts to the administrators and the information system security officer (ISSO).,"Verify the Nokia router is configured to send log data to at least two central log servers, as shown in the example below: 
+
+- show log syslog
+
+Syslog Target Hosts
+
+Syslog Name
+Id Ip Address Port Sev Level
+ Below Level Drop Facility Prefix
+ TLS Profile
+
+Sunnyvale Server
+1 10.1.1.2 514 emergency
+ 0 local7 yes
+Naperville Server 
+2 192.168.0.10 514 info
+ 0 local7 yes
+
+If the Nokia router is not configured to send log data to at least two central log servers, this is a finding.","The aggregation of log data kept on a syslog server can be used to detect attacks and trigger an alert to the appropriate security personnel. The stored log data can be used to detect weaknesses in security that enable the network Information Assurance team to find and address these weaknesses before breaches can occur. Reviewing these logs, whether before or after a security breach, is important in showing whether someone is an internal employee or outside threat.","Configure the Nokia router to send log data to at least two central log servers:
+
+- configure log syslog <syslog id>
+- address <syslog server ip address>
+- level <messages with severity level equal or higher to be reported- recommend warning>
+- prefix <prefix message that will show up for each log entry>
+- timestamp-format millisecond
+
+Configure the log file that will be off-loaded to the syslog server:
+
+- configure log log-id <log id>
+- from main change security 
+- to syslog <syslog id>",two distinct IP destinations each bound to enabled main/security/change log policies,log,"[""log/log-id"", ""log/syslog""]",Nom r?f?rent et adresse IP,Journaux pertinents et activ?s,Deux adresses r?solues distinctes,Non d?montr? ? partir de l'inventaire partiel,Moins de deux preuves de liaison,R?ception et destinataires externes,M?me IP sous plusieurs noms,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Deux destinations IP distinctes qui reçoivent les trois flux par politiques actives.
+CFG-791,V-283791,management,SV-283791r1203418_rule,The Nokia router must be configured to implement a local cache of revocation data to support path discovery and validation for public key-based authentication.,"Verify the Nokia router is configured to implement a local cache of revocation data to support path discovery and validation.
+
+Use the command below to display the current cached OCSP results:
+
+- show certificate ocsp-cache
+
+OCSP Cache information
+
+Entry                         Valid Until         Cert Status
+ Issuer
+ Serial#
+
+If the Nokia router is not configured to implement a local cache of revocation data to support path discovery and validation, this is a finding.","Public key cryptography is a valid authentication mechanism for individuals, machines, and devices. For Public Key Infrastructure (PKI) solutions, status information for certification paths includes certificate revocation lists or certificate status protocol responses. 
+
+For Personal Identity Verification (PIV) cards, certificate validation involves the construction and verification of a certification path to the Common Policy Root trust anchor, which includes certificate policy processing. 
+
+Implementing a local cache of revocation data to support path discovery and validation also supports system availability in situations where organizations are unable to access revocation information via the network.","Configure the Nokia router to implement a local cache of revocation data using the command below:
+
+- configure system security pki ca-profile ocsp
+- responder-url <OCSCP responder URL>
+- transmission-profile <profile name>",observed responder and resolved transmission-profile; cache not evaluated,system-security-pki; system,"[""system/transmission-profile"", ""system/security/pki/ca-profile""]",URL et r?f?rence de nom,Profils CA observ?s,R?pondeur configur? et profil de transmission r?solu,Non d?montr? par absence,Profil cible absent ou ambigu,Cache de r?vocation et service effectif externes,Profil manquant et preuve des deux c?t?s,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Résoudre le profil de transmission du responder. N/A sans contexte CA.
+CFG-794,V-283794,management,SV-283794r1203427_rule,The Nokia router must be configured to synchronize system clocks within and between systems or system components.,"Verify the Nokia router is configured to synchronize system clocks within and between systems or system components.
+
+Verify NTP server is configured:
+
+- show system ntp detail
+
+NTP Status
+
+Configured         : Yes                Stratum              : 3
+Admin Status       : up                 Oper Status          : up
+Server Enabled     : No                 Server Authenticate  : No
+Clock Source       : 10.1.0.158
+Auth Check         : Yes
+Auth Keychain      :
+Auth Errors        : 0                  Auth Errors Ignored  : 0
+Auth Key Id Errors : 0                  Auth Key Type Errors : 0
+Current Date & Time: 2025/12/02 13:45:31 UTC
+
+If the Nokia router is not configured to synchronize system clocks within and between systems or system components, this is a finding.","Time synchronization of system clocks is essential for the correct execution of many system services, including identification and authentication processes that involve certificates and time-of-day restrictions as part of access control. Denial of service or failure to deny expired credentials may result without properly synchronized clocks within and between systems and system components. 
+
+Time is commonly expressed in Coordinated Universal Time (UTC), a modern continuation of Greenwich Mean Time (GMT), or local time with an offset from UTC. The granularity of time measurements refers to the degree of synchronization between system clocks and reference clocks, such as clocks synchronizing within hundreds of milliseconds or tens of milliseconds. 
+
+Organizations may define different time granularities for system components. Time service can be critical to other security capabilities such as access control and identification and authentication depending on the nature of the mechanisms used to support the capabilities.","Configure the Nokia router to synchronize system clocks within and between systems or system components.
+
+Configure NTP server to be used for timing using the command below:
+
+- configure system time ntp server <NTP server ip address>authentication-key <key id> key <key> type message-digest",NTP enabled with at least one configured IP server,system-time,"[""system/time/ntp""]",?num?ration et adresse IP,Configuration NTP,NTP activ? et serveur IP observ?,NTP explicitement d?sactiv?,Absence de serveur ou de valeur valide,Synchronisation effective externe,Passage ? disable,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,NTP activé et serveur IP obligatoire. Désactivation par défaut.
+CFG-825,V-283825,data,SV-283825r1203724_rule,The Nokia Provider Edge (PE) router must be configured to limit the number of MAC addresses it can learn for each virtual private local access network service (VPLS) bridge domain.,"Review the Nokia PE router configuration to determine if a MAC address limit has been set for each VPLS bridge domain.
+
+Use the command below for each VPLS service and verify ""Table Size"" is set correctly, as shown in the example below: 
+
+- show service id 20 fdb | match ""Table Size""
+
+Table Size        : 500                 Allocated Count   : 0
+
+If a limit has not been configured, this is a finding.","VPLS defines an architecture that delivers Ethernet multipoint services over a Multiprotocol Label Switching (MPLS) network. Customer layer 2 frames are forwarded across the MPLS core via pseudowires using IEEE 802.1q Ethernet bridging principles. A pseudowire is a virtual bidirectional connection between two attachment circuits (virtual connections between PE and CE routers). A pseudowire contains two unidirectional label-switched paths (LSP). Each MAC forwarding table instance is interconnected using domain-specific LSPs, thereby maintaining privacy and logical separation between each VPLS domain.
+
+When a frame arrives on a bridge port (pseudowire or attachment circuit) and the source MAC address is unknown to the receiving PE router, the source MAC address is associated with the pseudowire or attachment circuit, and the forwarding table is updated accordingly. Frames are forwarded to the appropriate pseudowire or attachment circuit according to the forwarding table entry for the destination MAC address. Ethernet frames sent to broadcast and unknown destination addresses must be flooded out to all interfaces for the bridge domain; hence, a PE router must replicate packets across both attachment circuits and pseudowires.
+
+A malicious attacker residing in a customer network could launch a source MAC address spoofing attack by flooding packets to a valid unicast destination, each with a different MAC source address. The PE router receiving this traffic would try to learn every new MAC address and would quickly run out of space for the Virtual Forwarding Instance (VFI) forwarding table. Older, valid MAC addresses would be removed from the table, and traffic sent to them would have to be flooded until the storm threshold limit is reached. Therefore, it is essential that a limit is established to control the number of MAC addresses that will be learned and recorded into the forwarding table for each bridge domain.","Configure a MAC address learning limit for each VPLS bridge domain:
+
+- configure service vpls 20 fdb-table-size 500",observed finite FDB limit in valid range; suitability not evaluated,svc-vpls,"[""service/vpls""]",Entier FDB,VPLS observ?s,Limite finie explicitement configur?e,Non d?montr? sans couverture,Limite manquante ou invalide,Apprentissage r?el et ad?quation hors p?rim?tre,Valeur positive et 0,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,VPLS applicable si configuré. Limite FDB explicite même si une limite de plate-forme existe.
+CFG-827,V-283827,control,SV-283827r1203730_rule,The Nokia Border Gateway Protocol (BGP) router must be configured to reject route advertisements from BGP peers that do not list their autonomous system (AS) number as the first AS in the AS_PATH attribute.,"Review the router configuration to verify the router is configured to deny updates received from eBGP peers that do not list their AS number as the first AS in the AS_PATH attribute.
+
+Review the router bgp configuration to verify enforce-first-as is not configured, as shown in the example below: 
+
+- configure router bgp group ""eBGP""
+- config>router>bgp>group# info
+----------------------------------------------
+                family ipv4
+                peer-as 65540
+                enforce-first-as
+                neighbor 10.10.30.1
+                exit
+----------------------------------------------
+
+If the router is not configured to reject updates from peers that do not list their AS number as the first AS in the AS_PATH attribute, this is a finding.",Verifying the path a route has traversed will ensure the IP core is not used as a transit network for unauthorized or possibly internet traffic. All autonomous system boundary routers (ASBRs) must ensure updates received from eBGP peers list their AS number as the first AS in the AS_PATH attribute.,"Configure all ASBRs to deny updates received from eBGP peers that do not list their AS number as the first AS in the AS_PATH attribute:
+
+- configure router bgp group ""eBGP""
+- config>router>bgp>group# enforce-first-as",effective enforce-first-as on observed eBGP neighbors,router-bgp; svc-vprn,"[""router/bgp"", ""router/autonomous-system"", ""router/confederation"", ""service/vprn/bgp"", ""service/vprn/autonomous-system"", ""service/vprn/confederation""]",AS entiers et bool?en,Voisins eBGP observ?s,First AS activ? apr?s r?solution,First AS d?sactiv?,"AS, type, groupe ou valeur inconnus",Voisins dynamiques et conf?d?rations non r?solus,Surcharge locale false,Voisin observ? du type AS oppos?. Pas de N/A global sans inventaire qualifi?.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,First AS effectif obligatoire sur eBGP actif. Défaut faux.
+CFG-830,V-283830,control,SV-283830r1203739_rule,The Nokia Border Gateway Protocol (BGP) router must be configured to use its loopback address as the source address for iBGP peering sessions.,"Review the router configuration to verify a loopback address has been configured.
+
+Verify a loopback interface is used as the source address for all iBGP sessions.
+
+Use the command below and verify the ""BGP Router ID"" IP address matches the loopback address:
+
+- show router bgp neighbor 4.4.4.4 detail | match ""Local Address""
+Local Address        : 3.3.3.3
+
+If the router does not use its loopback address as the source address for all iBGP sessions, this is a finding.","Using a loopback address as the source address offers a multitude of uses for security, access, management, and scalability of the BGP routers. It is easier to construct appropriate ingress filters for router management plane traffic destined to the network management subnet since the source addresses will be from the range used for loopback interfaces instead of a larger range of addresses used for physical interfaces. Log information recorded by authentication and syslog servers will record the router's loopback address instead of the numerous physical interface addresses.
+
+When the loopback address is used as the source for eBGP peering, the BGP session will be harder to hijack because the source address to be used is not known globally, making it more difficult for a hacker to spoof an eBGP neighbor. By using traceroute, a hacker can easily determine the addresses for an eBGP speaker when the IP address of an external interface is used as the source address. The routers within the iBGP domain should also use loopback addresses as the source address when establishing BGP sessions.","Ensure the router's loopback address is used as the source address when originating traffic.
+
+Configure the local address, as shown in the example below: 
+
+- configure router bgp
+- config>router>bgp# group ""iBGP""
+- config>router>bgp>group# local-address 3.3.3.3
+- config>router>bgp>group# exit all",effective local address resolves to an IPv4 or IPv6 loopback in the same routing instance,router-bgp; router,"[""router/bgp"", ""router/autonomous-system"", ""router/confederation"", ""service/vprn/bgp"", ""service/vprn/autonomous-system"", ""service/vprn/confederation"", ""router/interface"", ""service/vprn/interface"", ""service/vprn/network-interface""]","AS, adresse IP ou nom, interface",Voisins iBGP observ?s,Source li?e ? une loopback de la m?me instance,Source li?e ? une interface explicitement non-loopback,"Source non observ?e, ambigu? ou incompatible",Couverture et ?tat de session inconnus,"IPv4, IPv6 ?quivalente, PE1?PE4, VPRN, liaison physique",Voisin observ? du type AS oppos?. Pas de N/A global sans inventaire qualifi?.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Adresse IPv4/IPv6 effective de loopback dans la même instance. N/A sans pair iBGP applicable.
+CFG-831,V-283831,control,SV-283831r1203742_rule,The Nokia Multicast Source Discovery Protocol (MSDP) router must be configured to use its loopback address as the source address when originating MSDP traffic.,"Review the router configuration to verify a loopback address has been configured.
+
+Verify a loopback interface is used as the source address for all MSDP packets generated by the router.
+
+Verify ""Local Address"" is defined using the example below: 
+
+- show router msdp status | match ""Local Address""
+Local Address                     : 3.3.3.3
+
+If the router does not use its loopback address as the source address when originating MSDP traffic, this is a finding.","Using a loopback address as the source address offers a multitude of uses for security, access, management, and scalability of MSDP routers. It is easier to construct appropriate ingress filters for router management plane traffic destined to the network management subnet since the source addresses will be from the range used for loopback interfaces instead of a larger range of addresses used for physical interfaces. Log information recorded by authentication and syslog servers will record the router's loopback address instead of the numerous physical interface addresses.","Ensure the router's loopback address is used as the source address when originating traffic.
+
+Configure the local address for the MSDP, as shown in the example below:
+
+- configure router msdp local-address 3.3.3.3",observed effective peer source matches configured system/loopback IPv4,router-msdp; router,"[""router/msdp"", ""router/interface"", ""service/vprn/msdp"", ""service/vprn/interface"", ""service/vprn/network-interface""]",Adresse IPv4 et r?le d'interface,Pairs MSDP observ?s,Source effective li?e ? une loopback,Adresse li?e ? une interface explicitement non-loopback,Source ou r?le non qualifi?,Session et packets ?mis externes,Adresse absente et h?ritage de groupe,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,"Source IPv4 des pairs MSDP résolue au pair, groupe ou processus."
+CFG-832,V-283832,control,SV-283832r1203745_rule,The Nokia Multiprotocol Label Switching (MPLS) router must be configured to use its loopback address as the source address for Label Distribution Protocol (LDP) peering sessions.,"Review the router configuration to determine if it uses its loopback address as the source address for LDP peering sessions.
+
+Verify a loopback address has been configured, as shown in the following example:
+
+- show router ldp discovery detail | match ""Local Address""
+Local Address      : 3.3.3.3:0
+
+If the router is not configured to use its loopback address for LDP peering, this is a finding.","Using a loopback address as the source address offers a multitude of uses for security, access, management, and scalability of backbone routers. It is easier to construct appropriate ingress filters for router management plane traffic destined to the network management subnet since the source addresses will be from the range used for loopback interfaces instead of from a larger range of addresses used for physical interfaces. Log information recorded by authentication and syslog servers will record the router's loopback address instead of the numerous physical interface addresses.","Configure MPLS routers to use their loopback address as the source address for LDP peering sessions.
+
+Note: By default, the Nokia router uses the system/loopback address as the source for LDP peering sessions. Ensure the system address is configured. 
+
+Configure the system address, as shown in the example below: 
+
+- configure router interface system address 3.3.3.3/32",observed explicit per-link LDP source resolves to a loopback in its routing instance,router-ldp; router,"[""router/ldp"", ""router/interface"", ""service/vprn/ldp"", ""service/vprn/interface""]",R?f?rence LSR-ID par famille,Liens LDP ? s?lecteur explicite,S?lecteur li? ? une loopback,S?lecteur li? ? une interface explicitement non-loopback,Simple adresse syst?me ou s?lecteur non qualifi?,Transport implicite et sessions cibl?es ? qualifier,LSR-ID system et source absente,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Source LDP par lien et famille. Le transport system par défaut exige une adresse configurée.
+CFG-834,V-283834,control,SV-283834r1203751_rule,The Nokia Multicast Source Discovery Protocol (MSDP) router must be configured to limit the amount of source-active messages it accepts on a per-peer basis.,"Review the Nokia router configuration to determine if the ""SA Limit"" has been configured to limit the number of source-active messages it accepts on a per-peer basis.
+
+Verify the source-active limit, as shown in the example below: 
+
+- show router msdp status | match ""SA Limit""
+    SA Limit                      : 2
+    SA Limit Excd                 : 0
+
+If the router is not configured to limit the source-active messages it accepts, this is a finding.","To reduce any risk of a denial-of-service (DoS) attack from a rogue or misconfigured MSDP router, the router must be configured to limit the number of source-active messages it accepts from each peer.","Configure the MSDP router to limit the amount of source-active messages it accepts from each peer.
+
+Configure the active-source limit, as shown in the example below: 
+
+- configure router msdp active-source-limit 2",explicit positive effective limit on observed MSDP peers,router-msdp,"[""router/msdp"", ""router/router-name""]",Entier 0..1000000,Pairs MSDP Base observ?s,Limite effective positive,Valeur explicite 0,Hi?rarchie ou limite inconnue,Optimisation op?rationnelle externe,H?ritage et valeur 0,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Limite MSDP positive effective par pair. N/A sans pair.
+CFG-841,V-283841,control,SV-283841r1203772_rule,The Nokia router must be configured to restrict traffic destined to itself.,"Review the access control list (ACL) or filter for the router receive path and verify it will only process specific management plane and control plane traffic from specific sources, as shown in the example below:
+
+- show system security cpm-filter ip-filter entry 10
+
+CPM IP Filter Entry
+
+Entry Id           : 10
+Description        : (Not Specified)
+-------------------------------------------------------------------------------
+Filter Entry Match Criteria :
+-------------------------------------------------------------------------------
+Log Id             : n/a
+Src. IP            : 100.100.100.100/32
+Src. Port          : n/a
+Dst. IP            : n/a
+Dest. Port         : n/a
+Protocol           : icmp               Dscp               : Undefined
+
+- show system security cpm-filter ipv6-filter entry 20
+
+CPM IPv6 Filter Entry
+
+Entry Id           : 20
+Description        : (Not Specified)
+-------------------------------------------------------------------------------
+Filter Entry Match Criteria :
+-------------------------------------------------------------------------------
+Log Id             : n/a
+Src. IP            : 2001:acad:1234:200::2/128
+
+If the router is not configured with a receive-path filter to restrict traffic destined to itself, this is a finding.","The route processor handles traffic destined to the router, which is the key component used to build forwarding paths and is instrumental with all network management functions. Therefore, any disruption or denial-of-service attack to the route processor can result in mission-critical network outages.","Configure all routers with receive path filters to restrict traffic destined to the router.
+
+Create a cpm-filter to control traffic to the control plane module, as shown below:
+
+CPM-filter for IPv4 traffic:
+
+- configure system security cpm-filter
+- config>sys>security>cpm-filter# default-action accept
+- config>sys>security>cpm-filter# ip-filter
+- config>sys>sec>cpm>ip-filter# entry 10 create
+- cfg>sys>sec>cpm>ip-filter>entry# match src-ip 100.100.100.100/32
+- cfg>sys>sec>cpm>ip-filter>entry# match protocol ""icmp""
+- cfg>sys>sec>cpm>ip-filter>entry>match# back
+- cfg>sys>sec>cpm>ip-filter>entry# action accept
+- cfg>sys>sec>cpm>ip-filter>entry# action drop
+- cfg>sys>sec>cpm>ip-filter>entry# exit
+- config>sys>sec>cpm>ip-filter# no shutdown
+- config>sys>sec>cpm>ip-filter# exit all
+
+CPM-Filter for IPv6 traffic: 
+
+- configure system security cpm-filter
+- config>sys>security>cpm-filter# default-action accept
+- config>sys>security>cpm-filter# ipv6-filter
+- config>sys>sec>cpm>ipv6-filter# entry 20 create
+- cfg>sys>sec>cpm>ipv6-filter>entry# match src-ip 2001:acad:1234:200::2/128
+- cfg>sys>sec>cpm>ipv6-filter>entry# action drop
+- cfg>sys>sec>cpm>ipv6-filter>entry# exit
+- config>sys>sec>cpm>ipv6-filter# no shutdown
+- config>sys>sec>cpm>ipv6-filter# exit all",observed enabled filter with entries; authorization and rule semantics not evaluated,system-security-cpm,"[""system/security/cpm-filter""]",?num?ration et liste d'entr?es,Filtres CPM observ?s,Filtre activ? avec des entr?es pour le sous-crit?re,Filtre observ? d?sactiv?,Entr?es ou ?tat non qualifiés,Autorisation des flux et s?mantique du filtre hors p?rim?tre,Filtre d?sactiv?,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Filtre CPM de réception activé avec entrées. L’absence échoue.
+CFG-849,V-283849,control,SV-283849r1203796_rule,The Nokia router must be configured to advertise a hop limit of at least 32 in Router Advertisement messages for IPv6 stateless auto-configuration deployments.,"This requirement is not applicable for the DODIN Backbone. 
+
+Review the router configuration to determine if the hop limit has been configured for Router Advertisement messages, as shown in the example below: 
+
+- show router rtr-advertisement | match ""Hop Limit""
+Retransmit Time      : 00h00m00s0ms     Hop Limit            : 32
+
+If the hop limit has been configured and has not been set to at least 32, this is a finding.","The Neighbor Discovery protocol allows routers to advertise a hop limit value, instead of the standardized default value, in a Router Advertisement message being used by hosts.
+
+If a very small value was configured and advertised to hosts on the local area network (LAN) segment, communications would fail due to the hop limit reaching zero before the packets sent by a host reached their destination.","Configure the router to advertise a hop limit of at least 32 in Router Advertisement messages, as shown in the example below: 
+
+- configure router router-advertisement interface ""TO-PE2"" current-hop-limit 32",observed configured RA hop limit >= 32,router,"[""router/ipv6/router-advertisement"", ""router/router-name""]",Entier d'octet,Interfaces RA Base observ?es,Au moins 32,Limite valide inf?rieure ? 32,Interface ou valeur absente,Exclusion DODIN et annonces effectivement ?mises externes,31 et 32,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,"Limite effective de saut par interface RA Base. Défaut 64, seuil 32."
+CFG-854,V-283854,data,SV-283854r1203811_rule,The Nokia Multiprotocol Label Switching (MPLS) router must be configured to have time-to-live (TTL) propagation disabled.,"Review the router configuration to verify TTL propagation is disabled.
+
+Use the command below to verify ""Local TTL Prop"" and/or ""Transit TTL Prop"" has been disabled:
+
+- show router mpls status | match ""TTL Prop""
+Local TTL Prop            : Disabled    Transit TTL Prop          : Disabled
+
+If the router is not configured to disable TTL propagation, this is a finding.","The head end of the label-switched path (LSP), the label edge router (LER) will decrement the IP packet's TTL value by one and then copy the value to the MPLS TTL field. At each label-switched router (LSR) hop, the MPLS TTL value is decremented by one. The MPLS router that pops the label (either the penultimate LSR or the egress LER) will copy the packet's MPLS TTL value to the IP TTL field and decrement it by one.
+
+This TTL propagation is the default behavior. Because the MPLS TTL is propagated from the IP TTL, a traceroute will list every hop in the path, whether routed or label switched, thereby exposing core nodes. With TTL propagation disabled, LER decrements the IP packet's TTL value by one and then places a value of 255 in the packet's MPLS TTL field. This is then decremented by one as the packet passes through each LSR in the MPLS core. Because the MPLS TTL never drops to zero, none of the LSP hops triggers an ICMP TTL exceeded message. Consequently, these hops are not recorded in a traceroute, and nodes within the MPLS core cannot be discovered by an attacker.","Disable the propagation of the TTL for locally generated packets and transit packets for all LSP shortcuts originating on this ingress LER, as shown in the configuration below: 
+
+- configure router mpls no shortcut-local-ttl-propagate
+- configure router mpls no shortcut-transit-ttl-propagate",local and transit TTL propagation disabled for observed MPLS and LDP shortcuts,router-mpls; router-ldp,"[""router/mpls"", ""service/vprn/mpls"", ""router/ldp"", ""service/vprn/ldp""]",Deux bool?ens par p?rim?tre,MPLS et raccourcis LDP observ?s,Propagation locale et transit d?sactiv?e,L'une est activ?e,Comportement ou valeur absents,Types de LSP hors raccourcis ? qualifier,"Vrai local, LDP explicite",Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Propagation TTL locale et transit évaluée dans les contextes MPLS/LDP applicables. Défauts vrais.
+CFG-856,V-283856,control,SV-283856r1203817_rule,The Nokia Border Gateway Protocol (BGP) router must be configured to use the maximum prefixes feature to protect against route table flooding and prefix deaggregation attacks.,"Review the router configuration to verify the number of received prefixes from each eBGP neighbor is controlled.
+
+Use the command below to verify the prefix limit for IPv4 and IPv6:
+
+- show router bgp neighbor 20.20.20.2 detail | match ""Prefix Limit"" post-lines 6
+
+Prefix Limits Per Address Family
+
+Family        Limit       IdleTimeout   TH    LogOnly   PostImport  ExcessInact
+-------------------------------------------------------------------------------
+ipv4          500         forever       90    Disabled  Disabled    N/A
+ipv6          500         forever       90    Disabled  Disabled    N/A
+
+If the router is not configured to control the number of prefixes received from each peer to protect against route table flooding and prefix deaggregation attacks, this is a finding.","The effects of prefix deaggregation can degrade router performance due to the size of routing tables and also result in black-holing legitimate traffic. Initiated by an attacker or a misconfigured router, prefix deaggregation occurs when the announcement of a large prefix is fragmented into a collection of smaller prefix announcements.
+
+In 1997, misconfigured routers in the Florida Internet Exchange network (AS7007) deaggregated every prefix in their routing table and started advertising the first /24 block of each of these prefixes as their own. Faced with this additional burden, the internal routers became overloaded and crashed repeatedly. This caused prefixes advertised by these routers to disappear from routing tables and reappear when the routers came back online. As the routers came back after crashing, they were flooded with the routing table information by their neighbors. The flood of information again overwhelmed the routers and caused them to crash. This process of route flapping destabilized not only the surrounding network but also the entire internet. Routers trying to reach those addresses would choose the smaller, more specific /24 blocks first. This caused backbone networks throughout North America and Europe to crash.
+
+Maximum prefix limits on peer connections combined with aggressive prefix-size filtering of customers' reachability advertisements will effectively mitigate the deaggregation risk. BGP maximum prefix must be used on all eBGP routers to limit the number of prefixes that it should receive from a particular neighbor, whether customer or peering autonomous system. Consider each neighbor and how many routes they should be advertising and set a threshold slightly higher than the number expected.","Configure all eBGP routers to use the maximum prefixes feature to protect against route table flooding and prefix deaggregation attacks, as shown in the example below: 
+
+- configure router bgp group ""eBGP"" prefix-limit 500 ipv4
+- configure router bgp group ""eBGP"" prefix-limit 500 ipv6",observed eBGP IPv4/IPv6 enabled families have finite enforced limits; adequacy not evaluated,router-bgp; svc-vprn,"[""router/bgp"", ""router/autonomous-system"", ""router/confederation"", ""service/vprn/bgp"", ""service/vprn/autonomous-system"", ""service/vprn/confederation""]","Bool?ens AF, liste ? cl? AF et maximum entier",eBGP unicast IPv4/IPv6 observ?,Limite positive avec log-only false dans chaque AF qualifi?e,Log-only true,"Famille, valeur, limite ou groupe non r?solus",Autres AF et capacit? externe,"Deux AF, h?ritage, doublon et surcharge",Voisin observ? du type AS oppos?. Pas de N/A global sans inventaire qualifi?.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,"Familles eBGP et limites par clé à la bonne portée. Log-only faux par défaut, aucune valeur de limite supposée."
+CFG-857,V-283857,control,SV-283857r1203820_rule,The Nokia multicast Designated Router (DR) must be configured to limit the number of mroute states resulting from Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Host Membership Reports.,"Review the DR configuration to verify it is limiting the number of mroute states via IGMP or MLD.
+
+Verify the maximum number of IGMP or MLD groups and maximum group sources is configured using the command below:
+
+- show router igmp interface ""TO-CE"" detail | match ""Max Groups Allowed""
+Max Groups Allowed : 200                Max Groups Till Now: 0
+
+- show router mld interface ""TO-CE"" detail | match ""Max Groups Allowed""
+Max Groups Allowed     : 200              Max Groups Till Now: 0
+
+Note: If both global and per-interface state limiters are configured, the limits configured for per-interface state limiters are still enforced but are constrained by the global limit.
+
+If the DR is not limiting multicast join requests via IGMP or MLD on a global or interface basis, this is a finding.","The current multicast paradigm can let any host join any multicast group at any time by sending an IGMP or MLD membership report to the DR. In a Protocol Independent Multicast (PIM) Sparse Mode network, the DR will send a PIM Join message for the group to the Rendezvous Point (RP). 
+
+Without any form of admission control, this can pose a security risk to the entire multicast domain, specifically the multicast routers along the shared tree from the DR to the RP that must maintain the mroute state information for each group join request. Hence, it is imperative that the DR is configured to limit the number of mroute states that must be maintained to mitigate the risk of IGMP or MLD flooding.","Configure the DR on a global or interface basis to limit the number of mroute states resulting from IGMP or MLD membership reports, as shown in the example below: 
+
+- configure router igmp interface ""TO-CE"" max-groups 200
+- configure router mld interface ""TO-CE"" max-groups 200",observed interfaces have positive group and group-source limits; DR role not evaluated,router-igmp; router-mld,"[""router/igmp"", ""router/mld""]",Deux entiers,Interfaces IGMP/MLD Base observ?es,Limites de groupes et sources pr?sentes,Non d?montr? par absence,Limite absente ou invalide,R?le DR et limiteurs globaux ? qualifier,0 et valeurs positives,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Limites de groupes et sources positives sur interfaces IGMP/MLD prises en charge.
+CFG-858,V-283858,control,SV-283858r1203823_rule,"The Nokia multicast Designated Router (DR) must be configured to increase the shortest-path tree (SPT) threshold or set it to infinity to minimize source-group (S, G) state within the multicast topology where Any Source Multicast (ASM) is deployed.","Review the multicast last-hop router configuration to verify the SPT switchover threshold is increased (default is ""0"") or set to infinity (never switch over). 
+
+Use the command below to verify the ""Spt threshold"" value:
+
+- show router pim group detail | match ""Spt threshold""
+Spt threshold      : 4294967295 kbps    ECMP opt threshold : 7
+
+If any multicast router is not configured to increase the SPT threshold or set to infinity to minimize source-group state, this is a finding.","SM can have many sources for the same groups (many-to-many). For many receivers, the path via the Rendezvous Point (RP) may not be ideal compared with the shortest path from the source to the receiver. By default, the last-hop router will initiate a switch from the shared tree to a source-specific SPT to obtain lower latencies. This is accomplished by the last-hop router sending a source-group Protocol Independent Multicast (PIM) Join toward S (the source).
+
+When the last-hop router begins to receive traffic for the group from the source via the SPT, it will send a PIM Prune message to the RP for the source group. The RP will then send a Prune message toward the source. The SPT switchover becomes a scaling issue for large multicast topologies that have many receivers and sources for many groups because source-group entries require more memory than (*, G). Hence, it is imperative to minimize the amount of source-group state to be maintained by increasing the threshold that determines when the SPT switchover occurs.","Configure the multicast router to increase the SPT threshold or set it to infinity to minimize the source-group state within the multicast topology where ASM is deployed, as shown in the example below: 
+
+- configure router pim spt-switchover-threshold 239.4.4.0/24 ""infinity""",observed prefix threshold positive or infinity; ASM coverage not evaluated,router-pim,"[""router/pim""]",Pr?fixe et seuil entier ou infinity,Entr?es PIM SPT observ?es,Seuil positif ou infinity,Non d?montr? en cas de seuil invalide,P?rim?tre ASM ou seuil non qualifi?,Couverture de tous les groupes ASM externe,0 et infinity,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Limite PIM sur le périmètre applicable. N/A sans PIM.
+CFG-860,V-283860,control,SV-283860r1203829_rule,The Nokia Multiprotocol Label Switching (MPLS) router with Resource Reservation Protocol - Traffic Engineering (RSVP-TE) enabled must be configured with message pacing or refresh reduction to adjust the maximum number of RSVP messages to an output queue based on the link speed and input queue size of adjacent core routers.,"Review the Nokia router configuration to verify the router has been configured to prevent a burst of RSVP traffic engineering signaling messages from overflowing the input queue of any neighbor core router.
+
+Use the command below and  verify ""Message Pacing"" is enabled:
+
+- show router rsvp status | match ""Message Pacing"" post-lines 1
+Message Pacing     : Enabled            Pacing Period      : 200 msec
+Max Packet Burst   : 200 msgs           Refresh Bypass     : Disabled
+
+If the router with RSVP-TE enabled does not have message pacing configured based on the link speed and input queue size of adjacent core routers, this is a finding.","RSVP-TE can be used to perform constraint-based routing when building label-switched path (LSP) tunnels within the network core that will support quality of service and traffic engineering requirements. RSVP-TE is also used to enable MPLS Fast Reroute, a network restoration mechanism that will reroute traffic onto a backup LSP in case of a node or link failure along the primary path. When there is a disruption in the MPLS core, such as a link flap or router reboot, the result is a significant amount of RSVP signaling, such as ""PathErr"" and ""ResvErr"" messages that need to be sent for every LSP using that link.
+
+When RSVP messages are sent either hop by hop or with the router alert bit set in the IP header. This means that every router along the path must examine the packet to determine if additional processing is required for these RSVP messages. If there is enough signaling traffic in the network, an interface could receive more packets for its input queue than it can hold, resulting in dropped RSVP messages and slower RSVP convergence. Increasing the size of the interface input queue can help prevent dropping packets; however, there is still the risk of having a burst of signaling traffic that can fill the queue. 
+
+Solutions to mitigate this risk are RSVP message pacing or refresh reduction to control the rate at which RSVP messages are sent. RSVP refresh reduction includes the following features: RSVP message bundling, RSVP Message ID to reduce message processing overhead, reliable delivery of RSVP messages using Message ID, and summary refresh to reduce the amount of information transmitted during every refresh interval.","Ensure all routers with RSVP-TE enabled have message pacing configured that will adjust maximum burst and maximum number of RSVP messages to an output queue based on the link speed and input queue size of adjacent core routers.
+
+Configure to enable message pacing for RSVP with a specified number of RSVP messages in the max-burst command, as shown in the example below:  
+
+- configure router rsvp msg-pacing max-burst 200
+- configure router rsvp msg-pacing period 200",Param?tres de pacing valides ou refresh-reduction explicite sur les interfaces observ?es actives,router-rsvp,"[""router/rsvp"", ""service/vprn/rsvp""]",Conteneur et deux entiers,RSVP observ?,Pacing qualifi? ou refresh-reduction explicite sur les interfaces observ?es actives,Non d?montr? par absence,"Alternative, port?e locale ou dimensionnement non qualifiés","Rafra?chissement, d?bit et dimensionnement externes","Valeurs explicites, p?riode 0, alternative par interface et interface active non couverte",Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,"Pacing avec paramètres effectifs dans son conteneur présent, ou réduction de rafraîchissement."
+CFG-874,V-283874,control,SV-283874r1203871_rule,The Nokia Multicast Source Discovery Protocol (MSDP) router must be configured to authenticate all received MSDP packets.,"Review the router configuration to determine if received MSDP packets are authenticated.
+
+Verify ""Auth Status"" is enabled using the command below:
+
+- show router msdp peer 2.2.2.2 detail | match ""Auth Status""
+Auth Status        : Enabled
+
+If the router does not require MSDP authentication, this is a finding.","MSDP peering with customer network routers presents additional risks to the Defense Information Systems Network (DISN) core, whether from a rogue or misconfigured MSDP-enabled router. MSDP password authentication is used to validate each segment sent on the Transmission Control Protocol (TCP) connection between MSDP peers, protecting the MSDP session against the threat of spoofed packets being injected into the TCP connection stream.","Configure the MSDP router to authenticate all MSDP packets received, as shown in the example below:
+
+- configure router msdp peer 1.1.1.1 authentication-key pass123",observed peer authentication-key nonempty; algorithm/operation not evaluated,router-msdp,"[""router/msdp"", ""service/vprn/msdp""]",Marqueur de secret ou r?f?rence,Pairs MSDP observ?s,Cl? effective observ?e non vide,Cl? qualifi?e vide,H?ritage ou keychain non qualifi?,Algorithme et r?ception effectifs externes,Secret vide et pr?sence masqu?e,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Authentification de chaque pair MSDP par clé ou référence qualifiée.
+CFG-878,V-283878,control,SV-283878r1203883_rule,The Nokia Provider Edge (PE) router providing Multiprotocol Label Switching (MPLS) layer 2 virtual private network (L2VPN) services must be configured to authenticate targeted Label Distribution Protocol (LDP) sessions used to exchange virtual circuit  information using a Federal Information Processing Standards (FIPS)-approved message authentication code algorithm.,"Review the router configuration to determine if LDP messages are being authenticated for the targeted LDP sessions.
+
+Verify ""Authentication Key"" is enabled using the command below: 
+
+- show router ldp tcp-session-parameters | match ""Authentication Key""
+
+Authentication Key : Enabled
+
+If authentication is not being used for the LDP sessions using a FIPS-approved message authentication code algorithm, this is a finding.","LDP provides the signaling required for setting up and tearing down pseudowires (virtual circuits used to transport layer 2 frames) across an MPLS IP core network. Using a targeted LDP session, each PE router advertises a virtual circuit label mapping that is used as part of the label stack imposed on the frames by the ingress PE router during packet forwarding. Authentication provides protection against spoofed Transmission Control Protocol (TCP) segments that can be introduced into the LDP sessions.","Configure all targeted LDP sessions using a FIPS-approved message authentication code algorithm, as shown in the example below:
+
+- configure router ldp tcp-session-parameters authentication-key pass123",observed peer transport overrides and global TCP authentication credential; targeted coverage and FIPS not evaluated,router-ldp,"[""router/ldp"", ""service/vprn/ldp"", ""system/security/keychains""]",Marqueur de secret ou r?f?rence,LDP global et overrides TCP observ?s,Cl? qualifi?e non vide,Cl? qualifi?e vide,R?f?rence ou cl? effective non qualifi?e,Couverture cibl?e et certification FIPS externes,Override et preuve de masquage,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Transport TCP LDP ciblé pour SDP applicable. Configuration de clé et disponibilité d’une clé active distinguées.
+CFG-882,V-283882,data,SV-283882r1203895_rule,The Nokia Provider Edge (PE) router must be configured to implement Internet Group Management Protocol (IGMP) or Multicast Listener Discovery (MLD) snooping for each virtual private local area network services (VPLS) bridge domain.,"Review the router configuration to verify IGMP or MLD snooping has been configured for IPv4 and IPv6 multicast traffic, respectively, for each VPLS bridge domain.
+
+Verify igmp-snooping and mld-snooping are enabled using the command below: 
+
+- show service id 10 igmp-snooping all | match ""Admin State""
+
+Admin State : Up
+IGMP Snooping Admin State : Up
+
+- show service id 10 mld-snooping all | match ""Admin State""
+
+Admin State : Up
+MLD Snooping Admin State  : Up
+
+If the router is not configured to implement IGMP or MLD snooping for each VPLS bridge domain, this is a finding.","IGMP snooping provides a way to constrain multicast traffic at layer 2. By monitoring the IGMP membership reports sent by hosts within the bridge domain, the snooping application can set up layer 2 multicast forwarding tables to deliver traffic only to ports with at least one interested member within the VPLS bridge, significantly reducing the volume of multicast traffic that would otherwise flood an entire VPLS bridge domain. The IGMP snooping operation applies to both access circuits and pseudowires within a VPLS bridge domain.","Configure IGMP or MLD snooping for IPv4 and IPv6 multicast traffic, respectively, for each VPLS bridge domain, as shown in the example below: 
+
+- configure service vpls 10 igmp-snooping no shutdown
+
+- configure service vpls 10 mld-snooping no shutdown",both IGMP and MLD explicitly enabled (strict dual-stack subset),svc-vpls,"[""service/vpls""]",Deux ?num?rations,"VPLS observ?s, sous-crit?re dual-stack",Snooping IGMP et MLD activ?s,Famille explicitement d?sactiv?e pour ce sous-crit?re,Applicabilit? d'une famille ou param?tres non qualifiés,Besoins multicast du domaine externes,D?sactivation d'IGMP,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Snooping IGMP et MLD par VPLS. N/A sans VPLS.
+CFG-890,V-283890,control,SV-283890r1203919_rule,The Nokia Border Gateway Protocol (BGP) router must be configured to enable the Generalized TTL Security Mechanism (GTSM).,"Review the router configuration.
+
+Use the command below and verify ""TTL Security"" is ""Enabled"" and the ""Min TTL Value"" is configured correctly:
+
+- show router bgp group ""eBGP"" detail | match TTL
+
+TTL Security     : Enabled              Min TTL Value    : 1
+
+If the router is not configured to use GTSM for all Exterior Border Gateway Protocol peering sessions, this is a finding.","GTSM is designed to protect a router's IP-based control plane from denial-of-service attacks. Many attacks focused on CPU load and line-card overload can be prevented by implementing GTSM on all Exterior Border Gateway Protocol speaking routers. 
+
+GTSM is based on the fact that the vast majority of control plane peering is established between adjacent routers; that is, the Exterior Border Gateway Protocol peers are either between connecting interfaces or between loopback interfaces. Because TTL spoofing is considered nearly impossible, a mechanism based on an expected TTL value provides a simple and reasonably robust defense from infrastructure attacks based on forged control plane traffic.","Configure all Exterior Border Gateway Protocol peering sessions to use GTSM using the example below: 
+
+- configure router bgp group ""eBGP"" ttl-security 1",effective TTL security value 1–255 on observed eBGP neighbors; threshold suitability not established,router-bgp; svc-vprn,"[""router/bgp"", ""router/autonomous-system"", ""router/confederation"", ""service/vprn/bgp"", ""service/vprn/autonomous-system"", ""service/vprn/confederation""]",AS et TTL entier,eBGP observ?,Valeur GTSM 1..255,Non d?montr? par absence,Valeur absente ou hors type,Distance et ad?quation hors port?e,0 et surcharge de groupe,Voisin observ? du type AS oppos?. Pas de N/A global sans inventaire qualifi?.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,GTSM effectif du voisin eBGP requis. N/A sans eBGP applicable.
+CFG-891,V-283891,control,SV-283891r1203922_rule,The Nokia router must be configured to drop all fragmented Internet Control Message Protocol (ICMP) packets destined to itself.,"Review the access control list (ACL) or filter for the router receive path.
+
+Review the CPM filter to verify the router is configured to drop all fragmented ICMP packets destined to itself using the example below: 
+
+- show system security cpm-filter ip-filter entry 10
+
+CPM IP Filter Entry
+
+Entry Id           : 10
+Description        : (Not Specified)
+-------------------------------------------------------------------------------
+Filter Entry Match Criteria :
+-------------------------------------------------------------------------------
+Log Id             : n/a
+Src. IP            : n/a
+Src. Port          : n/a
+Dst. IP            : n/a
+Dest. Port         : n/a
+Protocol           : icmp               Dscp               : Undefined
+ICMP Type          : Undefined          ICMP Code          : Undefined
+Fragment           : True               Option-present     : Off
+IP-Option          : n/a                Multiple Option    : Off
+TCP-syn            : Off                TCP-ack            : Off
+Action             : Drop
+Match Router ID    : n/a
+Dropped pkts       : 0                  Forwarded pkts     : 0
+
+If the router is not configured with a receive-path filter to drop all fragmented ICMP packets, this is a finding.",Fragmented ICMP packets can be generated by hackers for denial-of-service attacks such as Ping O' Death and Teardrop. It is imperative that all fragmented ICMP packets are dropped.,"Configure the CPM filter to drop all fragmented ICMP packets destined to itself, as shown in the example below:
+
+- configure system security cpm-filter
+- config>sys>security>cpm-filter# default-action accept
+- config>sys>security>cpm-filter# ip-filter
+- config>sys>sec>cpm>ip-filter# entry 10 create
+- cfg>sys>sec>cpm>ip-filter>entry# match protocol ""icmp""
+- cfg>sys>sec>cpm>ip-filter>entry>match# fragment true
+- cfg>sys>sec>cpm>ip-filter>entry>match# exit
+- cfg>sys>sec>cpm>ip-filter>entry# action drop
+- cfg>sys>sec>cpm>ip-filter>entry# exit
+- config>sys>sec>cpm>ip-filter# no shutdown
+- config>sys>sec>cpm>ip-filter# exit
+- config>sys>security>cpm-filter# exit all",first IPv4 CPM entry unconditionally drops fragmented ICMP; other paths not evaluated,system-security-cpm,"[""system/security/cpm-filter/ip-filter""]","Cl? num?rique d'ordre, match et action",Premier terme IPv4 CPM observ?,Terme exact ICMP fragment? suivi de drop,Terme exact suivi de accept,Priorit? ou conditions non qualifi?es,"Autres chemins, IPv6 et termes complets hors port?e",Mutation drop vers accept,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Ordre des entrées CPM applicables au rejet ICMP fragmenté IPv4. L’absence échoue.
+CFG-898,V-283898,data,SV-283898r1203943_rule,The Nokia router must be configured to log all packets that have been dropped.,"Review the IP filter to verify all deny statements are logged.
+
+Use the commands below to verify the filter is logged and applied on the interface. 
+
+- show filter ip 60
+
+Entry               : 10
+Description         : (Not Specified)
+Log Id              : 101
+Src. IP             : 0.0.0.0/0
+Src. Port           : n/a
+Dest. IP            : 0.0.0.0/0
+Dest. Port          : n/a
+Protocol            : Undefined
+Dscp                : Undefined
+ICMP Type           : Undefined                    ICMP Code      : Undefined
+Fragment            : Off                          Src Route Opt  : Off
+Sampling            : Off                          Int. Sampling  : On
+IP-Option           : 0/0                          Multiple Option: Off
+Tcp-flag            : (Not Specified)
+Option-pres         : Off
+Egress PBR          : Disabled
+Primary Action      : Drop
+Ing. Matches        : 0 pkts
+Egr. Matches        : 0 pkts
+
+- show router interface ""TO-PE2"" detail | match ""Ingress Filter""
+
+Egress Filter    : 10                   Ingress Filter    : 10
+
+If packets being dropped are not logged and a filter is not applied, this is a finding.","Auditing and logging are key components of any security architecture. Security personnel must know what is being done or attempted to be done, and by whom, to compile an accurate risk assessment. Auditing the actions on network devices provides a means to recreate an attack or identify a configuration mistake on the device.","Configure an IP filter to log all deny statements using the example below: 
+
+Create an IP filter:
+
+- configure filter ip-filter 60 create
+- config>filter>ip-filter$ entry 10 create
+- config>filter>ip-filter>entry$ action drop
+- config>filter>ip-filter>entry$ log 101
+- config>filter>ip-filter>entry$ exit
+- config>filter>ip-filter$ exit all
+
+Apply the IP filter on the interface:
+
+- configure router interface ""TO-PE2"" ingress filter ip 10",observed applied IPv4/IPv6 filters have explicit drop entries referencing a defined filter log; default actions outside scope,filter,"[""filter"", ""router/interface"", ""service/vprn/interface"", ""service/vprn/network-interface""]","Action, r?f?rence de log et attachement",Deny explicite dans un filtre appliqu?,Log r?solu et attachement observ?,Non d?montr? par absence dans un fragment,D?finition ou attachement non observ?s,Actions par d?faut et logs effectifs hors port?e,R?f?rence valide sans attachement puis attachement,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Filtres IPv4/IPv6 attachés en L3 ou SAP. Chaque rejet explicite doit référencer un journal défini.
+CFG-899,V-283899,data,SV-283899r1203946_rule,The Nokia router must not be configured to use IPv6 Site Local Unicast addresses.,"Review the router configuration to ensure FEC0::/10 IP addresses are not defined. 
+
+Use the command below and verify IPv6 addresses are defined for all interfaces:
+
+- show router interface ""TO-CORE"" detail | match ""IPv6 Address""
+IPv6 Address     : 2001:db8:100:1::1/64
+
+If IPv6 Site Local Unicast addresses are defined, this is a finding.","As currently defined, site local addresses are ambiguous and can be present in multiple sites. The address itself does not contain any indication of the site to which it belongs. The use of site-local addresses could adversely affect network security through leaks, ambiguity, and potential misrouting as documented in section 2 of RFC3879. RFC3879 formally deprecates the IPv6 site-local unicast prefix FEC0::/10 as defined in RFC3513.","Configure the router using authorized IPv6 addresses using the example below: 
+
+- configure router interface TO-CORE
+- config>router>if$ ipv6 address 2001:db8:100:1::1/64
+- config>router>if$ port 1/1/c8/1
+- config>router>if$ exit all",no FEC0::/10 on observed interface IPv6 addresses,router,"[""router/interface"", ""service/vprn/interface"", ""service/vprn/network-interface""]",Adresses IPv6,Adresses d'interfaces observ?es,Toutes hors fec0::/10 dans le p?rim?tre,Une adresse dans fec0::/10,Liste vide ou valeur invalide,Couverture et ?tat effectif externes,Adresse site locale,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Adresses IPv6 d’interface dans Base/VPRN. N/A si la collection applicable est vide.
+CFG-902,V-283902,data,SV-283902r1204027_rule,The Nokia router must be configured to have IP directed broadcast disabled on all interfaces.,"Review the router configuration to determine if IP directed broadcast is enabled.
+
+By default, the directed broadcast is disabled. There is no command to show the status of the IP directed broadcast configuration, but it can be verified by looking at the configuration for each interface.
+
+Use the command below and verify ""no allow-directed-broadcasts"" is configured:
+
+- configure router interface ""TO-PE2""
+- config>router>if# info detail | match allow-directed-broadcasts
+            no allow-directed-broadcasts
+
+If IP directed broadcast is enabled on layer 3 interfaces, this is a finding.","An IP directed broadcast is a datagram sent to the broadcast address of a subnet that is not directly attached to the sending machine. The directed broadcast is routed through the network as a unicast packet until it arrives at the target subnet, where it is converted into a link-layer broadcast. Because of the nature of the IP addressing architecture, only the last router in the chain, which is connected directly to the target subnet, can conclusively identify a directed broadcast.
+
+IP directed broadcasts are used in the extremely common and popular smurf, or denial-of-service (DoS), attacks. In a smurf attack, the attacker sends Internet Control Message Protocol (ICMP) echo requests from a falsified source address to a directed broadcast address, causing all the hosts on the target subnet to send replies to the falsified source. By sending a continuous stream of such requests, the attacker can create a much larger stream of replies, which can completely inundate the host whose address is being falsified. This service should be disabled on all interfaces when not needed to prevent smurf and DoS attacks.
+
+Directed broadcast can be enabled on internal facing interfaces to support services such as Wake-On-LAN. Case scenario may also include support for legacy applications where the content server and the clients do not support multicast. The content servers send streaming data using UDP broadcast. Used in conjunction with the IP multicast helper-map feature, broadcast data can be sent across a multicast topology. The broadcast streams are converted to multicast and vice versa at the first-hop routers and last-hop routers before entering and leaving the multicast transit area respectively. The last-hop router must convert the multicast to broadcast. Hence, this interface must be configured to forward a broadcast packet (i.e., a directed broadcast address is converted to the all nodes broadcast address).","Disable IP directed broadcasts on all layer 3 interfaces using the configuration below: 
+
+- configure router interface ""TO-PE2"" no allow-directed-broadcasts",false on observed applicable L3 interfaces,router; svc-vprn,"[""router/interface"", ""router/router-name"", ""service/vprn/interface"", ""service/vprn/network-interface""]",Bool?en,Interfaces Base hors PDN et VPRN observ?es,Toutes explicitement false,Une valeur true,Absence ou type invalide,D?faut non qualifi? et inventaire partiel,Mutation true,Non d?montr? sur l?export natif de compl?tude inconnue.,"Explicite, r?f?rence ou h?ritage born? selon les crit?res indiqu?s",Aucune injection avec version et couverture non attest?es,Diffusion dirigée désactivée par défaut dans Base/VPRN. N/A sans interface applicable.
+CFG-761,V-283761,management,SV-283761r1223367_rule,The Nokia router must be configured to assign appropriate user roles or access levels to authenticated users.,"For local accounts, role-based access control is configured through the user profile. 
+
+Verify the ""profile"" assigned to each user using the command below:
+
+- show system security user <user name> detail
+- show system security user ""admin"" detail | match profile
+profile            : administrative
+
+In this example, user ""admin"" is configured with user profile ""administrative"". 
+
+Verify the user-assigned profile matches the user roles and responsibilities: 
+
+- show system security profile <profile name> 
+- show system security profile ""administrative""
+
+User Profile          : administrative
+Def. Action           : permit-all
+LI                    : no
+
+NETCONF RPC
+
+NETCONF Kill RPC Authorization                            : yes
+NETCONF Lock RPC Authorization                            : yes
+NETCONF Close-Session RPC Authorization                   : yes
+NETCONF Get RPC Authorization                             : yes
+NETCONF Get-Config RPC Authorization                      : yes
+NETCONF Get-Data RPC Authorization                        : yes
+NETCONF Edit-Config RPC Authorization                     : yes
+NETCONF Copy-Config RPC Authorization                     : yes
+NETCONF Delete-Config RPC Authorization                   : yes
+NETCONF Discard-Changes RPC Authorization                 : yes
+NETCONF Validate RPC Authorization                        : yes
+NETCONF Commit RPC Authorization                          : yes
+.... 
+
+For external AAA servers, access levels are available per command. Nokia routers support TACACS+ and RADIUS authentication servers. 
+
+If the Nokia router does not enforce the assigned privilege level for each administrator and authorizations for access to all commands relative to the privilege level, this is a finding.",,"Administrative profiles exist by default. Other profiles should be created based on user roles and access levels.
+
+Create a new profile and add as many entries as needed:
+
+- configure system security profile <profile name>
+- default-action <deny-all or permit-all or none or read-only-all>
+- entry <entry id>
+- match <command string>
+- action < permit or deny or read-only or none>
+
+Apply the correct profile to each user:
+
+- configure system security user <user name> console member <profile name>",Resolve local administrative profiles,system-security-user-parameters; system-security-aaa,system/security/user-params/local-user/user | system/security/aaa/local-profiles/profile,"access bool, member leaf-list de leafref",Compte local avec une méthode administrative configurée.,Tous les profils référencés sont résolus.,Affectation obligatoire absente ou référence inexistante.,"Affectation implicite du compte intégré, type invalide ou héritage non résolu.",Droits métier et droits AAA externes.,test_nokia_v14.py,Aucun compte local administratif configuré.,nokia.audit_v14 + nokia.resolution + config_groups,YANG_DEFAULTS_REGISTER.json,Contrat V1.3 repris en V1.4
+CFG-766,V-283766,management,SV-283766r1203597_rule,The Nokia router must protect audit information from unauthorized modification.,"Determine if the Nokia router protects audit information from any type of unauthorized modification with such methods as ensuring log files receive the proper file system permissions, limiting log data locations, and leveraging user permissions and roles to identify the user accessing the data and the corresponding user rights. 
+
+Verify the authentication server is configured using the command below:
+
+- show system security authentication
+
+Verify authentication servers are configured with correct user privileges to restrict access to the router file system. 
+
+Verify each local user has the correct ""profile"" assigned, the user is ""restricted to home"", and the ""home directory"" is defined:
+
+- show system security user detail
+
+If the Nokia router is not configured with external authentication servers, this is a finding.",,"Configure the Nokia router to protect audit information from unauthorized modification by configuring authentication servers and applying correct authorization privileges for each user. 
+
+Multiple RADIUS servers can be configured per the configuration below:
+
+- configure system security radius
+- accounting
+- authorization
+
+- server <radius server ip address>
+
+For local accounts, assign the correct user profile to each user:
+
+- configure system security user <user name> console member <profile name>
+
+Users can also be restricted to the user's home directory. If the home directory for the user is not configured, the user does not have access to any directory:
+
+- configure system security user <user name>
+- restricted-to-home
+
+If the user requires a directory, it can be configured using the command below:
+
+- home-directory <directory >",Restrict configured local file-access accounts to home,system-security-user-parameters,system/security/user-params/local-user/user,access et restricted-to-home bool,Compte local avec une méthode d’accès aux fichiers configurée.,restricted-to-home vaut true pour toutes les cibles.,Au moins une restriction effective vaut false.,Type invalide ou héritage non résolu.,Droits distants et permissions des journaux.,test_nokia_v14.py,Aucun compte local avec accès aux fichiers configuré.,nokia.audit_v14 + nokia.resolution + config_groups,YANG_DEFAULTS_REGISTER.json,Contrat V1.3 repris en V1.4
+CFG-799,V-283799,management,SV-283799r1203603_rule,"The Nokia router must be configured to implement multifactor authentication for local, network, and/or remote access to privileged and nonprivileged accounts such that the device meets organization-defined strength of mechanism requirements.","Verify the Nokia router is configured for interactive authentication mode.
+
+For TACACS+, use the example shown below:
+
+- configure system security tacplus
+
+>config>system>security>tacplus# info
+----------------------------------------------
+                interactive-authentication
+----------------------------------------------
+
+For RADIUS, use the example shown below:
+
+- configure system security radius
+
+>config>system>security>radius# info
+----------------------------------------------
+                interactive-authentication
+----------------------------------------------
+
+If interactive-authentication is not present in this scenario, this is a finding.",,"Configure the Nokia router to enable message/response multifactor authentication for RADIUS and TACACS+. 
+
+For TACACS+, use the command shown below:
+
+- configure system security tacplus interactive-authentication 
+
+For RADIUS, use the command shown below:
+
+- configure system security radius interactive-authentication",Enable interactive authentication for each configured selected remote method,system-security-aaa,system/security/user-params/authentication-order | system/security/aaa/remote-servers | system/security/radius | system/security/tacplus | service/vprn/aaa,"Ordre leaf-list, admin-state enum, adresse IP, interactive-authentication bool",Sous-critère obligatoire de configuration AAA distante.,Toutes les méthodes applicables sont interactives.,Une méthode applicable est non interactive ou aucune méthode distante n’est configurée.,"LDAP sélectionné, AAA VPRN, type invalide ou héritage non résolu.","MFA, disponibilité et négociation côté serveur.",test_nokia_v14.py,Aucune exemption déduite du JSON.,nokia.audit_v14 + nokia.resolution + config_groups,YANG_DEFAULTS_REGISTER.json,Contrat V1.3 repris en V1.4
+CFG-901,V-283901,control,SV-283901r1203952_rule,The Nokia Provider Edge (PE) router must be configured to have each Virtual Routing and Forwarding (VRF) instance with the appropriate Route Distinguisher (RD).,"Review the RDs that have been assigned for each VRF according to the plan provided by the information system security manager (ISSM).
+
+Review all VRFs configured on CE-facing interfaces and verify the proper RD has been configured for each.
+
+Verify the ""Route Dist."" value for each service using the command below:
+
+- show service id 30 base | match ""Route Dist""
+
+Route Dist.       : 3.3.3.3:30          VPRN Type         : regular
+Oper Route Dist   : 3.3.3.3:30
+
+If the wrong RD has been configured for any VRF, this is a finding.",,"Configure the correct RD for each VRF.
+
+Use one of the commands below to configure the RD based on the architecture. RD ID uses the format as number: common value:
+
+- configure service vprn 30 customer 1 bgp-ipvpn mpls route-distinguisher 3.3.3.3:30
+- configure service vprn 30 customer 1 bgp-ipvpn mpls no shutdown",Configure a valid RD for each active MPLS IP-VPN VPRN,svc-vprn; types-services,service/vprn/admin-state | service/vprn/bgp-ipvpn | service/vprn/route-distinguisher | service/system/bgp-auto-rd-range,"admin-state enum, RD IPv4 ou AS avec bornes, auto-rd",VPRN et MPLS IP-VPN administrativement actifs.,RD explicite valide pour toutes les cibles.,RD obligatoire absent.,"Pool auto-rd, donnée invalide ou héritage non résolu.","Allocation, unicité dans le domaine et état opérationnel.",test_nokia_v14.py,Aucune cible MPLS IP-VPN active.,nokia.audit_v14 + nokia.resolution + config_groups,YANG_DEFAULTS_REGISTER.json,Contrat V1.3 repris en V1.4
+CFG-844,V-283844,control,SV-283844r1203781_rule,The Nokia Provider Edge (PE) router must be configured to have each Virtual Routing and Forwarding (VRF) instance with the appropriate Route Target (RT).,"Verify the correct RT is configured for each VRF.
+
+Review the design plan for MPLS/L3VPN and VRF-lite to determine what RTs have been assigned for each VRF.
+
+Use the command below to verify ""Vrf Target"" fields:
+
+- show service id 30 base | match ""Vrf Target""
+Vrf Target        : target:65100:30
+
+If any VRFs are configured with the wrong RT, this is a finding.",,"Configure all PE routers to have the correct VRF defined with the appropriate RT, as shown in the example below:
+
+- configure service vprn 30 customer 1 create
+- config>service>vprn# bgp-ipvpn mpls vrf-target target:65100:30
+- config>service>vprn# bgp-ipvpn mpls no shutdown",Qualify import and export route targets on enabled MPLS IP-VPNs,svc-vprn; policy-options,service/vprn/admin-state | service/vprn/bgp-ipvpn/mpls | policy-options/policy-statement,YANG_SCHEMA_REGISTER.json,VPRN et MPLS actifs.,RT global ou directionnels qualifiés.,RT obligatoire omis ou cible de politique nommée absente.,"Choix contradictoire, politique ou expression dont l’effet reste indéterminé.",Le plan RT attendu et les routes importées ou exportées demandent des preuves supplémentaires.,test_nokia_v15.py,Aucun MPLS IP-VPN actif.,audit_v15 et résolution spécialisée,YANG_DEFAULTS_REGISTER.json,Contrat V1.3 repris en V1.5
+CFG-869,V-283869,control,SV-283869r1203856_rule,The Nokia Multiprotocol Label Switching (MPLS) router must be configured to synchronize Interior Gateway Protocol (IGP) and Label Distribution Protocol (LDP) to minimize packet loss when an IGP adjacency is established prior to LDP peers completing label exchange.,"Review the router OSPF or IS-IS configuration.
+
+Verify LDP will synchronize with the link-state routing protocol using the command below:
+
+- show router isis interface ""TO-PE3"" detail | match Ldp
+Ldp Sync        : inService                       Ldp Sync Wait   : Disabled
+Ldp Timer State : Disabled                        Ldp Tm Left     : 0
+
+If the router Ldp Sync is not ""inService"", this is a finding.",,"Configure the MPLS router to synchronize IGP and LDP, minimizing packet loss when an IGP adjacency is established prior to LDP peers completing label exchange, as shown in the example below:
+
+- configure router interface ""TO-PE3"" ldp-sync-timer 100",Configure synchronization and its link timer on common active Base links,router; router-ospf; router-isis; router-ldp,router/router-name | router/interface | router/ldp | router/ospf | router/ospf3 | router/isis,YANG_SCHEMA_REGISTER.json,Liens Base communs à LDP et OSPF ou IS-IS.,Synchronisation active et temporisation conforme.,Synchronisation explicitement désactivée ou temporisation omise sur un lien qualifié.,"Portée, famille ou activation non résolue.",Le statut inService est opérationnel.,test_nokia_v15.py,Aucun lien dans l’intersection qualifiée.,audit_v15 et résolution spécialisée,YANG_DEFAULTS_REGISTER.json,Contrat V1.3 repris en V1.5
+CFG-909,V-283909,data,SV-283909r1203976_rule,The Nokia Provider Edge (PE) router must be configured to enforce the split-horizon rule for all pseudowires within a virtual private local area network services (VPLS) bridge domain.,"Review the PE router configuration to verify split horizon is enabled.
+
+Verify the VPLS is using mesh-sdp using the command below:
+
+- show service id 100 base | match ""Service Access & Destination Points"" post-lines 4
+Service Access & Destination Points
+-------------------------------------------------------------------------------
+Identifier                               Type         AdmMTU  OprMTU  Adm  Opr
+-------------------------------------------------------------------------------
+sdp:40:100 M(4.4.4.4)                    Mesh         0       9190    Up   Up
+
+If the VPLS service SDP type is not mesh, this is a finding.",,"Enable split horizon on all PE routers deploying VPLS in a full-mesh configuration.
+
+Configure VPLS service using mesh-sdp to have split-horizon function on the pseudowire using the example below:
+
+- configure service vpls 100 customer 1 vpn 100 create
+- config>service>vpls# mesh-sdp 40:100 create
+- config>service>vpls>mesh-sdp$ no shutdown
+- config>service>vpls>mesh-sdp$ exit
+- config>service>vpls# no shutdown
+- config>service>vpls# exit all",Use mesh SDP bindings for active conventional VPLS pseudowires,svc-vpls,service/vpls | service/sdp,YANG_SCHEMA_REGISTER.json,VPLS conventionnel avec binding et SDP activés.,Tous les bindings qualifiés sont mesh.,Un binding spoke actif dans la portée conventionnelle.,Topologie alternative ou référence SDP non qualifiée.,La topologie distante et le transit réel exigent des preuves externes.,test_nokia_v15.py,Aucun binding conventionnel actif.,audit_v15 et résolution spécialisée,YANG_DEFAULTS_REGISTER.json,Contrat V1.3 repris en V1.5
+CFG-762,V-283762,management,SV-283762r1203331_rule,The Nokia router must enforce approved authorizations for controlling the flow of management information within the network device based on information flow control policies.,"Verify at least one IPv4, IPv6, or MAC for management-access-filter or cpm-filter is configured to control the flow of management information within the Nokia router.
+
+Verify entries meet the approved authorization for controlling the flow of management information, as shown in the examples below:
+
+- show system security management-access-filter ip-filter
+- show system security management-access-filter ipv6-filter
+- show system security management-access-filter mac-filter
+- show system security cpm-filter ip-filter
+- show system security cpm-filter ipv6-filter
+- show system security cpm-filter mac-filter
+
+If at least one of these filters is not configured to enforce the approved authorizations, this is a finding.","A mechanism to detect and prevent unauthorized communication flow must be configured or provided as part of the system design. If management information flow is not enforced based on approved authorizations, the network device may become compromised. Information flow control regulates where management information is allowed to travel within a network device. The flow of all management information must be monitored and controlled so it does not introduce any unacceptable risk to the network device or data.
+
+Application-specific examples of enforcement occur in systems that employ rule sets or establish configuration settings that restrict information system services or message-filtering capability based on message content (e.g., implementing key word searches or using document characteristics).","Each of the management-access-filters and cpm-filters supports the IPv4 filter (ip-filter), IPv6 filter, and MAC filters. Configure each filter using the examples below:
+
+Configure the entry match criteria based on IPv4, IPv6, or MAC match criteria.
+
+Example of management-access-filter ipv4 filter configuration:
+
+- configure system security management-access-filter ip-filter
+- default-action <permit | deny| deny-host-unreachable>
+- entry <entry id>
+- <match criteria> <match value>
+- action <permit | deny| deny-host-unreachable>
+
+Enable the management access ip filter:
+
+- configure system security management-access-filter ip-filter no shutdown
+
+Example of management-access-filter ipv6 filter configuration:
+
+- configure system security management-access-filter ipv6-filter
+- default-action <permit | deny| deny-host-unreachable>
+- entry <entry id>
+- <match criteria> <match value>
+- action <permit | deny| deny-host-unreachable>
+
+Enable the management access ipv6 filter:
+
+- configure system security management-access-filter ipv6-filter no shutdown
+
+Example of cpm ipv6 filter configuration:
+
+- configure system security cpm-filter ipv6-filter
+- entry <id> create
+- match <match criteria> <match value>
+- action <action>
+
+Enable the cpm ipv6 filter:
+
+- configure system security cpm-filter ipv6-filter no shutdown
+
+Example of cpm ipv4 filter configuration:
+
+- configure system security cpm-filter ip-filter
+- entry <id> create
+- match <match criteria> <match value>
+- action <action>
+
+Enable the cpm ipv4 filter:
+
+- configure system security cpm-filter ip-filter no shutdown",Demonstrate a denied SSH source region in a configured management access filter,system-security-management-access-filter,system/security/management-access-filter | system/security/cpm-filter | system/security/ssh/server-admin-state | system/security/ssh/listening-port,YANG_SCHEMA_REGISTER.json,Service SSH activé,Sous-critère démontré par les chemins natifs résolus.,Violation démontrée dans la portée statique qualifiée.,"Valeur, cible effective ou sémantique indispensable indéterminée.","SSH actif et MAF IPv4/IPv6. Une région de sources refusée suffit au sous-critère. CPM général, MAC et politique de sources approuvées restent ouverts.",test_nokia_v16.py,Serveur SSH désactivé,Résolveur spécifique V1.6,YANG_DEFAULTS_REGISTER.json,Contrat de complétude supposée 25.7 repris en V1.6
+CFG-842,V-283842,control,SV-283842r1203775_rule,The Nokia router must be configured to protect against or limit the effects of denial-of-service (DoS) attacks by employing control plane protection.,"Determine whether control plane protection has been implemented on the device by verifying that traffic types have been classified based on importance levels and a policy has been configured to filter and rate limit the traffic according to each class, as shown below:
+
+- show router interface ""TO-PE2"" dist-cpu-protection detail
+
+Interface ""TO-PE2"" (Router: Base)
+
+Distributed CPU Protection Policy :  protect-cpm
+
+-------------------------------------------------------------------------------
+Statistics/Policer-State Information
+-------------------------------------------------------------------------------
+Static Policer
+-------------------------------------------------------------------------------
+Policer-Name        : Rate-Limit-ICMP-Traffic
+Card/FP             : 1/1               Policer-State       : Conform
+Protocols Mapped    : icmp
+Exceed-Count        : 0
+Total Exceed-Count  : 0                 Exceed-State-Count  : 0
+Detec. Time Remain  : 0 seconds         Hold-Down Remain.   : none
+Operational (adapted) Rate Parameters:
+ Oper. Packets      : 1 ppi              Oper. Within       : 1 seconds
+ Oper. Initial Delay: none
+ Oper. Depth        : 0 packets
+
+If the router does not have control plane protection implemented, this is a finding.","The Route Processor (RP) is critical to all network operations because it is the component used to build all forwarding paths for the data plane via control plane processes. It is also instrumental with ongoing network management functions that keep the routers and links available for providing network services. Any disruption to the RP or the control and management planes can result in mission-critical network outages.
+
+A DoS attack targeting the RP can result in excessive CPU and memory utilization. To maintain network stability and RP security, the router must be able to handle specific control plane and management plane traffic that is destined to the RP. In the past, one method of filtering was to use ingress filters on forwarding interfaces to filter both forwarding path and receiving path traffic. However, this method does not scale well as the number of interfaces grows and the size of the ingress filters grows.
+
+Control plane policing increases the security of routers and multilayer switches by protecting the RP from unnecessary or malicious traffic. Filtering and rate limiting the traffic flow of control plane packets can be implemented to protect routers against reconnaissance and DoS attacks, allowing the control plane to maintain packet forwarding and protocol states despite an attack or heavy load on the router or multilayer switch.","Implement control plane protection by classifying traffic types based on importance and configure filters to restrict and rate limit the traffic directed to and processed by the RP according to each class.
+
+Create a CPM filter to drop the traffic to protect the control plane, as shown in the commands below:
+
+- configure system security cpm-filter
+- config>sys>security>cpm-filter# ip-filter
+- config>sys>sec>cpm>ip-filter# entry 10 create
+- cfg>sys>sec>cpm>ip-filter>entry# match src-ip 100.100.100.x/32
+- cfg>sys>sec>cpm>ip-filter>entry# match protocol ""icmp""
+- cfg>sys>sec>cpm>ip-filter>entry>match# exit
+- cfg>sys>sec>cpm>ip-filter>entry# action drop
+- cfg>sys>sec>cpm>ip-filter>entry# exit
+- config>sys>sec>cpm>ip-filter# no shutdown
+- config>sys>sec>cpm>ip-filter# exit all
+
+Create a dist-cpu-protection policy to rate-limit traffic before it reaches the CPM, as shown in the commands below:
+
+- configure system security dist-cpu-protection
+- config>sys>security>dist-cpu-protection# policy ""protect-cpm"" create
+- config>sys>security>dist-cpu-protection>policy# static-policer Rate-Limit-ICMP-Traffic create
+- config>sys>security>dist-cpu-protection>policy>static$ rate packets 1 within 1
+- config>sys>security>dist-cpu-protection>policy>static$ exceed-action discard
+- config>sys>security>dist-cpu-protection>policy>static$ exit
+- config>sys>security>dist-cpu-protection>policy# protocol icmp create
+- config>sys>security>dist-cpu-protection>policy>protocol$ enforcement static ""Rate-Limit-ICMP-Traffic""
+-config>sys>security>dist-cpu-protection>policy>protocol$ exit all
+
+Apply a Distributed CPU Protection Policy on the interface:
+
+- configure router interface ""TO-PE2"" dist-cpu-protection ""protect-cpm""",Configured DCP policy enforces a finite limit on at least one protocol class,system-security; router; svc-vpls; svc-vprn,router/interface | service/vpls/admin-state | service/vpls/sap | service/vprn/admin-state | service/vprn/interface | service/vprn/network-interface | system/security/dist-cpu-protection,YANG_SCHEMA_REGISTER.json,"No qualified Base routed link, VPLS SAP or VPRN attachment requiring DCP assessment",Sous-critère démontré par les chemins natifs résolus.,Violation démontrée dans la portée statique qualifiée.,"Valeur, cible effective ou sémantique indispensable indéterminée.","Attachements Base, SAP VPLS et VPRN qualifiés vers une politique DCP. Un policer statique fini avec action discard ou low-priority apporte une preuve par cible. Dynamique, partagé et autres services restent ouverts.",test_nokia_v16.py,"No qualified Base routed link, VPLS SAP or VPRN attachment requiring DCP assessment",Résolveur spécifique V1.6,YANG_DEFAULTS_REGISTER.json,Contrat de complétude supposée 25.7 repris en V1.6
+CFG-912,V-283912,control,SV-283912r1203985_rule,The Nokia router must be configured to implement message authentication for all control plane protocols.,"Review the router configuration.
+
+For every protocol that affects the routing or forwarding tables (where information is exchanged between neighbors), verify neighbor router authentication is enabled using the command below:
+
+- show system security keychain ""test"" detail
+
+Key chain:test
+
+Description                : (Not Specified)
+TCP-Option number send     : tcp-ao                 Admin state   : Up
+TCP-Option number receive  : tcp-ao                 Oper state    : Up
+Used by                    : BGP
+Expired                    : No
+
+Key entries for key chain: test
+
+Id               : 1                    Direction        : send-receive
+Algorithm        : aes-128-cmac-96      Option           : none
+Admin State      : Up                   RX Valid         : Yes
+TX Active        : Yes                  Tolerance        : 300
+Begin Time       : 2025/12/28 00:00:00  Begin Time (UTC) : 2025/12/28 00:00:00
+End Time         : 2026/06/28 00:00:00  End Time (UTC)   : 2026/06/28 00:00:00
+
+If authentication is not enabled, this is a finding.","A rogue router could send a fictitious routing update to convince a site's perimeter router to send traffic to an incorrect or rogue destination. This diverted traffic could be analyzed to learn confidential information about the site's network or used to disrupt the network's ability to communicate with other networks. This is known as a ""traffic attraction attack"" and is prevented by configuring neighbor router authentication for routing updates.
+
+This requirement applies to all IPv4 and IPv6 protocols that are used to exchange routing or packet forwarding information. This includes Border Gateway Protocol (BGP), Routing Information Protocol (RIP), Open Shortest Path First (OSPF), Enhanced Interior Gateway Routing Protocol (EIGRP), Intermediate System to Intermediate System (IS-IS), and Label Distribution Protocol (LDP).
+
+Satisfies: SRG-NET-000230-RTR-000001, SRG-NET-000168-RTR-000077","Configure authentication to be enabled for every protocol that affects the routing or forwarding tables using the example below:
+
+Configure key chain:
+
+- configure system security keychain ""test"" tcp-option-number send tcp-ao
+- configure system security keychain ""test"" tcp-option-number receive tcp-ao
+- configure system security keychain ""test"" direction bi entry 1 key 12345678901 algorithm aes-128-cmac-96 begin-time 2025/12/28 UTC 00:00:00
+- configure system security keychain ""test"" direction bi entry 2 key 12345678901 algorithm aes-128-cmac-96 begin-time 2026/06/28 UTC 00:00:00
+
+Apply the key chain to the BGP neighbor:
+
+- configure router bgp group ""eBGP"" auth-keychain ""test""",Configure message authentication on applicable observed routing exchanges,router; svc-vprn; system-security,system/security/keychains/keychain | ipsec/static-sa | router/bgp | router/ospf | router/ospf3 | router/isis | router/ldp | router/msdp | router/rsvp | router/rip | router/ripng | router/eigrp | service/vprn/bgp | service/vprn/ospf | service/vprn/ospf3 | service/vprn/isis | service/vprn/ldp | service/vprn/msdp | service/vprn/rsvp | service/vprn/rip | service/vprn/ripng | service/vprn/eigrp,YANG_SCHEMA_REGISTER.json,No configured target for a qualified routing authentication mechanism,Sous-critère démontré par les chemins natifs résolus.,Violation démontrée dans la portée statique qualifiée.,"Valeur, cible effective ou sémantique indispensable indéterminée.","Couvre la configuration des pairs BGP explicites et des liens OSPFv2 qualifiés. OSPFv3, IS-IS, LDP, MSDP, RSVP, RIP et variantes restent partiels.",test_nokia_v16.py,No configured target for a qualified routing authentication mechanism,Résolveur spécifique V1.6,YANG_DEFAULTS_REGISTER.json,Contrat de complétude supposée 25.7 repris en V1.6
+CFG-910,V-283910,data,SV-283910r1203979_rule,The Nokia Provider Edge (PE) router providing virtual private local area network services (VPLS) must be configured to have traffic broadcast storm thresholds on customer edge-facing interfaces.,"Review the router configuration to verify Quality-of-Service (QoS) SAP-ingress is applied on the service access point (SAP), deploying VPLS to control broadcast storm.
+
+Verify the QoS SAP-ingress policy is applied to the SAP using the configuration below:
+
+- show service id 20 sap 1/1/c7/1 qos | match ""Ingress qos-policy""
+Ingress qos-policy : 100                      Egress qos-policy : 1
+
+If the QoS SAP-ingress is not applied to the SAP, this is a finding.","A traffic storm occurs when packets flood a VPLS bridge, creating excessive traffic and degrading network performance. Traffic storm control prevents VPLS bridge disruption by suppressing traffic when the number of packets reaches configured threshold levels. Traffic storm control monitors incoming traffic levels on a port and drops traffic when the number of packets reaches the configured threshold level during any one-second interval.","Configure QoS SAP-ingress to control broadcast storm for each VPLS bridge domain. Base the suppression threshold on expected traffic rates plus some additional capacity.
+
+Configure QoS SAP-ingress using the example below:
+
+- configure qos sap-ingress 100 create
+- config>qos>sap-ingress# policer 10 create
+- config>qos>sap-ingress>policer# rate 12000
+- config>qos>sap-ingress>policer# exit
+- config>qos>sap-ingress# fc ""be"" create
+- config>qos>sap-ingress>fc# broadcast-policer 10
+- config>qos>sap-ingress>fc# exit
+- config>qos>sap-ingress# exit all
+
+Apply the QoS SAP-ingress policy to the SAP using the example below:
+
+- configure service vpls 20 sap 1/1/c7/1 ingress qos 100",VPLS SAP broadcast selects a queue or policer with a finite configured administrative PIR,svc-vpls; qos,service/vpls/admin-state | service/vpls/sap | qos/sap-ingress,YANG_SCHEMA_REGISTER.json,No active VPLS SAP,Sous-critère démontré par les chemins natifs résolus.,Violation démontrée dans la portée statique qualifiée.,"Valeur, cible effective ou sémantique indispensable indéterminée.",Couvre le trajet SAP VPLS ingress sans classificateur complexe vers une queue ou un policer broadcast avec PIR absolu et surcharge directe.,test_nokia_v16.py,No active VPLS SAP,Résolveur spécifique V1.6,YANG_DEFAULTS_REGISTER.json,Contrat de complétude supposée 25.7 repris en V1.6
+CFG-885,V-283885,control,SV-283885r1203904_rule,The Nokia router must be configured to use keys with a duration not exceeding 180 days for authenticating routing protocol messages.,"This requirement is not applicable for the DODIN Backbone.
+
+For each authenticated routing protocol session, review the configured key expiration dates.
+
+Use the command below and verify ""Begin Time"" between two consecutive entries does not exceed 180 days:
+
+- show system security keychain ""test"" detail
+
+Key chain:test
+
+Description                : (Not Specified)
+TCP-Option number send     : tcp-ao                 Admin state   : Up
+TCP-Option number receive  : tcp-ao                 Oper state    : Up
+Used by                    : BGP
+Expired                    : No
+
+Key entries for key chain: test
+
+Id               : 1                    Direction        : send-receive
+Algorithm        : aes-128-cmac-96      Option           : none
+Admin State      : Up                   RX Valid         : Yes
+TX Active        : Yes                  Tolerance        : 300
+Begin Time       : 2025/12/28 00:00:00  Begin Time (UTC) : 2025/12/28 00:00:00
+End Time         : 2026/06/28 00:00:00  End Time (UTC)   : 2026/06/28 00:00:00
+
+NOTE: Nokia router is limited to MD5, HMAC-sha-1-96, and AES-128-CMAC-96 for BGP authentication. Configure the router with AES-128-CMAC-96, which will be FIPS compliant once SP 800-224 is finalized. Until then, this is a finding because it is not FIPS compliant but may be downgraded to a CAT III.
+
+If any key has a lifetime of more than 180 days, this is a finding.","If the keys used for routing protocol authentication are guessed, the malicious user could create havoc within the network by advertising incorrect routes and redirecting traffic. Some routing protocols allow the use of key chains for authentication. A key chain is a set of keys that is used in succession, with each having a lifetime of no more than 180 days. Changing the keys frequently reduces the risk of them eventually being guessed.
+
+Keys cannot be used during time periods for which they are not activated. If a time period occurs during which no key is activated, neighbor authentication cannot occur, and routing updates will fail. Ensure that for a given key chain, key activation times overlap to avoid any period during which no key is activated.","This requirement is not applicable for the DODIN Backbone.
+
+Configure each key to have a lifetime of no more than 180 days, as shown in the example below:
+
+- configure system security keychain ""test"" tcp-option-number send tcp-ao
+- configure system security keychain ""test"" tcp-option-number receive tcp-ao
+- configure system security keychain ""test"" direction bi entry 1 key 12345678901 algorithm aes-128-cmac-96 begin-time 2025/12/28 UTC 00:00:00
+- configure system security keychain ""test"" direction bi entry 2 key 12345678901 algorithm aes-128-cmac-96 begin-time 2026/06/28 UTC 00:00:00",Consecutive explicit start times in one BGP keychain direction are at most 180 days apart,router-bgp; system-security,system/security/keychains/keychain | router/bgp | service/vprn/bgp | service/vprn/admin-state,YANG_SCHEMA_REGISTER.json,No configured BGP target using a keychain,Sous-critère démontré par les chemins natifs résolus.,Violation démontrée dans la portée statique qualifiée.,"Valeur, cible effective ou sémantique indispensable indéterminée.","Calcule l’écart entre dates de début explicites consécutives par direction pour les keychains attachées à BGP. L’exception backbone, la dernière clé et le temps opérationnel exigent d’autres preuves.",test_nokia_v16.py,No configured BGP target using a keychain,Résolveur spécifique V1.6,YANG_DEFAULTS_REGISTER.json,Contrat de complétude supposée 25.7 repris en V1.6

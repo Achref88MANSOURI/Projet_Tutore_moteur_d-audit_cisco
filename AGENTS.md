@@ -3,8 +3,8 @@
 ## Périmètre et sources
 - Workspace principal : ce dépôt uniquement. `routeur/` porte la chaîne réseau; `proxy/` est un projet distinct. Les AGENTS.md de ces sous-répertoires restent applicables.
 - Objectif : configuration brute → parsing propre au constructeur → normalisation → résolution des preuves → audit → rapport, avec intégration SOAR ultérieure.
-- État Juniper : intégration J1–J12 explicitement autorisée par la mission utilisateur du 8 décembre 2026. Checkpoint actif : `routeur/docs/juniper/PROGRESS.md`. Poursuivre les lots et corrections sans attendre une nouvelle instruction; préserver les modifications préexistantes.
-- Contexte ciblé : [carte](routeur/docs/juniper/REPOSITORY_MAP.md), [décision](routeur/docs/juniper/ARCHITECTURE_DECISION.md), [plan et validation J0](routeur/docs/juniper/IMPLEMENTATION_PLAN.md). Ne lire que le document utile.
+- État Juniper : intégration J1–J12 explicitement autorisée par la mission utilisateur du 8 décembre 2026. Checkpoint actif : `resources/juniper/documentation/PROGRESS.md`. Poursuivre les lots et corrections sans attendre une nouvelle instruction; préserver les modifications préexistantes.
+- Contexte ciblé : [carte](resources/juniper/documentation/REPOSITORY_MAP.md), [décision](resources/juniper/documentation/ARCHITECTURE_DECISION.md), [plan et validation J0](resources/juniper/documentation/IMPLEMENTATION_PLAN.md). Ne lire que le document utile.
 
 ## Architecture et sécurité
 - Préserver les parcours Cisco IOS/IOS XE et leurs API. Ne pas supposer RouterContractV1 indépendant du constructeur.

@@ -1,0 +1,3 @@
+R-DUAL-STACK-MONITOR-14#show cdp
+% CDP is not enabled
+R-DUAL-STACK-MONITOR-14#

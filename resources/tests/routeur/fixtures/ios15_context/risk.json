@@ -1,0 +1,12 @@
+{
+  "snapshot_id": "284d786555e1a22aabbf8c88a04bd7df38c2eb0e2eae628201e4e23b36577e8b",
+  "external_interfaces": [
+    "GigabitEthernet0/0"
+  ],
+  "high_risk_interfaces": [
+    "GigabitEthernet0/1"
+  ],
+  "interface_classification_complete": false,
+  "snmp_required": true,
+  "snmp_notifications_required": true
+}

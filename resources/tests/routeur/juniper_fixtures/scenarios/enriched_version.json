@@ -1,0 +1,8 @@
+[
+  {
+    "command": "show version",
+    "source_file": "synthetic-version.txt",
+    "captured_at": "2026-12-08T01:00:00Z",
+    "output": "Hostname: OBS-LAB\nModel: vmx\nJunos: 18.3R1.9\n"
+  }
+]

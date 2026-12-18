@@ -1,0 +1,3 @@
+R-OSPF-AREA-BORDER-11#show snmp community
+%SNMP agent not enabled
+R-OSPF-AREA-BORDER-11#

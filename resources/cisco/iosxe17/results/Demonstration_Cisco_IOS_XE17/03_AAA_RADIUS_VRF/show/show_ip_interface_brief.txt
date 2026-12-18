@@ -1,0 +1,7 @@
+R-AAA-DUAL-VRF-12#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+Loopback7              10.254.73.12    YES manual up                    up
+GigabitEthernet0/0/0   192.0.2.69      YES manual up                    up
+GigabitEthernet0/0/1   172.23.12.1     YES manual up                    up
+GigabitEthernet0/0/2   172.24.12.1     YES manual up                    up
+R-AAA-DUAL-VRF-12#

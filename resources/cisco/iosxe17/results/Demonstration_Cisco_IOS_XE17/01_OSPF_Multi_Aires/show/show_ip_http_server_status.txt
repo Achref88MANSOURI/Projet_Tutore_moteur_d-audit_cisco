@@ -1,0 +1,10 @@
+R-OSPF-AREA-BORDER-11#show ip http server status
+HTTP server status: Disabled
+HTTP server port: 80
+HTTP server authentication method: local
+Maximum number of concurrent server connections allowed: 2
+Server idle time-out: 300 seconds
+Server life time-out: 1200 seconds
+Maximum number of requests allowed on a connection: 100
+HTTP secure server status: Disabled
+R-OSPF-AREA-BORDER-11#

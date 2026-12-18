@@ -1,0 +1,5 @@
+XE17-LAB-08#show line 0
+Line 0, Location: "", Type: ""
+Timeouts:      Idle EXEC    Idle Session   Modem Answer  Session Dispatch
+               never      never          none          not set
+XE17-LAB-08#
