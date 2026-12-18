@@ -271,6 +271,14 @@ def summary(engine, *, terminal_inventory=False, pipeline=None, issues=None):
         if 'acl_definitions' in families:
             known = known and (engine.is_complete(line) or line in engine.completed_history
                                or line in engine.structural or line in engine.retired)
+        if 'acl_definitions' in families and not known:
+            # Keep the global gap for existing consumers. Only an ACL-specific
+            # resolver may use the additional inventory partition.
+            missing = getattr(engine, 'withheld_ingress', set())
+            if missing:
+                root = engine.nodes[node.root].text
+                isolated = any(root == 'ip access-list extended ' + name for name in missing)
+                families.append('acl_gap_withheld' if isolated else 'acl_gap_other')
         for family in families:
             # Property rewrites are evaluated in source order. A later fully
             # mapped command supersedes an earlier uncertain command only for

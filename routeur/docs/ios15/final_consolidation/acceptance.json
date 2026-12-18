@@ -1,0 +1,912 @@
+{
+  "date": "2026-12-18",
+  "verdict": "ACCEPTED_WITH_DOCUMENTED_LIMITATIONS",
+  "branch": "main",
+  "head": "4cc5c4ec30d0c64647bff445122a26f617e18aef",
+  "local_changes": true,
+  "source_files": [
+    {
+      "fichier": "routeur/audit/ios15_policy.py",
+      "action": "Modifié",
+      "rôle": "Composition des huit évaluations supplémentaires et des demandes de preuve",
+      "avant_sha256": "81e9d2e7365db085bc73cdf0977b5b44c47c9711920cc4152a28c1d40f06749c",
+      "après_sha256": "0fb33b72c0f2274e1d623f1f9e343825e8c70383f1832a823c837af632629482"
+    },
+    {
+      "fichier": "routeur/audit/resolvers/packet_space.py",
+      "action": "Créé",
+      "rôle": "Calcul IPv4 borné et construction des témoins",
+      "avant_sha256": "",
+      "après_sha256": "fb81af0d989b458fe9d17c2b9cea28eb6dc3d7c8621017a90f1ac499bd98d890"
+    },
+    {
+      "fichier": "routeur/audit/resolvers/policy_scope.py",
+      "action": "Modifié",
+      "rôle": "Portée des groupes et références d’ACL",
+      "avant_sha256": "ca3b65e1241a9ea0a089c31f25b119bc578df8de52738a90800ad451ff70db9a",
+      "après_sha256": "085cf4c820931128d6a4e7d7471b56be1ed9266ca05073690c87805adbeb97f6"
+    },
+    {
+      "fichier": "routeur/audit/resolvers/snmp_principals.py",
+      "action": "Créé",
+      "rôle": "Corrélation des principaux SNMPv3",
+      "avant_sha256": "",
+      "après_sha256": "bf2401d21a151675f214d9a4fa87ed583bc2acda8be6338f2b9d2606d47beef7"
+    },
+    {
+      "fichier": "routeur/audit/resolvers/vty_binding.py",
+      "action": "Créé",
+      "rôle": "Vérification de l’association aux lignes VTY",
+      "avant_sha256": "",
+      "après_sha256": "1a04b2bad6639d760fd6ead6d8eab116c61de7e578bc061d40f1c70eeaf48cc7"
+    },
+    {
+      "fichier": "routeur/audit/rules/cis_level2_remaining.py",
+      "action": "Modifié",
+      "rôle": "Qualification AAA de la portée VRF",
+      "avant_sha256": "88a371c8c562385f062244e3b5255f22612755a727a26114ea2a773e465c83cd",
+      "après_sha256": "f6f64a374a7c722a290561676444b058feb797cca63cb026f38d5c1008a9d3df"
+    },
+    {
+      "fichier": "routeur/cli.py",
+      "action": "Modifié",
+      "rôle": "Transmission du contexte de publication partielle",
+      "avant_sha256": "836f9b0f8a790b0b6f34adc24ae404a8372c3574200c8b3911ff32591186b6ff",
+      "après_sha256": "fff05e8c72c916ac7152a6b517500bbb1c604d14d88efa9eafad38186378ccff"
+    },
+    {
+      "fichier": "routeur/normalizer/common/coverage.py",
+      "action": "Modifié",
+      "rôle": "Comptabilité des lignes et des lacunes",
+      "avant_sha256": "19384365034d90674b39671aa5eb36213d789c9f36ebc5af45870c6e6e52851d",
+      "après_sha256": "943b7a09be227bff5f2b0c6b3609d7603e3eb3521489c4a3c287f5b27060eff8"
+    },
+    {
+      "fichier": "routeur/normalizer/common/validation.py",
+      "action": "Modifié",
+      "rôle": "Vérification des références et des ACL retenues",
+      "avant_sha256": "a2b8a1598a825010766bb16271458c81e1fe805b6339d09ff32fe7e5ea2b6670",
+      "après_sha256": "1b2c41b4b1ec6e44617e6d8fb400a9e871c0c0b1edd1b24184aec3a6203f49c3"
+    },
+    {
+      "fichier": "routeur/normalizer/domains/services.py",
+      "action": "Modifié",
+      "rôle": "Normalisation des destinations SNMP",
+      "avant_sha256": "414d28401947e4ee19ca914acbf395e11b2650b5410aee45e0dc7a1148990c7b",
+      "après_sha256": "3d0531af7a31f016c850cdf73c39be8409ba2ecef3bd2a99864bc0841b11e9ad"
+    },
+    {
+      "fichier": "routeur/normalizer/engine.py",
+      "action": "Modifié",
+      "rôle": "Conservation explicite des attaches incomplètes",
+      "avant_sha256": "7ac7fb8e67440ebd5ea3533571944e0553acfd08fcc3c2783f404639f77c4b83",
+      "après_sha256": "5b46398c934078f7e4c5f26930d00a66925d4920b8deb00cb9b60e9374a7c067"
+    },
+    {
+      "fichier": "routeur/parser/policy_coverage.py",
+      "action": "Modifié",
+      "rôle": "Inventaire des options et des groupes",
+      "avant_sha256": "5c2da2f4b05a553d4fc58b5c62101a338d050be68fe6167352ceb51bbb18110b",
+      "après_sha256": "29a31f4b2c74ae90ed6f66df11385aaa3d31e568000c308f42f1c80decc416b8"
+    },
+    {
+      "fichier": "routeur/schemas/ios15_policy.py",
+      "action": "Modifié",
+      "rôle": "Contrat de politique et clés de destination 1.1",
+      "avant_sha256": "ddd0c795511dd61ab6f127c42d3df8c058959b7ec2ed404a025c64ec9d9831eb",
+      "après_sha256": "dec1ab72e2027534252b84167fd1ef21adc75e968757649587c049aa08173314"
+    },
+    {
+      "fichier": "routeur/schemas/operational_evidence_v1.py",
+      "action": "Modifié",
+      "rôle": "Preuve opérationnelle d’association entrante",
+      "avant_sha256": "006537dc5927cb84197d7fad0722dff204a82668a71c566222e41d87993554e3",
+      "après_sha256": "03898b126dbd534bcdb879fd43eab1f0755403010ebbb87ab302b6031308a299"
+    },
+    {
+      "fichier": "routeur/schemas/router_contract_v1.py",
+      "action": "Modifié",
+      "rôle": "Déclaration facultative des ACL non publiées",
+      "avant_sha256": "cdbaead2cfa488c866011e417219e897c6f00817507c42a372fb3cae9a0bb3ca",
+      "après_sha256": "7b3f4909a6bb13a9b3594334d1dc08a8f7be96d8b2a1d0749181ca4dc024bd64"
+    },
+    {
+      "fichier": "routeur/schemas/router_contract_v1.schema.json",
+      "action": "Modifié",
+      "rôle": "Schéma JSON correspondant au contrat",
+      "avant_sha256": "000fb4211d285a22f16c77b9b0f99c6cc05c4b5e0ce2a8a779bfbd59b23aea29",
+      "après_sha256": "1ae462c016533aaeeb87d9bbe7e045236643a38c6f8107b3f981b16b509abcbe"
+    },
+    {
+      "fichier": "routeur/show_parsers/terminal.py",
+      "action": "Modifié",
+      "rôle": "Empreinte de la colonne AccI",
+      "avant_sha256": "2a581db1c36ddd545aa7df4fabe02763abdcb7384ff7d8c29a5442c93cce01e2",
+      "après_sha256": "2a7c81de5c08c0f992a17d8c5b227d035ee8e3248b0734e590513545acce4ef0"
+    },
+    {
+      "fichier": "routeur/templates/cisco_ios/services/snmp.ttp",
+      "action": "Modifié",
+      "rôle": "Variantes SNMP v2c de destination",
+      "avant_sha256": "755ce4eb6f728b3facb0b80d957702936fc2df04dcafd6a76af81f993f110e24",
+      "après_sha256": "c462246b7895caba1ac23801d8c50e712997c6bf5633e3a13465344a130c5e24"
+    },
+    {
+      "fichier": "routeur/templates/rule_metadata.json",
+      "action": "Modifié",
+      "rôle": "Métadonnées des règles TTP",
+      "avant_sha256": "83e0550d1658642c61b36517d2c62d1abacbca6e192f3105dcbcfd4728f44a4f",
+      "après_sha256": "5be4a1d9ad5c1c923e2545f4c6c1dbca3ccdbf9b08d411d33f7a2470200beb2e"
+    },
+    {
+      "fichier": "routeur/tests/ios15_final_cases.json",
+      "action": "Créé",
+      "rôle": "Oracles synthétiques figés",
+      "avant_sha256": "",
+      "après_sha256": "84543020a45fb4035ee0e67387809de26fab0b6e1f2ac8539acb7583620eae92"
+    },
+    {
+      "fichier": "routeur/tests/ios15_final_provenance.py",
+      "action": "Créé",
+      "rôle": "Contrôle séparé des identités et de l’intégrité",
+      "avant_sha256": "",
+      "après_sha256": "94abb6632220f77acdfed60fe5943bf5f751458fcb9669217579e93fe0dff593"
+    },
+    {
+      "fichier": "routeur/tests/original_fixtures.py",
+      "action": "Créé",
+      "rôle": "Résolution portable des ressources de test",
+      "avant_sha256": "",
+      "après_sha256": "971d71788f36520b8d0c97e89200c2d25e1db4ae3cc3070af67e6d89ab78fdef"
+    },
+    {
+      "fichier": "routeur/tests/test_aaa_ntp_lab_reliability.py",
+      "action": "Modifié",
+      "rôle": "Rejeu des cas AAA et NTP du LAB",
+      "avant_sha256": "18ed01bdd700243d986dd9f833a76637d9848221fb69dbae2b48228f83e0e62f",
+      "après_sha256": "cd348adb92466edb8263ed5d8b4ae107c4578b2b221153076b6785897e31591b"
+    },
+    {
+      "fichier": "routeur/tests/test_bgp_ospf_audit_resolution.py",
+      "action": "Modifié",
+      "rôle": "Rejeu BGP et OSPF du LAB",
+      "avant_sha256": "49b0009ab022f3e1652af47b2e91ae7730b86828e5e16c68165d5ae726addba3",
+      "après_sha256": "72b8970ba760c960699a464d49173baf65aaf5e5a2ab3fd695eb8feb7464b3a8"
+    },
+    {
+      "fichier": "routeur/tests/test_cis_targeted_reliability.py",
+      "action": "Modifié",
+      "rôle": "Séparation des scénarios de famille et des services",
+      "avant_sha256": "de5deda255ba035dec40173315b92f535d3198d8498a47702324ce184b72ac69",
+      "après_sha256": "cc17c22d4f1098d4189a3ef30e6c5c5e99497a3dfa0ed90e60e17b5d31ec3f82"
+    },
+    {
+      "fichier": "routeur/tests/test_ios15_final.py",
+      "action": "Créé",
+      "rôle": "Tests de consolidation de bout en bout et oracles ACL",
+      "avant_sha256": "",
+      "après_sha256": "85e784c0a49d6ff7ffee026033174d3bff68b5e0e9dc7e6bdef5faaf3cf25a96"
+    },
+    {
+      "fichier": "routeur/tests/test_operational_ios_services.py",
+      "action": "Modifié",
+      "rôle": "Sélection de famille et preuves de services",
+      "avant_sha256": "123c0beaa77c55bbc51592ca009680f093d483e728d1dd3c41bb15fdfd950f0d",
+      "après_sha256": "927b098d562cf0872c2605f6da3e5a9a2ae8db4155c4e752fcb58981b18f5ab3"
+    },
+    {
+      "fichier": "routeur/tests/test_operational_rsa_ssh.py",
+      "action": "Modifié",
+      "rôle": "Recherche de l’archive originale RSA et SSH",
+      "avant_sha256": "01b81c0c3f358f1842b568a2bee4409919bc72bc5657fcfb9f2613ce6f6e55dd",
+      "après_sha256": "b99b1361681f792c35175a64b1b4c4f26a5d7bf6cd569086dcfffbfce43c89fe"
+    },
+    {
+      "fichier": "routeur/tests/test_routing_semantic_coverage.py",
+      "action": "Modifié",
+      "rôle": "Rejeu de la couverture de routage",
+      "avant_sha256": "b471c400931bcaf964f7e4cdca1cd54ff82268fed1ecaede2223e6f452860966",
+      "après_sha256": "cee43ebb363ced6db5058e21748207e1cf53c34c306a18fc01427a3c6c0b21cc"
+    },
+    {
+      "fichier": "routeur/tests/test_snmp_ipsec_lab_reliability.py",
+      "action": "Modifié",
+      "rôle": "Rejeu du LAB SNMP et IPsec",
+      "avant_sha256": "4b3e3b247d3a1bc64315170aabbb49532d6206d619e9efe2490ffac80202957c",
+      "après_sha256": "1b5b9a38ef17ccdb05b0e817acd9eddd948685b519dbc2bc2d7cf405eb42e673"
+    },
+    {
+      "fichier": "routeur/web/index.html",
+      "action": "Modifié",
+      "rôle": "Formulaires, guides de saisie et activation de la version 1.1",
+      "avant_sha256": "9fcce0fe178ec25e5b04aef848507486527f4908c3a19c936e403fdecdcfa749",
+      "après_sha256": "44dba4006a08174c657a294253bfc6c31b74b312d89c7d2dfbf07f27827a5a88"
+    }
+  ],
+  "policy_default": "1.0.0",
+  "policy_extended": "1.1.0",
+  "catalogue": {
+    "total": 90,
+    "automated": 87,
+    "manual": 3,
+    "supplementary": 8
+  },
+  "private_manifest": {
+    "location": "tmp/ios15-final-consolidation/manifest.sha256",
+    "sha256": "69c6da61280551a4cfd65f7119320b5f97410d117dc8f67b82b1a4d810bdc312",
+    "files": 1950
+  },
+  "criteria": [
+    {
+      "id": "C01",
+      "critère": "Lacunes identifiées",
+      "statut": "Conforme dans le périmètre testé",
+      "résultat": "14 lignes avec cause, correction et preuve",
+      "preuve": "ROOT_CAUSE_MATRIX.csv"
+    },
+    {
+      "id": "C02",
+      "critère": "Causes racines",
+      "statut": "Conforme dans le périmètre testé",
+      "résultat": "Reproductions P0, traces des trois erreurs HTTP et enquête sur les archives",
+      "preuve": "BASELINE_REPORT.md"
+    },
+    {
+      "id": "C03",
+      "critère": "Échecs historiques",
+      "statut": "Conforme dans le périmètre testé",
+      "résultat": "4 sur 4 corrigés, veto de famille conservé",
+      "preuve": "TEST_COMPARISON.csv"
+    },
+    {
+      "id": "C04",
+      "critère": "Tests ignorés",
+      "statut": "Conforme avec réserve",
+      "résultat": "4 sur 5 restaurés, archive RSA et SSH indisponible",
+      "preuve": "NON_REGRESSION_REPORT.md"
+    },
+    {
+      "id": "C05",
+      "critère": "Nouveaux oracles",
+      "statut": "Conforme avec réserve",
+      "résultat": "35 sur 35 cas HTTP, 120 listes et 64 attentes supplémentaires concordantes. Neuf arbitrages CIS documentés séparément",
+      "preuve": "ADDITIONAL_CHECKS.csv"
+    },
+    {
+      "id": "C06",
+      "critère": "Faux PASS",
+      "statut": "Conforme dans le périmètre testé",
+      "résultat": "Aucun identifié après correction sur les cas qualifiés, dont le groupe MGMT",
+      "preuve": "TEST_COMPARISON.csv"
+    },
+    {
+      "id": "C07",
+      "critère": "Faux FAIL",
+      "statut": "Conforme dans le périmètre testé",
+      "résultat": "Aucun identifié après arbitrage. Contre-exemples techniques contrôlés sur les ACE originales",
+      "preuve": "BEFORE_AFTER_COMPARISON.csv"
+    },
+    {
+      "id": "C08",
+      "critère": "Faux N/A",
+      "statut": "Conforme dans le périmètre testé",
+      "résultat": "Aucun identifié après arbitrage, restrictions de portée examinées",
+      "preuve": "PRO_FULL_VERDICTS_MATRIX.csv"
+    },
+    {
+      "id": "C09",
+      "critère": "Indéterminations évitables",
+      "statut": "Conforme dans le périmètre testé",
+      "résultat": "3 revues levées au moyen de témoins, 3 rejets HTTP isolés",
+      "preuve": "PARSING_ROBUSTNESS_REPORT.md"
+    },
+    {
+      "id": "C10",
+      "critère": "Indéterminations légitimes",
+      "statut": "Conforme dans le périmètre testé",
+      "résultat": "71 officielles et 29 supplémentaires motivées par le périmètre ou les preuves",
+      "preuve": "FINAL_ACCEPTANCE_REPORT.md"
+    },
+    {
+      "id": "C11",
+      "critère": "Oracles ACL historiques",
+      "statut": "Conforme dans le périmètre testé",
+      "résultat": "600 sur 600 et 15360 en-têtes de l’extension",
+      "preuve": "ACL_SEMANTIC_VALIDATION.md"
+    },
+    {
+      "id": "C12",
+      "critère": "Vérifications historiques",
+      "statut": "Conforme dans le périmètre testé",
+      "résultat": "128 requêtes et 2 conflits, 13 mutations et 6 paires conservées",
+      "preuve": "HISTORICAL_130.csv"
+    },
+    {
+      "id": "C13",
+      "critère": "Verdicts PRO",
+      "statut": "Conforme avec réserve",
+      "résultat": "711 sur 720 couples concordants initialement, 720 après arbitrage des 9 écarts",
+      "preuve": "PRO_FULL_VERDICTS_MATRIX.csv"
+    },
+    {
+      "id": "C14",
+      "critère": "Évaluations supplémentaires PRO",
+      "statut": "Conforme dans le périmètre testé",
+      "résultat": "64 sur 64 conformes à la grille initiale du candidat",
+      "preuve": "PRO_CONTEXTUAL_RESULTS_MATRIX.csv"
+    },
+    {
+      "id": "C15",
+      "critère": "Non-régression",
+      "statut": "Conforme dans le périmètre testé",
+      "résultat": "1615 succès conservés, 528 et 7200 couples historiques inchangés",
+      "preuve": "NON_REGRESSION_REPORT.md"
+    },
+    {
+      "id": "C16",
+      "critère": "Interface",
+      "statut": "Conforme dans le périmètre testé",
+      "résultat": "12 parcours, 19 comparaisons directes, 5 largeurs et 3 figures",
+      "preuve": "BROWSER_VALIDATION_REPORT.md"
+    },
+    {
+      "id": "C17",
+      "critère": "Exports",
+      "statut": "Conforme dans le périmètre testé",
+      "résultat": "4 téléchargements individuels, ZIP, équivalence des données HTML et JSON",
+      "preuve": "BROWSER_VALIDATION_REPORT.md"
+    },
+    {
+      "id": "C18",
+      "critère": "Autres constructeurs",
+      "statut": "Conforme dans le périmètre testé",
+      "résultat": "403 tests Juniper, 553 Huawei et 163 Nokia conservés",
+      "preuve": "NON_REGRESSION_REPORT.md"
+    }
+  ],
+  "limitations": "FINAL_ACCEPTANCE_REPORT.md",
+  "initial_cis_pairs": 711,
+  "reviewed_cis_pairs": 720,
+  "initial_extended_pairs": 64,
+  "independent_acl": {
+    "legacy_lists": 600,
+    "additional_lists": 120,
+    "headers": 15360,
+    "ports_per_operator": 65536
+  },
+  "results": {
+    "cis": {
+      "before": {
+        "PASS": 363,
+        "NOT_APPLICABLE": 173,
+        "FAIL": 113,
+        "NEEDS_REVIEW": 71
+      },
+      "observed": {
+        "PASS": 363,
+        "NOT_APPLICABLE": 173,
+        "FAIL": 113,
+        "NEEDS_REVIEW": 71
+      }
+    },
+    "supplement": {
+      "before": {
+        "PASS": 13,
+        "NEEDS_REVIEW": 32,
+        "NOT_APPLICABLE": 18,
+        "FAIL": 1
+      },
+      "observed": {
+        "PASS": 13,
+        "FAIL": 4,
+        "NEEDS_REVIEW": 29,
+        "NOT_APPLICABLE": 18
+      }
+    },
+    "initial_cis_matches": 711,
+    "adjudications": 9,
+    "variants": {
+      "PRO01_nominal": {
+        "cis": {
+          "PASS": 53,
+          "NOT_APPLICABLE": 21,
+          "FAIL": 11,
+          "NEEDS_REVIEW": 5
+        },
+        "supplement": {
+          "before": {
+            "PASS": 4,
+            "NEEDS_REVIEW": 4
+          },
+          "observed": {
+            "PASS": 4,
+            "FAIL": 1,
+            "NEEDS_REVIEW": 3
+          }
+        }
+      },
+      "PRO02_legacy": {
+        "cis": {
+          "PASS": 41,
+          "NOT_APPLICABLE": 22,
+          "FAIL": 20,
+          "NEEDS_REVIEW": 7
+        },
+        "supplement": {
+          "before": {
+            "PASS": 1,
+            "NEEDS_REVIEW": 5,
+            "NOT_APPLICABLE": 2
+          },
+          "observed": {
+            "PASS": 1,
+            "FAIL": 1,
+            "NEEDS_REVIEW": 4,
+            "NOT_APPLICABLE": 2
+          }
+        }
+      },
+      "PRO03_interne": {
+        "cis": {
+          "PASS": 48,
+          "NOT_APPLICABLE": 23,
+          "FAIL": 13,
+          "NEEDS_REVIEW": 6
+        },
+        "supplement": {
+          "before": {
+            "NOT_APPLICABLE": 4,
+            "NEEDS_REVIEW": 2,
+            "PASS": 2
+          },
+          "observed": {
+            "NOT_APPLICABLE": 4,
+            "NEEDS_REVIEW": 2,
+            "PASS": 2
+          }
+        }
+      },
+      "PRO03_partenaire": {
+        "cis": {
+          "PASS": 48,
+          "NOT_APPLICABLE": 23,
+          "FAIL": 13,
+          "NEEDS_REVIEW": 6
+        },
+        "supplement": {
+          "before": {
+            "FAIL": 1,
+            "NEEDS_REVIEW": 3,
+            "PASS": 2,
+            "NOT_APPLICABLE": 2
+          },
+          "observed": {
+            "FAIL": 1,
+            "NEEDS_REVIEW": 3,
+            "PASS": 2,
+            "NOT_APPLICABLE": 2
+          }
+        }
+      },
+      "PRO04_preuve_perimee": {
+        "cis": {
+          "PASS": 32,
+          "NEEDS_REVIEW": 28,
+          "FAIL": 13,
+          "NOT_APPLICABLE": 17
+        },
+        "supplement": {
+          "before": {
+            "NEEDS_REVIEW": 8
+          },
+          "observed": {
+            "NEEDS_REVIEW": 8
+          }
+        }
+      },
+      "PRO04_preuve_reconciliee": {
+        "cis": {
+          "PASS": 53,
+          "NOT_APPLICABLE": 19,
+          "FAIL": 13,
+          "NEEDS_REVIEW": 5
+        },
+        "supplement": {
+          "before": {
+            "PASS": 4,
+            "NEEDS_REVIEW": 4
+          },
+          "observed": {
+            "PASS": 4,
+            "FAIL": 1,
+            "NEEDS_REVIEW": 3
+          }
+        }
+      },
+      "PRO05_apres": {
+        "cis": {
+          "PASS": 46,
+          "NOT_APPLICABLE": 26,
+          "FAIL": 11,
+          "NEEDS_REVIEW": 7
+        },
+        "supplement": {
+          "before": {
+            "NOT_APPLICABLE": 6,
+            "NEEDS_REVIEW": 2
+          },
+          "observed": {
+            "NOT_APPLICABLE": 6,
+            "NEEDS_REVIEW": 2
+          }
+        }
+      },
+      "PRO05_avant": {
+        "cis": {
+          "PASS": 42,
+          "NOT_APPLICABLE": 22,
+          "FAIL": 19,
+          "NEEDS_REVIEW": 7
+        },
+        "supplement": {
+          "before": {
+            "NOT_APPLICABLE": 4,
+            "NEEDS_REVIEW": 4
+          },
+          "observed": {
+            "NOT_APPLICABLE": 4,
+            "NEEDS_REVIEW": 4
+          }
+        }
+      }
+    },
+    "academic_before": {
+      "NOT_APPLICABLE": 28,
+      "FAIL": 7,
+      "PASS": 19,
+      "NEEDS_REVIEW": 34
+    },
+    "academic_observed": {
+      "NOT_APPLICABLE": 28,
+      "FAIL": 10,
+      "PASS": 19,
+      "NEEDS_REVIEW": 31
+    },
+    "verified_history": {
+      "labs": 528,
+      "lab_equal": 528,
+      "pairs": 7200,
+      "identical": 7200,
+      "structured": 47,
+      "reviews": 47,
+      "p1": 45,
+      "p2": 224,
+      "xe": true,
+      "pro": {
+        "cases": 8,
+        "passed_cases": 8,
+        "expected_oracle_rows": 121,
+        "evaluated_oracle_rows": 121,
+        "exact_status_matches": 121,
+        "scored_applicability_rows": 118,
+        "exact_scored_applicability_matches": 118,
+        "comparisons_passed": 15,
+        "comparisons_total": 15,
+        "runtime_unchanged": true,
+        "functional_passed": true,
+        "reference_checkout_identified": false,
+        "accepted_reference": false,
+        "accepted": false
+      }
+    },
+    "tests": {
+      "before": {
+        "counts": {
+          "passed": 1615,
+          "failure": 4,
+          "skipped": 5
+        },
+        "failed": [
+          {
+            "file": "tests.test_aaa_ntp_lab_reliability",
+            "name": "test_group_source_overrides_global_and_missing_interface_fails[iosxe]",
+            "state": "failure",
+            "seconds": "13.659"
+          },
+          {
+            "file": "tests.test_aaa_ntp_lab_reliability",
+            "name": "test_lab_a_reproduction_if_available",
+            "state": "skipped",
+            "seconds": "0.001"
+          },
+          {
+            "file": "tests.test_routing_semantic_coverage",
+            "name": "test_supplied_lab_c_reproduction_when_available",
+            "state": "skipped",
+            "seconds": "0.001"
+          },
+          {
+            "file": "tests.test_snmp_ipsec_lab_reliability",
+            "name": "test_lab_f_if_available",
+            "state": "skipped",
+            "seconds": "0.002"
+          },
+          {
+            "file": "tests.test_cis_targeted_reliability",
+            "name": "test_ios_specific_syslog_default_requires_a_qualified_release_and_inventory",
+            "state": "failure",
+            "seconds": "4.996"
+          },
+          {
+            "file": "tests.test_bgp_ospf_audit_resolution",
+            "name": "test_lab_e_expected_routing_results_if_available",
+            "state": "skipped",
+            "seconds": "0.002"
+          },
+          {
+            "file": "tests.test_operational_ios_services",
+            "name": "test_trap_reset_guards_and_conflicting_severity",
+            "state": "failure",
+            "seconds": "4.347"
+          },
+          {
+            "file": "tests.test_operational_ios_services",
+            "name": "test_unqualified_defaults_and_partial_negative_witness",
+            "state": "failure",
+            "seconds": "3.787"
+          },
+          {
+            "file": "tests.test_operational_rsa_ssh",
+            "name": "test_supplied_zip_examples_are_data_not_independent_oracles",
+            "state": "skipped",
+            "seconds": "0.002"
+          }
+        ],
+        "groups": {
+          "juniper": {
+            "passed": 403
+          },
+          "huawei": {
+            "passed": 553
+          },
+          "nokia": {
+            "passed": 163
+          },
+          "ios15": {
+            "passed": 42
+          },
+          "iosxe17": {
+            "passed": 15
+          },
+          "operational": {
+            "passed": 169,
+            "failure": 2,
+            "skipped": 1
+          }
+        }
+      },
+      "after": {
+        "counts": {
+          "passed": 1683,
+          "skipped": 1
+        },
+        "failed": [
+          {
+            "file": "tests.test_operational_rsa_ssh",
+            "name": "test_supplied_zip_examples_are_data_not_independent_oracles",
+            "state": "skipped",
+            "seconds": "0.005"
+          }
+        ],
+        "groups": {
+          "juniper": {
+            "passed": 403
+          },
+          "huawei": {
+            "passed": 553
+          },
+          "nokia": {
+            "passed": 163
+          },
+          "ios15": {
+            "passed": 99
+          },
+          "iosxe17": {
+            "passed": 15
+          },
+          "operational": {
+            "passed": 173,
+            "skipped": 1
+          }
+        }
+      }
+    },
+    "pytest_transitions": {
+      "passed -> passed": 1615,
+      "failure -> passed": 4,
+      "skipped -> passed": 4,
+      "added -> passed": 60,
+      "skipped -> skipped": 1
+    },
+    "historical_checks": 130,
+    "mutations": 13,
+    "pairs": 6,
+    "extra_pairs": 11,
+    "extra_http": 35,
+    "browser": {
+      "browser": "159.0.8154.108",
+      "journeys": [
+        "UI01",
+        "UI02",
+        "UI03",
+        "UI04",
+        "UI05",
+        "UI06",
+        "UI07",
+        "UI08",
+        "UI09",
+        "UI10",
+        "UI11",
+        "UI12"
+      ],
+      "rounds": [
+        "UI01-initial",
+        "UI01-input",
+        "UI01-show1",
+        "UI02",
+        "UI03-partner-initial",
+        "UI03-partner",
+        "UI03-partner-show1",
+        "UI03-internal",
+        "UI03-internal-show1",
+        "UI04-initial",
+        "UI04",
+        "UI04-show1",
+        "UI05-stale-initial",
+        "UI05-stale",
+        "UI05-fixed",
+        "UI05-fixed-show1",
+        "UI06-before-initial",
+        "UI06-before",
+        "UI06-before-show1",
+        "UI06-after-initial",
+        "UI06-after",
+        "UI06-after-show1",
+        "UI07",
+        "UI08",
+        "UI10",
+        "UI11",
+        "UI12-recovered"
+      ],
+      "direct": 19,
+      "exports": [
+        "UI01-show1",
+        "UI02",
+        "UI12-recovered"
+      ],
+      "extended_exports": true,
+      "layouts": [
+        {
+          "width": 390,
+          "overflow": 0
+        },
+        {
+          "width": 768,
+          "overflow": 0
+        },
+        {
+          "width": 1308,
+          "overflow": 0
+        },
+        {
+          "width": 1920,
+          "overflow": 0
+        },
+        {
+          "width": 1040,
+          "overflow": 0
+        }
+      ]
+    },
+    "timings": {
+      "before": {
+        "history": 61.57,
+        "labs": 32.29,
+        "p1": 68.29,
+        "p2": 139.59,
+        "pro": 229.84,
+        "suite0": 326.71,
+        "suite1": 354.65,
+        "suite2": 321.73,
+        "suite3": 378.99,
+        "xe": 14.82,
+        "median_ms_PRO": 5134.479
+      },
+      "after": {
+        "history": 59.2,
+        "labs": 48.87,
+        "p1": 107.91,
+        "p2": 224.96,
+        "pro": 294.45,
+        "suite0": 579.23,
+        "suite1": 524.83,
+        "suite2": 479.26,
+        "suite3": 558.02,
+        "xe": 23.55,
+        "median_ms_PRO": 6350.024
+      }
+    },
+    "performance": {
+      "mask": {
+        "compare": {
+          "reason": "UNSUPPORTED",
+          "median_ms": 0.0416,
+          "p95_ms": 0.1789
+        },
+        "compare_packets": {
+          "reason": "BLOCKED",
+          "median_ms": 0.4498,
+          "p95_ms": 1.8598
+        }
+      },
+      "tcp": {
+        "compare": {
+          "reason": "UNSUPPORTED",
+          "median_ms": 0.0146,
+          "p95_ms": 0.0173
+        },
+        "compare_packets": {
+          "reason": "SPOOF",
+          "median_ms": 13.7006,
+          "p95_ms": 17.7341
+        }
+      },
+      "masked": {
+        "compare": {
+          "reason": "UNSUPPORTED",
+          "median_ms": 0.047,
+          "p95_ms": 0.0634
+        },
+        "compare_packets": {
+          "reason": "BLOCKED",
+          "median_ms": 0.3925,
+          "p95_ms": 1.3782
+        }
+      }
+    }
+  },
+  "figures": {
+    "01_audit_initial.png": "eb5e2e58fb888679e2f6425cb245e46ec72f98f92dcfb014e7c566e76681ec5c",
+    "02_enrichissement_operationnel.png": "73ba272af49a4276ca015ea0adb467db86b15158b082cfa3ca963130177fc2b2",
+    "03_enrichissement_contextuel.png": "aa02c3f9280a083587541355576fce7b13b93081f283857b6f245281ff7b7fcd"
+  },
+  "documents_sha256": {
+    "ACADEMIC_RESULTS_TABLE.md": "4f071d9377bd99bd78a2195c4e254fe8a6a91cfc692487bc853c3dd4725858da",
+    "ACCEPTANCE_MATRIX.csv": "6cc0402d9b255e259c59e97d9459de23fc3bd083ab4cc722c3e8ad001477222d",
+    "ACL_SEMANTIC_VALIDATION.md": "f68e16b84f66dea2518bda53c9a0a7beef1ec2342a33cbe2ce733972463cbf9c",
+    "ADDITIONAL_CHECKS.csv": "77a675d7b8acddb9d76d9d75ce4b20d3b42c5a684510e620d0a70b5362fcc397",
+    "ADDITIONAL_PAIRS.csv": "1a2234b0544361bda279415c22aeef105d2a15e9a4000a799e1c6ce52fe086fe",
+    "BASELINE_REPORT.md": "0cb355baf645aa304804cfe38e08d193490fb72fedd5b9e5fc74b541fdfe0031",
+    "BEFORE_AFTER_COMPARISON.csv": "a52123ba8d27083247acbe5ed34db715e57cc665dfb137fbc7069d3b7a22b0bd",
+    "BROWSER_VALIDATION_REPORT.md": "cdb23cca168ef0befc9babfcfe0b477b2b8d20950fd20eb52819528aa89d09be",
+    "CHECKPOINT.md": "5fda0733ae41c23cc77cedeb9e37d9c1b52f60a3ad992f80b2f35660f1a197be",
+    "DATA_DEPENDENCY_MATRIX.csv": "0f8225f7c282007eca53606055b10ba440a671e165dde6a54962b0fee5aa6b45",
+    "FILES.csv": "0e31030a66f25490085091381cfadbf12f495b472e987b0f57675bb82454fab1",
+    "FINAL_ACCEPTANCE_REPORT.md": "6469e2d64f57f6c4a09bd32a7a4a81fcd27be2839911ed0b44f047b8ac67c9d6",
+    "HISTORICAL_130.csv": "79dc4310eed5039b547fe1202dd0761b68b2c0497328fbe6781f34cd295595e4",
+    "IMPLEMENTATION_REPORT.md": "232c5ea6fa8c766382321cc8266ba9d9c661be61c3c2931da2a124fefada6791",
+    "MASTER_CONSOLIDATION_REPORT.md": "c945da8f375c926574a607fc8313f0e2b2b16fb481b2151e122eef468f12a749",
+    "NON_REGRESSION_REPORT.md": "bf7d2a59ad1d41aea0abb87b1a1544c30cb11cbf0eb8bb3467e625d22195c86f",
+    "NORMATIVE_QUALIFICATION.md": "29fa8e12127af150eb8fece050d63aafb605653333ff3f286797157e5e19d22c",
+    "PARSING_ROBUSTNESS_REPORT.md": "c8168a03414f2c3122eb2618ea1b733fbf4c2b308edac46c1a871704fd29bd29",
+    "PRO_CONTEXTUAL_RESULTS_MATRIX.csv": "26207e8340fc62f6397d20e6ee857fd475b2a0a470237c0cad3ac18e3726b6c8",
+    "PRO_FULL_VERDICTS_MATRIX.csv": "02c337cb6b8980eaa3f4d36ed2d4f594be04e9a8c2d33ba016db085bcdb1c498",
+    "README.md": "161c19d62ce712e52fa62fd921150c3b16c36f8b5a8b07001f8d5f1087619685",
+    "ROOT_CAUSE_MATRIX.csv": "e4f3a7a459166c4e896a660cf8e97da66439b6d4ba2cd0c4834c145b4784402a",
+    "SNMPV3_VALIDATION.md": "05848008e50e934f1a7509b12681529b0b03e11d675aac2e9c4ccda952bd4b90",
+    "SNMP_DESTINATIONS_VALIDATION.md": "e01eba635a48a2e1539bfb7ec8e672ad73c81b4a7c517f3e0d594ce5bf3631ac",
+    "TEST_COMPARISON.csv": "404cf8be4ed49b628eaa394ba856fb3efb7544f1c80bbc1e158574a2bdf1f285",
+    "USER_GUIDE.md": "af7882f3e43688b9db39260949929babed76ad7d4d04f63188fbc1f374bbc618",
+    "VALIDATION_PLAN.md": "06e0e837ed56e8a0d9634e0ebb844157c0f2df2611e38c86c8d695a0dbd71c96"
+  }
+}

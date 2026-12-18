@@ -85,11 +85,17 @@ def test_unresolved_global_rewrite_and_later_explicit_setter(control, prior, rew
     assert verdict(audit(rewrite + '\n' + prior), control) == 'PASS'
 
 
+def test_ios_release_is_rejected_for_xe_syslog():
+    from audit.catalog.xe17_loader import BenchmarkMismatch
+    with pytest.raises(BenchmarkMismatch, match='17'):
+        audit('version 15.4(3)M8', 'iosxe')
+
+
 def test_ios_specific_syslog_default_requires_a_qualified_release_and_inventory():
     assert verdict(audit('version 15.4', 'ios'), '2.2.3') == 'NEEDS_REVIEW'
     assert verdict(audit('version 15.4(3)M8', 'ios'), '2.2.3') == 'FAIL'
     assert verdict(audit('version 15.4(3)T1', 'ios'), '2.2.3') == 'FAIL'
-    assert verdict(audit('version 15.4(3)M8', 'iosxe'), '2.2.3') == 'NEEDS_REVIEW'
+    assert verdict(audit('version 17.9', 'iosxe'), '2.2.3') == 'NEEDS_REVIEW'
     assert verdict(audit('version 15.4(3)M8', 'ios', 'partial'), '2.2.3') == 'NEEDS_REVIEW'
 
 

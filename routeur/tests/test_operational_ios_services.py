@@ -12,6 +12,7 @@ from show_parsers.preflight import normalize_captures
 from web_analysis import AnalysisResponse, validate_public_response
 
 
+XE_SYNTHETIC = 'version 17.9\nhostname R1\n'
 CFG = 'version 15.4\nhostname R1\n'
 CDP = 'Global CDP information:\n Sending CDP packets every 60 seconds\n Sending a holdtime value of 180 seconds'
 CDP_OFF = '% CDP is not enabled'
@@ -148,12 +149,20 @@ def test_qualified_trap_reset_preserves_normalized_absence_and_sources():
     assert exact.normalized['system']['logging']['trap_severity'] is None
 
 
+@pytest.mark.parametrize('commands,config', [('', CFG), (TRAP_RESET, 'version 15.6\nhostname R1\n')])
+def test_reject_ios_configuration_selected_as_xe(commands, config):
+    from audit.catalog.xe17_loader import BenchmarkMismatch
+    captures = [show('show version', IOS_2911)] if commands else []
+    with pytest.raises(BenchmarkMismatch, match='17'):
+        run(commands, *captures, config=config, family='iosxe')
+
+
 def test_trap_reset_guards_and_conflicting_severity():
     banner = show('show version', IOS_2911)
     config = 'version 15.6\nhostname R1\n'
     for result in (run(TRAP_RESET, config=config),
                    run(TRAP_RESET, banner, config=config, completeness='partial'),
-                   run(TRAP_RESET, banner, config=config, family='iosxe'),
+                   run(TRAP_RESET, banner, config=XE_SYNTHETIC, family='iosxe'),
                    run(TRAP_RESET + '\nlogging trap future', banner, config=config)):
         assert finding(result, '2.2.5').status.value == 'NEEDS_REVIEW'
     rewritten = run(TRAP_RESET + '\nlogging trap warnings', banner, config=config)
@@ -246,7 +255,7 @@ def test_documented_defaults_and_last_effective_rewrite(commands, expected_bootp
 
 
 def test_unqualified_defaults_and_partial_negative_witness():
-    for result in (run('', completeness='partial'), run('', config='hostname R1\n'), run('', family='iosxe')):
+    for result in (run('', completeness='partial'), run('', config='hostname R1\n'), run('', config=XE_SYNTHETIC, family='iosxe')):
         assert tuple(finding(result, c).status.value for c in ('2.1.3', '3.1.1')) == ('NEEDS_REVIEW', 'NEEDS_REVIEW')
     result = run('no ip bootp server\nno ip source-route', completeness='partial')
     assert tuple(finding(result, c).status.value for c in ('2.1.3', '3.1.1')) == ('PASS', 'PASS')

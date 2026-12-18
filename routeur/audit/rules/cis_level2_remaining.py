@@ -59,6 +59,8 @@ def _aaa_loopback_reference(raw, source, source_path, context):
     matches = [i for i in _interfaces(raw) if _identity(i.get('name')) == _identity(source)]
     if len(matches) > 1:
         return S.NEEDS_REVIEW, pointers, 'Source-interface identity is ambiguous'
+    if matches and matches[0].get('vrf'):
+        return S.NEEDS_REVIEW, pointers, 'Default AAA scope does not establish use of a VRF-bound interface'
     if status != S.PASS:
         if (not _qualified(context) or not _qualified(context, 'interface_addresses')) and (not matches or not _has_ipv4_address(matches[0])):
             return S.NEEDS_REVIEW, pointers, 'Source interface or address inventory is incomplete'
@@ -176,6 +178,12 @@ def _aaa_remote_contexts(raw):
         referenced = {reference.get('name') for _, group in protocol_groups
                       for reference in (group.get('servers') or [])}
         for index, group in protocol_groups:
+            # This legacy predicate has no qualified per-VRF inheritance model.
+            # Do not substitute a default-table Loopback for a scoped source.
+            scope = next((k for k in ('vrf', 'ipv6_vrf') if group.get(k)), None)
+            if scope:
+                unresolved.append(['system', 'aaa', 'server_groups', str(index), scope])
+                continue
             contexts.append((group.get('source_interface') or global_source,
                 ['system', 'aaa', 'server_groups', str(index), 'source_interface']
                 if group.get('source_interface') else ['system', 'aaa', global_field]))
@@ -222,6 +230,8 @@ def aaa_source_interfaces(raw, context=None):
     """CIS 2.4.2 over configured RADIUS/TACACS scopes and overrides."""
     protocols, contexts, unresolved = _aaa_remote_contexts(raw)
     base = ['system', 'aaa']
+    if section(raw, 'system', 'aaa', 'scoped_source_interfaces'):
+        return S.NEEDS_REVIEW, base, 'Scoped AAA source inheritance requires VRF-specific qualification'
     if not protocols:
         if _qualified(context, 'aaa_servers') and _qualified(context, 'aaa_source_interface'):
             return S.NOT_APPLICABLE, base, (

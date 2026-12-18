@@ -1,6 +1,7 @@
 """Opt-in IOS 15 policy v1. A null family is explicitly unknown."""
 from hashlib import sha256
-from ipaddress import IPv4Address, IPv4Network
+import re
+from ipaddress import IPv4Address, IPv4Network, ip_address
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, model_serializer, model_validator
@@ -20,8 +21,29 @@ class ScopeList(Model):
     complete: StrictBool
 
 
+def endpoint(value):
+    if '|' not in value:
+        return (str(IPv4Address(value)), '-', 162, 'traps')
+    address, vrf, port, mode = value.split('|')
+    if ('%' in address or len(address)>253 or not re.fullmatch(r'[A-Za-z0-9_.-]{1,63}',vrf)
+            or mode not in ('traps','informs') or not re.fullmatch(r'[1-9][0-9]{0,4}',port)
+            or int(port)>65535):
+        raise ValueError('Invalid SNMP endpoint')
+    try:
+        literal = ip_address(address)
+    except ValueError:
+        if ('.' not in address or re.fullmatch(r'[0-9.]+', address) or
+                not all(re.fullmatch(r'[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?',p)
+                        for p in address.split('.'))):
+            raise ValueError('Invalid declared DNS name') from None
+        address = address.lower()
+    else:
+        address = str(literal)
+    return address, vrf, int(port), mode
+
+
 class SecurityPolicy(Model):
-    version: Literal['1.0.0'] = '1.0.0'
+    version: Literal['1.0.0', '1.1.0'] = '1.0.0'
     protected_internal_prefixes: ScopeList | None = None
     authorized_vty_sources: ScopeList | None = None
     authorized_snmp_sources: ScopeList | None = None
@@ -36,6 +58,12 @@ class SecurityPolicy(Model):
                 continue
             seen = set()
             for item in entry.values:
+                if field == FIELDS[3] and self.version == '1.1.0':
+                    key = endpoint(item)
+                    if key in seen:
+                        raise ValueError(field)
+                    seen.add(key)
+                    continue
                 if len(item) > 32:
                     raise ValueError(field)
                 if field == FIELDS[4]:

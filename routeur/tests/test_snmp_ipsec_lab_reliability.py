@@ -1,6 +1,6 @@
 """Verify redacted SNMP and IKEv1 metadata through both IOS pipelines."""
 import json
-from pathlib import Path
+from tests.original_fixtures import original_fixture
 
 import pytest
 
@@ -242,7 +242,7 @@ def test_original_v1_vpn_objects_round_trip_without_new_fields():
 
 
 def test_lab_f_if_available():
-    path = Path('test/LAB-F-BRANCH-VPN.cfg')
+    path = original_fixture('LAB-F-BRANCH-VPN.cfg')
     if not path.is_file():
         pytest.skip('Optional local LAB-F reproduction is unavailable')
     result = analyze(path.read_text(encoding='utf-8-sig'), official=True)

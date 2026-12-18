@@ -1,5 +1,5 @@
 """AAA and NTP relation coverage across IOS families."""
-from pathlib import Path
+from tests.original_fixtures import original_fixture
 import pytest
 
 from audit.rules.aaa_central import effective_tacacs_key
@@ -164,7 +164,7 @@ def test_ntp_peer_remove_reset_and_invalid_options(platform):
 
 
 def test_lab_a_reproduction_if_available():
-    path = Path('test/LAB-A-CIS-HARDENED.cfg')
+    path = original_fixture('LAB-A-CIS-HARDENED.cfg')
     if not path.is_file():
         pytest.skip('Optional local LAB-A fixture unavailable')
     result = analyze_request({'configuration':path.read_text(encoding='utf8'),

@@ -14635,6 +14635,25 @@
     "Security": {
       "additionalProperties": false,
       "properties": {
+        "withheld_ingress_acls": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 128,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Declared IPv4 inbound ACLs withheld from publication due to incomplete definition coverage.",
+          "title": "Withheld Ingress Acls"
+        },
         "acls": {
           "anyOf": [
             {

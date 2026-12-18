@@ -21,7 +21,9 @@ from . import lifecycle
 
 
 class NormalizationEngine:
-    def __init__(self, extracted, *, os_family='ios', provenance=None, provenance_errors='raise'):
+    def __init__(self, extracted, *, os_family='ios', provenance=None, provenance_errors='raise',
+                 isolate_ingress=False):
+        self.isolate_ingress = isolate_ingress and provenance is not None and os_family == 'ios'
         self.os_family = os_family
         if os_family not in ('ios', 'iosxe'):
             raise ValueError('Supported OS families: ios, iosxe')
@@ -251,7 +253,16 @@ class NormalizationEngine:
         vpn.link_ikev1_peers(self)
         validate_targets(self.c, self.bindings)
         projection = {} if self.provenance is not None else None
-        configured = select_configured(self, policies.blocked_objects(self), projection=projection)
+        blocked = policies.blocked_objects(self)
+        configured = select_configured(self, blocked, projection=projection)
+        if self.isolate_ingress:
+            withheld = {acl.name for i, acl in enumerate(self.c.security.acls or ())
+                        if acl.family == 'ipv4' and f'/security/acls/{i}' in blocked}
+            inbound = {a['acl_name'] for a in configured['security'].get('acl_attachments') or ()
+                       if a['direction'] == 'ingress'}
+            if withheld & inbound:
+                self.withheld_ingress = withheld & inbound
+                configured['security']['withheld_ingress_acls'] = sorted(self.withheld_ingress)
         # Coverage metadata has inventory provenance, not an invented configured
         # leaf/command binding. Resolvers must retain these uncertainty guards.
         from parser.routing_coverage import issues

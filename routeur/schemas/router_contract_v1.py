@@ -1608,6 +1608,9 @@ class RoutingPolicies(Contract):
 
 
 class Security(Contract):
+    withheld_ingress_acls: list[Name] | None = Field(
+        default=None, exclude_if=_absent, min_length=1, max_length=128,
+        description='Declared IPv4 inbound ACLs withheld from publication due to incomplete definition coverage.')
     acls: list[ACLSet] | None = None
     acl_attachments: list[ACLAttachment] | None = None
 

@@ -73,8 +73,17 @@ def validate_preserved_references(original, published):
             for match in statement.get('matches') or []:
                 if match['kind'] in match_kinds:
                     check(match_kinds[match['kind']], [match['name']])
-    for attachment in published['security'].get('acl_attachments') or []:
-        check('ACL', [attachment['acl_name']])
+    # A withheld definition may survive only as an explicitly marked,
+    # unresolved ingress reference in a sealed enriched IOS operation.
+    security = published['security']
+    withheld = set(security.get('withheld_ingress_acls') or ())
+    attached = {a['acl_name'] for a in security.get('acl_attachments') or []
+                if a['direction'] == 'ingress'}
+    if not withheld <= removed['ACL'] & attached:
+        raise IncompleteReferenceError('Inconsistent ACL coverage marker')
+    for attachment in security.get('acl_attachments') or []:
+        if attachment['direction'] != 'ingress' or attachment['acl_name'] not in withheld:
+            check('ACL', [attachment['acl_name']])
     management = published['system'].get('management') or {}
     for line in management.get('lines') or []:
         check('ACL', [line.get('access_list')])

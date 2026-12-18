@@ -1,5 +1,5 @@
 """Routing gaps must block only predicates they can change."""
-from pathlib import Path
+from tests.original_fixtures import original_fixture
 
 import pytest
 
@@ -192,7 +192,7 @@ def test_legacy_issue_without_classifier_remains_conservative():
 
 
 def test_supplied_lab_c_reproduction_when_available():
-    fixture = Path('test/LAB-C-CIS-MIXED.cfg')
+    fixture = original_fixture('LAB-C-CIS-MIXED.cfg')
     if not fixture.is_file():
         pytest.skip('Optional local reproduction is unavailable')
     result = analyze_request({'configuration': fixture.read_text(encoding='utf-8'),

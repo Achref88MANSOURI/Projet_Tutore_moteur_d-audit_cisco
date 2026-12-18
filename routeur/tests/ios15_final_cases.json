@@ -1,0 +1,2033 @@
+{
+ "tcp": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit tcp 10.1.0.0 0.0.1.1 gt 100 host 192.0.2.1 eq 443 established\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "470403faab191aba1d69137407243caf6805c5c994cd198ef73cc3022da446ac",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "192.0.2.1"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": []
+  },
+  "3.2.1",
+  "SPOOF"
+ ],
+ "mask": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip 198.51.100.0 0.0.1.1 any\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "6a31f713919ec1b5de327d48bda26876d24e9df9c5c7ffe7996ca0b1a7d45914",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "192.0.2.1"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": []
+  },
+  "3.2.1",
+  "BLOCKED"
+ ],
+ "udp": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit udp any neq 53 host 192.0.2.1 range 161 162\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "90c519ed703c1fbdf59498ed6768cdf5c8210161640a97d67a8769accd95e3cd",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "192.0.2.1"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": []
+  },
+  "3.2.1",
+  "SPOOF"
+ ],
+ "icmp": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit icmp host 10.0.0.1 any echo-reply\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "308fbfa9b1465112abacf4528f86204e7e70b4ca3cc7404341eae6ba773827a0",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "192.0.2.1"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": []
+  },
+  "3.2.1",
+  "SPOOF"
+ ],
+ "fragment": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip host 10.0.0.1 any fragments\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "199ed984e83f48a1cc59636236041312be2d8304a566092de49c0715d7fc9506",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "192.0.2.1"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": []
+  },
+  "3.2.1",
+  "SPOOF"
+ ],
+ "masked": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 deny ip 10.0.0.0 0.255.255.255 any\n 15 permit tcp host 10.0.0.1 any eq 80\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "0336dc39f97b5ee011f779f3259c6e5cca4d81203505d8fc669cdbf920a10799",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "192.0.2.1"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": []
+  },
+  "3.2.1",
+  "BLOCKED"
+ ],
+ "time": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip any any time-range LATER\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "158f2515225cd8fd8c5a313453256c09feabc6575fa63d5d15a245417031ce47",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "192.0.2.1"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": []
+  },
+  "3.2.1",
+  "UNSUPPORTED"
+ ],
+ "opaque": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip 198.51.100.0 0.0.0.255 any\n 20 deny ip any any opaque\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "a47f4bd4e7cc54b794b6a019b305d425f0a8f8287a5ddaa3c890964f1521e09a",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "192.0.2.1"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": []
+  },
+  "3.2.1",
+  "UNRESOLVED"
+ ],
+ "duplicate": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip 198.51.100.0 0.0.0.255 any\n 10 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "5e5aa62a6ce6a0d4d40fe9e021df51da60ad425bfe9b3d69665133be9d109c9c",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "192.0.2.1"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": []
+  },
+  "3.2.1",
+  "UNRESOLVED"
+ ],
+ "dynamic": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 dynamic X permit ip 198.51.100.0 0.0.0.255 any\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "e9cbaf38625685cb6b4768444231fafe2c9c81ede590844d061a9b51a7f9a0f6",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "192.0.2.1"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": []
+  },
+  "3.2.1",
+  "UNRESOLVED"
+ ],
+ "dnsAPPROVED": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip 198.51.100.0 0.0.0.255 any\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host nms.example traps version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "3d17b9a2725f0664d1b65fa58873ac129278f324eaf48ca77a75566694f3380c",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "nms.example|-|162|traps"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": []
+  },
+  "1.5.7",
+  "APPROVED"
+ ],
+ "dnsUNAPPROVED": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip 198.51.100.0 0.0.0.255 any\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host nms.example traps version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "3d17b9a2725f0664d1b65fa58873ac129278f324eaf48ca77a75566694f3380c",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": []
+  },
+  "1.5.7",
+  "UNAPPROVED"
+ ],
+ "vrfAPPROVED": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip 198.51.100.0 0.0.0.255 any\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 vrf BLUE traps version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "617afbaedbedb9430cbbc96f214e7b02ddb8c650bcf1bcbe75601ba6f030dfe5",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "192.0.2.1|BLUE|162|traps"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": []
+  },
+  "1.5.7",
+  "APPROVED"
+ ],
+ "vrfUNAPPROVED": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip 198.51.100.0 0.0.0.255 any\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 vrf BLUE traps version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "617afbaedbedb9430cbbc96f214e7b02ddb8c650bcf1bcbe75601ba6f030dfe5",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": []
+  },
+  "1.5.7",
+  "UNAPPROVED"
+ ],
+ "portAPPROVED": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip 198.51.100.0 0.0.0.255 any\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 traps version 2c DEMO udp-port 1162\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "7656762c93ebf5a87225540fa7a21d896beb81726b28a5d8e1573638c9485269",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "192.0.2.1|-|1162|traps"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": []
+  },
+  "1.5.7",
+  "APPROVED"
+ ],
+ "portUNAPPROVED": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip 198.51.100.0 0.0.0.255 any\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 traps version 2c DEMO udp-port 1162\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "7656762c93ebf5a87225540fa7a21d896beb81726b28a5d8e1573638c9485269",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": []
+  },
+  "1.5.7",
+  "UNAPPROVED"
+ ],
+ "informsAPPROVED": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip 198.51.100.0 0.0.0.255 any\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 informs version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "4318333e69ea2686a862f67620f3166c32e73f768801c719c29d224d6817055f",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "192.0.2.1|-|162|informs"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": []
+  },
+  "1.5.7",
+  "APPROVED"
+ ],
+ "informsUNAPPROVED": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip 198.51.100.0 0.0.0.255 any\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 informs version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "4318333e69ea2686a862f67620f3166c32e73f768801c719c29d224d6817055f",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": []
+  },
+  "1.5.7",
+  "UNAPPROVED"
+ ],
+ "ipv6APPROVED": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip 198.51.100.0 0.0.0.255 any\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 2001:db8::1 traps version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "d78f4f99f392705e6bd02fa07162916835f54e2837c48b29851dab552b6dcbc0",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "2001:db8::1|-|162|traps"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": []
+  },
+  "1.5.7",
+  "APPROVED"
+ ],
+ "ipv6UNAPPROVED": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip 198.51.100.0 0.0.0.255 any\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 2001:db8::1 traps version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "d78f4f99f392705e6bd02fa07162916835f54e2837c48b29851dab552b6dcbc0",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": []
+  },
+  "1.5.7",
+  "UNAPPROVED"
+ ],
+ "generic": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip 198.51.100.0 0.0.0.255 any\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 version 2c DEMO\nsnmp-server enable traps snmp\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "7a1555e99d7a7c79b04efd657cb0065af8b3319f9cb3aa00ba17fdafb12deded",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "192.0.2.1"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": []
+  },
+  "1.5.8",
+  "ACTIVE"
+ ],
+ "hostfilter": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip 198.51.100.0 0.0.0.255 any\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 version 2c DEMO bgp\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "9ada9e8ea580b8ebc278cb24fd1b12af5bf14bd7116c432e45cd85cea62c2b0d",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "192.0.2.1"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": []
+  },
+  "1.5.8",
+  "RESTRICTED"
+ ],
+ "hostSNMP": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip 198.51.100.0 0.0.0.255 any\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 version 2c DEMO snmp\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "e3a114b41ec5e192bd33adcca093fbef73692dd75c9e6541cea67116470f61d9",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "192.0.2.1"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": []
+  },
+  "1.5.8",
+  "ACTIVE"
+ ],
+ "disabled": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip 198.51.100.0 0.0.0.255 any\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "24953ec9790e76f07707fb35d9d4d2d4653c1e0e4b381dd5b47cb424f77d4397",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "192.0.2.1"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": []
+  },
+  "1.5.8",
+  "DISABLED"
+ ],
+ "named": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip 198.51.100.0 0.0.0.255 any\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\nip access-list standard MGMT\n 10 permit 10.1.0.0 0.0.0.255\n!\nline vty 0 1\n access-class MGMT in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "2027314767f0beba32db49b05912fbd2c4e9cb18c234297f81c81c285be7aea2",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "192.0.2.1"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": [
+    {
+     "command": "show version",
+     "declared_completeness": "complete",
+     "output": "DEMO#show version\nCisco IOS Software, C2900 Software, Version 15.6(3)M8, RELEASE SOFTWARE\ncisco CISCO2911/K9 processor\nDEMO#"
+    },
+    {
+     "command": "show line",
+     "declared_completeness": "complete",
+     "output": "DEMO#show line\nTty Line Typ Tx/Rx A Modem Roty AccO AccI Uses\n0 0 CTY - - - - - 0\nVTY0 1 VTY - - - - MGMT 0\nVTY1 2 VTY - - - - MGMT 0\nDEMO#"
+    }
+   ]
+  },
+  "1.2.5",
+  "INCLUDED"
+ ],
+ "wrong": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip 198.51.100.0 0.0.0.255 any\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\nip access-list standard MGMT\n 10 permit 10.1.0.0 0.0.0.255\n!\nline vty 0 1\n access-class MGMT in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "2027314767f0beba32db49b05912fbd2c4e9cb18c234297f81c81c285be7aea2",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "192.0.2.1"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": [
+    {
+     "command": "show version",
+     "declared_completeness": "complete",
+     "output": "DEMO#show version\nCisco IOS Software, C2900 Software, Version 15.6(3)M8, RELEASE SOFTWARE\ncisco CISCO2911/K9 processor\nDEMO#"
+    },
+    {
+     "command": "show line",
+     "declared_completeness": "complete",
+     "output": "DEMO#show line\nTty Line Typ Tx/Rx A Modem Roty AccO AccI Uses\n0 0 CTY - - - - - 0\nVTY0 1 VTY - - - - MGMT 0\nVTY1 2 VTY - - - - BAD 0\nDEMO#"
+    }
+   ]
+  },
+  "1.2.5",
+  "NAMED"
+ ],
+ "unconfirmed": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip 198.51.100.0 0.0.0.255 any\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\nip access-list standard MGMT\n 10 permit 10.1.0.0 0.0.0.255\n!\nline vty 0 1\n access-class MGMT in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "2027314767f0beba32db49b05912fbd2c4e9cb18c234297f81c81c285be7aea2",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "192.0.2.1"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": [
+    {
+     "command": "show version",
+     "declared_completeness": "complete",
+     "output": "DEMO#show version\nCisco IOS Software, C2900 Software, Version 15.6(3)M8, RELEASE SOFTWARE\ncisco CISCO2911/K9 processor\nDEMO#"
+    }
+   ]
+  },
+  "1.2.5",
+  "NAMED"
+ ],
+ "excess": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip 198.51.100.0 0.0.0.255 any\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\nip access-list standard MGMT\n 10 permit 10.2.0.0 0.0.0.255\n!\nline vty 0 1\n access-class MGMT in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "e4a2747c785d20a14f6133f6537bfe9ba550ac4354d5d9c4edaeafc0249e7b80",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "192.0.2.1"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": [
+    {
+     "command": "show version",
+     "declared_completeness": "complete",
+     "output": "DEMO#show version\nCisco IOS Software, C2900 Software, Version 15.6(3)M8, RELEASE SOFTWARE\ncisco CISCO2911/K9 processor\nDEMO#"
+    },
+    {
+     "command": "show line",
+     "declared_completeness": "complete",
+     "output": "DEMO#show line\nTty Line Typ Tx/Rx A Modem Roty AccO AccI Uses\n0 0 CTY - - - - - 0\nVTY0 1 VTY - - - - MGMT 0\nVTY1 2 VTY - - - - MGMT 0\nDEMO#"
+    }
+   ]
+  },
+  "1.2.5",
+  "EXCESS"
+ ],
+ "v3_group": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip 198.51.100.0 0.0.0.255 any\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\naccess-list 13 permit any\nsnmp-server group OPS v3 priv access 12\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "20f2e083e5a31cf3798fb11d909b6ba49382dadd7f50fac5a9eb696fde9f6c91",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "192.0.2.1"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": [
+    {
+     "command": "show version",
+     "declared_completeness": "complete",
+     "output": "DEMO#show version\nCisco IOS Software, C2900 Software, Version 15.6(3)M8, RELEASE SOFTWARE\ncisco CISCO2911/K9 processor\nDEMO#"
+    },
+    {
+     "command": "show snmp user",
+     "declared_completeness": "complete",
+     "output": "DEMO#show snmp user\nUser name: SAMPLE\nEngine ID: 80000009030000A38EB6F801\nstorage-type: nonvolatile active\nAuthentication Protocol: SHA\nPrivacy Protocol: AES128\nGroup-name: OPS\naccess-list: none\nDEMO#"
+    },
+    {
+     "command": "show snmp engineid",
+     "declared_completeness": "complete",
+     "output": "DEMO#show snmp engineid\nLocal SNMP engineID: 80000009030000A38EB6F801\nRemote Engine ID          IP-addr    Port\nDEMO#"
+    }
+   ]
+  },
+  "1.5.6",
+  "INCLUDED"
+ ],
+ "v3_user": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip 198.51.100.0 0.0.0.255 any\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\naccess-list 13 permit any\nsnmp-server group OPS v3 priv\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "f32df440e1fdad650f4fa2f19a79ff40134662f94fd9b78aefc44fed4bce0311",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "192.0.2.1"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": [
+    {
+     "command": "show version",
+     "declared_completeness": "complete",
+     "output": "DEMO#show version\nCisco IOS Software, C2900 Software, Version 15.6(3)M8, RELEASE SOFTWARE\ncisco CISCO2911/K9 processor\nDEMO#"
+    },
+    {
+     "command": "show snmp user",
+     "declared_completeness": "complete",
+     "output": "DEMO#show snmp user\nUser name: SAMPLE\nEngine ID: 80000009030000A38EB6F801\nstorage-type: nonvolatile active\nAuthentication Protocol: SHA\nPrivacy Protocol: AES128\nGroup-name: OPS\naccess-list: 12\nDEMO#"
+    },
+    {
+     "command": "show snmp engineid",
+     "declared_completeness": "complete",
+     "output": "DEMO#show snmp engineid\nLocal SNMP engineID: 80000009030000A38EB6F801\nRemote Engine ID          IP-addr    Port\nDEMO#"
+    }
+   ]
+  },
+  "1.5.6",
+  "INCLUDED"
+ ],
+ "v3_same": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip 198.51.100.0 0.0.0.255 any\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\naccess-list 13 permit any\nsnmp-server group OPS v3 priv access 12\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "20f2e083e5a31cf3798fb11d909b6ba49382dadd7f50fac5a9eb696fde9f6c91",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "192.0.2.1"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": [
+    {
+     "command": "show version",
+     "declared_completeness": "complete",
+     "output": "DEMO#show version\nCisco IOS Software, C2900 Software, Version 15.6(3)M8, RELEASE SOFTWARE\ncisco CISCO2911/K9 processor\nDEMO#"
+    },
+    {
+     "command": "show snmp user",
+     "declared_completeness": "complete",
+     "output": "DEMO#show snmp user\nUser name: SAMPLE\nEngine ID: 80000009030000A38EB6F801\nstorage-type: nonvolatile active\nAuthentication Protocol: SHA\nPrivacy Protocol: AES128\nGroup-name: OPS\naccess-list: 12\nDEMO#"
+    },
+    {
+     "command": "show snmp engineid",
+     "declared_completeness": "complete",
+     "output": "DEMO#show snmp engineid\nLocal SNMP engineID: 80000009030000A38EB6F801\nRemote Engine ID          IP-addr    Port\nDEMO#"
+    }
+   ]
+  },
+  "1.5.6",
+  "INCLUDED"
+ ],
+ "v3_conflict": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip 198.51.100.0 0.0.0.255 any\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\naccess-list 13 permit any\nsnmp-server group OPS v3 priv access 12\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "20f2e083e5a31cf3798fb11d909b6ba49382dadd7f50fac5a9eb696fde9f6c91",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "192.0.2.1"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": [
+    {
+     "command": "show version",
+     "declared_completeness": "complete",
+     "output": "DEMO#show version\nCisco IOS Software, C2900 Software, Version 15.6(3)M8, RELEASE SOFTWARE\ncisco CISCO2911/K9 processor\nDEMO#"
+    },
+    {
+     "command": "show snmp user",
+     "declared_completeness": "complete",
+     "output": "DEMO#show snmp user\nUser name: SAMPLE\nEngine ID: 80000009030000A38EB6F801\nstorage-type: nonvolatile active\nAuthentication Protocol: SHA\nPrivacy Protocol: AES128\nGroup-name: OPS\naccess-list: 13\nDEMO#"
+    },
+    {
+     "command": "show snmp engineid",
+     "declared_completeness": "complete",
+     "output": "DEMO#show snmp engineid\nLocal SNMP engineID: 80000009030000A38EB6F801\nRemote Engine ID          IP-addr    Port\nDEMO#"
+    }
+   ]
+  },
+  "1.5.6",
+  "PRINCIPALS"
+ ],
+ "v3_missing": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip 198.51.100.0 0.0.0.255 any\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\naccess-list 13 permit any\nsnmp-server group OPS v3 priv access 15\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "57237083423a3d8aa8718396bdf53a0a4dbdef8ff1d82e5f2ecb9c7a39fa3caf",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "192.0.2.1"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": [
+    {
+     "command": "show version",
+     "declared_completeness": "complete",
+     "output": "DEMO#show version\nCisco IOS Software, C2900 Software, Version 15.6(3)M8, RELEASE SOFTWARE\ncisco CISCO2911/K9 processor\nDEMO#"
+    },
+    {
+     "command": "show snmp user",
+     "declared_completeness": "complete",
+     "output": "DEMO#show snmp user\nUser name: SAMPLE\nEngine ID: 80000009030000A38EB6F801\nstorage-type: nonvolatile active\nAuthentication Protocol: SHA\nPrivacy Protocol: AES128\nGroup-name: OPS\naccess-list: none\nDEMO#"
+    },
+    {
+     "command": "show snmp engineid",
+     "declared_completeness": "complete",
+     "output": "DEMO#show snmp engineid\nLocal SNMP engineID: 80000009030000A38EB6F801\nRemote Engine ID          IP-addr    Port\nDEMO#"
+    }
+   ]
+  },
+  "1.5.6",
+  "UNRESOLVED"
+ ],
+ "v3_wide": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip 198.51.100.0 0.0.0.255 any\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\naccess-list 13 permit any\nsnmp-server group OPS v3 priv access 13\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "16b6f92a2fd699ddb5d161f894ee33cb0640af3c7cc3a7a4fd8d0e57ac7ad20d",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "192.0.2.1"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": [
+    {
+     "command": "show version",
+     "declared_completeness": "complete",
+     "output": "DEMO#show version\nCisco IOS Software, C2900 Software, Version 15.6(3)M8, RELEASE SOFTWARE\ncisco CISCO2911/K9 processor\nDEMO#"
+    },
+    {
+     "command": "show snmp user",
+     "declared_completeness": "complete",
+     "output": "DEMO#show snmp user\nUser name: SAMPLE\nEngine ID: 80000009030000A38EB6F801\nstorage-type: nonvolatile active\nAuthentication Protocol: SHA\nPrivacy Protocol: AES128\nGroup-name: OPS\naccess-list: none\nDEMO#"
+    },
+    {
+     "command": "show snmp engineid",
+     "declared_completeness": "complete",
+     "output": "DEMO#show snmp engineid\nLocal SNMP engineID: 80000009030000A38EB6F801\nRemote Engine ID          IP-addr    Port\nDEMO#"
+    }
+   ]
+  },
+  "1.5.6",
+  "EXCESS"
+ ],
+ "v3_unknown": [
+  {
+   "configuration": "version 15.6\nhostname DEMO\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.0\n ip access-group EDGE in\n shutdown\n!\nip access-list extended EDGE\n 10 permit ip 198.51.100.0 0.0.0.255 any\n 20 deny ip any any\n!\naccess-list 12 permit 10.1.0.0 0.0.0.255\naccess-list 12 deny any\naccess-list 13 permit any\nsnmp-server group OPS v3 priv access 12\nline vty 0 4\n access-class 12 in\n!\nsnmp-server community DEMO ro 12\nsnmp-server host 192.0.2.1 version 2c DEMO\nsnmp-server enable traps snmp authentication linkup\nno snmp-server enable traps snmp linkdown\nend\n",
+   "os_family": "ios",
+   "benchmark": "CIS_IOS15_V4_1_1",
+   "audit_mode": "enriched",
+   "input_completeness": "complete",
+   "security_context": {
+    "snapshot_id": "20f2e083e5a31cf3798fb11d909b6ba49382dadd7f50fac5a9eb696fde9f6c91",
+    "external_interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "high_risk_interfaces": [],
+    "interface_classification_complete": true
+   },
+   "security_policy": {
+    "protected_internal_prefixes": {
+     "values": [
+      "203.0.113.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_vty_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "authorized_snmp_sources": {
+     "values": [
+      "10.1.0.0/24"
+     ],
+     "complete": true
+    },
+    "approved_snmp_destinations": {
+     "values": [
+      "192.0.2.1"
+     ],
+     "complete": true
+    },
+    "required_snmp_notifications": {
+     "values": [
+      "authentication",
+      "linkup"
+     ],
+     "complete": true
+    },
+    "version": "1.1.0"
+   },
+   "show_outputs": [
+    {
+     "command": "show version",
+     "declared_completeness": "complete",
+     "output": "DEMO#show version\nCisco IOS Software, C2900 Software, Version 15.6(3)M8, RELEASE SOFTWARE\ncisco CISCO2911/K9 processor\nDEMO#"
+    },
+    {
+     "command": "show snmp user",
+     "declared_completeness": "complete",
+     "output": "DEMO#show snmp user\nUser name: SAMPLE\nEngine ID: 80000009030000A38EB6F801\nstorage-type: nonvolatile active\nAuthentication Protocol: SHA\nPrivacy Protocol: AES128\nGroup-name: OPS\nDEMO#"
+    },
+    {
+     "command": "show snmp engineid",
+     "declared_completeness": "complete",
+     "output": "DEMO#show snmp engineid\nLocal SNMP engineID: 80000009030000A38EB6F801\nRemote Engine ID          IP-addr    Port\nDEMO#"
+    }
+   ]
+  },
+  "1.5.6",
+  "PRINCIPALS"
+ ]
+}

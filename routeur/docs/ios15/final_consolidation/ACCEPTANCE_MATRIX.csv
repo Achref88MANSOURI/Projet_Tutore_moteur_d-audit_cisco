@@ -1,0 +1,19 @@
+﻿id,critère,statut,résultat,preuve
+C01,Lacunes identifiées,Conforme dans le périmètre testé,"14 lignes avec cause, correction et preuve",ROOT_CAUSE_MATRIX.csv
+C02,Causes racines,Conforme dans le périmètre testé,"Reproductions P0, traces des trois erreurs HTTP et enquête sur les archives",BASELINE_REPORT.md
+C03,Échecs historiques,Conforme dans le périmètre testé,"4 sur 4 corrigés, veto de famille conservé",TEST_COMPARISON.csv
+C04,Tests ignorés,Conforme avec réserve,"4 sur 5 restaurés, archive RSA et SSH indisponible",NON_REGRESSION_REPORT.md
+C05,Nouveaux oracles,Conforme avec réserve,"35 sur 35 cas HTTP, 120 listes et 64 attentes supplémentaires concordantes. Neuf arbitrages CIS documentés séparément",ADDITIONAL_CHECKS.csv
+C06,Faux PASS,Conforme dans le périmètre testé,"Aucun identifié après correction sur les cas qualifiés, dont le groupe MGMT",TEST_COMPARISON.csv
+C07,Faux FAIL,Conforme dans le périmètre testé,Aucun identifié après arbitrage. Contre-exemples techniques contrôlés sur les ACE originales,BEFORE_AFTER_COMPARISON.csv
+C08,Faux N/A,Conforme dans le périmètre testé,"Aucun identifié après arbitrage, restrictions de portée examinées",PRO_FULL_VERDICTS_MATRIX.csv
+C09,Indéterminations évitables,Conforme dans le périmètre testé,"3 revues levées au moyen de témoins, 3 rejets HTTP isolés",PARSING_ROBUSTNESS_REPORT.md
+C10,Indéterminations légitimes,Conforme dans le périmètre testé,71 officielles et 29 supplémentaires motivées par le périmètre ou les preuves,FINAL_ACCEPTANCE_REPORT.md
+C11,Oracles ACL historiques,Conforme dans le périmètre testé,600 sur 600 et 15360 en-têtes de l’extension,ACL_SEMANTIC_VALIDATION.md
+C12,Vérifications historiques,Conforme dans le périmètre testé,"128 requêtes et 2 conflits, 13 mutations et 6 paires conservées",HISTORICAL_130.csv
+C13,Verdicts PRO,Conforme avec réserve,"711 sur 720 couples concordants initialement, 720 après arbitrage des 9 écarts",PRO_FULL_VERDICTS_MATRIX.csv
+C14,Évaluations supplémentaires PRO,Conforme dans le périmètre testé,64 sur 64 conformes à la grille initiale du candidat,PRO_CONTEXTUAL_RESULTS_MATRIX.csv
+C15,Non-régression,Conforme dans le périmètre testé,"1615 succès conservés, 528 et 7200 couples historiques inchangés",NON_REGRESSION_REPORT.md
+C16,Interface,Conforme dans le périmètre testé,"12 parcours, 19 comparaisons directes, 5 largeurs et 3 figures",BROWSER_VALIDATION_REPORT.md
+C17,Exports,Conforme dans le périmètre testé,"4 téléchargements individuels, ZIP, équivalence des données HTML et JSON",BROWSER_VALIDATION_REPORT.md
+C18,Autres constructeurs,Conforme dans le périmètre testé,"403 tests Juniper, 553 Huawei et 163 Nokia conservés",NON_REGRESSION_REPORT.md

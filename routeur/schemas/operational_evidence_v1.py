@@ -118,6 +118,8 @@ LineOrdinal = Annotated[int, Field(ge=0, le=99999)]
 
 
 class TerminalLine(StrictModel):
+    inbound_acl_sha256: str | None = Field(default=None, pattern=r'^[0-9a-f]{64}$',
+                                           exclude_if=lambda value: value is None)
     absolute_id: LineOrdinal
     relative_id: LineOrdinal | None = None
     displayed_id: Identifier

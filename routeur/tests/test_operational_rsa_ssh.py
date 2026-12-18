@@ -2,7 +2,7 @@
 from dataclasses import replace
 from datetime import datetime, timezone
 import json
-from pathlib import Path
+from tests.original_fixtures import original_fixture
 import threading
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
@@ -366,7 +366,7 @@ def test_typed_rsa_pointers_and_transaction_seal(public_keys):
 
 
 def test_supplied_zip_examples_are_data_not_independent_oracles():
-    path = Path(r'C:\Users\achre\Downloads\PHASE4_EXEMPLES_RSA_SSH.zip')
+    path = original_fixture('PHASE4_EXEMPLES_RSA_SSH.zip')
     if not path.is_file():
         pytest.skip('Optional user-supplied Phase 4 format examples absent')
     with ZipFile(path) as z:

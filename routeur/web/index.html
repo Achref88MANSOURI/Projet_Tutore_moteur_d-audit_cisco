@@ -76,6 +76,31 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 .evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:10px;margin-top:14px}
 .evidence-card{background:#fff;border:1px solid #d9e5df;border-radius:9px;padding:12px;min-width:0}
 .evidence-card h4{margin:0 0 8px;color:#224e40;font-size:12px}
+#legacy-supplement-context,#supplement-list{color:#233e39;line-height:1.45}
+#legacy-supplement-context .evidence-card,#supplement-list>.evidence-card{padding:15px;overflow-wrap:anywhere}
+#legacy-supplement-context .proof-note,#supplement-list .proof-note{color:#425b63;font-size:13px;line-height:1.5;margin:4px 0}
+#legacy-supplement-context legend,#supplement-list h4,.context-heading{font-size:15px;font-weight:700;color:#174f42}
+.context-heading{margin:0 0 8px}
+#legacy-supplement-context fieldset{margin:14px 0 0}
+#supplement-list>.evidence-card{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+#supplement-list>.evidence-card>*{max-width:100%;min-width:0}
+#supplement-list>.evidence-card>span,#ios-interfaces .evidence-card>span{display:block}
+#supplement-list>.evidence-card>button{padding:6px 10px;font-size:12px}
+#supplement-list input[type=file]{width:100%;padding:5px 0}
+#legacy-supplement-context select,#supplement-list select{border:1px solid #aec4bd;border-radius:5px;background:white;color:#143e34;padding:5px 8px;max-width:100%}
+#legacy-supplement-context select:disabled{background:#edf3f0}
+#legacy-supplement-context>div>label,#supplement-list label{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#ios-interfaces .evidence-card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 14px;align-content:start}
+#ios-interfaces .evidence-card>span{grid-column:1/-1}
+#ios-interfaces .evidence-card>span:first-child,#policy-options .evidence-card>label{font-weight:650;color:#1e4a42;font-size:14px}
+#ios-interfaces label{display:grid;gap:4px;font-weight:600;font-size:13px}
+#policy-options .evidence-card{display:flex;flex-direction:column;gap:4px}
+#policy-options .evidence-card select{margin-top:auto}
+#policy-options input:not([type=checkbox]){min-width:0;max-width:100%;font-size:14px}
+#policy-options .evidence-card textarea{min-width:0;width:100%;font-size:14px}
+#policy-options .evidence-grid,#ios-interfaces,#supplement-list{gap:14px}
+#policy-options .evidence-grid>.evidence-card:last-child:nth-child(odd){grid-column:auto}
+@media(max-width:600px){#ios-interfaces .evidence-card{grid-template-columns:1fr}#legacy-supplement-context legend{max-width:100%}}
 .capture-picker{margin-top:14px}
 .capture-picker summary{cursor:pointer;font-weight:600}
 .capture-picker form{margin-top:10px}
@@ -218,6 +243,7 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 <p class="proof-note">Limite : 16 captures par analyse, commandes globales et détails TTY compris. Au-delà, un inventaire TTY incomplet reste à examiner ; les résultats de plusieurs analyses ne sont jamais fusionnés en une preuve globale.</p>
 <p id="supplement-status" class="proof-note" role="status"></p>
 <div id="legacy-supplement-context">
+<h3 class="context-heading">Besoins métier · supervision SNMP</h3>
 <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px">
 <label class="proof-note">Au moins une fonction SNMP est-elle nécessaire, notifications comprises ?
 <select id="snmp-required"><option value="">Inconnu</option><option value="true">Oui</option><option value="false">Non</option></select></label>
@@ -227,6 +253,8 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 <fieldset class="evidence-card" id="policy-box">
 <legend><label><input type="checkbox" id="policy-enable"> Politique de sécurité organisationnelle · IOS 15</label></legend>
 <div id="policy-options" hidden>
+<label class="proof-note"><input type="checkbox" id="policy-extended"> Analyse étendue 1.1 · ACL IPv4, utilisateurs SNMPv3 et destinations détaillées</label>
+<p id="policy-format" class="proof-note" hidden>Destination simple IPv4 ou adresse|VRF|port|mode. Exemple <code>nms.example|MGMT|162|informs</code>. Utilisez - pour la table globale. Une identité DNS reste déclarative.</p>
 <p class="proof-note">Choisissez la complétude de chaque liste. Séparez les valeurs par des virgules ou des espaces. Une liste complète vide est une déclaration explicite. Retirer efface la déclaration. Les exports contiennent les valeurs fournies, à conserver localement.</p>
 <div class="evidence-grid"><div class="evidence-card">
 <label for="p0">3.2.1 · Préfixes internes à protéger</label><p class="proof-note">IPv4 ou CIDR réseau</p>
@@ -244,7 +272,7 @@ pre{margin:0;padding:14px;font:11px/1.7 Consolas,"Courier New",monospace;white-s
 <textarea style="display:block;width:100%;margin-top:8px" rows="2" id="p2" placeholder="10.1.0.20" disabled></textarea>
 <span id="err2" role="alert" style="color:#aa2525"></span></div>
 <div class="evidence-card">
-<label for="p3">1.5.7 · Destinations SNMP approuvées</label><p class="proof-note">Adresse IPv4, traps, port standard</p>
+<label for="p3">1.5.7 · Destinations SNMP approuvées</label><p class="proof-note">IPv4 simple ou identité détaillée en 1.1</p>
 <select id="s3" aria-label="Complétude · 1.5.7 · Destinations SNMP approuvées"><option value="">Non fourni / Retirer</option><option value="unknown">Inconnu</option><option value="partial">Partielle</option><option value="complete">Complète</option></select>
 <textarea style="display:block;width:100%;margin-top:8px" rows="2" id="p3" placeholder="192.0.2.1" disabled></textarea>
 <span id="err3" role="alert" style="color:#aa2525"></span></div>
@@ -378,13 +406,16 @@ function clearPolicy() {
   $('policy-panel').hidden = $('policy-options').hidden = true;
   $('policy-results').replaceChildren();
   $('policy-enable').checked = false;
+  $('policy-extended').checked = false;
+  $('policy-format').hidden = true;
   policyFields.forEach((_,i)=>{
     $('p'+i).value = $('s'+i).value = $('err'+i).textContent = '';
     $('p'+i).disabled = true;
   });
 }
 function policyInput(validate=true) {
-  const policy = {};
+  const extended = $('policy-extended').checked;
+  const policy = extended ? {version:'1.1.0'} : {};
   let invalid = false;
   policyFields.forEach((field,i)=>{
     const state = $('s'+i).value, output = $('err'+i);
@@ -394,6 +425,17 @@ function policyInput(validate=true) {
     const values = $('p'+i).value.split(/[,\s]+/).filter(Boolean);
     const valid = v=>{
       if (i===4) return ['authentication','linkup','linkdown','warmstart','coldstart'].includes(v);
+      if (extended && i===3 && v.includes('|')) {
+        const [addr,vrf,port,mode,...extra]=v.split('|');
+        if (extra.length || !/^[A-Za-z0-9_.-]{1,63}$/.test(vrf) || !/^[1-9][0-9]{0,4}$/.test(port) ||
+            +port>65535 || !['traps','informs'].includes(mode)) return false;
+        if (addr.includes(':')) {
+          try {return /^[0-9a-fA-F:.]+$/.test(addr) && !!new URL('http://['+addr+']/').hostname;} catch {return false;}
+        }
+        if (/^[0-9.]+$/.test(addr)) return valid(addr);
+        return addr.length<=253 && addr.includes('.') &&
+          addr.split('.').every(s=>/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/.test(s));
+      }
       const parts = v.split('/'), bytes = parts[0].split('.');
       if (bytes.length!==4 || !bytes.every(n=>/^(0|[1-9]\d?\d?)$/.test(n) && +n<=255)) return false;
       if (parts.length===1) return true;
@@ -412,6 +454,10 @@ function policyInput(validate=true) {
   if (invalid && validate) throw new UserMessage('Corrigez les champs de politique signalés.');
   return policy;
 }
+$('policy-extended').addEventListener('change',()=>{
+  $('policy-format').hidden = !$('policy-extended').checked;
+  policyInput(false); markCapturesDirty();
+});
 $('policy-enable').addEventListener('change',()=>{
   $('policy-options').hidden = !policyEnabled();
   if (!policyEnabled()) clearPolicy();
@@ -431,6 +477,8 @@ function policyHTML() {
   if (!contextualPolicy) return '';
   const cp = contextualPolicy, context = operationalEvidence.security_context;
   const descriptions = {
+    IDENTITY:'Identité de destination à préciser', GENERIC:'Catégories globales à confirmer',
+    RESTRICTED:'Sélection par hôte à vérifier', LIMIT:'Limite de calcul atteinte', ORDER:'Ordre des règles à vérifier',
     ASSOCIATED:'ACL entrante résolue', BLOCKED:'Sources protégées bloquées', INCLUDED:'Permissions incluses',
     APPROVED:'Destinations approuvées', ACTIVE:'Catégories activées', NO_INGRESS:'Aucune ACL en entrée',
     SPOOF:'Source protégée permise', EXCESS:'Source hors autorisation', UNAPPROVED:'Destination non approuvée',
@@ -458,7 +506,7 @@ function policyHTML() {
       line('Preuves',[...r.configuration_proofs,...r.operational_sources].join(' · '))+
       (r.counterexample?line('Écart',JSON.stringify(r.counterexample)):'')+
       (r.shadowed.length?line('Règles masquées',r.shadowed.join(', ')):'')+
-      line('Limites',r.limitations.join(' · '))+line('Besoins',needs.map(n=>[n.kind,n.field,n.reason,n.resolution].filter(Boolean).join(' · ')).join(' / ')||'Aucun')+'</article>';
+      line('Limites',r.limitations.join(' · '))+line('Besoins',needs.map(n=>[n.kind,n.field,n.capture,n.reason,n.resolution].filter(Boolean).join(' · ')).join(' / ')||'Aucun')+'</article>';
   });
   return '<p>Configuration déclarée. Aucun test de connectivité ou de livraison. Les contrôles manuels restent à examiner.</p>'+
     '<div class="evidence-grid">'+cards.join('')+'</div><details><summary>Données de décision et références</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere" class="policy-json">'+

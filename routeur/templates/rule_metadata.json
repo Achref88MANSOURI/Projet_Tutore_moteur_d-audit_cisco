@@ -1366,6 +1366,24 @@
   "services_snmp_host_traps_simple": {
     "scope": "global"
   },
+  "services_snmp_host_traps_options_v2c": {
+    "scope": "global"
+  },
+  "services_snmp_host_traps_scoped_v2c": {
+    "scope": "global"
+  },
+  "services_snmp_host_traps_scoped_options_v2c": {
+    "scope": "global"
+  },
+  "services_snmp_host_informs_options_v2c": {
+    "scope": "global"
+  },
+  "services_snmp_host_informs_scoped_v2c": {
+    "scope": "global"
+  },
+  "services_snmp_host_informs_scoped_options_v2c": {
+    "scope": "global"
+  },
   "services_snmp_host_traps_v2c": {
     "scope": "global"
   },

@@ -1,5 +1,6 @@
 """Bounded adapters for the IOS terminal summary and per-line parameter display."""
 import re
+from hashlib import sha256
 from typing import get_args
 
 from schemas.operational_evidence_v1 import (
@@ -45,7 +46,11 @@ def _row(text, header):
         cells.pop()
     if len(cells) != len(tail) or not cells[tail.index('uses')].isdigit():
         return None
+    incoming = cells[tail.index('acci')]
+    digest = (sha256(incoming.encode()).hexdigest() if kind == 'VTY' and
+              re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}', incoming) else None)
     return TerminalLine(absolute_id=int(absolute), displayed_id=display, line_type=kind,
+                        inbound_acl_sha256=digest,
                         relative_id=int(relative[2]) if relative else None)
 
 

@@ -11,6 +11,8 @@ class Reference:
 
 
 def resolve(doc, coverage, name):
+    if name in ((doc.get('security') or {}).get('withheld_ingress_acls') or ()):
+        return None
     if not name or {'acl_definitions', 'acl:' + name} & coverage.flags:
         return None
     rows = (doc.get('security') or {}).get('acls') or []

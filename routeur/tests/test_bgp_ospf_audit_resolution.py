@@ -1,5 +1,5 @@
 """BGP configured participation and the separate CIS OSPF predicates."""
-from pathlib import Path
+from tests.original_fixtures import original_fixture
 
 import pytest
 
@@ -167,7 +167,7 @@ def test_ospf_cis_key_presence_and_area_activation_are_independent(platform):
 
 
 def test_lab_e_expected_routing_results_if_available():
-    path = Path('test/LAB-E-TRANSIT-HUB.cfg')
+    path = original_fixture('LAB-E-TRANSIT-HUB.cfg')
     if not path.is_file():
         pytest.skip('Optional local LAB-E reproduction is unavailable')
     result = analyze_request({'configuration': path.read_text(encoding='utf-8-sig'),

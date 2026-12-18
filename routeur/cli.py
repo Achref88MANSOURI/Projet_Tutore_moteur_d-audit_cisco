@@ -84,12 +84,15 @@ def normalize_with_provenance(text, *, os_family='ios', official=True, limits=No
                     raise
                 unavailable = True
         engine = NormalizationEngine(extracted, os_family=os_family, provenance=collector,
-                                     provenance_errors=on_provenance_error)
+                                     provenance_errors=on_provenance_error,
+                                     isolate_ingress=_terminal_inventory and _evidence_sink is not None)
         normalized = to_dict(engine.run())
         if _evidence_sink is not None:
             from normalizer.common.sensitive import community_facts
             _evidence_sink.update(community_facts(engine, categories, terminal_inventory=_terminal_inventory))
         if unavailable or engine.provenance_error or collector is None or collector.sidecar is None:
+            if normalized['security'].get('withheld_ingress_acls'):
+                raise ProvenanceError('Unsealed ACL coverage')
             return NormalizationResult(normalized=normalized, source_map=None,
                                        provenance_error='PROVENANCE_UNAVAILABLE')
         return NormalizationResult(normalized=normalized, source_map=collector.sidecar)
