@@ -7,8 +7,8 @@ from pathlib import Path
 BENCHMARK_ID = 'huawei-netengine-v1.0'
 STATIC_BENCHMARK_ID = 'huawei-netengine-v1.1'
 BENCHMARK_IDS = (BENCHMARK_ID, STATIC_BENCHMARK_ID)
-CATALOGUE = Path(__file__).resolve().parents[3] / 'Huawei_Audit_Control_Catalog_V1'
-STATIC_CATALOGUE = CATALOGUE.with_name('Huawei_Audit_Control_Catalog_V1_1')
+CATALOGUE = Path(__file__).resolve().parents[1] / 'data' / 'audit_v1'
+STATIC_CATALOGUE = CATALOGUE.with_name('audit_v1_1')
 
 
 @lru_cache(maxsize=1)

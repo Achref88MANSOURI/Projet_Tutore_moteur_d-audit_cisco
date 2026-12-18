@@ -4,7 +4,7 @@
 
 Développer une chaîne déterministe de parsing, normalisation et audit Cisco IOS/IOS-XE. Référence actuelle : CIS Cisco IOS 15 v4.1.1. Le workspace local est la source de vérité. Livrer une tâche fonctionnelle à la fois; préserver le code existant et les modifications utilisateur.
 
-Pour les commandes show, consulter uniquement la section active de `MISSION_CODEX_AUDIT_SHOW.md` (à la racine ou dans `docs/`). Les présentes règles de délégation et de validation ciblée remplacent les anciennes obligations de revue exhaustive du document de mission. Ne pas inventer de source absente.
+Pour les commandes show, consulter uniquement la section active de `../resources/codex/MISSION_CODEX_AUDIT_SHOW.md`. Les présentes règles de délégation et de validation ciblée remplacent les anciennes obligations de revue exhaustive du document de mission. Ne pas inventer de source absente.
 
 ## Agents et quota
 
@@ -15,7 +15,7 @@ Pour les commandes show, consulter uniquement la section active de `MISSION_CODE
 
 ## Gestion du contexte
 
-- Commencer par `git status --short`, le checkpoint `docs/DEVELOPMENT_STATE.md` s'il existe, et les fichiers directement concernés. Reprendre le travail inachevé sans recommencer les tâches terminées.
+- Commencer par `git status --short`, le checkpoint `../resources/documentation/routeur/DEVELOPMENT_STATE.md` s'il existe, et les fichiers directement concernés. Reprendre le travail inachevé sans recommencer les tâches terminées.
 - Lire seulement les sections CIS et sources Cisco nécessaires. Réutiliser les recherches précédentes. Ne pas relire intégralement le dépôt, les grands JSON, les logs ou le benchmark.
 - Utiliser des scripts déterministes pour les extractions et comparaisons; afficher uniquement les résumés et écarts. Éviter les logs volumineux, les analyses répétées et les refactorings hors périmètre.
 - Mettre à jour un checkpoint concis après chaque tâche : phase, réalisé, fichiers, tests, prochaine action et blocages. Ne pas démarrer une autre phase automatiquement.

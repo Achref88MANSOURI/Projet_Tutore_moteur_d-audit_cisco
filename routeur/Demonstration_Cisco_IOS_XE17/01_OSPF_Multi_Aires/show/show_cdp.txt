@@ -1,3 +1,0 @@
-R-OSPF-AREA-BORDER-11#show cdp
-% CDP is not enabled
-R-OSPF-AREA-BORDER-11#

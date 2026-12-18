@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from . import BENCHMARK_ID
 
-MATRIX_PATH=Path(__file__).resolve().parents[1]/'docs'/'juniper'/'CIS_CONTROL_MATRIX.json'
+MATRIX_PATH=Path(__file__).resolve().parent/'data'/'CIS_CONTROL_MATRIX.json'
 
 
 def controls(profile_level=2,include_lower=True):

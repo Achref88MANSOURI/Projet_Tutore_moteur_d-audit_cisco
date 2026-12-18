@@ -1,3 +1,0 @@
-R-AAA-DUAL-VRF-12#show snmp community
-%SNMP agent not enabled
-R-AAA-DUAL-VRF-12#

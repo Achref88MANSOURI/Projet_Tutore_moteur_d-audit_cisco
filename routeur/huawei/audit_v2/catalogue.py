@@ -4,7 +4,7 @@ from functools import lru_cache
 from pathlib import Path
 
 ID = 'huawei-netengine-v2.0'
-DIRECTORY = Path(__file__).resolve().parents[3] / 'Huawei_Audit_Control_Catalog_V2'
+DIRECTORY = Path(__file__).resolve().parents[1] / 'data' / 'audit_v2'
 VERDICTS = ('PASS', 'FAIL', 'NOT_APPLICABLE', 'UNKNOWN')
 
 

@@ -1,4 +1,0 @@
-Chassis: C1
-0 SNMP packets input
-0 SNMP packets output
-SNMP logging: disabled

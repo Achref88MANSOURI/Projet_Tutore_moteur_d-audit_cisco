@@ -1,9 +1,0 @@
-# P0 · état mesuré
-
-Branche main, HEAD 4cc5c4ec30d0c64647bff445122a26f617e18aef. Le fichier run_huawei_batch.py modifié et les 14 entrées Nokia non suivies existaient avant intervention. before.json contient Git, toutes les dépendances de Python 3.12.14 et les empreintes des sources, modèles, templates TTP et tests. Les 15 sources et 19 documents signés par la réception précédente correspondent. Sa base Git était 76f0f640.
-
-Les quatre lots pytest reproduisent 1615 succès, 4 échecs et 5 ignorés. Le groupe AAA en VRF MGMT est le seul faux positif des assertions décomposées. Une source secondaire seule échoue, la syntaxe inconnue et la cible IPv6 restent en revue. Trois scénarios IOS 15 avec sélection XE échouent avant le prédicat. Les configurations LAB A, C, E et F se trouvent dans Downloads. La recherche du ZIP Phase 4 dans Downloads, Documents, Desktop et tutoré ne retrouve pas l'original.
-
-La campagne before/test_results/history.json donne 528 couples LAB identiques, 7200 couples identiques sur 80 entrées et 47 revues structurées. P1 et P2 donnent 45 et 224 assertions. PRO donne 121 verdicts, 118 applicabilités et 15 comparaisons conformes. Le validateur historique ne reconnaît pas ce checkout comme sa référence. Les tests ciblés ref/cases donnent 128 vérifications dont 13 mutations et six paires. Deux vérifications PRO04 complètent les 130. Le premier lancement Chrome a subi un dépassement de délai UI06, HTTP 500 tardif. Le dossier ref_ui conserve le rejeu séparé.
-
-Les cartes de demandes et d'interfaces concatènent les enfants span non séparés. La trace de chaque HTTP 400 remonte à cli.normalize_with_provenance, ligne 99. Inspection de l'exception chaînée sur chaque requête synthétique, NormalizationEngine.run ligne 261 puis validate_preserved_references, lignes 77 et 43, IncompleteReferenceError. La référence existe encore après la suppression de la définition non publiable. Aucune donnée de configuration n'a été transmise à un tiers.

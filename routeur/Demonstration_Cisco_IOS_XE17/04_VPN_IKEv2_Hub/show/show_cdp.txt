@@ -1,3 +1,0 @@
-R-IKEV2-DUAL-SPOKE-13#show cdp
-% CDP is not enabled
-R-IKEV2-DUAL-SPOKE-13#

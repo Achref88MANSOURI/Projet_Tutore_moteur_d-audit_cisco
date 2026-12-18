@@ -1,3 +1,0 @@
-R-AAA-DUAL-VRF-12#show cdp
-% CDP is not enabled
-R-AAA-DUAL-VRF-12#
